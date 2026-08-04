@@ -255,8 +255,6 @@ impl TargetCount {
 // TargetFilter — kind-level targeting shape
 // =============================================================================
 
-// TODO(serialize): `TargetFilter::Custom` carries a bare `fn` pointer.
-// Migrate per Section 12 in Phase 3.
 #[derive(Clone, Debug)]
 pub enum TargetFilter {
     Creature,
@@ -293,7 +291,10 @@ pub enum TargetFilter {
     /// (Lesser Werewolf): the candidate blocks the source OR the
     /// source blocks the candidate.
     CreatureBlockingOrBlockedBySource,
-    Custom(fn(&GameObject, &GameState) -> bool),
+    /// Custom escape hatch: an object predicate registered in the
+    /// [`crate::fnreg`] catalog, resolved through `state.fns` at
+    /// evaluation time.
+    Custom(crate::fnreg::FnKey),
 }
 
 /// Does the combat pairing for [`TargetFilter::CreatureBlockingSource`]
@@ -425,8 +426,9 @@ impl TargetFilter {
                     && blocking_pairing(state, *id, source, true)
             }
 
-            // --- Custom closure ---
-            (TargetFilter::Custom(f), TargetChoice::Object(id)) => {
+            // --- Custom predicate (fnreg-registered) ---
+            (TargetFilter::Custom(key), TargetChoice::Object(id)) => {
+                let f = state.fns.object_pred(key);
                 state.objects.get(*id).is_some_and(|o| f(o, state))
             }
 
@@ -532,7 +534,8 @@ impl TargetFilter {
                     }
                 }
             }
-            TargetFilter::Custom(f) => {
+            TargetFilter::Custom(key) => {
+                let f = state.fns.object_pred(key);
                 for o in state.objects.iter() {
                     if f(o, state) {
                         out.push(TargetChoice::Object(o.id));

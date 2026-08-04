@@ -1074,7 +1074,6 @@ impl ContinuousEffect {
 /// The concrete kind of continuous effect. Most cards fit one of the
 /// named variants; `Custom` is the escape hatch for exotic effects
 /// that don't fit the common shapes.
-// TODO(serialize): `Custom` carries a bare fn pointer.
 #[derive(Clone, Debug)]
 pub enum ContinuousEffectKind {
     /// "Target object gets +P/+T until end of turn" (Giant Growth).
@@ -1450,9 +1449,11 @@ pub enum ContinuousEffectKind {
     /// a `CastModifier::TopOfLibrary` cast (if a nonland spell). The top
     /// card is implicitly visible to its controller for this decision.
     PlayFromTopOfLibrary,
-    /// Custom. Called with the object id under consideration, its
-    /// in-flight characteristics, and the game state.
-    Custom(fn(ObjectId, &mut Characteristics, &GameState)),
+    /// Custom escape hatch: a characteristics-modifier registered in
+    /// the [`crate::fnreg`] catalog. Called with the object id under
+    /// consideration, its in-flight characteristics, and the game
+    /// state.
+    Custom(crate::fnreg::FnKey),
 }
 
 /// How a [`ContinuousEffectKind::MaxHandSize`] effect changes its
@@ -1755,7 +1756,7 @@ impl ContinuousEffectKind {
                 // Layer 5 — "becomes [colors]" replaces the color set.
                 chars.colors = *colors;
             }
-            Self::Custom(f) => f(object_id, chars, state),
+            Self::Custom(key) => state.fns.char_mod(key)(object_id, chars, state),
         }
     }
 }
@@ -3588,6 +3589,9 @@ mod tests {
             if oid == 1 { add_to_pt(chars, 2, 2); }
         }
         let mut s = GameState::new(2, 0);
+        s.fns = crate::fnreg::FnCatalog::builder()
+            .char_mod(crate::fn_key!(grow), grow)
+            .build();
         let c = put_creature(&mut s, 0, 2, 2);
         assert_eq!(c, 1); // test relies on first allocated id = 1
         s.add_continuous_effect(ContinuousEffect {
@@ -3596,7 +3600,7 @@ mod tests {
             timestamp: 0,
             duration: Duration::Permanent,
             dependency: None,
-            kind: ContinuousEffectKind::Custom(grow),
+            kind: ContinuousEffectKind::Custom(crate::fn_key!(grow)),
         });
         assert_eq!(s.computed_power(c), Some(4));
     }

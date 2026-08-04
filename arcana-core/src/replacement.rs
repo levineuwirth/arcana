@@ -89,9 +89,6 @@ impl CounterKindFilter {
 // ReplacementEffect
 // =============================================================================
 
-// TODO(serialize): `ReplacementCondition::Custom` and
-// `ReplacementKind::Custom` carry bare `fn` pointers. Migrate per
-// addendum Section 12 in Phase 3.
 #[derive(Clone, Debug)]
 pub struct ReplacementEffect {
     /// Object that created this effect (Circle of Protection's
@@ -201,8 +198,9 @@ pub enum ReplacementCondition {
         producer_filter: ObjectFilter,
         player: crate::targets::ControllerConstraint,
     },
-    /// Custom predicate.
-    Custom(fn(&ReplacementEvent, &GameState) -> bool),
+    /// Custom predicate registered in the [`crate::fnreg`] catalog,
+    /// resolved through `state.fns` at evaluation time.
+    Custom(crate::fnreg::FnKey),
 }
 
 impl ReplacementCondition {
@@ -313,7 +311,7 @@ impl ReplacementCondition {
                         producer_filter.matches(o, state, source_controller))
             }
 
-            (Custom(f), _) => f(event, state),
+            (Custom(key), _) => state.fns.repl_pred(key)(event, state),
 
             _ => false,
         }
@@ -340,7 +338,6 @@ fn source_filter_matches_by_default(f: &ObjectFilter) -> bool {
 /// What the replacement does. The damage pipeline knows how to apply
 /// each variant to a [`ReplacementEvent::Damage`]; other variants
 /// pass through unchanged for damage events.
-// TODO(serialize): `Custom` carries a fn pointer.
 #[derive(Clone, Debug)]
 pub enum ReplacementKind {
     // --- Damage-event kinds ---
@@ -418,9 +415,10 @@ pub enum ReplacementKind {
     /// (Boon Reflection = MultiplyLifeGain(2); Rhox Faithmender kin).
     MultiplyLifeGain(u32),
 
-    /// Custom escape hatch. Takes the current event and state, returns
-    /// the replaced event (or `None` for full cancellation).
-    Custom(fn(&ReplacementEvent, &GameState) -> Option<ReplacementEvent>),
+    /// Custom escape hatch: a replacement-transform registered in the
+    /// [`crate::fnreg`] catalog. Takes the current event and state,
+    /// returns the replaced event (or `None` for full cancellation).
+    Custom(crate::fnreg::FnKey),
 }
 
 // =============================================================================
@@ -1015,7 +1013,7 @@ fn apply_kind_to_event(
             Some(ProduceMana { producer: *producer, controller: *controller, mana: scaled })
         }
 
-        (Custom(f), _) => f(event, state),
+        (Custom(key), _) => state.fns.repl_map(key)(event, state),
 
         // ETB / Die kinds are handled by their dedicated collectors
         // (`collect_etb_replacements`, `replace_die`) — pass through
@@ -1432,6 +1430,9 @@ mod tests {
             }
         }
         let mut s = GameState::new(2, 0);
+        s.fns = crate::fnreg::FnCatalog::builder()
+            .repl_map(crate::fn_key!(shrink), shrink)
+            .build();
         s.add_replacement_effect(base_effect(
             0,
             ReplacementCondition::WouldDealDamage {
@@ -1439,7 +1440,7 @@ mod tests {
                 target_filter: TargetFilter::Player,
                 combat: None,
             },
-            ReplacementKind::Custom(shrink),
+            ReplacementKind::Custom(crate::fn_key!(shrink)),
         ));
         let out = s.replace_damage(99, DamageTarget::Player(0), 5, false);
         assert_eq!(out.map(|t| t.2), Some(4));

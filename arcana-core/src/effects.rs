@@ -2653,8 +2653,6 @@ pub enum DiscardChoice {
 // Condition
 // =============================================================================
 
-// TODO(serialize): `Condition::Custom` carries a bare `fn` pointer.
-// Migrate per Section 12 in Phase 3.
 #[derive(Clone, Debug)]
 pub enum Condition {
     ControlPermanentMatching(ObjectFilter),
@@ -2665,7 +2663,9 @@ pub enum Condition {
     CardsInHand(PlayerId, CmcCondition),
     GraveyardCount(PlayerId, CmcCondition),
     IsYourTurn(PlayerId),
-    Custom(fn(&GameState) -> bool),
+    /// Custom escape hatch: a whole-state predicate registered in the
+    /// [`crate::fnreg`] catalog, resolved through `state.fns`.
+    Custom(crate::fnreg::FnKey),
 }
 
 impl Condition {
@@ -2715,7 +2715,7 @@ impl Condition {
                 cond.matches(n)
             }
             Condition::IsYourTurn(p) => state.active_player() == *p,
-            Condition::Custom(f) => f(state),
+            Condition::Custom(key) => state.fns.state_pred(key)(state),
         }
     }
 }
@@ -6004,8 +6004,11 @@ mod tests {
         assert!(matches!(
             Effect::ExtraTurn { player: 99 }.for_player(1),
             Effect::ExtraTurn { player: 1 }));
+        fn always_true(_: &GameState) -> bool { true }
+        // Deliberately unregistered: for_player only rewrites the
+        // effect tree, it never evaluates the condition.
         let cond = Effect::Conditional {
-            condition: Condition::Custom(|_| true),
+            condition: Condition::Custom(crate::fn_key!(always_true)),
             then: Box::new(Effect::DrawCards { player: 99, count: 2 }),
             otherwise: Some(Box::new(Effect::LoseLife { player: 99, amount: 1 })),
         }.for_player(1);
@@ -7039,8 +7042,11 @@ mod tests {
     #[test]
     fn condition_custom_fn_pointer_evaluates() {
         fn has_many_players(s: &GameState) -> bool { s.num_players() > 1 }
-        let s = GameState::new(3, 0);
-        assert!(Condition::Custom(has_many_players).evaluate(&s));
+        let mut s = GameState::new(3, 0);
+        s.fns = crate::fnreg::FnCatalog::builder()
+            .state_pred(crate::fn_key!(has_many_players), has_many_players)
+            .build();
+        assert!(Condition::Custom(crate::fn_key!(has_many_players)).evaluate(&s));
     }
 
     #[test]
