@@ -1383,6 +1383,11 @@ pub struct CardRegistry {
     /// engine uses [`SmallString`]. Shared so inserting "Human" once
     /// in registration pays off for every Human card thereafter.
     interner: StringInterner,
+    /// Named-function tables ([`crate::fnreg`]) — the serializable
+    /// indirection for behavior stored in `GameState`. Cards add
+    /// entries during registration via the `register_*_fns!` macros;
+    /// games receive an immutable handle via [`Self::fn_catalog`].
+    pub(crate) fns: std::sync::Arc<crate::fnreg::FnTables>,
 }
 
 impl CardRegistry {
@@ -1404,7 +1409,16 @@ impl CardRegistry {
             definitions: HashMap::default(),
             by_name: HashMap::default(),
             interner,
+            fns: std::sync::Arc::new(crate::fnreg::FnTables::default()),
         }
+    }
+
+    /// Immutable, cheap-clone handle to the named-function tables.
+    /// Attached to each game's state by [`crate::engine::new_game`]
+    /// (and after deserialization via
+    /// [`crate::state::GameState::attach_fn_catalog`]).
+    pub fn fn_catalog(&self) -> crate::fnreg::FnCatalog {
+        crate::fnreg::FnCatalog::from_tables(self.fns.clone())
     }
 
     /// Immutable access to the interner — e.g. for resolving a

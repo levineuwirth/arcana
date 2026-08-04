@@ -4491,6 +4491,7 @@ fn new_game_first_player_with_format(
     assert!(num_players >= 1, "new_game needs at least one deck");
     let hand_size = format.starting_hand_size;
     let mut state = GameState::with_format(num_players, seed, format);
+    state.attach_fn_catalog(registry);
 
     // Populate each library from the registry.
     for (pid, deck) in decks.into_iter().enumerate() {

@@ -18,6 +18,7 @@ pub mod keywords;
 pub mod targets;
 pub mod script;
 pub mod conditions;
+pub mod fnreg;
 pub mod dungeon;
 pub mod behavioral;
 pub mod actions;

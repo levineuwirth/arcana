@@ -50,6 +50,16 @@ pub const FIRST_OBJECT_ID: ObjectId = 1;
 // ObjectArena, and the event log *do* serialize individually.
 #[derive(Clone, Debug)]
 pub struct GameState {
+    /// Named-function catalog ([`crate::fnreg`]) resolving the
+    /// [`crate::fnreg::FnKey`]s stored in state (dynamic P/T, custom
+    /// filters, delayed-trigger effects, …) back to function pointers.
+    /// Not part of the game's value semantics: attached from the
+    /// [`crate::registry::CardRegistry`] at game creation and shared
+    /// across clones (one `Arc` bump). After deserializing a
+    /// `GameState`, call [`Self::attach_fn_catalog`] before using it —
+    /// the default catalog only knows core builtins, and a missing
+    /// card function panics loudly at lookup.
+    pub fns: crate::fnreg::FnCatalog,
     /// Per-player state (typically 2; extensible to multiplayer).
     pub players: Vec<PlayerState>,
     /// The stack (LIFO of spells and abilities).
@@ -274,6 +284,15 @@ impl GameState {
         Self::with_format(num_players, rng_seed, FormatConfig::standard_2026())
     }
 
+    /// Point this state at `registry`'s named-function catalog
+    /// ([`crate::fnreg`]). Called by `engine::new_game*`; REQUIRED
+    /// once after deserializing a `GameState` (deserialization resets
+    /// [`Self::fns`] to the core-builtins default, which cannot
+    /// resolve card-registered functions).
+    pub fn attach_fn_catalog(&mut self, registry: &crate::registry::CardRegistry) {
+        self.fns = registry.fn_catalog();
+    }
+
     /// Like [`Self::new`] but with an explicit format. Honors
     /// `format.starting_life` when constructing each player.
     pub fn with_format(num_players: u8, rng_seed: u64, format: FormatConfig) -> Self {
@@ -283,6 +302,7 @@ impl GameState {
             .map(|id| PlayerState::new(id, starting_life))
             .collect();
         Self {
+            fns: crate::fnreg::FnCatalog::default(),
             players,
             stack: Vec::new(),
             objects: ObjectArena::new(),
