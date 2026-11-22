@@ -1845,6 +1845,77 @@ impl ContinuousEffectKind {
     /// that produced the effect) — needed by variants whose value is
     /// computed relative to the source, such as
     /// [`Self::AttachedCreatureGetsPtDynamic`].
+    /// Can [`Self::apply`] change an object's keywords? `true` for the arms
+    /// that write `keywords` and for `Custom`, whose function may write any
+    /// field. Exhaustive, so a new kind must be classed here. With no such
+    /// effect in the list, every object's computed keywords are its printed
+    /// ones (the keyword shortcut, D42).
+    pub fn may_write_keywords(&self) -> bool {
+        match self {
+            Self::GrantKeywordTarget { .. }
+            | Self::GrantKeywordToController { .. }
+            | Self::LoseAllAbilities { .. }
+            | Self::FilteredLoseAllAbilities { .. }
+            | Self::AttachedCreatureGainsKeyword { .. }
+            | Self::RemoveKeywordTarget { .. }
+            | Self::AttachedCreatureLosesKeyword { .. }
+            | Self::FilteredGrantKeyword { .. }
+            | Self::FilteredRemoveKeyword { .. }
+            | Self::Custom(_) => true,
+            Self::ConditionalSelf { .. }
+            | Self::PumpTarget { .. }
+            | Self::AnthemForController { .. }
+            | Self::SetPt { .. }
+            | Self::Goaded { .. }
+            | Self::CantAttack { .. }
+            | Self::MustAttack { .. }
+            | Self::FilteredMustAttack { .. }
+            | Self::CantBeBlocked { .. }
+            | Self::CantBlock { .. }
+            | Self::FilteredSetBasePt { .. }
+            | Self::AddType { .. }
+            | Self::FilteredAddType { .. }
+            | Self::SetColor { .. }
+            | Self::AttachedCreatureGetsPt { .. }
+            | Self::AttachedCreatureAddSubtypes { .. }
+            | Self::AddSubtypesTarget { .. }
+            | Self::AddSupertypesTarget { .. }
+            | Self::AttachedCreatureAddTypes { .. }
+            | Self::AttachedCreatureEveryCreatureType
+            | Self::AttachedCreatureAddColors { .. }
+            | Self::AttachedCreatureCantAttack
+            | Self::AttachedCreatureCantBlock
+            | Self::AttachedCreatureGrantsActivated { .. }
+            | Self::FilteredGrantsActivated { .. }
+            | Self::AttachedCreatureDontUntap
+            | Self::AttachedCreatureCantBeBlocked
+            | Self::AttachedCreatureSetsPt { .. }
+            | Self::AttachedCreatureGetsPtDynamic { .. }
+            | Self::AttachedCreatureGetsPtPerMatch { .. }
+            | Self::FilteredPump { .. }
+            | Self::FilteredPumpDynamic { .. }
+            | Self::FilteredPumpPerMatch { .. }
+            | Self::SetBasePtFromCda { .. }
+            | Self::SetBasePtFromMatch { .. }
+            | Self::SetBasePtFromMatchAsym { .. }
+            | Self::FilteredCantAttack { .. }
+            | Self::FilteredCantBlock { .. }
+            | Self::AttachedCreatureGrantsTriggered { .. }
+            | Self::FilteredGrantTriggeredAbility { .. }
+            | Self::DontUntapTarget { .. }
+            | Self::FilteredDontUntap { .. }
+            | Self::UntapCap { .. }
+            | Self::SpellCostModifier { .. }
+            | Self::AbilityCostModifier { .. }
+            | Self::FilteredMaxBlockers { .. }
+            | Self::AttackTax { .. }
+            | Self::MaxHandSize { .. }
+            | Self::CastAsThoughFlash { .. }
+            | Self::SpellCastLimit { .. }
+            | Self::PlayFromTopOfLibrary => false,
+        }
+    }
+
     pub fn apply(
         &self,
         object_id: ObjectId,
@@ -2240,6 +2311,27 @@ impl GameState {
     /// current computed characteristics. Returns `None` if the object
     /// isn't in the arena.
     pub fn compute_characteristics(&self, object_id: ObjectId) -> Option<Characteristics> {
+        match crate::exact::mode() {
+            crate::exact::Mode::Off => self.compute_characteristics_tag(object_id),
+            _ => {
+                if let Some(c) = crate::exact::memo_get(self, object_id) {
+                    crate::exact::count(|n| n.memo_hits += 1);
+                    return crate::exact::check("memoized characteristics", Some(c),
+                        || self.compute_characteristics_tag(object_id));
+                }
+                let noted = crate::exact::memo_begin(self, object_id);
+                let c = self.compute_characteristics_partitioned(object_id);
+                if noted { crate::exact::memo_end(self, object_id, c.as_ref()); }
+                crate::exact::check("partitioned characteristics", c,
+                    || self.compute_characteristics_tag(object_id))
+            }
+        }
+    }
+
+    /// The pipeline as it was at `a2.3-engine`: each layer filters the whole
+    /// effect list. The old path of [`Self::compute_characteristics`].
+    fn compute_characteristics_tag(&self, object_id: ObjectId) -> Option<Characteristics> {
+        crate::exact::count(|n| n.pipelines += 1);
         let obj = self.objects.get(object_id)?;
         let mut chars = obj.characteristics.clone();
 
@@ -2276,6 +2368,98 @@ impl GameState {
                 .collect();
             effects.sort_by_key(|e| e.timestamp);
             for e in effects {
+                // A printed static whose source has lost its abilities is
+                // suppressed, as in `ContinuousEffect::is_live`.
+                if let Some(tag) = e.printed {
+                    if tag.first_layer >= Layer::L6Ability
+                        && lost_abilities
+                            .get_or_insert_with(|| self.sources_without_abilities())
+                            .contains(&e.source)
+                    {
+                        continue;
+                    }
+                }
+                // Applicability observes earlier layers AND earlier timestamps
+                // in this layer; gathering only applicable effects up front
+                // would miss a keyword granted by an earlier effect.
+                let applies = match e.printed {
+                    // CR 613.6: a static whose effect spans layers applies,
+                    // in each later layer, to the objects it applied to in
+                    // its first. The later parts do not ask their filter
+                    // again, which the earlier part may have changed. A
+                    // marker part is not applied here, so it fixes no set.
+                    Some(tag) if tag.grouped && !e.kind.is_marker() => {
+                        let key = (e.source, tag.index);
+                        match group_applies.iter().find(|(k, _)| *k == key) {
+                            Some((_, applied)) => *applied,
+                            None => {
+                                let applied = e.kind.applies_to_in_layer(
+                                    object_id, e.source, &chars, self);
+                                group_applies.push((key, applied));
+                                applied
+                            }
+                        }
+                    }
+                    _ => e.kind.applies_to_in_layer(object_id, e.source, &chars, self),
+                };
+                if applies {
+                    e.kind.apply(object_id, e.source, &mut chars, self);
+                }
+            }
+        }
+
+        Some(chars)
+    }
+
+    /// The same pipeline with the effect list partitioned by layer once
+    /// (D42 Depth 0). The new path of [`Self::compute_characteristics`].
+    fn compute_characteristics_partitioned(&self, object_id: ObjectId) -> Option<Characteristics> {
+        crate::exact::count(|n| n.pipelines += 1);
+        let obj = self.objects.get(object_id)?;
+        let mut chars = obj.characteristics.clone();
+
+        // CR 702.73a — Changeling is a characteristic-defining
+        // ability: a printed Changeling keyword means "this is every
+        // creature type" in every zone, before any layer applies.
+        if chars.keywords.contains(&crate::effects::KeywordAbility::Changeling) {
+            chars.every_creature_type = true;
+        }
+
+        // Sources whose printed statics are suppressed (A1.5br), gathered
+        // the first time a printed static is about to be applied, so a
+        // board with none in force pays nothing for the question.
+        let mut lost_abilities: Option<Vec<ObjectId>> = None;
+        let mut group_applies: Vec<((ObjectId, u16), bool)> = Vec::new();
+
+        // D42 Depth 0: one pass over the effect list, bucketing each effect
+        // by its layer, in list order. `duration_is_live` reads the object
+        // table and the active player, never `chars`, so it answers the same
+        // here as inside the layer loop. It is asked only of effects in a
+        // layer the loop applies, as there.
+        let order = Layer::all_in_order();
+        let mut buckets: [Vec<&ContinuousEffect>; 11] = Default::default();
+        for e in &self.continuous_effects {
+            if e.layer == Layer::L7dPTCounters { continue; }
+            if let Some(li) = order.iter().position(|l| *l == e.layer) {
+                if e.duration_is_live(self) { buckets[li].push(e); }
+            }
+        }
+        for (li, &layer) in order.iter().enumerate() {
+            if layer == Layer::L7dPTCounters {
+                // Inline: fold the object's own +1/+1 and -1/-1
+                // counters. Each pair contributes (+1, +1) / (-1, -1)
+                // to P and T respectively.
+                let plus = obj.count_counters(CounterKind::PlusOnePlusOne) as i32;
+                let minus = obj.count_counters(CounterKind::MinusOneMinusOne) as i32;
+                let delta = plus - minus;
+                add_to_pt(&mut chars, delta, delta);
+                continue;
+            }
+            // This layer's live effects, gathered in list order by the one
+            // pass above and sorted by timestamp with the same stable sort.
+            let effects = &mut buckets[li];
+            effects.sort_by_key(|e| e.timestamp);
+            for &e in effects.iter() {
                 // A printed static whose source has lost its abilities is
                 // suppressed, as in `ContinuousEffect::is_live`.
                 if let Some(tag) = e.printed {
@@ -2361,6 +2545,11 @@ impl GameState {
     /// keywords plus anything granted by Layer 6 continuous effects.
     /// Returns an empty vector if the object doesn't exist.
     pub fn effective_keywords(&self, object_id: ObjectId) -> Vec<KeywordAbility> {
+        if let Some(k) = self.printed_keywords_if_final(object_id) {
+            return crate::exact::check("printed keywords", k, || self.compute_characteristics(object_id)
+                .map(|c| c.keywords)
+                .unwrap_or_default());
+        }
         self.compute_characteristics(object_id)
             .map(|c| c.keywords)
             .unwrap_or_default()
@@ -2368,8 +2557,29 @@ impl GameState {
 
     /// Does `object_id` have the given keyword (base or granted)?
     pub fn has_keyword(&self, object_id: ObjectId, kw: &KeywordAbility) -> bool {
+        if let Some(k) = self.printed_keywords_if_final(object_id) {
+            return crate::exact::check("printed keyword", k.contains(kw), || self.compute_characteristics(object_id)
+                .is_some_and(|c| c.keywords.contains(kw)));
+        }
         self.compute_characteristics(object_id)
             .is_some_and(|c| c.keywords.contains(kw))
+    }
+
+    /// The keyword shortcut (D42): with the new paths on and no effect in the
+    /// list that can write keywords ([`ContinuousEffectKind::may_write_keywords`]),
+    /// the pipeline starts from the printed characteristics and leaves their
+    /// keywords as they are, so the computed keywords are the printed ones
+    /// (none for an object not in the arena). `None` when that does not hold.
+    fn printed_keywords_if_final(&self, object_id: ObjectId) -> Option<Vec<KeywordAbility>> {
+        if crate::exact::mode() == crate::exact::Mode::Off
+            || self.continuous_effects.iter().any(|e| e.kind.may_write_keywords())
+        {
+            return None;
+        }
+        crate::exact::count(|n| n.keyword_shortcuts += 1);
+        Some(self.objects.get(object_id)
+            .map(|o| o.characteristics.keywords.clone())
+            .unwrap_or_default())
     }
 
     /// Is `object_id` goaded? Returns the first goading player if so
@@ -4078,5 +4288,150 @@ mod tests {
             kind: ContinuousEffectKind::Custom(grow),
         });
         assert_eq!(s.computed_power(c), Some(4));
+    }
+
+    // --- Exact speedups (D42) -------------------------------------------------
+
+    use crate::exact::{self, Mode};
+
+    #[test]
+    fn exact_partition_keeps_list_order_at_equal_timestamps() {
+        // Two set-P/T effects in one layer at one timestamp: the later in the
+        // list wins, in both modes, because each bucket is filled in list
+        // order and sorted stably.
+        let mut s = GameState::new(2, 0);
+        let c = put_creature(&mut s, 0, 2, 2);
+        s.add_continuous_effect(ContinuousEffect::set_pt(0, c, 1, 1, Duration::Permanent));
+        s.add_continuous_effect(ContinuousEffect::set_pt(0, c, 5, 5, Duration::Permanent));
+        s.add_continuous_effect(ContinuousEffect::pump(0, c, 1, 0, Duration::Permanent));
+        for e in s.continuous_effects.iter_mut() { e.timestamp = 7; }
+        let on = exact::with_mode(Mode::On, || s.compute_characteristics(c));
+        let off = exact::with_mode(Mode::Off, || s.compute_characteristics(c));
+        assert_eq!(format!("{on:?}"), format!("{off:?}"));
+        assert_eq!(on.unwrap().power, Some(PtValue::Fixed(6)));
+        // Reversed list order, the other set wins.
+        s.continuous_effects.swap(0, 1);
+        let on = exact::with_mode(Mode::On, || s.computed_power(c));
+        assert_eq!(on, Some(2));
+        assert_eq!(on, exact::with_mode(Mode::Off, || s.computed_power(c)));
+        exact::with_mode(Mode::Shadow, || s.computed_power(c));
+    }
+
+    #[test]
+    fn exact_memo_serves_its_own_state_and_misses_a_clone() {
+        let mut s = GameState::new(2, 0);
+        let c = put_creature(&mut s, 0, 2, 2);
+        s.add_continuous_effect(ContinuousEffect::pump(0, c, 1, 1, Duration::EndOfTurn));
+        exact::with_mode(Mode::On, || {
+            exact::reset_counts();
+            exact::with_memo(&s, |s| {
+                assert_eq!(s.computed_power(c), Some(3));
+                assert_eq!(s.computed_power(c), Some(3));
+                assert_eq!(exact::counts().memo_hits, 1, "the second query is served");
+                // A clone made and changed inside the memo is another state.
+                let mut copy = s.clone();
+                copy.add_continuous_effect(ContinuousEffect::pump(0, c, 4, 4, Duration::EndOfTurn));
+                assert_eq!(copy.computed_power(c), Some(7), "the clone misses the memo");
+                assert_eq!(s.computed_power(c), Some(3));
+            });
+            assert_eq!(exact::open_frames(), 0);
+            let hits = exact::counts().memo_hits;
+            assert_eq!(s.computed_power(c), Some(3));
+            assert_eq!(exact::counts().memo_hits, hits, "no memo once the closure returns");
+        });
+    }
+
+    #[test]
+    fn exact_memo_answers_nothing_for_an_object_removed_after_it_closes() {
+        // The review's witness, through the only API left: cache an object,
+        // let the memo close, remove the object; `on` agrees with `off`.
+        let mut s = GameState::new(2, 0);
+        let c = put_creature(&mut s, 0, 2, 2);
+        exact::with_mode(Mode::On, || {
+            exact::with_memo(&s, |s| assert!(s.compute_characteristics(c).is_some()));
+        });
+        s.objects.remove(c);
+        let on = exact::with_mode(Mode::On, || s.compute_characteristics(c));
+        let off = exact::with_mode(Mode::Off, || s.compute_characteristics(c));
+        assert!(on.is_none() && off.is_none());
+        assert_eq!(exact::open_frames(), 0);
+    }
+
+    #[test]
+    fn exact_memo_nests_a_scope_on_another_state() {
+        let mut s = GameState::new(2, 0);
+        let c = put_creature(&mut s, 0, 2, 2);
+        let mut copy = s.clone();
+        copy.add_continuous_effect(ContinuousEffect::pump(0, c, 1, 1, Duration::EndOfTurn));
+        exact::with_mode(Mode::On, || {
+            exact::with_memo(&s, |s| {
+                assert_eq!(s.computed_power(c), Some(2));
+                exact::with_memo(&copy, |copy| {
+                    assert_eq!(exact::open_frames(), 2);
+                    assert_eq!(copy.computed_power(c), Some(3));
+                    assert_eq!(copy.computed_power(c), Some(3));
+                    assert_eq!(s.computed_power(c), Some(2));
+                });
+                assert_eq!(exact::open_frames(), 1);
+                assert_eq!(s.computed_power(c), Some(2));
+            });
+            assert_eq!(exact::open_frames(), 0);
+        });
+    }
+
+    #[test]
+    fn exact_memo_is_gone_after_a_caught_panic() {
+        let mut s = GameState::new(2, 0);
+        let c = put_creature(&mut s, 0, 2, 2);
+        exact::with_mode(Mode::On, || {
+            let caught = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                exact::with_memo(&s, |s| {
+                    assert_eq!(s.computed_power(c), Some(2));
+                    panic!("contained");
+                })
+            }));
+            assert!(caught.is_err());
+            assert_eq!(exact::open_frames(), 0, "the unwinding drop closed the frame");
+        });
+    }
+
+    #[test]
+    fn exact_keyword_shortcut_falls_back_when_keywords_can_change() {
+        use crate::effects::KeywordAbility::{Changeling, Flying, Trample};
+        fn give_flying(_: ObjectId, chars: &mut Characteristics, _: &GameState) {
+            chars.keywords.push(Flying);
+        }
+        let mut s = GameState::new(2, 0);
+        let c = put_creature(&mut s, 0, 2, 2);
+        s.objects.get_mut(c).unwrap().characteristics.keywords = vec![Changeling, Trample];
+        let both = |s: &GameState| -> (Vec<KeywordAbility>, u64) {
+            exact::reset_counts();
+            let on = exact::with_mode(Mode::On, || s.effective_keywords(c));
+            let shortcuts = exact::counts().keyword_shortcuts;
+            let off = exact::with_mode(Mode::Off, || s.effective_keywords(c));
+            assert_eq!(on, off);
+            assert_eq!(on.contains(&Flying), exact::with_mode(Mode::On, || s.has_keyword(c, &Flying)));
+            (on, shortcuts)
+        };
+        // No effect can write keywords: printed, by the shortcut, Changeling included.
+        let (k, n) = both(&s);
+        assert_eq!((k, n), (vec![Changeling, Trample], 1));
+        // A layer-1 `Custom` can add one: the shortcut steps aside.
+        s.add_continuous_effect(ContinuousEffect {
+            source: 0, layer: Layer::L1Copy, timestamp: 0, duration: Duration::Permanent,
+            dependency: None, printed: None, kind: ContinuousEffectKind::Custom(give_flying),
+        });
+        let (k, n) = both(&s);
+        assert_eq!((k.contains(&Flying), n), (true, 0));
+        // A layer-6 grant, on its own.
+        s.continuous_effects.clear();
+        s.add_continuous_effect(ContinuousEffect::grant_keyword(0, c, Flying, Duration::Permanent));
+        let (k, n) = both(&s);
+        assert_eq!((k.contains(&Flying), n), (true, 0));
+        // A pump writes no keyword: the shortcut applies again.
+        s.continuous_effects.clear();
+        s.add_continuous_effect(ContinuousEffect::pump(0, c, 1, 1, Duration::Permanent));
+        let (_, n) = both(&s);
+        assert_eq!(n, 1);
     }
 }

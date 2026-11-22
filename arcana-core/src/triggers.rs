@@ -1217,6 +1217,41 @@ impl GameState {
         out
     }
 
+    /// The second half of [`Self::take_matching_delayed_triggers`], for a
+    /// match already made on this state: build the pending triggers of
+    /// `indices` (as [`Self::match_delayed_triggers`] returned them for
+    /// `event`), APNAP-sort them, and remove the one-shots among them. The
+    /// segmented collection (A1.5bx) matches inside a read-only segment and
+    /// consumes here, so each delayed trigger's predicates run once, as in
+    /// the tag.
+    pub fn take_matched_delayed_triggers(
+        &mut self,
+        event: &GameEvent,
+        indices: Vec<usize>,
+    ) -> Vec<PendingTrigger> {
+        let mut out: Vec<PendingTrigger> = indices.iter().map(|&i| {
+            let t = &self.delayed_triggers[i];
+            PendingTrigger {
+                source: t.source,
+                trigger_id: 0,
+                controller: t.controller,
+                trigger_event: event.clone(),
+                targets: crate::targets::TargetSelection::new(),
+                effect_override: Some(t.effect),
+                affected: t.affected,
+            }
+        }).collect();
+        sort_by_apnap(&mut out, self.active_player(), self.num_players());
+        let mut to_remove: Vec<usize> = indices.into_iter()
+            .filter(|&i| self.delayed_triggers[i].fire_once)
+            .collect();
+        to_remove.sort_unstable();
+        for i in to_remove.into_iter().rev() {
+            self.delayed_triggers.remove(i);
+        }
+        out
+    }
+
     // --- Frequency bookkeeping -----------------------------------------
 
     /// Has (`source`, `trigger_id`) still got fires left under

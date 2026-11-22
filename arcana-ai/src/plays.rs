@@ -29,7 +29,7 @@
 use arcana_core::actions::Action;
 use arcana_core::engine::{step, EngineYield};
 use arcana_core::legal_actions::{
-    activatable_sources, auto_tap_activate_sequence, auto_tap_for, auto_tap_sequence,
+    activatable_sources, auto_tap_activate_sequence, auto_tap_for, auto_tap_for_keys, auto_tap_sequence,
     is_mana_activation, legal_actions, pending_choice_asks_mana, playable_cards,
     potential_actions,
 };
@@ -122,6 +122,20 @@ pub struct PlaySet {
 pub fn plays(
     state: &GameState, registry: &CardRegistry, decider: PlayerId, legal: &[Action],
 ) -> PlaySet {
+    match arcana_core::exact::mode() {
+        arcana_core::exact::Mode::Off => plays_tag(state, registry, decider, legal),
+        _ => {
+            let new = plays_one_walk(state, registry, decider, legal);
+            arcana_core::exact::check("plays", new, || plays_tag(state, registry, decider, legal))
+        }
+    }
+}
+
+/// [`plays`] as it was at `a2.3-engine`: one walk for each group, then one
+/// for each variant the group's taps do not cover.
+fn plays_tag(
+    state: &GameState, registry: &CardRegistry, decider: PlayerId, legal: &[Action],
+) -> PlaySet {
     let now: Vec<Action> = legal.iter()
         .filter(|a| is_play_kind(state, registry, a))
         .map(variant_key)
@@ -198,6 +212,110 @@ pub fn plays(
         }
     }
     out
+}
+
+/// [`plays`] with each group's taps planned in one walk (D42).
+fn plays_one_walk(
+    state: &GameState, registry: &CardRegistry, decider: PlayerId, legal: &[Action],
+) -> PlaySet {
+    let now: Vec<Action> = legal.iter()
+        .filter(|a| is_play_kind(state, registry, a))
+        .map(variant_key)
+        .collect();
+    let mut variants: Vec<Action> = Vec::new();
+    let add = |variants: &mut Vec<Action>, a: &Action| {
+        if !is_play_kind(state, registry, a) { return; }
+        let k = variant_key(a);
+        if !now.contains(&k) && !variants.contains(&k) { variants.push(k); }
+    };
+    for a in potential_actions(state, decider, registry) {
+        add(&mut variants, &a);
+    }
+    if has_flexible_source(state, registry, legal) {
+        let covered = |variants: &[Action], id: ObjectId| {
+            legal.iter().chain(variants.iter()).any(|a| refers_to(a, id))
+        };
+        let mut hand = playable_cards(state, decider, registry);
+        hand.sort_unstable();
+        let mut sources: Vec<ObjectId> =
+            activatable_sources(state, decider, registry).into_iter().collect();
+        sources.sort_unstable();
+        let found: Vec<(ObjectId, bool)> = hand.into_iter().map(|id| (id, false))
+            .chain(sources.into_iter().map(|id| (id, true)))
+            .collect();
+        for (id, ability) in found {
+            if covered(&variants, id) { continue; }
+            let seq = if ability {
+                auto_tap_activate_sequence(state, registry, decider, id)
+            } else {
+                auto_tap_sequence(state, registry, decider, id)
+            };
+            let Some(mut taps) = seq else { continue };
+            if taps.last().is_some_and(|a| refers_to(a, id)) { taps.pop(); }
+            let Some((_, after)) = replay(state, registry, decider, &taps) else { continue };
+            for a in after.iter().filter(|a| refers_to(a, id)) {
+                add(&mut variants, a);
+            }
+        }
+    }
+
+    // Plan the taps once for each object, ability and X, and give every
+    // variant legal after them those taps; plan the rest one by one. All of
+    // a group's plans come from one walk (D42), each as `plan_taps` would
+    // give it, and equal tap sequences share one replay.
+    let mut groups: Vec<(VariantGroup, Vec<Action>)> = Vec::new();
+    for v in variants {
+        let g = group_of(&v);
+        match groups.iter_mut().find(|(k, _)| *k == g) {
+            Some((_, vs)) => vs.push(v),
+            None => groups.push((g, vec![v])),
+        }
+    }
+    let mut out = PlaySet::default();
+    for (g, keys) in groups {
+        let cost = match g.object {
+            VariantObject::Card(id) =>
+                state.objects.get(id).and_then(|o| o.characteristics.mana_cost.clone()),
+            VariantObject::Ability(..) => None,
+        };
+        let (any, each) = auto_tap_for_keys(state, registry, decider, cost.as_ref(), variant_key, &keys);
+        let mut replays: std::collections::HashMap<Vec<Action>, Option<Vec<Action>>> =
+            std::collections::HashMap::new();
+        let shared = planned_from(state, registry, decider, any, |a| keys.contains(&variant_key(a)), &mut replays);
+        for (key, walked) in keys.iter().zip(each) {
+            let from_shared = shared.as_ref().and_then(|(taps, after)| {
+                after.iter().find(|a| variant_key(a) == *key).map(|a| (taps.clone(), a.clone()))
+            });
+            let planned = match from_shared {
+                Some(p) => Some(p),
+                None => planned_from(state, registry, decider, walked, |a| variant_key(a) == *key, &mut replays)
+                    .and_then(|(taps, after)| after.into_iter()
+                        .find(|a| variant_key(a) == *key).map(|a| (taps, a))),
+            };
+            match planned {
+                Some((mut taps, play)) => { taps.push(play); out.plays.push(taps); }
+                None => out.unplanned.push(key.clone()),
+            }
+        }
+    }
+    out
+}
+
+/// What [`plan_taps`] makes of a walk's result: without the play it may end
+/// in, the taps and the legal list after them, replayed once per distinct
+/// tap sequence.
+fn planned_from(
+    state: &GameState, registry: &CardRegistry, decider: PlayerId,
+    walked: Option<Vec<Action>>, is_play: impl Fn(&Action) -> bool,
+    replays: &mut std::collections::HashMap<Vec<Action>, Option<Vec<Action>>>,
+) -> Option<(Vec<Action>, Vec<Action>)> {
+    let mut taps = walked?;
+    if taps.last().is_some_and(&is_play) { taps.pop(); }
+    if taps.is_empty() { return None; }
+    let after = replays.entry(taps.clone())
+        .or_insert_with(|| replay(state, registry, decider, &taps).map(|(_, after)| after))
+        .clone()?;
+    Some((taps, after))
 }
 
 /// [`auto_tap_for`] for the actions `is_play` matches, without the play it

@@ -94,6 +94,12 @@ fn cast_timing_ok(instant_speed: bool, sorcery_speed_ok: bool, sorcery_only: boo
 }
 
 pub fn legal_actions(state: &GameState, registry: &CardRegistry) -> Vec<Action> {
+    // D42 Depth 1: enumeration takes `&GameState`, so characteristics
+    // computed during it can be kept until it returns.
+    crate::exact::with_memo(state, |state| legal_actions_in_memo(state, registry))
+}
+
+fn legal_actions_in_memo(state: &GameState, registry: &CardRegistry) -> Vec<Action> {
     if state.is_game_over() {
         return Vec::new();
     }
@@ -3726,6 +3732,7 @@ pub fn auto_tap_for(
     state: &GameState, registry: &CardRegistry, player: PlayerId,
     cost: Option<&crate::mana::ManaCost>, is_play: impl Fn(&Action) -> bool,
 ) -> Option<Vec<Action>> {
+    crate::exact::count(|c| c.planner_walks += 1);
     let mut sim = state.clone();
     sim.priority.give_to(player);
     let mut seq: Vec<Action> = Vec::new();
@@ -3751,6 +3758,63 @@ pub fn auto_tap_for(
         sim = next;
     }
     None
+}
+
+/// [`auto_tap_for`] for a group of variants in one walk (D42's planner
+/// change). With `any(a)` = `keys.contains(&key_of(a))` and `each_k(a)` =
+/// `key_of(a) == keys[k]`, returns what `auto_tap_for` returns for `any`,
+/// and for each `each_k`.
+///
+/// Exact because the walk never consults a predicate to choose a tap: each
+/// iteration's pick is [`choose_mana_source`] on the walk's state and the
+/// cost alone, so every predicate's walk is a prefix of one tap sequence,
+/// stopping at the first iteration whose legal list holds a match. One walk
+/// records each predicate's stop and goes on until every one has stopped, no
+/// mana ability is left, or the same guard runs out. `key_of` runs once per
+/// legal action per iteration.
+pub fn auto_tap_for_keys<K: PartialEq>(
+    state: &GameState, registry: &CardRegistry, player: PlayerId,
+    cost: Option<&crate::mana::ManaCost>, key_of: impl Fn(&Action) -> K, keys: &[K],
+) -> (Option<Vec<Action>>, Vec<Option<Vec<Action>>>) {
+    crate::exact::count(|c| c.planner_walks += 1);
+    // `None` while a predicate has not stopped; `Some(result)` once it has.
+    let mut any: Option<Option<Vec<Action>>> = None;
+    let mut each: Vec<Option<Option<Vec<Action>>>> = (0..keys.len()).map(|_| None).collect();
+    let mut sim = state.clone();
+    sim.priority.give_to(player);
+    let mut seq: Vec<Action> = Vec::new();
+    let guard = sim.objects.objects_in_zone(Zone::Battlefield).count() + 4;
+    // The taps so far plus the one match, when it is the only one.
+    let stop = |seq: &[Action], matched: &[&Action]| -> Option<Vec<Action>> {
+        let mut taps = seq.to_vec();
+        if matched.len() == 1 { taps.push(matched[0].clone()); }
+        Some(taps)
+    };
+
+    for _ in 0..guard {
+        let legal = legal_actions(&sim, registry);
+        let legal_keys: Vec<K> = legal.iter().map(&key_of).collect();
+        if any.is_none() {
+            let matched: Vec<&Action> = legal.iter().zip(&legal_keys)
+                .filter(|(_, k)| keys.contains(k)).map(|(a, _)| a).collect();
+            if !matched.is_empty() { any = Some(stop(&seq, &matched)); }
+        }
+        for (key, slot) in keys.iter().zip(each.iter_mut()) {
+            if slot.is_some() { continue; }
+            let matched: Vec<&Action> = legal.iter().zip(&legal_keys)
+                .filter(|(_, k)| *k == key).map(|(a, _)| a).collect();
+            if !matched.is_empty() { *slot = Some(stop(&seq, &matched)); }
+        }
+        if any.is_some() && each.iter().all(Option::is_some) { break; }
+        let candidates: Vec<Action> = legal.into_iter()
+            .filter(|a| is_mana_activation(&sim, a, registry)).collect();
+        if candidates.is_empty() { break; }
+        let pick = choose_mana_source(&sim, player, &candidates, cost, registry);
+        seq.push(pick.clone());
+        let (next, _yld) = crate::engine::step(sim, pick, registry);
+        sim = next;
+    }
+    (any.flatten(), each.into_iter().map(Option::flatten).collect())
 }
 
 /// Look up an activated ability by flat index — registry abilities
