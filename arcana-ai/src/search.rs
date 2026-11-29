@@ -1458,6 +1458,10 @@ pub fn round_robin(
     }
 }
 
+/// A2.3's teacher corpus: `vmc-material` games labeled by PIMC (test-only).
+#[cfg(test)]
+mod teacher_corpus;
+
 #[cfg(test)]
 mod tests {
     use super::*;
