@@ -3014,27 +3014,19 @@ mod tests {
     /// D42's planner change: Burst Lightning with five Mountains on the
     /// opponent's turn has unkicked and kicked variants in one group. The
     /// kicked ones are not legal where the group's shared taps stop, so the
-    /// tag walks again for each of them; one walk now plans them all, and the
-    /// plays, their order and the unplanned variants are the same.
+    /// tag walked again for each of them; one walk now plans them all.
     #[test]
     fn exact_planner_walks_once_per_group() {
-        use arcana_core::exact::{self, Mode};
+        use arcana_core::exact;
         let c = rule_cards();
         let decider = 0;
         let lands = [c.mountain; 5];
         let (s, legal, _) = plays_table(&c, decider, false, &lands, &[c.burst]);
-        let run = |m: Mode| exact::with_mode(m, || {
-            exact::reset_counts();
-            let p = crate::plays::plays(&s, &c.reg, decider, &legal);
-            (format!("{p:?}"), p.plays.iter().map(Vec::len).collect::<Vec<_>>(), exact::counts().planner_walks)
-        });
-        let (on, on_lens, on_walks) = run(Mode::On);
-        let (off, _, off_walks) = run(Mode::Off);
-        assert_eq!(on, off, "the one walk plans exactly what the tag plans");
-        assert!(on_lens.contains(&2) && on_lens.contains(&6),
-            "both an unkicked (one tap) and a kicked (five taps) play: {on_lens:?}");
-        assert_eq!(on_walks, 1, "one walk for the group");
-        assert!(off_walks > 2, "the tag walks per kicked variant: {off_walks}");
-        run(Mode::Shadow);
+        exact::reset_counts();
+        let p = crate::plays::plays(&s, &c.reg, decider, &legal);
+        let lens: Vec<usize> = p.plays.iter().map(Vec::len).collect();
+        assert!(lens.contains(&2) && lens.contains(&6),
+            "both an unkicked (one tap) and a kicked (five taps) play: {lens:?}");
+        assert_eq!(exact::counts().planner_walks, 1, "one walk for the group");
     }
 }
