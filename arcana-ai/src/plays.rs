@@ -122,6 +122,8 @@ pub struct PlaySet {
 pub fn plays(
     state: &GameState, registry: &CardRegistry, decider: PlayerId, legal: &[Action],
 ) -> PlaySet {
+    let _diag_plays = arcana_core::diag::plays();
+    let _diag_scope = arcana_core::diag::scope(arcana_core::diag::Scope::Plays);
     match arcana_core::exact::mode() {
         arcana_core::exact::Mode::Off => plays_tag(state, registry, decider, legal),
         _ => {

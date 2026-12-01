@@ -748,6 +748,7 @@ fn rollout_pays_now(state: &GameState, registry: &CardRegistry) -> bool {
 /// IS-MCTS simulations.
 fn play_out(mut state: GameState, mut yld: EngineYield, registry: &CardRegistry,
             step_cap: u32, rng: &mut ChaCha8Rng) -> GameState {
+    let _diag = arcana_core::diag::rollout();
     let mut steps = 0u32;
     loop {
         match yld {
@@ -757,6 +758,7 @@ fn play_out(mut state: GameState, mut yld: EngineYield, registry: &CardRegistry,
                 let i = heuristic_pick(&state, registry, player, &legal_actions, rng);
                 let (s, y) = step(state, legal_actions[i].clone(), registry);
                 state = s; yld = y; steps += 1;
+                arcana_core::diag::rollout_step(&state);
             }
         }
     }
@@ -1457,6 +1459,10 @@ pub fn round_robin(
         wins, draws, totals,
     }
 }
+
+/// D42 step 4's decision-identity harness (test-only).
+#[cfg(test)]
+mod decision_trace;
 
 #[cfg(test)]
 mod tests {

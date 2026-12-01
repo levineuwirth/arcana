@@ -2965,6 +2965,7 @@ fn collect_pending_triggers_tag(
     event_start: usize,
     events: &[crate::events::GameEvent],
 ) -> Vec<crate::triggers::PendingTrigger> {
+    let _diag = crate::diag::scope(crate::diag::Scope::Triggers);
     let mut pending: Vec<crate::triggers::PendingTrigger> = Vec::new();
 
     // 1. Registered triggers from permanents currently in a zone that

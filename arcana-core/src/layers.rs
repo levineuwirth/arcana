@@ -2333,6 +2333,7 @@ impl GameState {
     fn compute_characteristics_tag(&self, object_id: ObjectId) -> Option<Characteristics> {
         crate::exact::count(|n| n.pipelines += 1);
         let obj = self.objects.get(object_id)?;
+        crate::diag::char_call(self.continuous_effects.len());
         let mut chars = obj.characteristics.clone();
 
         // CR 702.73a — Changeling is a characteristic-defining

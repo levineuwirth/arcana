@@ -68,6 +68,7 @@ use crate::zones::Zone;
 /// Returns the number of loop iterations that applied at least one
 /// SBA (`0` means nothing changed).
 pub fn apply_state_based_actions(state: &mut GameState) -> u32 {
+    let _diag = crate::diag::scope(crate::diag::Scope::Sba);
     let mut iterations = 0;
     loop {
         let mut fired = false;

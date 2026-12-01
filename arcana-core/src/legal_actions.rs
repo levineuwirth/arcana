@@ -94,9 +94,12 @@ fn cast_timing_ok(instant_speed: bool, sorcery_speed_ok: bool, sorcery_only: boo
 }
 
 pub fn legal_actions(state: &GameState, registry: &CardRegistry) -> Vec<Action> {
+    let _diag = crate::diag::scope(crate::diag::Scope::Legal);
     // D42 Depth 1: enumeration takes `&GameState`, so characteristics
     // computed during it can be kept until it returns.
-    crate::exact::with_memo(state, |state| legal_actions_in_memo(state, registry))
+    let legal = crate::exact::with_memo(state, |state| legal_actions_in_memo(state, registry));
+    crate::diag::legal_call(legal.len());
+    legal
 }
 
 fn legal_actions_in_memo(state: &GameState, registry: &CardRegistry) -> Vec<Action> {
