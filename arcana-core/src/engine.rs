@@ -13537,24 +13537,34 @@ mod tests {
         // the tag recomputed every creature's keywords per entry (at least
         // 20 * 20 pipelines), the segmented collection does so once per
         // segment. Reverting the hoist or the memo fails the count.
-        use crate::effects::KeywordAbility::Evolve;
+        use crate::effects::KeywordAbility::{Evolve, Flying};
         let mut registry = crate::registry::CardRegistry::new();
         let ev = register_kw_pt(&mut registry, vec![Evolve], 9, 9);
         let plain = register_kw_pt(&mut registry, vec![], 1, 1);
-        let mut state = GameState::new(2, 0);
-        deploy(&mut state, &registry, ev);
-        // A keyword grant elsewhere disables the keyword shortcut, so every
-        // keyword query runs the pipeline unless the memo serves it.
-        let grantee = deploy(&mut state, &registry, plain);
-        state.add_continuous_effect(crate::layers::ContinuousEffect::grant_keyword(
-            grantee, grantee, crate::effects::KeywordAbility::Flying,
-            crate::layers::Duration::EndOfTurn));
-        let entrants: Vec<ObjectId> = (0..20).map(|_| deploy(&mut state, &registry, plain)).collect();
-        let batch: Vec<GameEvent> = entrants.iter().map(|&id| etb_event(id)).collect();
-        let (_, on) = collect_counted(&state, &registry, &batch);
-        assert!(on.pipelines <= 2 * 22 + 40, "one pipeline per object per segment, plus each entrant: {on:?}");
-        assert!(on.memo_hits > 0, "{on:?}");
-        assert_eq!(on.source_visits, 0, "no creature here has a trigger, so none is visited: {on:?}");
+        let board = |effect: &dyn Fn(ObjectId) -> crate::layers::ContinuousEffect| {
+            let mut state = GameState::new(2, 0);
+            deploy(&mut state, &registry, ev);
+            let other = deploy(&mut state, &registry, plain);
+            state.add_continuous_effect(effect(other));
+            let entrants: Vec<ObjectId> = (0..20).map(|_| deploy(&mut state, &registry, plain)).collect();
+            let batch: Vec<GameEvent> = entrants.iter().map(|&id| etb_event(id)).collect();
+            collect_counted(&state, &registry, &batch).1
+        };
+        // An effect that can reach any creature (a keyword anthem for the
+        // other player) disables both the keyword shortcut and the printed
+        // view, so every query runs the pipeline unless the memo serves it.
+        let any = board(&|src| crate::layers::ContinuousEffect::keyword_anthem(
+            src, 1, Flying, crate::layers::Duration::EndOfTurn));
+        assert!(any.pipelines <= 2 * 22 + 40, "one pipeline per object per segment, plus each entrant: {any:?}");
+        assert!(any.memo_hits > 0, "{any:?}");
+        assert_eq!(any.printed_views, 0, "{any:?}");
+        assert_eq!(any.source_visits, 0, "no creature here has a trigger, so none is visited: {any:?}");
+        // A grant to one creature: the others read in place, and only that
+        // one runs the pipeline.
+        let one = board(&|src| crate::layers::ContinuousEffect::grant_keyword(
+            src, src, Flying, crate::layers::Duration::EndOfTurn));
+        assert!(one.pipelines <= 2, "only the grantee runs the pipeline: {one:?}");
+        assert!(one.printed_views > 20, "{one:?}");
     }
 
     /// A1.5bx's size series (D45): the Liliana, the Last Hope emblem's step

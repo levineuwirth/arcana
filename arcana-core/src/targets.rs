@@ -1008,9 +1008,7 @@ impl ObjectFilter {
         // characteristics otherwise. ---
         if self.colors.is_some() || self.not_colors.is_some() {
             let colors = if base_only { None } else {
-                state.objects.get(obj.id)
-                    .and_then(|_| state.compute_characteristics(obj.id))
-                    .map(|c| c.colors)
+                state.characteristics_view(obj.id).map(|c| c.colors)
             }.unwrap_or(chars.colors);
             // All colors in the filter must be in the object.
             if let Some(required) = self.colors {
@@ -1047,8 +1045,7 @@ impl ObjectFilter {
             || self.not_subtypes.is_some()
         {
             let computed = if base_only { None } else {
-                state.objects.get(obj.id)
-                    .and_then(|_| state.compute_characteristics(obj.id))
+                state.characteristics_view(obj.id)
             };
             // CR 702.73a — "is every creature type": the flagged
             // object satisfies any positive subtype requirement and
@@ -1066,8 +1063,7 @@ impl ObjectFilter {
             let every = !asks_land_type && computed.as_ref()
                 .map(|c| c.every_creature_type)
                 .unwrap_or(chars.every_creature_type);
-            let computed_subs = computed.map(|c| c.subtypes);
-            let subtypes = computed_subs.as_ref()
+            let subtypes = computed.as_ref().map(|c| &c.subtypes)
                 .unwrap_or(&chars.subtypes);
             // All required subtypes must be present.
             if let Some(subs) = &self.subtypes {

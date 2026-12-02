@@ -1749,6 +1749,82 @@ impl ContinuousEffectKind {
         self.applies_to_in_layer(object_id, source, &obj.characteristics, state)
     }
 
+    /// Which objects [`Self::applies_to_in_layer`] can answer `true` for,
+    /// whatever the in-flight characteristics: none (the markers), only one
+    /// known object (a target, the source itself, or what the source is
+    /// attached to), or any. Exhaustive, so a new kind must be classed here;
+    /// `Any` is always a safe answer.
+    pub(crate) fn reach(&self, source: ObjectId, state: &GameState) -> Reach {
+        match self {
+            Self::ConditionalSelf { .. }
+            | Self::SetBasePtFromCda { .. }
+            | Self::SetBasePtFromMatch { .. }
+            | Self::SetBasePtFromMatchAsym { .. } => Reach::Only(source),
+            Self::PumpTarget { target, .. }
+            | Self::SetPt { target, .. }
+            | Self::GrantKeywordTarget { target, .. }
+            | Self::Goaded { target, .. }
+            | Self::CantAttack { target }
+            | Self::MustAttack { target }
+            | Self::CantBeBlocked { target }
+            | Self::CantBlock { target }
+            | Self::LoseAllAbilities { target }
+            | Self::AddType { target, .. }
+            | Self::RemoveKeywordTarget { target, .. }
+            | Self::AddSubtypesTarget { target, .. }
+            | Self::AddSupertypesTarget { target, .. }
+            | Self::SetColor { target, .. } => Reach::Only(*target),
+            Self::AttachedCreatureGetsPt { .. }
+            | Self::AttachedCreatureGainsKeyword { .. }
+            | Self::AttachedCreatureGetsPtDynamic { .. }
+            | Self::AttachedCreatureGetsPtPerMatch { .. }
+            | Self::AttachedCreatureAddSubtypes { .. }
+            | Self::AttachedCreatureAddColors { .. }
+            | Self::AttachedCreatureAddTypes { .. }
+            | Self::AttachedCreatureEveryCreatureType
+            | Self::AttachedCreatureSetsPt { .. }
+            | Self::AttachedCreatureLosesKeyword { .. } => {
+                match state.objects.get(source).and_then(|src| src.attached_to) {
+                    Some(host) => Reach::Only(host),
+                    None => Reach::None,
+                }
+            }
+            Self::AnthemForController { .. }
+            | Self::GrantKeywordToController { .. }
+            | Self::FilteredPump { .. }
+            | Self::FilteredPumpDynamic { .. }
+            | Self::FilteredPumpPerMatch { .. }
+            | Self::FilteredRemoveKeyword { .. }
+            | Self::FilteredLoseAllAbilities { .. }
+            | Self::FilteredSetBasePt { .. }
+            | Self::FilteredAddType { .. }
+            | Self::FilteredGrantKeyword { .. }
+            | Self::Custom(_) => Reach::Any,
+            Self::FilteredCantAttack { .. }
+            | Self::FilteredMustAttack { .. }
+            | Self::FilteredCantBlock { .. }
+            | Self::AttachedCreatureCantAttack
+            | Self::AttachedCreatureCantBlock
+            | Self::AttachedCreatureDontUntap
+            | Self::AttachedCreatureCantBeBlocked
+            | Self::AttachedCreatureGrantsActivated { .. }
+            | Self::FilteredGrantsActivated { .. }
+            | Self::AttachedCreatureGrantsTriggered { .. }
+            | Self::FilteredGrantTriggeredAbility { .. }
+            | Self::DontUntapTarget { .. }
+            | Self::FilteredDontUntap { .. }
+            | Self::UntapCap { .. }
+            | Self::FilteredMaxBlockers { .. }
+            | Self::SpellCostModifier { .. }
+            | Self::AbilityCostModifier { .. }
+            | Self::AttackTax { .. }
+            | Self::MaxHandSize { .. }
+            | Self::CastAsThoughFlash { .. }
+            | Self::SpellCastLimit { .. }
+            | Self::PlayFromTopOfLibrary => Reach::None,
+        }
+    }
+
     fn applies_to_in_layer(
         &self, object_id: ObjectId, source: ObjectId,
         chars: &Characteristics, state: &GameState,
@@ -2097,6 +2173,14 @@ impl ContinuousEffectKind {
 
 /// Add a P/T delta to fixed-value characteristics. Leaves
 /// `PtValue::Star`/`StarPlus` alone (those are CDA territory, Layer 7a).
+/// The objects an effect kind can apply to: see [`ContinuousEffectKind::reach`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Reach {
+    None,
+    Only(ObjectId),
+    Any,
+}
+
 fn add_to_pt(chars: &mut Characteristics, p: i32, t: i32) {
     if p != 0 {
         if let Some(PtValue::Fixed(n)) = chars.power.as_mut() { *n += p; }
@@ -2303,8 +2387,45 @@ impl GameState {
         {
             return obj.is_creature();
         }
-        self.compute_characteristics(object_id)
+        self.characteristics_view(object_id)
             .is_some_and(|c| c.types.is_creature())
+    }
+
+    /// Would the layer pipeline return `object_id`'s printed characteristics
+    /// unchanged? It does when nothing it applies can touch them: no live
+    /// effect outside layer 7d whose [`ContinuousEffectKind::reach`] can
+    /// include the object, no net +1/+1 or -1/-1 counters (layer 7d folds
+    /// their difference, and adds nothing when it is zero), and no printed
+    /// Changeling still to set the every-creature-type flag (CR 702.73a).
+    fn printed_is_final(&self, object_id: ObjectId, obj: &crate::objects::GameObject) -> bool {
+        let chars = &obj.characteristics;
+        if !chars.every_creature_type
+            && chars.keywords.contains(&KeywordAbility::Changeling) { return false; }
+        if obj.count_counters(CounterKind::PlusOnePlusOne)
+            != obj.count_counters(CounterKind::MinusOneMinusOne) { return false; }
+        self.continuous_effects.iter().all(|e| {
+            e.layer == Layer::L7dPTCounters
+                || match e.kind.reach(e.source, self) {
+                    Reach::None => true,
+                    Reach::Only(id) if id != object_id => true,
+                    _ => !e.duration_is_live(self),
+                }
+        })
+    }
+
+    /// `object_id`'s computed characteristics, borrowed from the object when
+    /// the pipeline would leave its printed ones unchanged
+    /// ([`Self::printed_is_final`]), computed as
+    /// [`Self::compute_characteristics`] does otherwise. For callers that
+    /// read a field or two, so a board of plain permanents is not cloned
+    /// whole for each question. `None` if the object isn't in the arena.
+    pub fn characteristics_view(&self, object_id: ObjectId) -> Option<std::borrow::Cow<'_, Characteristics>> {
+        let obj = self.objects.get(object_id)?;
+        if self.printed_is_final(object_id, obj) {
+            crate::exact::count(|n| n.printed_views += 1);
+            return Some(std::borrow::Cow::Borrowed(&obj.characteristics));
+        }
+        self.compute_characteristics(object_id).map(std::borrow::Cow::Owned)
     }
 
     /// Run the CR 613 layer pipeline for `object_id` and return its
@@ -2422,7 +2543,7 @@ impl GameState {
     /// power (not a creature), doesn't exist, or its base P is a
     /// still-unresolved CDA (`PtValue::Star`).
     pub fn computed_power(&self, object_id: ObjectId) -> Option<i32> {
-        let chars = self.compute_characteristics(object_id)?;
+        let chars = self.characteristics_view(object_id)?;
         match chars.power? {
             PtValue::Fixed(n) => Some(n),
             // Star / StarPlus require the CDA to have been resolved
@@ -2434,7 +2555,7 @@ impl GameState {
 
     /// Effective toughness for `object_id`. See [`Self::computed_power`].
     pub fn computed_toughness(&self, object_id: ObjectId) -> Option<i32> {
-        let chars = self.compute_characteristics(object_id)?;
+        let chars = self.characteristics_view(object_id)?;
         match chars.toughness? {
             PtValue::Fixed(n) => Some(n),
             _ => None,
@@ -2458,11 +2579,13 @@ impl GameState {
     /// Returns an empty vector if the object doesn't exist.
     pub fn effective_keywords(&self, object_id: ObjectId) -> Vec<KeywordAbility> {
         if let Some(k) = self.printed_keywords_if_final(object_id) {
-            return k;
+            return k.to_vec();
         }
-        self.compute_characteristics(object_id)
-            .map(|c| c.keywords)
-            .unwrap_or_default()
+        match self.characteristics_view(object_id) {
+            Some(std::borrow::Cow::Borrowed(c)) => c.keywords.clone(),
+            Some(std::borrow::Cow::Owned(c)) => c.keywords,
+            None => Vec::new(),
+        }
     }
 
     /// Does `object_id` have the given keyword (base or granted)?
@@ -2470,7 +2593,7 @@ impl GameState {
         if let Some(k) = self.printed_keywords_if_final(object_id) {
             return k.contains(kw);
         }
-        self.compute_characteristics(object_id)
+        self.characteristics_view(object_id)
             .is_some_and(|c| c.keywords.contains(kw))
     }
 
@@ -2479,14 +2602,14 @@ impl GameState {
     /// the pipeline starts from the printed characteristics and leaves their
     /// keywords as they are, so the computed keywords are the printed ones
     /// (none for an object not in the arena). `None` when that does not hold.
-    fn printed_keywords_if_final(&self, object_id: ObjectId) -> Option<Vec<KeywordAbility>> {
+    fn printed_keywords_if_final(&self, object_id: ObjectId) -> Option<&[KeywordAbility]> {
         if self.continuous_effects.iter().any(|e| e.kind.may_write_keywords()) {
             return None;
         }
         crate::exact::count(|n| n.keyword_shortcuts += 1);
         Some(self.objects.get(object_id)
-            .map(|o| o.characteristics.keywords.clone())
-            .unwrap_or_default())
+            .map(|o| o.characteristics.keywords.as_slice())
+            .unwrap_or(&[]))
     }
 
     /// Is `object_id` goaded? Returns the first goading player if so
@@ -4200,6 +4323,64 @@ mod tests {
     // --- Exact speedups (D42) -------------------------------------------------
 
     use crate::exact;
+
+    #[test]
+    fn printed_view_borrows_exactly_when_the_pipeline_is_a_no_op() {
+        use crate::effects::KeywordAbility::Changeling;
+        use crate::types::CounterKind::{MinusOneMinusOne, PlusOnePlusOne};
+        let mut s = GameState::new(2, 0);
+        let plain = put_creature(&mut s, 0, 2, 2);
+        let pumped = put_creature(&mut s, 0, 2, 2);
+        let enchanted = put_creature(&mut s, 1, 3, 3);
+        let even = put_creature(&mut s, 0, 1, 1);
+        let countered = put_creature(&mut s, 0, 1, 1);
+        let shifter = put_creature(&mut s, 1, 2, 2);
+        let aura = put_creature(&mut s, 1, 0, 1);
+        s.objects.get_mut(aura).unwrap().attached_to = Some(enchanted);
+        s.add_continuous_effect(ContinuousEffect::pump(pumped, pumped, 1, 1, Duration::EndOfTurn));
+        s.add_continuous_effect(ContinuousEffect::attached_pt(aura, 2, 0, Duration::Permanent));
+        let o = s.objects.get_mut(even).unwrap();
+        o.add_counters(PlusOnePlusOne, 1);
+        o.add_counters(MinusOneMinusOne, 1);
+        s.objects.get_mut(countered).unwrap().add_counters(PlusOnePlusOne, 1);
+        s.objects.get_mut(shifter).unwrap().characteristics.keywords = vec![Changeling];
+        let ids = [plain, pumped, enchanted, even, countered, shifter, aura];
+        // Every view equals the pipeline; the ids it borrowed for.
+        let borrowed = |s: &GameState| -> Vec<ObjectId> {
+            ids.iter().copied().filter(|&id| {
+                let v = s.characteristics_view(id).unwrap();
+                assert_eq!(format!("{:?}", &*v), format!("{:?}", s.compute_characteristics(id).unwrap()),
+                    "object {id}: the view differs from the pipeline");
+                matches!(v, std::borrow::Cow::Borrowed(_))
+            }).collect()
+        };
+        // Not the pump's or the aura's object, not net counters, not an unflagged Changeling.
+        assert_eq!(borrowed(&s), vec![plain, even, aura]);
+        assert_eq!(s.computed_power(pumped), Some(3));
+        assert_eq!(s.computed_power(enchanted), Some(5));
+        assert_eq!(s.computed_power(countered), Some(2));
+        // An effect that can reach any object: nothing borrows.
+        s.add_continuous_effect(ContinuousEffect::anthem(plain, 1, 1, 1, Duration::EndOfTurn));
+        assert_eq!(borrowed(&s), Vec::<ObjectId>::new());
+        assert_eq!(s.computed_power(enchanted), Some(6));
+    }
+
+    #[test]
+    fn printed_view_reads_a_plain_board_without_the_pipeline() {
+        // Twenty plain creatures and a pump on a twenty-first: the twenty
+        // read in place. Reverting the view runs twenty pipelines.
+        let mut s = GameState::new(2, 0);
+        let plain: Vec<ObjectId> = (0..20).map(|_| put_creature(&mut s, 0, 2, 2)).collect();
+        let pumped = put_creature(&mut s, 0, 2, 2);
+        s.add_continuous_effect(ContinuousEffect::pump(pumped, pumped, 1, 1, Duration::EndOfTurn));
+        exact::reset_counts();
+        let total: i32 = plain.iter().map(|&id| s.computed_power(id).unwrap()).sum();
+        let n = exact::counts();
+        assert_eq!(total, 40);
+        assert_eq!((n.printed_views, n.pipelines), (20, 0), "{n:?}");
+        assert_eq!(s.computed_power(pumped), Some(3));
+        assert_eq!(exact::counts().pipelines, 1);
+    }
 
     #[test]
     fn exact_partition_keeps_list_order_at_equal_timestamps() {

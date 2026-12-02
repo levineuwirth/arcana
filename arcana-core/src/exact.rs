@@ -45,12 +45,14 @@ pub struct Counts {
     pub source_visits: u64,
     /// Tap-planner walks.
     pub planner_walks: u64,
+    /// Characteristics read in place, the pipeline provably a no-op.
+    pub printed_views: u64,
 }
 
 impl Counts {
     const ZERO: Counts = Counts {
         pipelines: 0, memo_hits: 0, keyword_shortcuts: 0,
-        source_visits: 0, planner_walks: 0,
+        source_visits: 0, planner_walks: 0, printed_views: 0,
     };
 }
 

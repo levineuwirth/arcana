@@ -521,7 +521,7 @@ impl GameState {
         // is prevented. Check before the replacement pipeline so the
         // DamageDealt event never fires for fully-protected targets.
         if let DamageTarget::Object(target_id) = target {
-            if let Some(src_chars) = self.compute_characteristics(source) {
+            if let Some(src_chars) = self.characteristics_view(source) {
                 if self.is_protected_from(target_id, &src_chars) {
                     return;
                 }
@@ -560,7 +560,7 @@ impl GameState {
                 // permanent that has become, or stopped being, a
                 // planeswalker, battle or creature takes damage as what it
                 // is now (A1.5bc).
-                let types = self.compute_characteristics(id).map(|c| c.types);
+                let types = self.characteristics_view(id).map(|c| c.types);
                 let is_creature = self.is_creature_now(id);
                 let is_planeswalker = types.is_some_and(|t| t.is_planeswalker());
                 let is_battle = types.is_some_and(|t| t.is_battle());
@@ -825,8 +825,8 @@ impl GameState {
             && !self.has_keyword(blocker, &K::Reach)
         { return false; }
 
-        let atk = self.compute_characteristics(attacker);
-        let blk = self.compute_characteristics(blocker);
+        let atk = self.characteristics_view(attacker);
+        let blk = self.characteristics_view(blocker);
 
         // CR 702.16b — Protection, both directions.
         if let Some(bc) = &blk {
@@ -948,7 +948,7 @@ impl GameState {
                     .map(|o| o.id)
                     .collect();
                 let walked = land_ids.iter().any(|&lid| {
-                    self.compute_characteristics(lid)
+                    self.characteristics_view(lid)
                         .is_some_and(|ch| landwalk_types.iter()
                             .any(|t| ch.subtypes.contains(*t)))
                 });
