@@ -1,6 +1,8 @@
 //! A2.3's teacher corpus: `vmc-material` games labeled by PIMC.
 //!
-//! Plays `vmc-material` 6/25/10 in both seats (arm F's policy) and, at every
+//! Plays `vmc-material` 6/25/10 in both seats (arm F's policy; with
+//! `CT_PILOT=sampled`, the same search from sampled worlds, arm I's honest
+//! mode, instead of the true state) and, at every
 //! `CT_STRIDE`-th decision with more than one legal action, asks a separate
 //! PIMC teacher (`CT_PIMC` as `samples/cap`, 16/160 when unset, 10
 //! candidates) to score the position for the player to move. The teacher has
@@ -133,15 +135,28 @@ fn game_list(set: &str, n_decks: usize, base: u64, from: u64, reps: u64) -> Vec<
     out
 }
 
-fn pilot(seed: u64) -> ValueMcPolicy {
-    ValueMcPolicy::with_budget(Box::new(MaterialValue), seed, 6, 25, 10)
+/// The pilots' mode, `CT_PILOT`: `true` (the default) rolls out from the
+/// true state, `sampled` from worlds sampled for the decider.
+fn pilot_mode() -> &'static str {
+    match std::env::var("CT_PILOT").as_deref() {
+        Err(_) | Ok("true") => "true",
+        Ok("sampled") => "sampled",
+        Ok(other) => panic!("CT_PILOT {other}: expected true or sampled"),
+    }
+}
+
+fn pilot(seed: u64, seat_decks: &[Vec<CardId>]) -> ValueMcPolicy {
+    match pilot_mode() {
+        "sampled" => ValueMcPolicy::sampled_with_budget(Box::new(MaterialValue), seed, 6, 25, 10, seat_decks.to_vec()),
+        _ => ValueMcPolicy::with_budget(Box::new(MaterialValue), seed, 6, 25, 10),
+    }
 }
 
 /// Play one game, printing its `game`, `lab` and `end` rows.
 fn play(reg: &CardRegistry, decks: &[Vec<CardId>], g: &GameSpec, stride: u64, game_secs: f64) {
     let seat_decks: Vec<Vec<CardId>> = g.seats.iter().map(|&k| decks[k].clone()).collect();
     let (s0, s1) = (g.engine_seed ^ SEAT0, g.engine_seed ^ SEAT1);
-    let mut pilots = [pilot(s0), pilot(s1)];
+    let mut pilots = [pilot(s0, &seat_decks), pilot(s1, &seat_decks)];
     let (samples, cap) = pimc_budget();
     let mut teacher = PimcPolicy::with_budget(g.engine_seed ^ TEACHER, seat_decks.clone(), samples, cap, 10);
     println!("game\t{}\t{}\t{}\t{}\t{s0}\t{s1}", g.key, g.seats[0], g.seats[1], g.engine_seed);
@@ -223,7 +238,7 @@ fn teacher_corpus() {
     let (s, c) = pimc_budget();
     // A blank line first, so libtest's "test ... " prefix ends on it.
     println!();
-    println!("cfg\tcorpus\t{set}\tbase {base}\treps {from}..{reps}\tshard {k}/{n}\tstride {stride}\tpimc {s}/{c}/10\tgame_secs {game_secs}\tvmc 6/25/10\tdecks {}\tgames {}",
+    println!("cfg\tcorpus\t{set}\tbase {base}\treps {from}..{reps}\tshard {k}/{n}\tstride {stride}\tpimc {s}/{c}/10\tgame_secs {game_secs}\tvmc 6/25/10 {}\tdecks {}\tgames {}", pilot_mode(),
         decks.len(), games.len());
     for g in games.iter().enumerate().filter(|(q, _)| q % n == k).map(|(_, g)| g) {
         play(&reg, &decks, g, stride, game_secs);
