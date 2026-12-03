@@ -48,9 +48,58 @@ pub const ILLEGAL_TARGET_PLAYER: crate::types::PlayerId = crate::types::PlayerId
 // ObjectArena
 // =============================================================================
 
-#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+/// The arena keeps, beside the objects, each zone's ids in ascending order,
+/// so [`ObjectArena::ids_in_zone_sorted`] and [`ObjectArena::count_in_zone`]
+/// read a list instead of walking every object. The index follows every
+/// write through the arena's own mutators; [`ObjectArena::get_mut`] must not
+/// change an object's zone or id. Iteration over the objects is unchanged
+/// (the map's order), so nothing that walks the arena sees a new order.
+#[derive(Clone, Default)]
 pub struct ObjectArena {
     objects: HashMap<ObjectId, GameObject>,
+    zones: HashMap<Zone, Vec<ObjectId>>,
+}
+
+/// The objects alone: the index is derived from them, and its map holds an
+/// empty list for any zone that once held an object, so printing it would
+/// tell apart two arenas with the same objects.
+impl std::fmt::Debug for ObjectArena {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("ObjectArena").field("objects", &self.objects).finish()
+    }
+}
+
+impl Serialize for ObjectArena {
+    fn serialize<S: serde::Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> {
+        #[derive(Serialize)]
+        #[serde(rename = "ObjectArena")]
+        struct Repr<'a> { objects: &'a HashMap<ObjectId, GameObject> }
+        Repr { objects: &self.objects }.serialize(ser)
+    }
+}
+
+impl<'de> Deserialize<'de> for ObjectArena {
+    fn deserialize<D: serde::Deserializer<'de>>(de: D) -> Result<Self, D::Error> {
+        #[derive(Deserialize)]
+        #[serde(rename = "ObjectArena")]
+        struct Repr { objects: HashMap<ObjectId, GameObject> }
+        let Repr { objects } = Repr::deserialize(de)?;
+        let mut arena = ObjectArena { objects, zones: HashMap::default() };
+        arena.rebuild_zone_index();
+        Ok(arena)
+    }
+}
+
+fn file_id(zones: &mut HashMap<Zone, Vec<ObjectId>>, zone: Zone, id: ObjectId) {
+    let ids = zones.entry(zone).or_default();
+    let at = ids.partition_point(|&x| x < id);
+    ids.insert(at, id);
+}
+
+fn unfile_id(zones: &mut HashMap<Zone, Vec<ObjectId>>, zone: Zone, id: ObjectId) {
+    let ids = zones.get_mut(&zone).expect("ObjectArena: zone index has no list for a filed object");
+    let at = ids.binary_search(&id).expect("ObjectArena: zone index lost an object");
+    ids.remove(at);
 }
 
 impl ObjectArena {
@@ -63,32 +112,87 @@ impl ObjectArena {
     pub fn get(&self, id: ObjectId) -> Option<&GameObject> {
         self.objects.get(&id)
     }
+    /// A mutable borrow of one object. Never change its `zone` or `id`
+    /// through it: use [`Self::set_zone`], or [`Self::remove`] and
+    /// [`Self::insert`], which keep the zone index. Debug builds check the
+    /// index against the objects on every read of it.
     pub fn get_mut(&mut self, id: ObjectId) -> Option<&mut GameObject> {
         self.objects.get_mut(&id)
+    }
+
+    /// Move an object to `zone` in place, keeping its id and every other
+    /// field (no CR 400.7 reset: that is
+    /// [`crate::state::GameState::move_object_to_zone`]'s job).
+    pub fn set_zone(&mut self, id: ObjectId, zone: Zone) {
+        let obj = self.objects.get_mut(&id).unwrap_or_else(|| panic!("ObjectArena::set_zone: no object {id}"));
+        if obj.zone != zone {
+            unfile_id(&mut self.zones, obj.zone, obj.id);
+            obj.zone = zone;
+            file_id(&mut self.zones, zone, obj.id);
+        }
     }
 
     /// Insert an object. Returns its id for convenience; panics if an object
     /// with the same id already exists (a bug — ids should be monotonic).
     pub fn insert(&mut self, obj: GameObject) -> ObjectId {
         let id = obj.id;
+        let zone = obj.zone;
         if self.objects.insert(id, obj).is_some() {
             panic!("ObjectArena: duplicate ObjectId {id} inserted");
         }
+        file_id(&mut self.zones, zone, id);
         id
     }
 
     pub fn remove(&mut self, id: ObjectId) -> Option<GameObject> {
-        self.objects.remove(&id)
+        let obj = self.objects.remove(&id)?;
+        unfile_id(&mut self.zones, obj.zone, obj.id);
+        Some(obj)
     }
 
     pub fn iter(&self) -> impl Iterator<Item = &GameObject> + '_ {
         self.objects.values()
     }
-    pub fn iter_mut(&mut self) -> impl Iterator<Item = &mut GameObject> + '_ {
-        self.objects.values_mut()
+    /// Run `f` on every object, in the map's order, re-filing in the zone
+    /// index any object whose zone `f` changed. `f` must not change an
+    /// object's id (the map is keyed by it): re-id through [`Self::remove`]
+    /// and [`Self::insert`].
+    pub fn for_each_mut(&mut self, mut f: impl FnMut(&mut GameObject)) {
+        for obj in self.objects.values_mut() {
+            let (zone, id) = (obj.zone, obj.id);
+            f(obj);
+            assert_eq!(obj.id, id, "ObjectArena::for_each_mut: an object's id changed");
+            if obj.zone != zone {
+                unfile_id(&mut self.zones, zone, id);
+                file_id(&mut self.zones, obj.zone, id);
+            }
+        }
     }
     pub fn ids(&self) -> impl Iterator<Item = ObjectId> + '_ {
         self.objects.keys().copied()
+    }
+
+    fn rebuild_zone_index(&mut self) {
+        self.zones.clear();
+        for o in self.objects.values() {
+            self.zones.entry(o.zone).or_default().push(o.id);
+        }
+        for ids in self.zones.values_mut() {
+            ids.sort_unstable();
+        }
+    }
+
+    /// The index's list for `zone`, checked in debug builds against a walk
+    /// of every object.
+    fn zone_ids(&self, zone: Zone) -> &[ObjectId] {
+        let ids = self.zones.get(&zone).map_or(&[][..], |v| v.as_slice());
+        #[cfg(debug_assertions)]
+        {
+            let mut walked: Vec<ObjectId> = self.objects.values().filter(|o| o.zone == zone).map(|o| o.id).collect();
+            walked.sort_unstable();
+            assert_eq!(ids, walked.as_slice(), "ObjectArena: zone index for {zone:?} disagrees with the objects");
+        }
+        ids
     }
 
     /// All objects currently in `zone`.
@@ -107,15 +211,13 @@ impl ObjectArena {
     }
 
     pub fn count_in_zone(&self, zone: Zone) -> usize {
-        self.objects_in_zone(zone).count()
+        self.zone_ids(zone).len()
     }
 
     /// Ids in a zone, sorted ascending. Useful for deterministic iteration
     /// (replay, debug dumps) since the underlying HashMap is unordered.
     pub fn ids_in_zone_sorted(&self, zone: Zone) -> Vec<ObjectId> {
-        let mut ids: Vec<ObjectId> = self.objects_in_zone(zone).map(|o| o.id).collect();
-        ids.sort_unstable();
-        ids
+        self.zone_ids(zone).to_vec()
     }
 }
 
@@ -724,6 +826,81 @@ mod tests {
     use super::*;
     use crate::mana::ManaCost;
     use crate::types::{Color, StringInterner};
+
+    fn plain(id: ObjectId, zone: Zone) -> GameObject {
+        GameObject::new(id, 0, zone, 1, Characteristics::default())
+    }
+
+    #[test]
+    fn zone_index_follows_every_arena_mutator() {
+        let mut a = ObjectArena::new();
+        for (id, zone) in [(5, Zone::Battlefield), (2, Zone::Battlefield), (9, Zone::Hand(0)),
+                           (7, Zone::Battlefield), (3, Zone::Hand(0)), (4, Zone::Library(1))] {
+            a.insert(plain(id, zone));
+        }
+        assert_eq!(a.ids_in_zone_sorted(Zone::Battlefield), vec![2, 5, 7]);
+        assert_eq!(a.ids_in_zone_sorted(Zone::Hand(0)), vec![3, 9]);
+        assert_eq!(a.count_in_zone(Zone::Library(1)), 1);
+        assert_eq!(a.count_in_zone(Zone::Exile), 0);
+        assert!(a.ids_in_zone_sorted(Zone::Hand(1)).is_empty());
+
+        a.remove(5);
+        a.set_zone(9, Zone::Battlefield);
+        a.set_zone(2, Zone::Battlefield); // no move
+        assert_eq!(a.ids_in_zone_sorted(Zone::Battlefield), vec![2, 7, 9]);
+        assert_eq!(a.ids_in_zone_sorted(Zone::Hand(0)), vec![3]);
+
+        a.for_each_mut(|o| if o.id == 3 { o.zone = Zone::Exile; });
+        assert_eq!(a.ids_in_zone_sorted(Zone::Exile), vec![3]);
+        assert_eq!(a.count_in_zone(Zone::Hand(0)), 0);
+
+        let mut o = a.remove(7).unwrap();
+        o.id = 11;
+        o.zone = Zone::Graveyard(0);
+        a.insert(o);
+        assert_eq!(a.ids_in_zone_sorted(Zone::Battlefield), vec![2, 9]);
+        assert_eq!(a.ids_in_zone_sorted(Zone::Graveyard(0)), vec![11]);
+
+        // A clone carries the index; a serde round trip rebuilds it.
+        let c = a.clone();
+        assert_eq!(c.ids_in_zone_sorted(Zone::Battlefield), vec![2, 9]);
+        let back: ObjectArena = serde_json::from_str(&serde_json::to_string(&a).unwrap()).unwrap();
+        for zone in [Zone::Battlefield, Zone::Hand(0), Zone::Library(1), Zone::Exile, Zone::Graveyard(0)] {
+            assert_eq!(back.ids_in_zone_sorted(zone), a.ids_in_zone_sorted(zone), "{zone:?}");
+        }
+        // The serialized form is the map alone, as before the index.
+        let v: serde_json::Value = serde_json::to_value(&a).unwrap();
+        assert_eq!(v.as_object().unwrap().keys().collect::<Vec<_>>(), vec!["objects"]);
+    }
+
+    #[test]
+    fn arena_debug_prints_the_objects_alone() {
+        let mut a = ObjectArena::new();
+        a.insert(plain(1, Zone::Battlefield));
+        let mut b = a.clone();
+        b.insert(plain(2, Zone::Exile));
+        b.remove(2);
+        assert_eq!(format!("{a:?}"), format!("{b:?}"));
+        assert!(!format!("{a:?}").contains("zones"));
+    }
+
+    #[test]
+    #[should_panic(expected = "an object's id changed")]
+    fn for_each_mut_refuses_a_re_id() {
+        let mut a = ObjectArena::new();
+        a.insert(plain(1, Zone::Battlefield));
+        a.for_each_mut(|o| o.id = 2);
+    }
+
+    #[test]
+    #[cfg(debug_assertions)]
+    #[should_panic(expected = "zone index for Exile disagrees")]
+    fn zone_index_check_catches_a_write_around_the_arena() {
+        let mut a = ObjectArena::new();
+        a.insert(plain(1, Zone::Battlefield));
+        a.get_mut(1).unwrap().zone = Zone::Exile;
+        a.count_in_zone(Zone::Exile);
+    }
 
     /// Build a vanilla creature's `Characteristics`, interning "Test Bear"
     /// and its subtype into `interner`. Tests that need to assert on names

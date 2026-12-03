@@ -25,6 +25,7 @@ pub mod format;
 pub mod legal_actions;
 pub mod registry;
 pub mod engine;
+pub mod exact;
 pub mod entry;
 pub mod record;
 pub mod render;
@@ -32,6 +33,7 @@ pub mod view;
 pub mod glossary;
 pub mod catalog;
 pub mod deck;
+pub mod diag;
 
 // Re-export core types for convenience
 pub use state::GameState;

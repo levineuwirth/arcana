@@ -145,7 +145,7 @@ pub fn project(state: &GameState, perspective: PlayerId) -> ObservableState {
         .copied()
         .collect();
 
-    for obj in projected.objects.iter_mut() {
+    projected.objects.for_each_mut(|obj| {
         if !is_visible(perspective, obj, &known) {
             if obj.zone == Zone::Battlefield && obj.status.face_down {
                 anonymize_face_down_in_place(obj);
@@ -159,7 +159,7 @@ pub fn project(state: &GameState, perspective: PlayerId) -> ObservableState {
             }
             anonymous_ids.insert(obj.id);
         }
-    }
+    });
 
     ObservableState { state: projected, anonymous_ids, perspective }
 }

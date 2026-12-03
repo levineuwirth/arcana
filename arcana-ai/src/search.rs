@@ -748,6 +748,7 @@ fn rollout_pays_now(state: &GameState, registry: &CardRegistry) -> bool {
 /// IS-MCTS simulations.
 fn play_out(mut state: GameState, mut yld: EngineYield, registry: &CardRegistry,
             step_cap: u32, rng: &mut ChaCha8Rng) -> GameState {
+    let _diag = arcana_core::diag::rollout();
     let mut steps = 0u32;
     loop {
         match yld {
@@ -757,6 +758,7 @@ fn play_out(mut state: GameState, mut yld: EngineYield, registry: &CardRegistry,
                 let i = heuristic_pick(&state, registry, player, &legal_actions, rng);
                 let (s, y) = step(state, legal_actions[i].clone(), registry);
                 state = s; yld = y; steps += 1;
+                arcana_core::diag::rollout_step(&state);
             }
         }
     }
@@ -1457,6 +1459,10 @@ pub fn round_robin(
         wins, draws, totals,
     }
 }
+
+/// D42 step 4's decision-identity harness (test-only).
+#[cfg(test)]
+mod decision_trace;
 
 #[cfg(test)]
 mod tests {
@@ -3003,5 +3009,24 @@ mod tests {
             let s = idx(ValueMcPolicy::sampled_with_budget(Box::new(MaterialValue), seed, 2, 25, 2, decks.clone()));
             assert_eq!(t, s, "seed {seed}: the modes selected different candidates");
         }
+    }
+
+    /// D42's planner change: Burst Lightning with five Mountains on the
+    /// opponent's turn has unkicked and kicked variants in one group. The
+    /// kicked ones are not legal where the group's shared taps stop, so the
+    /// tag walked again for each of them; one walk now plans them all.
+    #[test]
+    fn exact_planner_walks_once_per_group() {
+        use arcana_core::exact;
+        let c = rule_cards();
+        let decider = 0;
+        let lands = [c.mountain; 5];
+        let (s, legal, _) = plays_table(&c, decider, false, &lands, &[c.burst]);
+        exact::reset_counts();
+        let p = crate::plays::plays(&s, &c.reg, decider, &legal);
+        let lens: Vec<usize> = p.plays.iter().map(Vec::len).collect();
+        assert!(lens.contains(&2) && lens.contains(&6),
+            "both an unkicked (one tap) and a kicked (five taps) play: {lens:?}");
+        assert_eq!(exact::counts().planner_walks, 1, "one walk for the group");
     }
 }

@@ -1189,6 +1189,21 @@ impl GameState {
         reg: &crate::registry::CardRegistry,
     ) -> Vec<PendingTrigger> {
         let indices = self.match_delayed_triggers(event, reg);
+        self.take_matched_delayed_triggers(event, indices)
+    }
+
+    /// The second half of [`Self::take_matching_delayed_triggers`], for a
+    /// match already made on this state: build the pending triggers of
+    /// `indices` (as [`Self::match_delayed_triggers`] returned them for
+    /// `event`), APNAP-sort them, and remove the one-shots among them. The
+    /// segmented collection (A1.5bx) matches inside a read-only segment and
+    /// consumes here, so each delayed trigger's predicates run once, as in
+    /// the tag.
+    pub fn take_matched_delayed_triggers(
+        &mut self,
+        event: &GameEvent,
+        indices: Vec<usize>,
+    ) -> Vec<PendingTrigger> {
         // Build pending triggers first (needs indexed access).
         let mut out: Vec<PendingTrigger> = indices.iter().map(|&i| {
             let t = &self.delayed_triggers[i];
@@ -1205,7 +1220,6 @@ impl GameState {
             }
         }).collect();
         sort_by_apnap(&mut out, self.active_player(), self.num_players());
-
         // Remove one-shot ones in reverse so earlier indices stay valid.
         let mut to_remove: Vec<usize> = indices.into_iter()
             .filter(|&i| self.delayed_triggers[i].fire_once)
@@ -2004,7 +2018,7 @@ mod tests {
         assert!(def.should_fire(&event, src, 0, &s, &crate::registry::CardRegistry::new()).is_none());
 
         // Move to battlefield; now the zone gate passes.
-        s.objects.get_mut(src).unwrap().zone = Zone::Battlefield;
+        s.objects.set_zone(src, Zone::Battlefield);
         assert!(def.should_fire(&event, src, 0, &s, &crate::registry::CardRegistry::new()).is_some());
     }
 

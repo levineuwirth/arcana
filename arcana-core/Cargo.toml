@@ -14,6 +14,10 @@ smallvec = { workspace = true }
 thiserror = { workspace = true }
 tracing = { workspace = true }
 
+[features]
+# Outcome-blind diagnostic counters (`diag.rs`); off by default.
+diag = []
+
 [dev-dependencies]
 proptest = "1"
 criterion = { version = "0.5", features = ["html_reports"] }

@@ -15,7 +15,7 @@
 //!   *play*, one for each variant the legal list would enumerate once the
 //!   mana is there (targets, modes, kicker, each payable X), its taps
 //!   planned for that exact variant by the engine's auto-tap planner
-//!   ([`auto_tap_for`]);
+//!   ([`auto_tap_for`](arcana_core::legal_actions::auto_tap_for));
 //! * a bare mana ability only inside a choice that asks for mana
 //!   ([`pending_choice_asks_mana`]), where every legal action is a
 //!   candidate, as before.
@@ -29,7 +29,7 @@
 use arcana_core::actions::Action;
 use arcana_core::engine::{step, EngineYield};
 use arcana_core::legal_actions::{
-    activatable_sources, auto_tap_activate_sequence, auto_tap_for, auto_tap_sequence,
+    activatable_sources, auto_tap_activate_sequence, auto_tap_for_keys, auto_tap_sequence,
     is_mana_activation, legal_actions, pending_choice_asks_mana, playable_cards,
     potential_actions,
 };
@@ -113,13 +113,23 @@ pub struct PlaySet {
 /// The plays open to `decider` now: every cast or non-mana activation that
 /// tapping out would make legal and that is not legal now, one per variant
 /// as the legal list would enumerate it, each with the mana abilities that
-/// make that variant legal, planned on a clone by [`auto_tap_for`] with
+/// make that variant legal, planned on a clone by [`auto_tap_for`](arcana_core::legal_actions::auto_tap_for) with
 /// the cost's colors as its guide. The variants come from
 /// [`potential_actions`]; where `decider` has a source with more than one
 /// mana ability on offer (a dual land), whose second color that list does
 /// not see, also from [`playable_cards`] and [`activatable_sources`],
 /// which do. Changes nothing.
 pub fn plays(
+    state: &GameState, registry: &CardRegistry, decider: PlayerId, legal: &[Action],
+) -> PlaySet {
+    let _diag_plays = arcana_core::diag::plays();
+    let _diag_scope = arcana_core::diag::scope(arcana_core::diag::Scope::Plays);
+    plays_one_walk(state, registry, decider, legal)
+}
+
+/// [`plays`] with each group's taps planned in one walk (D42): within a
+/// group every variant's taps are a prefix of one tap sequence.
+fn plays_one_walk(
     state: &GameState, registry: &CardRegistry, decider: PlayerId, legal: &[Action],
 ) -> PlaySet {
     let now: Vec<Action> = legal.iter()
@@ -164,7 +174,9 @@ pub fn plays(
     }
 
     // Plan the taps once for each object, ability and X, and give every
-    // variant legal after them those taps; plan the rest one by one.
+    // variant legal after them those taps; plan the rest one by one. All of
+    // a group's plans come from one walk (D42), each as a walk of its own
+    // would give it, and equal tap sequences share one replay.
     let mut groups: Vec<(VariantGroup, Vec<Action>)> = Vec::new();
     for v in variants {
         let g = group_of(&v);
@@ -180,17 +192,20 @@ pub fn plays(
                 state.objects.get(id).and_then(|o| o.characteristics.mana_cost.clone()),
             VariantObject::Ability(..) => None,
         };
-        let shared = plan_taps(state, registry, decider, cost.as_ref(),
-            |a| keys.contains(&variant_key(a)));
-        for key in &keys {
+        let (any, each) = auto_tap_for_keys(state, registry, decider, cost.as_ref(), variant_key, &keys);
+        let mut replays: std::collections::HashMap<Vec<Action>, Option<Vec<Action>>> =
+            std::collections::HashMap::new();
+        let shared = planned_from(state, registry, decider, any, |a| keys.contains(&variant_key(a)), &mut replays);
+        for (key, walked) in keys.iter().zip(each) {
             let from_shared = shared.as_ref().and_then(|(taps, after)| {
                 after.iter().find(|a| variant_key(a) == *key).map(|a| (taps.clone(), a.clone()))
             });
-            let planned = from_shared.or_else(|| {
-                plan_taps(state, registry, decider, cost.as_ref(), |a| variant_key(a) == *key)
+            let planned = match from_shared {
+                Some(p) => Some(p),
+                None => planned_from(state, registry, decider, walked, |a| variant_key(a) == *key, &mut replays)
                     .and_then(|(taps, after)| after.into_iter()
-                        .find(|a| variant_key(a) == *key).map(|a| (taps, a)))
-            });
+                        .find(|a| variant_key(a) == *key).map(|a| (taps, a))),
+            };
             match planned {
                 Some((mut taps, play)) => { taps.push(play); out.plays.push(taps); }
                 None => out.unplanned.push(key.clone()),
@@ -200,18 +215,21 @@ pub fn plays(
     out
 }
 
-/// [`auto_tap_for`] for the actions `is_play` matches, without the play it
-/// may append, replayed on a clone: the taps and the legal list after them.
-/// `None` without a tap (the play would be legal now) or when the planner
-/// finds none.
-fn plan_taps(
+/// A walk's result without the play it may end in: the taps and the legal
+/// list after them, replayed on a clone once per distinct tap sequence.
+/// `None` without a tap (the play would be legal now), when the walk found
+/// none, or when the replay fails.
+fn planned_from(
     state: &GameState, registry: &CardRegistry, decider: PlayerId,
-    cost: Option<&arcana_core::mana::ManaCost>, is_play: impl Fn(&Action) -> bool,
+    walked: Option<Vec<Action>>, is_play: impl Fn(&Action) -> bool,
+    replays: &mut std::collections::HashMap<Vec<Action>, Option<Vec<Action>>>,
 ) -> Option<(Vec<Action>, Vec<Action>)> {
-    let mut taps = auto_tap_for(state, registry, decider, cost, &is_play)?;
+    let mut taps = walked?;
     if taps.last().is_some_and(&is_play) { taps.pop(); }
     if taps.is_empty() { return None; }
-    let (_, after) = replay(state, registry, decider, &taps)?;
+    let after = replays.entry(taps.clone())
+        .or_insert_with(|| replay(state, registry, decider, &taps).map(|(_, after)| after))
+        .clone()?;
     Some((taps, after))
 }
 

@@ -437,10 +437,21 @@ impl GameState {
     /// object id, since a loop re-mints permanents with fresh ids. Hand and
     /// library contribute size only (a draw is progress → size changes).
     /// The stack folds ordered by source name (order matters; ids don't).
+    ///
+    /// Only equality between fingerprints is ever read, so the hash itself
+    /// is free to choose: Fx, with each object's (and each counter's) hash
+    /// passed through the splitmix64 finalizer before the commutative sum,
+    /// so the sum mixes every bit. One walk of the arena gathers the board
+    /// fold and the hand and library sizes together.
     pub fn loop_fingerprint(&self) -> u64 {
         use std::hash::{Hash, Hasher};
-        use std::collections::hash_map::DefaultHasher;
-        let mut h = DefaultHasher::new();
+        use rustc_hash::FxHasher;
+        fn mix(mut z: u64) -> u64 {
+            z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+            z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+            z ^ (z >> 31)
+        }
+        let mut h = FxHasher::default();
         // Turn structure — a real loop holds the same turn; progress moves it.
         self.turn.turn_number.hash(&mut h);
         self.turn.phase.hash(&mut h);
@@ -455,21 +466,28 @@ impl GameState {
             p.has_lost.hash(&mut h);
             p.has_drawn_from_empty_library.hash(&mut h);
         }
-        for p in 0..self.players.len() as PlayerId {
-            self.objects.objects_in_zone(crate::zones::Zone::Hand(p)).count().hash(&mut h);
-            self.objects.objects_in_zone(crate::zones::Zone::Library(p)).count().hash(&mut h);
-        }
-        // Battlefield / graveyard / exile: commutative (multiset) fold so
-        // object id and iteration order don't matter.
+        // Hand and library sizes per player, and battlefield / graveyard /
+        // exile as a commutative (multiset) fold so object id and
+        // iteration order don't matter.
+        let n = self.players.len();
+        let mut sizes: Vec<(usize, usize)> = vec![(0, 0); n];
         let mut acc: u64 = 0;
         for o in self.objects.iter() {
-            if !matches!(o.zone,
+            match o.zone {
+                crate::zones::Zone::Hand(p) => {
+                    if let Some(s) = sizes.get_mut(p as usize) { s.0 += 1; }
+                    continue;
+                }
+                crate::zones::Zone::Library(p) => {
+                    if let Some(s) = sizes.get_mut(p as usize) { s.1 += 1; }
+                    continue;
+                }
                 crate::zones::Zone::Battlefield
                 | crate::zones::Zone::Graveyard(_)
-                | crate::zones::Zone::Exile) {
-                continue;
+                | crate::zones::Zone::Exile => {}
+                _ => continue,
             }
-            let mut oh = DefaultHasher::new();
+            let mut oh = FxHasher::default();
             std::mem::discriminant(&o.zone).hash(&mut oh);
             o.zone.owner().hash(&mut oh);
             o.characteristics.name.hash(&mut oh);
@@ -480,13 +498,17 @@ impl GameState {
             // order is non-deterministic).
             let mut ca: u64 = 0;
             for (k, v) in o.counters.iter() {
-                let mut kh = DefaultHasher::new();
+                let mut kh = FxHasher::default();
                 k.hash(&mut kh);
                 v.hash(&mut kh);
-                ca = ca.wrapping_add(kh.finish());
+                ca = ca.wrapping_add(mix(kh.finish()));
             }
             ca.hash(&mut oh);
-            acc = acc.wrapping_add(oh.finish());
+            acc = acc.wrapping_add(mix(oh.finish()));
+        }
+        for (hand, library) in &sizes {
+            hand.hash(&mut h);
+            library.hash(&mut h);
         }
         acc.hash(&mut h);
         // Stack: ordered by source NAME (ids change across a loop).
@@ -497,7 +519,7 @@ impl GameState {
         }
         self.stack.len().hash(&mut h);
         self.pending_choice.is_some().hash(&mut h);
-        h.finish()
+        mix(h.finish())
     }
 
     /// Iterator over every player id that is not `player`. In a 2-player
