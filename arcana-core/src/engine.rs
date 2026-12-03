@@ -6087,6 +6087,53 @@ mod resolution_choice_framework_tests {
     }
 
     #[test]
+    fn loop_fingerprint_sees_every_field_it_names() {
+        use crate::objects::{Characteristics, GameObject};
+        use crate::types::CounterKind;
+        use crate::zones::Zone;
+        let base = || {
+            let mut s = GameState::new(2, 0);
+            for (id, zone) in [(10, Zone::Battlefield), (11, Zone::Hand(0)), (12, Zone::Library(1)),
+                               (13, Zone::Graveyard(1)), (14, Zone::Exile)] {
+                let chars = Characteristics { name: id, types: TypeLine::CREATURE.into(), ..Default::default() };
+                let mut o = GameObject::new(id, 0, zone, 1, chars);
+                o.controller = 0;
+                s.objects.insert(o);
+            }
+            s
+        };
+        let add = |s: &mut GameState, id: ObjectId, name: u32, zone: Zone| {
+            let chars = Characteristics { name, types: TypeLine::CREATURE.into(), ..Default::default() };
+            let mut o = GameObject::new(id, 0, zone, 1, chars);
+            o.controller = 0;
+            s.objects.insert(o);
+        };
+        let fp0 = base().loop_fingerprint();
+        assert_eq!(fp0, base().loop_fingerprint());
+        let mut variants: Vec<(&str, u64)> = Vec::new();
+        let mut s = base(); add(&mut s, 20, 99, Zone::Hand(0)); variants.push(("hand 0 size", s.loop_fingerprint()));
+        let mut s = base(); add(&mut s, 20, 99, Zone::Hand(1)); variants.push(("hand 1 size", s.loop_fingerprint()));
+        let mut s = base(); add(&mut s, 20, 99, Zone::Library(0)); variants.push(("library 0 size", s.loop_fingerprint()));
+        let mut s = base(); add(&mut s, 20, 99, Zone::Library(1)); variants.push(("library 1 size", s.loop_fingerprint()));
+        let mut s = base(); add(&mut s, 20, 10, Zone::Battlefield); variants.push(("second copy", s.loop_fingerprint()));
+        let mut s = base(); s.objects.get_mut(10).unwrap().status.tapped = true; variants.push(("tapped", s.loop_fingerprint()));
+        let mut s = base(); s.objects.get_mut(10).unwrap().controller = 1; variants.push(("controller", s.loop_fingerprint()));
+        let mut s = base(); s.objects.get_mut(10).unwrap().counters.insert(CounterKind::PlusOnePlusOne, 1); variants.push(("counter", s.loop_fingerprint()));
+        let mut s = base(); s.objects.get_mut(10).unwrap().counters.insert(CounterKind::PlusOnePlusOne, 2); variants.push(("two counters", s.loop_fingerprint()));
+        let mut s = base(); s.objects.get_mut(13).unwrap().zone = Zone::Exile; variants.push(("graveyard to exile", s.loop_fingerprint()));
+        let mut s = base(); s.players[1].life -= 1; variants.push(("life", s.loop_fingerprint()));
+        for (i, (what, v)) in variants.iter().enumerate() {
+            assert_ne!(*v, fp0, "{what} leaves the fingerprint unchanged");
+            for (other, w) in &variants[i + 1..] {
+                assert_ne!(v, w, "{what} and {other} collide");
+            }
+        }
+        // Moving a card between two of a player's hidden zones changes a size each way.
+        let mut a = base(); a.objects.get_mut(11).unwrap().zone = Zone::Library(0);
+        assert_ne!(a.loop_fingerprint(), fp0);
+    }
+
+    #[test]
     fn loop_detection_draws_on_static_recurrence() {
         // A frozen state fed to the detector LOOP_DRAW_THRESHOLD times →
         // same fingerprint each call → game ends in a draw (CR 727).
