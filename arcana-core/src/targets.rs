@@ -2441,7 +2441,7 @@ mod tests {
         let sel = TargetSelection { targets: vec![TargetChoice::Object(c)], clause_lengths: Vec::new() };
 
         // Move it to exile mid-resolution.
-        s.objects.get_mut(c).unwrap().zone = Zone::Exile;
+        s.objects.set_zone(c, Zone::Exile);
 
         let legals = validate_targets_on_resolution(&req, &sel, &s, crate::objects::NULL_OBJECT_ID, 0);
         assert_eq!(legals, vec![TargetLegality::Illegal]);
@@ -2465,7 +2465,7 @@ mod tests {
         };
 
         // Only `b` becomes illegal.
-        s.objects.get_mut(b).unwrap().zone = Zone::Graveyard(0);
+        s.objects.set_zone(b, Zone::Graveyard(0));
         let legals = validate_targets_on_resolution(&req, &sel, &s, crate::objects::NULL_OBJECT_ID, 0);
         assert_eq!(legals, vec![TargetLegality::Legal, TargetLegality::Illegal]);
 

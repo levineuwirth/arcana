@@ -2039,7 +2039,7 @@ mod tests {
         assert!(def.should_fire(&event, src, 0, &s, &crate::registry::CardRegistry::new()).is_none());
 
         // Move to battlefield; now the zone gate passes.
-        s.objects.get_mut(src).unwrap().zone = Zone::Battlefield;
+        s.objects.set_zone(src, Zone::Battlefield);
         assert!(def.should_fire(&event, src, 0, &s, &crate::registry::CardRegistry::new()).is_some());
     }
 

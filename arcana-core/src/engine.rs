@@ -6120,7 +6120,7 @@ mod resolution_choice_framework_tests {
         let mut s = base(); s.objects.get_mut(10).unwrap().controller = 1; variants.push(("controller", s.loop_fingerprint()));
         let mut s = base(); s.objects.get_mut(10).unwrap().counters.insert(CounterKind::PlusOnePlusOne, 1); variants.push(("counter", s.loop_fingerprint()));
         let mut s = base(); s.objects.get_mut(10).unwrap().counters.insert(CounterKind::PlusOnePlusOne, 2); variants.push(("two counters", s.loop_fingerprint()));
-        let mut s = base(); s.objects.get_mut(13).unwrap().zone = Zone::Exile; variants.push(("graveyard to exile", s.loop_fingerprint()));
+        let mut s = base(); s.objects.set_zone(13, Zone::Exile); variants.push(("graveyard to exile", s.loop_fingerprint()));
         let mut s = base(); s.players[1].life -= 1; variants.push(("life", s.loop_fingerprint()));
         for (i, (what, v)) in variants.iter().enumerate() {
             assert_ne!(*v, fp0, "{what} leaves the fingerprint unchanged");
@@ -6129,7 +6129,7 @@ mod resolution_choice_framework_tests {
             }
         }
         // Moving a card between two of a player's hidden zones changes a size each way.
-        let mut a = base(); a.objects.get_mut(11).unwrap().zone = Zone::Library(0);
+        let mut a = base(); a.objects.set_zone(11, Zone::Library(0));
         assert_ne!(a.loop_fingerprint(), fp0);
     }
 
