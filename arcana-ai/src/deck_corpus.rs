@@ -1052,4 +1052,126 @@ mod tests {
         }
         println!("total control decks: {total} (target {})", per_bucket * buckets.len());
     }
+
+    /// D43's outcome-blind replay of one arm-X block: block `DIAG_BLOCK`
+    /// (default 0) of pair `DIAG_PAIR` (an index into `gauntlet_pairs`), played
+    /// by the frozen runner's own `play_block_with` with the pilots
+    /// `play_block` builds, each wrapped so that every decision prints one row
+    /// of counter deltas ([`arcana_core::diag`], zeros unless built with
+    /// `--features diag`). The wrapper only delegates and observes; it draws
+    /// nothing and changes nothing. Rows:
+    ///
+    ///   `config,xdiag,<budgets>,<base>,<pair>,<i>,<j>,<d>,<diag enabled>`
+    ///   `decision,<game>,<seat>,<A|B>,<n>,<turn>,<bf>,<effects>,<legal>,<secs>,<action fp>,`
+    ///     `<char calls in rollouts by scope ;>,<char calls outside by scope ;>,`
+    ///     `<effects walked in rollouts by scope ;>,<effects walked outside by scope ;>,`
+    ///     `<legal calls r0p0;r0p1;r1p0;r1p1>,<legal lengths, same order>,`
+    ///     `<rollout steps>,<rollout bf sum>,<bf max>,<effects sum>,<effects max>`
+    ///   `points,<g1>,<g2>,<g3>,<g4>` only at a base seed no A2 arm registers
+    ///   `done,<secs>`
+    ///
+    /// Scopes are `Other;Triggers;Sba;Legal;Plays`. No row carries a result at
+    /// a registered seed: the block's points are dropped there unread.
+    #[test]
+    #[ignore]
+    fn x_block_diag() {
+        use crate::deckeval_runner::{gauntlet_pairs, play_block_with, RefereeBudgets};
+        use crate::information_set::DeckList;
+        use crate::search::{MaterialValue, PimcPolicy, StatePolicy, ValueMcPolicy};
+        use arcana_core::actions::Action;
+        use arcana_core::diag::{snapshot, clear_maxima, Counts, SCOPES};
+        use arcana_core::registry::CardRegistry;
+        use arcana_core::state::GameState;
+        use arcana_core::types::PlayerId;
+        use arcana_core::zones::Zone;
+        use std::cell::Cell;
+        use std::rc::Rc;
+        use std::hash::{Hash, Hasher};
+        use std::time::Instant;
+
+        let var = |k: &str| std::env::var(k).ok();
+        let base: u64 = var("CORPUS_BASE_SEED").expect("set CORPUS_BASE_SEED").parse().expect("seed");
+        let registered = [1000u64, 2000, 3000, 4000].contains(&base);
+        let pair: usize = var("DIAG_PAIR").expect("set DIAG_PAIR").parse().expect("DIAG_PAIR");
+        let d: u32 = var("DIAG_BLOCK").map(|s| s.parse().expect("DIAG_BLOCK")).unwrap_or(0);
+
+        let reg = arcana_cards::build_catalog();
+        let format = var("CORPUS_FORMAT").unwrap_or_else(|| "PI".into());
+        let dir = std::path::Path::new(&var("KAGGLE_DECKS").expect("set KAGGLE_DECKS")).join(&format);
+        let loaded = decks_from_dir(&dir, &format, &reg).expect("read corpus dir");
+        let decks = playable_decks(&loaded, 60, 60);
+        require_manifest(&decks);
+        let (i, j) = gauntlet_pairs(decks.len())[pair];
+        let b = RefereeBudgets::from_env();
+        println!("config,xdiag,{b:?},{base},{pair},{i},{j},{d},{}", arcana_core::diag::enabled());
+
+        // `play_block`'s two pilots, verbatim (deckeval_runner.rs, A2.2's arm X).
+        let vmc = move |s: u64, _seat_decks: Vec<DeckList>| -> Box<dyn StatePolicy> {
+            Box::new(ValueMcPolicy::with_budget(
+                Box::new(MaterialValue), s, b.vmc_rollouts, b.vmc_depth, b.vmc_candidates))
+        };
+        let pimc = move |s: u64, seat_decks: Vec<DeckList>| -> Box<dyn StatePolicy> {
+            Box::new(PimcPolicy::with_budget(s, seat_decks, b.pimc_samples, b.pimc_cap, b.pimc_candidates))
+        };
+
+        struct Observed {
+            inner: Box<dyn StatePolicy>,
+            pilot: char,
+            game: u32,
+            n: Rc<Cell<u64>>,
+        }
+        fn join(v: &[u64]) -> String {
+            v.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(";")
+        }
+        impl StatePolicy for Observed {
+            fn choose(&mut self, state: &GameState, registry: &CardRegistry,
+                      decider: PlayerId, legal: &[Action]) -> Action {
+                let before: Counts = snapshot();
+                clear_maxima();
+                let t = Instant::now();
+                let a = self.inner.choose(state, registry, decider, legal);
+                let secs = t.elapsed().as_secs_f64();
+                let c = snapshot().since(&before);
+                let mut h = std::collections::hash_map::DefaultHasher::new();
+                format!("{a:?}").hash(&mut h);
+                let n = self.n.get();
+                self.n.set(n + 1);
+                let bf = state.objects.objects_in_zone(Zone::Battlefield).count();
+                let flat = |m: [[u64; 2]; 2]| [m[0][0], m[0][1], m[1][0], m[1][1]];
+                debug_assert_eq!(c.char_calls[0].len(), SCOPES);
+                println!(
+                    "decision,{},{decider},{},{n},{},{bf},{},{},{secs:.3},{:016x},{},{},{},{},{},{},{},{},{},{},{}",
+                    self.game, self.pilot, state.turn.turn_number,
+                    state.continuous_effects.len(), legal.len(), h.finish(),
+                    join(&c.char_calls[1]), join(&c.char_calls[0]),
+                    join(&c.char_effects[1]), join(&c.char_effects[0]),
+                    join(&flat(c.legal_calls)), join(&flat(c.legal_len)),
+                    c.rollout_steps, c.rollout_bf_sum, c.rollout_bf_max,
+                    c.rollout_e_sum, c.rollout_e_max);
+                a
+            }
+        }
+
+        // `play_block_with` builds pilot A then pilot B for each game in
+        // `BLOCK_GAMES` order (seat 0 first; A is seat 0 in games 1 and 3), so
+        // counting each pilot's builds names the game.
+        let (built_a, built_b, n) = (Cell::new(0u32), Cell::new(0u32), Rc::new(Cell::new(0u64)));
+        let pilot_a = |s: u64, sd: Vec<DeckList>| -> Box<dyn StatePolicy> {
+            let game = built_a.get();
+            built_a.set(game + 1);
+            Box::new(Observed { inner: vmc(s, sd), pilot: 'A', game, n: Rc::clone(&n) })
+        };
+        let pilot_b = |s: u64, sd: Vec<DeckList>| -> Box<dyn StatePolicy> {
+            let game = built_b.get();
+            built_b.set(game + 1);
+            Box::new(Observed { inner: pimc(s, sd), pilot: 'B', game, n: Rc::clone(&n) })
+        };
+        let t = Instant::now();
+        let points = play_block_with(&decks, &reg, base, 4000, i, j, d, &pilot_a, &pilot_b);
+        if !registered {
+            let [g1, g2, g3, g4] = points;
+            println!("points,{g1},{g2},{g3},{g4}");
+        }
+        println!("done,{:.2}", t.elapsed().as_secs_f64());
+    }
 }

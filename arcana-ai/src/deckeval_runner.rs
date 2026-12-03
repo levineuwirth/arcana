@@ -703,8 +703,10 @@ fn percentile(sorted: &[f32], p: f32) -> f32 {
     }
 }
 
-/// SplitMix64-style deterministic mix of four `u64`s (gauntlet seed derivation).
-fn mix4(a: u64, b: u64, c: u64, d: u64) -> u64 {
+/// SplitMix64-style deterministic mix of four `u64`s (gauntlet seed
+/// derivation). Crate-visible so D42's decision-trace harness derives the
+/// production block schedule's engine seeds from this same function.
+pub(crate) fn mix4(a: u64, b: u64, c: u64, d: u64) -> u64 {
     let mut x = a.wrapping_add(0x9E37_79B9_7F4A_7C15);
     for v in [b, c, d] {
         x ^= v.wrapping_add(0x9E37_79B9_7F4A_7C15);

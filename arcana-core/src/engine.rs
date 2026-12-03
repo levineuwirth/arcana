@@ -2925,514 +2925,15 @@ fn prompt_trigger_targets(
     true
 }
 
-/// Collect the triggers `events` fire, APNAP-sorted: the tag's collection
-/// with `ARCANA_EXACT=off`, the segmented one otherwise, and in `shadow` both,
-/// on clones, panicking unless the lists and the states they leave agree.
-fn collect_pending_triggers(
-    state: &mut GameState,
-    registry: &CardRegistry,
-    event_start: usize,
-    events: &[crate::events::GameEvent],
-) -> Vec<crate::triggers::PendingTrigger> {
-    match crate::exact::mode() {
-        crate::exact::Mode::Off =>
-            collect_pending_triggers_tag(state, registry, event_start, events),
-        crate::exact::Mode::On =>
-            collect_pending_triggers_segmented(state, registry, event_start, events),
-        crate::exact::Mode::Shadow => {
-            let mut old_state = state.clone();
-            let new = collect_pending_triggers_segmented(state, registry, event_start, events);
-            let (new, _) = crate::exact::check("trigger collection", (new, format!("{state:?}")), || {
-                let old = collect_pending_triggers_tag(&mut old_state, registry, event_start, events);
-                (old, format!("{old_state:?}"))
-            });
-            new
-        }
-    }
-}
-
-/// The collection as it was at `a2.3-engine`: the old path of
-/// [`collect_pending_triggers`].
-///
-/// Walk every registered triggered ability on permanents currently
-/// on the battlefield (and in triggering zones for zone-change
-/// triggers), testing each against every event in `events`. Also
-/// drain matching delayed triggers. Returns the merged list
-/// APNAP-sorted.
-fn collect_pending_triggers_tag(
-    state: &mut GameState,
-    registry: &CardRegistry,
-    event_start: usize,
-    events: &[crate::events::GameEvent],
-) -> Vec<crate::triggers::PendingTrigger> {
-    let mut pending: Vec<crate::triggers::PendingTrigger> = Vec::new();
-
-    // 1. Registered triggers from permanents currently in a zone that
-    //    can produce triggers, PLUS last-known-information snapshots
-    //    of objects that already moved this sweep. LKI makes dies /
-    //    leaves-the-battlefield triggers fire for the OLD id the
-    //    event carries, per CR 603.10 / 400.7. We snapshot first so
-    //    we don't hold a borrow while iterating.
-    let mut trigger_sources: Vec<(ObjectId, crate::types::CardId, PlayerId, u8)> =
-        state.objects.iter()
-            .map(|o| (o.id, o.card_id, o.controller, o.visible_face))
-            .collect();
-    // LKI entries are keyed by the pre-move id — which is the id the
-    // leaving/dying events carry — so their triggers correctly match.
-    trigger_sources.extend(
-        state.lki.iter().map(|(id, o)| (*id, o.card_id, o.controller, o.visible_face)));
-
-    // emit/emit_all captured attachment grants against the state of each
-    // event, before SBAs or another instruction could erase/change them.
-    // The caller supplies this batch's log offset independently of the
-    // cursor. Captures made during this scan remain for the next sweep.
-    let mut attached = std::mem::take(&mut state.captured_attachment_triggers)
-        .into_iter().filter(|c| c.event_index >= event_start).peekable();
-    for (offset, event) in events.iter().enumerate() {
-        crate::exact::count(|n| n.source_visits += trigger_sources.len() as u64);
-        for &(source, card_id, controller, visible_face) in &trigger_sources {
-            // A token has no registry definition (card_id 0); its
-            // printed triggers are granted abilities, scanned below. A
-            // `continue` here skipped that scan, so no token's trigger
-            // ever fired (A1.5bg).
-            if let Some(def) = registry.get(card_id) {
-                for ability in &def.triggered_abilities {
-                    // CR 712 — face gate: a back-face-only (or front-only)
-                    // trigger on a transforming DFC fires only while the
-                    // object shows that face. Sidecar lookup; absent = any
-                    // face. Checked before should_fire so a wrong-face
-                    // trigger never even consults its condition.
-                    if let Some(face) = def.trigger_face_gate(ability.id) {
-                        if visible_face != face { continue; }
-                    }
-                    if let Some(pt) = ability.should_fire(
-                        event, source, controller, state, registry)
-                    {
-                        pending.push(pt);
-                    }
-                }
-            }
-            // Granted triggered abilities (Effect::GrantTriggeredAbility,
-            // and a token's printed triggers) live on the object, not the
-            // registry def. Scan them for this source alongside the
-            // printed ones, through last-known information so a departed
-            // source's leave triggers fire: a token's own "when this
-            // dies" read only live objects and never fired (A1.5bg).
-            if let Some(obj) = state.object_or_lki(source) {
-                for granted in &obj.granted_triggered_abilities {
-                    if let Some(pt) = granted.def.should_fire(
-                        event, source, controller, state, registry)
-                    {
-                        pending.push(pt);
-                    }
-                }
-            }
-        }
-
-        // 1b. Attachment-granted triggers already matched their event.
-        // Only the normal intervening-if/frequency gates remain; neither
-        // current attachment nor current ability loss can undo the match.
-        while attached.peek().is_some_and(|c| c.event_index == event_start + offset) {
-            let captured = attached.next().unwrap();
-            if let Some(mut pt) = captured.ability.after_event_match(
-                event, captured.source, captured.controller, state, registry)
-            {
-                pt.effect_override = Some(captured.ability.effect);
-                pending.push(pt);
-            }
-        }
-
-        // 1c. Existing filtered grants retain their collection-time scan.
-        // A later ability-loss timestamp on the host removes the grant;
-        // an earlier one does not. Attachment grants are captured above.
-        let grants: Vec<(crate::targets::ObjectFilter,
-                         crate::triggers::TriggeredAbilityDef,
-                         ObjectId, u64)> =
-            state.continuous_effects.iter()
-                .filter(|e| e.is_live(state))
-                .filter_map(|e| match &e.kind {
-                    crate::layers::ContinuousEffectKind::
-                        FilteredGrantTriggeredAbility { filter, ability } =>
-                            Some((filter.clone(), (**ability).clone(), e.source, e.timestamp)),
-                    _ => None,
-                })
-                .collect();
-        if !grants.is_empty() {
-            let bf: Vec<(ObjectId, PlayerId)> = state.objects
-                .objects_in_zone(Zone::Battlefield)
-                .map(|o| (o.id, o.controller))
-                .collect();
-            for (filter, ability, grant_src, grant_ts) in &grants {
-                let Some(src) = state.objects.get(*grant_src) else { continue; };
-                for &(oid, octrl) in &bf {
-                    if !state.objects.get(oid).is_some_and(|o|
-                        filter.matches_base_with_source(o, state, *grant_src, src.controller))
-                    { continue; }
-                    if state.ability_loss_timestamp(oid)
-                        .is_some_and(|lost| lost > *grant_ts) { continue; }
-                    if let Some(mut pt) = ability.should_fire(
-                        event, oid, octrl, state, registry)
-                    {
-                        pt.effect_override = Some(ability.effect);
-                        pending.push(pt);
-                    }
-                }
-            }
-        }
-
-        // 2. Delayed triggers matching this event. `take_matching_delayed_triggers`
-        //    is APNAP-sorted internally; we re-sort after merging with
-        //    registered-trigger matches anyway.
-        let delayed = state.take_matching_delayed_triggers(event, registry);
-        pending.extend(delayed);
-
-        // 3. Synthesized Ward triggers (CR 702.21a). Ward lives on
-        //    [`crate::objects::Characteristics::keywords`] rather than as a
-        //    registered [`crate::triggers::TriggeredAbilityDef`], so we
-        //    synthesize a PendingTrigger here for any battlefield object
-        //    with Ward whose id matches this `BecomesTarget` event and
-        //    whose controller is opposed to the event's caster. Dispatch
-        //    at resolution time uses the [`WARD_TRIGGER_ID`] sentinel.
-        if let crate::events::GameEvent::BecomesTarget { target, controller: caster, .. } = event {
-            if let Some(ward_obj) = state.objects.get(*target) {
-                if ward_obj.zone.is_battlefield()
-                    && ward_obj.controller != *caster
-                {
-                    let has_ward = state.effective_keywords(*target).iter()
-                        .any(|kw| matches!(kw,
-                            crate::effects::KeywordAbility::Ward(_)));
-                    if has_ward {
-                        pending.push(crate::triggers::PendingTrigger {
-                            source: *target,
-                            trigger_id: WARD_TRIGGER_ID,
-                            controller: ward_obj.controller,
-                            trigger_event: event.clone(),
-                            targets: crate::targets::TargetSelection::new(),
-                            effect_override: None,
-                            affected: None,
-                        });
-                    }
-                }
-            }
-        }
-
-        // 3b. Synthesized keyword *death* triggers: Undying (CR
-        //     702.92e), Persist (CR 702.78e), Afterlife (CR 702.107a).
-        //     The `Dies` event carries the pre-move id; we read the
-        //     dying permanent's last-known snapshot (LKI, keyed by
-        //     that id) for keywords + counters, and pair it with the
-        //     same-sweep `ZoneChange` to learn the new graveyard id
-        //     the resolver acts on. The undying/persist "had no
-        //     counter" gate is decided here (LKI is gone by
-        //     resolution), so synthesizing the trigger *is* the
-        //     intervening-if.
-        if let crate::events::GameEvent::Dies { object_id } = event {
-            // Paired same-sweep ZoneChange (battlefield→graveyard);
-            // its `new_id` is the graveyard object the resolver acts
-            // on. Cloned whole so it travels on the stack entry.
-            let zc = events.iter().find(|e| matches!(e,
-                crate::events::GameEvent::ZoneChange {
-                    object_id: oid, new_id: _,
-                    to: Zone::Graveyard(_), .. }
-                if oid == object_id)).cloned();
-            if let (Some(snap), Some(zc)) =
-                (state.lki.get(object_id), zc)
-            {
-                use crate::effects::KeywordAbility as KA;
-                let kws = snap.characteristics.keywords.clone();
-                let owner = snap.owner;
-                let no_plus = snap.count_counters(
-                    crate::types::CounterKind::PlusOnePlusOne) == 0;
-                let no_minus = snap.count_counters(
-                    crate::types::CounterKind::MinusOneMinusOne) == 0;
-                let mut synth = |tid: crate::types::TriggerId| {
-                    pending.push(crate::triggers::PendingTrigger {
-                        source: *object_id,
-                        trigger_id: tid,
-                        controller: owner,
-                        trigger_event: zc.clone(),
-                        targets: crate::targets::TargetSelection::new(),
-                        effect_override: None,
-                        affected: None,
-                    });
-                };
-                if kws.contains(&KA::Undying) && no_plus {
-                    synth(UNDYING_TRIGGER_ID);
-                }
-                if kws.contains(&KA::Persist) && no_minus {
-                    synth(PERSIST_TRIGGER_ID);
-                }
-                if let Some(n) = kws.iter().find_map(|k| match k {
-                    KA::Afterlife(n) => Some(*n),
-                    _ => None,
-                }) {
-                    synth(AFTERLIFE_TRIGGER_ID_BASE - n.clamp(1, AFTERLIFE_MAX));
-                }
-                if let Some(n) = kws.iter().find_map(|k| match k {
-                    KA::Soulshift(n) => Some(*n as u32),
-                    _ => None,
-                }) {
-                    synth(SOULSHIFT_TRIGGER_ID_BASE - n.clamp(1, SOULSHIFT_MAX));
-                }
-            }
-        }
-
-        // 3d. Synthesized attack-keyword triggers (Pass 3.3). Gates
-        //     that depend on the attack declaration / life totals are
-        //     evaluated here against fresh combat state; the resolver
-        //     reads the rest from the carried event + live objects
-        //     (attackers are still on the battlefield at this point).
-        if let crate::events::GameEvent::AttacksDeclared { attackers } = event {
-            use crate::effects::KeywordAbility as KA;
-            let synth = |src: ObjectId, tid: crate::types::TriggerId,
-                          pend: &mut Vec<crate::triggers::PendingTrigger>| {
-                let ctrl = state.objects.get(src)
-                    .map(|o| o.controller).unwrap_or(0);
-                pend.push(crate::triggers::PendingTrigger {
-                    source: src,
-                    trigger_id: tid,
-                    controller: ctrl,
-                    trigger_event: event.clone(),
-                    targets: crate::targets::TargetSelection::new(),
-                    effect_override: None,
-                    affected: None,
-                });
-            };
-            // Exalted (CR 702.83a): a creature attacking alone. One
-            // trigger per permanent its controller has with exalted.
-            if attackers.len() == 1 {
-                let lone = attackers[0].attacker;
-                if let Some(ctrl) =
-                    state.objects.get(lone).map(|o| o.controller)
-                {
-                    let exalted: Vec<ObjectId> = state.objects
-                        .objects_in_zone(Zone::Battlefield)
-                        .filter(|o| o.controller == ctrl)
-                        .map(|o| o.id)
-                        .filter(|id| state.effective_keywords(*id)
-                            .contains(&KA::Exalted))
-                        .collect();
-                    for src in exalted { synth(src, EXALTED_TRIGGER_ID, &mut pending); }
-                }
-            }
-            for decl in attackers {
-                let a = decl.attacker;
-                let kws = state.effective_keywords(a);
-                if kws.contains(&KA::BattleCry) {
-                    synth(a, BATTLE_CRY_TRIGGER_ID, &mut pending);
-                }
-                if kws.contains(&KA::Mentor) {
-                    synth(a, MENTOR_TRIGGER_ID, &mut pending);
-                }
-                if kws.contains(&KA::Enlist) {
-                    synth(a, ENLIST_TRIGGER_ID, &mut pending);
-                }
-                if kws.contains(&KA::Provoke) {
-                    synth(a, PROVOKE_TRIGGER_ID, &mut pending);
-                }
-                // Dethrone (CR 702.104a): attacks the player with the
-                // most life (ties count). Planeswalker/Battle attacks
-                // don't qualify.
-                if kws.contains(&KA::Dethrone) {
-                    if let crate::combat::DefendingEntity::Player(p) =
-                        decl.defending
-                    {
-                        let max_life = state.players.iter()
-                            .map(|pl| pl.life).max().unwrap_or(i32::MIN);
-                        if state.players.get(p as usize)
-                            .is_some_and(|pl| pl.life == max_life)
-                        {
-                            synth(a, DETHRONE_TRIGGER_ID, &mut pending);
-                        }
-                    }
-                }
-            }
-        }
-        // Renown (CR 702.111a): combat damage to a player, once, while
-        // not yet renowned.
-        if let crate::events::GameEvent::DamageDealt {
-            source, target: crate::events::DamageTarget::Player(_),
-            is_combat: true, ..
-        } = event {
-            use crate::effects::KeywordAbility as KA;
-            let renown = state.objects.get(*source)
-                .is_some_and(|o| !o.status.renowned)
-                && state.effective_keywords(*source).iter()
-                    .any(|k| matches!(k, KA::Renown(_)));
-            if renown {
-                let ctrl = state.objects.get(*source)
-                    .map(|o| o.controller).unwrap_or(0);
-                pending.push(crate::triggers::PendingTrigger {
-                    source: *source,
-                    trigger_id: RENOWN_TRIGGER_ID,
-                    controller: ctrl,
-                    trigger_event: event.clone(),
-                    targets: crate::targets::TargetSelection::new(),
-                    effect_override: None,
-                    affected: None,
-                });
-            }
-        }
-
-        // 3e. Synthesized block-time combat statics (Pass 3.4).
-        //     Flanking + Bushido-as-blocker fire per `CreatureBlocks`
-        //     pairing; Rampage + Bushido-as-blocked fire once per
-        //     blocked attacker via `CreatureBlocked`.
-        {
-            use crate::effects::KeywordAbility as KA;
-            let push = |src: ObjectId, tid: crate::types::TriggerId,
-                        pend: &mut Vec<crate::triggers::PendingTrigger>| {
-                let ctrl = state.objects.get(src)
-                    .map(|o| o.controller).unwrap_or(0);
-                pend.push(crate::triggers::PendingTrigger {
-                    source: src, trigger_id: tid, controller: ctrl,
-                    trigger_event: event.clone(),
-                    targets: crate::targets::TargetSelection::new(),
-                    effect_override: None,
-                    affected: None,
-                });
-            };
-            match event {
-                crate::events::GameEvent::CreatureBlocks { blocker, attacker } => {
-                    let atk_kw = state.effective_keywords(*attacker);
-                    let blk_kw = state.effective_keywords(*blocker);
-                    let blocker_has_flanking =
-                        blk_kw.iter().any(|k| matches!(k, KA::Flanking));
-                    if atk_kw.iter().any(|k| matches!(k, KA::Flanking))
-                        && !blocker_has_flanking
-                    {
-                        push(*attacker, FLANKING_TRIGGER_ID, &mut pending);
-                    }
-                    if blk_kw.iter().any(|k| matches!(k, KA::Bushido(_))) {
-                        push(*blocker, BUSHIDO_TRIGGER_ID, &mut pending);
-                    }
-                }
-                crate::events::GameEvent::CreatureBlocked { attacker, blockers } => {
-                    let kw = state.effective_keywords(*attacker);
-                    if kw.iter().any(|k| matches!(k, KA::Rampage(_)))
-                        && blockers.len() > 1
-                    {
-                        push(*attacker, RAMPAGE_TRIGGER_ID, &mut pending);
-                    }
-                    if kw.iter().any(|k| matches!(k, KA::Bushido(_))) {
-                        push(*attacker, BUSHIDO_TRIGGER_ID, &mut pending);
-                    }
-                }
-                _ => {}
-            }
-        }
-
-        // 3f. Pass 3.6 long tail. Evolve: a creature its controller
-        //     controls entered with greater power OR toughness.
-        if let crate::events::GameEvent::EntersBattlefield { object_id, .. } = event {
-            use crate::effects::KeywordAbility as KA;
-            if let Some(entrant) = state.objects.get(*object_id) {
-                if entrant.is_creature() && entrant.zone.is_battlefield() {
-                    let ctrl = entrant.controller;
-                    let ep = state.computed_power(*object_id).unwrap_or(0);
-                    let et = state.computed_toughness(*object_id).unwrap_or(0);
-                    let evolvers: Vec<ObjectId> = state.objects
-                        .objects_in_zone(Zone::Battlefield)
-                        .filter(|o| o.controller == ctrl && o.id != *object_id)
-                        .map(|o| o.id)
-                        .filter(|id| state.effective_keywords(*id)
-                            .iter().any(|k| matches!(k, KA::Evolve)))
-                        .filter(|id| {
-                            ep > state.computed_power(*id).unwrap_or(i32::MAX)
-                            || et > state.computed_toughness(*id).unwrap_or(i32::MAX)
-                        })
-                        .collect();
-                    for src in evolvers {
-                        let c = state.objects.get(src)
-                            .map(|o| o.controller).unwrap_or(0);
-                        pending.push(crate::triggers::PendingTrigger {
-                            source: src, trigger_id: EVOLVE_TRIGGER_ID,
-                            controller: c, trigger_event: event.clone(),
-                            targets: crate::targets::TargetSelection::new(),
-                            effect_override: None,
-                            affected: None,
-                        });
-                    }
-                }
-            }
-        }
-        // Pass 4.1c/d — Devour / Amplify: the entering creature
-        // itself, if it has the keyword, posts an ETB choice.
-        if let crate::events::GameEvent::EntersBattlefield { object_id, .. } = event {
-            use crate::effects::KeywordAbility as KA;
-            let live = state.objects.get(*object_id)
-                .is_some_and(|o| o.is_creature() && o.zone.is_battlefield());
-            if live {
-                let kws = state.effective_keywords(*object_id);
-                let c = state.objects.get(*object_id)
-                    .map(|o| o.controller).unwrap_or(0);
-                let mut synth = |tid: crate::types::TriggerId| {
-                    pending.push(crate::triggers::PendingTrigger {
-                        source: *object_id, trigger_id: tid,
-                        controller: c, trigger_event: event.clone(),
-                        targets: crate::targets::TargetSelection::new(),
-                        effect_override: None,
-                        affected: None,
-                    });
-                };
-                if kws.iter().any(|k| matches!(k, KA::Devour(_))) {
-                    synth(DEVOUR_TRIGGER_ID);
-                }
-                if kws.iter().any(|k| matches!(k, KA::Amplify(_))) {
-                    synth(AMPLIFY_TRIGGER_ID);
-                }
-                if kws.iter().any(|k| matches!(k, KA::Unleash)) {
-                    synth(UNLEASH_TRIGGER_ID);
-                }
-            }
-        }
-        // Fading/Vanishing upkeep tick — active player's permanents.
-        if let crate::events::GameEvent::StepBegins {
-            step: crate::turn::Step::Upkeep
-        } = event {
-            use crate::effects::KeywordAbility as KA;
-            let ap = state.active_player();
-            // "Until your next upkeep" effects end as this player's
-            // upkeep begins.
-            state.expire_until_next_upkeep_effects(ap);
-            let ids: Vec<ObjectId> = state.objects
-                .objects_in_zone(Zone::Battlefield)
-                .filter(|o| o.controller == ap)
-                .map(|o| o.id)
-                .filter(|id| state.effective_keywords(*id).iter()
-                    .any(|k| matches!(k, KA::Fading(_) | KA::Vanishing(_))))
-                .collect();
-            for src in ids {
-                pending.push(crate::triggers::PendingTrigger {
-                    source: src, trigger_id: FADEVANISH_TRIGGER_ID,
-                    controller: ap, trigger_event: event.clone(),
-                    targets: crate::targets::TargetSelection::new(),
-                    effect_override: None,
-                    affected: None,
-                });
-            }
-        }
-
-        // 4. Auto-applied keyword triggers that bypass the stack in
-        //    Phase 1. These are known, bounded behaviors we don't yet
-        //    route through the full TriggeredAbilityDef system.
-        apply_prowess_on_cast(state, event);
-    }
-
-    crate::triggers::sort_by_apnap(
-        &mut pending, state.active_player(), state.num_players());
-    pending
-}
-
-/// The collection in read-only segments (A1.5bx, D45): the new path of
-/// [`collect_pending_triggers`], computing the same list and leaving the
-/// same state.
+/// Collect the triggers `events` fire, APNAP-sorted, in read-only segments
+/// (A1.5bx, D45). It computes the same list, and leaves the same state, as
+/// the per-event scan of every source at `a2.3-engine` did.
 ///
 /// Each segment holds a memo scope borrowed from `state`, so nothing in it
 /// can write the state, and characteristics computed in it are reused until
 /// it ends. A segment ends before each of the collection's three writes,
 /// which run at their original points, and a fresh one starts after:
-/// - a delayed trigger matches the event (W1): the tag's
+/// - a delayed trigger matches the event (W1):
 ///   `take_matching_delayed_triggers` runs, removing one-shots there;
 /// - an upkeep begins (W2): until-next-upkeep effects expire after the
 ///   event's registered and delayed matching, before fading and vanishing;
@@ -3446,12 +2947,13 @@ fn collect_pending_triggers_tag(
 ///   otherwise;
 /// - each segment finds the battlefield's evolvers once, in battlefield
 ///   order, on its first entering creature, instead of per entrant.
-fn collect_pending_triggers_segmented(
+fn collect_pending_triggers(
     state: &mut GameState,
     registry: &CardRegistry,
     event_start: usize,
     events: &[crate::events::GameEvent],
 ) -> Vec<crate::triggers::PendingTrigger> {
+    let _diag = crate::diag::scope(crate::diag::Scope::Triggers);
     let mut pending: Vec<crate::triggers::PendingTrigger> = Vec::new();
 
     // 1. The trigger sources, as in the tag: every object, then every LKI
@@ -3959,14 +3461,7 @@ fn collect_pending_triggers_segmented(
                 let ap = state.active_player();
                 state.expire_until_next_upkeep_effects(ap);
             }
-            Some(Write::Prowess(pumped)) => {
-                for id in pumped {
-                    state.add_continuous_effect(
-                        crate::layers::ContinuousEffect::pump(
-                            /*source=*/ id, id,
-                            1, 1, crate::layers::Duration::EndOfTurn));
-                }
-            }
+            Some(Write::Prowess(pumped)) => pump_prowess(state, pumped),
         }
     }
 
@@ -3975,8 +3470,8 @@ fn collect_pending_triggers_segmented(
     pending
 }
 
-/// The creatures a noncreature `SpellCast` pumps by prowess, in the order
-/// [`apply_prowess_on_cast`] pumps them; empty for any other event.
+/// The creatures a noncreature `SpellCast` pumps by prowess, in battlefield
+/// order; empty for any other event.
 fn prowess_targets(state: &GameState, event: &crate::events::GameEvent) -> Vec<ObjectId> {
     use crate::effects::KeywordAbility;
     let crate::events::GameEvent::SpellCast {
@@ -3993,32 +3488,26 @@ fn prowess_targets(state: &GameState, event: &crate::events::GameEvent) -> Vec<O
         .collect()
 }
 
-/// CR 702.108 — Prowess: "Whenever you cast a noncreature spell, this
-/// creature gets +1/+1 until end of turn." Phase 1 applies the pump
-/// directly (bypasses the stack) because the trigger has no agent
-/// choice. Runs once per SpellCast event.
-fn apply_prowess_on_cast(state: &mut GameState, event: &crate::events::GameEvent) {
-    use crate::effects::KeywordAbility;
-    let crate::events::GameEvent::SpellCast {
-        object_id: cast_id, controller: caster, ..
-    } = event else { return; };
-    // Is the cast spell noncreature?
-    let is_creature_cast = state.objects.get(*cast_id)
-        .is_some_and(|o| o.is_creature());
-    if is_creature_cast { return; }
-
-    let targets: Vec<ObjectId> = state.objects
-        .objects_in_zone(Zone::Battlefield)
-        .filter(|o| o.controller == *caster
-            && state.has_keyword(o.id, &KeywordAbility::Prowess))
-        .map(|o| o.id)
-        .collect();
-    for id in targets {
+/// Prowess (CR 702.108a): +1/+1 until end of turn for each of `ids`, in
+/// order, so with increasing timestamps.
+fn pump_prowess(state: &mut GameState, ids: Vec<ObjectId>) {
+    for id in ids {
         state.add_continuous_effect(
             crate::layers::ContinuousEffect::pump(
                 /*source=*/ id, id,
                 1, 1, crate::layers::Duration::EndOfTurn));
     }
+}
+
+/// CR 702.108 — Prowess: "Whenever you cast a noncreature spell, this
+/// creature gets +1/+1 until end of turn." Phase 1 applies the pump
+/// directly (bypasses the stack) because the trigger has no agent
+/// choice. Runs once per SpellCast event.
+/// A cast's prowess pumps on their own, as trigger collection applies them.
+#[cfg(test)]
+fn apply_prowess_on_cast(state: &mut GameState, event: &crate::events::GameEvent) {
+    let ids = prowess_targets(state, event);
+    pump_prowess(state, ids);
 }
 
 // =============================================================================
@@ -6596,6 +6085,53 @@ mod resolution_choice_framework_tests {
         assert_eq!(fp(100, 7), fp(200, 7));
         // Different card identity → different fingerprint.
         assert_ne!(fp(100, 7), fp(100, 8));
+    }
+
+    #[test]
+    fn loop_fingerprint_sees_every_field_it_names() {
+        use crate::objects::{Characteristics, GameObject};
+        use crate::types::CounterKind;
+        use crate::zones::Zone;
+        let base = || {
+            let mut s = GameState::new(2, 0);
+            for (id, zone) in [(10, Zone::Battlefield), (11, Zone::Hand(0)), (12, Zone::Library(1)),
+                               (13, Zone::Graveyard(1)), (14, Zone::Exile)] {
+                let chars = Characteristics { name: id, types: TypeLine::CREATURE.into(), ..Default::default() };
+                let mut o = GameObject::new(id, 0, zone, 1, chars);
+                o.controller = 0;
+                s.objects.insert(o);
+            }
+            s
+        };
+        let add = |s: &mut GameState, id: ObjectId, name: u32, zone: Zone| {
+            let chars = Characteristics { name, types: TypeLine::CREATURE.into(), ..Default::default() };
+            let mut o = GameObject::new(id, 0, zone, 1, chars);
+            o.controller = 0;
+            s.objects.insert(o);
+        };
+        let fp0 = base().loop_fingerprint();
+        assert_eq!(fp0, base().loop_fingerprint());
+        let mut variants: Vec<(&str, u64)> = Vec::new();
+        let mut s = base(); add(&mut s, 20, 99, Zone::Hand(0)); variants.push(("hand 0 size", s.loop_fingerprint()));
+        let mut s = base(); add(&mut s, 20, 99, Zone::Hand(1)); variants.push(("hand 1 size", s.loop_fingerprint()));
+        let mut s = base(); add(&mut s, 20, 99, Zone::Library(0)); variants.push(("library 0 size", s.loop_fingerprint()));
+        let mut s = base(); add(&mut s, 20, 99, Zone::Library(1)); variants.push(("library 1 size", s.loop_fingerprint()));
+        let mut s = base(); add(&mut s, 20, 10, Zone::Battlefield); variants.push(("second copy", s.loop_fingerprint()));
+        let mut s = base(); s.objects.get_mut(10).unwrap().status.tapped = true; variants.push(("tapped", s.loop_fingerprint()));
+        let mut s = base(); s.objects.get_mut(10).unwrap().controller = 1; variants.push(("controller", s.loop_fingerprint()));
+        let mut s = base(); s.objects.get_mut(10).unwrap().counters.insert(CounterKind::PlusOnePlusOne, 1); variants.push(("counter", s.loop_fingerprint()));
+        let mut s = base(); s.objects.get_mut(10).unwrap().counters.insert(CounterKind::PlusOnePlusOne, 2); variants.push(("two counters", s.loop_fingerprint()));
+        let mut s = base(); s.objects.set_zone(13, Zone::Exile); variants.push(("graveyard to exile", s.loop_fingerprint()));
+        let mut s = base(); s.players[1].life -= 1; variants.push(("life", s.loop_fingerprint()));
+        for (i, (what, v)) in variants.iter().enumerate() {
+            assert_ne!(*v, fp0, "{what} leaves the fingerprint unchanged");
+            for (other, w) in &variants[i + 1..] {
+                assert_ne!(v, w, "{what} and {other} collide");
+            }
+        }
+        // Moving a card between two of a player's hidden zones changes a size each way.
+        let mut a = base(); a.objects.set_zone(11, Zone::Library(0));
+        assert_ne!(a.loop_fingerprint(), fp0);
     }
 
     #[test]
@@ -13847,37 +13383,29 @@ mod tests {
     //
     // Each boundary test builds a batch where a memo or a hoisted scan held
     // across one of the collection's writes would answer from before it, and
-    // checks the answer in both modes, and the states they leave.
+    // checks that the collection answers from after it.
 
-    use crate::exact::{self, Mode};
+    use crate::exact;
     use crate::effects::Effect;
     use crate::triggers::{TriggerCondition, TriggeredAbilityDef, TriggerFrequency};
 
-    /// Collect `events` on a clone of `state` in `mode`: the (source, trigger
-    /// id) pairs, the state after as `Debug`, and the work counts.
-    fn collect_in(
-        mode: Mode, state: &GameState, registry: &crate::registry::CardRegistry,
-        events: &[GameEvent],
-    ) -> (Vec<(ObjectId, crate::types::TriggerId)>, String, exact::Counts) {
+    /// Collect `events` on a clone of `state`: the (source, trigger id)
+    /// pairs and the work counts.
+    fn collect_counted(
+        state: &GameState, registry: &crate::registry::CardRegistry, events: &[GameEvent],
+    ) -> (Vec<(ObjectId, crate::types::TriggerId)>, exact::Counts) {
         let mut s = state.clone();
         let start = s.event_log.len();
         exact::reset_counts();
-        let got = exact::with_mode(mode, || collect_pending_triggers(&mut s, registry, start, events));
-        let counts = exact::counts();
-        (got.iter().map(|p| (p.source, p.trigger_id)).collect(), format!("{s:?}"), counts)
+        let got = collect_pending_triggers(&mut s, registry, start, events);
+        (got.iter().map(|p| (p.source, p.trigger_id)).collect(), exact::counts())
     }
 
-    /// Both modes agree, triggers and state; the triggers.
-    fn collect_both(
+    /// The (source, trigger id) pairs `events` fire on a clone of `state`.
+    fn collect(
         state: &GameState, registry: &crate::registry::CardRegistry, events: &[GameEvent],
     ) -> Vec<(ObjectId, crate::types::TriggerId)> {
-        let (on, on_state, _) = collect_in(Mode::On, state, registry, events);
-        let (off, off_state, _) = collect_in(Mode::Off, state, registry, events);
-        assert_eq!(on, off, "segmented and tag collections differ");
-        assert!(on_state == off_state, "segmented and tag collections leave different states");
-        let (shadow, _, _) = collect_in(Mode::Shadow, state, registry, events);
-        assert_eq!(shadow, on);
-        on
+        collect_counted(state, registry, events).0
     }
 
     fn etb_event(id: ObjectId) -> GameEvent {
@@ -13940,7 +13468,7 @@ mod tests {
         let a = deploy(&mut state, &registry, small);
         let b = deploy(&mut state, &registry, big);
         let batch = [etb_event(a), noncreature_cast_event(&state), etb_event(b)];
-        let got = collect_both(&state, &registry, &batch);
+        let got = collect(&state, &registry, &batch);
         assert!(!got.iter().any(|&(_, t)| t == EVOLVE_TRIGGER_ID),
             "the pumped 3/3 evolver does not evolve for a 3/3: {got:?}");
     }
@@ -13961,7 +13489,7 @@ mod tests {
         let a = deploy(&mut state, &registry, small);
         let b = deploy(&mut state, &registry, big);
         let batch = [etb_event(a), GameEvent::StepBegins { step: Step::Upkeep }, etb_event(b)];
-        let got = collect_both(&state, &registry, &batch);
+        let got = collect(&state, &registry, &batch);
         assert_eq!(got.iter().filter(|&&(s, t)| s == evolver && t == EVOLVE_TRIGGER_ID).count(), 1,
             "only the entry after the expiry evolves: {got:?}");
     }
@@ -13985,7 +13513,7 @@ mod tests {
         let id = deploy(&mut state, &registry, card);
         state.add_continuous_effect(crate::layers::ContinuousEffect::grant_keyword(
             id, id, Vanishing(1), crate::layers::Duration::UntilNextUpkeepOf(0)));
-        let got = collect_both(&state, &registry, &[GameEvent::StepBegins { step: Step::Upkeep }]);
+        let got = collect(&state, &registry, &[GameEvent::StepBegins { step: Step::Upkeep }]);
         assert_eq!(got, vec![(id, 1)],
             "the registered trigger sees the grant; the tick sees it gone: {got:?}");
     }
@@ -14016,7 +13544,7 @@ mod tests {
             intervening_if: None, effect: no_effects, fire_once: true,
             expires_end_of_turn: false, expires_at_turn_of: None, affected: None,
         });
-        let got = collect_both(&state, &registry, &[etb_event(a), etb_event(b)]);
+        let got = collect(&state, &registry, &[etb_event(a), etb_event(b)]);
         assert_eq!(got.iter().filter(|&&(_, t)| t == 0).count(), 1, "the one-shot fires once: {got:?}");
         assert_eq!(got.iter().filter(|&&(s, t)| s == w && t == 1).count(), 1,
             "the watcher fires at the second entry only: {got:?}");
@@ -14025,7 +13553,7 @@ mod tests {
     #[test]
     fn exact_collection_runs_a_delayed_predicate_once() {
         // The review's second witness: a matching delayed trigger's
-        // intervening-if runs once per event in both modes. The predicate
+        // intervening-if runs once per event. The predicate
         // counts its calls on this thread and always holds, so a second
         // evaluation changes no result, only the count.
         thread_local! { static CALLS: std::cell::Cell<u32> = const { std::cell::Cell::new(0) }; }
@@ -14046,61 +13574,60 @@ mod tests {
             intervening_if: Some(counted), effect: no_effects, fire_once: true,
             expires_end_of_turn: false, expires_at_turn_of: None, affected: None,
         });
-        let mut calls = Vec::new();
-        let mut fired = Vec::new();
-        for mode in [Mode::Off, Mode::On] {
-            CALLS.with(|c| c.set(0));
-            let (got, _, _) = collect_in(mode, &state, &registry, &[etb_event(a)]);
-            calls.push(CALLS.with(|c| c.get()));
-            fired.push(got);
-        }
-        assert_eq!(fired[0], fired[1]);
-        assert_eq!(calls, vec![1, 1], "the predicate runs once in each mode");
+        CALLS.with(|c| c.set(0));
+        collect(&state, &registry, &[etb_event(a)]);
+        assert_eq!(CALLS.with(|c| c.get()), 1, "the predicate runs once");
     }
 
     #[test]
     fn exact_collection_scans_each_evolver_once_per_segment() {
         // Twenty entries onto a board of twenty creatures and one evolver:
-        // the tag recomputes every creature's keywords per entry, the
-        // segmented collection once. Reverting the hoist or the memo fails
-        // the count even though both agree.
-        use crate::effects::KeywordAbility::Evolve;
+        // the tag recomputed every creature's keywords per entry (at least
+        // 20 * 20 pipelines), the segmented collection does so once per
+        // segment. Reverting the hoist or the memo fails the count.
+        use crate::effects::KeywordAbility::{Evolve, Flying};
         let mut registry = crate::registry::CardRegistry::new();
         let ev = register_kw_pt(&mut registry, vec![Evolve], 9, 9);
         let plain = register_kw_pt(&mut registry, vec![], 1, 1);
-        let mut state = GameState::new(2, 0);
-        deploy(&mut state, &registry, ev);
-        // A keyword grant elsewhere disables the keyword shortcut, so every
-        // keyword query runs the pipeline unless the memo serves it.
-        let grantee = deploy(&mut state, &registry, plain);
-        state.add_continuous_effect(crate::layers::ContinuousEffect::grant_keyword(
-            grantee, grantee, crate::effects::KeywordAbility::Flying,
-            crate::layers::Duration::EndOfTurn));
-        let entrants: Vec<ObjectId> = (0..20).map(|_| deploy(&mut state, &registry, plain)).collect();
-        let batch: Vec<GameEvent> = entrants.iter().map(|&id| etb_event(id)).collect();
-        collect_both(&state, &registry, &batch);
-        let (_, _, on) = collect_in(Mode::On, &state, &registry, &batch);
-        let (_, _, off) = collect_in(Mode::Off, &state, &registry, &batch);
-        assert!(off.pipelines >= 20 * 20, "the tag runs a pipeline per creature per entry: {off:?}");
-        assert!(on.pipelines <= 2 * 22 + 40, "one pipeline per object per segment, plus each entrant: {on:?}");
-        assert!(on.memo_hits > 0, "{on:?}");
-        assert!(on.source_visits < off.source_visits,
-            "creatures with no trigger are not visited: {on:?} against {off:?}");
+        let board = |effect: &dyn Fn(ObjectId) -> crate::layers::ContinuousEffect| {
+            let mut state = GameState::new(2, 0);
+            deploy(&mut state, &registry, ev);
+            let other = deploy(&mut state, &registry, plain);
+            state.add_continuous_effect(effect(other));
+            let entrants: Vec<ObjectId> = (0..20).map(|_| deploy(&mut state, &registry, plain)).collect();
+            let batch: Vec<GameEvent> = entrants.iter().map(|&id| etb_event(id)).collect();
+            collect_counted(&state, &registry, &batch).1
+        };
+        // An effect that can reach any creature (a keyword anthem for the
+        // other player) disables both the keyword shortcut and the printed
+        // view, so every query runs the pipeline unless the memo serves it.
+        let any = board(&|src| crate::layers::ContinuousEffect::keyword_anthem(
+            src, 1, Flying, crate::layers::Duration::EndOfTurn));
+        assert!(any.pipelines <= 2 * 22 + 40, "one pipeline per object per segment, plus each entrant: {any:?}");
+        assert!(any.memo_hits > 0, "{any:?}");
+        assert_eq!(any.printed_views, 0, "{any:?}");
+        assert_eq!(any.source_visits, 0, "no creature here has a trigger, so none is visited: {any:?}");
+        // A grant to one creature: the others read in place, and only that
+        // one runs the pipeline.
+        let one = board(&|src| crate::layers::ContinuousEffect::grant_keyword(
+            src, src, Flying, crate::layers::Duration::EndOfTurn));
+        assert!(one.pipelines <= 2, "only the grantee runs the pipeline: {one:?}");
+        assert!(one.printed_views > 20, "{one:?}");
     }
 
     /// A1.5bx's size series (D45): the Liliana, the Last Hope emblem's step
-    /// on a board of `z` 2/2 Zombie tokens. Timed, in each mode from the same
-    /// board: the trigger's Zombie count (the card's filter, through
-    /// `script::count_matching`), `2 + z` `CreateToken` effects executed on
-    /// the battlefield, and the settle that follows. Checked outside the
-    /// timer: `z + 2` tokens created and `z + 2` entries logged, and the two
-    /// modes' states equal. Prints
-    /// `scaling,<board>,<mode>,<z>,<seconds>,<pipelines>,<memo hits>,<keyword shortcuts>,<source visits>`.
+    /// on a board of `z` 2/2 Zombie tokens. Timed: the trigger's Zombie count
+    /// (the card's filter, through `script::count_matching`), `2 + z`
+    /// `CreateToken` effects executed on the battlefield, and the settle that
+    /// follows; then, on the board after, a clone of the state and legal
+    /// actions in a main phase. Checked outside the timer: `z + 2` tokens
+    /// created and `z + 2` entries logged. Prints
+    /// `scaling,<board>,<z>,<seconds>,<pipelines>,<memo hits>,<keyword shortcuts>,<source visits>,<clone seconds>,<legal seconds>`.
     /// Two boards: tokens alone, and tokens beside one creature with an
     /// "another creature enters" trigger and a keyword grant in play, so the
     /// registered scan and the layer pipeline both run.
     ///
-    /// `EMBLEM_SIZES=250,500,1000,2000 ARCANA_EXACT=off cargo test -p arcana-core --release --lib exact_emblem_scaling -- --ignored --nocapture`
+    /// `EMBLEM_SIZES=250,500,1000,2000 cargo test -p arcana-core --release --lib exact_emblem_scaling -- --ignored --nocapture`
     #[test]
     #[ignore]
     fn exact_emblem_scaling() {
@@ -14148,28 +13675,30 @@ mod tests {
                 settle(&mut base);
                 let before = base.objects.objects_in_zone(Zone::Battlefield).count();
                 let log_from = base.event_log.len();
-                let mut states: Vec<String> = Vec::new();
-                for mode in [Mode::Off, Mode::On] {
-                    let mut s = base.clone();
-                    exact::reset_counts();
-                    let t = std::time::Instant::now();
-                    exact::with_mode(mode, || {
-                        let x = 2 + crate::script::count_matching(&s, &filter, 0);
-                        for _ in 0..x { make.execute(&mut s); }
-                        run_sba_and_triggers(&mut s, &registry);
-                    });
-                    let secs = t.elapsed().as_secs_f64();
-                    let n = exact::counts();
-                    assert_eq!(s.objects.objects_in_zone(Zone::Battlefield).count(), before + z + 2,
-                        "{board} {z} {mode:?}: z + 2 tokens");
-                    assert_eq!(entries(&s, log_from), z + 2, "{board} {z} {mode:?}: z + 2 entries");
-                    println!("scaling,{board},{mode:?},{z},{secs:.4},{},{},{},{}",
-                        n.pipelines, n.memo_hits, n.keyword_shortcuts, n.source_visits);
-                    states.push(format!("{s:?}"));
-                }
-                assert!(states[0] == states[1], "{board} {z}: the modes settle differently");
+                let mut s = base.clone();
+                exact::reset_counts();
+                let t = std::time::Instant::now();
+                let x = 2 + crate::script::count_matching(&s, &filter, 0);
+                for _ in 0..x { make.execute(&mut s); }
+                run_sba_and_triggers(&mut s, &registry);
+                let secs = t.elapsed().as_secs_f64();
+                let n = exact::counts();
+                assert_eq!(s.objects.objects_in_zone(Zone::Battlefield).count(), before + z + 2,
+                    "{board} {z}: z + 2 tokens");
+                assert_eq!(entries(&s, log_from), z + 2, "{board} {z}: z + 2 entries");
+                let t = std::time::Instant::now();
+                let copy = s.clone();
+                let clone_secs = t.elapsed().as_secs_f64();
+                drop(copy);
+                s.turn.phase = crate::turn::Phase::PreCombatMain;
+                s.turn.step = crate::turn::Step::Main;
+                let t = std::time::Instant::now();
+                let legal = crate::legal_actions::legal_actions(&s, &registry);
+                let legal_secs = t.elapsed().as_secs_f64();
+                assert!(!legal.is_empty());
+                println!("scaling,{board},{z},{secs:.4},{},{},{},{},{clone_secs:.5},{legal_secs:.5}",
+                    n.pipelines, n.memo_hits, n.keyword_shortcuts, n.source_visits);
             }
         }
     }
-
 }

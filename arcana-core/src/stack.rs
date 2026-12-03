@@ -1405,7 +1405,7 @@ mod tests {
             spell, 0, one_creature_target(c), vec![], None, vec![]);
 
         // Creature leaves the battlefield mid-stack.
-        s.objects.get_mut(c).unwrap().zone = Zone::Exile;
+        s.objects.set_zone(c, Zone::Exile);
 
         let entry = s.top_of_stack().unwrap().clone();
         let out = s.recheck_and_classify_resolution(&entry, &[target_creature()]);
@@ -1438,7 +1438,7 @@ mod tests {
             vec![], None,
         ));
         // Only b leaves.
-        s.objects.get_mut(b).unwrap().zone = Zone::Graveyard(0);
+        s.objects.set_zone(b, Zone::Graveyard(0));
         let entry = s.top_of_stack().unwrap().clone();
         let out = s.recheck_and_classify_resolution(
             &entry, &[target_creature(), target_creature()]);
@@ -1489,7 +1489,7 @@ mod tests {
         assert_eq!(legs, vec![TargetLegality::Legal]);
         assert!(!would_be_countered_for_targets(&entry, &reqs, &s));
 
-        s.objects.get_mut(c).unwrap().zone = Zone::Exile;
+        s.objects.set_zone(c, Zone::Exile);
         let legs = recheck_stack_entry_targets(&entry, &reqs, &s);
         assert_eq!(legs, vec![TargetLegality::Illegal]);
         assert!(would_be_countered_for_targets(&entry, &reqs, &s));
@@ -1658,7 +1658,7 @@ mod tests {
         s.emit_spell_cast(stack_id);
 
         // In between casting and resolution, target dies.
-        s.objects.get_mut(creature).unwrap().zone = Zone::Graveyard(1);
+        s.objects.set_zone(creature, Zone::Graveyard(1));
 
         let entry = s.pop_stack_entry().unwrap();
         let req = target_creature();
@@ -1725,7 +1725,7 @@ mod tests {
             aura, 0, one_creature_target(creature), vec![], None, vec![]);
         s.emit_spell_cast(stack_id);
         // Enchanted creature leaves before the Aura resolves.
-        s.objects.get_mut(creature).unwrap().zone = Zone::Graveyard(1);
+        s.objects.set_zone(creature, Zone::Graveyard(1));
 
         let entry = s.pop_stack_entry().unwrap();
         let req = target_creature();

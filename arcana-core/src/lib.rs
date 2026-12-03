@@ -33,6 +33,7 @@ pub mod view;
 pub mod glossary;
 pub mod catalog;
 pub mod deck;
+pub mod diag;
 
 // Re-export core types for convenience
 pub use state::GameState;
