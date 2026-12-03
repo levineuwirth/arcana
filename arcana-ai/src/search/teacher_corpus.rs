@@ -202,8 +202,8 @@ fn play(reg: &CardRegistry, decks: &[Vec<CardId>], g: &GameSpec, stride: u64, ga
 
 /// The state before decision `upto` of a game, by stepping its chosen indices
 /// from its seed: the player to move, the turn and the legal list's length at
-/// each decision, in order.
-fn replay(reg: &CardRegistry, decks: &[Vec<CardId>], g: &GameSpec, acts: &[usize]) -> Vec<(PlayerId, u32, usize)> {
+/// each decision, in order, and the engine's yield after the last one.
+fn replay(reg: &CardRegistry, decks: &[Vec<CardId>], g: &GameSpec, acts: &[usize]) -> (Vec<(PlayerId, u32, usize)>, EngineYield) {
     let seat_decks: Vec<Vec<CardId>> = g.seats.iter().map(|&k| decks[k].clone()).collect();
     let (mut state, mut yld) = new_game(seat_decks, reg, g.engine_seed);
     let mut out = Vec::new();
@@ -217,7 +217,7 @@ fn replay(reg: &CardRegistry, decks: &[Vec<CardId>], g: &GameSpec, acts: &[usize
         state = s;
         yld = y;
     }
-    out
+    (out, yld)
 }
 
 #[test]
@@ -261,7 +261,7 @@ fn teacher_corpus_replay() {
         .into_iter().map(|g| (g.key.clone(), g)).collect();
     let file = std::fs::File::open(std::env::var("CT_REPLAY").expect("set CT_REPLAY")).expect("open CT_REPLAY");
     let mut labs: HashMap<String, Vec<(usize, PlayerId, u32, usize)>> = HashMap::new();
-    let (mut checked_games, mut checked_labs) = (0u64, 0u64);
+    let (mut checked_games, mut checked_labs, mut checked_ends) = (0u64, 0u64, 0u64);
     for line in std::io::BufReader::new(file).lines() {
         let line = line.expect("read CT_REPLAY");
         let f: Vec<&str> = line.split('\t').collect();
@@ -278,7 +278,22 @@ fn teacher_corpus_replay() {
                 let acts: Vec<usize> = if f[6].is_empty() { Vec::new() }
                     else { f[6].split(',').map(|x| x.parse().unwrap()).collect() };
                 assert_eq!(acts.len(), f[2].parse::<usize>().unwrap(), "{}", f[1]);
-                let seen = replay(&reg, &decks, g, &acts);
+                let (seen, last) = replay(&reg, &decks, g, &acts);
+                // The game must end where and as it ended: a win by the
+                // recorded seat, a draw, or a decision still pending when
+                // the run stopped it (wall clock, decision cap, empty list).
+                match (f[3], &last) {
+                    ("win", EngineYield::GameOver(GameResult::Win(w))) =>
+                        assert_eq!(w.to_string(), f[4], "{} winner", f[1]),
+                    ("draw", EngineYield::GameOver(r)) =>
+                        assert!(!matches!(r, GameResult::Win(_)), "{} ended {r:?}, recorded a draw", f[1]),
+                    ("wall" | "cap", EngineYield::PendingDecision { legal_actions, .. }) =>
+                        assert!(!legal_actions.is_empty(), "{} {} with an empty legal list", f[1], f[3]),
+                    ("stuck", EngineYield::PendingDecision { legal_actions, .. }) =>
+                        assert!(legal_actions.is_empty(), "{} recorded stuck, replay has {} legal actions", f[1], legal_actions.len()),
+                    (ending, _) => panic!("{} recorded {ending}, replay ends otherwise", f[1]),
+                }
+                checked_ends += 1;
                 for (n, p, turn, len) in labs.remove(f[1]).unwrap_or_default() {
                     assert_eq!(seen[n], (p, turn, len), "{} decision {n}", f[1]);
                     checked_labs += 1;
@@ -289,6 +304,6 @@ fn teacher_corpus_replay() {
         }
     }
     assert!(labs.is_empty(), "lab rows without an end row: {:?}", labs.keys().collect::<Vec<_>>());
-    println!("replayed {checked_games} games and {checked_labs} labeled states");
+    println!("replayed {checked_games} games and {checked_labs} labeled states; {checked_ends} endings match");
     assert!(checked_games > 0);
 }
