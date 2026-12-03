@@ -1916,11 +1916,6 @@ impl ContinuousEffectKind {
         }
     }
 
-    /// Apply this effect to `chars` (the in-flight characteristics
-    /// of `object_id`). `source` is the installer (the permanent
-    /// that produced the effect) — needed by variants whose value is
-    /// computed relative to the source, such as
-    /// [`Self::AttachedCreatureGetsPtDynamic`].
     /// Can [`Self::apply`] change an object's keywords? `true` for the arms
     /// that write `keywords` and for `Custom`, whose function may write any
     /// field. Exhaustive, so a new kind must be classed here. With no such
@@ -1992,6 +1987,11 @@ impl ContinuousEffectKind {
         }
     }
 
+    /// Apply this effect to `chars` (the in-flight characteristics
+    /// of `object_id`). `source` is the installer (the permanent
+    /// that produced the effect) — needed by variants whose value is
+    /// computed relative to the source, such as
+    /// [`Self::AttachedCreatureGetsPtDynamic`].
     pub fn apply(
         &self,
         object_id: ObjectId,
@@ -2171,8 +2171,6 @@ impl ContinuousEffectKind {
     }
 }
 
-/// Add a P/T delta to fixed-value characteristics. Leaves
-/// `PtValue::Star`/`StarPlus` alone (those are CDA territory, Layer 7a).
 /// The objects an effect kind can apply to: see [`ContinuousEffectKind::reach`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Reach {
@@ -2181,6 +2179,8 @@ pub(crate) enum Reach {
     Any,
 }
 
+/// Add a P/T delta to fixed-value characteristics. Leaves
+/// `PtValue::Star`/`StarPlus` alone (those are CDA territory, Layer 7a).
 fn add_to_pt(chars: &mut Characteristics, p: i32, t: i32) {
     if p != 0 {
         if let Some(PtValue::Fixed(n)) = chars.power.as_mut() { *n += p; }

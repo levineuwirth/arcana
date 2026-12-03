@@ -2953,6 +2953,7 @@ fn collect_pending_triggers(
     event_start: usize,
     events: &[crate::events::GameEvent],
 ) -> Vec<crate::triggers::PendingTrigger> {
+    let _diag = crate::diag::scope(crate::diag::Scope::Triggers);
     let mut pending: Vec<crate::triggers::PendingTrigger> = Vec::new();
 
     // 1. The trigger sources, as in the tag: every object, then every LKI
@@ -3487,10 +3488,6 @@ fn prowess_targets(state: &GameState, event: &crate::events::GameEvent) -> Vec<O
         .collect()
 }
 
-/// CR 702.108 — Prowess: "Whenever you cast a noncreature spell, this
-/// creature gets +1/+1 until end of turn." Phase 1 applies the pump
-/// directly (bypasses the stack) because the trigger has no agent
-/// choice. Runs once per SpellCast event.
 /// Prowess (CR 702.108a): +1/+1 until end of turn for each of `ids`, in
 /// order, so with increasing timestamps.
 fn pump_prowess(state: &mut GameState, ids: Vec<ObjectId>) {
@@ -3502,6 +3499,10 @@ fn pump_prowess(state: &mut GameState, ids: Vec<ObjectId>) {
     }
 }
 
+/// CR 702.108 — Prowess: "Whenever you cast a noncreature spell, this
+/// creature gets +1/+1 until end of turn." Phase 1 applies the pump
+/// directly (bypasses the stack) because the trigger has no agent
+/// choice. Runs once per SpellCast event.
 /// A cast's prowess pumps on their own, as trigger collection applies them.
 #[cfg(test)]
 fn apply_prowess_on_cast(state: &mut GameState, event: &crate::events::GameEvent) {

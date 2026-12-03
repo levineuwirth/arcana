@@ -54,10 +54,19 @@ pub const ILLEGAL_TARGET_PLAYER: crate::types::PlayerId = crate::types::PlayerId
 /// write through the arena's own mutators; [`ObjectArena::get_mut`] must not
 /// change an object's zone or id. Iteration over the objects is unchanged
 /// (the map's order), so nothing that walks the arena sees a new order.
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Default)]
 pub struct ObjectArena {
     objects: HashMap<ObjectId, GameObject>,
     zones: HashMap<Zone, Vec<ObjectId>>,
+}
+
+/// The objects alone: the index is derived from them, and its map holds an
+/// empty list for any zone that once held an object, so printing it would
+/// tell apart two arenas with the same objects.
+impl std::fmt::Debug for ObjectArena {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("ObjectArena").field("objects", &self.objects).finish()
+    }
 }
 
 impl Serialize for ObjectArena {
@@ -145,14 +154,17 @@ impl ObjectArena {
         self.objects.values()
     }
     /// Run `f` on every object, in the map's order, re-filing in the zone
-    /// index any object whose zone or id `f` changed.
+    /// index any object whose zone `f` changed. `f` must not change an
+    /// object's id (the map is keyed by it): re-id through [`Self::remove`]
+    /// and [`Self::insert`].
     pub fn for_each_mut(&mut self, mut f: impl FnMut(&mut GameObject)) {
         for obj in self.objects.values_mut() {
             let (zone, id) = (obj.zone, obj.id);
             f(obj);
-            if obj.zone != zone || obj.id != id {
+            assert_eq!(obj.id, id, "ObjectArena::for_each_mut: an object's id changed");
+            if obj.zone != zone {
                 unfile_id(&mut self.zones, zone, id);
-                file_id(&mut self.zones, obj.zone, obj.id);
+                file_id(&mut self.zones, obj.zone, id);
             }
         }
     }
@@ -859,6 +871,25 @@ mod tests {
         // The serialized form is the map alone, as before the index.
         let v: serde_json::Value = serde_json::to_value(&a).unwrap();
         assert_eq!(v.as_object().unwrap().keys().collect::<Vec<_>>(), vec!["objects"]);
+    }
+
+    #[test]
+    fn arena_debug_prints_the_objects_alone() {
+        let mut a = ObjectArena::new();
+        a.insert(plain(1, Zone::Battlefield));
+        let mut b = a.clone();
+        b.insert(plain(2, Zone::Exile));
+        b.remove(2);
+        assert_eq!(format!("{a:?}"), format!("{b:?}"));
+        assert!(!format!("{a:?}").contains("zones"));
+    }
+
+    #[test]
+    #[should_panic(expected = "an object's id changed")]
+    fn for_each_mut_refuses_a_re_id() {
+        let mut a = ObjectArena::new();
+        a.insert(plain(1, Zone::Battlefield));
+        a.for_each_mut(|o| o.id = 2);
     }
 
     #[test]

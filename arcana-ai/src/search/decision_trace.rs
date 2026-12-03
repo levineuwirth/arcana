@@ -205,20 +205,6 @@ fn play(t: &mut Tracer, reg: &CardRegistry, set: &str, game: &str, decks: Vec<Ve
     t.emit(format!("end\t{set}\t{game}\t{n}"));
 }
 
-/// `deckeval_runner`'s private `mix4`, copied so the block schedule's engine
-/// seed is the production one.
-fn mix4(a: u64, b: u64, c: u64, d: u64) -> u64 {
-    let mut x = a.wrapping_add(0x9E37_79B9_7F4A_7C15);
-    for v in [b, c, d] {
-        x ^= v.wrapping_add(0x9E37_79B9_7F4A_7C15);
-        x = x.wrapping_mul(0xBF58_476D_1CE4_E5B9);
-        x ^= x >> 27;
-    }
-    x = x.wrapping_mul(0x94D0_49BB_1331_11EB);
-    x ^= x >> 31;
-    x
-}
-
 fn env_u64(k: &str) -> u64 {
     std::env::var(k).unwrap_or_else(|_| panic!("set {k}")).parse().unwrap_or_else(|_| panic!("{k} is a number"))
 }
@@ -284,7 +270,7 @@ fn decision_trace() {
             let (i, j) = gauntlet_pairs(decks.len())[p];
             let (s, c) = pimc_budget();
             println!("cfg\tfield\tpair {p} ({i}, {j})\tbase {base}\tblock 0\tpimc {s}/{c}");
-            let engine_seed = mix4(base, i as u64, j as u64, 0);
+            let engine_seed = crate::deckeval_runner::mix4(base, i as u64, j as u64, 0);
             let deck = |k: BlockDeck| match k {
                 BlockDeck::I => (i, engine_seed ^ 0xA5A5_A5A5_A5A5_A5A5),
                 BlockDeck::J => (j, engine_seed ^ 0x5A5A_5A5A_5A5A_5A5A),
