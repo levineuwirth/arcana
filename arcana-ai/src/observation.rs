@@ -133,6 +133,12 @@ pub const BASIC_E2_DIM_TWO_PLAYERS: usize =
 /// 8-bucket CMC histogram, per-keyword presence), never a specific
 /// card name. Future revisions add true card-identity features
 /// (embeddings / per-name signals) once the registry stabilizes.
+///
+/// It reads whatever state it is given, hidden zones included: the
+/// opponent's hand composition and the true card under a face-down
+/// permanent are in a true state's encoding. For a value that sees only
+/// what the perspective player sees, encode
+/// [`crate::information_set::project`]'s state.
 #[derive(Debug, Clone)]
 pub struct BasicE2Encoder {
     num_players: u8,
@@ -475,8 +481,11 @@ fn encode_player_block(state: &GameState, player: PlayerId, buf: &mut [f32]) {
 
     // Card-aware: hand composition (4). The plain hand-size count above can't
     // tell 7 lands from 7 spells; lands / creatures / other-spells / total mana
-    // value capture mana-screw-vs-flood, gas, and curve. (For a player whose
-    // hand is hidden/anonymized these read 0 — no information leak.)
+    // value capture mana-screw-vs-flood, gas, and curve. These read the hand
+    // in the state given: on a true state, the opponent's real hand. In the
+    // perspective player's projection (`information_set::project`) a hidden
+    // card is blank, counted as an "other spell" of mana value 0, so the
+    // hidden hand shows only its size, which is public.
     let hand: Vec<&GameObject> = state.objects.objects_in_zone(Zone::Hand(player)).collect();
     buf[i] = log_size(hand.iter().filter(|o| o.is_land()).count());
     i += 1;
@@ -857,5 +866,135 @@ mod tests {
     #[test]
     fn encoder_trait_is_object_safe() {
         let _: Box<dyn Encoder> = Box::new(BasicE2Encoder::for_two_players());
+    }
+
+    // -- hidden information (A2.3's precondition) ---------------------
+
+    use arcana_core::objects::ObjectId;
+    use crate::information_set::project;
+
+    /// A game after the opening draw, both seats on `sample_deck(7)`.
+    fn opening() -> (GameState, CardRegistry, Vec<CardId>) {
+        let reg = arcana_cards::build_catalog();
+        let deck = arcana_cards::sample_deck(&reg, 7);
+        let (state, _y) = arcana_core::engine::new_game(vec![deck.clone(), deck.clone()], &reg, 5);
+        (state, reg, deck)
+    }
+
+    /// Exchange two objects' card identities (card, characteristics,
+    /// abilities), leaving ids, owners, zones and every public count alone.
+    fn swap_identity(s: &mut GameState, a: ObjectId, b: ObjectId) {
+        let take = |s: &GameState, id: ObjectId| {
+            let o = s.objects.get(id).unwrap();
+            (o.card_id, o.characteristics.clone(), o.abilities.clone())
+        };
+        let (ia, ib) = (take(s, a), take(s, b));
+        for (id, (card, chars, abilities)) in [(a, ib), (b, ia)] {
+            let o = s.objects.get_mut(id).unwrap();
+            o.card_id = card;
+            o.characteristics = chars;
+            o.abilities = abilities;
+        }
+    }
+
+    /// A land in `from` and a nonland in `to`, both owned by `p`.
+    fn land_and_spell(s: &GameState, p: PlayerId, from: Zone, to: Zone) -> (ObjectId, ObjectId) {
+        let land = s.objects.ids_in_zone_sorted(from).into_iter()
+            .find(|&id| s.objects.get(id).unwrap().is_land()).expect("a land");
+        let spell = s.objects.ids_in_zone_sorted(to).into_iter()
+            .find(|&id| !s.objects.get(id).unwrap().is_land()).expect("a nonland");
+        assert_eq!(s.objects.get(land).unwrap().owner, p);
+        (land, spell)
+    }
+
+    fn encoders(deck: &[CardId], reg: &CardRegistry) -> Vec<Box<dyn Encoder>> {
+        vec![Box::new(BasicE2Encoder::for_two_players()),
+             Box::new(IdentityEncoder::from_card_ids(2, deck, reg))]
+    }
+
+    /// The encoders read the opponent's hand composition from the state they
+    /// are given: on a true state that is hidden information. A learner that
+    /// must not see hidden cards has to encode the mover's projection.
+    #[test]
+    fn raw_encoding_reads_the_opponents_hand() {
+        let (s, _reg, _deck) = opening();
+        let mut t = s.clone();
+        let (land, spell) = land_and_spell(&s, 1, Zone::Hand(1), Zone::Library(1));
+        swap_identity(&mut t, land, spell);
+        assert_ne!(enc().encode(&s, Some(0)), enc().encode(&t, Some(0)),
+            "the raw encoding no longer sees the opponent's hand; update the A2.3 registration's note");
+    }
+
+    /// Encoded from the mover's projection, two states that differ only in
+    /// which of the opponent's cards are in hand and which in library, in
+    /// either library's order, or in the card under an opponent's face-down
+    /// permanent encode identically. (The split between hand and library is
+    /// what the opponent's hidden zones hide; the decklist is public.)
+    #[test]
+    fn projected_encoding_is_blind_to_hidden_cards() {
+        let (s, reg, deck) = opening();
+        let me = 0;
+        let view = |st: &GameState| project(st, me).state;
+        let mut variants: Vec<(&str, GameState)> = Vec::new();
+
+        // The opponent's hand against their library.
+        let mut t = s.clone();
+        let (land, spell) = land_and_spell(&s, 1, Zone::Hand(1), Zone::Library(1));
+        swap_identity(&mut t, land, spell);
+        variants.push(("opponent hand", t));
+
+        // Each library's order: its top card against a card of the other
+        // kind (land or not) further down.
+        for p in [0, 1] {
+            let mut t = s.clone();
+            let lib = &s.player(p).library_top_to_bottom;
+            let top = lib[0];
+            let top_is_land = s.objects.get(top).unwrap().is_land();
+            let other = *lib.iter().find(|&&id| s.objects.get(id).unwrap().is_land() != top_is_land)
+                .expect("a card of the other kind in the library");
+            swap_identity(&mut t, top, other);
+            variants.push((if p == 0 { "own library order" } else { "opponent library order" }, t));
+        }
+
+        // A face-down opponent permanent, really a land against really a spell.
+        let (land, spell) = land_and_spell(&s, 1, Zone::Library(1), Zone::Library(1));
+        let mut a = s.clone();
+        a.objects.set_zone(land, Zone::Battlefield);
+        a.objects.get_mut(land).unwrap().status.face_down = true;
+        let mut b = a.clone();
+        swap_identity(&mut b, land, spell);
+        for e in encoders(&deck, &reg) {
+            assert_ne!(e.encode(&a, Some(me)), e.encode(&b, Some(me)),
+                "raw: the face-down permanent's true card shows");
+            assert_eq!(e.encode(&view(&a), Some(me)), e.encode(&view(&b), Some(me)),
+                "projected: the face-down permanent's true card shows");
+        }
+
+        for e in encoders(&deck, &reg) {
+            let base = e.encode(&view(&s), Some(me));
+            for (what, t) in &variants {
+                assert_eq!(base, e.encode(&view(t), Some(me)), "projected encoding sees the {what}");
+            }
+            // The encoders read a library's size, never its cards, so the
+            // raw encoding is blind to library order too: these cases guard
+            // the encoders against a feature that reads the top card.
+            let raw = e.encode(&s, Some(me));
+            for (what, t) in variants.iter().filter(|(w, _)| w.ends_with("order")) {
+                assert_eq!(raw, e.encode(t, Some(me)), "raw encoding sees the {what}");
+            }
+        }
+    }
+
+    /// The same swap in the mover's own hand does change the projected
+    /// encoding: the test above is not blind by construction.
+    #[test]
+    fn projected_encoding_sees_the_movers_own_hand() {
+        let (s, reg, deck) = opening();
+        let mut t = s.clone();
+        let (land, spell) = land_and_spell(&s, 0, Zone::Hand(0), Zone::Library(0));
+        swap_identity(&mut t, land, spell);
+        for e in encoders(&deck, &reg) {
+            assert_ne!(e.encode(&project(&s, 0).state, Some(0)), e.encode(&project(&t, 0).state, Some(0)));
+        }
     }
 }
