@@ -69,6 +69,28 @@ use crate::zones::Zone;
 /// SBA (`0` means nothing changed).
 pub fn apply_state_based_actions(state: &mut GameState) -> u32 {
     let _diag = crate::diag::scope(crate::diag::Scope::Sba);
+    // Most calls find nothing to do (about 98% in rollouts). One read-only
+    // walk asks whether any check below could fire; when none could, the
+    // pass would change nothing, so only the game result is updated.
+    if board_is_quiet(state) {
+        // The pass stops at a pending choice and counts that as one
+        // iteration, whether or not anything fired; so does this.
+        let n = u32::from(state.pending_choice.is_some());
+        #[cfg(debug_assertions)]
+        {
+            let mut probe = state.clone();
+            let fired = apply_state_based_actions_pass(&mut probe);
+            assert_eq!(fired, n, "board_is_quiet said quiet, but an SBA pass fired");
+        }
+        update_game_result(state);
+        return n;
+    }
+    apply_state_based_actions_pass(state)
+}
+
+/// The full loop of [`apply_state_based_actions`], without the quiet-board
+/// shortcut.
+fn apply_state_based_actions_pass(state: &mut GameState) -> u32 {
     let mut iterations = 0;
     loop {
         let mut fired = false;
@@ -104,6 +126,95 @@ pub fn apply_state_based_actions(state: &mut GameState) -> u32 {
     }
     update_game_result(state);
     iterations
+}
+
+/// Could no check in [`apply_state_based_actions`]'s pass fire? `true` only
+/// when every check would find nothing; each condition below is its check's
+/// own firing condition, gathered in one walk of the arena. A check that
+/// would find nothing changes nothing, so a quiet board's pass is a no-op.
+/// A legend conflict counts as not quiet even when a pending choice would
+/// defer it (the full pass then decides).
+fn board_is_quiet(state: &GameState) -> bool {
+    use crate::effects::KeywordAbility;
+    use crate::types::CounterKind;
+    // CR 704.5a-c.
+    if pending_player_loss(state) { return false; }
+    // CR 506.4.
+    if let Some(combat) = state.combat.as_ref() {
+        if combat.attackers.iter().map(|a| a.object_id)
+            .chain(combat.blockers.iter().map(|b| b.object_id))
+            .any(|id| !state.is_creature_now(id))
+        {
+            return false;
+        }
+    }
+    let mut legends: Vec<(PlayerId, SmallString)> = Vec::new();
+    for obj in state.objects.iter() {
+        if !obj.zone.is_battlefield() {
+            // CR 704.5d.
+            if obj.is_token { return false; }
+            continue;
+        }
+        // CR 704.5p.
+        if obj.has_counter(CounterKind::PlusOnePlusOne) && obj.has_counter(CounterKind::MinusOneMinusOne) {
+            return false;
+        }
+        // CR 704.5i.
+        if obj.is_planeswalker() && planeswalker_loyalty(obj) <= 0 { return false; }
+        // CR 704.5j: gathered, compared after the walk.
+        if obj.characteristics.supertypes.is_legendary() {
+            legends.push((obj.controller, obj.characteristics.name));
+        }
+        // CR 704.5q.
+        if is_equipment_style(obj) {
+            if let Some(t) = obj.attached_to {
+                if !is_legal_equipment_target(state, t) { return false; }
+            }
+        }
+        // CR 704.5r.
+        if obj.characteristics.is_fortification {
+            if let Some(t) = obj.attached_to {
+                if !is_legal_fortification_target(state, t) { return false; }
+            }
+        }
+        // CR 704.5n.
+        if obj.characteristics.is_aura && !is_legal_aura_state(state, obj) { return false; }
+        // CR 716.5d (704.5s).
+        if let Some(final_chapter) = obj.characteristics.saga_final_chapter {
+            if obj.count_counters(CounterKind::Lore) >= final_chapter
+                && !state.stack.iter().any(|e| e.source == obj.id)
+                && !state.pending_trigger_queue.iter().any(|t| t.source == obj.id)
+            {
+                return false;
+            }
+        }
+        // CR 704.5t.
+        if obj.characteristics.types.is_battle()
+            && obj.count_counters(CounterKind::Defense) == 0
+            && !state.stack.iter().any(|e| e.source == obj.id)
+            && !state.pending_trigger_queue.iter().any(|t| t.source == obj.id)
+        {
+            return false;
+        }
+        // CR 704.5f-g, as check_creature_graveyard decides it.
+        if state.is_creature_now(obj.id) {
+            if let Some(t) = state.computed_toughness(obj.id) {
+                if t <= 0 { return false; }
+                let indestructible = state.has_keyword(obj.id, &KeywordAbility::Indestructible);
+                if !indestructible
+                    && ((obj.damage_marked as i32) >= t
+                        || (obj.damage_marked > 0 && obj.has_deathtouch_damage))
+                {
+                    return false;
+                }
+            }
+        }
+    }
+    if legends.len() >= 2 {
+        legends.sort_unstable();
+        if legends.windows(2).any(|w| w[0] == w[1]) { return false; }
+    }
+    true
 }
 
 /// Non-mutating variant: does any SBA apply right now? Useful as a
