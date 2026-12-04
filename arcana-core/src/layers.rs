@@ -2382,13 +2382,33 @@ impl GameState {
     /// types are the computed ones, so the layer pipeline is skipped.
     pub fn is_creature_now(&self, object_id: ObjectId) -> bool {
         let Some(obj) = self.objects.get(object_id) else { return false };
-        if !self.continuous_effects.iter()
-            .any(|e| matches!(e.layer, Layer::L1Copy | Layer::L4Type))
-        {
+        if !self.may_change_types() {
             return obj.is_creature();
         }
         self.characteristics_view(object_id)
             .is_some_and(|c| c.types.is_creature())
+    }
+
+    /// `object_id`'s characteristics view when it is a creature right now,
+    /// as [`Self::is_creature_now`] decides it; `None` otherwise. A caller
+    /// that reads several of a creature's characteristics (its toughness,
+    /// its keywords) reads them all from this one view instead of running
+    /// the layer pipeline once per read: [`Self::computed_toughness`] and
+    /// [`Self::has_keyword`] return what this view holds.
+    pub fn creature_view(&self, object_id: ObjectId) -> Option<std::borrow::Cow<'_, Characteristics>> {
+        let obj = self.objects.get(object_id)?;
+        if !self.may_change_types() && !obj.is_creature() {
+            return None;
+        }
+        self.characteristics_view(object_id)
+            .filter(|c| c.types.is_creature())
+    }
+
+    /// Is a copy or type-changing effect in play? Without one, every
+    /// object's computed types are its printed types.
+    fn may_change_types(&self) -> bool {
+        self.continuous_effects.iter()
+            .any(|e| matches!(e.layer, Layer::L1Copy | Layer::L4Type))
     }
 
     /// Would the layer pipeline return `object_id`'s printed characteristics
@@ -4299,6 +4319,68 @@ mod tests {
 
         let t = s.compute_characteristics(their_land).unwrap();
         assert!(!t.types.is_creature(), "opponent's land is unaffected");
+    }
+
+    /// `creature_view` holds what the three separate reads return: present
+    /// exactly when `is_creature_now`, with `computed_toughness`'s toughness
+    /// and `has_keyword`'s keywords, on a printed board, under a P/T anthem,
+    /// with a granted and a removed keyword, and with lands animated (L4).
+    #[test]
+    fn creature_view_agrees_with_separate_reads() {
+        use crate::types::TypeLine;
+        fn agree(s: &GameState, ids: &[ObjectId]) -> usize {
+            let mut creatures = 0;
+            for &id in ids {
+                let v = s.creature_view(id);
+                assert_eq!(v.is_some(), s.is_creature_now(id), "object {id}: creature");
+                let Some(c) = v else { continue };
+                creatures += 1;
+                let t = match c.toughness { Some(PtValue::Fixed(n)) => Some(n), _ => None };
+                assert_eq!(t, s.computed_toughness(id), "object {id}: toughness");
+                for kw in [KeywordAbility::Indestructible, KeywordAbility::Flying] {
+                    assert_eq!(c.keywords.contains(&kw), s.has_keyword(id, &kw),
+                        "object {id}: {kw:?}");
+                }
+            }
+            creatures
+        }
+        let mut s = GameState::new(2, 0);
+        let bear = put_creature(&mut s, 0, 2, 2);
+        let wall = put_creature(&mut s, 1, 0, 4);
+        s.objects.get_mut(wall).unwrap().characteristics.keywords
+            .push(KeywordAbility::Indestructible);
+        let land = {
+            let id = s.allocate_object_id();
+            let mut c = Characteristics::default();
+            c.types = TypeLine::LAND.into();
+            let mut o = GameObject::new(id, 0, Zone::Battlefield, 0, c);
+            o.controller = 0;
+            s.objects.insert(o);
+            id
+        };
+        let ids = [bear, wall, land];
+        assert_eq!(agree(&s, &ids), 2, "printed: the land is no creature");
+        s.add_continuous_effect(ContinuousEffect::anthem(
+            bear, 0, 1, 1, Duration::WhileSourceOnBattlefield));
+        s.add_continuous_effect(ContinuousEffect::grant_keyword(
+            bear, bear, KeywordAbility::Indestructible, Duration::EndOfTurn));
+        s.add_continuous_effect(ContinuousEffect::remove_keyword(
+            bear, wall, KeywordAbility::Indestructible, Duration::EndOfTurn));
+        assert_eq!(agree(&s, &ids), 2, "anthem and keywords");
+        assert!(s.creature_view(bear).unwrap().keywords.contains(&KeywordAbility::Indestructible));
+        assert!(!s.creature_view(wall).unwrap().keywords.contains(&KeywordAbility::Indestructible));
+        assert_eq!(s.computed_toughness(bear), Some(3));
+        let lands_you_control = crate::targets::ObjectFilter {
+            types: Some(TypeLine::LAND.into()),
+            ..Default::default()
+        }.controlled_by(crate::targets::ControllerConstraint::You);
+        s.add_continuous_effect(ContinuousEffect::filtered_add_type(
+            bear, lands_you_control.clone(), TypeLine::CREATURE.into(),
+            Duration::WhileSourceOnBattlefield));
+        s.add_continuous_effect(ContinuousEffect::filtered_set_base_pt(
+            bear, lands_you_control, 1, 1, Duration::WhileSourceOnBattlefield));
+        assert_eq!(agree(&s, &ids), 3, "animated: the land is a creature");
+        assert_eq!(s.computed_toughness(land), Some(2), "1/1 base, +1/+1 anthem");
     }
 
     #[test]

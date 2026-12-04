@@ -196,11 +196,13 @@ fn board_is_quiet(state: &GameState) -> bool {
         {
             return false;
         }
-        // CR 704.5f-g, as check_creature_graveyard decides it.
-        if state.is_creature_now(obj.id) {
-            if let Some(t) = state.computed_toughness(obj.id) {
+        // CR 704.5f-g, as check_creature_graveyard decides it, from one
+        // view of the creature: its toughness and indestructibility are
+        // what computed_toughness and has_keyword would read.
+        if let Some(c) = state.creature_view(obj.id) {
+            if let Some(PtValue::Fixed(t)) = c.toughness {
                 if t <= 0 { return false; }
-                let indestructible = state.has_keyword(obj.id, &KeywordAbility::Indestructible);
+                let indestructible = c.keywords.contains(&KeywordAbility::Indestructible);
                 if !indestructible
                     && ((obj.damage_marked as i32) >= t
                         || (obj.damage_marked > 0 && obj.has_deathtouch_damage))
