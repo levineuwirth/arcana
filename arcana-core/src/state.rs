@@ -63,6 +63,9 @@ pub struct GameState {
     pub combat: Option<CombatState>,
     /// Continuous effects currently active (CR 613).
     pub continuous_effects: crate::layers::EffectList,
+    /// Computed characteristics kept between queries while nothing they
+    /// read has changed ([`crate::char_cache`]); empty in a clone.
+    pub(crate) char_cache: crate::char_cache::StateCache,
     /// Replacement effects waiting to intercept would-be events (CR 614).
     pub replacement_effects: Vec<crate::replacement::ReplacementEffect>,
     /// The player who installed each replacement effect, keyed by the
@@ -333,6 +336,7 @@ impl GameState {
             priority: PriorityState::new(/*player=*/ 0),
             combat: None,
             continuous_effects: Default::default(),
+            char_cache: Default::default(),
             replacement_effects: Vec::new(),
             replacement_controllers: HashMap::default(),
             delayed_triggers: Vec::new(),

@@ -628,12 +628,10 @@ pub(crate) fn apply_cast_spell(
     //     pairs were already validated above; this just applies the
     //     tap and emits `Tapped`.
     for assignment in &convoke_taps_vec {
-        if let Some(obj) = state.objects.get_mut(assignment.creature) {
-            if obj.tap() {
-                state.emit(GameEvent::Tapped {
-                    object_id: assignment.creature,
-                });
-            }
+        if state.objects.tap(assignment.creature) {
+            state.emit(GameEvent::Tapped {
+                object_id: assignment.creature,
+            });
         }
     }
 
@@ -697,10 +695,8 @@ pub(crate) fn apply_cast_spell(
     //     cost-payment sub-event alongside delve exiles and convoke
     //     taps.
     for &art_id in &improvise_taps_vec {
-        if let Some(obj) = state.objects.get_mut(art_id) {
-            if obj.tap() {
-                state.emit(GameEvent::Tapped { object_id: art_id });
-            }
+        if state.objects.tap(art_id) {
+            state.emit(GameEvent::Tapped { object_id: art_id });
         }
     }
 
@@ -1226,12 +1222,8 @@ fn activate_ability_as(
 
     // --- Pay costs ---
     spend_mana_plan(state, controller, &mana_payment);
-    if tap {
-        if let Some(obj) = state.objects.get_mut(source) {
-            if obj.tap() {
-                state.emit(GameEvent::Tapped { object_id: source });
-            }
-        }
+    if tap && state.objects.tap(source) {
+        state.emit(GameEvent::Tapped { object_id: source });
     }
     // A life cost is paid once, by the action's declared
     // `AdditionalCostPayment::PayLife` in `apply_additional_costs` below
@@ -2240,9 +2232,7 @@ fn apply_choice_follow_up_to(
         }
         ChoiceFollowUp::Provoke { provoker } => {
             if let Some(&target) = chosen.first() {
-                if let Some(o) = state.objects.get_mut(target) {
-                    o.untap();
-                }
+                state.objects.untap(target);
                 if let Some(c) = state.combat.as_mut() {
                     c.must_block.push((target, provoker));
                 }
@@ -2290,9 +2280,7 @@ fn apply_choice_follow_up_to(
             // CR 702.151a — at most one creature; empty = declined.
             if let Some(&tapped) = chosen.first() {
                 let power = state.computed_power(tapped).unwrap_or(0);
-                if let Some(o) = state.objects.get_mut(tapped) {
-                    o.tap();
-                }
+                state.objects.tap(tapped);
                 if power != 0 {
                     state.add_continuous_effect(
                         crate::layers::ContinuousEffect::pump(
@@ -3780,8 +3768,7 @@ fn untap_step(state: &mut GameState) {
         }
         if blocked { continue; }
         for i in matched { cap_used[i] += 1; }
-        let untapped = state.objects.get_mut(id)
-            .is_some_and(|obj| obj.untap());
+        let untapped = state.objects.untap(id);
         if untapped {
             state.emit(GameEvent::Untapped { object_id: id });
         }
@@ -4902,9 +4889,7 @@ fn spend_mana_plan(
                  && !o.is_tapped())
             .unwrap_or(false);
         assert!(ok, "spend_mana_plan: convoke creature {id} not tappable by player {player}");
-        if let Some(obj) = state.objects.get_mut(id) {
-            obj.tap();
-        }
+        state.objects.tap(id);
         state.emit(GameEvent::Tapped { object_id: id });
     }
 
@@ -5000,9 +4985,7 @@ fn apply_costs_sacrificing_together(
                     let already_tapped = state.objects.get(*id)
                         .map(|o| o.is_tapped()).unwrap_or(true);
                     if already_tapped { continue; }
-                    if let Some(obj) = state.objects.get_mut(*id) {
-                        obj.tap();
-                    }
+                    state.objects.tap(*id);
                     state.emit(GameEvent::Tapped { object_id: *id });
                 }
             }

@@ -684,6 +684,8 @@ pub struct ObjectFilter {
     /// (`GameObject::commodity`) rather than a subtype symbol. "sacrifice
     /// a Treasure" / "for each Clue you control" filters match on this.
     pub commodity: Option<crate::effects::CommodityToken>,
+    /// A card-supplied predicate. In a continuous effect's filter it reads
+    /// only what [`crate::char_cache`]'s card-function read rule allows.
     pub custom: Option<fn(&GameObject, &GameState) -> bool>,
 }
 

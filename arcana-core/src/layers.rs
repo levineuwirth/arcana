@@ -335,7 +335,8 @@ impl ContinuousEffect {
     /// the SOURCE (the Equipment/Aura, so its controller and
     /// attachment are readable) and returns the (power, toughness)
     /// delta, re-evaluated every layer application. Pair with
-    /// [`Duration::WhileSourceOnBattlefield`].
+    /// [`Duration::WhileSourceOnBattlefield`]. READ RULE: `compute` reads
+    /// only what [`crate::char_cache`]'s card-function read rule allows.
     pub fn attached_pt_dynamic(source: ObjectId,
                                compute: fn(&GameState, ObjectId) -> (i32, i32),
                                duration: Duration) -> Self {
@@ -649,6 +650,7 @@ impl ContinuousEffect {
     /// a layer-computed P/T of a creature this effect buffs.
     /// (knowledge_is_power: +X/+X where X = cards drawn; meishin: -X/-0
     /// where X = your hand size; commander's insignia: +1/+1 per cast.)
+    /// READ RULE: `compute` reads only what [`crate::char_cache`]'s card-function read rule allows.
     pub fn filtered_pump_dynamic(source: ObjectId,
                                  filter: crate::targets::ObjectFilter,
                                  compute: fn(&GameState, ObjectId) -> (i32, i32),
@@ -700,6 +702,7 @@ impl ContinuousEffect {
     /// (the value is only needed while on the battlefield). RECURSION RULE:
     /// `compute` must read BASE characteristics / state scalars / zone
     /// counts — NEVER a layer-computed P/T (it would re-enter Layer 7).
+    /// READ RULE: and only what [`crate::char_cache`]'s card-function read rule allows.
     pub fn self_pt_cda(source: ObjectId,
                        compute: fn(&GameState, ObjectId) -> (i32, i32),
                        duration: Duration) -> Self {
@@ -1607,7 +1610,8 @@ pub enum ContinuousEffectKind {
     /// card is implicitly visible to its controller for this decision.
     PlayFromTopOfLibrary,
     /// Custom. Called with the object id under consideration, its
-    /// in-flight characteristics, and the game state.
+    /// in-flight characteristics, and the game state, from which it reads
+    /// only what [`crate::char_cache`]'s card-function read rule allows.
     Custom(fn(ObjectId, &mut Characteristics, &GameState)),
 }
 
@@ -2237,6 +2241,96 @@ struct Prepared {
     /// Is there an effect that can write keywords, live or not
     /// ([`ContinuousEffectKind::may_write_keywords`])?
     may_write_keywords: bool,
+    /// A version no other list shares unless cloned from this one
+    /// ([`crate::char_cache::tick`]); zero for the empty default.
+    version: u64,
+    /// What beyond the objects the list's kinds can read, live or not.
+    reads: CacheReads,
+}
+
+/// What the effect list's kinds can read beyond the effect list, the
+/// objects (tapped status aside) and the active player: the inputs the
+/// characteristics cache ([`crate::char_cache`]) adds to its key, or
+/// declines to cache under.
+#[derive(Clone, Copy, Default, Debug)]
+pub(crate) struct CacheReads {
+    /// Tapped status: a filter's `tapped`.
+    pub tapped: bool,
+    /// Combat: a filter's `combat_status`, an attacking condition.
+    pub combat: bool,
+    /// A card-supplied function (a `compute` fn, `Custom`, a filter's
+    /// `custom`), which may read whatever [`crate::char_cache`]'s
+    /// card-function read rule allows. Implies `tapped` and `combat`.
+    pub opaque: bool,
+}
+
+impl CacheReads {
+    fn add_filter(&mut self, f: &crate::targets::ObjectFilter) {
+        self.tapped |= f.tapped.is_some();
+        self.combat |= f.combat_status.is_some();
+        self.opaque |= f.custom.is_some();
+    }
+
+    fn of(kind: &ContinuousEffectKind) -> Self {
+        use ContinuousEffectKind as K;
+        let mut r = CacheReads::default();
+        // The pipeline never applies a marker (`applies_to_in_layer` is
+        // false for every one), so its filter reads nothing there.
+        if kind.is_marker() { return r; }
+        match kind {
+            K::ConditionalSelf { condition, .. } => {
+                r.combat = matches!(condition, SourceCondition::Attacking);
+            }
+            K::AttachedCreatureGetsPtDynamic { .. } | K::SetBasePtFromCda { .. } | K::Custom(_) => {
+                r.opaque = true;
+            }
+            K::FilteredPumpDynamic { filter, .. } => {
+                r.opaque = true;
+                r.add_filter(filter);
+            }
+            K::FilteredMustAttack { filter } | K::FilteredLoseAllAbilities { filter }
+            | K::FilteredSetBasePt { filter, .. } | K::FilteredAddType { filter, .. }
+            | K::FilteredGrantsActivated { filter, .. } | K::AttachedCreatureGetsPtPerMatch { filter, .. }
+            | K::FilteredPump { filter, .. } | K::FilteredGrantKeyword { filter, .. }
+            | K::FilteredCantAttack { filter } | K::FilteredCantBlock { filter }
+            | K::FilteredGrantTriggeredAbility { filter, .. } | K::FilteredDontUntap { filter }
+            | K::UntapCap { filter, .. } | K::FilteredMaxBlockers { filter, .. }
+            | K::FilteredRemoveKeyword { filter, .. }
+            | K::SpellCostModifier { spell_filter: filter, .. }
+            | K::AbilityCostModifier { source_filter: filter, .. }
+            | K::CastAsThoughFlash { spell_filter: filter, .. }
+            | K::SpellCastLimit { spell_filter: filter, .. } => r.add_filter(filter),
+            K::FilteredPumpPerMatch { filter, count_filter, .. } => {
+                r.add_filter(filter);
+                r.add_filter(count_filter);
+            }
+            K::SetBasePtFromMatch { count_filter } | K::SetBasePtFromMatchAsym { count_filter, .. } => {
+                r.add_filter(count_filter);
+            }
+            K::PumpTarget { .. } | K::AnthemForController { .. } | K::SetPt { .. }
+            | K::GrantKeywordTarget { .. } | K::GrantKeywordToController { .. } | K::Goaded { .. }
+            | K::CantAttack { .. } | K::MustAttack { .. } | K::CantBeBlocked { .. }
+            | K::CantBlock { .. } | K::LoseAllAbilities { .. } | K::AddType { .. }
+            | K::SetColor { .. } | K::AttachedCreatureGetsPt { .. }
+            | K::AttachedCreatureGainsKeyword { .. } | K::RemoveKeywordTarget { .. }
+            | K::AttachedCreatureLosesKeyword { .. } | K::AttachedCreatureAddSubtypes { .. }
+            | K::AddSubtypesTarget { .. } | K::AddSupertypesTarget { .. }
+            | K::AttachedCreatureAddTypes { .. } | K::AttachedCreatureEveryCreatureType
+            | K::AttachedCreatureAddColors { .. } | K::AttachedCreatureCantAttack
+            | K::AttachedCreatureCantBlock | K::AttachedCreatureGrantsActivated { .. }
+            | K::AttachedCreatureDontUntap | K::AttachedCreatureCantBeBlocked
+            | K::AttachedCreatureSetsPt { .. } | K::AttachedCreatureGrantsTriggered { .. }
+            | K::DontUntapTarget { .. } | K::AttackTax { .. } | K::MaxHandSize { .. }
+            | K::PlayFromTopOfLibrary => {}
+        }
+        if r.opaque { r.tapped = true; r.combat = true; }
+        r
+    }
+
+    fn or(self, o: Self) -> Self {
+        CacheReads { tapped: self.tapped | o.tapped, combat: self.combat | o.combat,
+                     opaque: self.opaque | o.opaque }
+    }
 }
 
 impl Prepared {
@@ -2264,6 +2358,8 @@ impl Prepared {
             may_change_types: effects.iter()
                 .any(|e| matches!(e.layer, Layer::L1Copy | Layer::L4Type)),
             may_write_keywords: effects.iter().any(|e| e.kind.may_write_keywords()),
+            version: crate::char_cache::tick(),
+            reads: effects.iter().fold(CacheReads::default(), |r, e| r.or(CacheReads::of(&e.kind))),
         }
     }
 }
@@ -2300,6 +2396,11 @@ impl EffectList {
     fn may_change_types(&self) -> bool { self.prepared.may_change_types }
 
     fn may_write_keywords(&self) -> bool { self.prepared.may_write_keywords }
+
+    /// Moves on every write ([`Self::modify`]); a clone keeps it.
+    pub(crate) fn version(&self) -> u64 { self.prepared.version }
+
+    pub(crate) fn cache_reads(&self) -> CacheReads { self.prepared.reads }
 }
 
 impl std::ops::Deref for EffectList {
@@ -2317,6 +2418,42 @@ impl<'a> IntoIterator for &'a EffectList {
 impl std::fmt::Debug for EffectList {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         self.effects.fmt(f)
+    }
+}
+
+// =============================================================================
+// Characteristics views
+// =============================================================================
+
+/// An object's computed characteristics as [`GameState::characteristics_view`]
+/// gives them: its printed ones, borrowed, when the pipeline would leave
+/// them unchanged, or a computed result shared with the characteristics
+/// cache ([`crate::char_cache`]) and the memo ([`crate::exact`]), so a
+/// query that reads a field or two copies nothing.
+#[derive(Clone, Debug)]
+pub enum CharsView<'a> {
+    Printed(&'a Characteristics),
+    Computed(std::sync::Arc<Characteristics>),
+}
+
+impl CharsView<'_> {
+    /// The characteristics, owned: a copy unless this view holds the only
+    /// reference to a computed result.
+    pub fn into_owned(self) -> Characteristics {
+        match self {
+            CharsView::Printed(c) => c.clone(),
+            CharsView::Computed(c) => std::sync::Arc::unwrap_or_clone(c),
+        }
+    }
+}
+
+impl std::ops::Deref for CharsView<'_> {
+    type Target = Characteristics;
+    fn deref(&self) -> &Characteristics {
+        match self {
+            CharsView::Printed(c) => c,
+            CharsView::Computed(c) => c,
+        }
     }
 }
 
@@ -2506,7 +2643,7 @@ impl GameState {
     /// its keywords) reads them all from this one view instead of running
     /// the layer pipeline once per read: [`Self::computed_toughness`] and
     /// [`Self::has_keyword`] return what this view holds.
-    pub fn creature_view(&self, object_id: ObjectId) -> Option<std::borrow::Cow<'_, Characteristics>> {
+    pub fn creature_view(&self, object_id: ObjectId) -> Option<CharsView<'_>> {
         let obj = self.objects.get(object_id)?;
         if !self.may_change_types() && !obj.is_creature() {
             return None;
@@ -2549,25 +2686,32 @@ impl GameState {
     /// [`Self::compute_characteristics`] does otherwise. For callers that
     /// read a field or two, so a board of plain permanents is not cloned
     /// whole for each question. `None` if the object isn't in the arena.
-    pub fn characteristics_view(&self, object_id: ObjectId) -> Option<std::borrow::Cow<'_, Characteristics>> {
+    pub fn characteristics_view(&self, object_id: ObjectId) -> Option<CharsView<'_>> {
         let obj = self.objects.get(object_id)?;
         if self.printed_is_final(object_id, obj) {
             crate::exact::count(|n| n.printed_views += 1);
-            return Some(std::borrow::Cow::Borrowed(&obj.characteristics));
+            return Some(CharsView::Printed(&obj.characteristics));
         }
-        self.compute_characteristics(object_id).map(std::borrow::Cow::Owned)
+        self.computed_shared(object_id).map(CharsView::Computed)
     }
 
     /// Run the CR 613 layer pipeline for `object_id` and return its
     /// current computed characteristics. Returns `None` if the object
     /// isn't in the arena.
     pub fn compute_characteristics(&self, object_id: ObjectId) -> Option<Characteristics> {
+        self.computed_shared(object_id).map(std::sync::Arc::unwrap_or_clone)
+    }
+
+    /// [`Self::compute_characteristics`], shared with the memo and the
+    /// characteristics cache rather than copied out of them.
+    fn computed_shared(&self, object_id: ObjectId) -> Option<std::sync::Arc<Characteristics>> {
         if let Some(c) = crate::exact::memo_get(self, object_id) {
             crate::exact::count(|n| n.memo_hits += 1);
             return Some(c);
         }
         let noted = crate::exact::memo_begin(self, object_id);
-        let c = self.compute_characteristics_partitioned(object_id);
+        let c = crate::char_cache::cached(self, object_id,
+            || self.compute_characteristics_partitioned(object_id));
         if noted { crate::exact::memo_end(self, object_id, c.as_ref()); }
         c
     }
@@ -2703,8 +2847,7 @@ impl GameState {
             return k.to_vec();
         }
         match self.characteristics_view(object_id) {
-            Some(std::borrow::Cow::Borrowed(c)) => c.keywords.clone(),
-            Some(std::borrow::Cow::Owned(c)) => c.keywords,
+            Some(c) => c.keywords.clone(),
             None => Vec::new(),
         }
     }
@@ -4534,7 +4677,7 @@ mod tests {
                 let v = s.characteristics_view(id).unwrap();
                 assert_eq!(format!("{:?}", &*v), format!("{:?}", s.compute_characteristics(id).unwrap()),
                     "object {id}: the view differs from the pipeline");
-                matches!(v, std::borrow::Cow::Borrowed(_))
+                matches!(v, CharsView::Printed(_))
             }).collect()
         };
         // Not the pump's or the aura's object, not net counters, not an unflagged Changeling.

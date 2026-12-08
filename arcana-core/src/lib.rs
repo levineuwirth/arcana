@@ -34,6 +34,7 @@ pub mod glossary;
 pub mod catalog;
 pub mod deck;
 pub mod diag;
+pub mod char_cache;
 
 // Re-export core types for convenience
 pub use state::GameState;
