@@ -21,7 +21,6 @@ use crate::collections::{HashMap, HashSet};
 use crate::combat::CombatState;
 use crate::events::GameEvent;
 use crate::format::FormatConfig;
-use crate::layers::ContinuousEffect;
 use crate::mana::ManaPool;
 use crate::objects::{ObjectArena, ObjectId, GameObject};
 use crate::priority::PriorityState;
@@ -63,7 +62,7 @@ pub struct GameState {
     /// Combat state — `Some` during combat phases.
     pub combat: Option<CombatState>,
     /// Continuous effects currently active (CR 613).
-    pub continuous_effects: Vec<ContinuousEffect>,
+    pub continuous_effects: crate::layers::EffectList,
     /// Replacement effects waiting to intercept would-be events (CR 614).
     pub replacement_effects: Vec<crate::replacement::ReplacementEffect>,
     /// The player who installed each replacement effect, keyed by the
@@ -333,7 +332,7 @@ impl GameState {
             turn: TurnState::new_initial(/*active=*/ 0),
             priority: PriorityState::new(/*player=*/ 0),
             combat: None,
-            continuous_effects: Vec::new(),
+            continuous_effects: Default::default(),
             replacement_effects: Vec::new(),
             replacement_controllers: HashMap::default(),
             delayed_triggers: Vec::new(),
