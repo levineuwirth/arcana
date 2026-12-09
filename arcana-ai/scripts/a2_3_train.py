@@ -484,6 +484,21 @@ def cmd_smoke() -> None:
         export_model(mlp_m, mlp_means, mlp_stds, p / "mlp.awgt")
         assert (p / "mlp.awgt").stat().st_size == 24 + 4 * (2 * DIM + 128 * DIM + 256 + 1)
         assert (p / "lin.awgt").stat().st_size == 24 + 4 * (3 * DIM + 1)
+
+        # Exercise label-free feature-stats without any y.f32 file present.
+        fs_dir = p / "fs"
+        fs_dir.mkdir()
+        x_tr.astype("<f4").tofile(fs_dir / "X.f32")
+        np.zeros(len(x_tr), dtype="<u4").tofile(fs_dir / "game_idx.u32")
+        (fs_dir / "games.tsv").write_text(
+            f"game_idx\tkey\tset\tpair_or_deck\trep\tseat0\tseat1\tending\twinner\tn_rows\n"
+            f"0\tfield:0:0\tfield\t0\t0\t0\t1\twin\t0\t{len(x_tr)}\n",
+            encoding="utf-8",
+        )
+        fs = compute_feature_stats(fs_dir, max_rep=29, subset_sizes=[1])
+        assert fs["subsets"][0]["n_constant"] == 1
+        assert fs["subsets"][0]["n_below_floor"] == 1
+        assert fs["subsets"][0]["below_floor_cols"][0]["col"] == 10
     print(json.dumps({"smoke": "OK", "linear": lin_met, "mlp": mlp_met}, indent=2))
 
 
@@ -592,6 +607,71 @@ def cmd_label_optimism(field_dir: Path, max_rep: int) -> None:
     }, indent=2))
 
 
+def compute_feature_stats(
+    field_dir: Path,
+    max_rep: int = FIELD_ACTIVE_MAX_REP,
+    subset_sizes: list[int] | None = None,
+    std_floor: float = STD_FLOOR,
+) -> dict:
+    """Label-free feature variance audit: opens ONLY games.tsv, game_idx.u32,
+    and X.f32 (never y.f32). Reports columns with std < std_floor at each
+    requested active-pool prefix size."""
+    games: list[dict] = []
+    with open(field_dir / "games.tsv", encoding="utf-8") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            games.append({
+                "game_idx": int(row["game_idx"]),
+                "rep": int(row["rep"]),
+                "n_rows": int(row["n_rows"]),
+            })
+    n_rows = sum(g["n_rows"] for g in games)
+    x_mm = np.memmap(field_dir / "X.f32", dtype="<f4", mode="r", shape=(n_rows, DIM))
+    g_mm = np.memmap(field_dir / "game_idx.u32", dtype="<u4", mode="r", shape=(n_rows,))
+
+    active = np.array([g["game_idx"] for g in games if g["rep"] <= max_rep], dtype=np.uint32)
+    rng = np.random.default_rng(SUBSET_ORDER_SEED)
+    order = rng.permutation(active)
+
+    if subset_sizes is None:
+        subset_sizes = sorted({min(500, len(active)), len(active)})
+
+    reports = []
+    for k in subset_sizes:
+        if k > len(active):
+            continue
+        ids = order[:k]
+        mask = np.isin(g_mm, ids)
+        xs = np.array(x_mm[mask], dtype=np.float64)
+        means = xs.mean(axis=0)
+        stds = xs.std(axis=0)
+        mins = xs.min(axis=0)
+        maxs = xs.max(axis=0)
+        below = [
+            {
+                "col": int(j),
+                "min": float(mins[j]),
+                "max": float(maxs[j]),
+                "mean": float(means[j]),
+                "std": float(stds[j]),
+            }
+            for j in range(DIM)
+            if stds[j] < std_floor
+        ]
+        reports.append({
+            "n_games": int(k),
+            "n_rows": int(len(xs)),
+            "n_constant": int(np.sum(stds == 0.0)),
+            "n_below_floor": len(below),
+            "below_floor_cols": below,
+        })
+    return {
+        "field_dir": str(field_dir),
+        "active_max_rep": max_rep,
+        "std_floor": std_floor,
+        "subsets": reports,
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -606,6 +686,11 @@ def main() -> None:
     lo = sub.add_parser("label-optimism")
     lo.add_argument("--field-dir", type=Path, required=True)
     lo.add_argument("--max-rep", type=int, default=FIELD_ACTIVE_MAX_REP)
+
+    fs = sub.add_parser("feature-stats")
+    fs.add_argument("--field-dir", type=Path, required=True)
+    fs.add_argument("--max-rep", type=int, default=FIELD_ACTIVE_MAX_REP)
+    fs.add_argument("--sizes", type=int, nargs="*", default=None)
 
     tr = sub.add_parser("train")
     tr.add_argument("--field-dir", type=Path, required=True)
@@ -635,6 +720,8 @@ def main() -> None:
         cmd_parity_fixture(args.out, args.hidden, args.n, args.seed)
     elif args.cmd == "label-optimism":
         cmd_label_optimism(args.field_dir, args.max_rep)
+    elif args.cmd == "feature-stats":
+        print(json.dumps(compute_feature_stats(args.field_dir, args.max_rep, args.sizes), indent=2))
     else:
         cmd_train(args)
 

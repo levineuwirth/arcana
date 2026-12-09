@@ -11,6 +11,7 @@ pub mod plays;
 pub mod learn;
 pub mod mlp;
 pub mod corpus_export;
+pub mod step2_eval;
 pub mod session;
 pub mod deckeval;
 pub mod deckeval_runner;
