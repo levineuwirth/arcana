@@ -2205,6 +2205,122 @@ pub struct DependencyInfo {
 pub use crate::triggers::DelayedTrigger;
 
 // =============================================================================
+// The effect list
+// =============================================================================
+
+/// The continuous effects in force ([`GameState::continuous_effects`]), in
+/// the order they were added, with what the layer pipeline derives from the
+/// list alone. Reads see a slice; every write goes through [`Self::modify`]
+/// (or a method built on it), which derives the rest again, so the derived
+/// data never describes another list. A clone shares the derived data.
+#[derive(Clone, Default)]
+pub struct EffectList {
+    effects: Vec<ContinuousEffect>,
+    prepared: std::sync::Arc<Prepared>,
+}
+
+/// What [`EffectList`] derives from its effects.
+#[derive(Default)]
+struct Prepared {
+    /// Indices of the effects outside layer 7d, grouped by layer in
+    /// application order ([`Layer::all_in_order`]) and within a layer by
+    /// timestamp, ties in list order: the order the pipeline applies them.
+    by_layer: Vec<u32>,
+    /// `by_layer[starts[i]..starts[i + 1]]` holds the effects of the `i`th
+    /// layer in application order.
+    starts: [u32; 12],
+    /// Indices of the [`ContinuousEffectKind::LoseAllAbilities`] effects,
+    /// in list order.
+    ability_loss: Vec<u32>,
+    /// Is there a copy or type-changing effect, live or not?
+    may_change_types: bool,
+    /// Is there an effect that can write keywords, live or not
+    /// ([`ContinuousEffectKind::may_write_keywords`])?
+    may_write_keywords: bool,
+}
+
+impl Prepared {
+    fn of(effects: &[ContinuousEffect]) -> Self {
+        let mut by_layer = Vec::with_capacity(effects.len());
+        let mut starts = [0u32; 12];
+        for (li, &layer) in Layer::all_in_order().iter().enumerate() {
+            starts[li] = by_layer.len() as u32;
+            if layer == Layer::L7dPTCounters { continue; }
+            let from = by_layer.len();
+            by_layer.extend((0..effects.len() as u32)
+                .filter(|&i| effects[i as usize].layer == layer));
+            // Stable, so equal timestamps keep list order.
+            by_layer[from..].sort_by_key(|&i| effects[i as usize].timestamp);
+        }
+        starts[11] = by_layer.len() as u32;
+        let ability_loss = (0..effects.len() as u32)
+            .filter(|&i| matches!(effects[i as usize].kind,
+                ContinuousEffectKind::LoseAllAbilities { .. }))
+            .collect();
+        Prepared {
+            by_layer,
+            starts,
+            ability_loss,
+            may_change_types: effects.iter()
+                .any(|e| matches!(e.layer, Layer::L1Copy | Layer::L4Type)),
+            may_write_keywords: effects.iter().any(|e| e.kind.may_write_keywords()),
+        }
+    }
+}
+
+impl EffectList {
+    /// Change the list in any way; the derived data follows.
+    pub fn modify<R>(&mut self, f: impl FnOnce(&mut Vec<ContinuousEffect>) -> R) -> R {
+        let r = f(&mut self.effects);
+        self.prepared = std::sync::Arc::new(Prepared::of(&self.effects));
+        r
+    }
+
+    pub fn push(&mut self, effect: ContinuousEffect) {
+        self.modify(|v| v.push(effect));
+    }
+
+    pub fn retain(&mut self, keep: impl FnMut(&ContinuousEffect) -> bool) {
+        self.modify(|v| v.retain(keep));
+    }
+
+    /// The effects of the `li`th layer in application order, in the order
+    /// the pipeline applies them, live or not; empty for layer 7d.
+    fn layer(&self, li: usize) -> impl Iterator<Item = &ContinuousEffect> + '_ {
+        let p = &*self.prepared;
+        p.by_layer[p.starts[li] as usize..p.starts[li + 1] as usize]
+            .iter().map(move |&i| &self.effects[i as usize])
+    }
+
+    /// The "loses all abilities" effects, live or not, in list order.
+    fn ability_loss(&self) -> impl Iterator<Item = &ContinuousEffect> + '_ {
+        self.prepared.ability_loss.iter().map(move |&i| &self.effects[i as usize])
+    }
+
+    fn may_change_types(&self) -> bool { self.prepared.may_change_types }
+
+    fn may_write_keywords(&self) -> bool { self.prepared.may_write_keywords }
+}
+
+impl std::ops::Deref for EffectList {
+    type Target = [ContinuousEffect];
+    fn deref(&self) -> &[ContinuousEffect] { &self.effects }
+}
+
+impl<'a> IntoIterator for &'a EffectList {
+    type Item = &'a ContinuousEffect;
+    type IntoIter = std::slice::Iter<'a, ContinuousEffect>;
+    fn into_iter(self) -> Self::IntoIter { self.effects.iter() }
+}
+
+/// The effects alone, as a `Vec` prints: the derived data adds nothing.
+impl std::fmt::Debug for EffectList {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        self.effects.fmt(f)
+    }
+}
+
+// =============================================================================
 // GameState integration — the layer pipeline
 // =============================================================================
 
@@ -2250,7 +2366,7 @@ impl GameState {
     /// at `id`, if any. An ability granted to `id` by an effect with a
     /// later timestamp survives the loss (CR 613.7a).
     pub fn ability_loss_timestamp(&self, id: ObjectId) -> Option<u64> {
-        self.continuous_effects.iter().filter_map(|e| match e.kind {
+        self.continuous_effects.ability_loss().filter_map(|e| match e.kind {
             ContinuousEffectKind::LoseAllAbilities { target }
                 if target == id && e.duration_is_live(self) => Some(e.timestamp),
             _ => None,
@@ -2259,7 +2375,7 @@ impl GameState {
 
     /// Every object a live "loses all abilities" effect is aimed at.
     fn sources_without_abilities(&self) -> Vec<ObjectId> {
-        self.continuous_effects.iter().filter_map(|e| match e.kind {
+        self.continuous_effects.ability_loss().filter_map(|e| match e.kind {
             ContinuousEffectKind::LoseAllAbilities { target }
                 if e.duration_is_live(self) => Some(target),
             _ => None,
@@ -2313,11 +2429,13 @@ impl GameState {
         if let Some(obj) = self.objects.get_mut(id) {
             obj.timestamp = timestamp;
         }
-        for e in self.continuous_effects.iter_mut() {
-            if e.source == id && e.printed.is_some() {
-                e.timestamp = timestamp;
+        self.continuous_effects.modify(|effects| {
+            for e in effects.iter_mut() {
+                if e.source == id && e.printed.is_some() {
+                    e.timestamp = timestamp;
+                }
             }
-        }
+        });
     }
 
     /// Remove every continuous effect matching `pred`. Returns the
@@ -2326,16 +2444,9 @@ impl GameState {
     where F: FnMut(&ContinuousEffect) -> bool,
     {
         let before = self.continuous_effects.len();
-        let mut keep = Vec::with_capacity(before);
         let mut pred = pred;
-        for e in self.continuous_effects.drain(..) {
-            if pred(&e) {
-                // `pred(&e)` returns true for "remove" — discard.
-            } else {
-                keep.push(e);
-            }
-        }
-        self.continuous_effects = keep;
+        // `pred(e)` returns true for "remove".
+        self.continuous_effects.retain(|e| !pred(e));
         before - self.continuous_effects.len()
     }
 
@@ -2407,8 +2518,7 @@ impl GameState {
     /// Is a copy or type-changing effect in play? Without one, every
     /// object's computed types are its printed types.
     fn may_change_types(&self) -> bool {
-        self.continuous_effects.iter()
-            .any(|e| matches!(e.layer, Layer::L1Copy | Layer::L4Type))
+        self.continuous_effects.may_change_types()
     }
 
     /// Would the layer pipeline return `object_id`'s printed characteristics
@@ -2462,9 +2572,10 @@ impl GameState {
         c
     }
 
-    /// The CR 613 pipeline with the effect list partitioned by layer once
-    /// (D42 Depth 0): each layer sees the same live effects in the same
-    /// timestamp order as a per-layer filter of the whole list would give.
+    /// The CR 613 pipeline over the effect list as [`EffectList`] partitions
+    /// it by layer, once per change to the list (D42 Depth 0 did it once per
+    /// call): each layer sees the same live effects in the same timestamp
+    /// order as a per-layer filter of the whole list would give.
     fn compute_characteristics_partitioned(&self, object_id: ObjectId) -> Option<Characteristics> {
         crate::exact::count(|n| n.pipelines += 1);
         let obj = self.objects.get(object_id)?;
@@ -2484,20 +2595,13 @@ impl GameState {
         let mut lost_abilities: Option<Vec<ObjectId>> = None;
         let mut group_applies: Vec<((ObjectId, u16), bool)> = Vec::new();
 
-        // D42 Depth 0: one pass over the effect list, bucketing each effect
-        // by its layer, in list order. `duration_is_live` reads the object
-        // table and the active player, never `chars`, so it answers the same
-        // here as inside the layer loop. It is asked only of effects in a
-        // layer the loop applies, as there.
-        let order = Layer::all_in_order();
-        let mut buckets: [Vec<&ContinuousEffect>; 11] = Default::default();
-        for e in &self.continuous_effects {
-            if e.layer == Layer::L7dPTCounters { continue; }
-            if let Some(li) = order.iter().position(|l| *l == e.layer) {
-                if e.duration_is_live(self) { buckets[li].push(e); }
-            }
-        }
-        for (li, &layer) in order.iter().enumerate() {
+        // The effects of each layer in the order the pipeline applies them
+        // (timestamp order, ties in list order) come from the list
+        // ([`EffectList`]), derived once per change to it rather than per
+        // object; liveness is asked here. `duration_is_live` reads the
+        // object table and the active player, never `chars`, so asking it
+        // as each layer comes answers as asking it of all effects first.
+        for (li, &layer) in Layer::all_in_order().iter().enumerate() {
             if layer == Layer::L7dPTCounters {
                 // Inline: fold the object's own +1/+1 and -1/-1
                 // counters. Each pair contributes (+1, +1) / (-1, -1)
@@ -2508,11 +2612,8 @@ impl GameState {
                 add_to_pt(&mut chars, delta, delta);
                 continue;
             }
-            // This layer's live effects, gathered in list order by the one
-            // pass above and sorted by timestamp with the same stable sort.
-            let effects = &mut buckets[li];
-            effects.sort_by_key(|e| e.timestamp);
-            for &e in effects.iter() {
+            for e in self.continuous_effects.layer(li) {
+                if !e.duration_is_live(self) { continue; }
                 // A printed static whose source has lost its abilities is
                 // suppressed, as in `ContinuousEffect::is_live`.
                 if let Some(tag) = e.printed {
@@ -2623,7 +2724,7 @@ impl GameState {
     /// keywords as they are, so the computed keywords are the printed ones
     /// (none for an object not in the arena). `None` when that does not hold.
     fn printed_keywords_if_final(&self, object_id: ObjectId) -> Option<&[KeywordAbility]> {
-        if self.continuous_effects.iter().any(|e| e.kind.may_write_keywords()) {
+        if self.continuous_effects.may_write_keywords() {
             return None;
         }
         crate::exact::count(|n| n.keyword_shortcuts += 1);
@@ -4474,11 +4575,44 @@ mod tests {
         s.add_continuous_effect(ContinuousEffect::set_pt(0, c, 1, 1, Duration::Permanent));
         s.add_continuous_effect(ContinuousEffect::set_pt(0, c, 5, 5, Duration::Permanent));
         s.add_continuous_effect(ContinuousEffect::pump(0, c, 1, 0, Duration::Permanent));
-        for e in s.continuous_effects.iter_mut() { e.timestamp = 7; }
+        s.continuous_effects.modify(|v| for e in v.iter_mut() { e.timestamp = 7; });
         assert_eq!(s.compute_characteristics(c).unwrap().power, Some(PtValue::Fixed(6)));
         // Reversed list order, the other set wins.
-        s.continuous_effects.swap(0, 1);
+        s.continuous_effects.modify(|v| v.swap(0, 1));
         assert_eq!(s.computed_power(c), Some(2));
+    }
+
+    #[test]
+    fn the_prepared_order_follows_every_write() {
+        // Each write path changes which of two set-P/T effects applies last;
+        // the pipeline reads the order `EffectList` derived, so it sees the
+        // change only if the write derived it again.
+        let mut s = GameState::new(2, 0);
+        let c = put_creature(&mut s, 0, 2, 2);
+        let source = put_creature(&mut s, 0, 0, 1);
+        let mut printed = ContinuousEffect::set_pt(source, c, 1, 1, Duration::Permanent);
+        printed.printed = Some(PrintedStatic { index: 0, first_layer: Layer::L7bPTSetting, grouped: false });
+        s.add_continuous_effect(printed);
+        s.add_continuous_effect(ContinuousEffect::set_pt(0, c, 5, 5, Duration::Permanent));
+        assert_eq!(s.computed_power(c), Some(5), "push: the later set wins");
+        // A new timestamp for the source moves its printed static last.
+        s.stamp_object(source, None);
+        assert_eq!(s.computed_power(c), Some(1), "stamp_object");
+        s.add_continuous_effect(ContinuousEffect::set_pt(0, c, 3, 3, Duration::Permanent));
+        assert_eq!(s.computed_power(c), Some(3), "push");
+        let removed = s.remove_continuous_effects(|e|
+            matches!(e.kind, ContinuousEffectKind::SetPt { power: 3, .. }));
+        assert_eq!((removed, s.computed_power(c)), (1, Some(1)), "remove");
+        s.continuous_effects.retain(|e| e.printed.is_none());
+        assert_eq!(s.computed_power(c), Some(5), "retain");
+        s.continuous_effects.modify(|v| v.clear());
+        assert_eq!(s.computed_power(c), Some(2), "modify");
+        // A layer-4 effect turns the type shortcut off; clearing turns it on.
+        s.add_continuous_effect(ContinuousEffect::add_type(0, source,
+            crate::types::TypeLine(crate::types::TypeLine::ARTIFACT), Duration::Permanent));
+        assert!(s.continuous_effects.may_change_types());
+        s.continuous_effects.modify(|v| v.clear());
+        assert!(!s.continuous_effects.may_change_types());
     }
 
     #[test]
@@ -4578,12 +4712,12 @@ mod tests {
         let (k, n) = both(&s);
         assert_eq!((k.contains(&Flying), n), (true, 0));
         // A layer-6 grant, on its own.
-        s.continuous_effects.clear();
+        s.continuous_effects.modify(|v| v.clear());
         s.add_continuous_effect(ContinuousEffect::grant_keyword(0, c, Flying, Duration::Permanent));
         let (k, n) = both(&s);
         assert_eq!((k.contains(&Flying), n), (true, 0));
         // A pump writes no keyword: the shortcut applies again.
-        s.continuous_effects.clear();
+        s.continuous_effects.modify(|v| v.clear());
         s.add_continuous_effect(ContinuousEffect::pump(0, c, 1, 1, Duration::Permanent));
         let (_, n) = both(&s);
         assert_eq!(n, 1);
