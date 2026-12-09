@@ -18,7 +18,7 @@
 //!
 //! 2. [`eval_rollout_end_shift`] — shuffles `gauntlet_pairs` deterministically
 //!    with `base_seed` (`9998`), collects up to `max_per_game` (registered: `10`)
-//!    non-terminal rollout-end leaves per game at `leaf_stride` (registered: `30`)
+//!    non-terminal rollout-end leaves per game via per-game reservoir sampling
 //!    until `n_leaves` (registered: `5,000`, spanning 500 distinct games) are
 //!    collected while counting all terminal leaves skipped, compares
 //!    [`ProjectedMlpValue`] against [`MaterialValue`] on all `n_leaves`, and
@@ -28,7 +28,7 @@
 //!    fabricated `0.5` label enters excess CE or Brier.
 
 use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::fs::File;
 use std::io::{BufRead, BufReader};
 use std::path::PathBuf;
@@ -43,6 +43,7 @@ use rand::seq::SliceRandom;
 use rand::{Rng, SeedableRng};
 use rand_chacha::ChaCha8Rng;
 
+use crate::corpus_export::{parse_cfg_base, WaveTracker};
 use crate::deckeval_runner::{gauntlet_pairs, mix4};
 use crate::information_set::DeckList;
 use crate::mlp::ProjectedMlpValue;
@@ -87,6 +88,8 @@ pub struct HeldoutSetInput<'a> {
     pub decks: &'a [Vec<CardId>],
     /// If `Some(base)`, every shard file must carry a `cfg` row with `base <base>`.
     pub expected_base: Option<u64>,
+    /// If `Some(tok)` (e.g. `"pimc 16/160/10"`), every shard file's `cfg` row must carry `tok`.
+    pub expected_pimc: Option<&'a str>,
 }
 
 /// Per-set or combined tally inside [`LabelCheckSummary`].
@@ -136,22 +139,19 @@ fn candidate_tag(c: &Candidate, legal_len: usize) -> String {
     }
 }
 
-/// Parse a `cfg` row's `base <N>` token, if present.
-fn parse_cfg_base(fields: &[&str]) -> Option<u64> {
-    fields
-        .iter()
-        .find_map(|tok| tok.strip_prefix("base ").and_then(|s| s.parse::<u64>().ok()))
-}
-
 fn parse_set_games(
     set_idx: usize,
     input: &HeldoutSetInput<'_>,
 ) -> Result<Vec<CorpusGame>, String> {
     let n_decks = input.decks.len();
     let mut out = Vec::new();
+    let mut seen_keys: HashSet<String> = HashSet::new();
+    let mut waves = WaveTracker::default();
     for path in &input.tsv_paths {
         let file = File::open(path).map_err(|e| format!("open {}: {e}", path.display()))?;
         let mut saw_cfg = false;
+        let mut file_wave: Option<(String, String, usize, u64)> = None;
+        let mut file_games = 0u64;
         let mut pending_meta: HashMap<String, ([usize; 2], u64)> = HashMap::new();
         let mut pending_labs: HashMap<String, Vec<LabRow>> = HashMap::new();
 
@@ -177,10 +177,30 @@ fn parse_set_games(
                             ));
                         }
                     }
+                    if let Some(pimc) = input.expected_pimc {
+                        if !f.contains(&pimc) {
+                            return Err(format!(
+                                "{}:{}: cfg row missing expected `{pimc}` for set {}",
+                                path.display(),
+                                lineno + 1,
+                                input.name
+                            ));
+                        }
+                    }
+                    file_wave = waves.record_cfg(path, lineno + 1, &f)?;
                 }
                 "game" => {
                     if f.len() < 5 {
                         return Err(format!("{}:{}: malformed game row", path.display(), lineno + 1));
+                    }
+                    let key = f[1].to_string();
+                    if !seen_keys.insert(key.clone()) {
+                        return Err(format!(
+                            "{}:{}: duplicate game key {key} in set {}",
+                            path.display(),
+                            lineno + 1,
+                            input.name
+                        ));
                     }
                     let s0: usize = f[2]
                         .parse()
@@ -194,9 +214,7 @@ fn parse_set_games(
                     if s0 >= n_decks || s1 >= n_decks {
                         return Err(format!("{}:{}: deck index out of bounds", path.display(), lineno + 1));
                     }
-                    if pending_meta.insert(f[1].to_string(), ([s0, s1], seed)).is_some() {
-                        return Err(format!("{}:{}: duplicate game key {}", path.display(), lineno + 1, f[1]));
-                    }
+                    pending_meta.insert(key, ([s0, s1], seed));
                 }
                 "lab" => {
                     if f.len() < 9 {
@@ -267,12 +285,13 @@ fn parse_set_games(
                     }
                     let labs = pending_labs.remove(&key).unwrap_or_default();
                     out.push(CorpusGame { set_idx, key, seats, engine_seed, acts, labs });
+                    file_games += 1;
                 }
                 _ => {}
             }
         }
 
-        if input.expected_base.is_some() && !saw_cfg {
+        if (input.expected_base.is_some() || input.expected_pimc.is_some()) && !saw_cfg {
             return Err(format!("{}: missing cfg row", path.display()));
         }
         if !pending_meta.is_empty() || !pending_labs.is_empty() {
@@ -283,7 +302,11 @@ fn parse_set_games(
                 pending_labs.len()
             ));
         }
+        if let Some(ref wk) = file_wave {
+            waves.add_games(wk, file_games);
+        }
     }
+    waves.verify_complete()?;
     Ok(out)
 }
 
@@ -543,6 +566,102 @@ fn pearson_r(xs: &[f64], ys: &[f64]) -> f64 {
     if denom == 0.0 { 0.0 } else { num / denom }
 }
 
+struct LeafSample {
+    state: GameState,
+    decider: PlayerId,
+    seat_decks: Vec<DeckList>,
+}
+
+struct PimcLabelStats {
+    pimc_labeled: usize,
+    pimc_forced_skipped: usize,
+    pimc_empty_skipped: usize,
+    rollout_raw_ce: f64,
+    rollout_self_entropy: f64,
+    rollout_excess_ce: f64,
+    rollout_learned_brier: f64,
+    rollout_material_brier: f64,
+}
+
+fn label_leaves_with_pimc(
+    collected: &[LeafSample],
+    registry: &CardRegistry,
+    mlp: &ProjectedMlpValue,
+    pimc_seed: u64,
+    n_pimc_label: usize,
+    pimc_samples: u32,
+    pimc_cap: u32,
+) -> PimcLabelStats {
+    let mut order: Vec<usize> = (0..collected.len()).collect();
+    let mut order_rng = ChaCha8Rng::seed_from_u64(pimc_seed);
+    order.shuffle(&mut order_rng);
+
+    let mut pimc_labeled = 0usize;
+    let mut pimc_forced_skipped = 0usize;
+    let mut pimc_empty_skipped = 0usize;
+    let mut raw_ce_sum = 0.0;
+    let mut self_h_sum = 0.0;
+    let mut l_brier_sum = 0.0;
+    let mut m_brier_sum = 0.0;
+
+    for idx in order {
+        if pimc_labeled >= n_pimc_label {
+            break;
+        }
+        let sample = &collected[idx];
+        if sample.state.result.is_some() {
+            pimc_empty_skipped += 1;
+            continue;
+        }
+        let legal = legal_actions(&sample.state, registry);
+        if legal.is_empty() {
+            pimc_empty_skipped += 1;
+            continue;
+        }
+        if legal.len() <= 1 {
+            pimc_forced_skipped += 1;
+            continue;
+        }
+        let mover = mover_of(&sample.state);
+        let mut teacher = PimcPolicy::with_budget(
+            pimc_seed ^ (idx as u64),
+            sample.seat_decks.clone(),
+            pimc_samples,
+            pimc_cap,
+            10,
+        );
+        let scored = teacher.score_actions(&sample.state, registry, mover, &legal);
+        let best_v = scored
+            .iter()
+            .map(|s| s.score)
+            .fold(f32::NEG_INFINITY, f32::max);
+        let y = align_pimc_score_to_decider(best_v, mover, sample.decider);
+
+        let p_learned = mlp.win_prob(&sample.state, sample.decider) as f64;
+        let p_material = ((MaterialValue.value(&sample.state, sample.decider) as f64) + 1.0) / 2.0;
+
+        raw_ce_sum += bce_nats(y, p_learned);
+        self_h_sum += binary_entropy(y);
+        l_brier_sum += (p_learned - y).powi(2);
+        m_brier_sum += (p_material - y).powi(2);
+        pimc_labeled += 1;
+    }
+
+    let np = pimc_labeled.max(1) as f64;
+    let rollout_raw_ce = raw_ce_sum / np;
+    let rollout_self_entropy = self_h_sum / np;
+    PimcLabelStats {
+        pimc_labeled,
+        pimc_forced_skipped,
+        pimc_empty_skipped,
+        rollout_raw_ce,
+        rollout_self_entropy,
+        rollout_excess_ce: rollout_raw_ce - rollout_self_entropy,
+        rollout_learned_brier: l_brier_sum / np,
+        rollout_material_brier: m_brier_sum / np,
+    }
+}
+
 /// Collect `n_leaves` non-terminal rollout-end leaf states spread across
 /// shuffled deck pairs (`base_seed`), taking a uniform per-game reservoir
 /// sample of up to `max_per_game` leaves across the entire game (so early,
@@ -566,12 +685,6 @@ pub fn eval_rollout_end_shift(
     pimc_samples: u32,
     pimc_cap: u32,
 ) -> RolloutShiftSummary {
-    struct LeafSample {
-        state: GameState,
-        decider: PlayerId,
-        seat_decks: Vec<DeckList>,
-    }
-
     struct GameReservoir {
         buf: Vec<LeafSample>,
         seen: u64,
@@ -702,64 +815,15 @@ pub fn eval_rollout_end_shift(
     // Sample PIMC-labeled leaves uniformly over the collected leaves (seeded by `pimc_seed`),
     // skipping forced-move (`legal.len() <= 1`) leaves so `PimcPolicy::score_actions`'s
     // zero-score shortcut never fabricates a 0.5 label.
-    let mut order: Vec<usize> = (0..collected.len()).collect();
-    let mut order_rng = ChaCha8Rng::seed_from_u64(pimc_seed);
-    order.shuffle(&mut order_rng);
-
-    let mut pimc_labeled = 0usize;
-    let mut pimc_forced_skipped = 0usize;
-    let mut pimc_empty_skipped = 0usize;
-    let mut raw_ce_sum = 0.0;
-    let mut self_h_sum = 0.0;
-    let mut l_brier_sum = 0.0;
-    let mut m_brier_sum = 0.0;
-
-    for idx in order {
-        if pimc_labeled >= n_pimc_label {
-            break;
-        }
-        let sample = &collected[idx];
-        if sample.state.result.is_some() {
-            pimc_empty_skipped += 1;
-            continue;
-        }
-        let legal = legal_actions(&sample.state, registry);
-        if legal.is_empty() {
-            pimc_empty_skipped += 1;
-            continue;
-        }
-        if legal.len() <= 1 {
-            pimc_forced_skipped += 1;
-            continue;
-        }
-        let mover = mover_of(&sample.state);
-        let mut teacher = PimcPolicy::with_budget(
-            pimc_seed ^ (idx as u64),
-            sample.seat_decks.clone(),
-            pimc_samples,
-            pimc_cap,
-            10,
-        );
-        let scored = teacher.score_actions(&sample.state, registry, mover, &legal);
-        let best_v = scored
-            .iter()
-            .map(|s| s.score)
-            .fold(f32::NEG_INFINITY, f32::max);
-        let y = align_pimc_score_to_decider(best_v, mover, sample.decider);
-
-        let p_learned = mlp.win_prob(&sample.state, sample.decider) as f64;
-        let p_material = ((MaterialValue.value(&sample.state, sample.decider) as f64) + 1.0) / 2.0;
-
-        raw_ce_sum += bce_nats(y, p_learned);
-        self_h_sum += binary_entropy(y);
-        l_brier_sum += (p_learned - y).powi(2);
-        m_brier_sum += (p_material - y).powi(2);
-        pimc_labeled += 1;
-    }
-
-    let np = pimc_labeled.max(1) as f64;
-    let rollout_raw_ce = raw_ce_sum / np;
-    let rollout_self_entropy = self_h_sum / np;
+    let ps = label_leaves_with_pimc(
+        &collected,
+        registry,
+        mlp,
+        pimc_seed,
+        n_pimc_label,
+        pimc_samples,
+        pimc_cap,
+    );
     RolloutShiftSummary {
         leaves_collected: collected.len(),
         games_played,
@@ -772,14 +836,14 @@ pub fn eval_rollout_end_shift(
         mean_signed_diff: mean_l - mean_m,
         mean_abs_diff: abs_sum / nl,
         frac_large_diff_gt_05: large_cnt as f64 / nl,
-        pimc_labeled,
-        pimc_forced_skipped,
-        pimc_empty_skipped,
-        rollout_raw_ce,
-        rollout_self_entropy,
-        rollout_excess_ce: rollout_raw_ce - rollout_self_entropy,
-        rollout_learned_brier: l_brier_sum / np,
-        rollout_material_brier: m_brier_sum / np,
+        pimc_labeled: ps.pimc_labeled,
+        pimc_forced_skipped: ps.pimc_forced_skipped,
+        pimc_empty_skipped: ps.pimc_empty_skipped,
+        rollout_raw_ce: ps.rollout_raw_ce,
+        rollout_self_entropy: ps.rollout_self_entropy,
+        rollout_excess_ce: ps.rollout_excess_ce,
+        rollout_learned_brier: ps.rollout_learned_brier,
+        rollout_material_brier: ps.rollout_material_brier,
     }
 }
 
@@ -812,7 +876,7 @@ mod tests {
     /// (tiny budget 2/10/10) so the `lab` rows carry genuine `i:score` / `p<n>:score` tags.
     fn write_real_pimc_tsv(reg: &CardRegistry, decks: &[Vec<CardId>], base: u64, set: &str, path: &Path) {
         let mut f = File::create(path).unwrap();
-        writeln!(f, "cfg\tcorpus\t{set}\tbase {base}\treps 0..2").unwrap();
+        writeln!(f, "cfg\tcorpus\t{set}\tbase {base}\treps 0..2\tshard 0/1\tpimc 16/160/10\tgames 2").unwrap();
         for rep in 0..2u64 {
             let seed = base * 10 + rep;
             let key = format!("{set}:0:{rep}");
@@ -891,34 +955,44 @@ mod tests {
     #[test]
     fn fixed_candidate_label_check_pooled_guards_and_exact_agreement() {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
-        let decks = vec![deck.clone(), deck];
+        // Distinct deck tables per set so mixing up per-set deck indices would fail replay.
+        let field_decks = vec![
+            arcana_cards::sample_deck(&reg, 7),
+            arcana_cards::sample_deck(&reg, 8),
+        ];
+        let capsule_decks = vec![
+            arcana_cards::sample_deck(&reg, 19),
+            arcana_cards::sample_deck(&reg, 20),
+        ];
 
         let tmp = std::env::temp_dir().join(format!("arcana_step2_test_{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&tmp);
         std::fs::create_dir_all(&tmp).unwrap();
         let field_tsv = tmp.join("field.tsv");
         let cap_tsv = tmp.join("capsule.tsv");
-        write_real_pimc_tsv(&reg, &decks, 22000, "field", &field_tsv);
-        write_real_pimc_tsv(&reg, &decks, 23000, "capsule", &cap_tsv);
+        write_real_pimc_tsv(&reg, &field_decks, 22000, "field", &field_tsv);
+        write_real_pimc_tsv(&reg, &capsule_decks, 23000, "capsule", &cap_tsv);
 
         let mlp = ProjectedMlpValue::random_dummy(32, Activation::Relu, 11);
         let sets = vec![
             HeldoutSetInput {
                 name: "field",
                 tsv_paths: vec![field_tsv.clone()],
-                decks: &decks,
+                decks: &field_decks,
                 expected_base: Some(22000),
+                expected_pimc: Some("pimc 16/160/10"),
             },
             HeldoutSetInput {
                 name: "capsule",
                 tsv_paths: vec![cap_tsv.clone()],
-                decks: &decks,
+                decks: &capsule_decks,
                 expected_base: Some(23000),
+                expected_pimc: Some("pimc 16/160/10"),
             },
         ];
 
-        // 1. Pooled run across both sets: totals equal sum of per-set tallies and reproduce identically.
+        // 1. Pooled run across both sets with distinct deck tables: totals equal sum of per-set
+        // tallies and reproduce identically.
         let res = eval_fixed_candidate_agreement(&sets, &reg, &mlp, 8, 20261209, 20261210, 2, 10)
             .expect("pooled step 2 label check should succeed");
         let res2 = eval_fixed_candidate_agreement(&sets, &reg, &mlp, 8, 20261209, 20261210, 2, 10)
@@ -939,16 +1013,72 @@ mod tests {
         let wrong_base = vec![HeldoutSetInput {
             name: "field",
             tsv_paths: vec![field_tsv.clone()],
-            decks: &decks,
+            decks: &field_decks,
             expected_base: Some(20000),
+            expected_pimc: Some("pimc 16/160/10"),
         }];
         let err = eval_fixed_candidate_agreement(&wrong_base, &reg, &mlp, 4, 20261209, 20261210, 2, 10)
             .unwrap_err();
         assert!(err.contains("cfg base 22000 != expected 20000"), "unexpected err: {err}");
 
+        // 2b. Wrong cfg pimc budget must be refused.
+        let wrong_pimc = vec![HeldoutSetInput {
+            name: "field",
+            tsv_paths: vec![field_tsv.clone()],
+            decks: &field_decks,
+            expected_base: Some(22000),
+            expected_pimc: Some("pimc 32/320/10"),
+        }];
+        let err = eval_fixed_candidate_agreement(&wrong_pimc, &reg, &mlp, 4, 20261209, 20261210, 2, 10)
+            .unwrap_err();
+        assert!(err.contains("missing expected `pimc 32/320/10`"), "unexpected err: {err}");
+
+        // 2c. Duplicate shard file and cross-file duplicate game key must both be refused.
+        let text = std::fs::read_to_string(&field_tsv).unwrap();
+        let dup_files = vec![HeldoutSetInput {
+            name: "field",
+            tsv_paths: vec![field_tsv.clone(), field_tsv.clone()],
+            decks: &field_decks,
+            expected_base: Some(22000),
+            expected_pimc: Some("pimc 16/160/10"),
+        }];
+        let err = eval_fixed_candidate_agreement(&dup_files, &reg, &mlp, 4, 20261209, 20261210, 2, 10)
+            .unwrap_err();
+        assert!(err.contains("duplicate shard index"), "unexpected err: {err}");
+
+        let dup_s0 = tmp.join("dup_s0.tsv");
+        let dup_s1 = tmp.join("dup_s1.tsv");
+        std::fs::write(&dup_s0, text.replace("shard 0/1", "shard 0/2").replace("games 2", "games 4")).unwrap();
+        std::fs::write(&dup_s1, text.replace("shard 0/1", "shard 1/2").replace("games 2", "games 4")).unwrap();
+        let err = eval_fixed_candidate_agreement(
+            &[HeldoutSetInput {
+                name: "field",
+                tsv_paths: vec![dup_s0.clone(), dup_s1],
+                decks: &field_decks,
+                expected_base: Some(22000),
+                expected_pimc: Some("pimc 16/160/10"),
+            }],
+            &reg, &mlp, 4, 20261209, 20261210, 2, 10,
+        )
+        .unwrap_err();
+        assert!(err.contains("duplicate game key"), "unexpected err: {err}");
+
+        // 2d. Incomplete wave (only shard 0/2 present) must be refused.
+        let err = eval_fixed_candidate_agreement(
+            &[HeldoutSetInput {
+                name: "field",
+                tsv_paths: vec![dup_s0],
+                decks: &field_decks,
+                expected_base: Some(22000),
+                expected_pimc: Some("pimc 16/160/10"),
+            }],
+            &reg, &mlp, 4, 20261209, 20261210, 2, 10,
+        )
+        .unwrap_err();
+        assert!(err.contains("incomplete wave") && err.contains("1/2 shards"), "unexpected err: {err}");
+
         // 3. Same-count tag mismatch (replaces first tag with `p99`, keeping count identical).
         let bad_tag_tsv = tmp.join("bad_tag.tsv");
-        let text = std::fs::read_to_string(&field_tsv).unwrap();
         let mut lines: Vec<String> = text.lines().map(|l| l.to_string()).collect();
         for l in &mut lines {
             if l.starts_with("lab\t") {
@@ -962,7 +1092,13 @@ mod tests {
         }
         std::fs::write(&bad_tag_tsv, lines.join("\n")).unwrap();
         let err = eval_fixed_candidate_agreement(
-            &[HeldoutSetInput { name: "field", tsv_paths: vec![bad_tag_tsv], decks: &decks, expected_base: Some(22000) }],
+            &[HeldoutSetInput {
+                name: "field",
+                tsv_paths: vec![bad_tag_tsv],
+                decks: &field_decks,
+                expected_base: Some(22000),
+                expected_pimc: Some("pimc 16/160/10"),
+            }],
             &reg, &mlp, 4, 20261209, 20261210, 2, 10,
         )
         .unwrap_err();
@@ -980,7 +1116,13 @@ mod tests {
         }
         std::fs::write(&bad_meta_tsv, lines.join("\n")).unwrap();
         let err = eval_fixed_candidate_agreement(
-            &[HeldoutSetInput { name: "field", tsv_paths: vec![bad_meta_tsv], decks: &decks, expected_base: Some(22000) }],
+            &[HeldoutSetInput {
+                name: "field",
+                tsv_paths: vec![bad_meta_tsv],
+                decks: &field_decks,
+                expected_base: Some(22000),
+                expected_pimc: Some("pimc 16/160/10"),
+            }],
             &reg, &mlp, 4, 20261209, 20261210, 2, 10,
         )
         .unwrap_err();
@@ -991,22 +1133,126 @@ mod tests {
         let lines: Vec<String> = text.lines().filter(|l| !l.starts_with("end\t")).map(|l| l.to_string()).collect();
         std::fs::write(&unfin_tsv, lines.join("\n")).unwrap();
         let err = eval_fixed_candidate_agreement(
-            &[HeldoutSetInput { name: "field", tsv_paths: vec![unfin_tsv], decks: &decks, expected_base: Some(22000) }],
+            &[HeldoutSetInput {
+                name: "field",
+                tsv_paths: vec![unfin_tsv],
+                decks: &field_decks,
+                expected_base: Some(22000),
+                expected_pimc: Some("pimc 16/160/10"),
+            }],
             &reg, &mlp, 4, 20261209, 20261210, 2, 10,
         )
         .unwrap_err();
         assert!(err.contains("unfinished games"), "expected unfinished-games error, got: {err}");
 
-        // 6. Exact agreement check: replace every lab's candidate scores with exact scores
-        // from `vmc-material` on the exact same seeds, and assert `material_agree == states_evaluated`.
-        let exact_tsv = tmp.join("exact_agree.tsv");
-        let parsed = parse_set_games(0, &sets[0]).unwrap();
-        // Force a deterministic score vector on one game where candidate 0 has score +1.0 and
-        // all others -1.0; then verify `first_strict_max` picks index 0 cleanly.
+        // 6. Exact agreement counting check: replay `field_tsv`, compute `vmc-material`'s
+        // exact top-1 choice for every sampled state under `(sample_seed, policy_seed)`,
+        // then assert `material_agree == states_evaluated` when PIMC agrees on every state
+        // and `material_agree == 0` when PIMC favors another candidate on every state.
         assert_eq!(first_strict_max(&[0.5, 0.5, 0.2]), 0);
         assert_eq!(first_strict_max(&[0.2, 0.5, 0.5]), 1);
-        assert!(!parsed.is_empty());
-        let _ = exact_tsv;
+
+        let parsed = parse_set_games(0, &sets[0]).unwrap();
+        let sample_limit = 6usize;
+        let sample_seed = 20261209u64;
+        let policy_seed = 20261210u64;
+        let mut refs: Vec<(usize, usize)> = Vec::new();
+        for (gi, g) in parsed.iter().enumerate() {
+            for li in 0..g.labs.len() {
+                refs.push((gi, li));
+            }
+        }
+        assert!(refs.len() >= sample_limit, "need >= {sample_limit} labs for exact agreement test");
+        let mut s_rng = ChaCha8Rng::seed_from_u64(sample_seed);
+        refs.shuffle(&mut s_rng);
+        refs.truncate(sample_limit);
+        let mut mat_winner: HashMap<(String, usize), usize> = HashMap::new();
+        for (state_idx, &(gi, li)) in refs.iter().enumerate() {
+            let g = &parsed[gi];
+            let target_dec = g.labs[li].decision_idx;
+            let seat_decks = vec![field_decks[g.seats[0]].clone(), field_decks[g.seats[1]].clone()];
+            let (mut s, mut yld) = new_game(seat_decks.clone(), &reg, g.engine_seed);
+            for (n, &act_idx) in g.acts.iter().enumerate() {
+                let EngineYield::PendingDecision { player, legal_actions, .. } = yld else { panic!() };
+                if n == target_dec {
+                    let cands = pimc_candidate_subset(&s, &reg, player, &legal_actions, 10);
+                    let mut vmc_m = ValueMcPolicy::sampled_with_budget(
+                        Box::new(MaterialValue),
+                        policy_seed ^ (state_idx as u64),
+                        2,
+                        10,
+                        10,
+                        seat_decks.clone(),
+                    );
+                    let sc = vmc_m.score_fixed_candidates(&s, &reg, player, &legal_actions, &cands);
+                    mat_winner.insert((g.key.clone(), target_dec), first_strict_max(&sc));
+                    break;
+                }
+                let act = legal_actions[act_idx].clone();
+                (s, yld) = step(s, act, &reg);
+            }
+        }
+
+        let rewrite_scores = |agree: bool, out_path: &Path| {
+            let mut out_lines = Vec::new();
+            for l in text.lines() {
+                if l.starts_with("lab\t") {
+                    let mut f: Vec<String> = l.split('\t').map(|s| s.to_string()).collect();
+                    let dec: usize = f[2].parse().unwrap();
+                    if let Some(&win_ci) = mat_winner.get(&(f[1].clone(), dec)) {
+                        let toks: Vec<String> = f[8]
+                            .split(';')
+                            .filter(|s| !s.is_empty())
+                            .enumerate()
+                            .map(|(ci, tok)| {
+                                let (tag, _) = tok.split_once(':').unwrap();
+                                let sc = if (ci == win_ci) == agree { 1.0 } else { -1.0 };
+                                format!("{tag}:{sc:.4}")
+                            })
+                            .collect();
+                        f[7] = "1.0000".to_string();
+                        f[8] = toks.join(";");
+                        out_lines.push(f.join("\t"));
+                        continue;
+                    }
+                }
+                out_lines.push(l.to_string());
+            }
+            std::fs::write(out_path, out_lines.join("\n")).unwrap();
+        };
+
+        let agree_tsv = tmp.join("exact_agree.tsv");
+        let disagree_tsv = tmp.join("exact_disagree.tsv");
+        rewrite_scores(true, &agree_tsv);
+        rewrite_scores(false, &disagree_tsv);
+
+        let agree_res = eval_fixed_candidate_agreement(
+            &[HeldoutSetInput {
+                name: "field",
+                tsv_paths: vec![agree_tsv],
+                decks: &field_decks,
+                expected_base: Some(22000),
+                expected_pimc: Some("pimc 16/160/10"),
+            }],
+            &reg, &mlp, sample_limit, sample_seed, policy_seed, 2, 10,
+        )
+        .expect("agree check should succeed");
+        assert_eq!(agree_res.total.states_evaluated, sample_limit);
+        assert_eq!(agree_res.total.material_agree, sample_limit);
+
+        let disagree_res = eval_fixed_candidate_agreement(
+            &[HeldoutSetInput {
+                name: "field",
+                tsv_paths: vec![disagree_tsv],
+                decks: &field_decks,
+                expected_base: Some(22000),
+                expected_pimc: Some("pimc 16/160/10"),
+            }],
+            &reg, &mlp, sample_limit, sample_seed, policy_seed, 2, 10,
+        )
+        .expect("disagree check should succeed");
+        assert_eq!(disagree_res.total.states_evaluated, sample_limit);
+        assert_eq!(disagree_res.total.material_agree, 0);
 
         let _ = std::fs::remove_dir_all(&tmp);
     }
@@ -1045,18 +1291,50 @@ mod tests {
         assert!(res.rollout_excess_ce >= -1e-6, "KL must be non-negative: {}", res.rollout_excess_ce);
         assert!((0.0..=1.0).contains(&res.rollout_learned_brier));
         assert!((0.0..=1.0).contains(&res.rollout_material_brier));
-    }
 
-    fn sorted_files(dir: &str) -> Vec<PathBuf> {
-        let mut files: Vec<_> = std::fs::read_dir(dir)
-            .unwrap_or_else(|e| panic!("read {dir}: {e}"))
-            .filter_map(|e| e.ok())
-            .map(|e| e.path())
-            .filter(|p| p.is_file())
-            .collect();
-        files.sort();
-        assert!(!files.is_empty(), "no shard files found in {dir}");
-        files
+        // Direct fail-on-revert test of the forced-move (`legal.len() <= 1`) skip:
+        // collect genuine forced-move and multi-action states from a real game and
+        // assert that forced-move states are skipped and counted rather than labeled 0.5.
+        let seat_decks = vec![decks[0].clone(), decks[1].clone()];
+        let mut p0 = RandomStatePolicy::new(401);
+        let mut p1 = RandomStatePolicy::new(402);
+        let (mut s, mut yld) = new_game(seat_decks.clone(), &reg, 400);
+        let mut forced_samples: Vec<LeafSample> = Vec::new();
+        let mut multi_samples: Vec<LeafSample> = Vec::new();
+        for _ in 0..200 {
+            let EngineYield::PendingDecision { player, legal_actions: acts, .. } = yld else {
+                break;
+            };
+            if acts.len() == 1 && forced_samples.len() < 2 {
+                forced_samples.push(LeafSample {
+                    state: s.clone(),
+                    decider: player,
+                    seat_decks: seat_decks.clone(),
+                });
+            } else if acts.len() > 1 && multi_samples.len() < 2 {
+                multi_samples.push(LeafSample {
+                    state: s.clone(),
+                    decider: player,
+                    seat_decks: seat_decks.clone(),
+                });
+            }
+            if forced_samples.len() == 2 && multi_samples.len() == 2 {
+                break;
+            }
+            let a = if player == 0 {
+                p0.choose(&s, &reg, player, &acts)
+            } else {
+                p1.choose(&s, &reg, player, &acts)
+            };
+            (s, yld) = step(s, a, &reg);
+        }
+        assert_eq!(forced_samples.len(), 2, "expected to encounter 2 forced-move states");
+        assert_eq!(multi_samples.len(), 2, "expected to encounter 2 multi-action states");
+        let mut mixed = forced_samples;
+        mixed.extend(multi_samples);
+        let ps = label_leaves_with_pimc(&mixed, &reg, &mlp, 20261211, 4, 2, 10);
+        assert_eq!(ps.pimc_forced_skipped, 2, "forced-move leaves must be skipped");
+        assert_eq!(ps.pimc_labeled, 2, "only multi-action leaves must be labeled");
     }
 
     /// Production runner for A2.3 step 2 fixed-candidate top-1 agreement across
@@ -1064,27 +1342,27 @@ mod tests {
     /// of `S2_LIMIT` (default `5000`) labeled states (`S2_SAMPLE_SEED=20261209`,
     /// `S2_POLICY_SEED=20261210`).
     ///
-    /// Env: `A23_MODEL`, `S2_FIELD_DIR` (with `KAGGLE_DECKS`, `CORPUS_MANIFEST`)
-    /// and/or `S2_CAPSULE_DIR` (with `CAPSULE_DIR`); optional `S2_LIMIT`,
+    /// Both `S2_FIELD_DIR` and `S2_CAPSULE_DIR` are required so the runner
+    /// always performs the registered pooled draw across both held-out sets.
+    ///
+    /// Env: `A23_MODEL`, `S2_FIELD_DIR`, `S2_CAPSULE_DIR`, `KAGGLE_DECKS`,
+    /// `CORPUS_MANIFEST`, `CAPSULE_DIR`; optional `S2_LIMIT`,
     /// `S2_SAMPLE_SEED`, `S2_POLICY_SEED`.
     #[test]
     #[ignore]
     fn a23_step2_label_check() {
+        use crate::corpus_export::list_verified_tsv_shards;
         use crate::deck_corpus::{decks_from_dir, field_manifest_mismatch, playable_decks};
 
         let model_path = std::env::var("A23_MODEL").expect("set A23_MODEL");
         let limit = parse_env_usize("S2_LIMIT", 5000);
         let sample_seed = parse_env_u64("S2_SAMPLE_SEED", 20261209);
         let policy_seed = parse_env_u64("S2_POLICY_SEED", 20261210);
-        let field_dir = std::env::var("S2_FIELD_DIR").ok();
-        let capsule_dir = std::env::var("S2_CAPSULE_DIR").ok();
-        assert!(
-            field_dir.is_some() || capsule_dir.is_some(),
-            "set S2_FIELD_DIR and/or S2_CAPSULE_DIR"
-        );
+        let field_dir = std::env::var("S2_FIELD_DIR").expect("set S2_FIELD_DIR (base 22000)");
+        let capsule_dir = std::env::var("S2_CAPSULE_DIR").expect("set S2_CAPSULE_DIR (base 23000)");
 
         let reg = arcana_cards::build_catalog();
-        let field_decks: Vec<Vec<CardId>> = if field_dir.is_some() {
+        let field_decks: Vec<Vec<CardId>> = {
             let dir = std::env::var("KAGGLE_DECKS").expect("set KAGGLE_DECKS");
             let loaded = decks_from_dir(&Path::new(&dir).join("PI"), "PI", &reg).expect("read KAGGLE_DECKS");
             let playable = playable_decks(&loaded, 60, 60);
@@ -1094,36 +1372,36 @@ mod tests {
                 panic!("manifest mismatch: {why}");
             }
             playable.into_iter().map(|d| d.cards).collect()
-        } else {
-            Vec::new()
         };
-        let capsule_decks: Vec<Vec<CardId>> = if capsule_dir.is_some() {
+        let capsule_decks: Vec<Vec<CardId>> = {
             let dir = std::env::var("CAPSULE_DIR").expect("set CAPSULE_DIR");
             let playable: Vec<_> = decks_from_dir(&dir, "PI", &reg).expect("read CAPSULE_DIR")
                 .into_iter().filter(|d| d.is_playable(60, 60)).map(|d| d.to_deck()).collect();
             assert_eq!(playable.len(), 5, "expected 5 capsule decks");
             playable.into_iter().map(|d| d.cards).collect()
-        } else {
-            Vec::new()
         };
 
-        let mut sets = Vec::new();
-        if let Some(ref d) = field_dir {
-            sets.push(HeldoutSetInput {
+        let field_tsvs = list_verified_tsv_shards(Path::new(&field_dir))
+            .unwrap_or_else(|e| panic!("verify S2_FIELD_DIR: {e}"));
+        let capsule_tsvs = list_verified_tsv_shards(Path::new(&capsule_dir))
+            .unwrap_or_else(|e| panic!("verify S2_CAPSULE_DIR: {e}"));
+
+        let sets = vec![
+            HeldoutSetInput {
                 name: "field",
-                tsv_paths: sorted_files(d),
+                tsv_paths: field_tsvs,
                 decks: &field_decks,
                 expected_base: Some(22000),
-            });
-        }
-        if let Some(ref d) = capsule_dir {
-            sets.push(HeldoutSetInput {
+                expected_pimc: Some("pimc 16/160/10"),
+            },
+            HeldoutSetInput {
                 name: "capsule",
-                tsv_paths: sorted_files(d),
+                tsv_paths: capsule_tsvs,
                 decks: &capsule_decks,
                 expected_base: Some(23000),
-            });
-        }
+                expected_pimc: Some("pimc 16/160/10"),
+            },
+        ];
 
         let mlp = ProjectedMlpValue::from_file(&model_path).expect("load A23_MODEL");
         let res = eval_fixed_candidate_agreement(
@@ -1159,8 +1437,7 @@ mod tests {
     ///
     /// Env: `A23_MODEL`, `KAGGLE_DECKS`, `CORPUS_MANIFEST`, optional
     /// `S2_SHIFT_SEED` (`9998`), `S2_PIMC_SEED` (`20261211`),
-    /// `S2_LEAVES` (`5000`), `S2_PIMC_LEAVES` (`500`), `S2_LEAF_STRIDE` (`30`),
-    /// `S2_MAX_PER_GAME` (`10`).
+    /// `S2_LEAVES` (`5000`), `S2_PIMC_LEAVES` (`500`), `S2_MAX_PER_GAME` (`10`).
     #[test]
     #[ignore]
     fn a23_step2_rollout_shift() {

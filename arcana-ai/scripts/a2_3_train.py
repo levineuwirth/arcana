@@ -161,18 +161,64 @@ class ExportedSplit:
         return np.array(self.X[mask], dtype=np.float32), np.array(self.y[mask], dtype=np.float32)
 
 
+def validate_export_meta(
+    directory: Path,
+    expected_set: str,
+    expected_base: int,
+    expected_pimc: str = "pimc 16/160/10",
+    expected_stride: int = 4,
+    expected_both_perspectives: bool = True,
+) -> dict:
+    """Verify `meta.json` written by `corpus_export.rs` so held-out or wrong-budget
+    exports can never be passed silently as training data (or vice versa)."""
+    meta_path = directory / "meta.json"
+    if not meta_path.is_file():
+        raise ValueError(f"{directory}: missing provenance metadata {meta_path}")
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    if meta.get("set") != expected_set:
+        raise ValueError(f"{meta_path}: set={meta.get('set')!r} != expected {expected_set!r}")
+    if meta.get("base") != expected_base:
+        raise ValueError(f"{meta_path}: base={meta.get('base')!r} != expected {expected_base!r}")
+    if meta.get("pimc") != expected_pimc:
+        raise ValueError(f"{meta_path}: pimc={meta.get('pimc')!r} != expected {expected_pimc!r}")
+    if meta.get("lab_stride") != expected_stride:
+        raise ValueError(f"{meta_path}: lab_stride={meta.get('lab_stride')!r} != expected {expected_stride!r}")
+    if meta.get("both_perspectives") != expected_both_perspectives:
+        raise ValueError(
+            f"{meta_path}: both_perspectives={meta.get('both_perspectives')!r} != expected {expected_both_perspectives!r}"
+        )
+    return meta
+
+
+def _canonical_active_game_ids(games: list[dict], max_rep: int) -> np.ndarray:
+    """Return active `game_idx` values ordered canonically by `(pair_or_deck, rep)`
+    so `SUBSET_ORDER_SEED` permutations are invariant to `EX_IN_DIR` shard ordering."""
+    active = [g for g in games if g["rep"] <= max_rep]
+    active.sort(key=lambda g: (g["pair_or_deck"], g["rep"]))
+    keys = [(g["pair_or_deck"], g["rep"]) for g in active]
+    if len(keys) != len(set(keys)):
+        raise ValueError("duplicate (pair_or_deck, rep) in active games")
+    return np.array([g["game_idx"] for g in active], dtype=np.uint32)
+
+
 def select_train_and_val(
     field_dir: Path,
     capsule_dir: Path | None,
     n_field_games: int,
     field_active_max_rep: int = FIELD_ACTIVE_MAX_REP,
     capsule_active_max_rep: int = CAPSULE_ACTIVE_MAX_REP,
+    verify_meta: bool = True,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, dict]:
     """Build nested training subset + fixed internal validation split by game."""
+    if verify_meta:
+        validate_export_meta(field_dir, expected_set="field", expected_base=20000)
+        if capsule_dir is not None:
+            validate_export_meta(capsule_dir, expected_set="capsule", expected_base=21000)
+
     rng = np.random.default_rng(SUBSET_ORDER_SEED)
 
     field = ExportedSplit(field_dir)
-    f_active = np.array([g["game_idx"] for g in field.games if g["rep"] <= field_active_max_rep], dtype=np.uint32)
+    f_active = _canonical_active_game_ids(field.games, field_active_max_rep)
     f_val = np.array([g["game_idx"] for g in field.games if g["rep"] > field_active_max_rep], dtype=np.uint32)
     if len(f_val) == 0:
         raise ValueError(f"no internal validation games found in {field_dir} with rep > {field_active_max_rep}")
@@ -193,7 +239,7 @@ def select_train_and_val(
 
     if capsule_dir is not None:
         cap = ExportedSplit(capsule_dir)
-        c_active = np.array([g["game_idx"] for g in cap.games if g["rep"] <= capsule_active_max_rep], dtype=np.uint32)
+        c_active = _canonical_active_game_ids(cap.games, capsule_active_max_rep)
         c_val = np.array([g["game_idx"] for g in cap.games if g["rep"] > capsule_active_max_rep], dtype=np.uint32)
         n_cap_train = min(len(c_active), round(n_field_games * len(c_active) / max(1, len(f_active))))
         c_order = rng.permutation(c_active)
@@ -486,13 +532,29 @@ def cmd_smoke() -> None:
         assert (p / "lin.awgt").stat().st_size == 24 + 4 * (3 * DIM + 1)
 
         # Exercise label-free feature-stats without any y.f32 file present,
-        # including capsule pooling (Finding 5 regression: column 10 is constant
-        # 0 in field, varies in capsule -> pooled std > 0.05 so NOT floored;
-        # column 11 is constant 0 in both -> IS floored).
+        # including capsule pooling (column 10 is constant 0 in field, varies in
+        # capsule -> pooled std > 0.05 so NOT floored; column 11 is constant 0 in
+        # both -> IS floored), meta.json base guards, and EX_IN_DIR order invariance.
+        def write_meta(d: Path, set_name: str, base: int, games: int, rows: int) -> None:
+            (d / "meta.json").write_text(
+                json.dumps({
+                    "set": set_name,
+                    "base": base,
+                    "pimc": "pimc 16/160/10",
+                    "lab_stride": 4,
+                    "both_perspectives": True,
+                    "games": games,
+                    "rows": rows,
+                }),
+                encoding="utf-8",
+            )
+
         fs_field = p / "fs_field"
         fs_cap = p / "fs_cap"
+        fs_heldout_cap = p / "fs_heldout_cap"
         fs_field.mkdir()
         fs_cap.mkdir()
+        fs_heldout_cap.mkdir()
         x_f = x_tr.copy()
         x_f[:, 10] = 0.0
         x_f[:, 11] = 0.0
@@ -503,6 +565,7 @@ def cmd_smoke() -> None:
             f"0\tfield:0:0\tfield\t0\t0\t0\t1\twin\t0\t{len(x_f)}\n",
             encoding="utf-8",
         )
+        write_meta(fs_field, "field", 20000, 1, len(x_f))
         x_c = rng.normal(0.0, 1.0, size=(600, DIM)).astype(np.float32)
         x_c[:, 10] = rng.uniform(-1.0, 1.0, size=(600,)).astype(np.float32)
         x_c[:, 11] = 0.0
@@ -513,11 +576,59 @@ def cmd_smoke() -> None:
             f"0\tcapsule:0:0\tcapsule\t0\t0\t0\t0\twin\t0\t{len(x_c)}\n",
             encoding="utf-8",
         )
+        write_meta(fs_cap, "capsule", 21000, 1, len(x_c))
+        # Held-out capsule export (base 23000, reps 0..199) passed as --capsule-dir MUST FAIL.
+        write_meta(fs_heldout_cap, "capsule", 23000, 1, len(x_c))
+        try:
+            compute_feature_stats(fs_field, capsule_dir=fs_heldout_cap, field_max_rep=29, subset_sizes=[1])
+            raise AssertionError("expected base-23000 capsule rejection")
+        except ValueError as e:
+            assert "base=23000 != expected 21000" in str(e), f"unexpected err: {e}"
+
         fs_field_only = compute_feature_stats(fs_field, capsule_dir=None, field_max_rep=29, subset_sizes=[1])
         assert {c["col"] for c in fs_field_only["subsets"][0]["below_floor_cols"]} == {10, 11}
         fs_pooled = compute_feature_stats(fs_field, capsule_dir=fs_cap, field_max_rep=29, capsule_max_rep=937, subset_sizes=[1])
         assert {c["col"] for c in fs_pooled["subsets"][0]["below_floor_cols"]} == {11}
         assert fs_pooled["subsets"][0]["n_rows"] == len(x_f) + len(x_c)
+
+        # Canonical (pair_or_deck, rep) ordering regression: two exports with reversed
+        # games.tsv / shard order must select the exact same subset rows.
+        ord_a = p / "ord_a"
+        ord_b = p / "ord_b"
+        ord_a.mkdir()
+        ord_b.mkdir()
+        # 5 active games (reps 0..4) + 1 val game (rep 30), 2 rows each, distinct features.
+        game_specs = [(pair, rep) for pair, rep in [(0, 0), (0, 1), (1, 0), (1, 1), (2, 0), (0, 30)]]
+        rows_by_key = {
+            spec: (
+                np.full((2, DIM), float(spec[0] * 100 + spec[1]), dtype=np.float32),
+                np.full((2,), 0.5, dtype=np.float32),
+            )
+            for spec in game_specs
+        }
+        for out_d, spec_order in [(ord_a, game_specs), (ord_b, list(reversed(game_specs)))]:
+            xs = np.concatenate([rows_by_key[s][0] for s in spec_order], axis=0)
+            ys = np.concatenate([rows_by_key[s][1] for s in spec_order], axis=0)
+            gids = np.repeat(np.arange(len(spec_order), dtype="<u4"), 2)
+            xs.astype("<f4").tofile(out_d / "X.f32")
+            ys.astype("<f4").tofile(out_d / "y.f32")
+            gids.tofile(out_d / "game_idx.u32")
+            lines = ["game_idx\tkey\tset\tpair_or_deck\trep\tseat0\tseat1\tending\twinner\tn_rows"]
+            for gi, (pair, rep) in enumerate(spec_order):
+                lines.append(f"{gi}\tfield:{pair}:{rep}\tfield\t{pair}\t{rep}\t0\t1\twin\t0\t2")
+            (out_d / "games.tsv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+            write_meta(out_d, "field", 20000, len(spec_order), len(ys))
+
+        xa, ya, xva, yva, _ = select_train_and_val(ord_a, None, n_field_games=3)
+        xb, yb, xvb, yvb, _ = select_train_and_val(ord_b, None, n_field_games=3)
+        assert set(xa[:, 0].tolist()) == set(xb[:, 0].tolist()), (
+            f"subset depended on games.tsv order: {xa[:, 0].tolist()} vs {xb[:, 0].tolist()}"
+        )
+        assert np.array_equal(xva, xvb) and np.array_equal(yva, yvb)
+        fs_a = compute_feature_stats(ord_a, None, field_max_rep=29, subset_sizes=[3])
+        fs_b = compute_feature_stats(ord_b, None, field_max_rep=29, subset_sizes=[3])
+        assert fs_a["subsets"][0]["n_rows"] == fs_b["subsets"][0]["n_rows"]
+        assert fs_a["subsets"][0]["below_floor_cols"] == fs_b["subsets"][0]["below_floor_cols"]
     print(json.dumps({"smoke": "OK", "linear": lin_met, "mlp": mlp_met}, indent=2))
 
 
@@ -550,10 +661,12 @@ def cmd_train(args: argparse.Namespace) -> None:
     out = {**split_info, **metrics, "out": str(args.out)}
     ef_m = ec_m = None
     if args.eval_field_dir is not None:
+        validate_export_meta(args.eval_field_dir, expected_set="field", expected_base=22000)
         ef = ExportedSplit(args.eval_field_dir)
         ef_m = eval_metrics(model, np.array(ef.X), np.array(ef.y), means, stds)
         out["heldout_field"] = ef_m
     if args.eval_capsule_dir is not None:
+        validate_export_meta(args.eval_capsule_dir, expected_set="capsule", expected_base=23000)
         ec = ExportedSplit(args.eval_capsule_dir)
         ec_m = eval_metrics(model, np.array(ec.X), np.array(ec.y), means, stds)
         out["heldout_capsule"] = ec_m
@@ -574,6 +687,7 @@ def cmd_label_optimism(field_dir: Path, max_rep: int) -> None:
     """Measure mover label optimism on the active training pool ONLY:
     compares the mover's mean soft PIMC label against the mover's realized
     game outcome (win=1, draw=0.5, loss=0, excluding cap/wall/stuck)."""
+    validate_export_meta(field_dir, expected_set="field", expected_base=20000)
     winners: dict[int, float | None] = {}
     active_ids: set[int] = set()
     with open(field_dir / "games.tsv", encoding="utf-8") as f:
@@ -633,6 +747,7 @@ def _open_feature_memmaps(directory: Path) -> tuple[list[dict], np.memmap, np.me
         for row in csv.DictReader(f, delimiter="\t"):
             games.append({
                 "game_idx": int(row["game_idx"]),
+                "pair_or_deck": int(row["pair_or_deck"]),
                 "rep": int(row["rep"]),
                 "n_rows": int(row["n_rows"]),
             })
@@ -694,21 +809,27 @@ def compute_feature_stats(
     capsule_max_rep: int = CAPSULE_ACTIVE_MAX_REP,
     subset_sizes: list[int] | None = None,
     std_floor: float = STD_FLOOR,
+    verify_meta: bool = True,
 ) -> dict:
     """Label-free feature variance audit matching `select_train_and_val` +
     `fit_standardizer` (pooling active field + proportional active capsule games):
-    opens ONLY games.tsv, game_idx.u32, and X.f32 (never y.f32), and streams in
-    chunks to avoid copying the full dataset into float64 RAM."""
+    opens ONLY meta.json, games.tsv, game_idx.u32, and X.f32 (never y.f32), and
+    streams in chunks to avoid copying the full dataset into float64 RAM."""
+    if verify_meta:
+        validate_export_meta(field_dir, expected_set="field", expected_base=20000)
+        if capsule_dir is not None:
+            validate_export_meta(capsule_dir, expected_set="capsule", expected_base=21000)
+
     rng = np.random.default_rng(SUBSET_ORDER_SEED)
     f_games, f_x, f_g = _open_feature_memmaps(field_dir)
-    f_active = np.array([g["game_idx"] for g in f_games if g["rep"] <= field_max_rep], dtype=np.uint32)
+    f_active = _canonical_active_game_ids(f_games, field_max_rep)
     f_order = rng.permutation(f_active)
 
     c_x = c_g = c_order = None
     c_active_len = 0
     if capsule_dir is not None:
         c_games, c_x, c_g = _open_feature_memmaps(capsule_dir)
-        c_active = np.array([g["game_idx"] for g in c_games if g["rep"] <= capsule_max_rep], dtype=np.uint32)
+        c_active = _canonical_active_game_ids(c_games, capsule_max_rep)
         c_active_len = len(c_active)
         c_order = rng.permutation(c_active)
 

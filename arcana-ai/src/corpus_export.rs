@@ -22,10 +22,11 @@
 //! enforcing A2.3's honesty invariant structurally before any data reaches
 //! Python.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
+use std::ffi::OsString;
 use std::fs::File;
-use std::io::{BufRead, BufReader, BufWriter, Write};
-use std::path::Path;
+use std::io::{BufRead, BufReader, BufWriter, Read, Write};
+use std::path::{Path, PathBuf};
 
 use arcana_core::engine::{new_game, step, EngineYield};
 use arcana_core::registry::CardRegistry;
@@ -86,6 +87,298 @@ fn parse_game_key(key: &str) -> Result<(String, usize, u64), String> {
     Ok((set.to_string(), idx, rep))
 }
 
+/// Compute FIPS 180-4 SHA-256 of a byte reader, returning 64 lowercase hex chars.
+fn sha256_reader_hex(mut r: impl Read) -> std::io::Result<String> {
+    const K: [u32; 64] = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+    ];
+    let mut h: [u32; 8] = [
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+        0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+    ];
+    let compress = |h: &mut [u32; 8], block: &[u8; 64]| {
+        let mut w = [0u32; 64];
+        for i in 0..16 {
+            w[i] = u32::from_be_bytes([
+                block[4 * i],
+                block[4 * i + 1],
+                block[4 * i + 2],
+                block[4 * i + 3],
+            ]);
+        }
+        for i in 16..64 {
+            let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
+            let s1 = w[i - 2].rotate_right(17) ^ w[i - 2].rotate_right(19) ^ (w[i - 2] >> 10);
+            w[i] = w[i - 16].wrapping_add(s0).wrapping_add(w[i - 7]).wrapping_add(s1);
+        }
+        let [mut a, mut b, mut c, mut d, mut e, mut f, mut g, mut hh] = *h;
+        for i in 0..64 {
+            let s1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
+            let ch = (e & f) ^ ((!e) & g);
+            let t1 = hh.wrapping_add(s1).wrapping_add(ch).wrapping_add(K[i]).wrapping_add(w[i]);
+            let s0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
+            let maj = (a & b) ^ (a & c) ^ (b & c);
+            let t2 = s0.wrapping_add(maj);
+            hh = g;
+            g = f;
+            f = e;
+            e = d.wrapping_add(t1);
+            d = c;
+            c = b;
+            b = a;
+            a = t1.wrapping_add(t2);
+        }
+        h[0] = h[0].wrapping_add(a);
+        h[1] = h[1].wrapping_add(b);
+        h[2] = h[2].wrapping_add(c);
+        h[3] = h[3].wrapping_add(d);
+        h[4] = h[4].wrapping_add(e);
+        h[5] = h[5].wrapping_add(f);
+        h[6] = h[6].wrapping_add(g);
+        h[7] = h[7].wrapping_add(hh);
+    };
+
+    let mut total_bytes = 0u64;
+    let mut pending = [0u8; 64];
+    let mut pending_len = 0usize;
+    let mut chunk = [0u8; 65536];
+    loop {
+        let n = r.read(&mut chunk)?;
+        if n == 0 {
+            break;
+        }
+        total_bytes = total_bytes.checked_add(n as u64).expect("file length overflow");
+        let mut offset = 0usize;
+        if pending_len > 0 {
+            let take = (64 - pending_len).min(n);
+            pending[pending_len..pending_len + take].copy_from_slice(&chunk[..take]);
+            pending_len += take;
+            offset += take;
+            if pending_len == 64 {
+                compress(&mut h, &pending);
+                pending_len = 0;
+            }
+        }
+        while offset + 64 <= n {
+            let block: &[u8; 64] = chunk[offset..offset + 64].try_into().unwrap();
+            compress(&mut h, block);
+            offset += 64;
+        }
+        if offset < n {
+            let rem = n - offset;
+            pending[..rem].copy_from_slice(&chunk[offset..n]);
+            pending_len = rem;
+        }
+    }
+
+    pending[pending_len] = 0x80;
+    pending_len += 1;
+    if pending_len > 56 {
+        pending[pending_len..64].fill(0);
+        compress(&mut h, &pending);
+        pending.fill(0);
+    } else {
+        pending[pending_len..56].fill(0);
+    }
+    pending[56..64].copy_from_slice(&(total_bytes * 8).to_be_bytes());
+    compress(&mut h, &pending);
+
+    let mut hex = String::with_capacity(64);
+    for word in h {
+        use std::fmt::Write as _;
+        let _ = write!(hex, "{word:08x}");
+    }
+    Ok(hex)
+}
+
+/// Compute lowercase hex SHA-256 of `path`.
+pub fn sha256_file_hex(path: &Path) -> Result<String, String> {
+    let f = File::open(path).map_err(|e| format!("open {}: {e}", path.display()))?;
+    sha256_reader_hex(f).map_err(|e| format!("hash {}: {e}", path.display()))
+}
+
+/// List all `*.tsv` shards in `dir` (sorted lexicographically), ignoring sidecar
+/// `.err` / `.tsv.ok` files, verifying that no orphan `*.err` lacks a matching
+/// `*.tsv`, and verifying that every `*.tsv` has a `<file>.ok` sidecar whose
+/// trimmed 64-hex-char SHA-256 matches the shard bytes.
+pub fn list_verified_tsv_shards(dir: &Path) -> Result<Vec<PathBuf>, String> {
+    let mut tsvs = Vec::new();
+    let mut err_stems: Vec<OsString> = Vec::new();
+    let mut tsv_stems: HashSet<OsString> = HashSet::new();
+    for entry in std::fs::read_dir(dir).map_err(|e| format!("read {}: {e}", dir.display()))? {
+        let entry = entry.map_err(|e| format!("read {}: {e}", dir.display()))?;
+        let path = entry.path();
+        if !path.is_file() {
+            continue;
+        }
+        match path.extension().and_then(|s| s.to_str()) {
+            Some("tsv") => {
+                if let Some(stem) = path.file_stem() {
+                    tsv_stems.insert(stem.to_os_string());
+                }
+                tsvs.push(path);
+            }
+            Some("err") => {
+                if let Some(stem) = path.file_stem() {
+                    err_stems.push(stem.to_os_string());
+                }
+            }
+            _ => {}
+        }
+    }
+    tsvs.sort();
+    if tsvs.is_empty() {
+        return Err(format!("no .tsv shard files found in {}", dir.display()));
+    }
+    for stem in err_stems {
+        if !tsv_stems.contains(&stem) {
+            return Err(format!(
+                "{}: orphan sidecar {}.err without matching .tsv",
+                dir.display(),
+                stem.to_string_lossy()
+            ));
+        }
+    }
+    for tsv in &tsvs {
+        let mut ok_os = tsv.as_os_str().to_os_string();
+        ok_os.push(".ok");
+        let ok_path = PathBuf::from(ok_os);
+        let ok_text = std::fs::read_to_string(&ok_path)
+            .map_err(|e| format!("missing/unreadable sidecar {}: {e}", ok_path.display()))?;
+        let expected = ok_text.trim();
+        if expected.len() != 64 || !expected.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f')) {
+            return Err(format!(
+                "{}: invalid sha256 in sidecar ({expected:?})",
+                ok_path.display()
+            ));
+        }
+        let actual = sha256_file_hex(tsv)?;
+        if actual != expected {
+            return Err(format!(
+                "{}: sha256 mismatch (file {actual} != {} {expected})",
+                tsv.display(),
+                ok_path.display()
+            ));
+        }
+    }
+    Ok(tsvs)
+}
+
+/// Parse a `cfg` row's `base <N>` token, if present.
+pub(crate) fn parse_cfg_base(fields: &[&str]) -> Option<u64> {
+    fields
+        .iter()
+        .find_map(|tok| tok.strip_prefix("base ").and_then(|s| s.parse::<u64>().ok()))
+}
+
+/// Parse a `cfg` row's `pimc <budget>` token, if present.
+fn parse_cfg_pimc<'a>(fields: &[&'a str]) -> Option<&'a str> {
+    fields.iter().copied().find(|tok| tok.starts_with("pimc "))
+}
+
+/// Tracks wave-level completeness (`shard k/K` and `games G`) across all shards
+/// read from one or more corpus wave directories.
+#[derive(Default)]
+pub(crate) struct WaveTracker {
+    /// `(set_name, reps_tok, total_shards, expected_games)` -> `(seen_shard_indices, completed_games)`
+    waves: HashMap<(String, String, usize, u64), (HashSet<usize>, u64)>,
+}
+
+impl WaveTracker {
+    /// Record one file's `cfg` header if it carries `shard k/K` / `games G` tokens.
+    /// Returns the wave key so the caller can add the file's completed game count.
+    pub(crate) fn record_cfg(
+        &mut self,
+        path: &Path,
+        lineno: usize,
+        fields: &[&str],
+    ) -> Result<Option<(String, String, usize, u64)>, String> {
+        let shard_tok = fields.iter().copied().find(|t| t.starts_with("shard "));
+        let games_tok = fields.iter().copied().find(|t| t.starts_with("games "));
+        match (shard_tok, games_tok) {
+            (None, None) => Ok(None),
+            (Some(_), None) | (None, Some(_)) => Err(format!(
+                "{}:{}: cfg row has partial completeness header",
+                path.display(),
+                lineno
+            )),
+            (Some(st), Some(gt)) => {
+                let frac = st.strip_prefix("shard ").unwrap();
+                let (k_s, total_s) = frac.split_once('/').ok_or_else(|| {
+                    format!("{}:{}: malformed shard token {st:?}", path.display(), lineno)
+                })?;
+                let k: usize = k_s
+                    .parse()
+                    .map_err(|_| format!("{}:{}: bad shard index in {st:?}", path.display(), lineno))?;
+                let total: usize = total_s
+                    .parse()
+                    .map_err(|_| format!("{}:{}: bad shard total in {st:?}", path.display(), lineno))?;
+                let expected_games: u64 = gt
+                    .strip_prefix("games ")
+                    .unwrap()
+                    .parse()
+                    .map_err(|_| format!("{}:{}: bad games count in {gt:?}", path.display(), lineno))?;
+                if total == 0 || k >= total {
+                    return Err(format!(
+                        "{}:{}: shard index {k} out of range 0..{total}",
+                        path.display(),
+                        lineno
+                    ));
+                }
+                let set_name = fields.get(2).copied().unwrap_or("").to_string();
+                let reps_tok = fields
+                    .iter()
+                    .copied()
+                    .find(|t| t.starts_with("reps "))
+                    .unwrap_or("")
+                    .to_string();
+                let key = (set_name, reps_tok, total, expected_games);
+                let entry = self.waves.entry(key.clone()).or_default();
+                if !entry.0.insert(k) {
+                    return Err(format!(
+                        "{}:{}: duplicate shard index {k}/{total}",
+                        path.display(),
+                        lineno
+                    ));
+                }
+                Ok(Some(key))
+            }
+        }
+    }
+
+    pub(crate) fn add_games(&mut self, key: &(String, String, usize, u64), n: u64) {
+        if let Some(entry) = self.waves.get_mut(key) {
+            entry.1 += n;
+        }
+    }
+
+    /// Assert every recorded wave has all shards `0..K` and exactly `G` completed games.
+    pub(crate) fn verify_complete(&self) -> Result<(), String> {
+        for ((set_name, reps, total, expected_games), (seen, got_games)) in &self.waves {
+            if seen.len() != *total {
+                let missing: Vec<usize> = (0..*total).filter(|k| !seen.contains(k)).take(5).collect();
+                return Err(format!(
+                    "incomplete wave ({set_name} {reps}): got {}/{total} shards, missing {missing:?}",
+                    seen.len()
+                ));
+            }
+            if *got_games != *expected_games {
+                return Err(format!(
+                    "incomplete wave ({set_name} {reps}): got {got_games} games, cfg declared {expected_games}"
+                ));
+            }
+        }
+        Ok(())
+    }
+}
+
 /// Export one or more `teacher_corpus.rs` TSV shards to flat binary memmap
 /// files inside `out_dir`.
 ///
@@ -95,6 +388,12 @@ fn parse_game_key(key: &str) -> Result<(String, usize, u64), String> {
 /// * `both_perspectives`: if `true` (A2.3 registered), emits both the mover
 ///   row `(v + 1) / 2` and the opponent row `(1 - v) / 2`, each encoded from
 ///   its own `information_set::project`.
+/// * `expected_base`: if `Some(b)`, every shard must carry a `cfg` row with
+///   `base <b>` (guards against exporting held-out shards as training data).
+/// * `expected_pimc`: if `Some(tok)` (e.g. `"pimc 16/160/10"`), every shard's
+///   `cfg` row must carry `tok` (guards against mixing 32/320 relabels into
+///   16/160 training exports).
+#[allow(clippy::too_many_arguments)]
 pub fn export_corpus_files(
     tsv_paths: &[impl AsRef<Path>],
     out_dir: impl AsRef<Path>,
@@ -102,6 +401,8 @@ pub fn export_corpus_files(
     registry: &CardRegistry,
     lab_stride: usize,
     both_perspectives: bool,
+    expected_base: Option<u64>,
+    expected_pimc: Option<&str>,
 ) -> Result<ExportStats, String> {
     if lab_stride == 0 {
         return Err("lab_stride must be >= 1".to_string());
@@ -133,12 +434,20 @@ pub fn export_corpus_files(
     let encoder = BasicE2Encoder::for_two_players();
     let mut stats = ExportStats::default();
     let mut feat_buf = [0.0f32; BASIC_E2_DIM_TWO_PLAYERS];
+    let mut seen_keys: HashSet<String> = HashSet::new();
+    let mut waves = WaveTracker::default();
+    let mut meta_set: Option<String> = None;
+    let mut meta_base: Option<u64> = None;
+    let mut meta_pimc: Option<String> = None;
 
     for path in tsv_paths {
         let path = path.as_ref();
         let file = File::open(path).map_err(|e| format!("open {}: {e}", path.display()))?;
         let reader = BufReader::new(file);
 
+        let mut saw_cfg = false;
+        let mut file_wave: Option<(String, String, usize, u64)> = None;
+        let mut file_games = 0u64;
         let mut pending_games: HashMap<String, ParsedGame> = HashMap::new();
         let mut pending_labs: HashMap<String, Vec<ParsedLab>> = HashMap::new();
 
@@ -149,11 +458,85 @@ pub fn export_corpus_files(
             }
             let f: Vec<&str> = line.split('\t').collect();
             match f[0] {
+                "cfg" => {
+                    saw_cfg = true;
+                    if let Some(got_base) = parse_cfg_base(&f) {
+                        if let Some(prev) = meta_base {
+                            if prev != got_base {
+                                return Err(format!(
+                                    "{}:{}: mixed cfg base {got_base} != {prev}",
+                                    path.display(),
+                                    lineno + 1
+                                ));
+                            }
+                        } else {
+                            meta_base = Some(got_base);
+                        }
+                        if let Some(expected) = expected_base {
+                            if got_base != expected {
+                                return Err(format!(
+                                    "{}:{}: cfg base {got_base} != expected {expected}",
+                                    path.display(),
+                                    lineno + 1
+                                ));
+                            }
+                        }
+                    } else if expected_base.is_some() {
+                        return Err(format!(
+                            "{}:{}: cfg row missing `base <N>`",
+                            path.display(),
+                            lineno + 1
+                        ));
+                    }
+                    if let Some(s) = f.get(2).copied() {
+                        if let Some(ref prev) = meta_set {
+                            if prev != s {
+                                return Err(format!(
+                                    "{}:{}: mixed cfg set {s} != {prev}",
+                                    path.display(),
+                                    lineno + 1
+                                ));
+                            }
+                        } else {
+                            meta_set = Some(s.to_string());
+                        }
+                    }
+                    if let Some(got_pimc) = parse_cfg_pimc(&f) {
+                        if let Some(ref prev) = meta_pimc {
+                            if prev != got_pimc {
+                                return Err(format!(
+                                    "{}:{}: mixed cfg pimc {got_pimc:?} != {prev:?}",
+                                    path.display(),
+                                    lineno + 1
+                                ));
+                            }
+                        } else {
+                            meta_pimc = Some(got_pimc.to_string());
+                        }
+                    }
+                    if let Some(pimc) = expected_pimc {
+                        if !f.contains(&pimc) {
+                            return Err(format!(
+                                "{}:{}: cfg row missing expected `{pimc}`",
+                                path.display(),
+                                lineno + 1
+                            ));
+                        }
+                    }
+                    file_wave = waves.record_cfg(path, lineno + 1, &f)?;
+                }
                 "game" => {
                     if f.len() < 5 {
                         return Err(format!("{}:{}: malformed game row", path.display(), lineno + 1));
                     }
                     let key = f[1].to_string();
+                    if !seen_keys.insert(key.clone()) {
+                        return Err(format!(
+                            "{}:{}: duplicate game key {key}",
+                            path.display(),
+                            lineno + 1
+                        ));
+                    }
                     let (set, pair_or_deck, rep) = parse_game_key(&key)?;
                     let s0: usize = f[2].parse().map_err(|_| format!("{}:{}: bad seat0", path.display(), lineno + 1))?;
                     let s1: usize = f[3].parse().map_err(|_| format!("{}:{}: bad seat1", path.display(), lineno + 1))?;
@@ -237,11 +620,15 @@ pub fn export_corpus_files(
                     )
                     .map_err(|e| format!("write games.tsv: {e}"))?;
                     stats.games += 1;
+                    file_games += 1;
                 }
                 _ => {}
             }
         }
 
+        if (expected_base.is_some() || expected_pimc.is_some()) && !saw_cfg {
+            return Err(format!("{}: missing cfg row", path.display()));
+        }
         if !pending_games.is_empty() || !pending_labs.is_empty() {
             return Err(format!(
                 "{}: unfinished games without end row ({} games, {} lab buckets)",
@@ -250,7 +637,12 @@ pub fn export_corpus_files(
                 pending_labs.len()
             ));
         }
+        if let Some(ref wk) = file_wave {
+            waves.add_games(wk, file_games);
+        }
     }
+
+    waves.verify_complete()?;
 
     x_w.flush().map_err(|e| format!("flush X.f32: {e}"))?;
     y_w.flush().map_err(|e| format!("flush y.f32: {e}"))?;
@@ -258,6 +650,21 @@ pub fn export_corpus_files(
     m_w.flush().map_err(|e| format!("flush is_mover.u8: {e}"))?;
     p_w.flush().map_err(|e| format!("flush perspective.u8: {e}"))?;
     games_w.flush().map_err(|e| format!("flush games.tsv: {e}"))?;
+
+    // Write provenance metadata (`meta.json`) so downstream training/audit scripts
+    // verify base, set, budget, and stride instead of trusting CLI paths alone.
+    let meta_json = format!(
+        "{{\n  \"set\": {},\n  \"base\": {},\n  \"pimc\": {},\n  \"lab_stride\": {},\n  \"both_perspectives\": {},\n  \"games\": {},\n  \"rows\": {}\n}}\n",
+        meta_set.as_deref().map(|s| format!("\"{s}\"")).unwrap_or_else(|| "null".to_string()),
+        meta_base.map(|b| b.to_string()).unwrap_or_else(|| "null".to_string()),
+        meta_pimc.as_deref().map(|s| format!("\"{s}\"")).unwrap_or_else(|| "null".to_string()),
+        lab_stride,
+        both_perspectives,
+        stats.games,
+        stats.rows,
+    );
+    std::fs::write(out_dir.join("meta.json"), meta_json)
+        .map_err(|e| format!("write meta.json: {e}"))?;
     Ok(stats)
 }
 
@@ -390,7 +797,7 @@ mod tests {
         path: &Path,
     ) -> Vec<(u64, usize, PlayerId, f32)> {
         let mut f = File::create(path).unwrap();
-        writeln!(f, "cfg\tcorpus\tfield\tbase 9999\treps 0..2").unwrap();
+        writeln!(f, "cfg\tcorpus\tfield\tbase 9999\treps 0..2\tshard 0/1\tpimc 16/160/10\tgames 2").unwrap();
         let mut recorded_labs = Vec::new();
         for rep in 0..2u64 {
             let seed = 90_000 + rep;
@@ -457,10 +864,31 @@ mod tests {
         let labs = make_synthetic_tsv(&reg, &decks, &tsv);
         assert!(labs.len() >= 8, "need enough labeled states for stride=4 test");
 
-        let stats = export_corpus_files(&[&tsv], &out, &decks, &reg, 4, true).expect("export succeeds");
+        let stats = export_corpus_files(
+            &[&tsv],
+            &out,
+            &decks,
+            &reg,
+            4,
+            true,
+            Some(9999),
+            Some("pimc 16/160/10"),
+        )
+        .expect("export succeeds");
         assert_eq!(stats.games, 2);
         assert_eq!(stats.total_labs, labs.len() as u64);
         assert_eq!(stats.rows, stats.sampled_labs * 2);
+
+        // Verify provenance meta.json matches export parameters.
+        let meta: serde_json::Value =
+            serde_json::from_str(&std::fs::read_to_string(out.join("meta.json")).unwrap()).unwrap();
+        assert_eq!(meta["set"], "field");
+        assert_eq!(meta["base"], 9999);
+        assert_eq!(meta["pimc"], "pimc 16/160/10");
+        assert_eq!(meta["lab_stride"], 4);
+        assert_eq!(meta["both_perspectives"], true);
+        assert_eq!(meta["games"], 2);
+        assert_eq!(meta["rows"], stats.rows);
 
         // Verify binary file sizes match exact shapes.
         let x_bytes = std::fs::read(out.join("X.f32")).unwrap();
@@ -520,7 +948,164 @@ mod tests {
         parts[3] = flipped;
         lines[first_lab] = parts.join("\t");
         std::fs::write(&bad_tsv, lines.join("\n")).unwrap();
-        assert!(export_corpus_files(&[&bad_tsv], tmp.join("bad_out"), &decks, &reg, 4, true).is_err());
+        assert!(export_corpus_files(
+            &[&bad_tsv],
+            tmp.join("bad_out"),
+            &decks,
+            &reg,
+            4,
+            true,
+            Some(9999),
+            Some("pimc 16/160/10"),
+        )
+        .is_err());
+
+        // Wrong expected_base must fail loudly (guards against exporting held-out as training).
+        let err = export_corpus_files(
+            &[&tsv],
+            tmp.join("wrong_base_out"),
+            &decks,
+            &reg,
+            4,
+            true,
+            Some(20000),
+            Some("pimc 16/160/10"),
+        )
+        .unwrap_err();
+        assert!(err.contains("cfg base 9999 != expected 20000"), "unexpected err: {err}");
+
+        // Wrong expected_pimc must fail loudly (guards against exporting 32/320 as 16/160).
+        let err = export_corpus_files(
+            &[&tsv],
+            tmp.join("wrong_pimc_out"),
+            &decks,
+            &reg,
+            4,
+            true,
+            Some(9999),
+            Some("pimc 32/320/10"),
+        )
+        .unwrap_err();
+        assert!(err.contains("missing expected `pimc 32/320/10`"), "unexpected err: {err}");
+
+        // Duplicate shard file must fail on duplicate shard index; two distinct shards
+        // containing a repeated game key must fail on duplicate game key.
+        let err = export_corpus_files(
+            &[&tsv, &tsv],
+            tmp.join("dup_shard_out"),
+            &decks,
+            &reg,
+            4,
+            true,
+            Some(9999),
+            Some("pimc 16/160/10"),
+        )
+        .unwrap_err();
+        assert!(err.contains("duplicate shard index"), "unexpected err: {err}");
+
+        let dup_s0 = tmp.join("dup_s0.tsv");
+        let dup_s1 = tmp.join("dup_s1.tsv");
+        std::fs::write(&dup_s0, text.replace("shard 0/1", "shard 0/2").replace("games 2", "games 4")).unwrap();
+        std::fs::write(&dup_s1, text.replace("shard 0/1", "shard 1/2").replace("games 2", "games 4")).unwrap();
+        let err = export_corpus_files(
+            &[&dup_s0, &dup_s1],
+            tmp.join("dup_game_out"),
+            &decks,
+            &reg,
+            4,
+            true,
+            Some(9999),
+            Some("pimc 16/160/10"),
+        )
+        .unwrap_err();
+        assert!(err.contains("duplicate game key"), "unexpected err: {err}");
+
+        // Incomplete shard wave (declares 0/2 shards) must fail loudly.
+        let inc_shard_tsv = tmp.join("inc_shard.tsv");
+        std::fs::write(&inc_shard_tsv, text.replace("shard 0/1", "shard 0/2")).unwrap();
+        let err = export_corpus_files(
+            &[&inc_shard_tsv],
+            tmp.join("inc_shard_out"),
+            &decks,
+            &reg,
+            4,
+            true,
+            Some(9999),
+            Some("pimc 16/160/10"),
+        )
+        .unwrap_err();
+        assert!(err.contains("incomplete wave") && err.contains("1/2 shards"), "unexpected err: {err}");
+
+        // Game-count mismatch (declares games 3 when only 2 played) must fail loudly.
+        let inc_games_tsv = tmp.join("inc_games.tsv");
+        std::fs::write(&inc_games_tsv, text.replace("games 2", "games 3")).unwrap();
+        let err = export_corpus_files(
+            &[&inc_games_tsv],
+            tmp.join("inc_games_out"),
+            &decks,
+            &reg,
+            4,
+            true,
+            Some(9999),
+            Some("pimc 16/160/10"),
+        )
+        .unwrap_err();
+        assert!(err.contains("got 2 games, cfg declared 3"), "unexpected err: {err}");
+
+        let _ = std::fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn sha256_and_verified_shard_listing_guards() {
+        // FIPS 180-4 SHA-256 test vectors.
+        assert_eq!(
+            sha256_reader_hex(std::io::Cursor::new(b"")).unwrap(),
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        );
+        assert_eq!(
+            sha256_reader_hex(std::io::Cursor::new(b"abc")).unwrap(),
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
+        assert_eq!(
+            sha256_reader_hex(std::io::Cursor::new(
+                b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"
+            ))
+            .unwrap(),
+            "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
+        );
+
+        let tmp = std::env::temp_dir().join(format!("arcana_shard_list_test_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&tmp);
+        std::fs::create_dir_all(&tmp).unwrap();
+
+        let tsv = tmp.join("0.tsv");
+        let ok = tmp.join("0.tsv.ok");
+        let err_sidecar = tmp.join("0.err");
+        std::fs::write(&tsv, b"cfg\tcorpus\tfield\tbase 22000\tpimc 16/160/10\n").unwrap();
+        let digest = sha256_file_hex(&tsv).unwrap();
+        std::fs::write(&ok, format!("{digest}\n")).unwrap();
+        std::fs::write(&err_sidecar, b"").unwrap();
+
+        // Valid directory with .tsv, .tsv.ok, and .err returns only the .tsv.
+        let listed = list_verified_tsv_shards(&tmp).expect("valid dir should pass");
+        assert_eq!(listed, vec![tsv.clone()]);
+
+        // Corrupted .tsv.ok sha256 must fail.
+        std::fs::write(&ok, format!("{}\n", "0".repeat(64))).unwrap();
+        let err = list_verified_tsv_shards(&tmp).unwrap_err();
+        assert!(err.contains("sha256 mismatch"), "unexpected err: {err}");
+
+        // Restore valid .ok, then add orphan 1.err without 1.tsv -> must fail.
+        std::fs::write(&ok, format!("{digest}\n")).unwrap();
+        std::fs::write(tmp.join("1.err"), b"").unwrap();
+        let err = list_verified_tsv_shards(&tmp).unwrap_err();
+        assert!(err.contains("orphan sidecar 1.err"), "unexpected err: {err}");
+        std::fs::remove_file(tmp.join("1.err")).unwrap();
+
+        // Missing .tsv.ok must fail.
+        std::fs::remove_file(&ok).unwrap();
+        let err = list_verified_tsv_shards(&tmp).unwrap_err();
+        assert!(err.contains("missing/unreadable sidecar"), "unexpected err: {err}");
 
         let _ = std::fs::remove_dir_all(&tmp);
     }
@@ -530,8 +1115,10 @@ mod tests {
     ///
     /// Env vars:
     /// - `EX_SET`: `field` or `capsule`
-    /// - `EX_IN_DIR`: directory containing `.tsv` shards (sorted lexicographically)
-    /// - `EX_OUT_DIR`: output directory for `X.f32`, `y.f32`, `game_idx.u32`, `is_mover.u8`, `games.tsv`
+    /// - `EX_IN_DIR`: directory (or comma-separated directories) containing verified `.tsv` + `.tsv.ok` shards
+    /// - `EX_OUT_DIR`: output directory for `X.f32`, `y.f32`, `game_idx.u32`, `is_mover.u8`, `perspective.u8`, `games.tsv`
+    /// - `EX_EXPECTED_BASE`: required expected `cfg` base (e.g. `20000`, `21000`, `22000`, `23000`)
+    /// - `EX_EXPECTED_PIMC`: optional expected `cfg` budget token (default `"pimc 16/160/10"`)
     /// - `EX_STRIDE`: lab stride per game (default `4`, A2.3's 1-in-4 sampling)
     /// - `KAGGLE_DECKS` + `CORPUS_MANIFEST` (for `field`) or `CAPSULE_DIR` (for `capsule`)
     #[test]
@@ -540,10 +1127,19 @@ mod tests {
         use crate::deck_corpus::{decks_from_dir, field_manifest_mismatch, playable_decks};
 
         let set = std::env::var("EX_SET").expect("set EX_SET to field or capsule");
-        let in_dir = std::env::var("EX_IN_DIR").expect("set EX_IN_DIR");
+        let in_dirs = std::env::var("EX_IN_DIR").expect("set EX_IN_DIR");
         let out_dir = std::env::var("EX_OUT_DIR").expect("set EX_OUT_DIR");
-        let stride: usize = std::env::var("EX_STRIDE")
-            .ok().and_then(|s| s.parse().ok()).unwrap_or(4);
+        let expected_base: u64 = std::env::var("EX_EXPECTED_BASE")
+            .expect("set EX_EXPECTED_BASE (e.g. 20000, 21000, 22000, 23000)")
+            .parse()
+            .expect("EX_EXPECTED_BASE must be a u64");
+        let expected_pimc = std::env::var("EX_EXPECTED_PIMC")
+            .unwrap_or_else(|_| "pimc 16/160/10".to_string());
+        let stride: usize = match std::env::var("EX_STRIDE") {
+            Err(std::env::VarError::NotPresent) => 4,
+            Ok(s) => s.parse().unwrap_or_else(|_| panic!("EX_STRIDE={s:?} is not a valid usize")),
+            Err(e) => panic!("failed reading EX_STRIDE: {e}"),
+        };
 
         let reg = arcana_cards::build_catalog();
         let decks: Vec<Vec<CardId>> = match set.as_str() {
@@ -568,19 +1164,27 @@ mod tests {
             other => panic!("EX_SET {other}: expected field or capsule"),
         };
 
-        let mut files: Vec<_> = std::fs::read_dir(&in_dir)
-            .expect("read EX_IN_DIR")
-            .filter_map(|e| e.ok())
-            .map(|e| e.path())
-            .filter(|p| p.is_file())
-            .collect();
-        files.sort();
-        assert!(!files.is_empty(), "no shard files found in {in_dir}");
+        let mut files: Vec<PathBuf> = Vec::new();
+        for dir in in_dirs.split(',').map(str::trim).filter(|s| !s.is_empty()) {
+            let verified = list_verified_tsv_shards(Path::new(dir))
+                .unwrap_or_else(|e| panic!("verify shards in {dir}: {e}"));
+            files.extend(verified);
+        }
+        assert!(!files.is_empty(), "no verified .tsv shards found in {in_dirs}");
 
-        let stats = export_corpus_files(&files, &out_dir, &decks, &reg, stride, true)
-            .expect("export failed");
+        let stats = export_corpus_files(
+            &files,
+            &out_dir,
+            &decks,
+            &reg,
+            stride,
+            true,
+            Some(expected_base),
+            Some(expected_pimc.as_str()),
+        )
+        .expect("export failed");
         println!(
-            "exported set={set} files={} games={} total_labs={} sampled_labs={} rows={} out={out_dir}",
+            "exported set={set} base={expected_base} pimc={expected_pimc:?} files={} games={} total_labs={} sampled_labs={} rows={} out={out_dir}",
             files.len(), stats.games, stats.total_labs, stats.sampled_labs, stats.rows
         );
     }
