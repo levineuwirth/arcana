@@ -2335,19 +2335,20 @@ impl CacheReads {
 
 impl Prepared {
     fn of(effects: &[ContinuousEffect]) -> Self {
+        let n = u32::try_from(effects.len()).expect("EffectList: more effects than u32 indices");
         let mut by_layer = Vec::with_capacity(effects.len());
         let mut starts = [0u32; 12];
         for (li, &layer) in Layer::all_in_order().iter().enumerate() {
             starts[li] = by_layer.len() as u32;
             if layer == Layer::L7dPTCounters { continue; }
             let from = by_layer.len();
-            by_layer.extend((0..effects.len() as u32)
+            by_layer.extend((0..n)
                 .filter(|&i| effects[i as usize].layer == layer));
             // Stable, so equal timestamps keep list order.
             by_layer[from..].sort_by_key(|&i| effects[i as usize].timestamp);
         }
         starts[11] = by_layer.len() as u32;
-        let ability_loss = (0..effects.len() as u32)
+        let ability_loss = (0..n)
             .filter(|&i| matches!(effects[i as usize].kind,
                 ContinuousEffectKind::LoseAllAbilities { .. }))
             .collect();
@@ -2364,20 +2365,39 @@ impl Prepared {
     }
 }
 
+/// Derives an [`EffectList`]'s data again when dropped, so the derived data
+/// follows the list even when a change unwinds part way. With
+/// `unless_len`, a list still that long is taken as unchanged: right only
+/// for a change that can only remove.
+struct Rederive<'a> {
+    list: &'a mut EffectList,
+    unless_len: Option<usize>,
+}
+
+impl Drop for Rederive<'_> {
+    fn drop(&mut self) {
+        if self.unless_len == Some(self.list.effects.len()) { return; }
+        self.list.prepared = std::sync::Arc::new(Prepared::of(&self.list.effects));
+    }
+}
+
 impl EffectList {
     /// Change the list in any way; the derived data follows.
     pub fn modify<R>(&mut self, f: impl FnOnce(&mut Vec<ContinuousEffect>) -> R) -> R {
-        let r = f(&mut self.effects);
-        self.prepared = std::sync::Arc::new(Prepared::of(&self.effects));
-        r
+        let g = Rederive { list: self, unless_len: None };
+        f(&mut g.list.effects)
     }
 
     pub fn push(&mut self, effect: ContinuousEffect) {
         self.modify(|v| v.push(effect));
     }
 
+    /// Keep only the effects `keep` accepts. Removing none leaves the list
+    /// as it was, so its derived data (and version) stay.
     pub fn retain(&mut self, keep: impl FnMut(&ContinuousEffect) -> bool) {
-        self.modify(|v| v.retain(keep));
+        let len = self.effects.len();
+        let g = Rederive { list: self, unless_len: Some(len) };
+        g.list.effects.retain(keep);
     }
 
     /// The effects of the `li`th layer in application order, in the order
@@ -2534,6 +2554,7 @@ impl GameState {
         if !obj.zone.is_battlefield() { return; }
         let Some(defs) = obj.characteristics.static_abilities.clone() else { return; };
         let timestamp = obj.timestamp;
+        let mut added = Vec::new();
         for (index, def) in defs.iter().enumerate() {
             let index = index as u16;
             if self.continuous_effects.iter().any(|e| e.source == id
@@ -2549,8 +2570,11 @@ impl GameState {
                 effect.source = id;
                 effect.timestamp = timestamp;
                 effect.printed = Some(tag);
-                self.continuous_effects.push(effect);
+                added.push(effect);
             }
+        }
+        if !added.is_empty() {
+            self.continuous_effects.modify(|v| v.extend(added));
         }
     }
 
@@ -2565,6 +2589,9 @@ impl GameState {
         let timestamp = timestamp.unwrap_or_else(|| self.next_timestamp());
         if let Some(obj) = self.objects.get_mut(id) {
             obj.timestamp = timestamp;
+        }
+        if !self.continuous_effects.iter().any(|e| e.source == id && e.printed.is_some()) {
+            return;
         }
         self.continuous_effects.modify(|effects| {
             for e in effects.iter_mut() {
@@ -4756,6 +4783,42 @@ mod tests {
         assert!(s.continuous_effects.may_change_types());
         s.continuous_effects.modify(|v| v.clear());
         assert!(!s.continuous_effects.may_change_types());
+    }
+
+    #[test]
+    fn a_write_that_changes_nothing_keeps_the_version() {
+        // Deriving again gives the list a new version, which misses every
+        // cached characteristic; a write that leaves the list as it was
+        // keeps the version.
+        let mut s = GameState::new(2, 0);
+        let c = put_creature(&mut s, 0, 2, 2);
+        s.add_continuous_effect(ContinuousEffect::pump(0, c, 1, 1, Duration::EndOfTurn));
+        let v = s.continuous_effects.version();
+        s.continuous_effects.retain(|_| true);
+        assert_eq!(s.continuous_effects.version(), v, "a retain that removes nothing");
+        assert_eq!(s.remove_continuous_effects(|_| false), 0);
+        assert_eq!(s.continuous_effects.version(), v, "a removal that matches nothing");
+        s.stamp_object(c, None);
+        assert_eq!(s.continuous_effects.version(), v, "a stamp of an object with no printed statics");
+        assert_eq!(s.computed_power(c), Some(3));
+        s.continuous_effects.retain(|_| false);
+        assert_ne!(s.continuous_effects.version(), v, "a retain that removes");
+        assert_eq!(s.computed_power(c), Some(2));
+    }
+
+    #[test]
+    fn a_change_that_unwinds_still_derives_again() {
+        let mut s = GameState::new(2, 0);
+        let c = put_creature(&mut s, 0, 2, 2);
+        let list = &mut s.continuous_effects;
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            list.modify(|v| {
+                v.push(ContinuousEffect::pump(0, c, 1, 1, Duration::EndOfTurn));
+                panic!("a change that unwinds part way");
+            })
+        }));
+        assert!(r.is_err());
+        assert_eq!(s.computed_power(c), Some(3), "the pushed pump applies");
     }
 
     #[test]
