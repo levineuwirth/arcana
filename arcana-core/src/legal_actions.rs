@@ -2993,18 +2993,21 @@ fn enumerate_activation_actions(
         // Flat index space: 0..R registry, R..R+I intrinsic,
         // R+I.. granted by continuous effects (an Aura or Equipment's
         // "enchanted creature has '[cost]: …'", a static's "each
-        // creature you control with a counter on it has …").
+        // creature you control with a counter on it has …"), then the
+        // abilities of basic land types the land has gained (CR 305.6).
         // `lookup_activated_ability` inverts in the same order, from
         // the same `granted_activated_for` list.
         let reg_count = registry.get(obj.card_id)
             .map_or(0, |d| d.activated_abilities.len());
         let granted = state.granted_activated_for(obj.id);
+        let basic = basic_land_type_abilities(state, registry, obj);
         let abilities = registry.get(obj.card_id)
             .map(|d| d.activated_abilities.as_slice())
             .unwrap_or(&[])
             .iter()
             .chain(obj.intrinsic_activated_abilities.iter())
-            .chain(granted.iter().copied());
+            .chain(granted.iter().copied())
+            .chain(basic.iter().copied());
         for (i, ability) in abilities.enumerate() {
             // Mark which list the index falls into for the activator's
             // benefit (debug); not surfaced in the Action — `i` alone
@@ -3474,7 +3477,7 @@ fn count_mana_abilities(
         .filter(|a| a.is_mana_ability).count();
     let granted_n = state.granted_activated_for(obj.id).iter()
         .filter(|a| a.is_mana_ability).count();
-    reg_n + intr_n + granted_n
+    reg_n + intr_n + granted_n + basic_land_type_abilities(state, registry, obj).len()
 }
 
 /// Does `player` control an UNTAPPED flexible mana source (≥2 mana
@@ -3820,11 +3823,88 @@ pub fn auto_tap_for_keys<K: PartialEq>(
     (any.flatten(), each.into_iter().map(Option::flatten).collect())
 }
 
+/// The mana ability each basic land type gives (CR 305.6), in the
+/// rules' order: Plains, Island, Swamp, Mountain, Forest.
+static BASIC_LAND_TYPE_ABILITIES: std::sync::LazyLock<[(&str, crate::registry::ActivatedAbilityDef); 5]> =
+    std::sync::LazyLock::new(|| {
+        fn ability(text: &str,
+                   effect: fn(&GameState, &crate::registry::ActivationContext, &CardRegistry)
+                       -> Vec<crate::effects::Effect>)
+            -> crate::registry::ActivatedAbilityDef
+        {
+            crate::registry::ActivatedAbilityDef {
+                text: text.into(),
+                cost: ActivationCost::tap_only(),
+                target_requirements: Vec::new(),
+                is_mana_ability: true,
+                is_loyalty_ability: false,
+                activation_zone: crate::registry::ActivationZone::Battlefield,
+                is_instant_speed: false,
+                face_gate: None,
+                effect,
+            }
+        }
+        fn add(color: crate::types::ManaColor, ctx: &crate::registry::ActivationContext)
+            -> Vec<crate::effects::Effect>
+        {
+            vec![crate::effects::Effect::AddMana {
+                player: ctx.controller,
+                mana: vec![crate::mana::ManaUnit::plain(color, ctx.source)],
+            }]
+        }
+        use crate::types::ManaColor as C;
+        [
+            ("Plains", ability("{T}: Add {W}.", |_, ctx, _| add(C::White, ctx))),
+            ("Island", ability("{T}: Add {U}.", |_, ctx, _| add(C::Blue, ctx))),
+            ("Swamp", ability("{T}: Add {B}.", |_, ctx, _| add(C::Black, ctx))),
+            ("Mountain", ability("{T}: Add {R}.", |_, ctx, _| add(C::Red, ctx))),
+            ("Forest", ability("{T}: Add {G}.", |_, ctx, _| add(C::Green, ctx))),
+        ]
+    });
+
+/// The mana abilities `obj` has from basic land types it has gained (CR
+/// 305.6: "an object with the land type Swamp has '{T}: Add {B}'"), in
+/// the rules' order. A land's printed basic land types are left out: its
+/// card already prints their abilities (a Swamp's `{T}: Add {B}`, a
+/// shock land's two), so a Swamp that Urborg, Tomb of Yawgmoth makes a
+/// Swamp again does not gain a second one. Read from the computed
+/// subtypes, so a land has these while an effect gives it the type and
+/// not after. Empty off the battlefield, for a permanent that is not a
+/// land now, for one aimed at by a "loses all abilities" effect, and,
+/// without running the layer pipeline, whenever no copy effect and no
+/// effect that can add a subtype is in play.
+///
+/// They follow the granted abilities in the flat ability index, so every
+/// index the registry, intrinsic and granted lists give keeps its meaning.
+pub(crate) fn basic_land_type_abilities(
+    state: &GameState,
+    registry: &CardRegistry,
+    obj: &crate::objects::GameObject,
+) -> Vec<&'static crate::registry::ActivatedAbilityDef> {
+    if !state.may_add_subtypes() || !obj.zone.is_battlefield() {
+        return Vec::new();
+    }
+    if state.ability_loss_timestamp(obj.id).is_some() {
+        return Vec::new();
+    }
+    let Some(chars) = state.characteristics_view(obj.id) else { return Vec::new() };
+    if !chars.types.is_land() {
+        return Vec::new();
+    }
+    let interner = registry.interner();
+    BASIC_LAND_TYPE_ABILITIES.iter().filter_map(|(name, ability)| {
+        let ty = interner.lookup(name)?;
+        (chars.subtypes.contains(ty) && !obj.characteristics.subtypes.contains(ty))
+            .then_some(ability)
+    }).collect()
+}
+
 /// Look up an activated ability by flat index — registry abilities
 /// first, then [`crate::objects::GameObject::intrinsic_activated_abilities`],
 /// then the abilities continuous effects grant
-/// ([`GameState::granted_activated_for`]). The engine treats the three
-/// uniformly.
+/// ([`GameState::granted_activated_for`]), then those of basic land types
+/// the permanent has gained ([`basic_land_type_abilities`]). The engine
+/// treats the four uniformly.
 pub(crate) fn lookup_activated_ability<'a>(
     obj: &'a crate::objects::GameObject,
     registry: &'a crate::registry::CardRegistry,
@@ -3842,10 +3922,15 @@ pub(crate) fn lookup_activated_ability<'a>(
     } else {
         // Granted tier, attachment and filtered grants alike — the same
         // `granted_activated_for` list, in the same order, as the
-        // enumerator.
-        state.granted_activated_for(obj.id)
-            .get(index - reg_count - intrinsic_count)
-            .copied()
+        // enumerator — then the basic land types' abilities (CR 305.6).
+        let granted = state.granted_activated_for(obj.id);
+        let i = index - reg_count - intrinsic_count;
+        match granted.get(i) {
+            Some(&ability) => Some(ability),
+            None => basic_land_type_abilities(state, registry, obj)
+                .get(i - granted.len())
+                .copied(),
+        }
     }
 }
 

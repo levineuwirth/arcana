@@ -1190,6 +1190,19 @@ impl ContinuousEffect {
         }
     }
 
+    /// Board-wide "[filter] permanents are [subtypes] in addition to
+    /// their other types", Layer 4 (Urborg, Tomb of Yawgmoth).
+    pub fn filtered_add_subtypes(source: ObjectId,
+                                 filter: crate::targets::ObjectFilter,
+                                 subtypes: crate::types::SubtypeSet,
+                                 duration: Duration) -> Self {
+        Self {
+            source, layer: Layer::L4Type, timestamp: 0, duration,
+            dependency: None, printed: None,
+            kind: ContinuousEffectKind::FilteredAddSubtypes { filter, subtypes },
+        }
+    }
+
     /// "Target becomes [colors]", Layer 5 (replaces the color set).
     pub fn set_color(source: ObjectId, target: ObjectId,
                      colors: crate::types::ColorSet, duration: Duration) -> Self {
@@ -1278,6 +1291,18 @@ pub enum ContinuousEffectKind {
     FilteredAddType {
         filter: crate::targets::ObjectFilter,
         types: crate::types::TypeLine,
+    },
+    /// Layer 4 — board-wide "[filter] permanents are [subtypes] in
+    /// addition to their other types" (Urborg, Tomb of Yawgmoth: "Each
+    /// land is a Swamp in addition to its other land types"). The
+    /// filtered sibling of [`Self::AddSubtypesTarget`]; adds `subtypes`
+    /// to each matching permanent's subtypes and removes none. A land
+    /// that gains a basic land type this way has that type's mana
+    /// ability (CR 305.6), which [`crate::legal_actions`] derives from
+    /// the computed subtypes.
+    FilteredAddSubtypes {
+        filter: crate::targets::ObjectFilter,
+        subtypes: crate::types::SubtypeSet,
     },
     /// Layer 5 — "Target becomes [colors]" (becomes black, etc.).
     /// REPLACES the in-flight color set (CR 613.3e: a "becomes" color
@@ -1802,6 +1827,7 @@ impl ContinuousEffectKind {
             | Self::FilteredLoseAllAbilities { .. }
             | Self::FilteredSetBasePt { .. }
             | Self::FilteredAddType { .. }
+            | Self::FilteredAddSubtypes { .. }
             | Self::FilteredGrantKeyword { .. }
             | Self::Custom(_) => Reach::Any,
             Self::FilteredCantAttack { .. }
@@ -1883,6 +1909,7 @@ impl ContinuousEffectKind {
             | Self::FilteredLoseAllAbilities { filter }
             | Self::FilteredSetBasePt { filter, .. }
             | Self::FilteredAddType { filter, .. }
+            | Self::FilteredAddSubtypes { filter, .. }
             | Self::FilteredGrantKeyword { filter, .. } => {
                 // Battlefield-only, in-flight filter from
                 // the source controller's perspective.
@@ -1950,6 +1977,7 @@ impl ContinuousEffectKind {
             | Self::FilteredSetBasePt { .. }
             | Self::AddType { .. }
             | Self::FilteredAddType { .. }
+            | Self::FilteredAddSubtypes { .. }
             | Self::SetColor { .. }
             | Self::AttachedCreatureGetsPt { .. }
             | Self::AttachedCreatureAddSubtypes { .. }
@@ -1991,6 +2019,81 @@ impl ContinuousEffectKind {
         }
     }
 
+    /// Can [`Self::apply`] give an object a subtype it does not have?
+    /// `true` for the arms that add subtypes and for `Custom`, whose
+    /// function may write any field. Exhaustive, so a new kind must be
+    /// classed here. With no such effect and no copy effect in the list, no
+    /// permanent has a basic land type it was not printed with, so none
+    /// has the mana ability such a type gives (CR 305.6), and
+    /// [`crate::legal_actions::basic_land_type_abilities`] skips the layer
+    /// pipeline.
+    pub fn may_add_subtypes(&self) -> bool {
+        match self {
+            Self::AttachedCreatureAddSubtypes { .. }
+            | Self::AddSubtypesTarget { .. }
+            | Self::FilteredAddSubtypes { .. }
+            | Self::Custom(_) => true,
+            Self::AbilityCostModifier { .. }
+            | Self::AddSupertypesTarget { .. }
+            | Self::AddType { .. }
+            | Self::AnthemForController { .. }
+            | Self::AttachedCreatureAddColors { .. }
+            | Self::AttachedCreatureAddTypes { .. }
+            | Self::AttachedCreatureCantAttack
+            | Self::AttachedCreatureCantBeBlocked
+            | Self::AttachedCreatureCantBlock
+            | Self::AttachedCreatureDontUntap
+            | Self::AttachedCreatureEveryCreatureType
+            | Self::AttachedCreatureGainsKeyword { .. }
+            | Self::AttachedCreatureGetsPt { .. }
+            | Self::AttachedCreatureGetsPtDynamic { .. }
+            | Self::AttachedCreatureGetsPtPerMatch { .. }
+            | Self::AttachedCreatureGrantsActivated { .. }
+            | Self::AttachedCreatureGrantsTriggered { .. }
+            | Self::AttachedCreatureLosesKeyword { .. }
+            | Self::AttachedCreatureSetsPt { .. }
+            | Self::AttackTax { .. }
+            | Self::CantAttack { .. }
+            | Self::CantBeBlocked { .. }
+            | Self::CantBlock { .. }
+            | Self::CastAsThoughFlash { .. }
+            | Self::ConditionalSelf { .. }
+            | Self::DontUntapTarget { .. }
+            | Self::FilteredAddType { .. }
+            | Self::FilteredCantAttack { .. }
+            | Self::FilteredCantBlock { .. }
+            | Self::FilteredDontUntap { .. }
+            | Self::FilteredGrantKeyword { .. }
+            | Self::FilteredGrantTriggeredAbility { .. }
+            | Self::FilteredGrantsActivated { .. }
+            | Self::FilteredLoseAllAbilities { .. }
+            | Self::FilteredMaxBlockers { .. }
+            | Self::FilteredMustAttack { .. }
+            | Self::FilteredPump { .. }
+            | Self::FilteredPumpDynamic { .. }
+            | Self::FilteredPumpPerMatch { .. }
+            | Self::FilteredRemoveKeyword { .. }
+            | Self::FilteredSetBasePt { .. }
+            | Self::Goaded { .. }
+            | Self::GrantKeywordTarget { .. }
+            | Self::GrantKeywordToController { .. }
+            | Self::LoseAllAbilities { .. }
+            | Self::MaxHandSize { .. }
+            | Self::MustAttack { .. }
+            | Self::PlayFromTopOfLibrary
+            | Self::PumpTarget { .. }
+            | Self::RemoveKeywordTarget { .. }
+            | Self::SetBasePtFromCda { .. }
+            | Self::SetBasePtFromMatch { .. }
+            | Self::SetBasePtFromMatchAsym { .. }
+            | Self::SetColor { .. }
+            | Self::SetPt { .. }
+            | Self::SpellCastLimit { .. }
+            | Self::SpellCostModifier { .. }
+            | Self::UntapCap { .. } => false,
+        }
+    }
+
     /// Apply this effect to `chars` (the in-flight characteristics
     /// of `object_id`). `source` is the installer (the permanent
     /// that produced the effect) — needed by variants whose value is
@@ -2027,7 +2130,8 @@ impl ContinuousEffectKind {
                 add_to_pt(chars, per_power * n, per_toughness * n);
             }
             Self::AttachedCreatureAddSubtypes { subtypes }
-            | Self::AddSubtypesTarget { subtypes, .. } => {
+            | Self::AddSubtypesTarget { subtypes, .. }
+            | Self::FilteredAddSubtypes { subtypes, .. } => {
                 chars.subtypes.0.extend(subtypes.0.iter().copied());
             }
             Self::AttachedCreatureAddTypes { types } => {
@@ -2238,6 +2342,9 @@ struct Prepared {
     ability_loss: Vec<u32>,
     /// Is there a copy or type-changing effect, live or not?
     may_change_types: bool,
+    /// Is there a copy effect or one that can add a subtype
+    /// ([`ContinuousEffectKind::may_add_subtypes`]), live or not?
+    may_add_subtypes: bool,
     /// Is there an effect that can write keywords, live or not
     /// ([`ContinuousEffectKind::may_write_keywords`])?
     may_write_keywords: bool,
@@ -2290,6 +2397,7 @@ impl CacheReads {
             }
             K::FilteredMustAttack { filter } | K::FilteredLoseAllAbilities { filter }
             | K::FilteredSetBasePt { filter, .. } | K::FilteredAddType { filter, .. }
+            | K::FilteredAddSubtypes { filter, .. }
             | K::FilteredGrantsActivated { filter, .. } | K::AttachedCreatureGetsPtPerMatch { filter, .. }
             | K::FilteredPump { filter, .. } | K::FilteredGrantKeyword { filter, .. }
             | K::FilteredCantAttack { filter } | K::FilteredCantBlock { filter }
@@ -2358,6 +2466,8 @@ impl Prepared {
             ability_loss,
             may_change_types: effects.iter()
                 .any(|e| matches!(e.layer, Layer::L1Copy | Layer::L4Type)),
+            may_add_subtypes: effects.iter()
+                .any(|e| e.layer == Layer::L1Copy || e.kind.may_add_subtypes()),
             may_write_keywords: effects.iter().any(|e| e.kind.may_write_keywords()),
             version: crate::char_cache::tick(),
             reads: effects.iter().fold(CacheReads::default(), |r, e| r.or(CacheReads::of(&e.kind))),
@@ -2414,6 +2524,8 @@ impl EffectList {
     }
 
     fn may_change_types(&self) -> bool { self.prepared.may_change_types }
+
+    fn may_add_subtypes(&self) -> bool { self.prepared.may_add_subtypes }
 
     fn may_write_keywords(&self) -> bool { self.prepared.may_write_keywords }
 
@@ -2683,6 +2795,12 @@ impl GameState {
     /// object's computed types are its printed types.
     fn may_change_types(&self) -> bool {
         self.continuous_effects.may_change_types()
+    }
+
+    /// Is a copy effect, or one that can add a subtype, in play? Without
+    /// one, no object has a subtype it was not printed with.
+    pub(crate) fn may_add_subtypes(&self) -> bool {
+        self.continuous_effects.may_add_subtypes()
     }
 
     /// Would the layer pipeline return `object_id`'s printed characteristics
@@ -4783,6 +4901,28 @@ mod tests {
         assert!(s.continuous_effects.may_change_types());
         s.continuous_effects.modify(|v| v.clear());
         assert!(!s.continuous_effects.may_change_types());
+    }
+
+    #[test]
+    fn only_a_subtype_or_copy_effect_can_give_a_land_type() {
+        // A vehicle or manland becoming a creature changes types and adds
+        // no subtype, so the basic land type gate stays off for it.
+        let mut s = GameState::new(2, 0);
+        let c = put_creature(&mut s, 0, 2, 2);
+        s.add_continuous_effect(ContinuousEffect::add_type(0, c,
+            crate::types::TypeLine(crate::types::TypeLine::ARTIFACT), Duration::Permanent));
+        assert!(s.may_change_types());
+        assert!(!s.may_add_subtypes());
+        s.add_continuous_effect(ContinuousEffect::add_subtypes(0, c,
+            crate::types::SubtypeSet([7].into_iter().collect()), Duration::Permanent));
+        assert!(s.may_add_subtypes());
+        s.continuous_effects.modify(|v| v.clear());
+        assert!(!s.may_add_subtypes());
+        let mut copy = ContinuousEffect::add_type(0, c,
+            crate::types::TypeLine(crate::types::TypeLine::ARTIFACT), Duration::Permanent);
+        copy.layer = Layer::L1Copy;
+        s.add_continuous_effect(copy);
+        assert!(s.may_add_subtypes());
     }
 
     #[test]

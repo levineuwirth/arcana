@@ -14284,6 +14284,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::plc::fungal_behemoth::register(reg); n += 1;
     crate::plc::roiling_horror::register(reg); n += 1;
     crate::plc::detritivore::register(reg); n += 1;
+    crate::plc::urborg_tomb_of_yawgmoth::register(reg); n += 1;
     // --- mh1 ---
     crate::mh1::universal_automaton::register(reg); n += 1;
     crate::mh1::putrid_goblin::register(reg); n += 1;
