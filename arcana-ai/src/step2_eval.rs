@@ -536,13 +536,13 @@ fn binary_entropy(y: f64) -> f64 {
     if y <= 0.0 || y >= 1.0 {
         0.0
     } else {
-        -(y * y.ln() + (1.0 - y) * (1.0 - y).ln())
+        -(y * crate::portable::ln_f64(y) + (1.0 - y) * crate::portable::ln_f64(1.0 - y))
     }
 }
 
 fn bce_nats(y: f64, p: f64) -> f64 {
     let pc = p.clamp(1e-7, 1.0 - 1e-7);
-    -(y * pc.ln() + (1.0 - y) * (1.0 - pc).ln())
+    -(y * crate::portable::ln_f64(pc) + (1.0 - y) * crate::portable::ln_f64(1.0 - pc))
 }
 
 fn pearson_r(xs: &[f64], ys: &[f64]) -> f64 {
@@ -642,8 +642,10 @@ fn label_leaves_with_pimc(
 
         raw_ce_sum += bce_nats(y, p_learned);
         self_h_sum += binary_entropy(y);
-        l_brier_sum += (p_learned - y).powi(2);
-        m_brier_sum += (p_material - y).powi(2);
+        let dl = p_learned - y;
+        let dm = p_material - y;
+        l_brier_sum += dl * dl;
+        m_brier_sum += dm * dm;
         pimc_labeled += 1;
     }
 

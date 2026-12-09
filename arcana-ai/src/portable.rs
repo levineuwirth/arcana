@@ -86,6 +86,11 @@ pub fn ln(x: f32) -> f32 {
     ln64(x as f64) as f32
 }
 
+/// ln x in `f64` for normal positive inputs, the same on every machine.
+pub(crate) fn ln_f64(x: f64) -> f64 {
+    ln64(x)
+}
+
 /// tanh x, the same on every machine.
 pub fn tanh(x: f32) -> f32 {
     let x = x as f64;
