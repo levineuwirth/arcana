@@ -1387,19 +1387,88 @@ fn enumerate_blocker_declarations(state: &GameState, defender: PlayerId) -> Vec<
     // emission, this yields declarations that block SEVERAL different
     // attackers at once — what a defender normally wants. Cap-threaded so a
     // wide board can't explode the output.
-    let mut used: crate::collections::HashSet<ObjectId> = crate::collections::HashSet::default();
-    let mut acc: Vec<BlockerDeclaration> = Vec::new();
-    product_block_assignments(&per_attacker, &attackers, 0, &mut used, &mut acc, &mut out);
+    product_block_assignments(&per_attacker, &attackers, &mut out);
     out
 }
 
-/// Recursive disjoint cross-product over the per-attacker blocker subsets
-/// (see [`enumerate_blocker_declarations`]). At attacker index `i`, try each
-/// of its candidate subsets that doesn't reuse an already-assigned creature;
-/// at the leaf (all attackers decided) emit the accumulated declaration if it
+/// Disjoint cross-product over the per-attacker blocker subsets (see
+/// [`enumerate_blocker_declarations`]). At attacker index `i`, try each of
+/// its candidate subsets that doesn't reuse an already-assigned creature;
+/// once every attacker is decided, emit the accumulated declaration if it
 /// blocks anything. `out[0]` is already the empty declaration, so the all-
 /// empty leaf is skipped. Bounded by [`MAX_COMBAT_ENUM`].
+///
+/// A depth-first search on an explicit stack, one level per attacker: a
+/// recursive search overflowed a 2 MiB thread stack at about 4,800
+/// attackers, which a Liliana, the Last Hope emblem board reaches. The
+/// emission order is the recursive search's.
 fn product_block_assignments(
+    per_attacker: &[Vec<Vec<ObjectId>>],
+    attackers: &[ObjectId],
+    out: &mut Vec<Action>,
+) {
+    let mut used: crate::collections::HashSet<ObjectId> = crate::collections::HashSet::default();
+    let mut acc: Vec<BlockerDeclaration> = Vec::new();
+    // `next[l]`: the next subset to try at level `l` (one level per
+    // attacker decided or being decided). `chosen[l]`: the subset
+    // applied at level `l`; `chosen` is one shorter than `next` while
+    // level `next.len() - 1` looks for its next subset.
+    let mut next: Vec<usize> = Vec::new();
+    let mut chosen: Vec<usize> = Vec::new();
+    'enter: loop {
+        if out.len() >= MAX_COMBAT_ENUM {
+            return;
+        }
+        let i = chosen.len();
+        if i == per_attacker.len() {
+            if !acc.is_empty() {
+                out.push(Action::DeclareBlockers { blockers: acc.clone() });
+            }
+        } else {
+            next.push(0);
+        }
+        // Advance the deepest open level to its next usable subset,
+        // closing levels that have none left.
+        loop {
+            let Some(lvl) = next.len().checked_sub(1) else { return };
+            if chosen.len() == lvl + 1 {
+                let k = chosen.pop().expect("a subset is applied at this level");
+                let subset = &per_attacker[lvl][k];
+                for _ in subset {
+                    acc.pop();
+                }
+                for b in subset {
+                    used.remove(b);
+                }
+            }
+            let atk = attackers[lvl];
+            while next[lvl] < per_attacker[lvl].len() {
+                if out.len() >= MAX_COMBAT_ENUM {
+                    return;
+                }
+                let k = next[lvl];
+                next[lvl] += 1;
+                let subset = &per_attacker[lvl][k];
+                // Skip subsets that reuse a creature already blocking another attacker.
+                if subset.iter().any(|b| used.contains(b)) {
+                    continue;
+                }
+                for &b in subset {
+                    used.insert(b);
+                    acc.push(BlockerDeclaration { blocker: b, blocking: atk });
+                }
+                chosen.push(k);
+                continue 'enter;
+            }
+            next.pop();
+        }
+    }
+}
+
+/// The recursive search [`product_block_assignments`] replaced, kept as
+/// the reference its order is tested against.
+#[cfg(test)]
+fn product_block_assignments_recursive(
     per_attacker: &[Vec<Vec<ObjectId>>],
     attackers: &[ObjectId],
     i: usize,
@@ -1421,7 +1490,6 @@ fn product_block_assignments(
         if out.len() >= MAX_COMBAT_ENUM {
             return;
         }
-        // Skip subsets that reuse a creature already blocking another attacker.
         if subset.iter().any(|b| used.contains(b)) {
             continue;
         }
@@ -1429,7 +1497,7 @@ fn product_block_assignments(
             used.insert(b);
             acc.push(BlockerDeclaration { blocker: b, blocking: atk });
         }
-        product_block_assignments(per_attacker, attackers, i + 1, used, acc, out);
+        product_block_assignments_recursive(per_attacker, attackers, i + 1, used, acc, out);
         for _ in subset {
             acc.pop();
         }
@@ -2608,10 +2676,7 @@ where
         }
     }
 
-    let mut out = Vec::new();
-    let mut current = Vec::new();
-    enumerate_groups(&groups, max_size, 0, &mut current, &mut out, cap);
-    out
+    enumerate_groups(&groups, max_size, cap)
 }
 
 /// `cap` bounds the number of subsets emitted. Mana-reduction callers
@@ -2619,7 +2684,57 @@ where
 /// bounded by `max_size` (the cost's generic pips); the combat blocker
 /// enumerator passes [`MAX_COMBAT_ENUM`] because its `max_size` is the
 /// eligible-blocker count and the subset space is otherwise 2^k.
-fn enumerate_groups<T: Copy>(
+///
+/// Each group takes 0, 1, ... of its members in turn, the first group
+/// varying slowest. A depth-first search on an explicit stack, one level
+/// per group: the combat blocker enumerator makes each eligible blocker
+/// its own group, and a recursive search overflowed a 2 MiB thread stack
+/// at about 13,000 blockers. The emission order is the recursive search's.
+fn enumerate_groups<T: Copy>(groups: &[Vec<T>], max_size: usize, cap: usize) -> Vec<Vec<T>> {
+    let mut out: Vec<Vec<T>> = Vec::new();
+    let mut current: Vec<T> = Vec::new();
+    let mut remaining = max_size;
+    // `takes[g]`: how many of group `g`'s first members `current` holds.
+    let mut takes: Vec<usize> = Vec::new();
+    'enter: loop {
+        if out.len() >= cap {
+            return out;
+        }
+        let g = takes.len();
+        if g == groups.len() {
+            out.push(current.clone());
+        } else {
+            // Taking none of this group comes first.
+            takes.push(0);
+            continue 'enter;
+        }
+        // Take one more member at the deepest group that has one left,
+        // closing groups that are exhausted.
+        loop {
+            let Some(lvl) = takes.len().checked_sub(1) else { return out };
+            let take = takes[lvl];
+            if take < groups[lvl].len() && remaining > 0 {
+                if out.len() >= cap {
+                    return out;
+                }
+                current.push(groups[lvl][take]);
+                remaining -= 1;
+                takes[lvl] = take + 1;
+                continue 'enter;
+            }
+            for _ in 0..take {
+                current.pop();
+            }
+            remaining += take;
+            takes.pop();
+        }
+    }
+}
+
+/// The recursive search [`enumerate_groups`] replaced, kept as the
+/// reference its order is tested against.
+#[cfg(test)]
+fn enumerate_groups_recursive<T: Copy>(
     groups: &[Vec<T>],
     remaining: usize,
     gidx: usize,
@@ -2639,7 +2754,7 @@ fn enumerate_groups<T: Copy>(
         for item in group.iter().take(take) {
             current.push(*item);
         }
-        enumerate_groups(groups, remaining - take, gidx + 1, current, out, cap);
+        enumerate_groups_recursive(groups, remaining - take, gidx + 1, current, out, cap);
         for _ in 0..take {
             current.pop();
         }
@@ -4498,6 +4613,93 @@ mod tests {
         // size<=2 over 5 distinct keys is small and fully enumerated.
         let bounded = enumerate_equivalence_subsets(&[1u32, 2, 3, 4, 5], 2, usize::MAX, |&x| x);
         assert_eq!(bounded.len(), 1 + 5 + 10); // C(5,0)+C(5,1)+C(5,2)
+    }
+
+    /// A small deterministic generator for the order-equivalence tests.
+    struct Lcg(u64);
+    impl Lcg {
+        fn below(&mut self, n: usize) -> usize {
+            self.0 = self.0.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            ((self.0 >> 33) as usize) % n.max(1)
+        }
+    }
+
+    /// The explicit-stack group search emits exactly what the recursive one
+    /// did, in the same order, under every cap and size bound tried.
+    #[test]
+    fn group_search_matches_the_recursive_order() {
+        let mut rng = Lcg(7);
+        let mut capped = 0;
+        for case in 0..3000 {
+            let groups: Vec<Vec<u32>> = (0..rng.below(9))
+                .map(|g| (0..1 + rng.below(4)).map(|m| (g * 10 + m) as u32).collect())
+                .collect();
+            let max_size = rng.below(12);
+            let cap = [0, 1, 2, 3, 17, 50, usize::MAX][rng.below(7)];
+            let mut want = Vec::new();
+            enumerate_groups_recursive(&groups, max_size, 0, &mut Vec::new(), &mut want, cap);
+            assert_eq!(enumerate_groups(&groups, max_size, cap), want,
+                "case {case}: groups {groups:?}, max_size {max_size}, cap {cap}");
+            capped += usize::from(cap > 0 && want.len() == cap);
+        }
+        assert!(capped > 100, "the cap cut the search short in only {capped} cases");
+    }
+
+    /// The explicit-stack blocker product emits exactly what the recursive
+    /// one did, in the same order, including where the cap cuts it off and
+    /// where a subset reuses a blocker another attacker holds.
+    #[test]
+    fn blocker_product_matches_the_recursive_order() {
+        let mut rng = Lcg(11);
+        let (mut capped, mut uncapped_emitting) = (0, 0);
+        for case in 0..3000 {
+            let attackers: Vec<ObjectId> = (0..rng.below(8) as u32).map(|a| 100 + a).collect();
+            let pool = 1 + rng.below(6) as u32;
+            let per_attacker: Vec<Vec<Vec<ObjectId>>> = attackers.iter().map(|_| {
+                let mut subsets: Vec<Vec<ObjectId>> = (0..rng.below(7))
+                    .map(|_| (0..rng.below(3)).map(|_| rng.below(pool as usize) as u32).collect())
+                    .collect();
+                subsets.insert(rng.below(subsets.len() + 1), Vec::new());
+                subsets
+            }).collect();
+            let prefill = [0, 1, MAX_COMBAT_ENUM - 5, MAX_COMBAT_ENUM][rng.below(4)];
+            let seed: Vec<Action> = vec![Action::PassPriority; prefill];
+            let mut want = seed.clone();
+            product_block_assignments_recursive(&per_attacker, &attackers, 0,
+                &mut crate::collections::HashSet::default(), &mut Vec::new(), &mut want);
+            let mut got = seed;
+            product_block_assignments(&per_attacker, &attackers, &mut got);
+            assert_eq!(got, want, "case {case}: attackers {attackers:?}, subsets {per_attacker:?}");
+            if prefill < MAX_COMBAT_ENUM {
+                if want.len() == MAX_COMBAT_ENUM { capped += 1 }
+                else if want.len() > prefill + 1 { uncapped_emitting += 1 }
+            }
+        }
+        assert!(capped > 50 && uncapped_emitting > 300,
+            "the cases must both reach the cap and finish under it: {capped} and {uncapped_emitting}");
+    }
+
+    /// A Liliana, the Last Hope emblem board reaches thousands of creatures.
+    /// Blocker enumeration on 100,000 attackers, and on one attacker against
+    /// 100,000 eligible blockers, runs on a 256 KiB stack; the recursive
+    /// searches overflowed a 2 MiB stack at about 4,800 attackers and 13,000
+    /// blockers.
+    #[test]
+    fn blocker_enumeration_does_not_recurse_per_creature() {
+        let run = std::thread::Builder::new().stack_size(256 * 1024).spawn(|| {
+            let blockers: Vec<ObjectId> = (0..100_000).collect();
+            let one = enumerate_equivalence_subsets(&blockers, blockers.len(), MAX_COMBAT_ENUM, |&id| id);
+            let attackers: Vec<ObjectId> = (0..100_000).collect();
+            let per_attacker: Vec<Vec<Vec<ObjectId>>> = attackers.iter()
+                .map(|&a| vec![Vec::new(), vec![1_000_000 + a]]).collect();
+            let mut many = Vec::new();
+            product_block_assignments(&per_attacker, &attackers, &mut many);
+            (one, many)
+        }).expect("spawn the small-stack thread");
+        let (one, many) = run.join().expect("no overflow");
+        assert_eq!(one.len(), MAX_COMBAT_ENUM);
+        assert!(one[0].is_empty(), "the empty subset comes first");
+        assert_eq!(many.len(), MAX_COMBAT_ENUM);
     }
 
     #[test]
