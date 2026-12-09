@@ -472,6 +472,51 @@ impl ValueMcPolicy {
             })
             .collect()
     }
+    /// Score a caller-supplied slice of [`Candidate`]s using this policy's
+    /// sampled worlds (if in sampled mode) and rollout kernel, returning one
+    /// mean value per candidate in the exact order of `cands` (without
+    /// reshuffling or subsampling). Used by A2.3 step 2 so `vmc-learned`,
+    /// `vmc-material`, and PIMC 16/160 score the exact same candidate list.
+    pub fn score_fixed_candidates(
+        &mut self,
+        state: &GameState,
+        registry: &CardRegistry,
+        decider: PlayerId,
+        legal: &[Action],
+        cands: &[Candidate],
+    ) -> Vec<f32> {
+        let worlds: Option<Vec<GameState>> = self.sampled.as_mut().map(|w| {
+            let view = project(state, decider);
+            (0..self.rollouts)
+                .map(|_| {
+                    let seed: u64 = w.rng.gen();
+                    let engine_seed: u64 = w.rng.gen();
+                    sample_world(&view, &w.decks, registry, seed, engine_seed)
+                })
+                .collect()
+        });
+        let any_play = cands.iter().any(|c| c.plan.len() > 1);
+        let world_legal: Option<Vec<Vec<Action>>> = worlds
+            .as_ref()
+            .filter(|_| any_play)
+            .map(|ws| ws.iter().map(|w| legal_actions(w, registry)).collect());
+        cands
+            .iter()
+            .map(|c| match &worlds {
+                None => score_candidate(
+                    state, registry, decider, &c.plan, legal,
+                    self.value.as_ref(), self.rollouts, self.rollout_step_cap, &mut self.rng,
+                ),
+                Some(ws) => score_candidate_from(
+                    |r| &ws[r as usize],
+                    |r| world_legal.as_ref().map_or(&[][..], |l| &l[r as usize][..]),
+                    registry, decider, &c.plan, self.value.as_ref(), self.rollouts,
+                    self.rollout_step_cap, &mut self.rng,
+                ),
+            })
+            .collect()
+    }
+
     /// Rank `legal` for `decider` — the "suggested lines" backend. Every
     /// candidate [`Self::score_actions`] evaluates, with the calibrated win% of
     /// its mean value ([`crate::calibrate::win_probability`]), sorted by value
@@ -1162,6 +1207,30 @@ fn stable_pool_subset(pool: &[Candidate], cap: usize) -> Vec<usize> {
         }
     }
     out
+}
+
+/// The exact deterministic candidate list that [`PimcPolicy::score_actions`]
+/// evaluates for `(state, decider, legal)` at budget `max_candidates`, in exact
+/// evaluation order. Lets A2.3 step 2 align the corpus's `;`-separated `lab`
+/// candidate scores with their full [`Candidate::plan`]s and score the exact
+/// same candidates under [`ValueMcPolicy::score_fixed_candidates`].
+pub fn pimc_candidate_subset(
+    state: &GameState,
+    registry: &CardRegistry,
+    decider: PlayerId,
+    legal: &[Action],
+    max_candidates: usize,
+) -> Vec<Candidate> {
+    if legal.len() <= 1 {
+        return legal
+            .iter()
+            .enumerate()
+            .map(|(i, a)| Candidate { index: i, plan: vec![a.clone()] })
+            .collect();
+    }
+    let pool = top_candidates(state, registry, decider, legal);
+    let keep = stable_pool_subset(&pool, max_candidates);
+    keep.into_iter().map(|k| pool[k].clone()).collect()
 }
 
 /// One candidate scored by PIMC — its mean rollout value for the player to

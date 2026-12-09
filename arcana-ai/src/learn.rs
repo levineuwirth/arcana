@@ -23,7 +23,12 @@ use arcana_core::registry::CardRegistry;
 use arcana_core::state::{GameResult, GameState};
 use arcana_core::types::{CardId, PlayerId};
 
-use crate::observation::{BasicE2Encoder, Encoder};
+use crate::information_set::project;
+use crate::mlp::{
+    read_f32_vec_le, read_u32_le, write_f32_slice_le, write_u32_le, AWGT_KIND_LINEAR, AWGT_MAGIC,
+    AWGT_VERSION,
+};
+use crate::observation::{BasicE2Encoder, Encoder, BASIC_E2_DIM_TWO_PLAYERS};
 use crate::search::{PimcPolicy, RandomStatePolicy, StatePolicy, ValueFn};
 
 fn sigmoid(z: f32) -> f32 {
@@ -171,6 +176,130 @@ impl<E: Encoder + Clone> LinearValue<E> {
 }
 
 impl<E: Encoder + Clone> ValueFn for LinearValue<E> {
+    fn value(&self, state: &GameState, player: PlayerId) -> f32 {
+        match state.result {
+            Some(GameResult::Win(p)) => if p == player { 1.0 } else { -1.0 },
+            Some(GameResult::Draw) => 0.0,
+            Some(GameResult::Eliminated(p)) => if p == player { -1.0 } else { 1.0 },
+            None => 2.0 * self.win_prob(state, player) - 1.0,
+        }
+    }
+}
+
+/// Honest-information linear value leaf for A2.3: ALWAYS projects `state` to
+/// `player`'s view ([`crate::information_set::project`]) before running
+/// [`BasicE2Encoder`]. Uses the same `AWGT` v1 binary format as
+/// [`crate::mlp::ProjectedMlpValue`].
+#[derive(Clone, Debug)]
+pub struct ProjectedLinearValue {
+    encoder: BasicE2Encoder,
+    means: Vec<f32>,
+    stds: Vec<f32>,
+    weights: Vec<f32>,
+    bias: f32,
+}
+
+impl ProjectedLinearValue {
+    pub fn new(means: Vec<f32>, stds: Vec<f32>, weights: Vec<f32>, bias: f32) -> Result<Self, String> {
+        let d = BASIC_E2_DIM_TWO_PLAYERS;
+        if means.len() != d || stds.len() != d || weights.len() != d {
+            return Err(format!(
+                "expected length {d}, got means={} stds={} weights={}",
+                means.len(), stds.len(), weights.len()
+            ));
+        }
+        if means.iter().chain(&stds).chain(&weights).any(|v| !v.is_finite()) || !bias.is_finite() {
+            return Err("linear parameters contain non-finite values".to_string());
+        }
+        if let Some((j, &s)) = stds.iter().enumerate().find(|(_, &s)| s <= 0.0) {
+            return Err(format!("stds[{j}] must be > 0, got {s}"));
+        }
+        Ok(Self {
+            encoder: BasicE2Encoder::for_two_players(),
+            means,
+            stds,
+            weights,
+            bias,
+        })
+    }
+
+    pub fn win_prob(&self, state: &GameState, player: PlayerId) -> f32 {
+        let obs = project(state, player);
+        let mut buf = [0.0f32; BASIC_E2_DIM_TWO_PLAYERS];
+        self.encoder.encode_into(&obs.state, Some(player), &mut buf);
+        self.win_prob_from_raw_features(&buf)
+    }
+
+    /// Forward pass on an already-encoded (unstandardized) 123-float feature
+    /// vector, for PyTorch↔Rust parity checks.
+    pub fn win_prob_from_raw_features(&self, features: &[f32]) -> f32 {
+        assert_eq!(features.len(), BASIC_E2_DIM_TWO_PLAYERS, "feature dim mismatch");
+        let mut z = self.bias;
+        for j in 0..BASIC_E2_DIM_TWO_PLAYERS {
+            z += (features[j] - self.means[j]) / self.stds[j] * self.weights[j];
+        }
+        sigmoid(z)
+    }
+
+    pub fn to_bytes(&self) -> Vec<u8> {
+        let d = BASIC_E2_DIM_TWO_PLAYERS;
+        let mut out = Vec::with_capacity(24 + 4 * (3 * d + 1));
+        out.extend_from_slice(AWGT_MAGIC);
+        write_u32_le(&mut out, AWGT_VERSION);
+        write_u32_le(&mut out, AWGT_KIND_LINEAR);
+        write_u32_le(&mut out, 0); // activation = None
+        write_u32_le(&mut out, d as u32);
+        write_u32_le(&mut out, 0); // h = 0
+        write_f32_slice_le(&mut out, &self.means);
+        write_f32_slice_le(&mut out, &self.stds);
+        write_f32_slice_le(&mut out, &self.weights);
+        write_f32_slice_le(&mut out, &[self.bias]);
+        out
+    }
+
+    pub fn from_bytes(bytes: &[u8]) -> Result<Self, String> {
+        if bytes.len() < 24 || &bytes[0..4] != AWGT_MAGIC {
+            return Err("not an AWGT weight file (bad magic)".to_string());
+        }
+        let mut off = 4;
+        let ver = read_u32_le(bytes, &mut off)?;
+        if ver != AWGT_VERSION {
+            return Err(format!("unsupported AWGT version {ver}"));
+        }
+        let kind = read_u32_le(bytes, &mut off)?;
+        if kind != AWGT_KIND_LINEAR {
+            return Err(format!("expected Linear kind ({AWGT_KIND_LINEAR}), got {kind}"));
+        }
+        let act = read_u32_le(bytes, &mut off)?;
+        if act != 0 {
+            return Err(format!("expected activation 0 for linear, got {act}"));
+        }
+        let d = read_u32_le(bytes, &mut off)? as usize;
+        let h = read_u32_le(bytes, &mut off)? as usize;
+        if h != 0 {
+            return Err(format!("expected h=0 for linear, got {h}"));
+        }
+        let means = read_f32_vec_le(bytes, &mut off, d, "means")?;
+        let stds = read_f32_vec_le(bytes, &mut off, d, "stds")?;
+        let weights = read_f32_vec_le(bytes, &mut off, d, "weights")?;
+        let bias = read_f32_vec_le(bytes, &mut off, 1, "bias")?[0];
+        if off != bytes.len() {
+            return Err(format!("trailing bytes in AWGT file: {} remaining", bytes.len() - off));
+        }
+        Self::new(means, stds, weights, bias)
+    }
+
+    pub fn to_file(&self, path: impl AsRef<std::path::Path>) -> Result<(), String> {
+        std::fs::write(path, self.to_bytes()).map_err(|e| format!("write AWGT file: {e}"))
+    }
+
+    pub fn from_file(path: impl AsRef<std::path::Path>) -> Result<Self, String> {
+        let bytes = std::fs::read(path).map_err(|e| format!("read AWGT file: {e}"))?;
+        Self::from_bytes(&bytes)
+    }
+}
+
+impl ValueFn for ProjectedLinearValue {
     fn value(&self, state: &GameState, player: PlayerId) -> f32 {
         match state.result {
             Some(GameResult::Win(p)) => if p == player { 1.0 } else { -1.0 },
@@ -712,5 +841,94 @@ mod tests {
         ];
         let rr = round_robin(names, &deck, &reg, 10, 4000);
         println!("Value-MC leaf tournament:\n{}", rr.format_table());
+    }
+
+    #[test]
+    fn projected_linear_roundtrip_and_hidden_card_blindness() {
+        use arcana_core::objects::ObjectId;
+        use arcana_core::zones::Zone;
+
+        let reg = arcana_cards::build_catalog();
+        let deck = arcana_cards::sample_deck(&reg, 7);
+        let (s, _y) = new_game(vec![deck.clone(), deck], &reg, 5);
+
+        let d = BASIC_E2_DIM_TWO_PLAYERS;
+        let weights: Vec<f32> = (0..d).map(|j| ((j % 7) as f32 - 3.0) * 0.1).collect();
+        let orig = ProjectedLinearValue::new(vec![0.0; d], vec![1.0; d], weights.clone(), 0.05)
+            .expect("valid linear");
+        let bytes = orig.to_bytes();
+        let loaded = ProjectedLinearValue::from_bytes(&bytes).expect("valid AWGT linear");
+        assert_eq!(orig.value(&s, 0).to_bits(), loaded.value(&s, 0).to_bits());
+
+        let swap = |st: &mut GameState, a: ObjectId, b: ObjectId| {
+            let take = |st: &GameState, id: ObjectId| {
+                let o = st.objects.get(id).unwrap();
+                (o.card_id, o.characteristics.clone(), o.abilities.clone())
+            };
+            let (ia, ib) = (take(st, a), take(st, b));
+            for (id, (card, chars, abilities)) in [(a, ib), (b, ia)] {
+                let o = st.objects.get_mut(id).unwrap();
+                o.card_id = card;
+                o.characteristics = chars;
+                o.abilities = abilities;
+            }
+        };
+        let land_and_spell = |st: &GameState, from: Zone, to: Zone| {
+            let land = st.objects.ids_in_zone_sorted(from).into_iter()
+                .find(|&id| st.objects.get(id).unwrap().is_land()).expect("a land");
+            let spell = st.objects.ids_in_zone_sorted(to).into_iter()
+                .find(|&id| !st.objects.get(id).unwrap().is_land()).expect("a nonland");
+            (land, spell)
+        };
+
+        let raw = LinearValue {
+            encoder: BasicE2Encoder::for_two_players(),
+            means: vec![0.0; d],
+            stds: vec![1.0; d],
+            weights,
+            bias: 0.05,
+        };
+
+        // 1. Opponent hand vs library: raw leaks, projected is blind.
+        let mut opp_hand = s.clone();
+        let (land, spell) = land_and_spell(&s, Zone::Hand(1), Zone::Library(1));
+        swap(&mut opp_hand, land, spell);
+        assert_ne!(raw.value(&s, 0).to_bits(), raw.value(&opp_hand, 0).to_bits());
+        assert_eq!(loaded.value(&s, 0).to_bits(), loaded.value(&opp_hand, 0).to_bits());
+
+        // 2. Both library orders: projected is blind.
+        for p in [0u8, 1u8] {
+            let mut lib_swap = s.clone();
+            let lib = &s.player(p).library_top_to_bottom;
+            let top = lib[0];
+            let top_land = s.objects.get(top).unwrap().is_land();
+            let other = *lib.iter().find(|&&id| s.objects.get(id).unwrap().is_land() != top_land).unwrap();
+            swap(&mut lib_swap, top, other);
+            assert_eq!(
+                loaded.value(&s, 0).to_bits(),
+                loaded.value(&lib_swap, 0).to_bits(),
+                "ProjectedLinearValue leaked player {p}'s library order"
+            );
+        }
+
+        // 3. Opponent face-down permanent: raw leaks, projected is blind.
+        let (land, spell) = land_and_spell(&s, Zone::Library(1), Zone::Library(1));
+        let mut fd_a = s.clone();
+        fd_a.objects.set_zone(land, Zone::Battlefield);
+        fd_a.objects.get_mut(land).unwrap().status.face_down = true;
+        let mut fd_b = fd_a.clone();
+        swap(&mut fd_b, land, spell);
+        assert_ne!(raw.value(&fd_a, 0).to_bits(), raw.value(&fd_b, 0).to_bits());
+        assert_eq!(loaded.value(&fd_a, 0).to_bits(), loaded.value(&fd_b, 0).to_bits());
+
+        // 4. Mover's own hand: projected DOES respond (not vacuously blind).
+        let mut own_hand = s.clone();
+        let (land, spell) = land_and_spell(&s, Zone::Hand(0), Zone::Library(0));
+        swap(&mut own_hand, land, spell);
+        assert_ne!(
+            loaded.value(&s, 0).to_bits(),
+            loaded.value(&own_hand, 0).to_bits(),
+            "ProjectedLinearValue must still see the mover's own hand"
+        );
     }
 }

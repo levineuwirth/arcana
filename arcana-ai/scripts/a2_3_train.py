@@ -1,0 +1,643 @@
+#!/usr/bin/env python3
+"""a2_3_train.py — A2.3 PyTorch AdamW trainer & AWGT v1 exporter.
+
+Implements the fixed training recipe registered in
+`Arcana A2.3 pre-registration (2026-12-08)`:
+  - Models: logistic regression (`123 -> 1`) and 1-hidden-layer MLP
+    (`123 -> 128 -> 1`, ReLU hidden, sigmoid output), soft BCE loss.
+  - Optimizer: mini-batch AdamW (`batch_size=1024`, `lr=1e-3`, `weight_decay=1e-4`).
+  - Internal validation (Option A): carved by game from the tail of the training
+    bases (`field r in 30..=31`, `capsule r in 938..=999`), excluded from all
+    nested training subsets and from feature standardization.
+  - Stopping rule: early stopping on internal-validation BCE (`patience=5`,
+    `min_delta=1e-4`, `max_epochs=50`, `min_steps=500`), restoring best val state.
+  - Export: `AWGT` v1 little-endian binary format loaded directly by
+    `ProjectedMlpValue` / `ProjectedLinearValue` in Rust.
+
+Usage (via uv, no global torch install required):
+  uv run --no-project --with torch --with numpy python -I arcana-ai/scripts/a2_3_train.py smoke
+  uv run --no-project --with torch --with numpy python -I arcana-ai/scripts/a2_3_train.py parity-fixture --out /tmp/parity
+  uv run --no-project --with torch --with numpy python -I arcana-ai/scripts/a2_3_train.py train \\
+      --field-dir <exported_field> [--capsule-dir <exported_capsule>] \\
+      --model mlp --hidden 128 --n-field-games 16000 --seed 0 --out model.awgt
+"""
+
+import argparse
+import copy
+import csv
+import json
+import math
+import struct
+import tempfile
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn as nn
+
+DIM = 123
+STD_FLOOR = 0.05  # natural floor for BasicE2Encoder features in [-1, 1]
+AWGT_MAGIC = b"AWGT"
+AWGT_VERSION = 1
+AWGT_KIND_LINEAR = 1
+AWGT_KIND_MLP = 2
+ACT_NONE = 0
+ACT_TANH = 1
+ACT_RELU = 2
+
+# Registered internal validation boundaries (Arcana A2.3 pre-registration 2026-12-08).
+FIELD_ACTIVE_MAX_REP = 29       # r = 0..=29 active (60,480 games); r = 30..=31 internal val (4,032)
+CAPSULE_ACTIVE_MAX_REP = 937    # r = 0..=937 active (4,690 games); r = 938..=999 internal val (310)
+FIELD_ACTIVE_TOTAL = 60480
+CAPSULE_ACTIVE_TOTAL = 4690
+SUBSET_ORDER_SEED = 20261208
+
+
+# ---------------------------------------------------------------------------
+# AWGT v1 binary format
+# ---------------------------------------------------------------------------
+
+def save_awgt_linear(
+    path: Path,
+    means: np.ndarray,
+    stds: np.ndarray,
+    weights: np.ndarray,
+    bias: float,
+) -> None:
+    means = np.asarray(means, dtype="<f4").reshape(DIM)
+    stds = np.asarray(stds, dtype="<f4").reshape(DIM)
+    weights = np.asarray(weights, dtype="<f4").reshape(DIM)
+    bias_arr = np.asarray([bias], dtype="<f4")
+    header = struct.pack("<4sIIIII", AWGT_MAGIC, AWGT_VERSION, AWGT_KIND_LINEAR, ACT_NONE, DIM, 0)
+    with open(path, "wb") as f:
+        f.write(header)
+        f.write(means.tobytes())
+        f.write(stds.tobytes())
+        f.write(weights.tobytes())
+        f.write(bias_arr.tobytes())
+
+
+def save_awgt_mlp(
+    path: Path,
+    means: np.ndarray,
+    stds: np.ndarray,
+    w1: np.ndarray,
+    b1: np.ndarray,
+    w2: np.ndarray,
+    b2: float,
+    activation: int = ACT_RELU,
+) -> None:
+    w1 = np.asarray(w1, dtype="<f4")
+    h, d = w1.shape
+    assert d == DIM, f"expected input dim {DIM}, got {d}"
+    means = np.asarray(means, dtype="<f4").reshape(DIM)
+    stds = np.asarray(stds, dtype="<f4").reshape(DIM)
+    b1 = np.asarray(b1, dtype="<f4").reshape(h)
+    w2 = np.asarray(w2, dtype="<f4").reshape(h)
+    b2_arr = np.asarray([b2], dtype="<f4")
+    header = struct.pack("<4sIIIII", AWGT_MAGIC, AWGT_VERSION, AWGT_KIND_MLP, activation, DIM, h)
+    with open(path, "wb") as f:
+        f.write(header)
+        f.write(means.tobytes())
+        f.write(stds.tobytes())
+        f.write(w1.tobytes())
+        f.write(b1.tobytes())
+        f.write(w2.tobytes())
+        f.write(b2_arr.tobytes())
+
+
+# ---------------------------------------------------------------------------
+# Models
+# ---------------------------------------------------------------------------
+
+class LinearLeaf(nn.Module):
+    def __init__(self, d: int = DIM):
+        super().__init__()
+        self.fc = nn.Linear(d, 1)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.fc(x).squeeze(-1)
+
+
+class ReluMlpLeaf(nn.Module):
+    def __init__(self, d: int = DIM, hidden: int = 128):
+        super().__init__()
+        self.fc1 = nn.Linear(d, hidden)
+        self.act = nn.ReLU()
+        self.fc2 = nn.Linear(hidden, 1)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.fc2(self.act(self.fc1(x))).squeeze(-1)
+
+
+# ---------------------------------------------------------------------------
+# Exported corpus memmap reader
+# ---------------------------------------------------------------------------
+
+class ExportedSplit:
+    """Memory-mapped view over a directory produced by `corpus_export.rs`."""
+
+    def __init__(self, directory: Path):
+        self.dir = directory
+        self.games: list[dict] = []
+        with open(directory / "games.tsv", encoding="utf-8") as f:
+            for row in csv.DictReader(f, delimiter="\t"):
+                self.games.append({
+                    "game_idx": int(row["game_idx"]),
+                    "key": row["key"],
+                    "set": row["set"],
+                    "pair_or_deck": int(row["pair_or_deck"]),
+                    "rep": int(row["rep"]),
+                    "n_rows": int(row["n_rows"]),
+                })
+        n_rows = sum(g["n_rows"] for g in self.games)
+        self.X = np.memmap(directory / "X.f32", dtype="<f4", mode="r", shape=(n_rows, DIM))
+        self.y = np.memmap(directory / "y.f32", dtype="<f4", mode="r", shape=(n_rows,))
+        self.game_idx = np.memmap(directory / "game_idx.u32", dtype="<u4", mode="r", shape=(n_rows,))
+        self.n_rows = n_rows
+
+    def rows_for_games(self, game_ids: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        mask = np.isin(self.game_idx, game_ids)
+        return np.array(self.X[mask], dtype=np.float32), np.array(self.y[mask], dtype=np.float32)
+
+
+def select_train_and_val(
+    field_dir: Path,
+    capsule_dir: Path | None,
+    n_field_games: int,
+    field_active_max_rep: int = FIELD_ACTIVE_MAX_REP,
+    capsule_active_max_rep: int = CAPSULE_ACTIVE_MAX_REP,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, dict]:
+    """Build nested training subset + fixed internal validation split by game."""
+    rng = np.random.default_rng(SUBSET_ORDER_SEED)
+
+    field = ExportedSplit(field_dir)
+    f_active = np.array([g["game_idx"] for g in field.games if g["rep"] <= field_active_max_rep], dtype=np.uint32)
+    f_val = np.array([g["game_idx"] for g in field.games if g["rep"] > field_active_max_rep], dtype=np.uint32)
+    if len(f_val) == 0:
+        raise ValueError(f"no internal validation games found in {field_dir} with rep > {field_active_max_rep}")
+    if n_field_games > len(f_active):
+        raise ValueError(f"requested {n_field_games} field games, only {len(f_active)} active available")
+    f_order = rng.permutation(f_active)
+    f_train_ids = f_order[:n_field_games]
+
+    xs_tr, ys_tr = [None], [None]
+    x_ft, y_ft = field.rows_for_games(f_train_ids)
+    x_fv, y_fv = field.rows_for_games(f_val)
+    xs_tr = [x_ft]
+    ys_tr = [y_ft]
+    xs_va = [x_fv]
+    ys_va = [y_fv]
+    n_cap_train = 0
+    n_cap_val = 0
+
+    if capsule_dir is not None:
+        cap = ExportedSplit(capsule_dir)
+        c_active = np.array([g["game_idx"] for g in cap.games if g["rep"] <= capsule_active_max_rep], dtype=np.uint32)
+        c_val = np.array([g["game_idx"] for g in cap.games if g["rep"] > capsule_active_max_rep], dtype=np.uint32)
+        n_cap_train = min(len(c_active), round(n_field_games * len(c_active) / max(1, len(f_active))))
+        c_order = rng.permutation(c_active)
+        c_train_ids = c_order[:n_cap_train]
+        x_ct, y_ct = cap.rows_for_games(c_train_ids)
+        xs_tr.append(x_ct)
+        ys_tr.append(y_ct)
+        if len(c_val) > 0:
+            x_cv, y_cv = cap.rows_for_games(c_val)
+            xs_va.append(x_cv)
+            ys_va.append(y_cv)
+            n_cap_val = len(c_val)
+
+    x_train = np.concatenate(xs_tr, axis=0)
+    y_train = np.concatenate(ys_tr, axis=0)
+    x_val = np.concatenate(xs_va, axis=0)
+    y_val = np.concatenate(ys_va, axis=0)
+    info = {
+        "n_field_train_games": int(len(f_train_ids)),
+        "n_field_val_games": int(len(f_val)),
+        "n_capsule_train_games": int(n_cap_train),
+        "n_capsule_val_games": int(n_cap_val),
+        "n_train_rows": int(len(y_train)),
+        "n_val_rows": int(len(y_val)),
+    }
+    return x_train, y_train, x_val, y_val, info
+
+
+# ---------------------------------------------------------------------------
+# Standardization & Training
+# ---------------------------------------------------------------------------
+
+def fit_standardizer(x_train: np.ndarray, std_floor: float = STD_FLOOR) -> tuple[np.ndarray, np.ndarray]:
+    """Compute column mean & std (clamped >= std_floor) on the active training set ONLY.
+    Because every BasicE2Encoder feature lies in [-1, 1], std_floor=0.05 prevents a
+    rare/constant-in-train feature from blowing up at inference or rollout leaves."""
+    means = x_train.mean(axis=0, dtype=np.float64).astype(np.float32)
+    stds = np.maximum(x_train.std(axis=0, dtype=np.float64), std_floor).astype(np.float32)
+    return means, stds
+
+
+def label_self_entropy(y: np.ndarray) -> float:
+    """Mean binary entropy H(y, y) in nats for soft labels y in [0, 1]."""
+    y64 = np.asarray(y, dtype=np.float64)
+    # 0 * log(0) = 0 cleanly via masking.
+    h = np.zeros_like(y64)
+    m = (y64 > 0.0) & (y64 < 1.0)
+    ym = y64[m]
+    h[m] = -(ym * np.log(ym) + (1.0 - ym) * np.log(1.0 - ym))
+    return float(h.mean()) if len(h) > 0 else 0.0
+
+
+def eval_metrics(
+    model: nn.Module,
+    x_raw: np.ndarray,
+    y: np.ndarray,
+    means: np.ndarray,
+    stds: np.ndarray,
+    batch_size: int = 8192,
+    device: torch.device = torch.device("cpu"),
+) -> dict[str, float]:
+    """Return CE, label self-entropy H(y, y), excess CE (KL), and Brier on (x_raw, y)."""
+    model.eval()
+    loss_fn = nn.BCEWithLogitsLoss(reduction="sum")
+    total_loss = 0.0
+    total_brier = 0.0
+    n = len(y)
+    with torch.no_grad():
+        for i in range(0, n, batch_size):
+            xb = (x_raw[i:i + batch_size] - means) / stds
+            xt = torch.from_numpy(xb).to(device)
+            yt = torch.from_numpy(y[i:i + batch_size]).to(device)
+            logits = model(xt)
+            total_loss += float(loss_fn(logits, yt).item())
+            probs = torch.sigmoid(logits)
+            total_brier += float(((probs - yt) ** 2).sum().item())
+    ce = total_loss / max(1, n)
+    h_self = label_self_entropy(y)
+    return {
+        "ce": ce,
+        "self_entropy": h_self,
+        "excess_ce": ce - h_self,
+        "brier": total_brier / max(1, n),
+        "n_rows": int(n),
+    }
+
+
+def eval_bce(
+    model: nn.Module,
+    x_raw: np.ndarray,
+    y: np.ndarray,
+    means: np.ndarray,
+    stds: np.ndarray,
+    batch_size: int = 8192,
+    device: torch.device = torch.device("cpu"),
+) -> float:
+    return eval_metrics(model, x_raw, y, means, stds, batch_size=batch_size, device=device)["ce"]
+
+
+def train_model(
+    x_train: np.ndarray,
+    y_train: np.ndarray,
+    x_val: np.ndarray,
+    y_val: np.ndarray,
+    model_kind: str,
+    hidden: int,
+    seed: int,
+    batch_size: int = 1024,
+    lr: float = 1e-3,
+    weight_decay: float = 1e-4,
+    patience: int = 5,
+    min_delta: float = 1e-4,
+    max_epochs: int = 50,
+    min_steps: int = 500,
+    device_str: str = "cpu",
+) -> tuple[nn.Module, np.ndarray, np.ndarray, dict]:
+    torch.manual_seed(seed)
+    np_rng = np.random.default_rng(seed)
+    device = torch.device(device_str)
+
+    means, stds = fit_standardizer(x_train)
+    # Standardize training array once in float32.
+    x_tr_std = ((x_train - means) / stds).astype(np.float32, copy=False)
+
+    if model_kind == "linear":
+        model: nn.Module = LinearLeaf(DIM).to(device)
+    elif model_kind == "mlp":
+        model = ReluMlpLeaf(DIM, hidden=hidden).to(device)
+    else:
+        raise ValueError(f"unknown model kind {model_kind}")
+
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
+    loss_fn = nn.BCEWithLogitsLoss()
+
+    n = len(y_train)
+    best_val = math.inf
+    best_state = copy.deepcopy(model.state_dict())
+    best_epoch = 0
+    bad_epochs = 0
+    total_steps = 0
+    last_train_ce = math.nan
+
+    for epoch in range(1, max_epochs + 1):
+        model.train()
+        perm = np_rng.permutation(n)
+        epoch_loss_sum = 0.0
+        for i in range(0, n, batch_size):
+            idx = perm[i:i + batch_size]
+            xt = torch.from_numpy(x_tr_std[idx]).to(device)
+            yt = torch.from_numpy(y_train[idx]).to(device)
+            opt.zero_grad(set_to_none=True)
+            logits = model(xt)
+            loss = loss_fn(logits, yt)
+            loss.backward()
+            opt.step()
+            epoch_loss_sum += float(loss.item()) * len(idx)
+            total_steps += 1
+
+        last_train_ce = epoch_loss_sum / max(1, n)
+        val_ce = eval_bce(model, x_val, y_val, means, stds, device=device)
+
+        if val_ce < best_val - min_delta:
+            best_val = val_ce
+            best_state = copy.deepcopy(model.state_dict())
+            best_epoch = epoch
+            bad_epochs = 0
+        else:
+            if val_ce < best_val:
+                best_val = val_ce
+                best_state = copy.deepcopy(model.state_dict())
+                best_epoch = epoch
+            if total_steps >= min_steps:
+                bad_epochs += 1
+
+        if total_steps >= min_steps and bad_epochs >= patience:
+            break
+
+    model.load_state_dict(best_state)
+    model.cpu().eval()
+    metrics = {
+        "model": model_kind,
+        "hidden": hidden if model_kind == "mlp" else 0,
+        "seed": seed,
+        "best_epoch": best_epoch,
+        "epochs_run": epoch,
+        "total_steps": total_steps,
+        "last_train_ce": last_train_ce,
+        "best_val_ce": best_val,
+        "n_params": sum(p.numel() for p in model.parameters()),
+    }
+    return model, means, stds, metrics
+
+
+def export_model(model: nn.Module, means: np.ndarray, stds: np.ndarray, out_path: Path) -> None:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    if isinstance(model, LinearLeaf):
+        w = model.fc.weight.detach().cpu().numpy().reshape(DIM)
+        b = float(model.fc.bias.detach().cpu().item())
+        save_awgt_linear(out_path, means, stds, w, b)
+    elif isinstance(model, ReluMlpLeaf):
+        w1 = model.fc1.weight.detach().cpu().numpy()  # (H, 123) row-major
+        b1 = model.fc1.bias.detach().cpu().numpy()
+        w2 = model.fc2.weight.detach().cpu().numpy().reshape(-1)
+        b2 = float(model.fc2.bias.detach().cpu().item())
+        save_awgt_mlp(out_path, means, stds, w1, b1, w2, b2, activation=ACT_RELU)
+    else:
+        raise TypeError(f"unsupported model {type(model)}")
+
+
+# ---------------------------------------------------------------------------
+# Subcommands
+# ---------------------------------------------------------------------------
+
+def cmd_parity_fixture(out_dir: Path, hidden: int, n_inputs: int, seed: int) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
+
+    means = rng.normal(0.0, 0.5, size=(DIM,)).astype(np.float32)
+    stds = rng.uniform(0.2, 2.0, size=(DIM,)).astype(np.float32)
+    inputs = rng.normal(0.0, 1.0, size=(n_inputs, DIM)).astype(np.float32)
+
+    mlp = ReluMlpLeaf(DIM, hidden=hidden).eval()
+    lin = LinearLeaf(DIM).eval()
+
+    export_model(mlp, means, stds, out_dir / "mlp.awgt")
+    export_model(lin, means, stds, out_dir / "linear.awgt")
+
+    x_std = torch.from_numpy(((inputs - means) / stds).astype(np.float32))
+    with torch.no_grad():
+        exp_mlp = torch.sigmoid(mlp(x_std)).numpy().astype("<f4")
+        exp_lin = torch.sigmoid(lin(x_std)).numpy().astype("<f4")
+
+    inputs.astype("<f4").tofile(out_dir / "inputs.f32")
+    exp_mlp.tofile(out_dir / "expected_mlp.f32")
+    exp_lin.tofile(out_dir / "expected_linear.f32")
+    print(f"wrote parity fixture to {out_dir} (n={n_inputs}, hidden={hidden})")
+
+
+def cmd_smoke() -> None:
+    rng = np.random.default_rng(7)
+    n_tr, n_va = 6000, 1500
+    x_tr = rng.normal(0.0, 1.0, size=(n_tr, DIM)).astype(np.float32)
+    x_va = rng.normal(0.0, 1.0, size=(n_va, DIM)).astype(np.float32)
+    # Nonlinear soft target: depends on x[:, 0] * x[:, 1] + 0.5 * x[:, 2]
+    logit_tr = 1.5 * x_tr[:, 0] * x_tr[:, 1] + 0.8 * x_tr[:, 2]
+    logit_va = 1.5 * x_va[:, 0] * x_va[:, 1] + 0.8 * x_va[:, 2]
+    y_tr = (1.0 / (1.0 + np.exp(-logit_tr))).astype(np.float32)
+    y_va = (1.0 / (1.0 + np.exp(-logit_va))).astype(np.float32)
+    # Constant-in-train feature spike check (Blocker 1 regression): column 10 is
+    # identically 0.0 in training, then jumps to 0.2 on a held-out row (e.g. a
+    # poison/energy counter). With STD_FLOOR=0.05, standardized value is 4.0
+    # rather than 200,000, so neither model saturates to 0/1 or blows up CE.
+    x_tr[:, 10] = 0.0
+    x_va[:, 10] = 0.0
+    # Trivial constant-0.5 BCE is ln(2) ≈ 0.6931; use batch_size=256 on this
+    # tiny 6,000-row synthetic set so AdamW(lr=1e-3) takes ~1,000 steps.
+    lin_m, lin_means, lin_stds, lin_met = train_model(
+        x_tr, y_tr, x_va, y_va, "linear", 0, seed=1, batch_size=256, max_epochs=50, min_steps=300
+    )
+    mlp_m, mlp_means, mlp_stds, mlp_met = train_model(
+        x_tr, y_tr, x_va, y_va, "mlp", 128, seed=1, batch_size=256, max_epochs=50, min_steps=300
+    )
+    assert lin_stds[10] == np.float32(STD_FLOOR) and mlp_stds[10] == np.float32(STD_FLOOR)
+    assert lin_met["best_val_ce"] < 0.66, f"linear failed to learn: {lin_met}"
+    assert mlp_met["best_val_ce"] < lin_met["best_val_ce"] - 0.05, (
+        f"MLP should beat linear on quadratic target: mlp={mlp_met['best_val_ce']} vs lin={lin_met['best_val_ce']}"
+    )
+    # Inject a rare feature value on one validation row and verify CE stays well-behaved.
+    x_spike = x_va.copy()
+    x_spike[0, 10] = 0.2
+    ce_lin_spike = eval_bce(lin_m, x_spike, y_va, lin_means, lin_stds)
+    ce_mlp_spike = eval_bce(mlp_m, x_spike, y_va, mlp_means, mlp_stds)
+    assert abs(ce_lin_spike - lin_met["best_val_ce"]) < 0.005, (
+        f"linear CE jumped on rare feature: {ce_lin_spike} vs {lin_met['best_val_ce']}"
+    )
+    assert abs(ce_mlp_spike - mlp_met["best_val_ce"]) < 0.005, (
+        f"MLP CE jumped on rare feature: {ce_mlp_spike} vs {mlp_met['best_val_ce']}"
+    )
+    # Check that row 0 did not saturate to exact 0 or 1.
+    with torch.no_grad():
+        p_mlp = float(torch.sigmoid(mlp_m(torch.from_numpy((x_spike[:1] - mlp_means) / mlp_stds))).item())
+        p_lin = float(torch.sigmoid(lin_m(torch.from_numpy((x_spike[:1] - lin_means) / lin_stds))).item())
+    assert 1e-4 < p_mlp < 1.0 - 1e-4 and 1e-4 < p_lin < 1.0 - 1e-4, f"saturated: mlp={p_mlp}, lin={p_lin}"
+    with tempfile.TemporaryDirectory() as td:
+        p = Path(td)
+        export_model(lin_m, lin_means, lin_stds, p / "lin.awgt")
+        export_model(mlp_m, mlp_means, mlp_stds, p / "mlp.awgt")
+        assert (p / "mlp.awgt").stat().st_size == 24 + 4 * (2 * DIM + 128 * DIM + 256 + 1)
+        assert (p / "lin.awgt").stat().st_size == 24 + 4 * (3 * DIM + 1)
+    print(json.dumps({"smoke": "OK", "linear": lin_met, "mlp": mlp_met}, indent=2))
+
+
+def cmd_train(args: argparse.Namespace) -> None:
+    x_tr, y_tr, x_va, y_va, split_info = select_train_and_val(
+        args.field_dir,
+        args.capsule_dir,
+        args.n_field_games,
+        field_active_max_rep=args.field_active_max_rep,
+        capsule_active_max_rep=args.capsule_active_max_rep,
+    )
+    model, means, stds, metrics = train_model(
+        x_tr,
+        y_tr,
+        x_va,
+        y_va,
+        model_kind=args.model,
+        hidden=args.hidden,
+        seed=args.seed,
+        batch_size=args.batch_size,
+        lr=args.lr,
+        weight_decay=args.weight_decay,
+        patience=args.patience,
+        min_delta=args.min_delta,
+        max_epochs=args.max_epochs,
+        min_steps=args.min_steps,
+        device_str=args.device,
+    )
+    export_model(model, means, stds, args.out)
+    out = {**split_info, **metrics, "out": str(args.out)}
+    ef_m = ec_m = None
+    if args.eval_field_dir is not None:
+        ef = ExportedSplit(args.eval_field_dir)
+        ef_m = eval_metrics(model, np.array(ef.X), np.array(ef.y), means, stds)
+        out["heldout_field"] = ef_m
+    if args.eval_capsule_dir is not None:
+        ec = ExportedSplit(args.eval_capsule_dir)
+        ec_m = eval_metrics(model, np.array(ec.X), np.array(ec.y), means, stds)
+        out["heldout_capsule"] = ec_m
+    if ef_m is not None and ec_m is not None:
+        nf, nc = ef_m["n_rows"], ec_m["n_rows"]
+        nt = nf + nc
+        out["heldout_combined"] = {
+            "ce": (ef_m["ce"] * nf + ec_m["ce"] * nc) / nt,
+            "self_entropy": (ef_m["self_entropy"] * nf + ec_m["self_entropy"] * nc) / nt,
+            "excess_ce": (ef_m["excess_ce"] * nf + ec_m["excess_ce"] * nc) / nt,
+            "brier": (ef_m["brier"] * nf + ec_m["brier"] * nc) / nt,
+            "n_rows": nt,
+        }
+    print(json.dumps(out, indent=2))
+
+
+def cmd_label_optimism(field_dir: Path, max_rep: int) -> None:
+    """Measure mover label optimism on the active training pool ONLY:
+    compares the mover's mean soft PIMC label against the mover's realized
+    game outcome (win=1, draw=0.5, loss=0, excluding cap/wall/stuck)."""
+    winners: dict[int, float | None] = {}
+    active_ids: set[int] = set()
+    with open(field_dir / "games.tsv", encoding="utf-8") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            gid = int(row["game_idx"])
+            rep = int(row["rep"])
+            if rep > max_rep:
+                continue
+            active_ids.add(gid)
+            ending = row["ending"]
+            w = row["winner"]
+            if ending == "win":
+                winners[gid] = int(w)
+            elif ending == "draw":
+                winners[gid] = -1
+            else:
+                winners[gid] = None
+
+    sp = ExportedSplit(field_dir)
+    is_mover = np.memmap(field_dir / "is_mover.u8", dtype=np.uint8, mode="r", shape=(sp.n_rows,))
+    persp = np.memmap(field_dir / "perspective.u8", dtype=np.uint8, mode="r", shape=(sp.n_rows,))
+
+    label_sum = 0.0
+    win_sum = 0.0
+    n_decided = 0
+    for idx in range(sp.n_rows):
+        if is_mover[idx] != 1:
+            continue
+        gid = int(sp.game_idx[idx])
+        if gid not in active_ids:
+            continue
+        w = winners.get(gid)
+        if w is None:
+            continue
+        label_sum += float(sp.y[idx])
+        if w == -1:
+            win_sum += 0.5
+        elif w == int(persp[idx]):
+            win_sum += 1.0
+        n_decided += 1
+
+    mean_label = label_sum / max(1, n_decided)
+    mean_realized = win_sum / max(1, n_decided)
+    print(json.dumps({
+        "active_max_rep": max_rep,
+        "decided_mover_rows": n_decided,
+        "mean_mover_label": mean_label,
+        "mean_mover_realized_points": mean_realized,
+        "optimism_gap": mean_label - mean_realized,
+    }, indent=2))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("smoke")
+
+    pf = sub.add_parser("parity-fixture")
+    pf.add_argument("--out", type=Path, required=True)
+    pf.add_argument("--hidden", type=int, default=128)
+    pf.add_argument("--n", type=int, default=100)
+    pf.add_argument("--seed", type=int, default=20261208)
+
+    lo = sub.add_parser("label-optimism")
+    lo.add_argument("--field-dir", type=Path, required=True)
+    lo.add_argument("--max-rep", type=int, default=FIELD_ACTIVE_MAX_REP)
+
+    tr = sub.add_parser("train")
+    tr.add_argument("--field-dir", type=Path, required=True)
+    tr.add_argument("--capsule-dir", type=Path, default=None)
+    tr.add_argument("--eval-field-dir", type=Path, default=None)
+    tr.add_argument("--eval-capsule-dir", type=Path, default=None)
+    tr.add_argument("--model", choices=["linear", "mlp"], required=True)
+    tr.add_argument("--hidden", type=int, default=128)
+    tr.add_argument("--n-field-games", type=int, required=True)
+    tr.add_argument("--seed", type=int, default=0)
+    tr.add_argument("--batch-size", type=int, default=1024)
+    tr.add_argument("--lr", type=float, default=1e-3)
+    tr.add_argument("--weight-decay", type=float, default=1e-4)
+    tr.add_argument("--patience", type=int, default=5)
+    tr.add_argument("--min-delta", type=float, default=1e-4)
+    tr.add_argument("--max-epochs", type=int, default=50)
+    tr.add_argument("--min-steps", type=int, default=500)
+    tr.add_argument("--field-active-max-rep", type=int, default=FIELD_ACTIVE_MAX_REP)
+    tr.add_argument("--capsule-active-max-rep", type=int, default=CAPSULE_ACTIVE_MAX_REP)
+    tr.add_argument("--device", default="cpu")
+    tr.add_argument("--out", type=Path, required=True)
+
+    args = ap.parse_args()
+    if args.cmd == "smoke":
+        cmd_smoke()
+    elif args.cmd == "parity-fixture":
+        cmd_parity_fixture(args.out, args.hidden, args.n, args.seed)
+    elif args.cmd == "label-optimism":
+        cmd_label_optimism(args.field_dir, args.max_rep)
+    else:
+        cmd_train(args)
+
+
+if __name__ == "__main__":
+    main()

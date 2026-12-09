@@ -26,24 +26,97 @@ use arcana_core::types::{CardId, PlayerId};
 use rand::{Rng, SeedableRng};
 use rand_chacha::ChaCha8Rng;
 
+use crate::information_set::project;
 use crate::learn::{collect_value_data, standardize};
-use crate::observation::{BasicE2Encoder, Encoder};
+use crate::observation::{BasicE2Encoder, Encoder, BASIC_E2_DIM_TWO_PLAYERS};
 use crate::search::{StatePolicy, ValueFn};
+
+/// Magic header for the `AWGT` v1 binary weight format shared by
+/// [`ProjectedMlpValue`] and [`crate::learn::ProjectedLinearValue`].
+pub(crate) const AWGT_MAGIC: &[u8; 4] = b"AWGT";
+pub(crate) const AWGT_VERSION: u32 = 1;
+pub(crate) const AWGT_KIND_LINEAR: u32 = 1;
+pub(crate) const AWGT_KIND_MLP: u32 = 2;
+
+/// Hidden-layer activation for [`MlpParams`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Activation {
+    Tanh,
+    Relu,
+}
+
+impl Activation {
+    pub(crate) fn to_code(self) -> u32 {
+        match self {
+            Activation::Tanh => 1,
+            Activation::Relu => 2,
+        }
+    }
+
+    pub(crate) fn from_code(code: u32) -> Result<Self, String> {
+        match code {
+            1 => Ok(Activation::Tanh),
+            2 => Ok(Activation::Relu),
+            other => Err(format!("unknown activation code {other}")),
+        }
+    }
+}
+
+pub(crate) fn write_u32_le(out: &mut Vec<u8>, v: u32) {
+    out.extend_from_slice(&v.to_le_bytes());
+}
+
+pub(crate) fn write_f32_slice_le(out: &mut Vec<u8>, xs: &[f32]) {
+    for &x in xs {
+        out.extend_from_slice(&x.to_le_bytes());
+    }
+}
+
+pub(crate) fn read_u32_le(bytes: &[u8], off: &mut usize) -> Result<u32, String> {
+    let end = off.checked_add(4).ok_or_else(|| "offset overflow".to_string())?;
+    if end > bytes.len() {
+        return Err(format!("unexpected EOF reading u32 at byte {}", *off));
+    }
+    let v = u32::from_le_bytes([bytes[*off], bytes[*off + 1], bytes[*off + 2], bytes[*off + 3]]);
+    *off = end;
+    Ok(v)
+}
+
+pub(crate) fn read_f32_vec_le(bytes: &[u8], off: &mut usize, len: usize, name: &str) -> Result<Vec<f32>, String> {
+    let nbytes = len.checked_mul(4).ok_or_else(|| format!("{name}: length overflow"))?;
+    let end = off.checked_add(nbytes).ok_or_else(|| format!("{name}: offset overflow"))?;
+    if end > bytes.len() {
+        return Err(format!("unexpected EOF reading {name} ({len} floats) at byte {}", *off));
+    }
+    let mut out = Vec::with_capacity(len);
+    for chunk in bytes[*off..end].chunks_exact(4) {
+        let v = f32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]);
+        if !v.is_finite() {
+            return Err(format!("{name} contains non-finite value {v}"));
+        }
+        out.push(v);
+    }
+    *off = end;
+    Ok(out)
+}
 
 fn sigmoid(z: f32) -> f32 {
     1.0 / (1.0 + crate::portable::exp(-z))
 }
 
-/// The trained weights of a one-hidden-layer MLP: input `d` → hidden `h` (tanh)
-/// → 1 (sigmoid). Weights are flat `Vec<f32>` (`w1` is row-major `[h][d]`, i.e.
-/// `w1[i*d + j]`). Kept separate from [`MlpValue`] so the math is testable
-/// without a [`GameState`] (see `mlp_learns_xor`).
-#[derive(Clone)]
+/// The trained weights of a one-hidden-layer MLP: input `d` → hidden `h`
+/// (`activation`) → 1 (sigmoid). Weights are flat `Vec<f32>` (`w1` is row-major
+/// `[h][d]`, i.e. `w1[i*d + j]`, matching PyTorch `nn.Linear(d, h).weight`).
+/// Kept separate from [`MlpValue`] / [`ProjectedMlpValue`] so the math is
+/// testable without a [`GameState`] (see `mlp_learns_xor`).
+#[derive(Clone, Debug)]
 pub struct MlpParams {
     /// Input dimension.
     pub d: usize,
     /// Hidden width.
     pub h: usize,
+    /// Hidden-layer activation (`Tanh` or `Relu`).
+    pub activation: Activation,
     /// Hidden weights, row-major `[h][d]` (`w1[i*d + j]`).
     pub w1: Vec<f32>,
     /// Hidden biases `[h]`.
@@ -66,7 +139,11 @@ impl MlpParams {
             for j in 0..self.d {
                 z1 += self.w1[base + j] * x[j];
             }
-            z2 += self.w2[i] * crate::portable::tanh(z1);
+            let a = match self.activation {
+                Activation::Tanh => crate::portable::tanh(z1),
+                Activation::Relu => z1.max(0.0),
+            };
+            z2 += self.w2[i] * a;
         }
         sigmoid(z2)
     }
@@ -160,7 +237,7 @@ pub fn train_mlp(
         b2 -= scale * gb2;
     }
 
-    MlpParams { d, h, w1, b1, w2, b2 }
+    MlpParams { d, h, activation: Activation::Tanh, w1, b1, w2, b2 }
 }
 
 /// A self-play-learned NONLINEAR value: a one-hidden-layer MLP over
@@ -188,6 +265,170 @@ impl MlpValue {
 }
 
 impl ValueFn for MlpValue {
+    fn value(&self, state: &GameState, player: PlayerId) -> f32 {
+        match state.result {
+            Some(GameResult::Win(p)) => if p == player { 1.0 } else { -1.0 },
+            Some(GameResult::Draw) => 0.0,
+            Some(GameResult::Eliminated(p)) => if p == player { -1.0 } else { 1.0 },
+            None => 2.0 * self.win_prob(state, player) - 1.0,
+        }
+    }
+}
+
+/// Honest-information MLP value leaf for A2.3: ALWAYS projects `state` to
+/// `player`'s view ([`crate::information_set::project`]) before running
+/// [`BasicE2Encoder`], so hidden cards (opponent hand composition, library
+/// orders, opponent face-down permanents) cannot influence the score even when
+/// called on a complete or sampled [`GameState`].
+///
+/// Loads and saves the `AWGT` v1 binary weight format so weights trained in
+/// PyTorch (`nn.Linear(123, h)` → activation → `nn.Linear(h, 1)`) drop straight
+/// into [`crate::search::ValueMcPolicy`] with zero transpose and exact `f32`
+/// fidelity.
+#[derive(Clone, Debug)]
+pub struct ProjectedMlpValue {
+    encoder: BasicE2Encoder,
+    means: Vec<f32>,
+    stds: Vec<f32>,
+    params: MlpParams,
+}
+
+impl ProjectedMlpValue {
+    /// Construct from validated standardization vectors and [`MlpParams`].
+    pub fn new(means: Vec<f32>, stds: Vec<f32>, params: MlpParams) -> Result<Self, String> {
+        let d = BASIC_E2_DIM_TWO_PLAYERS;
+        if params.d != d {
+            return Err(format!("expected input dim {d}, got {}", params.d));
+        }
+        if params.h == 0 {
+            return Err("hidden width h must be > 0".to_string());
+        }
+        if means.len() != d || stds.len() != d {
+            return Err(format!("means/stds length mismatch: expected {d}, got {}/{}", means.len(), stds.len()));
+        }
+        if params.w1.len() != params.h * d || params.b1.len() != params.h || params.w2.len() != params.h {
+            return Err("MLP parameter slice lengths do not match (d, h)".to_string());
+        }
+        if means.iter().chain(&stds).chain(&params.w1).chain(&params.b1).chain(&params.w2).any(|v| !v.is_finite())
+            || !params.b2.is_finite()
+        {
+            return Err("MLP parameters contain non-finite values".to_string());
+        }
+        if let Some((j, &s)) = stds.iter().enumerate().find(|(_, &s)| s <= 0.0) {
+            return Err(format!("stds[{j}] must be > 0, got {s}"));
+        }
+        Ok(Self {
+            encoder: BasicE2Encoder::for_two_players(),
+            means,
+            stds,
+            params,
+        })
+    }
+
+    /// Deterministic random-weight MLP of width `hidden` for timing pilots and
+    /// tests (zero means, unit stds, Xavier-scaled random weights).
+    pub fn random_dummy(hidden: usize, activation: Activation, seed: u64) -> Self {
+        let d = BASIC_E2_DIM_TWO_PLAYERS;
+        let mut rng = ChaCha8Rng::seed_from_u64(seed);
+        let s1 = (1.0 / d as f32).sqrt();
+        let s2 = (1.0 / hidden.max(1) as f32).sqrt();
+        let w1: Vec<f32> = (0..hidden * d).map(|_| (rng.gen::<f32>() * 2.0 - 1.0) * s1).collect();
+        let b1: Vec<f32> = (0..hidden).map(|_| (rng.gen::<f32>() * 2.0 - 1.0) * 0.1).collect();
+        let w2: Vec<f32> = (0..hidden).map(|_| (rng.gen::<f32>() * 2.0 - 1.0) * s2).collect();
+        let b2 = 0.0;
+        let params = MlpParams { d, h: hidden, activation, w1, b1, w2, b2 };
+        Self::new(vec![0.0; d], vec![1.0; d], params).expect("valid dummy MLP")
+    }
+
+    /// Access the underlying parameters (for diagnostics / parity checks).
+    pub fn params(&self) -> &MlpParams {
+        &self.params
+    }
+
+    /// Win probability for `player` in `[0, 1]` from `player`'s projected view
+    /// alone (no terminal override).
+    pub fn win_prob(&self, state: &GameState, player: PlayerId) -> f32 {
+        let obs = project(state, player);
+        let mut buf = [0.0f32; BASIC_E2_DIM_TWO_PLAYERS];
+        self.encoder.encode_into(&obs.state, Some(player), &mut buf);
+        for j in 0..BASIC_E2_DIM_TWO_PLAYERS {
+            buf[j] = (buf[j] - self.means[j]) / self.stds[j];
+        }
+        self.params.forward(&buf)
+    }
+
+    /// Forward pass on an already-encoded (unstandardized) 123-float feature
+    /// vector, for PyTorch↔Rust parity checks.
+    pub fn win_prob_from_raw_features(&self, features: &[f32]) -> f32 {
+        assert_eq!(features.len(), BASIC_E2_DIM_TWO_PLAYERS, "feature dim mismatch");
+        let mut buf = [0.0f32; BASIC_E2_DIM_TWO_PLAYERS];
+        for j in 0..BASIC_E2_DIM_TWO_PLAYERS {
+            buf[j] = (features[j] - self.means[j]) / self.stds[j];
+        }
+        self.params.forward(&buf)
+    }
+
+    /// Serialize to `AWGT` v1 binary bytes.
+    pub fn to_bytes(&self) -> Vec<u8> {
+        let d = self.params.d;
+        let h = self.params.h;
+        let n_floats = 2 * d + h * d + 2 * h + 1;
+        let mut out = Vec::with_capacity(24 + 4 * n_floats);
+        out.extend_from_slice(AWGT_MAGIC);
+        write_u32_le(&mut out, AWGT_VERSION);
+        write_u32_le(&mut out, AWGT_KIND_MLP);
+        write_u32_le(&mut out, self.params.activation.to_code());
+        write_u32_le(&mut out, d as u32);
+        write_u32_le(&mut out, h as u32);
+        write_f32_slice_le(&mut out, &self.means);
+        write_f32_slice_le(&mut out, &self.stds);
+        write_f32_slice_le(&mut out, &self.params.w1);
+        write_f32_slice_le(&mut out, &self.params.b1);
+        write_f32_slice_le(&mut out, &self.params.w2);
+        write_f32_slice_le(&mut out, &[self.params.b2]);
+        out
+    }
+
+    /// Deserialize from `AWGT` v1 binary bytes.
+    pub fn from_bytes(bytes: &[u8]) -> Result<Self, String> {
+        if bytes.len() < 24 || &bytes[0..4] != AWGT_MAGIC {
+            return Err("not an AWGT weight file (bad magic)".to_string());
+        }
+        let mut off = 4;
+        let ver = read_u32_le(bytes, &mut off)?;
+        if ver != AWGT_VERSION {
+            return Err(format!("unsupported AWGT version {ver}"));
+        }
+        let kind = read_u32_le(bytes, &mut off)?;
+        if kind != AWGT_KIND_MLP {
+            return Err(format!("expected MLP kind ({AWGT_KIND_MLP}), got {kind}"));
+        }
+        let activation = Activation::from_code(read_u32_le(bytes, &mut off)?)?;
+        let d = read_u32_le(bytes, &mut off)? as usize;
+        let h = read_u32_le(bytes, &mut off)? as usize;
+        let means = read_f32_vec_le(bytes, &mut off, d, "means")?;
+        let stds = read_f32_vec_le(bytes, &mut off, d, "stds")?;
+        let w1 = read_f32_vec_le(bytes, &mut off, h.checked_mul(d).ok_or("h*d overflow")?, "w1")?;
+        let b1 = read_f32_vec_le(bytes, &mut off, h, "b1")?;
+        let w2 = read_f32_vec_le(bytes, &mut off, h, "w2")?;
+        let b2 = read_f32_vec_le(bytes, &mut off, 1, "b2")?[0];
+        if off != bytes.len() {
+            return Err(format!("trailing bytes in AWGT file: {} remaining", bytes.len() - off));
+        }
+        Self::new(means, stds, MlpParams { d, h, activation, w1, b1, w2, b2 })
+    }
+
+    pub fn to_file(&self, path: impl AsRef<std::path::Path>) -> Result<(), String> {
+        std::fs::write(path, self.to_bytes()).map_err(|e| format!("write AWGT file: {e}"))
+    }
+
+    pub fn from_file(path: impl AsRef<std::path::Path>) -> Result<Self, String> {
+        let bytes = std::fs::read(path).map_err(|e| format!("read AWGT file: {e}"))?;
+        Self::from_bytes(&bytes)
+    }
+}
+
+impl ValueFn for ProjectedMlpValue {
     fn value(&self, state: &GameState, player: PlayerId) -> f32 {
         match state.result {
             Some(GameResult::Win(p)) => if p == player { 1.0 } else { -1.0 },
@@ -338,5 +579,515 @@ mod tests {
         ];
         let rr = round_robin(names, &deck, &reg, 12, 4000);
         println!("MLP value-MC leaf tournament:\n{}", rr.format_table());
+    }
+
+    /// ReLU forward pass matches hand calculation and differs from Tanh on the
+    /// same weights (confirming activation dispatch).
+    #[test]
+    fn relu_mlp_forward_matches_hand_calculation() {
+        // 2 -> 3 -> 1, x = [1.0, -2.0]
+        // Unit 0: 1*1 + 1*(-2) + 0.5 = -0.5 -> ReLU = 0.0
+        // Unit 1: 2*1 + (-1)*(-2) - 1.0 = 3.0 -> ReLU = 3.0
+        // Unit 2: -1*1 + 0*(-2) + 0.5 = -0.5 -> ReLU = 0.0
+        // z2 = 0.5*0 + 0.25*3.0 + 1.0*0 + 0.25 = 1.0 -> sigmoid(1.0)
+        // (Tanh gives z2 ≈ -0.194 -> sigmoid ≈ 0.452, a gap of ~0.28.)
+        let w1 = vec![1.0, 1.0, 2.0, -1.0, -1.0, 0.0];
+        let b1 = vec![0.5, -1.0, 0.5];
+        let w2 = vec![0.5, 0.25, 1.0];
+        let b2 = 0.25;
+        let relu = MlpParams {
+            d: 2, h: 3, activation: Activation::Relu,
+            w1: w1.clone(), b1: b1.clone(), w2: w2.clone(), b2,
+        };
+        let tanh = MlpParams {
+            d: 2, h: 3, activation: Activation::Tanh,
+            w1, b1, w2, b2,
+        };
+        let x = [1.0, -2.0];
+        let expected = sigmoid(1.0);
+        assert!((relu.forward(&x) - expected).abs() < 1e-6);
+        assert!((relu.forward(&x) - tanh.forward(&x)).abs() > 0.2);
+    }
+
+    /// `AWGT` v1 binary round-trip reproduces bit-identical evaluations and
+    /// rejects malformed files (bad magic, truncated, trailing bytes, zero std,
+    /// NaN weights).
+    #[test]
+    fn projected_mlp_binary_roundtrip_and_validation() {
+        use arcana_core::engine::new_game;
+        let reg = arcana_cards::build_catalog();
+        let deck = arcana_cards::sample_deck(&reg, 7);
+        let (state, _y) = new_game(vec![deck.clone(), deck], &reg, 5);
+
+        let orig = ProjectedMlpValue::random_dummy(128, Activation::Relu, 42);
+        let bytes = orig.to_bytes();
+        let loaded = ProjectedMlpValue::from_bytes(&bytes).expect("valid AWGT bytes");
+        assert_eq!(loaded.params().activation, Activation::Relu);
+        assert_eq!(loaded.params().h, 128);
+        assert_eq!(orig.win_prob(&state, 0).to_bits(), loaded.win_prob(&state, 0).to_bits());
+        assert_eq!(orig.value(&state, 1).to_bits(), loaded.value(&state, 1).to_bits());
+
+        // Bad magic
+        let mut bad = bytes.clone();
+        bad[0] = b'X';
+        assert!(ProjectedMlpValue::from_bytes(&bad).is_err());
+
+        // Truncated
+        assert!(ProjectedMlpValue::from_bytes(&bytes[..bytes.len() - 4]).is_err());
+
+        // Trailing byte
+        let mut extra = bytes.clone();
+        extra.push(0);
+        assert!(ProjectedMlpValue::from_bytes(&extra).is_err());
+
+        // Zero std (stds start right after 24-byte header + 123*4 means bytes)
+        let mut zero_std = bytes.clone();
+        let std0 = 24 + BASIC_E2_DIM_TWO_PLAYERS * 4;
+        zero_std[std0..std0 + 4].copy_from_slice(&0.0f32.to_le_bytes());
+        assert!(ProjectedMlpValue::from_bytes(&zero_std).is_err());
+
+        // NaN weight
+        let mut nan_w = bytes.clone();
+        let last = nan_w.len() - 4;
+        nan_w[last..].copy_from_slice(&f32::NAN.to_le_bytes());
+        assert!(ProjectedMlpValue::from_bytes(&nan_w).is_err());
+    }
+
+    /// Honesty guard (A2.3): `ProjectedMlpValue` is bit-identical across swaps
+    /// of opponent hand vs library, either library's order, and an opponent's
+    /// face-down permanent — whereas raw `MlpValue` leaks the opponent's hand
+    /// and `ProjectedMlpValue` still responds to the mover's own hand.
+    #[test]
+    fn projected_mlp_is_blind_to_hidden_cards() {
+        use arcana_core::engine::new_game;
+        use arcana_core::objects::ObjectId;
+        use arcana_core::zones::Zone;
+
+        let reg = arcana_cards::build_catalog();
+        let deck = arcana_cards::sample_deck(&reg, 7);
+        let (s, _y) = new_game(vec![deck.clone(), deck], &reg, 5);
+
+        let swap = |st: &mut GameState, a: ObjectId, b: ObjectId| {
+            let take = |st: &GameState, id: ObjectId| {
+                let o = st.objects.get(id).unwrap();
+                (o.card_id, o.characteristics.clone(), o.abilities.clone())
+            };
+            let (ia, ib) = (take(st, a), take(st, b));
+            for (id, (card, chars, abilities)) in [(a, ib), (b, ia)] {
+                let o = st.objects.get_mut(id).unwrap();
+                o.card_id = card;
+                o.characteristics = chars;
+                o.abilities = abilities;
+            }
+        };
+        let land_and_spell = |st: &GameState, from: Zone, to: Zone| {
+            let land = st.objects.ids_in_zone_sorted(from).into_iter()
+                .find(|&id| st.objects.get(id).unwrap().is_land()).expect("a land");
+            let spell = st.objects.ids_in_zone_sorted(to).into_iter()
+                .find(|&id| !st.objects.get(id).unwrap().is_land()).expect("a nonland");
+            (land, spell)
+        };
+
+        let proj_mlp = ProjectedMlpValue::random_dummy(128, Activation::Relu, 7);
+        let raw_mlp = MlpValue {
+            encoder: BasicE2Encoder::for_two_players(),
+            means: proj_mlp.means.clone(),
+            stds: proj_mlp.stds.clone(),
+            params: proj_mlp.params.clone(),
+        };
+
+        // 1. Opponent hand vs opponent library: raw leaks, projected is blind.
+        let mut opp_hand = s.clone();
+        let (land, spell) = land_and_spell(&s, Zone::Hand(1), Zone::Library(1));
+        swap(&mut opp_hand, land, spell);
+        assert_ne!(
+            raw_mlp.value(&s, 0).to_bits(),
+            raw_mlp.value(&opp_hand, 0).to_bits(),
+            "control failed: raw MlpValue should see the opponent's hand"
+        );
+        assert_eq!(
+            proj_mlp.value(&s, 0).to_bits(),
+            proj_mlp.value(&opp_hand, 0).to_bits(),
+            "ProjectedMlpValue leaked opponent's hand"
+        );
+
+        // 2. Both library orders: projected is blind.
+        for p in [0u8, 1u8] {
+            let mut lib_swap = s.clone();
+            let lib = &s.player(p).library_top_to_bottom;
+            let top = lib[0];
+            let top_land = s.objects.get(top).unwrap().is_land();
+            let other = *lib.iter().find(|&&id| s.objects.get(id).unwrap().is_land() != top_land).unwrap();
+            swap(&mut lib_swap, top, other);
+            assert_eq!(
+                proj_mlp.value(&s, 0).to_bits(),
+                proj_mlp.value(&lib_swap, 0).to_bits(),
+                "ProjectedMlpValue leaked player {p}'s library order"
+            );
+        }
+
+        // 3. Opponent face-down permanent: raw leaks, projected is blind.
+        let (land, spell) = land_and_spell(&s, Zone::Library(1), Zone::Library(1));
+        let mut fd_a = s.clone();
+        fd_a.objects.set_zone(land, Zone::Battlefield);
+        fd_a.objects.get_mut(land).unwrap().status.face_down = true;
+        let mut fd_b = fd_a.clone();
+        swap(&mut fd_b, land, spell);
+        assert_ne!(raw_mlp.value(&fd_a, 0).to_bits(), raw_mlp.value(&fd_b, 0).to_bits());
+        assert_eq!(proj_mlp.value(&fd_a, 0).to_bits(), proj_mlp.value(&fd_b, 0).to_bits());
+
+        // 4. Mover's own hand: projected DOES respond (not vacuously blind).
+        let mut own_hand = s.clone();
+        let (land, spell) = land_and_spell(&s, Zone::Hand(0), Zone::Library(0));
+        swap(&mut own_hand, land, spell);
+        assert_ne!(
+            proj_mlp.value(&s, 0).to_bits(),
+            proj_mlp.value(&own_hand, 0).to_bits(),
+            "ProjectedMlpValue must still see the mover's own hand"
+        );
+    }
+
+    /// Outcome-blind local timing pilot for A2.3 step 3 (Point 4): plays a
+    /// shard of the 64-deck Pioneer field (`PILOT_SHARD=0/100`, 21 blocks = 84
+    /// games by default) at an unused base seed (`PILOT_SEED=9999`), pitting a
+    /// dummy `123 -> H -> 1` ReLU [`ProjectedMlpValue`] against `MaterialValue`
+    /// inside sampled-state `ValueMcPolicy` (6/25/10). Prints per-block
+    /// seconds, projected 2,016-block core-hours, and per-decision ms (mean,
+    /// p50, p95) for both sides; never prints points at any registered seed.
+    ///
+    /// Run in release:
+    /// `KAGGLE_DECKS=<dir> CORPUS_MANIFEST=docs/a2-field/manifest-PI.csv cargo test -p arcana-ai --release a23_step3_dummy_mlp_pilot -- --ignored --nocapture`
+    #[test]
+    #[ignore]
+    fn a23_step3_dummy_mlp_pilot() {
+        use crate::deck_corpus::{decks_from_dir, field_manifest_mismatch, playable_decks};
+        use crate::deckeval_runner::{gauntlet_pairs, play_block_with};
+        use crate::information_set::DeckList;
+        use crate::search::{MaterialValue, ValueMcPolicy};
+        use arcana_core::actions::Action;
+        use std::cell::RefCell;
+        use std::rc::Rc;
+        use std::time::Instant;
+
+        let base_seed: u64 = std::env::var("PILOT_SEED")
+            .ok().and_then(|s| s.parse().ok()).unwrap_or(9999);
+        assert!(
+            ![1000u64, 2000, 3000, 4000, 20000, 21000, 22000, 23000, 24000].contains(&base_seed),
+            "PILOT_SEED {base_seed} collides with a registered A2 seed"
+        );
+        let hidden: usize = std::env::var("PILOT_HIDDEN")
+            .ok().and_then(|s| s.parse().ok()).unwrap_or(128);
+        let (k, n): (usize, usize) = std::env::var("PILOT_SHARD")
+            .unwrap_or_else(|_| "0/200".into())
+            .split_once('/')
+            .map(|(a, b)| (a.parse().expect("PILOT_SHARD k"), b.parse().expect("PILOT_SHARD K")))
+            .expect("PILOT_SHARD k/K");
+        assert!(k < n && n > 0);
+
+        let reg = arcana_cards::build_catalog();
+        let dir = std::env::var("KAGGLE_DECKS").expect("set KAGGLE_DECKS");
+        let loaded = decks_from_dir(&std::path::Path::new(&dir).join("PI"), "PI", &reg)
+            .expect("read KAGGLE_DECKS/PI");
+        let decks = playable_decks(&loaded, 60, 60);
+        let manifest_path = std::env::var("CORPUS_MANIFEST")
+            .unwrap_or_else(|_| "docs/a2-field/manifest-PI.csv".into());
+        let manifest = std::fs::read_to_string(&manifest_path).expect("read CORPUS_MANIFEST");
+        if let Some(why) = field_manifest_mismatch(&decks, &manifest) {
+            panic!("deck directory does not match manifest: {why}");
+        }
+
+        let mlp = ProjectedMlpValue::random_dummy(hidden, Activation::Relu, 20261208);
+
+        struct TimedPolicy {
+            inner: Box<dyn StatePolicy>,
+            us: Rc<RefCell<Vec<u64>>>,
+        }
+        impl StatePolicy for TimedPolicy {
+            fn choose(&mut self, state: &GameState, registry: &CardRegistry,
+                      decider: PlayerId, legal: &[Action]) -> Action {
+                let t = Instant::now();
+                let a = self.inner.choose(state, registry, decider, legal);
+                self.us.borrow_mut().push(t.elapsed().as_micros() as u64);
+                a
+            }
+        }
+
+        let us_learned = Rc::new(RefCell::new(Vec::<u64>::new()));
+        let us_material = Rc::new(RefCell::new(Vec::<u64>::new()));
+        let pairs = gauntlet_pairs(decks.len());
+        let selected: Vec<(usize, (usize, usize))> = pairs
+            .into_iter()
+            .enumerate()
+            .filter(|(p, _)| p % n == k)
+            .collect();
+
+        println!();
+        println!(
+            "pilot_cfg,hidden={hidden},act=relu,mode=sampled,budget=6/25/10,seed={base_seed},shard={k}/{n},blocks={}",
+            selected.len()
+        );
+
+        let mut block_secs = Vec::with_capacity(selected.len());
+        let t_all = Instant::now();
+        for (p, (i, j)) in &selected {
+            let mlp_c = mlp.clone();
+            let ul = Rc::clone(&us_learned);
+            let um = Rc::clone(&us_material);
+            let pilot_a = move |s: u64, seat_decks: Vec<DeckList>| -> Box<dyn StatePolicy> {
+                Box::new(TimedPolicy {
+                    inner: Box::new(ValueMcPolicy::sampled_with_budget(
+                        Box::new(mlp_c.clone()), s, 6, 25, 10, seat_decks,
+                    )),
+                    us: Rc::clone(&ul),
+                })
+            };
+            let pilot_b = move |s: u64, seat_decks: Vec<DeckList>| -> Box<dyn StatePolicy> {
+                Box::new(TimedPolicy {
+                    inner: Box::new(ValueMcPolicy::sampled_with_budget(
+                        Box::new(MaterialValue), s, 6, 25, 10, seat_decks,
+                    )),
+                    us: Rc::clone(&um),
+                })
+            };
+            let tb = Instant::now();
+            let _pts = play_block_with(&decks, &reg, base_seed, 4000, *i, *j, 0, &pilot_a, &pilot_b);
+            let secs = tb.elapsed().as_secs_f64();
+            block_secs.push(secs);
+            println!("pilot_block,{p},{i},{j},{secs:.3}");
+        }
+        let total_secs = t_all.elapsed().as_secs_f64();
+        let mean_block = block_secs.iter().sum::<f64>() / block_secs.len().max(1) as f64;
+        let max_block = block_secs.iter().copied().fold(0.0f64, f64::max);
+        let proj_core_hours = mean_block * 2016.0 / 3600.0;
+
+        let summarize_ms = |v: &mut Vec<u64>| -> (usize, f64, f64, f64) {
+            if v.is_empty() {
+                return (0, 0.0, 0.0, 0.0);
+            }
+            v.sort_unstable();
+            let mean = v.iter().sum::<u64>() as f64 / v.len() as f64 / 1000.0;
+            let p50 = v[v.len() / 2] as f64 / 1000.0;
+            let p95 = v[(v.len() * 95) / 100] as f64 / 1000.0;
+            (v.len(), mean, p50, p95)
+        };
+        let (nl, ml, p50l, p95l) = summarize_ms(&mut us_learned.borrow_mut());
+        let (nm, mm, p50m, p95m) = summarize_ms(&mut us_material.borrow_mut());
+        println!(
+            "pilot_summary,blocks={},total_s={total_secs:.2},mean_block_s={mean_block:.2},max_block_s={max_block:.2},est_2016_core_hours={proj_core_hours:.2},est_16t_wall_hours={:.2}",
+            block_secs.len(),
+            proj_core_hours / 16.0
+        );
+        println!(
+            "pilot_decisions,learned_n={nl},learned_mean_ms={ml:.3},learned_p50_ms={p50l:.3},learned_p95_ms={p95l:.3},material_n={nm},material_mean_ms={mm:.3},material_p50_ms={p50m:.3},material_p95_ms={p95m:.3},ratio={:.2}",
+            if mm > 0.0 { ml / mm } else { 0.0 }
+        );
+    }
+
+    /// PyTorch↔Rust forward-pass parity check: loads `mlp.awgt`, `linear.awgt`,
+    /// `inputs.f32` (`(N, 123)`), `expected_mlp.f32` (`(N,)`), and
+    /// `expected_linear.f32` (`(N,)`) produced by
+    /// `arcana-ai/scripts/a2_3_train.py parity-fixture --out <PARITY_DIR>`,
+    /// and asserts max absolute difference `< 1e-5` on every input.
+    #[test]
+    #[ignore]
+    fn awgt_parity_with_pytorch_fixture() {
+        use crate::learn::ProjectedLinearValue;
+        use std::path::PathBuf;
+
+        let dir = PathBuf::from(std::env::var("PARITY_DIR").expect("set PARITY_DIR"));
+        let mlp = ProjectedMlpValue::from_file(dir.join("mlp.awgt")).expect("load mlp.awgt");
+        let lin = ProjectedLinearValue::from_file(dir.join("linear.awgt")).expect("load linear.awgt");
+
+        let read_f32s = |name: &str| -> Vec<f32> {
+            let bytes = std::fs::read(dir.join(name)).expect(name);
+            assert_eq!(bytes.len() % 4, 0);
+            bytes.chunks_exact(4).map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]])).collect()
+        };
+        let inputs = read_f32s("inputs.f32");
+        let exp_mlp = read_f32s("expected_mlp.f32");
+        let exp_lin = read_f32s("expected_linear.f32");
+        let n = exp_mlp.len();
+        assert_eq!(exp_lin.len(), n);
+        assert_eq!(inputs.len(), n * BASIC_E2_DIM_TWO_PLAYERS);
+
+        let mut max_mlp = 0.0f32;
+        let mut max_lin = 0.0f32;
+        for i in 0..n {
+            let x = &inputs[i * BASIC_E2_DIM_TWO_PLAYERS..(i + 1) * BASIC_E2_DIM_TWO_PLAYERS];
+            let gm = mlp.win_prob_from_raw_features(x);
+            let gl = lin.win_prob_from_raw_features(x);
+            max_mlp = max_mlp.max((gm - exp_mlp[i]).abs());
+            max_lin = max_lin.max((gl - exp_lin[i]).abs());
+        }
+        println!("parity: n={n} max_mlp_diff={max_mlp:.3e} max_lin_diff={max_lin:.3e}");
+        assert!(max_mlp < 1e-5, "MLP parity diff too large: {max_mlp}");
+        assert!(max_lin < 1e-5, "Linear parity diff too large: {max_lin}");
+    }
+
+    /// Guard for A2.3 step 2 (Blocker 4): `pimc_candidate_subset` returns the
+    /// exact candidates, in exact order, that `PimcPolicy::score_actions`
+    /// evaluates, and `ValueMcPolicy::score_fixed_candidates` scores that exact
+    /// list without reshuffling.
+    #[test]
+    fn pimc_candidate_subset_matches_pimc_score_actions_order() {
+        use crate::search::{pimc_candidate_subset, MaterialValue, PimcPolicy, RandomStatePolicy, ValueMcPolicy};
+        use arcana_core::engine::{new_game, step, EngineYield};
+
+        let reg = arcana_cards::build_catalog();
+        let deck = arcana_cards::sample_deck(&reg, 7);
+        let decks = vec![deck.clone(), deck];
+        let (mut state, mut yld) = new_game(decks.clone(), &reg, 17);
+        let mut rp = RandomStatePolicy::new(19);
+        let mut checked = 0usize;
+        for _ in 0..120 {
+            let EngineYield::PendingDecision { player, legal_actions, .. } = yld else { break };
+            if legal_actions.len() > 1 {
+                let cands = pimc_candidate_subset(&state, &reg, player, &legal_actions, 10);
+                let mut pimc = PimcPolicy::with_budget(99, decks.clone(), 2, 10, 10);
+                let scored = pimc.score_actions(&state, &reg, player, &legal_actions);
+                assert_eq!(cands.len(), scored.len());
+                for (c, s) in cands.iter().zip(&scored) {
+                    assert_eq!(c.plan, s.plan, "candidate plan order diverged from PIMC");
+                }
+                let mut vmc = ValueMcPolicy::sampled_with_budget(Box::new(MaterialValue), 77, 2, 10, 10, decks.clone());
+                let scores = vmc.score_fixed_candidates(&state, &reg, player, &legal_actions, &cands);
+                assert_eq!(scores.len(), cands.len());
+                assert!(scores.iter().all(|v| v.is_finite()));
+                checked += 1;
+                if checked >= 5 {
+                    break;
+                }
+            }
+            let a = rp.choose(&state, &reg, player, &legal_actions);
+            (state, yld) = step(state, a, &reg);
+        }
+        assert!(checked >= 3, "expected at least 3 multi-action decisions");
+    }
+
+    /// A2.3 step-3 production head-to-head block shard runner (Blocker 5):
+    /// pits `ProjectedMlpValue::from_file(A23_MODEL)` (`vmc-learned`) against
+    /// `MaterialValue` (`vmc-material`), both `6/25/10` in sampled-state mode,
+    /// over `A23_BLOCKS_PER_PAIR` blocks (registered: `2`) for every pair with
+    /// `pair_idx % K == k` (`A23_SHARD=k/K`) on the pinned 64-deck PI field at
+    /// `A23_BASE_SEED` (registered: `24000`).
+    ///
+    /// Emits `config`, `deck`, `block`, and `timing` rows consumed by
+    /// `arcana-ai/scripts/a2_3_h2h_summary.py`.
+    #[test]
+    #[ignore]
+    fn a23_step3_h2h_shard() {
+        use crate::deck_corpus::{decks_from_dir, field_manifest_mismatch, playable_decks};
+        use crate::deckeval_runner::{gauntlet_pairs, play_block_with};
+        use crate::information_set::DeckList;
+        use crate::search::{MaterialValue, ValueMcPolicy};
+        use arcana_core::actions::Action;
+        use std::cell::RefCell;
+        use std::rc::Rc;
+        use std::time::Instant;
+
+        let model_path = std::env::var("A23_MODEL").expect("set A23_MODEL to .awgt path");
+        let base_seed: u64 = std::env::var("A23_BASE_SEED")
+            .ok().and_then(|s| s.parse().ok()).unwrap_or(24000);
+        let blocks_per_pair: u32 = std::env::var("A23_BLOCKS_PER_PAIR")
+            .ok().and_then(|s| s.parse().ok()).unwrap_or(2);
+        assert!(blocks_per_pair >= 1, "A23_BLOCKS_PER_PAIR must be >= 1");
+        let (k, n): (usize, usize) = std::env::var("A23_SHARD")
+            .expect("set A23_SHARD to k/K")
+            .split_once('/')
+            .map(|(a, b)| (a.parse().expect("A23_SHARD k"), b.parse().expect("A23_SHARD K")))
+            .expect("A23_SHARD k/K");
+        assert!(k < n && n > 0);
+
+        let reg = arcana_cards::build_catalog();
+        let dir = std::env::var("KAGGLE_DECKS").expect("set KAGGLE_DECKS");
+        let loaded = decks_from_dir(&std::path::Path::new(&dir).join("PI"), "PI", &reg)
+            .expect("read KAGGLE_DECKS/PI");
+        let decks = playable_decks(&loaded, 60, 60);
+        let manifest_path = std::env::var("CORPUS_MANIFEST").expect("set CORPUS_MANIFEST");
+        let manifest = std::fs::read_to_string(&manifest_path).expect("read CORPUS_MANIFEST");
+        if let Some(why) = field_manifest_mismatch(&decks, &manifest) {
+            panic!("deck directory does not match manifest: {why}");
+        }
+
+        let mlp = ProjectedMlpValue::from_file(&model_path).expect("load A23_MODEL");
+        let act_name = match mlp.params().activation {
+            Activation::Tanh => "tanh",
+            Activation::Relu => "relu",
+        };
+
+        struct TimedPolicy {
+            inner: Box<dyn StatePolicy>,
+            us: Rc<RefCell<Vec<u64>>>,
+        }
+        impl StatePolicy for TimedPolicy {
+            fn choose(&mut self, state: &GameState, registry: &CardRegistry,
+                      decider: PlayerId, legal: &[Action]) -> Action {
+                let t = Instant::now();
+                let a = self.inner.choose(state, registry, decider, legal);
+                self.us.borrow_mut().push(t.elapsed().as_micros() as u64);
+                a
+            }
+        }
+
+        let fmt_pt = |p: f32| -> &'static str {
+            if p == 1.0 { "1" } else if p == 0.5 { "0.5" } else { "0" }
+        };
+        let quantiles = |v: &mut Vec<u64>| -> (usize, u64, u64, u64) {
+            if v.is_empty() {
+                return (0, 0, 0, 0);
+            }
+            v.sort_unstable();
+            let sum: u64 = v.iter().sum();
+            (v.len(), sum, v[v.len() / 2], v[(v.len() * 95) / 100])
+        };
+
+        // Blank line first so libtest's `test ... ` prefix never glues onto config.
+        println!();
+        println!(
+            "config,a23_h2h,hidden={},act={act_name},vmc=6/25/10,mode=sampled,blocks_per_pair={blocks_per_pair},base_seed={base_seed},{k}/{n}",
+            mlp.params().h
+        );
+        for (idx, d) in decks.iter().enumerate() {
+            println!("deck,{idx},{}", d.name);
+        }
+
+        for (p, (i, j)) in gauntlet_pairs(decks.len()).into_iter().enumerate() {
+            if p % n != k {
+                continue;
+            }
+            for d in 0..blocks_per_pair {
+                let ul = Rc::new(RefCell::new(Vec::<u64>::new()));
+                let um = Rc::new(RefCell::new(Vec::<u64>::new()));
+                let mlp_c = mlp.clone();
+                let ul_c = Rc::clone(&ul);
+                let um_c = Rc::clone(&um);
+                let pilot_a = move |s: u64, seat_decks: Vec<DeckList>| -> Box<dyn StatePolicy> {
+                    Box::new(TimedPolicy {
+                        inner: Box::new(ValueMcPolicy::sampled_with_budget(
+                            Box::new(mlp_c.clone()), s, 6, 25, 10, seat_decks,
+                        )),
+                        us: Rc::clone(&ul_c),
+                    })
+                };
+                let pilot_b = move |s: u64, seat_decks: Vec<DeckList>| -> Box<dyn StatePolicy> {
+                    Box::new(TimedPolicy {
+                        inner: Box::new(ValueMcPolicy::sampled_with_budget(
+                            Box::new(MaterialValue), s, 6, 25, 10, seat_decks,
+                        )),
+                        us: Rc::clone(&um_c),
+                    })
+                };
+                let t = Instant::now();
+                let [g1, g2, g3, g4] = play_block_with(&decks, &reg, base_seed, 4000, i, j, d, &pilot_a, &pilot_b);
+                let secs = t.elapsed().as_secs_f64();
+                println!(
+                    "block,{i},{j},{d},{},{},{},{},{secs:.3}",
+                    fmt_pt(g1), fmt_pt(g2), fmt_pt(g3), fmt_pt(g4)
+                );
+                let (ln, lsum, lp50, lp95) = quantiles(&mut ul.borrow_mut());
+                let (mn, msum, mp50, mp95) = quantiles(&mut um.borrow_mut());
+                println!("timing,{i},{j},{d},{ln},{lsum},{lp50},{lp95},{mn},{msum},{mp50},{mp95}");
+            }
+        }
     }
 }
