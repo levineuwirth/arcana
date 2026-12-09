@@ -5,9 +5,16 @@
     python3 -I arcana-ai/scripts/a2_3_budget_ref.py --a16 DIR_OR_FILE... --a32 DIR_OR_FILE...
 
 Pairs `lab` rows emitted by `search::teacher_corpus` on `(game_key, decision_idx)`
-between the 16/160 training corpus and the 32/320 relabel shards, validates
-`(player, turn, legal_len)` and candidate tags on every paired state, and reports:
-  - Brier disagreement `E[(y_16 - y_32)^2]` — an upper bound on 16/160's own
+between the 16/160 training corpus and the 32/320 relabel shards:
+  - Validates `cfg` rows (`pimc 16/160/10` on `--a16`, `pimc 32/320/10` on `--a32`)
+    so swapped inputs fail loudly instead of silently changing CE.
+  - Parses `--a32` first (~3.6M rows) and streams `--a16` keeping only matching
+    keys so the full 31M-row 16/160 corpus does not need to sit in RAM.
+  - Rejects duplicate `(game_key, decision_idx)` rows, missing pairs, and any
+    `(player, turn, legal_len)` or candidate-tag mismatch.
+
+Reports:
+  - Brier disagreement `E[(y_16 - y_32)^2]` — upper bound on 16/160's own
     sampling variance (carries both budgets' noise plus any budget bias;
     identical for mover-only and dual-perspective targets);
   - Clipped cross-entropy `H(y_16, clip(y_32, eps, 1 - eps))` (default `eps=1e-4`),
@@ -21,11 +28,12 @@ between the 16/160 training corpus and the 32/320 relabel shards, validates
 import argparse
 import json
 import math
-import sys
 import tempfile
 from pathlib import Path
 
 DEFAULT_CLIP = 1e-4
+EXPECT_PIMC_16 = "pimc 16/160/10"
+EXPECT_PIMC_32 = "pimc 32/320/10"
 
 
 def expand_paths(inputs: list[Path]) -> list[Path]:
@@ -46,34 +54,66 @@ def first_strict_max(scores: list[float]) -> int:
     return best
 
 
-def parse_lab_rows(paths: list[Path]) -> dict[tuple[str, int], tuple[int, int, int, float, list[str], int]]:
-    """Map (game_key, decision_idx) -> (player, turn, legal_len, best_score, tags, top1_idx)."""
-    rows: dict[tuple[str, int], tuple[int, int, int, float, list[str], int]] = {}
+def _parse_lab_line(
+    path: Path, lineno: int, parts: list[str]
+) -> tuple[tuple[str, int], tuple[int, int, int, float, tuple[str, ...], int]]:
+    if len(parts) < 9:
+        raise ValueError(f"{path}:{lineno}: malformed lab row")
+    key = parts[1]
+    dec = int(parts[2])
+    player = int(parts[3])
+    turn = int(parts[4])
+    legal_len = int(parts[5])
+    best_v = max(-1.0, min(1.0, float(parts[7])))
+    tags: list[str] = []
+    scores: list[float] = []
+    for tok in parts[8].split(";"):
+        if not tok:
+            continue
+        tag, sc = tok.split(":", 1)
+        tags.append(tag)
+        scores.append(float(sc))
+    if not scores:
+        raise ValueError(f"{path}:{lineno}: empty candidates")
+    return (key, dec), (player, turn, legal_len, best_v, tuple(tags), first_strict_max(scores))
+
+
+def parse_lab_rows(
+    paths: list[Path],
+    expected_pimc: str | None = None,
+    keep_keys: set[tuple[str, int]] | None = None,
+) -> dict[tuple[str, int], tuple[int, int, int, float, tuple[str, ...], int]]:
+    """Parse `lab` rows from `paths`, checking `cfg` budget and rejecting duplicates.
+    When `keep_keys` is provided, only rows whose `(game_key, decision_idx)` is in
+    `keep_keys` are retained (keeping RAM proportional to the relabel size)."""
+    rows: dict[tuple[str, int], tuple[int, int, int, float, tuple[str, ...], int]] = {}
     for path in paths:
+        saw_cfg = False
         with open(path, encoding="utf-8") as f:
             for lineno, line in enumerate(f, 1):
+                if line.startswith("cfg\t"):
+                    saw_cfg = True
+                    if expected_pimc is not None:
+                        tokens = line.rstrip("\n").split("\t")
+                        if expected_pimc not in tokens:
+                            raise ValueError(
+                                f"{path}:{lineno}: cfg row does not match expected `{expected_pimc}`: {tokens}"
+                            )
+                    continue
                 if not line.startswith("lab\t"):
                     continue
                 parts = line.rstrip("\n").split("\t")
                 if len(parts) < 9:
                     raise ValueError(f"{path}:{lineno}: malformed lab row")
-                key = parts[1]
-                dec = int(parts[2])
-                player = int(parts[3])
-                turn = int(parts[4])
-                legal_len = int(parts[5])
-                best_v = max(-1.0, min(1.0, float(parts[7])))
-                tags: list[str] = []
-                scores: list[float] = []
-                for tok in parts[8].split(";"):
-                    if not tok:
-                        continue
-                    tag, sc = tok.split(":", 1)
-                    tags.append(tag)
-                    scores.append(float(sc))
-                if not scores:
-                    raise ValueError(f"{path}:{lineno}: empty candidates")
-                rows[(key, dec)] = (player, turn, legal_len, best_v, tags, first_strict_max(scores))
+                k = (parts[1], int(parts[2]))
+                if keep_keys is not None and k not in keep_keys:
+                    continue
+                if k in rows:
+                    raise ValueError(f"{path}:{lineno}: duplicate lab row for {k}")
+                _, val = _parse_lab_line(path, lineno, parts)
+                rows[k] = val
+        if expected_pimc is not None and not saw_cfg:
+            raise ValueError(f"{path}: missing cfg row (expected `{expected_pimc}`)")
     return rows
 
 
@@ -89,11 +129,10 @@ def clipped_ce(y_true: float, p_pred: float, eps: float) -> float:
 
 
 def compute_budget_reference(
-    rows16: dict[tuple[str, int], tuple[int, int, int, float, list[str], int]],
-    rows32: dict[tuple[str, int], tuple[int, int, int, float, list[str], int]],
+    rows16: dict[tuple[str, int], tuple[int, int, int, float, tuple[str, ...], int]],
+    rows32: dict[tuple[str, int], tuple[int, int, int, float, tuple[str, ...], int]],
     clip: float = DEFAULT_CLIP,
 ) -> dict:
-    # Pair every state present in the 32/320 relabel against its 16/160 twin.
     keys = sorted(rows32.keys())
     if not keys:
         raise ValueError("no lab rows in 32/320 input")
@@ -168,19 +207,24 @@ def cmd_self_test() -> None:
         p = Path(td)
         f16 = p / "s16.tsv"
         f32 = p / "s32.tsv"
-        # Include a fully decided y32=1.0 (v32=1.0) state where unclipped H(y16, y32) would be +inf.
+        # Include an unmatched extra row in s16 (testing streaming filter) and a
+        # decided y32=1.0 state where unclipped H(y16, y32) would be +inf.
         f16.write_text(
+            "cfg\tcorpus\tfield\tbase 20000\treps 0..32\tshard 0/1\tstride 1\tpimc 16/160/10\n"
             "lab\tfield:0:0\t5\t0\t3\t4\t0\t0.6000\t0:0.6000;1:0.2000\n"
-            "lab\tfield:0:0\t9\t1\t4\t3\t1\t0.2000\t0:0.2000;p2:0.1000\n",
+            "lab\tfield:0:0\t9\t1\t4\t3\t1\t0.2000\t0:0.2000;p2:0.1000\n"
+            "lab\tfield:0:9\t1\t0\t1\t2\t0\t0.0000\t0:0.0000;1:-0.1000\n",
             encoding="utf-8",
         )
         f32.write_text(
+            "cfg\tcorpus\tfield\tbase 20000\treps 0..4\tshard 0/1\tstride 1\tpimc 32/320/10\n"
             "lab\tfield:0:0\t5\t0\t3\t4\t0\t1.0000\t0:1.0000;1:0.1000\n"
             "lab\tfield:0:0\t9\t1\t4\t3\t1\t0.0000\t0:-0.1000;p2:0.0000\n",
             encoding="utf-8",
         )
-        r16 = parse_lab_rows([f16])
-        r32 = parse_lab_rows([f32])
+        r32 = parse_lab_rows([f32], expected_pimc=EXPECT_PIMC_32)
+        r16 = parse_lab_rows([f16], expected_pimc=EXPECT_PIMC_16, keep_keys=set(r32.keys()))
+        assert len(r16) == 2, f"streaming filter failed: kept {len(r16)} rows"
         res = compute_budget_reference(r16, r32, clip=1e-4)
         assert res["n_paired"] == 2
         assert res["decided_y32_count"] == 1
@@ -190,19 +234,41 @@ def cmd_self_test() -> None:
         assert math.isfinite(res["paired_clipped_ce"])
         assert res["paired_clipped_excess_ce"] > 0.0
 
+        # Swapped inputs (--a16 and --a32 exchanged) must fail cfg check.
+        try:
+            parse_lab_rows([f16], expected_pimc=EXPECT_PIMC_32)
+            raise AssertionError("expected swapped cfg failure")
+        except ValueError:
+            pass
+
+        # Duplicate (game, decision) key must fail.
+        f_dup = p / "s32_dup.tsv"
+        f_dup.write_text(
+            "cfg\tcorpus\tfield\tbase 20000\treps 0..4\tshard 0/1\tstride 1\tpimc 32/320/10\n"
+            "lab\tfield:0:0\t5\t0\t3\t4\t0\t1.0000\t0:1.0000;1:0.1000\n"
+            "lab\tfield:0:0\t5\t0\t3\t4\t0\t1.0000\t0:1.0000;1:0.1000\n",
+            encoding="utf-8",
+        )
+        try:
+            parse_lab_rows([f_dup], expected_pimc=EXPECT_PIMC_32)
+            raise AssertionError("expected duplicate lab failure")
+        except ValueError:
+            pass
+
         # Mismatched candidate tag must raise.
         f_bad = p / "s32_bad.tsv"
         f_bad.write_text(
+            "cfg\tcorpus\tfield\tbase 20000\treps 0..4\tshard 0/1\tstride 1\tpimc 32/320/10\n"
             "lab\tfield:0:0\t5\t0\t3\t4\t0\t1.0000\t0:1.0000;p3:0.1000\n",
             encoding="utf-8",
         )
         try:
-            compute_budget_reference(r16, parse_lab_rows([f_bad]))
+            compute_budget_reference(r16, parse_lab_rows([f_bad], expected_pimc=EXPECT_PIMC_32))
             raise AssertionError("expected tag mismatch failure")
         except ValueError:
             pass
 
-    print("self-test: OK (exact Brier upper bound, finite clipped CE on decided y32=1, tag guard passes)")
+    print("self-test: OK (exact Brier upper bound, finite clipped CE, streaming filter, cfg/dup/tag guards pass)")
 
 
 def main() -> None:
@@ -219,8 +285,9 @@ def main() -> None:
     if not args.a16 or not args.a32:
         ap.error("--a16 and --a32 are required unless --self-test is passed")
 
-    r16 = parse_lab_rows(expand_paths(args.a16))
-    r32 = parse_lab_rows(expand_paths(args.a32))
+    # Parse 32/320 first so --a16 streaming retains only paired keys.
+    r32 = parse_lab_rows(expand_paths(args.a32), expected_pimc=EXPECT_PIMC_32)
+    r16 = parse_lab_rows(expand_paths(args.a16), expected_pimc=EXPECT_PIMC_16, keep_keys=set(r32.keys()))
     res = compute_budget_reference(r16, r32, clip=args.clip)
     print(json.dumps(res, indent=2))
 

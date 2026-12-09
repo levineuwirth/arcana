@@ -485,20 +485,39 @@ def cmd_smoke() -> None:
         assert (p / "mlp.awgt").stat().st_size == 24 + 4 * (2 * DIM + 128 * DIM + 256 + 1)
         assert (p / "lin.awgt").stat().st_size == 24 + 4 * (3 * DIM + 1)
 
-        # Exercise label-free feature-stats without any y.f32 file present.
-        fs_dir = p / "fs"
-        fs_dir.mkdir()
-        x_tr.astype("<f4").tofile(fs_dir / "X.f32")
-        np.zeros(len(x_tr), dtype="<u4").tofile(fs_dir / "game_idx.u32")
-        (fs_dir / "games.tsv").write_text(
+        # Exercise label-free feature-stats without any y.f32 file present,
+        # including capsule pooling (Finding 5 regression: column 10 is constant
+        # 0 in field, varies in capsule -> pooled std > 0.05 so NOT floored;
+        # column 11 is constant 0 in both -> IS floored).
+        fs_field = p / "fs_field"
+        fs_cap = p / "fs_cap"
+        fs_field.mkdir()
+        fs_cap.mkdir()
+        x_f = x_tr.copy()
+        x_f[:, 10] = 0.0
+        x_f[:, 11] = 0.0
+        x_f.astype("<f4").tofile(fs_field / "X.f32")
+        np.zeros(len(x_f), dtype="<u4").tofile(fs_field / "game_idx.u32")
+        (fs_field / "games.tsv").write_text(
             f"game_idx\tkey\tset\tpair_or_deck\trep\tseat0\tseat1\tending\twinner\tn_rows\n"
-            f"0\tfield:0:0\tfield\t0\t0\t0\t1\twin\t0\t{len(x_tr)}\n",
+            f"0\tfield:0:0\tfield\t0\t0\t0\t1\twin\t0\t{len(x_f)}\n",
             encoding="utf-8",
         )
-        fs = compute_feature_stats(fs_dir, max_rep=29, subset_sizes=[1])
-        assert fs["subsets"][0]["n_constant"] == 1
-        assert fs["subsets"][0]["n_below_floor"] == 1
-        assert fs["subsets"][0]["below_floor_cols"][0]["col"] == 10
+        x_c = rng.normal(0.0, 1.0, size=(600, DIM)).astype(np.float32)
+        x_c[:, 10] = rng.uniform(-1.0, 1.0, size=(600,)).astype(np.float32)
+        x_c[:, 11] = 0.0
+        x_c.astype("<f4").tofile(fs_cap / "X.f32")
+        np.zeros(len(x_c), dtype="<u4").tofile(fs_cap / "game_idx.u32")
+        (fs_cap / "games.tsv").write_text(
+            f"game_idx\tkey\tset\tpair_or_deck\trep\tseat0\tseat1\tending\twinner\tn_rows\n"
+            f"0\tcapsule:0:0\tcapsule\t0\t0\t0\t0\twin\t0\t{len(x_c)}\n",
+            encoding="utf-8",
+        )
+        fs_field_only = compute_feature_stats(fs_field, capsule_dir=None, field_max_rep=29, subset_sizes=[1])
+        assert {c["col"] for c in fs_field_only["subsets"][0]["below_floor_cols"]} == {10, 11}
+        fs_pooled = compute_feature_stats(fs_field, capsule_dir=fs_cap, field_max_rep=29, capsule_max_rep=937, subset_sizes=[1])
+        assert {c["col"] for c in fs_pooled["subsets"][0]["below_floor_cols"]} == {11}
+        assert fs_pooled["subsets"][0]["n_rows"] == len(x_f) + len(x_c)
     print(json.dumps({"smoke": "OK", "linear": lin_met, "mlp": mlp_met}, indent=2))
 
 
@@ -607,17 +626,10 @@ def cmd_label_optimism(field_dir: Path, max_rep: int) -> None:
     }, indent=2))
 
 
-def compute_feature_stats(
-    field_dir: Path,
-    max_rep: int = FIELD_ACTIVE_MAX_REP,
-    subset_sizes: list[int] | None = None,
-    std_floor: float = STD_FLOOR,
-) -> dict:
-    """Label-free feature variance audit: opens ONLY games.tsv, game_idx.u32,
-    and X.f32 (never y.f32). Reports columns with std < std_floor at each
-    requested active-pool prefix size."""
+def _open_feature_memmaps(directory: Path) -> tuple[list[dict], np.memmap, np.memmap]:
+    """Open ONLY games.tsv, X.f32, and game_idx.u32 (never y.f32)."""
     games: list[dict] = []
-    with open(field_dir / "games.tsv", encoding="utf-8") as f:
+    with open(directory / "games.tsv", encoding="utf-8") as f:
         for row in csv.DictReader(f, delimiter="\t"):
             games.append({
                 "game_idx": int(row["game_idx"]),
@@ -625,27 +637,95 @@ def compute_feature_stats(
                 "n_rows": int(row["n_rows"]),
             })
     n_rows = sum(g["n_rows"] for g in games)
-    x_mm = np.memmap(field_dir / "X.f32", dtype="<f4", mode="r", shape=(n_rows, DIM))
-    g_mm = np.memmap(field_dir / "game_idx.u32", dtype="<u4", mode="r", shape=(n_rows,))
+    x_mm = np.memmap(directory / "X.f32", dtype="<f4", mode="r", shape=(n_rows, DIM))
+    g_mm = np.memmap(directory / "game_idx.u32", dtype="<u4", mode="r", shape=(n_rows,))
+    return games, x_mm, g_mm
 
-    active = np.array([g["game_idx"] for g in games if g["rep"] <= max_rep], dtype=np.uint32)
+
+def _stream_column_stats(
+    sources: list[tuple[np.memmap, np.memmap, np.ndarray]],
+    chunk_rows: int = 262_144,
+) -> tuple[int, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Streaming parallel-batch (Chan's algorithm) column min/max/mean/std in float64.
+    Never materializes the full dataset in memory."""
+    count = 0
+    mean = np.zeros(DIM, dtype=np.float64)
+    m2 = np.zeros(DIM, dtype=np.float64)
+    mins = np.full(DIM, np.inf, dtype=np.float64)
+    maxs = np.full(DIM, -np.inf, dtype=np.float64)
+
+    for x_mm, g_mm, game_ids in sources:
+        if len(game_ids) == 0:
+            continue
+        id_set = np.sort(game_ids)
+        total = len(g_mm)
+        for start in range(0, total, chunk_rows):
+            end = min(total, start + chunk_rows)
+            g_chunk = g_mm[start:end]
+            idx = np.searchsorted(id_set, g_chunk)
+            mask = (idx < len(id_set)) & (id_set[np.minimum(idx, len(id_set) - 1)] == g_chunk)
+            if not np.any(mask):
+                continue
+            xb = np.asarray(x_mm[start:end][mask], dtype=np.float64)
+            nb = len(xb)
+            b_mean = xb.mean(axis=0)
+            b_m2 = ((xb - b_mean) ** 2).sum(axis=0)
+            mins = np.minimum(mins, xb.min(axis=0))
+            maxs = np.maximum(maxs, xb.max(axis=0))
+            if count == 0:
+                count = nb
+                mean = b_mean
+                m2 = b_m2
+            else:
+                delta = b_mean - mean
+                new_count = count + nb
+                mean = mean + delta * (nb / new_count)
+                m2 = m2 + b_m2 + (delta ** 2) * (count * nb / new_count)
+                count = new_count
+
+    stds = np.sqrt(m2 / max(1, count))
+    return count, mins, maxs, mean, stds
+
+
+def compute_feature_stats(
+    field_dir: Path,
+    capsule_dir: Path | None = None,
+    field_max_rep: int = FIELD_ACTIVE_MAX_REP,
+    capsule_max_rep: int = CAPSULE_ACTIVE_MAX_REP,
+    subset_sizes: list[int] | None = None,
+    std_floor: float = STD_FLOOR,
+) -> dict:
+    """Label-free feature variance audit matching `select_train_and_val` +
+    `fit_standardizer` (pooling active field + proportional active capsule games):
+    opens ONLY games.tsv, game_idx.u32, and X.f32 (never y.f32), and streams in
+    chunks to avoid copying the full dataset into float64 RAM."""
     rng = np.random.default_rng(SUBSET_ORDER_SEED)
-    order = rng.permutation(active)
+    f_games, f_x, f_g = _open_feature_memmaps(field_dir)
+    f_active = np.array([g["game_idx"] for g in f_games if g["rep"] <= field_max_rep], dtype=np.uint32)
+    f_order = rng.permutation(f_active)
+
+    c_x = c_g = c_order = None
+    c_active_len = 0
+    if capsule_dir is not None:
+        c_games, c_x, c_g = _open_feature_memmaps(capsule_dir)
+        c_active = np.array([g["game_idx"] for g in c_games if g["rep"] <= capsule_max_rep], dtype=np.uint32)
+        c_active_len = len(c_active)
+        c_order = rng.permutation(c_active)
 
     if subset_sizes is None:
-        subset_sizes = sorted({min(500, len(active)), len(active)})
+        subset_sizes = sorted({min(500, len(f_active)), len(f_active)})
 
     reports = []
     for k in subset_sizes:
-        if k > len(active):
+        if k > len(f_active):
             continue
-        ids = order[:k]
-        mask = np.isin(g_mm, ids)
-        xs = np.array(x_mm[mask], dtype=np.float64)
-        means = xs.mean(axis=0)
-        stds = xs.std(axis=0)
-        mins = xs.min(axis=0)
-        maxs = xs.max(axis=0)
+        sources: list[tuple[np.memmap, np.memmap, np.ndarray]] = [(f_x, f_g, f_order[:k])]
+        n_cap = 0
+        if c_order is not None and c_x is not None and c_g is not None:
+            n_cap = min(c_active_len, round(k * c_active_len / max(1, len(f_active))))
+            sources.append((c_x, c_g, c_order[:n_cap]))
+
+        n_rows, mins, maxs, means, stds = _stream_column_stats(sources)
         below = [
             {
                 "col": int(j),
@@ -658,15 +738,18 @@ def compute_feature_stats(
             if stds[j] < std_floor
         ]
         reports.append({
-            "n_games": int(k),
-            "n_rows": int(len(xs)),
+            "n_field_games": int(k),
+            "n_capsule_games": int(n_cap),
+            "n_rows": int(n_rows),
             "n_constant": int(np.sum(stds == 0.0)),
             "n_below_floor": len(below),
             "below_floor_cols": below,
         })
     return {
         "field_dir": str(field_dir),
-        "active_max_rep": max_rep,
+        "capsule_dir": str(capsule_dir) if capsule_dir is not None else None,
+        "field_active_max_rep": field_max_rep,
+        "capsule_active_max_rep": capsule_max_rep,
         "std_floor": std_floor,
         "subsets": reports,
     }
@@ -689,7 +772,9 @@ def main() -> None:
 
     fs = sub.add_parser("feature-stats")
     fs.add_argument("--field-dir", type=Path, required=True)
-    fs.add_argument("--max-rep", type=int, default=FIELD_ACTIVE_MAX_REP)
+    fs.add_argument("--capsule-dir", type=Path, default=None)
+    fs.add_argument("--field-max-rep", type=int, default=FIELD_ACTIVE_MAX_REP)
+    fs.add_argument("--capsule-max-rep", type=int, default=CAPSULE_ACTIVE_MAX_REP)
     fs.add_argument("--sizes", type=int, nargs="*", default=None)
 
     tr = sub.add_parser("train")
@@ -721,7 +806,16 @@ def main() -> None:
     elif args.cmd == "label-optimism":
         cmd_label_optimism(args.field_dir, args.max_rep)
     elif args.cmd == "feature-stats":
-        print(json.dumps(compute_feature_stats(args.field_dir, args.max_rep, args.sizes), indent=2))
+        print(json.dumps(
+            compute_feature_stats(
+                args.field_dir,
+                capsule_dir=args.capsule_dir,
+                field_max_rep=args.field_max_rep,
+                capsule_max_rep=args.capsule_max_rep,
+                subset_sizes=args.sizes,
+            ),
+            indent=2,
+        ))
     else:
         cmd_train(args)
 
