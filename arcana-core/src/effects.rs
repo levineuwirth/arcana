@@ -2188,14 +2188,12 @@ impl Effect {
                 state.emit(GameEvent::Transformed { object_id: *target });
             }
             Effect::Tap { target } => {
-                let Some(obj) = state.objects.get_mut(*target) else { return; };
-                if obj.tap() {
+                if state.objects.tap(*target) {
                     state.emit(GameEvent::Tapped { object_id: *target });
                 }
             }
             Effect::Untap { target } => {
-                let Some(obj) = state.objects.get_mut(*target) else { return; };
-                if obj.untap() {
+                if state.objects.untap(*target) {
                     state.emit(GameEvent::Untapped { object_id: *target });
                 }
             }
@@ -3698,9 +3696,7 @@ fn discard_cards(
 /// attacking (these riders fire on attack triggers), falling back to
 /// the lowest-id opponent.
 pub(crate) fn enter_tapped_attacking(state: &mut GameState, id: ObjectId, controller: PlayerId) {
-    if let Some(obj) = state.objects.get_mut(id) {
-        obj.status.tapped = true;
-    }
+    state.objects.tap(id);
     let defending_player = state.combat.as_ref().and_then(|c| {
         c.attackers.iter()
             .filter(|a| state.objects.get(a.object_id)

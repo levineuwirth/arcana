@@ -54,10 +54,39 @@ pub const ILLEGAL_TARGET_PLAYER: crate::types::PlayerId = crate::types::PlayerId
 /// write through the arena's own mutators; [`ObjectArena::get_mut`] must not
 /// change an object's zone or id. Iteration over the objects is unchanged
 /// (the map's order), so nothing that walks the arena sees a new order.
-#[derive(Clone, Default)]
+///
+/// Every mutating method counts the arena's version up before it writes,
+/// except [`Self::tap`] and [`Self::untap`], which count only the tap
+/// version, and only when the object's tapped status changes. An arena
+/// made, cloned or deserialized takes a lineage no other arena has
+/// ([`crate::char_cache::tick`]), so equal lineage and version mean equal
+/// contents (the characteristics cache's key, [`crate::char_cache`]).
 pub struct ObjectArena {
     objects: HashMap<ObjectId, GameObject>,
     zones: HashMap<Zone, Vec<ObjectId>>,
+    lineage: u64,
+    version: u64,
+    tap_version: u64,
+}
+
+impl Default for ObjectArena {
+    fn default() -> Self {
+        ObjectArena {
+            objects: HashMap::default(), zones: HashMap::default(),
+            lineage: crate::char_cache::tick(), version: 0, tap_version: 0,
+        }
+    }
+}
+
+/// A clone takes a lineage of its own: its writes count from the same
+/// version as the original's.
+impl Clone for ObjectArena {
+    fn clone(&self) -> Self {
+        ObjectArena {
+            objects: self.objects.clone(), zones: self.zones.clone(),
+            lineage: crate::char_cache::tick(), version: self.version, tap_version: self.tap_version,
+        }
+    }
 }
 
 /// The objects alone: the index is derived from them, and its map holds an
@@ -84,7 +113,7 @@ impl<'de> Deserialize<'de> for ObjectArena {
         #[serde(rename = "ObjectArena")]
         struct Repr { objects: HashMap<ObjectId, GameObject> }
         let Repr { objects } = Repr::deserialize(de)?;
-        let mut arena = ObjectArena { objects, zones: HashMap::default() };
+        let mut arena = ObjectArena { objects, ..ObjectArena::default() };
         arena.rebuild_zone_index();
         Ok(arena)
     }
@@ -117,13 +146,38 @@ impl ObjectArena {
     /// [`Self::insert`], which keep the zone index. Debug builds check the
     /// index against the objects on every read of it.
     pub fn get_mut(&mut self, id: ObjectId) -> Option<&mut GameObject> {
+        self.version += 1;
         self.objects.get_mut(&id)
     }
+
+    /// Tap `id` if it is untapped; `true` if it changed. Stamps only the
+    /// tap version: use this, not [`Self::get_mut`], for a tap alone.
+    pub fn tap(&mut self, id: ObjectId) -> bool {
+        let changed = self.objects.get_mut(&id).is_some_and(|o| o.tap());
+        if changed { self.tap_version += 1; }
+        changed
+    }
+
+    /// Untap `id` if it is tapped; `true` if it changed. Stamps only the
+    /// tap version.
+    pub fn untap(&mut self, id: ObjectId) -> bool {
+        let changed = self.objects.get_mut(&id).is_some_and(|o| o.untap());
+        if changed { self.tap_version += 1; }
+        changed
+    }
+
+    /// The arena's lineage and the version every write but a tap or untap
+    /// counts up.
+    pub fn version(&self) -> (u64, u64) { (self.lineage, self.version) }
+
+    /// The version [`Self::tap`] and [`Self::untap`] move.
+    pub fn tap_version(&self) -> u64 { self.tap_version }
 
     /// Move an object to `zone` in place, keeping its id and every other
     /// field (no CR 400.7 reset: that is
     /// [`crate::state::GameState::move_object_to_zone`]'s job).
     pub fn set_zone(&mut self, id: ObjectId, zone: Zone) {
+        self.version += 1;
         let obj = self.objects.get_mut(&id).unwrap_or_else(|| panic!("ObjectArena::set_zone: no object {id}"));
         if obj.zone != zone {
             unfile_id(&mut self.zones, obj.zone, obj.id);
@@ -135,6 +189,7 @@ impl ObjectArena {
     /// Insert an object. Returns its id for convenience; panics if an object
     /// with the same id already exists (a bug — ids should be monotonic).
     pub fn insert(&mut self, obj: GameObject) -> ObjectId {
+        self.version += 1;
         let id = obj.id;
         let zone = obj.zone;
         if self.objects.insert(id, obj).is_some() {
@@ -145,6 +200,7 @@ impl ObjectArena {
     }
 
     pub fn remove(&mut self, id: ObjectId) -> Option<GameObject> {
+        self.version += 1;
         let obj = self.objects.remove(&id)?;
         unfile_id(&mut self.zones, obj.zone, obj.id);
         Some(obj)
@@ -158,6 +214,7 @@ impl ObjectArena {
     /// object's id (the map is keyed by it): re-id through [`Self::remove`]
     /// and [`Self::insert`].
     pub fn for_each_mut(&mut self, mut f: impl FnMut(&mut GameObject)) {
+        self.version += 1;
         for obj in self.objects.values_mut() {
             let (zone, id) = (obj.zone, obj.id);
             f(obj);

@@ -776,10 +776,8 @@ impl GameState {
 
         // Apply taps.
         for id in tap_ids {
-            if let Some(obj) = self.objects.get_mut(id) {
-                if obj.tap() {
-                    self.emit(GameEvent::Tapped { object_id: id });
-                }
+            if self.objects.tap(id) {
+                self.emit(GameEvent::Tapped { object_id: id });
             }
         }
 

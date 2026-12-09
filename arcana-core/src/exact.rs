@@ -72,7 +72,7 @@ pub fn count(f: impl FnOnce(&mut Counts)) {
 struct Frame {
     owner: usize,
     depth: u32,
-    map: HashMap<ObjectId, Characteristics>,
+    map: HashMap<ObjectId, std::sync::Arc<Characteristics>>,
     running: Vec<ObjectId>,
 }
 
@@ -154,7 +154,7 @@ impl Drop for MemoScope<'_> {
 }
 
 /// The memo's entry for `id` on `state`, if a scope serves `state`.
-pub(crate) fn memo_get(state: &GameState, id: ObjectId) -> Option<Characteristics> {
+pub(crate) fn memo_get(state: &GameState, id: ObjectId) -> Option<std::sync::Arc<Characteristics>> {
     MEMO.with(|m| {
         let mut m = m.borrow_mut();
         m.frame(state)?.map.get(&id).cloned()
@@ -174,7 +174,7 @@ pub(crate) fn memo_begin(state: &GameState, id: ObjectId) -> bool {
 
 /// Close what [`memo_begin`] noted, and store `chars` unless `id` is still
 /// running further out (a recursive query).
-pub(crate) fn memo_end(state: &GameState, id: ObjectId, chars: Option<&Characteristics>) {
+pub(crate) fn memo_end(state: &GameState, id: ObjectId, chars: Option<&std::sync::Arc<Characteristics>>) {
     MEMO.with(|m| {
         let mut m = m.borrow_mut();
         let Some(f) = m.frame(state) else { return };
