@@ -2808,6 +2808,38 @@ mod tests {
     const PLAYS_FIXTURE: (u32, GameResult, u64, u64) =
         (1006, GameResult::Win(1), 0x9248_41f1_03cd_2b9e, 0x3c61_904d_3b60_7a13);
 
+    /// The fixture game's two decks, by name, in deck order: what
+    /// `arcana_cards::sample_deck` drew at seeds 4 and 9 on the catalog the
+    /// game was recorded on, last changed 2026-06-30. `sample_deck` draws by card
+    /// id, and a card landed since moves every later id (A3's Urborg did),
+    /// so the decks are pinned by name and a new card leaves the game as it
+    /// was.
+    const FIXTURE_DECK_A: [&str; 40] = [
+        "Island", "Mountain", "Forest", "Swamp", "Forest", "Swamp", "Plains",
+        "Mountain", "Forest", "Mountain", "Island", "Plains", "Swamp", "Forest",
+        "Swamp", "Forest", "Swamp", "Island", "Gobland", "Manglehorn",
+        "Unstable Obelisk", "Searing Barb", "Spoils of the Hunt",
+        "Riptide Survivor", "Trickster Mage", "Planar Void", "Shadow Guildmage",
+        "Bladecoil Serpent", "Geode Rager", "Weaselback Redcap", "Dream Cache",
+        "Betrayal", "Bothersome Quasit", "Cognivore", "Builder's Blessing",
+        "Ancient Craving", "Kozilek's Translator", "Bog Witch",
+        "Graverobber Spider", "Nettle Drone",
+    ];
+
+    /// [`FIXTURE_DECK_A`]'s opponent.
+    const FIXTURE_DECK_B: [&str; 40] = [
+        "Mountain", "Island", "Forest", "Swamp", "Swamp", "Forest", "Forest",
+        "Mountain", "Island", "Plains", "Plains", "Plains", "Forest", "Forest",
+        "Forest", "Island", "Island", "Plains", "Deadly Recluse",
+        "Taste for Mayhem", "Juniper Order Rootweaver", "Arcbound Slasher",
+        "Night Clubber", "Standing Troops", "Tranquil Domain",
+        "Satsuki, the Living Lore", "Mana Skimmer", "Archaeomender",
+        "Audience with Trostani", "Adriana, Captain of the Guard", "Grim Backwoods",
+        "Star of Extinction", "Fecund Greenshell", "Narset, Parter of Veils",
+        "Tenured Inkcaster", "Kaervek's Hex", "Civic Wayfinder",
+        "Tolarian Emissary", "Liberate", "Jet Collector",
+    ];
+
     /// The fixture game with `top` as the pool both seats search: decisions,
     /// result, the portable fingerprint, the scores' fingerprint, and the
     /// actions in order. A decision that carries out a kept play is not
@@ -2817,7 +2849,10 @@ mod tests {
         fn eat(h: &mut u64, b: &[u8]) { for &x in b { *h ^= x as u64; *h = h.wrapping_mul(0x0100_0000_01b3); } }
         const FNV: u64 = 0xcbf2_9ce4_8422_2325;
         let reg = arcana_cards::build_catalog();
-        let decks = vec![arcana_cards::sample_deck(&reg, 4), arcana_cards::sample_deck(&reg, 9)];
+        let deck = |names: &[&str]| names.iter()
+            .map(|n| reg.card_id_by_name(n).unwrap_or_else(|| panic!("{n} is registered")))
+            .collect::<Vec<_>>();
+        let decks = vec![deck(&FIXTURE_DECK_A), deck(&FIXTURE_DECK_B)];
         let pair = || {
             let mut pair = [ValueMcPolicy::with_budget(Box::new(MaterialValue), 11, 6, 25, 10),
                             ValueMcPolicy::with_budget(Box::new(MaterialValue), 12, 6, 25, 10)];

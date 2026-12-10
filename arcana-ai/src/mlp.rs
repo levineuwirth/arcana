@@ -760,7 +760,7 @@ mod tests {
     #[test]
     #[ignore]
     fn a23_step3_dummy_mlp_pilot() {
-        use crate::deck_corpus::{decks_from_dir, field_manifest_mismatch, playable_decks};
+        use crate::deck_corpus::{decks_from_dir, field_decks, playable_decks};
         use crate::deckeval_runner::{gauntlet_pairs, play_block_with};
         use crate::information_set::DeckList;
         use crate::search::{MaterialValue, ValueMcPolicy};
@@ -788,13 +788,11 @@ mod tests {
         let dir = std::env::var("KAGGLE_DECKS").expect("set KAGGLE_DECKS");
         let loaded = decks_from_dir(&std::path::Path::new(&dir).join("PI"), "PI", &reg)
             .expect("read KAGGLE_DECKS/PI");
-        let decks = playable_decks(&loaded, 60, 60);
         let manifest_path = std::env::var("CORPUS_MANIFEST")
             .unwrap_or_else(|_| "docs/a2-field/manifest-PI.csv".into());
         let manifest = std::fs::read_to_string(&manifest_path).expect("read CORPUS_MANIFEST");
-        if let Some(why) = field_manifest_mismatch(&decks, &manifest) {
-            panic!("deck directory does not match manifest: {why}");
-        }
+        let decks = field_decks(playable_decks(&loaded, 60, 60), &manifest)
+            .unwrap_or_else(|why| panic!("the manifest's field cannot be played: {why}"));
 
         let mlp = ProjectedMlpValue::random_dummy(hidden, Activation::Relu, 20261208);
 
@@ -976,7 +974,7 @@ mod tests {
     #[test]
     #[ignore]
     fn a23_step3_h2h_shard() {
-        use crate::deck_corpus::{decks_from_dir, field_manifest_mismatch, playable_decks};
+        use crate::deck_corpus::{decks_from_dir, field_decks, playable_decks};
         use crate::deckeval_runner::{gauntlet_pairs, play_block_with};
         use crate::information_set::DeckList;
         use crate::search::{MaterialValue, ValueMcPolicy};
@@ -1002,12 +1000,10 @@ mod tests {
         let dir = std::env::var("KAGGLE_DECKS").expect("set KAGGLE_DECKS");
         let loaded = decks_from_dir(&std::path::Path::new(&dir).join("PI"), "PI", &reg)
             .expect("read KAGGLE_DECKS/PI");
-        let decks = playable_decks(&loaded, 60, 60);
         let manifest_path = std::env::var("CORPUS_MANIFEST").expect("set CORPUS_MANIFEST");
         let manifest = std::fs::read_to_string(&manifest_path).expect("read CORPUS_MANIFEST");
-        if let Some(why) = field_manifest_mismatch(&decks, &manifest) {
-            panic!("deck directory does not match manifest: {why}");
-        }
+        let decks = field_decks(playable_decks(&loaded, 60, 60), &manifest)
+            .unwrap_or_else(|why| panic!("the manifest's field cannot be played: {why}"));
 
         let mlp = ProjectedMlpValue::from_file(&model_path).expect("load A23_MODEL");
         let act_name = match mlp.params().activation {

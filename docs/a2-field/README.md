@@ -17,6 +17,17 @@ the SHA-256 of its converted decklist.
 - The listing came from `corpus_gauntlet_shard` with `CORPUS_DUELS=0`, which
   prints the playable decks and plays no game.
 
+## How runs use it
+
+With `CORPUS_MANIFEST` set, a field run plays the manifest's decks, picked
+from the playable ones by name in the manifest's order
+(`deck_corpus::field_decks`), so a deck's index is its manifest index. A deck
+that later cards make playable is not part of the field: A3's Urborg, Tomb of
+Yawgmoth made 130 of the 800 Pioneer decks playable, and the field is still
+these 64. A run refuses to start, before any game, when a listed deck is not
+playable. Until 2026-12-10 the runs instead required the playable decks to
+equal the manifest exactly.
+
 ## Against July's field
 
 July's headline gauntlet, `docs/gauntlet-results/pi_gauntlet_62.csv`, played
