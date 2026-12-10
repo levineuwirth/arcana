@@ -33,3 +33,4 @@ pub mod dust_elemental;
 pub mod fungal_behemoth;
 pub mod roiling_horror;
 pub mod detritivore;
+pub mod urborg_tomb_of_yawgmoth;
