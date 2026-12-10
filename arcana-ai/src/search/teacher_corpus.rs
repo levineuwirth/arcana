@@ -41,7 +41,7 @@
 //! with `--ignored --exact search::teacher_corpus::teacher_corpus --nocapture`.
 
 use super::*;
-use crate::deck_corpus::{decks_from_dir, field_manifest_mismatch, playable_decks};
+use crate::deck_corpus::{decks_from_dir, field_decks, playable_decks};
 use crate::deckeval_runner::gauntlet_pairs;
 use std::io::BufRead;
 use std::time::Instant;
@@ -94,13 +94,11 @@ fn load_decks(set: &str, reg: &CardRegistry) -> Vec<Vec<CardId>> {
         "field" => {
             let dir = std::env::var("KAGGLE_DECKS").expect("set KAGGLE_DECKS");
             let loaded = decks_from_dir(&std::path::Path::new(&dir).join("PI"), "PI", reg).expect("read KAGGLE_DECKS");
-            let decks = playable_decks(&loaded, 60, 60);
             let manifest = std::fs::read_to_string(std::env::var("CORPUS_MANIFEST").expect("set CORPUS_MANIFEST"))
                 .expect("read CORPUS_MANIFEST");
-            if let Some(why) = field_manifest_mismatch(&decks, &manifest) {
-                panic!("the decks are not the manifest's field: {why}");
-            }
-            decks.into_iter().map(|d| d.cards).collect()
+            field_decks(playable_decks(&loaded, 60, 60), &manifest)
+                .unwrap_or_else(|why| panic!("the manifest's field cannot be played: {why}"))
+                .into_iter().map(|d| d.cards).collect()
         }
         "capsule" => {
             let dir = std::env::var("CAPSULE_DIR").expect("set CAPSULE_DIR");
