@@ -128,6 +128,59 @@ const PERSPECTIVE_FEATURES: usize = 3;
 pub const BASIC_E2_DIM_TWO_PLAYERS: usize =
     2 * PER_PLAYER_FEATURES + GAME_LEVEL_FEATURES + PERSPECTIVE_FEATURES;
 
+/// How [`BasicE2Encoder`] aggregates creature power and toughness.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum CreaturePtMode {
+    /// Static printed base `o.characteristics.power` / `.toughness` (A2.3 baseline).
+    Printed,
+    /// Layer-computed `state.computed_power(o.id)` / `state.computed_toughness(o.id)`,
+    /// clamped `>= 0` per creature (matching `MaterialValue`; includes `+1/+1`
+    /// counters, lords, anthems, auras, equipment, and pump effects; A2.4).
+    Computed,
+}
+
+impl CreaturePtMode {
+    pub(crate) fn to_code(self) -> u32 {
+        match self {
+            CreaturePtMode::Printed => 1,
+            CreaturePtMode::Computed => 2,
+        }
+    }
+
+    pub(crate) fn from_code(code: u32) -> Result<Self, String> {
+        match code {
+            1 => Ok(CreaturePtMode::Printed),
+            2 => Ok(CreaturePtMode::Computed),
+            other => Err(format!("unknown AWGT encoder code {other}")),
+        }
+    }
+
+    /// Short CLI/config tag (`"printed_pt"` or `"computed_pt"`).
+    pub fn short_tag(self) -> &'static str {
+        match self {
+            CreaturePtMode::Printed => "printed_pt",
+            CreaturePtMode::Computed => "computed_pt",
+        }
+    }
+
+    /// Full provenance tag stored in `meta.json`.
+    pub fn meta_tag(self) -> &'static str {
+        match self {
+            CreaturePtMode::Printed => "basic_e2_printed_pt",
+            CreaturePtMode::Computed => "basic_e2_computed_pt",
+        }
+    }
+
+    /// Parse `"printed_pt"` / `"basic_e2_printed_pt"` or `"computed_pt"` / `"basic_e2_computed_pt"`.
+    pub fn from_tag(s: &str) -> Result<Self, String> {
+        match s {
+            "printed_pt" | "basic_e2_printed_pt" => Ok(CreaturePtMode::Printed),
+            "computed_pt" | "basic_e2_computed_pt" => Ok(CreaturePtMode::Computed),
+            other => Err(format!("unknown encoder tag {other:?} (expected printed_pt or computed_pt)")),
+        }
+    }
+}
+
 /// E2 (feature-based) encoder, v0. Identity-free — reads only
 /// structural aggregates every [`GameState`] exposes (counts, an
 /// 8-bucket CMC histogram, per-keyword presence), never a specific
@@ -142,18 +195,33 @@ pub const BASIC_E2_DIM_TWO_PLAYERS: usize =
 #[derive(Debug, Clone)]
 pub struct BasicE2Encoder {
     num_players: u8,
+    pt_mode: CreaturePtMode,
 }
 
 impl BasicE2Encoder {
     pub fn new(num_players: u8) -> Self {
-        assert!(num_players >= 1, "at least one player required");
-        Self { num_players }
+        Self::with_pt_mode(num_players, CreaturePtMode::Printed)
     }
 
-    /// Convenience for the default 2-player setup. Dim equals
-    /// [`BASIC_E2_DIM_TWO_PLAYERS`].
+    pub fn with_pt_mode(num_players: u8, pt_mode: CreaturePtMode) -> Self {
+        assert!(num_players >= 1, "at least one player required");
+        Self { num_players, pt_mode }
+    }
+
+    /// Convenience for the default 2-player setup (printed P/T, A2.3 baseline).
+    /// Dim equals [`BASIC_E2_DIM_TWO_PLAYERS`].
     pub fn for_two_players() -> Self {
         Self::new(2)
+    }
+
+    /// Convenience for the 2-player setup with layer-computed creature P/T (A2.4).
+    /// Same 123-float layout (`BASIC_E2_DIM_TWO_PLAYERS`).
+    pub fn for_two_players_computed_pt() -> Self {
+        Self::with_pt_mode(2, CreaturePtMode::Computed)
+    }
+
+    pub fn pt_mode(&self) -> CreaturePtMode {
+        self.pt_mode
     }
 }
 
@@ -192,6 +260,7 @@ impl Encoder for BasicE2Encoder {
             encode_player_block(
                 state,
                 player_id,
+                self.pt_mode,
                 &mut buf[cursor..cursor + PER_PLAYER_FEATURES],
             );
             cursor += PER_PLAYER_FEATURES;
@@ -327,7 +396,12 @@ impl Encoder for IdentityEncoder {
 // Player block (PER_PLAYER_FEATURES floats)
 // =============================================================================
 
-fn encode_player_block(state: &GameState, player: PlayerId, buf: &mut [f32]) {
+fn encode_player_block(
+    state: &GameState,
+    player: PlayerId,
+    pt_mode: CreaturePtMode,
+    buf: &mut [f32],
+) {
     debug_assert_eq!(buf.len(), PER_PLAYER_FEATURES);
     let p = state.player(player);
     let mut i = 0;
@@ -432,11 +506,23 @@ fn encode_player_block(state: &GameState, player: PlayerId, buf: &mut [f32]) {
     let mut total_toughness: i32 = 0;
     let mut total_damage: u32 = 0;
     for o in bf.iter().filter(|o| o.is_creature()) {
-        if let Some(PtValue::Fixed(v)) = o.characteristics.power {
-            total_power += v;
-        }
-        if let Some(PtValue::Fixed(v)) = o.characteristics.toughness {
-            total_toughness += v;
+        match pt_mode {
+            CreaturePtMode::Printed => {
+                if let Some(PtValue::Fixed(v)) = o.characteristics.power {
+                    total_power += v;
+                }
+                if let Some(PtValue::Fixed(v)) = o.characteristics.toughness {
+                    total_toughness += v;
+                }
+            }
+            CreaturePtMode::Computed => {
+                if let Some(v) = state.computed_power(o.id) {
+                    total_power += v.max(0);
+                }
+                if let Some(v) = state.computed_toughness(o.id) {
+                    total_toughness += v.max(0);
+                }
+            }
         }
         total_damage += o.damage_marked;
     }
@@ -909,6 +995,7 @@ mod tests {
 
     fn encoders(deck: &[CardId], reg: &CardRegistry) -> Vec<Box<dyn Encoder>> {
         vec![Box::new(BasicE2Encoder::for_two_players()),
+             Box::new(BasicE2Encoder::for_two_players_computed_pt()),
              Box::new(IdentityEncoder::from_card_ids(2, deck, reg))]
     }
 
@@ -995,6 +1082,67 @@ mod tests {
         swap_identity(&mut t, land, spell);
         for e in encoders(&deck, &reg) {
             assert_ne!(e.encode(&project(&s, 0).state, Some(0)), e.encode(&project(&t, 0).state, Some(0)));
+        }
+    }
+
+    /// A2.4 regression: `CreaturePtMode::Computed` reads layer-computed power
+    /// and toughness (including `+1/+1` counters and continuous pumps), leaves
+    /// all other 121 features bit-identical to `Printed`, and matches `Printed`
+    /// identically on an unmodified board.
+    #[test]
+    fn computed_pt_sees_plus_one_counters_and_continuous_pumps() {
+        use arcana_core::layers::{ContinuousEffect, Duration};
+        use arcana_core::objects::{Characteristics, GameObject};
+        use arcana_core::types::{CounterKind, TypeLine};
+
+        let printed = BasicE2Encoder::for_two_players();
+        let computed = BasicE2Encoder::for_two_players_computed_pt();
+        assert_eq!(printed.dim(), computed.dim());
+
+        // Plain board: a 2/3 creature with no counters or continuous effects.
+        let mut state = GameState::new(2, 1);
+        let mut bear_ch = Characteristics::default();
+        bear_ch.types = TypeLine(TypeLine::CREATURE);
+        bear_ch.power = Some(PtValue::Fixed(2));
+        bear_ch.toughness = Some(PtValue::Fixed(3));
+        let bear = GameObject::new(1, 0, Zone::Battlefield, 0, bear_ch);
+        state.objects.insert(bear);
+
+        assert_eq!(
+            printed.encode(&state, Some(0)),
+            computed.encode(&state, Some(0)),
+            "unmodified board must encode identically in Printed and Computed modes"
+        );
+
+        // Add a 0/0 Scales-style creature with four +1/+1 counters (like Walking Ballista)
+        // plus a +2/+1 continuous anthem on controlled creatures.
+        let mut ballista_ch = Characteristics::default();
+        ballista_ch.types = TypeLine(TypeLine::CREATURE);
+        ballista_ch.power = Some(PtValue::Fixed(0));
+        ballista_ch.toughness = Some(PtValue::Fixed(0));
+        let mut ballista = GameObject::new(2, 0, Zone::Battlefield, 0, ballista_ch);
+        ballista.add_counters(CounterKind::PlusOnePlusOne, 4);
+        state.objects.insert(ballista);
+
+        state.add_continuous_effect(ContinuousEffect::anthem(1, 0, 2, 1, Duration::EndOfTurn));
+
+        let fp = printed.encode(&state, Some(0));
+        let fc = computed.encode(&state, Some(0));
+
+        // Player 0 creature total_power is at index 27, total_toughness at 28
+        // (7 scalars + 1 mana + 4 zones + 5 types + 5 tapped + 5 colors = 27).
+        assert_eq!(fp[27], sat_tanh(2.0, 10.0), "Printed sees only base 2 power");
+        assert_eq!(fp[28], sat_tanh(3.0, 10.0), "Printed sees only base 3 toughness");
+        // Computed: Bear (2+2)/(3+1) = 4/4 + Ballista (0+4+2)/(0+4+1) = 6/5 -> total 10/9.
+        assert_eq!(fc[27], sat_tanh(10.0, 10.0), "Computed must include +1/+1 counters and pump power");
+        assert_eq!(fc[28], sat_tanh(9.0, 10.0), "Computed must include +1/+1 counters and pump toughness");
+
+        // Every other feature in the 123-float vector must be bit-identical.
+        for idx in 0..BASIC_E2_DIM_TWO_PLAYERS {
+            if idx == 27 || idx == 28 {
+                continue;
+            }
+            assert_eq!(fp[idx], fc[idx], "unexpected difference at feature index {idx}");
         }
     }
 }

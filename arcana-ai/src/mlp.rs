@@ -28,13 +28,18 @@ use rand_chacha::ChaCha8Rng;
 
 use crate::information_set::project;
 use crate::learn::{collect_value_data, standardize};
-use crate::observation::{BasicE2Encoder, Encoder, BASIC_E2_DIM_TWO_PLAYERS};
+use crate::observation::{BasicE2Encoder, CreaturePtMode, Encoder, BASIC_E2_DIM_TWO_PLAYERS};
 use crate::search::{StatePolicy, ValueFn};
 
-/// Magic header for the `AWGT` v1 binary weight format shared by
+/// Magic header for the `AWGT` v1/v2 binary weight format shared by
 /// [`ProjectedMlpValue`] and [`crate::learn::ProjectedLinearValue`].
+///
+/// - v1 header (24 bytes): `magic | ver=1 | kind | act | d | h` (implicitly `Printed` P/T).
+/// - v2 header (28 bytes): `magic | ver=2 | kind | act | d | h | encoder_code`
+///   where `encoder_code` is `1` (`Printed`) or `2` (`Computed`).
 pub(crate) const AWGT_MAGIC: &[u8; 4] = b"AWGT";
 pub(crate) const AWGT_VERSION: u32 = 1;
+pub(crate) const AWGT_VERSION_V2: u32 = 2;
 pub(crate) const AWGT_KIND_LINEAR: u32 = 1;
 pub(crate) const AWGT_KIND_MLP: u32 = 2;
 
@@ -294,8 +299,20 @@ pub struct ProjectedMlpValue {
 }
 
 impl ProjectedMlpValue {
-    /// Construct from validated standardization vectors and [`MlpParams`].
+    /// Construct from validated standardization vectors and [`MlpParams`]
+    /// using the default printed-P/T encoder (A2.3 baseline).
     pub fn new(means: Vec<f32>, stds: Vec<f32>, params: MlpParams) -> Result<Self, String> {
+        Self::new_with_pt_mode(means, stds, params, CreaturePtMode::Printed)
+    }
+
+    /// Construct from validated standardization vectors, [`MlpParams`], and an
+    /// explicit [`CreaturePtMode`] (A2.4).
+    pub fn new_with_pt_mode(
+        means: Vec<f32>,
+        stds: Vec<f32>,
+        params: MlpParams,
+        pt_mode: CreaturePtMode,
+    ) -> Result<Self, String> {
         let d = BASIC_E2_DIM_TWO_PLAYERS;
         if params.d != d {
             return Err(format!("expected input dim {d}, got {}", params.d));
@@ -318,11 +335,16 @@ impl ProjectedMlpValue {
             return Err(format!("stds[{j}] must be > 0, got {s}"));
         }
         Ok(Self {
-            encoder: BasicE2Encoder::for_two_players(),
+            encoder: BasicE2Encoder::with_pt_mode(2, pt_mode),
             means,
             stds,
             params,
         })
+    }
+
+    /// Which creature P/T aggregation mode this leaf's encoder uses.
+    pub fn pt_mode(&self) -> CreaturePtMode {
+        self.encoder.pt_mode()
     }
 
     /// Deterministic random-weight MLP of width `hidden` for timing pilots and
@@ -368,18 +390,35 @@ impl ProjectedMlpValue {
         self.params.forward(&buf)
     }
 
-    /// Serialize to `AWGT` v1 binary bytes.
+    /// Serialize to `AWGT` binary bytes: v1 for `Printed` (backwards-compatible
+    /// with A2.3), v2 with embedded `encoder_code` for `Computed`.
     pub fn to_bytes(&self) -> Vec<u8> {
+        match self.encoder.pt_mode() {
+            CreaturePtMode::Printed => self.to_bytes_version(AWGT_VERSION),
+            CreaturePtMode::Computed => self.to_bytes_version(AWGT_VERSION_V2),
+        }
+    }
+
+    /// Always serialize to `AWGT` v2 (explicitly recording `encoder_code`).
+    pub fn to_bytes_v2(&self) -> Vec<u8> {
+        self.to_bytes_version(AWGT_VERSION_V2)
+    }
+
+    fn to_bytes_version(&self, version: u32) -> Vec<u8> {
         let d = self.params.d;
         let h = self.params.h;
         let n_floats = 2 * d + h * d + 2 * h + 1;
-        let mut out = Vec::with_capacity(24 + 4 * n_floats);
+        let hdr_bytes = if version == AWGT_VERSION_V2 { 28 } else { 24 };
+        let mut out = Vec::with_capacity(hdr_bytes + 4 * n_floats);
         out.extend_from_slice(AWGT_MAGIC);
-        write_u32_le(&mut out, AWGT_VERSION);
+        write_u32_le(&mut out, version);
         write_u32_le(&mut out, AWGT_KIND_MLP);
         write_u32_le(&mut out, self.params.activation.to_code());
         write_u32_le(&mut out, d as u32);
         write_u32_le(&mut out, h as u32);
+        if version == AWGT_VERSION_V2 {
+            write_u32_le(&mut out, self.encoder.pt_mode().to_code());
+        }
         write_f32_slice_le(&mut out, &self.means);
         write_f32_slice_le(&mut out, &self.stds);
         write_f32_slice_le(&mut out, &self.params.w1);
@@ -389,14 +428,14 @@ impl ProjectedMlpValue {
         out
     }
 
-    /// Deserialize from `AWGT` v1 binary bytes.
+    /// Deserialize from `AWGT` v1 (implicitly `Printed`) or v2 (explicit `encoder_code`) bytes.
     pub fn from_bytes(bytes: &[u8]) -> Result<Self, String> {
         if bytes.len() < 24 || &bytes[0..4] != AWGT_MAGIC {
             return Err("not an AWGT weight file (bad magic)".to_string());
         }
         let mut off = 4;
         let ver = read_u32_le(bytes, &mut off)?;
-        if ver != AWGT_VERSION {
+        if ver != AWGT_VERSION && ver != AWGT_VERSION_V2 {
             return Err(format!("unsupported AWGT version {ver}"));
         }
         let kind = read_u32_le(bytes, &mut off)?;
@@ -406,6 +445,11 @@ impl ProjectedMlpValue {
         let activation = Activation::from_code(read_u32_le(bytes, &mut off)?)?;
         let d = read_u32_le(bytes, &mut off)? as usize;
         let h = read_u32_le(bytes, &mut off)? as usize;
+        let pt_mode = if ver == AWGT_VERSION_V2 {
+            CreaturePtMode::from_code(read_u32_le(bytes, &mut off)?)?
+        } else {
+            CreaturePtMode::Printed
+        };
         let means = read_f32_vec_le(bytes, &mut off, d, "means")?;
         let stds = read_f32_vec_le(bytes, &mut off, d, "stds")?;
         let w1 = read_f32_vec_le(bytes, &mut off, h.checked_mul(d).ok_or("h*d overflow")?, "w1")?;
@@ -415,7 +459,7 @@ impl ProjectedMlpValue {
         if off != bytes.len() {
             return Err(format!("trailing bytes in AWGT file: {} remaining", bytes.len() - off));
         }
-        Self::new(means, stds, MlpParams { d, h, activation, w1, b1, w2, b2 })
+        Self::new_with_pt_mode(means, stds, MlpParams { d, h, activation, w1, b1, w2, b2 }, pt_mode)
     }
 
     pub fn to_file(&self, path: impl AsRef<std::path::Path>) -> Result<(), String> {
@@ -747,6 +791,70 @@ mod tests {
         );
     }
 
+    /// A2.4 guard: `AWGT` v2 round-trips `CreaturePtMode` (`Printed` and
+    /// `Computed`), rejects unknown encoder codes, and binds the `Computed`
+    /// encoder so `ProjectedMlpValue` responds to `+1/+1` counters on a `0/0`
+    /// creature while `Printed` does not.
+    #[test]
+    fn awgt_v2_roundtrip_binds_computed_pt_encoder() {
+        use arcana_core::objects::{Characteristics, GameObject};
+        use arcana_core::types::{CounterKind, PtValue, TypeLine};
+        use arcana_core::zones::Zone;
+
+        let base = ProjectedMlpValue::random_dummy(16, Activation::Relu, 20261209);
+        assert_eq!(base.pt_mode(), CreaturePtMode::Printed);
+        // v1 bytes deserialize as Printed.
+        let v1_bytes = base.to_bytes();
+        let dec_v1 = ProjectedMlpValue::from_bytes(&v1_bytes).expect("v1 decode");
+        assert_eq!(dec_v1.pt_mode(), CreaturePtMode::Printed);
+
+        // v2 bytes for Printed round-trip as Printed.
+        let v2_printed_bytes = base.to_bytes_v2();
+        assert_eq!(v2_printed_bytes.len(), v1_bytes.len() + 4);
+        let dec_v2_p = ProjectedMlpValue::from_bytes(&v2_printed_bytes).expect("v2 printed decode");
+        assert_eq!(dec_v2_p.pt_mode(), CreaturePtMode::Printed);
+
+        // v2 bytes for Computed round-trip as Computed.
+        let comp = ProjectedMlpValue::new_with_pt_mode(
+            base.means.clone(),
+            base.stds.clone(),
+            base.params.clone(),
+            CreaturePtMode::Computed,
+        )
+        .expect("computed mlp");
+        let v2_comp_bytes = comp.to_bytes();
+        assert_eq!(v2_comp_bytes.len(), v1_bytes.len() + 4);
+        let dec_v2_c = ProjectedMlpValue::from_bytes(&v2_comp_bytes).expect("v2 computed decode");
+        assert_eq!(dec_v2_c.pt_mode(), CreaturePtMode::Computed);
+
+        // Unknown encoder code must fail loudly.
+        let mut bad = v2_comp_bytes.clone();
+        bad[24..28].copy_from_slice(&99u32.to_le_bytes());
+        assert!(ProjectedMlpValue::from_bytes(&bad).is_err());
+
+        // Behavioral check: adding +1/+1 counters to a 0/0 creature changes
+        // `dec_v2_c` (Computed) while leaving `dec_v2_p` (Printed) bit-identical.
+        let mut s0 = GameState::new(2, 1);
+        let mut ch = Characteristics::default();
+        ch.types = TypeLine(TypeLine::CREATURE);
+        ch.power = Some(PtValue::Fixed(0));
+        ch.toughness = Some(PtValue::Fixed(0));
+        s0.objects.insert(GameObject::new(1, 0, Zone::Battlefield, 0, ch));
+        let mut s1 = s0.clone();
+        s1.objects.get_mut(1).unwrap().add_counters(CounterKind::PlusOnePlusOne, 5);
+
+        assert_eq!(
+            dec_v2_p.win_prob(&s0, 0).to_bits(),
+            dec_v2_p.win_prob(&s1, 0).to_bits(),
+            "Printed leaf must be blind to +1/+1 counters on a 0/0"
+        );
+        assert_ne!(
+            dec_v2_c.win_prob(&s0, 0).to_bits(),
+            dec_v2_c.win_prob(&s1, 0).to_bits(),
+            "Computed leaf must respond to +1/+1 counters on a 0/0"
+        );
+    }
+
     /// Outcome-blind local timing pilot for A2.3 step 3 (Point 4): plays a
     /// shard of the 64-deck Pioneer field (`PILOT_SHARD=0/100`, 21 blocks = 84
     /// games by default) at an unused base seed (`PILOT_SEED=9999`), pitting a
@@ -772,7 +880,7 @@ mod tests {
         let base_seed: u64 = std::env::var("PILOT_SEED")
             .ok().and_then(|s| s.parse().ok()).unwrap_or(9999);
         assert!(
-            ![1000u64, 2000, 3000, 4000, 20000, 21000, 22000, 23000, 24000].contains(&base_seed),
+            ![1000u64, 2000, 3000, 4000, 20000, 21000, 22000, 23000, 24000, 25000, 26000, 27000].contains(&base_seed),
             "PILOT_SEED {base_seed} collides with a registered A2 seed"
         );
         let hidden: usize = std::env::var("PILOT_HIDDEN")
@@ -895,6 +1003,21 @@ mod tests {
         let dir = PathBuf::from(std::env::var("PARITY_DIR").expect("set PARITY_DIR"));
         let mlp = ProjectedMlpValue::from_file(dir.join("mlp.awgt")).expect("load mlp.awgt");
         let lin = ProjectedLinearValue::from_file(dir.join("linear.awgt")).expect("load linear.awgt");
+        assert_eq!(mlp.pt_mode(), CreaturePtMode::Printed);
+        assert_eq!(lin.pt_mode(), CreaturePtMode::Printed);
+
+        let mlp_v2_path = dir.join("mlp_v2_computed.awgt");
+        let lin_v2_path = dir.join("linear_v2_computed.awgt");
+        let mlp_v2 = mlp_v2_path.is_file().then(|| {
+            let m = ProjectedMlpValue::from_file(&mlp_v2_path).expect("load mlp_v2_computed.awgt");
+            assert_eq!(m.pt_mode(), CreaturePtMode::Computed);
+            m
+        });
+        let lin_v2 = lin_v2_path.is_file().then(|| {
+            let l = ProjectedLinearValue::from_file(&lin_v2_path).expect("load linear_v2_computed.awgt");
+            assert_eq!(l.pt_mode(), CreaturePtMode::Computed);
+            l
+        });
 
         let read_f32s = |name: &str| -> Vec<f32> {
             let bytes = std::fs::read(dir.join(name)).expect(name);
@@ -916,8 +1039,14 @@ mod tests {
             let gl = lin.win_prob_from_raw_features(x);
             max_mlp = max_mlp.max((gm - exp_mlp[i]).abs());
             max_lin = max_lin.max((gl - exp_lin[i]).abs());
+            if let Some(ref m2) = mlp_v2 {
+                assert_eq!(m2.win_prob_from_raw_features(x).to_bits(), gm.to_bits());
+            }
+            if let Some(ref l2) = lin_v2 {
+                assert_eq!(l2.win_prob_from_raw_features(x).to_bits(), gl.to_bits());
+            }
         }
-        println!("parity: n={n} max_mlp_diff={max_mlp:.3e} max_lin_diff={max_lin:.3e}");
+        println!("parity: n={n} max_mlp_diff={max_mlp:.3e} max_lin_diff={max_lin:.3e} v2_checked={}", mlp_v2.is_some());
         assert!(max_mlp < 1e-5, "MLP parity diff too large: {max_mlp}");
         assert!(max_lin < 1e-5, "Linear parity diff too large: {max_lin}");
     }
@@ -984,11 +1113,34 @@ mod tests {
         use std::time::Instant;
 
         let model_path = std::env::var("A23_MODEL").expect("set A23_MODEL to .awgt path");
-        let base_seed: u64 = std::env::var("A23_BASE_SEED")
-            .ok().and_then(|s| s.parse().ok()).unwrap_or(24000);
-        let blocks_per_pair: u32 = std::env::var("A23_BLOCKS_PER_PAIR")
-            .ok().and_then(|s| s.parse().ok()).unwrap_or(2);
+        let base_seed: u64 = match std::env::var("A23_BASE_SEED") {
+            Err(std::env::VarError::NotPresent) => 24000,
+            Ok(s) => s.parse().unwrap_or_else(|_| panic!("A23_BASE_SEED={s:?} is not a valid u64")),
+            Err(e) => panic!("failed reading A23_BASE_SEED: {e}"),
+        };
+        let blocks_per_pair: u32 = match std::env::var("A23_BLOCKS_PER_PAIR") {
+            Err(std::env::VarError::NotPresent) => 2,
+            Ok(s) => s.parse().unwrap_or_else(|_| panic!("A23_BLOCKS_PER_PAIR={s:?} is not a valid u32")),
+            Err(e) => panic!("failed reading A23_BLOCKS_PER_PAIR: {e}"),
+        };
         assert!(blocks_per_pair >= 1, "A23_BLOCKS_PER_PAIR must be >= 1");
+        let expect_encoder: Option<CreaturePtMode> = match std::env::var("A23_EXPECT_ENCODER") {
+            Err(std::env::VarError::NotPresent) => None,
+            Ok(s) => Some(CreaturePtMode::from_tag(&s).unwrap_or_else(|e| panic!("A23_EXPECT_ENCODER: {e}"))),
+            Err(e) => panic!("failed reading A23_EXPECT_ENCODER: {e}"),
+        };
+        let expect_model_sha: Option<String> = match std::env::var("A23_EXPECT_MODEL_SHA") {
+            Err(std::env::VarError::NotPresent) => None,
+            Ok(s) => {
+                let t = s.trim().to_ascii_lowercase();
+                assert!(
+                    t.len() == 64 && t.bytes().all(|b| b.is_ascii_hexdigit()),
+                    "A23_EXPECT_MODEL_SHA must be 64 hex chars, got {s:?}"
+                );
+                Some(t)
+            }
+            Err(e) => panic!("failed reading A23_EXPECT_MODEL_SHA: {e}"),
+        };
         let (k, n): (usize, usize) = std::env::var("A23_SHARD")
             .expect("set A23_SHARD to k/K")
             .split_once('/')
@@ -1005,11 +1157,29 @@ mod tests {
         let decks = field_decks(playable_decks(&loaded, 60, 60), &manifest)
             .unwrap_or_else(|why| panic!("the manifest's field cannot be played: {why}"));
 
-        let mlp = ProjectedMlpValue::from_file(&model_path).expect("load A23_MODEL");
+        let model_bytes = std::fs::read(&model_path).expect("read A23_MODEL");
+        let model_sha = crate::corpus_export::sha256_bytes_hex(&model_bytes);
+        if let Some(ref exp_sha) = expect_model_sha {
+            assert_eq!(
+                &model_sha, exp_sha,
+                "A23_MODEL sha256 {model_sha} != A23_EXPECT_MODEL_SHA {exp_sha}"
+            );
+        }
+        let mlp = ProjectedMlpValue::from_bytes(&model_bytes).expect("load A23_MODEL");
+        if let Some(exp) = expect_encoder {
+            assert_eq!(
+                mlp.pt_mode(),
+                exp,
+                "A23_MODEL encoder {:?} != A23_EXPECT_ENCODER {:?}",
+                mlp.pt_mode(),
+                exp
+            );
+        }
         let act_name = match mlp.params().activation {
             Activation::Tanh => "tanh",
             Activation::Relu => "relu",
         };
+        let enc_name = mlp.pt_mode().short_tag();
 
         struct TimedPolicy {
             inner: Box<dyn StatePolicy>,
@@ -1040,7 +1210,7 @@ mod tests {
         // Blank line first so libtest's `test ... ` prefix never glues onto config.
         println!();
         println!(
-            "config,a23_h2h,hidden={},act={act_name},vmc=6/25/10,mode=sampled,blocks_per_pair={blocks_per_pair},base_seed={base_seed},{k}/{n}",
+            "config,a23_h2h,hidden={},act={act_name},encoder={enc_name},model_sha={model_sha},vmc=6/25/10,mode=sampled,blocks_per_pair={blocks_per_pair},base_seed={base_seed},{k}/{n}",
             mlp.params().h
         );
         for (idx, d) in decks.iter().enumerate() {

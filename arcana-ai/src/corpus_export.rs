@@ -34,7 +34,7 @@ use arcana_core::state::GameResult;
 use arcana_core::types::{CardId, PlayerId};
 
 use crate::information_set::project;
-use crate::observation::{BasicE2Encoder, Encoder, BASIC_E2_DIM_TWO_PLAYERS};
+use crate::observation::{BasicE2Encoder, CreaturePtMode, Encoder, BASIC_E2_DIM_TWO_PLAYERS};
 
 /// Metadata for a single parsed `game` row.
 #[derive(Clone, Debug)]
@@ -196,6 +196,11 @@ fn sha256_reader_hex(mut r: impl Read) -> std::io::Result<String> {
         let _ = write!(hex, "{word:08x}");
     }
     Ok(hex)
+}
+
+/// Compute lowercase hex SHA-256 of an in-memory byte slice.
+pub fn sha256_bytes_hex(bytes: &[u8]) -> String {
+    sha256_reader_hex(std::io::Cursor::new(bytes)).expect("in-memory sha256 read")
 }
 
 /// Compute lowercase hex SHA-256 of `path`.
@@ -404,6 +409,33 @@ pub fn export_corpus_files(
     expected_base: Option<u64>,
     expected_pimc: Option<&str>,
 ) -> Result<ExportStats, String> {
+    export_corpus_files_with_encoder(
+        tsv_paths,
+        out_dir,
+        decks,
+        registry,
+        lab_stride,
+        both_perspectives,
+        expected_base,
+        expected_pimc,
+        CreaturePtMode::Printed,
+    )
+}
+
+/// Like [`export_corpus_files`], selecting [`CreaturePtMode::Printed`] or
+/// [`CreaturePtMode::Computed`] and recording `"encoder"` in `meta.json`.
+#[allow(clippy::too_many_arguments)]
+pub fn export_corpus_files_with_encoder(
+    tsv_paths: &[impl AsRef<Path>],
+    out_dir: impl AsRef<Path>,
+    decks: &[Vec<CardId>],
+    registry: &CardRegistry,
+    lab_stride: usize,
+    both_perspectives: bool,
+    expected_base: Option<u64>,
+    expected_pimc: Option<&str>,
+    pt_mode: CreaturePtMode,
+) -> Result<ExportStats, String> {
     if lab_stride == 0 {
         return Err("lab_stride must be >= 1".to_string());
     }
@@ -431,7 +463,7 @@ pub fn export_corpus_files(
     writeln!(games_w, "game_idx\tkey\tset\tpair_or_deck\trep\tseat0\tseat1\tending\twinner\tn_rows")
         .map_err(|e| format!("write games.tsv header: {e}"))?;
 
-    let encoder = BasicE2Encoder::for_two_players();
+    let encoder = BasicE2Encoder::with_pt_mode(2, pt_mode);
     let mut stats = ExportStats::default();
     let mut feat_buf = [0.0f32; BASIC_E2_DIM_TWO_PLAYERS];
     let mut seen_keys: HashSet<String> = HashSet::new();
@@ -652,12 +684,13 @@ pub fn export_corpus_files(
     games_w.flush().map_err(|e| format!("flush games.tsv: {e}"))?;
 
     // Write provenance metadata (`meta.json`) so downstream training/audit scripts
-    // verify base, set, budget, and stride instead of trusting CLI paths alone.
+    // verify base, set, budget, stride, and encoder instead of trusting CLI paths alone.
     let meta_json = format!(
-        "{{\n  \"set\": {},\n  \"base\": {},\n  \"pimc\": {},\n  \"lab_stride\": {},\n  \"both_perspectives\": {},\n  \"games\": {},\n  \"rows\": {}\n}}\n",
+        "{{\n  \"set\": {},\n  \"base\": {},\n  \"pimc\": {},\n  \"encoder\": \"{}\",\n  \"lab_stride\": {},\n  \"both_perspectives\": {},\n  \"games\": {},\n  \"rows\": {}\n}}\n",
         meta_set.as_deref().map(|s| format!("\"{s}\"")).unwrap_or_else(|| "null".to_string()),
         meta_base.map(|b| b.to_string()).unwrap_or_else(|| "null".to_string()),
         meta_pimc.as_deref().map(|s| format!("\"{s}\"")).unwrap_or_else(|| "null".to_string()),
+        pt_mode.meta_tag(),
         lab_stride,
         both_perspectives,
         stats.games,
@@ -885,10 +918,30 @@ mod tests {
         assert_eq!(meta["set"], "field");
         assert_eq!(meta["base"], 9999);
         assert_eq!(meta["pimc"], "pimc 16/160/10");
+        assert_eq!(meta["encoder"], "basic_e2_printed_pt");
         assert_eq!(meta["lab_stride"], 4);
         assert_eq!(meta["both_perspectives"], true);
         assert_eq!(meta["games"], 2);
         assert_eq!(meta["rows"], stats.rows);
+
+        // Computed-PT export writes `"encoder": "basic_e2_computed_pt"` and same shape.
+        let out_comp = tmp.join("out_comp");
+        let stats_comp = export_corpus_files_with_encoder(
+            &[&tsv],
+            &out_comp,
+            &decks,
+            &reg,
+            4,
+            true,
+            Some(9999),
+            Some("pimc 16/160/10"),
+            CreaturePtMode::Computed,
+        )
+        .expect("computed-pt export succeeds");
+        assert_eq!(stats_comp, stats);
+        let meta_comp: serde_json::Value =
+            serde_json::from_str(&std::fs::read_to_string(out_comp.join("meta.json")).unwrap()).unwrap();
+        assert_eq!(meta_comp["encoder"], "basic_e2_computed_pt");
 
         // Verify binary file sizes match exact shapes.
         let x_bytes = std::fs::read(out.join("X.f32")).unwrap();
@@ -1067,6 +1120,10 @@ mod tests {
             "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
         );
         assert_eq!(
+            sha256_bytes_hex(b"abc"),
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
+        assert_eq!(
             sha256_reader_hex(std::io::Cursor::new(
                 b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"
             ))
@@ -1140,6 +1197,11 @@ mod tests {
             Ok(s) => s.parse().unwrap_or_else(|_| panic!("EX_STRIDE={s:?} is not a valid usize")),
             Err(e) => panic!("failed reading EX_STRIDE: {e}"),
         };
+        let pt_mode: CreaturePtMode = match std::env::var("EX_ENCODER") {
+            Err(std::env::VarError::NotPresent) => CreaturePtMode::Printed,
+            Ok(s) => CreaturePtMode::from_tag(&s).unwrap_or_else(|e| panic!("EX_ENCODER: {e}")),
+            Err(e) => panic!("failed reading EX_ENCODER: {e}"),
+        };
 
         let reg = arcana_cards::build_catalog();
         let decks: Vec<Vec<CardId>> = match set.as_str() {
@@ -1170,7 +1232,7 @@ mod tests {
         }
         assert!(!files.is_empty(), "no verified .tsv shards found in {in_dirs}");
 
-        let stats = export_corpus_files(
+        let stats = export_corpus_files_with_encoder(
             &files,
             &out_dir,
             &decks,
@@ -1179,11 +1241,12 @@ mod tests {
             true,
             Some(expected_base),
             Some(expected_pimc.as_str()),
+            pt_mode,
         )
         .expect("export failed");
         println!(
-            "exported set={set} base={expected_base} pimc={expected_pimc:?} files={} games={} total_labs={} sampled_labs={} rows={} out={out_dir}",
-            files.len(), stats.games, stats.total_labs, stats.sampled_labs, stats.rows
+            "exported set={set} base={expected_base} pimc={expected_pimc:?} encoder={} files={} games={} total_labs={} sampled_labs={} rows={} out={out_dir}",
+            pt_mode.meta_tag(), files.len(), stats.games, stats.total_labs, stats.sampled_labs, stats.rows
         );
     }
 }

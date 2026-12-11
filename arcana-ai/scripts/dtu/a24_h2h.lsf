@@ -1,0 +1,90 @@
+#!/bin/bash
+# a24_h2h.lsf — A2.4 2x2 head-to-head field arms on HPC LSF, one pair shard per task.
+#
+#   cd ~/arcana-runs && bsub -J "a24-<tag>[1-64]%32" \
+#     -env "all, ARCANA_COMMIT=<sha>, A24_TAG=<tag>, A24_K=64, \
+#           A23_MODEL=$HOME/arcana-runs/models/<model>.awgt, \
+#           A23_EXPECT_ENCODER=<printed_pt|computed_pt>, \
+#           A23_EXPECT_MODEL_SHA=<64-hex-sha256>, \
+#           A23_BASE_SEED=27000, A23_BLOCKS_PER_PAIR=2" \
+#     < ~/Repos/arcana/arcana-ai/scripts/dtu/a24_h2h.lsf
+#
+# Runs `mlp::tests::a23_step3_h2h_shard` from the release test binary left by
+# `build.lsf` in `~/arcana-runs/<commit>/arcana_ai_tests`.
+#
+# Design guards (from runbook §2 & A2.3 Step 3 lessons):
+#   - `-M 2GB` equals `rusage[mem=2GB]` (HPC LSF refuses `-M` >5% above rusage)
+#     and bounds any exponential Liliana-emblem Zombie-token blowup cleanly.
+#   - `RUST_MIN_STACK=67108864` avoids libtest's 2 MiB worker-thread stack limit.
+#   - `ARCANA_EXACT=on` enables the D46/D47 exact speedups.
+#   - `grep --line-buffered` flushes every completed block row immediately so a
+#     killed task never loses buffered rows or leaves a cut line.
+#   - Verifies all 64 manifest decklist SHA-256 digests and `A23_EXPECT_MODEL_SHA`
+#     before playing any game; writes `<csv>.ok` (csv sha256) and `<csv>.model_sha`
+#     only after exit 0.
+#   - Single-pair isolation/retry: pass `A24_SHARD=<pair_idx>/2016` via `-env`
+#     with `-J "a24-<tag>-p<pair_idx>"` (overrides `LSB_JOBINDEX` / `A24_K`).
+#BSUB -q hpc
+#BSUB -J arcana-a24[1-64]%32
+#BSUB -n 1
+#BSUB -R "rusage[mem=2GB]"
+#BSUB -M 2GB
+#BSUB -W 1:00
+#BSUB -o a24_%J_%I.out
+#BSUB -e a24_%J_%I.err
+set -euo pipefail
+
+repo="${ARCANA_REPO:-$HOME/Repos/arcana}"
+commit="${ARCANA_COMMIT:-$(git -C "$repo" rev-parse HEAD)}"
+out="$HOME/arcana-runs/$commit/${A24_TAG:?set A24_TAG}"
+mkdir -p "$out"
+bin="$HOME/arcana-runs/$commit/arcana_ai_tests"
+[ -x "$bin" ] || { echo "missing test binary $bin (run build.lsf first)" >&2; exit 2; }
+
+model="${A23_MODEL:?set A23_MODEL to .awgt path}"
+[ -f "$model" ] || { echo "missing model file $model" >&2; exit 2; }
+expect_enc="${A23_EXPECT_ENCODER:?set A23_EXPECT_ENCODER to printed_pt or computed_pt}"
+expect_sha="${A23_EXPECT_MODEL_SHA:?set A23_EXPECT_MODEL_SHA to expected 64-hex model sha256}"
+base_seed="${A23_BASE_SEED:-27000}"
+blocks_per_pair="${A23_BLOCKS_PER_PAIR:-2}"
+decks="${KAGGLE_DECKS:-$HOME/arcana-runs/decks}"
+
+if [ -n "${A24_SHARD:-}" ]; then
+  shard="$A24_SHARD"
+else
+  shard="$(( LSB_JOBINDEX - 1 ))/${A24_K:?set A24_K, the number of shards}"
+fi
+k="${shard%/*}"
+K="${shard#*/}"
+
+tail -n +2 "$repo/docs/a2-field/manifest-PI.csv" | while IFS=, read -r _idx _name source sha; do
+  got="$(sha256sum "$decks/PI/$source.txt" | cut -c1-64)"
+  [ "$got" = "$sha" ] || { echo "decklist $source: sha256 $got, manifest $sha" >&2; exit 1; }
+done
+
+model_sha="$(sha256sum "$model" | cut -c1-64)"
+if [ "$model_sha" != "$expect_sha" ]; then
+  echo "model $model: sha256 $model_sha != A23_EXPECT_MODEL_SHA $expect_sha" >&2
+  exit 2
+fi
+echo "a24_h2h start: tag=$A24_TAG commit=$commit shard=$shard enc=$expect_enc seed=$base_seed B=$blocks_per_pair model_sha=$model_sha host=$(hostname)"
+
+file="$out/${A24_TAG}-shard${k}of${K}.csv"
+rm -f "${file}.ok" "${file}.model_sha"
+
+RUST_MIN_STACK=67108864 \
+ARCANA_EXACT=on \
+KAGGLE_DECKS="$decks" \
+CORPUS_MANIFEST="$repo/docs/a2-field/manifest-PI.csv" \
+A23_MODEL="$model" \
+A23_EXPECT_ENCODER="$expect_enc" \
+A23_EXPECT_MODEL_SHA="$expect_sha" \
+A23_BASE_SEED="$base_seed" \
+A23_BLOCKS_PER_PAIR="$blocks_per_pair" \
+A23_SHARD="$shard" \
+  "$bin" --ignored --exact mlp::tests::a23_step3_h2h_shard --nocapture \
+  | grep --line-buffered -E '^(config|deck|block|timing),' > "$file"
+
+sha256sum "$file" | cut -c1-64 > "${file}.ok"
+printf '%s\n' "$model_sha" > "${file}.model_sha"
+echo "a24_h2h done: shard=$shard tag=$A24_TAG blocks=$(grep -c '^block,' "$file") host=$(hostname)"

@@ -26,9 +26,9 @@ use arcana_core::types::{CardId, PlayerId};
 use crate::information_set::project;
 use crate::mlp::{
     read_f32_vec_le, read_u32_le, write_f32_slice_le, write_u32_le, AWGT_KIND_LINEAR, AWGT_MAGIC,
-    AWGT_VERSION,
+    AWGT_VERSION, AWGT_VERSION_V2,
 };
-use crate::observation::{BasicE2Encoder, Encoder, BASIC_E2_DIM_TWO_PLAYERS};
+use crate::observation::{BasicE2Encoder, CreaturePtMode, Encoder, BASIC_E2_DIM_TWO_PLAYERS};
 use crate::search::{PimcPolicy, RandomStatePolicy, StatePolicy, ValueFn};
 
 fn sigmoid(z: f32) -> f32 {
@@ -201,6 +201,16 @@ pub struct ProjectedLinearValue {
 
 impl ProjectedLinearValue {
     pub fn new(means: Vec<f32>, stds: Vec<f32>, weights: Vec<f32>, bias: f32) -> Result<Self, String> {
+        Self::new_with_pt_mode(means, stds, weights, bias, CreaturePtMode::Printed)
+    }
+
+    pub fn new_with_pt_mode(
+        means: Vec<f32>,
+        stds: Vec<f32>,
+        weights: Vec<f32>,
+        bias: f32,
+        pt_mode: CreaturePtMode,
+    ) -> Result<Self, String> {
         let d = BASIC_E2_DIM_TWO_PLAYERS;
         if means.len() != d || stds.len() != d || weights.len() != d {
             return Err(format!(
@@ -215,12 +225,16 @@ impl ProjectedLinearValue {
             return Err(format!("stds[{j}] must be > 0, got {s}"));
         }
         Ok(Self {
-            encoder: BasicE2Encoder::for_two_players(),
+            encoder: BasicE2Encoder::with_pt_mode(2, pt_mode),
             means,
             stds,
             weights,
             bias,
         })
+    }
+
+    pub fn pt_mode(&self) -> CreaturePtMode {
+        self.encoder.pt_mode()
     }
 
     pub fn win_prob(&self, state: &GameState, player: PlayerId) -> f32 {
@@ -242,14 +256,29 @@ impl ProjectedLinearValue {
     }
 
     pub fn to_bytes(&self) -> Vec<u8> {
+        match self.encoder.pt_mode() {
+            CreaturePtMode::Printed => self.to_bytes_version(AWGT_VERSION),
+            CreaturePtMode::Computed => self.to_bytes_version(AWGT_VERSION_V2),
+        }
+    }
+
+    pub fn to_bytes_v2(&self) -> Vec<u8> {
+        self.to_bytes_version(AWGT_VERSION_V2)
+    }
+
+    fn to_bytes_version(&self, version: u32) -> Vec<u8> {
         let d = BASIC_E2_DIM_TWO_PLAYERS;
-        let mut out = Vec::with_capacity(24 + 4 * (3 * d + 1));
+        let hdr_bytes = if version == AWGT_VERSION_V2 { 28 } else { 24 };
+        let mut out = Vec::with_capacity(hdr_bytes + 4 * (3 * d + 1));
         out.extend_from_slice(AWGT_MAGIC);
-        write_u32_le(&mut out, AWGT_VERSION);
+        write_u32_le(&mut out, version);
         write_u32_le(&mut out, AWGT_KIND_LINEAR);
         write_u32_le(&mut out, 0); // activation = None
         write_u32_le(&mut out, d as u32);
         write_u32_le(&mut out, 0); // h = 0
+        if version == AWGT_VERSION_V2 {
+            write_u32_le(&mut out, self.encoder.pt_mode().to_code());
+        }
         write_f32_slice_le(&mut out, &self.means);
         write_f32_slice_le(&mut out, &self.stds);
         write_f32_slice_le(&mut out, &self.weights);
@@ -263,7 +292,7 @@ impl ProjectedLinearValue {
         }
         let mut off = 4;
         let ver = read_u32_le(bytes, &mut off)?;
-        if ver != AWGT_VERSION {
+        if ver != AWGT_VERSION && ver != AWGT_VERSION_V2 {
             return Err(format!("unsupported AWGT version {ver}"));
         }
         let kind = read_u32_le(bytes, &mut off)?;
@@ -279,6 +308,11 @@ impl ProjectedLinearValue {
         if h != 0 {
             return Err(format!("expected h=0 for linear, got {h}"));
         }
+        let pt_mode = if ver == AWGT_VERSION_V2 {
+            CreaturePtMode::from_code(read_u32_le(bytes, &mut off)?)?
+        } else {
+            CreaturePtMode::Printed
+        };
         let means = read_f32_vec_le(bytes, &mut off, d, "means")?;
         let stds = read_f32_vec_le(bytes, &mut off, d, "stds")?;
         let weights = read_f32_vec_le(bytes, &mut off, d, "weights")?;
@@ -286,7 +320,7 @@ impl ProjectedLinearValue {
         if off != bytes.len() {
             return Err(format!("trailing bytes in AWGT file: {} remaining", bytes.len() - off));
         }
-        Self::new(means, stds, weights, bias)
+        Self::new_with_pt_mode(means, stds, weights, bias, pt_mode)
     }
 
     pub fn to_file(&self, path: impl AsRef<std::path::Path>) -> Result<(), String> {
@@ -930,5 +964,60 @@ mod tests {
             loaded.value(&own_hand, 0).to_bits(),
             "ProjectedLinearValue must still see the mover's own hand"
         );
+    }
+
+    /// A2.4 guard: `ProjectedLinearValue` `AWGT` v2 round-trips `CreaturePtMode`
+    /// (`Printed` and `Computed`), rejects unknown encoder codes, and binds the
+    /// `Computed` encoder so `+1/+1` counters on a `0/0` creature affect `win_prob`.
+    #[test]
+    fn awgt_v2_roundtrip_binds_computed_pt_linear() {
+        use arcana_core::objects::{Characteristics, GameObject};
+        use arcana_core::types::{CounterKind, PtValue, TypeLine};
+        use arcana_core::zones::Zone;
+
+        let d = BASIC_E2_DIM_TWO_PLAYERS;
+        let means = vec![0.0f32; d];
+        let stds = vec![1.0f32; d];
+        let mut weights = vec![0.0f32; d];
+        weights[27] = 1.5; // player-0 total_power
+        weights[28] = 0.7; // player-0 total_toughness
+
+        let printed = ProjectedLinearValue::new(means.clone(), stds.clone(), weights.clone(), 0.0)
+            .expect("printed linear");
+        assert_eq!(printed.pt_mode(), CreaturePtMode::Printed);
+
+        let v1_bytes = printed.to_bytes();
+        let dec_v1 = ProjectedLinearValue::from_bytes(&v1_bytes).expect("v1 decode");
+        assert_eq!(dec_v1.pt_mode(), CreaturePtMode::Printed);
+
+        let v2_p_bytes = printed.to_bytes_v2();
+        assert_eq!(v2_p_bytes.len(), v1_bytes.len() + 4);
+        let dec_v2_p = ProjectedLinearValue::from_bytes(&v2_p_bytes).expect("v2 printed decode");
+        assert_eq!(dec_v2_p.pt_mode(), CreaturePtMode::Printed);
+
+        let computed = ProjectedLinearValue::new_with_pt_mode(
+            means, stds, weights, 0.0, CreaturePtMode::Computed,
+        )
+        .expect("computed linear");
+        let v2_c_bytes = computed.to_bytes();
+        assert_eq!(v2_c_bytes.len(), v1_bytes.len() + 4);
+        let dec_v2_c = ProjectedLinearValue::from_bytes(&v2_c_bytes).expect("v2 computed decode");
+        assert_eq!(dec_v2_c.pt_mode(), CreaturePtMode::Computed);
+
+        let mut bad = v2_c_bytes.clone();
+        bad[24..28].copy_from_slice(&99u32.to_le_bytes());
+        assert!(ProjectedLinearValue::from_bytes(&bad).is_err());
+
+        let mut s0 = GameState::new(2, 1);
+        let mut ch = Characteristics::default();
+        ch.types = TypeLine(TypeLine::CREATURE);
+        ch.power = Some(PtValue::Fixed(0));
+        ch.toughness = Some(PtValue::Fixed(0));
+        s0.objects.insert(GameObject::new(1, 0, Zone::Battlefield, 0, ch));
+        let mut s1 = s0.clone();
+        s1.objects.get_mut(1).unwrap().add_counters(CounterKind::PlusOnePlusOne, 5);
+
+        assert_eq!(dec_v2_p.win_prob(&s0, 0).to_bits(), dec_v2_p.win_prob(&s1, 0).to_bits());
+        assert_ne!(dec_v2_c.win_prob(&s0, 0).to_bits(), dec_v2_c.win_prob(&s1, 0).to_bits());
     }
 }

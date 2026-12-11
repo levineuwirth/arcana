@@ -1446,7 +1446,7 @@ mod tests {
         let model_path = std::env::var("A23_MODEL").expect("set A23_MODEL");
         let base_seed = parse_env_u64("S2_SHIFT_SEED", 9998);
         assert!(
-            ![1000u64, 2000, 3000, 4000, 20000, 21000, 22000, 23000, 24000].contains(&base_seed),
+            ![1000u64, 2000, 3000, 4000, 20000, 21000, 22000, 23000, 24000, 25000, 26000, 27000].contains(&base_seed),
             "S2_SHIFT_SEED collides with registered seed"
         );
         let pimc_seed = parse_env_u64("S2_PIMC_SEED", 20261211);
@@ -1468,7 +1468,8 @@ mod tests {
             &decks, &reg, &mlp, base_seed, pimc_seed, n_leaves, n_pimc, max_per_game, 6, 25, 4000, 16, 160,
         );
         println!(
-            "step2_rollout_shift,seed={base_seed},pimc_seed={pimc_seed},max_per_game={max_per_game},leaves={},games={},decks={},term_seen={},nonterm_seen={},term_frac={:.4},corr={:.4},mean_l={:.4},mean_m={:.4},bias={:.4},mae={:.4},gt05={:.4},pimc_n={},forced_skipped={},empty_skipped={},raw_ce={:.5},self_h={:.5},excess_ce={:.5},l_brier={:.5},m_brier={:.5}",
+            "step2_rollout_shift,encoder={},seed={base_seed},pimc_seed={pimc_seed},max_per_game={max_per_game},leaves={},games={},decks={},term_seen={},nonterm_seen={},term_frac={:.4},corr={:.4},mean_l={:.4},mean_m={:.4},bias={:.4},mae={:.4},gt05={:.4},pimc_n={},forced_skipped={},empty_skipped={},raw_ce={:.5},self_h={:.5},excess_ce={:.5},l_brier={:.5},m_brier={:.5}",
+            mlp.pt_mode().short_tag(),
             res.leaves_collected,
             res.games_played,
             res.distinct_decks_seen,
