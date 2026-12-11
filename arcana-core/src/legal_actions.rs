@@ -356,6 +356,30 @@ fn spell_faces<'a>(
     faces
 }
 
+/// The generic-cost delta for `caster` casting `object` as the face
+/// `chars` (CR 601.2f): the continuous cost modifiers
+/// ([`GameState::spell_cost_delta`]) less the card's own reduction
+/// ([`crate::registry::CardDefinition::spell_cost_reduction`]). The card's
+/// reduction is printed on its main face, so it applies only to a cast of
+/// that face, recognized by name; an adventure, the back of a modal
+/// double-faced card or a split card's half is priced without it. Every
+/// site that prices a cast reads this, so a reduction reaches each cast
+/// the enumerator offers.
+pub(crate) fn cast_cost_delta(
+    state: &GameState,
+    registry: &CardRegistry,
+    object: ObjectId,
+    chars: &crate::objects::Characteristics,
+    caster: PlayerId,
+) -> i32 {
+    let own = state.objects.get(object)
+        .and_then(|o| registry.get(o.card_id))
+        .filter(|def| def.name == chars.name)
+        .and_then(|def| def.spell_cost_reduction)
+        .map_or(0, |f| i32::try_from(f(state, object, caster, registry)).unwrap_or(i32::MAX));
+    state.spell_cost_delta(chars, caster).saturating_sub(own)
+}
+
 /// Can a free cast of `object` by `player` ask for mana at all: a kicker,
 /// or a cost increase on a face it may be cast as (CR 601.2f)? A cast that
 /// owes nothing asks for no payment, so it opens no mana window, and
@@ -365,7 +389,7 @@ fn free_cast_can_owe_mana(
 ) -> bool {
     let kicker = crate::engine::kicker_cost_for(state, object);
     resolution_cast_faces(state, registry, player, object).into_iter().any(|(_, chars, _)| {
-        let delta = state.spell_cost_delta(chars, player);
+        let delta = cast_cost_delta(state, registry, object, chars, player);
         !crate::mana::ManaCost::default().with_generic_delta(delta).is_empty()
             || kicker.as_ref().is_some_and(|k| !k.with_generic_delta(delta).is_empty())
     })
@@ -395,7 +419,7 @@ pub fn casts_during_resolution(
     for (face, chars, spell_ability) in resolution_cast_faces(state, registry, player, object) {
         // CR 118.6 — a face with no mana cost can't be paid for.
         let Some(printed) = chars.mana_cost.clone() else { continue };
-        let delta = state.spell_cost_delta(chars, player);
+        let delta = cast_cost_delta(state, registry, object, chars, player);
         let ctx = SpendContext::for_spell(chars.types, chars.colors);
         let has_x = printed.x_count() > 0;
         let x_values: Vec<u32> = if has_x { (0..=pool.total() as u32).collect() } else { vec![0] };
@@ -470,7 +494,7 @@ fn resolution_cast_can_owe_mana(
         .any(|(_, chars, spell_ability)| {
             let Some(printed) = chars.mana_cost.as_ref() else { return false };
             if castable_modes(state, object, player, spell_ability).is_empty() { return false; }
-            let delta = state.spell_cost_delta(chars, player);
+            let delta = cast_cost_delta(state, registry, object, chars, player);
             !printed.with_generic_delta(delta).is_empty()
                 || kicker.as_ref().is_some_and(|k| !k.with_generic_delta(delta).is_empty())
         })
@@ -490,7 +514,7 @@ fn free_casts_for_face(
     let kicker = crate::engine::kicker_cost_for(state, object);
     let mut out = Vec::new();
     if cast_restricted(state, player, registry, chars.types) { return Vec::new(); }
-    let delta = state.spell_cost_delta(chars, player);
+    let delta = cast_cost_delta(state, registry, object, chars, player);
     let ctx = SpendContext::for_spell(chars.types, chars.colors);
     let x_value = chars.mana_cost.as_ref().filter(|c| c.x_count() > 0).map(|_| 0);
     let mut variants = vec![(crate::mana::ManaCost::default().with_generic_delta(delta), Vec::new())];
@@ -1679,7 +1703,7 @@ fn legal_priority_actions(
         // cost: the mana cost with X's value, plus additional costs
         // (kicker). Applied below, after X and kicker, so a reduction
         // reaches their generic too.
-        let cost_delta = state.spell_cost_delta(cast_chars, player);
+        let cost_delta = cast_cost_delta(state, registry, id, cast_chars, player);
 
         let ctx = SpendContext::for_spell(
             cast_chars.types, cast_chars.colors);
@@ -2086,7 +2110,7 @@ fn legal_priority_actions(
         let Some(back_cost) = back.characteristics.mana_cost.clone()
             else { continue; };
         let back_cost = back_cost.with_generic_delta(
-            state.spell_cost_delta(&back.characteristics, player));
+            cast_cost_delta(state, registry, id, &back.characteristics, player));
 
         let back_is_instant_speed = back.characteristics.types.is_instant();
         if !cast_timing_ok(back_is_instant_speed, sorcery_speed_ok, sorcery_only) { continue; }
@@ -2149,7 +2173,7 @@ fn legal_priority_actions(
         let Some(right_cost) = right.characteristics.mana_cost.clone()
             else { continue; };
         let right_cost = right_cost.with_generic_delta(
-            state.spell_cost_delta(&right.characteristics, player));
+            cast_cost_delta(state, registry, id, &right.characteristics, player));
 
         let right_is_instant_speed = right.characteristics.types.is_instant();
         if !cast_timing_ok(right_is_instant_speed, sorcery_speed_ok, sorcery_only) { continue; }
@@ -2219,7 +2243,7 @@ fn legal_priority_actions(
             continue;
         };
         let face_cost = face_cost.with_generic_delta(
-            state.spell_cost_delta(&face.characteristics, player));
+            cast_cost_delta(state, registry, id, &face.characteristics, player));
         let face_is_instant_speed = face.characteristics.types.is_instant();
         if !cast_timing_ok(face_is_instant_speed, sorcery_speed_ok, sorcery_only) { continue; }
 
@@ -2285,7 +2309,7 @@ fn legal_priority_actions(
         let Some(printed_cost) = obj.characteristics.mana_cost.clone()
             else { continue; };
         let printed_cost = printed_cost.with_generic_delta(
-            state.spell_cost_delta(&obj.characteristics, player));
+            cast_cost_delta(state, registry, id, &obj.characteristics, player));
 
         let reqs: Vec<TargetRequirement> = registry.get(obj.card_id)
             .and_then(|def| def.spell_ability.as_ref())
@@ -2351,7 +2375,7 @@ fn legal_priority_actions(
         let Some(printed_cost) = obj.characteristics.mana_cost.clone()
             else { continue; };
         let printed_cost = printed_cost.with_generic_delta(
-            state.spell_cost_delta(&obj.characteristics, player));
+            cast_cost_delta(state, registry, id, &obj.characteristics, player));
 
         let reqs: Vec<TargetRequirement> = registry.get(obj.card_id)
             .and_then(|def| def.spell_ability.as_ref())
