@@ -51,7 +51,7 @@ pub fn play(args: &[String]) -> Result<()> {
     };
 
     let reg = arcana_cards::build_catalog();
-    let deck = arcana_cards::sample_deck(&reg, 7);
+    let deck = arcana_ai::deckeval::sample_deck(&reg, 7);
     let decks = vec![deck.clone(), deck.clone()];
     let seats = vec![
         make_seat(&p0, seed * 2 + 1, &decks)?,

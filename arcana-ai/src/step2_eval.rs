@@ -959,12 +959,12 @@ mod tests {
         let reg = arcana_cards::build_catalog();
         // Distinct deck tables per set so mixing up per-set deck indices would fail replay.
         let field_decks = vec![
-            arcana_cards::sample_deck(&reg, 7),
-            arcana_cards::sample_deck(&reg, 8),
+            crate::deckeval::sample_deck(&reg, 7),
+            crate::deckeval::sample_deck(&reg, 8),
         ];
         let capsule_decks = vec![
-            arcana_cards::sample_deck(&reg, 19),
-            arcana_cards::sample_deck(&reg, 20),
+            crate::deckeval::sample_deck(&reg, 19),
+            crate::deckeval::sample_deck(&reg, 20),
         ];
 
         let tmp = std::env::temp_dir().join(format!("arcana_step2_test_{}", std::process::id()));
@@ -1277,7 +1277,7 @@ mod tests {
     fn rollout_end_shift_spreads_across_decks_counts_terminals_and_skips_forced_moves() {
         let reg = arcana_cards::build_catalog();
         // 4 distinct decks so shuffled pairs with max_per_game=3 must touch >2 decks.
-        let decks: Vec<Vec<CardId>> = (1..=4).map(|s| arcana_cards::sample_deck(&reg, s)).collect();
+        let decks: Vec<Vec<CardId>> = (1..=4).map(|s| crate::deckeval::sample_deck(&reg, s)).collect();
         let mlp = ProjectedMlpValue::random_dummy(32, Activation::Relu, 13);
 
         let res = eval_rollout_end_shift(

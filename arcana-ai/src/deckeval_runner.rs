@@ -734,7 +734,7 @@ mod tests {
     fn capsule_budgets_play_a21s_policies() {
         use crate::search::play_match_recorded;
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let seats = vec![deck.clone(), deck.clone()];
         let actions = |mk: &dyn Fn(u64) -> Box<dyn StatePolicy>| {
             let (mut p0, mut p1) = (mk(11), mk(12));
@@ -770,7 +770,7 @@ mod tests {
     fn duel_shards_sum_to_run_gauntlet() {
         let reg = arcana_cards::build_catalog();
         let decks: Vec<Deck> = (1..=3)
-            .map(|s| Deck { name: format!("d{s}"), cards: arcana_cards::sample_deck(&reg, s) })
+            .map(|s| Deck { name: format!("d{s}"), cards: crate::deckeval::sample_deck(&reg, s) })
             .collect();
         let cfg = ExperimentConfig {
             referee: Referee::Random,

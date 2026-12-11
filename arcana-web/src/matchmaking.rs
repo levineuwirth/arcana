@@ -810,7 +810,7 @@ mod tests {
     }
 
     fn deck(reg: &'static CardRegistry) -> Vec<CardId> {
-        arcana_cards::sample_deck(reg, crate::DECK_SEED)
+        arcana_ai::deckeval::sample_deck(reg, crate::DECK_SEED)
     }
 
     fn profile(name: &str) -> PlayerProfile {

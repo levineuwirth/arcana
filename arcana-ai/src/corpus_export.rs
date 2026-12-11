@@ -852,7 +852,7 @@ mod tests {
     #[test]
     fn export_corpus_replays_projects_samples_and_validates() {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let decks = vec![deck.clone(), deck];
 
         let tmp = std::env::temp_dir().join(format!("arcana_corpus_export_test_{}", std::process::id()));

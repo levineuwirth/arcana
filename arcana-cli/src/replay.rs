@@ -40,7 +40,7 @@ pub fn selfplay(args: &[String]) -> Result<()> {
     let kind = args.get(4).map(String::as_str).unwrap_or("random");
 
     let reg = arcana_cards::build_catalog();
-    let deck = arcana_cards::sample_deck(&reg, 1);
+    let deck = arcana_ai::deckeval::sample_deck(&reg, 1);
     let decks = vec![deck.clone(), deck.clone()];
     let mut a = make_policy(kind, seed * 2 + 1, &decks);
     let mut b = make_policy(kind, seed * 2 + 2, &decks);
@@ -81,7 +81,7 @@ pub fn eval(args: &[String]) -> Result<()> {
     let candidates = flag("--candidates", 12)? as usize;
 
     let reg = arcana_cards::build_catalog();
-    let deck = arcana_cards::sample_deck(&reg, 7);
+    let deck = arcana_ai::deckeval::sample_deck(&reg, 7);
     let decks = vec![deck.clone(), deck.clone()];
     println!(
         "eval: {policy}(budget={rollouts} cap={cap} candidates={candidates}) \
@@ -127,7 +127,7 @@ pub fn arena(args: &[String]) -> Result<()> {
     let candidates = flag("--candidates", 10)? as usize;
 
     let reg = arcana_cards::build_catalog();
-    let deck = arcana_cards::sample_deck(&reg, 7);
+    let deck = arcana_ai::deckeval::sample_deck(&reg, 7);
     let decks = vec![deck.clone(), deck.clone()];
 
     let f_rand = |s: u64| -> Box<dyn StatePolicy> { Box::new(RandomStatePolicy::new(s)) };

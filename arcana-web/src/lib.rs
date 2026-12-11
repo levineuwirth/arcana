@@ -1033,7 +1033,7 @@ impl GameCore {
     /// Start a fresh game. `seed` controls the shuffle/RNG (the deck list itself
     /// is fixed by [`DECK_SEED`] so both seats play the same 40 cards).
     pub fn new(reg: &'static CardRegistry, seed: u64) -> Self {
-        Self::new_with_deck(reg, seed, arcana_cards::sample_deck(reg, DECK_SEED))
+        Self::new_with_deck(reg, seed, arcana_ai::deckeval::sample_deck(reg, DECK_SEED))
     }
 
     /// Start a fresh game where both seats play `deck` (a mirror match). Human in
@@ -1733,7 +1733,7 @@ mod tests {
     #[test]
     fn new_with_deck_uses_the_given_deck() {
         let reg = leaked_catalog();
-        let deck = arcana_cards::sample_deck(reg, 3);
+        let deck = arcana_ai::deckeval::sample_deck(reg, 3);
         let mut core = GameCore::new_with_deck(reg, 1, deck.clone());
         let s = core.snapshot();
         let p0 = &s.view.players[0];
@@ -1748,8 +1748,8 @@ mod tests {
     #[test]
     fn new_with_decks_gives_each_seat_its_deck() {
         let reg = leaked_catalog();
-        let human = arcana_cards::sample_deck(reg, 3);
-        let mut opponent = arcana_cards::sample_deck(reg, 9);
+        let human = arcana_ai::deckeval::sample_deck(reg, 3);
+        let mut opponent = arcana_ai::deckeval::sample_deck(reg, 9);
         opponent.truncate(opponent.len().saturating_sub(5)); // make the decks differ in size
         assert_ne!(human.len(), opponent.len(), "decks should differ for the test");
 
@@ -1766,8 +1766,8 @@ mod tests {
     #[test]
     fn from_match_config_builds_a_duel_and_rejects_bad_input() {
         let reg = leaked_catalog();
-        let human = arcana_cards::sample_deck(reg, 3);
-        let opp = arcana_cards::sample_deck(reg, 9);
+        let human = arcana_ai::deckeval::sample_deck(reg, 3);
+        let opp = arcana_ai::deckeval::sample_deck(reg, 9);
         let local = |deck: Vec<CardId>| SeatSpec::Local {
             profile: PlayerProfile { name: "Levi".into() },
             deck, identity: DeckIdentity::default(),
@@ -1856,7 +1856,7 @@ mod tests {
     #[test]
     fn random_first_player_gives_both_seats_the_play() {
         let reg = leaked_catalog();
-        let human = arcana_cards::sample_deck(reg, 3);
+        let human = arcana_ai::deckeval::sample_deck(reg, 3);
         let mut saw = [false; 2];
         for seed in 1..=32u64 {
             let cfg = MatchConfig {
@@ -1933,7 +1933,7 @@ mod tests {
     #[test]
     fn derive_deck_identity_from_sample_deck() {
         let reg = leaked_catalog();
-        let deck = arcana_cards::sample_deck(reg, 3);
+        let deck = arcana_ai::deckeval::sample_deck(reg, 3);
         assert!(!deck.is_empty());
         let id = derive_deck_identity(reg, &deck, None);
         assert_ne!(id.colors.0, 0, "a sample deck has colored cards");
@@ -1961,7 +1961,7 @@ mod tests {
             assert!(p.identity.portrait.is_some(), "{} has a signature card", p.id);
         }
         // Each rival's deck builds a valid duel as the opponent seat.
-        let human = arcana_cards::sample_deck(reg, 3);
+        let human = arcana_ai::deckeval::sample_deck(reg, 3);
         let p = &roster[0];
         let cfg = MatchConfig {
             seats: vec![
@@ -2017,7 +2017,7 @@ mod tests {
     /// A two-HUMAN game on one `GameCore` (no bot) — the shape a networked duel
     /// runs. Tests reach into the private fields directly (child module).
     fn two_human_core(reg: &'static CardRegistry, seed: u64) -> GameCore {
-        let deck = arcana_cards::sample_deck(reg, DECK_SEED);
+        let deck = arcana_ai::deckeval::sample_deck(reg, DECK_SEED);
         let seats = vec![Seat::Human, Seat::Human];
         let session = Session::new(vec![deck.clone(), deck], reg, seats, seed);
         GameCore { reg, events_seen: GameCore::fresh_event_cursor(&session), session, legal: Vec::new(), awaiting: None }
@@ -2100,7 +2100,7 @@ mod tests {
         let cfg = MatchConfig {
             seats: vec![
                 SeatSpec::Local { profile: PlayerProfile { name: "me".into() },
-                    deck: arcana_cards::sample_deck(reg, DECK_SEED), identity: DeckIdentity::default() },
+                    deck: arcana_ai::deckeval::sample_deck(reg, DECK_SEED), identity: DeckIdentity::default() },
                 SeatSpec::Bot { profile: ps[0].profile.clone(), agenda: ps[0].agenda.clone(),
                     deck: ps[0].deck.clone(), identity: ps[0].identity.clone(), difficulty: Difficulty::Easy },
             ],
@@ -2118,8 +2118,8 @@ mod tests {
     #[test]
     fn resume_two_human_reproduces_state() {
         let reg = leaked_catalog();
-        let deck0 = arcana_cards::sample_deck(reg, 7);
-        let deck1 = arcana_cards::sample_deck(reg, 9);
+        let deck0 = arcana_ai::deckeval::sample_deck(reg, 7);
+        let deck1 = arcana_ai::deckeval::sample_deck(reg, 9);
 
         // Drive one ply on `core`: whichever seat is to act plays a developing
         // action (falling back to index 0). Returns false at game over / no move.
@@ -2174,7 +2174,7 @@ mod tests {
     #[test]
     fn the_bot_searches_sampled_worlds() {
         let reg = leaked_catalog();
-        let decks = vec![arcana_cards::sample_deck(reg, 3), arcana_cards::sample_deck(reg, 9)];
+        let decks = vec![arcana_ai::deckeval::sample_deck(reg, 3), arcana_ai::deckeval::sample_deck(reg, 9)];
         for difficulty in [Difficulty::Easy, Difficulty::Normal, Difficulty::Hard] {
             for style in [Playstyle::Aggressive, Playstyle::Balanced, Playstyle::Controlling] {
                 assert!(GameCore::bot_policy(7, difficulty, style, decks.clone()).is_sampled(),
@@ -2195,7 +2195,7 @@ mod tests {
     #[test]
     fn suggestions_rank_from_sampled_worlds() {
         let reg = leaked_catalog();
-        let (human, opponent) = (arcana_cards::sample_deck(reg, 3), arcana_cards::sample_deck(reg, 9));
+        let (human, opponent) = (arcana_ai::deckeval::sample_deck(reg, 3), arcana_ai::deckeval::sample_deck(reg, 9));
         let mut core = GameCore::new_with_decks(reg, 5, human.clone(), opponent.clone());
         let mut cur = core.snapshot();
         for _ in 0..200 {
@@ -2237,7 +2237,7 @@ mod tests {
     #[test]
     fn a_suggested_play_applies_its_whole_plan() {
         let reg = leaked_catalog();
-        let (human, opponent) = (arcana_cards::sample_deck(reg, 3), arcana_cards::sample_deck(reg, 9));
+        let (human, opponent) = (arcana_ai::deckeval::sample_deck(reg, 3), arcana_ai::deckeval::sample_deck(reg, 9));
         let mut core = GameCore::new_with_decks(reg, 5, human, opponent);
         let mut cur = core.snapshot();
         let mut found = None;

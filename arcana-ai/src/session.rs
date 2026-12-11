@@ -430,7 +430,7 @@ mod tests {
     #[test]
     fn first_player_choice_starts_the_chosen_seat() {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         for first in [0u8, 1] {
             let seats = vec![Seat::Human, Seat::Human];
             let mut s = Session::new_first_player(
@@ -454,7 +454,7 @@ mod tests {
     #[test]
     fn scripted_human_vs_bot_completes() {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let seats = vec![Seat::Human, Seat::Bot(Box::new(RandomStatePolicy::new(2)))];
         let mut session = Session::new(vec![deck.clone(), deck], &reg, seats, 42);
 
@@ -520,7 +520,7 @@ mod tests {
         // Returns whether any *surfaced* priority window had no meaningful play.
         fn run(level: AutoPass) -> bool {
             let reg = arcana_cards::build_catalog();
-            let deck = arcana_cards::sample_deck(&reg, 7);
+            let deck = crate::deckeval::sample_deck(&reg, 7);
             let seats = vec![Seat::Human, Seat::Human];
             let mut session = Session::new(vec![deck.clone(), deck], &reg, seats, 7);
             session.set_auto_pass(0, level);
@@ -566,7 +566,7 @@ mod tests {
     fn auto_pass_level_is_per_seat() {
         use arcana_core::legal_actions::has_meaningful_play;
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
 
         // Dead priority windows surfaced to each seat, under the given levels.
         let run = |levels: [AutoPass; 2]| -> [usize; 2] {
@@ -700,7 +700,7 @@ mod tests {
     fn scripted_human_develops_and_attacks() {
         use arcana_core::combat::{attacker_options, match_attack, match_block, AttackerDeclaration};
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
 
         // The human dispatches on the actual legal-action SHAPES (exactly like
         // the CLI frontend), not the DecisionContext — so the test exercises the
@@ -756,7 +756,7 @@ mod tests {
         // Uses the SAME "take any real action" script as the default combat test.
         use arcana_core::combat::{attacker_options, match_attack, match_block, AttackerDeclaration};
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let mut total_attacks = 0;
         for seed in 0u64..6 {
             let seats = vec![Seat::Human, Seat::Bot(Box::new(RandomStatePolicy::new(seed*7+1)))];
@@ -792,7 +792,7 @@ mod tests {
     #[test]
     fn all_bots_runs_to_completion() {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 3);
+        let deck = crate::deckeval::sample_deck(&reg, 3);
         let seats = vec![
             Seat::Bot(Box::new(RandomStatePolicy::new(1))),
             Seat::Bot(Box::new(RandomStatePolicy::new(2))),
