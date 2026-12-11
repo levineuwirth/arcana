@@ -198,6 +198,11 @@ fn sha256_reader_hex(mut r: impl Read) -> std::io::Result<String> {
     Ok(hex)
 }
 
+/// Compute lowercase hex SHA-256 of an in-memory byte slice.
+pub fn sha256_bytes_hex(bytes: &[u8]) -> String {
+    sha256_reader_hex(std::io::Cursor::new(bytes)).expect("in-memory sha256 read")
+}
+
 /// Compute lowercase hex SHA-256 of `path`.
 pub fn sha256_file_hex(path: &Path) -> Result<String, String> {
     let f = File::open(path).map_err(|e| format!("open {}: {e}", path.display()))?;
@@ -1112,6 +1117,10 @@ mod tests {
         );
         assert_eq!(
             sha256_reader_hex(std::io::Cursor::new(b"abc")).unwrap(),
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
+        assert_eq!(
+            sha256_bytes_hex(b"abc"),
             "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
         );
         assert_eq!(

@@ -1157,15 +1157,15 @@ mod tests {
         let decks = field_decks(playable_decks(&loaded, 60, 60), &manifest)
             .unwrap_or_else(|why| panic!("the manifest's field cannot be played: {why}"));
 
-        let model_sha = crate::corpus_export::sha256_file_hex(std::path::Path::new(&model_path))
-            .expect("hash A23_MODEL");
+        let model_bytes = std::fs::read(&model_path).expect("read A23_MODEL");
+        let model_sha = crate::corpus_export::sha256_bytes_hex(&model_bytes);
         if let Some(ref exp_sha) = expect_model_sha {
             assert_eq!(
                 &model_sha, exp_sha,
                 "A23_MODEL sha256 {model_sha} != A23_EXPECT_MODEL_SHA {exp_sha}"
             );
         }
-        let mlp = ProjectedMlpValue::from_file(&model_path).expect("load A23_MODEL");
+        let mlp = ProjectedMlpValue::from_bytes(&model_bytes).expect("load A23_MODEL");
         if let Some(exp) = expect_encoder {
             assert_eq!(
                 mlp.pt_mode(),
