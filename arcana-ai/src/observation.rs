@@ -140,21 +140,6 @@ pub enum CreaturePtMode {
 }
 
 impl CreaturePtMode {
-    pub(crate) fn to_code(self) -> u32 {
-        match self {
-            CreaturePtMode::Printed => 1,
-            CreaturePtMode::Computed => 2,
-        }
-    }
-
-    pub(crate) fn from_code(code: u32) -> Result<Self, String> {
-        match code {
-            1 => Ok(CreaturePtMode::Printed),
-            2 => Ok(CreaturePtMode::Computed),
-            other => Err(format!("unknown AWGT encoder code {other}")),
-        }
-    }
-
     /// Short CLI/config tag (`"printed_pt"` or `"computed_pt"`).
     pub fn short_tag(self) -> &'static str {
         match self {
@@ -395,6 +380,160 @@ pub const BASIC_E3_EXTRA_PER_PLAYER: usize = 22;
 /// Total extra structural floats for a 2-player game (`2 * 22 = 44`), ordered
 /// `[perspective_player (22) | opponent (22)]` (canonical `[0, 1]` when `None`).
 pub const BASIC_E3_EXTRA_DIM_TWO_PLAYERS: usize = 2 * BASIC_E3_EXTRA_PER_PLAYER;
+
+/// Total vector length emitted by [`BasicE3Encoder`] for a 2-player game:
+/// `BasicE2(computed_pt)` (123) + `BasicE3` extras (44) = **167 floats**.
+pub const BASIC_E3_DIM_TWO_PLAYERS: usize =
+    BASIC_E2_DIM_TWO_PLAYERS + BASIC_E3_EXTRA_DIM_TWO_PLAYERS;
+
+/// E3 (identity-free structural) encoder for 2-player games (A2.5):
+/// concatenates [`BasicE2Encoder::for_two_players_computed_pt`] (`0..123`) and
+/// [`encode_e3_extras_into`] (`123..167`). Caller must pass a projected state
+/// (`information_set::project`) to enforce hidden-information honesty.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct BasicE3Encoder;
+
+impl BasicE3Encoder {
+    pub fn for_two_players() -> Self {
+        Self
+    }
+}
+
+impl Encoder for BasicE3Encoder {
+    fn dim(&self) -> usize {
+        BASIC_E3_DIM_TWO_PLAYERS
+    }
+
+    fn encode_into(&self, state: &GameState, perspective: Option<PlayerId>, buf: &mut [f32]) {
+        assert!(
+            buf.len() >= BASIC_E3_DIM_TWO_PLAYERS,
+            "buf too small: need {}, got {}",
+            BASIC_E3_DIM_TWO_PLAYERS,
+            buf.len()
+        );
+        BasicE2Encoder::for_two_players_computed_pt().encode_into(
+            state,
+            perspective,
+            &mut buf[..BASIC_E2_DIM_TWO_PLAYERS],
+        );
+        let extra: &mut [f32; BASIC_E3_EXTRA_DIM_TWO_PLAYERS] = (&mut buf
+            [BASIC_E2_DIM_TWO_PLAYERS..BASIC_E3_DIM_TWO_PLAYERS])
+            .try_into()
+            .expect("exact BasicE3 extra slice");
+        encode_e3_extras_into(state, perspective, extra);
+    }
+}
+
+/// Which 2-player leaf encoder an `AWGT` checkpoint or corpus export uses.
+///
+/// Embedded as `encoder_code` in `AWGT` v2 headers (`1`, `2`, `3`) and checked
+/// strictly against feature dimension `d` at load time.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum LeafEncoderKind {
+    /// `BasicE2Encoder` with static printed P/T (`123` floats, AWGT v1/v2 code `1`).
+    BasicE2Printed,
+    /// `BasicE2Encoder` with layer-computed P/T (`123` floats, AWGT v2 code `2`).
+    BasicE2Computed,
+    /// `BasicE3Encoder` (`BasicE2(computed_pt)` + 44 structural extras, `167` floats, AWGT v2 code `3`).
+    BasicE3,
+}
+
+impl From<CreaturePtMode> for LeafEncoderKind {
+    fn from(mode: CreaturePtMode) -> Self {
+        match mode {
+            CreaturePtMode::Printed => LeafEncoderKind::BasicE2Printed,
+            CreaturePtMode::Computed => LeafEncoderKind::BasicE2Computed,
+        }
+    }
+}
+
+impl LeafEncoderKind {
+    /// Input feature dimension for a 2-player game.
+    pub const fn dim(self) -> usize {
+        match self {
+            LeafEncoderKind::BasicE2Printed | LeafEncoderKind::BasicE2Computed => {
+                BASIC_E2_DIM_TWO_PLAYERS
+            }
+            LeafEncoderKind::BasicE3 => BASIC_E3_DIM_TWO_PLAYERS,
+        }
+    }
+
+    /// `AWGT` v2 `encoder_code` integer.
+    pub const fn to_code(self) -> u32 {
+        match self {
+            LeafEncoderKind::BasicE2Printed => 1,
+            LeafEncoderKind::BasicE2Computed => 2,
+            LeafEncoderKind::BasicE3 => 3,
+        }
+    }
+
+    pub fn from_code(code: u32) -> Result<Self, String> {
+        match code {
+            1 => Ok(LeafEncoderKind::BasicE2Printed),
+            2 => Ok(LeafEncoderKind::BasicE2Computed),
+            3 => Ok(LeafEncoderKind::BasicE3),
+            other => Err(format!("unknown AWGT encoder code {other}")),
+        }
+    }
+
+    /// Short CLI/config tag (`"printed_pt"`, `"computed_pt"`, `"basic_e3"`).
+    pub const fn short_tag(self) -> &'static str {
+        match self {
+            LeafEncoderKind::BasicE2Printed => "printed_pt",
+            LeafEncoderKind::BasicE2Computed => "computed_pt",
+            LeafEncoderKind::BasicE3 => "basic_e3",
+        }
+    }
+
+    /// Provenance tag stored in `meta.json`.
+    pub const fn meta_tag(self) -> &'static str {
+        match self {
+            LeafEncoderKind::BasicE2Printed => "basic_e2_printed_pt",
+            LeafEncoderKind::BasicE2Computed => "basic_e2_computed_pt",
+            LeafEncoderKind::BasicE3 => "basic_e3",
+        }
+    }
+
+    pub fn from_tag(s: &str) -> Result<Self, String> {
+        match s {
+            "printed_pt" | "basic_e2_printed_pt" => Ok(LeafEncoderKind::BasicE2Printed),
+            "computed_pt" | "basic_e2_computed_pt" => Ok(LeafEncoderKind::BasicE2Computed),
+            "basic_e3" => Ok(LeafEncoderKind::BasicE3),
+            other => Err(format!(
+                "unknown encoder tag {other:?} (expected printed_pt, computed_pt, or basic_e3)"
+            )),
+        }
+    }
+
+    /// Underlying creature P/T mode (`Printed` for `BasicE2Printed`, `Computed`
+    /// for `BasicE2Computed` and `BasicE3`).
+    pub const fn pt_mode(self) -> CreaturePtMode {
+        match self {
+            LeafEncoderKind::BasicE2Printed => CreaturePtMode::Printed,
+            LeafEncoderKind::BasicE2Computed | LeafEncoderKind::BasicE3 => CreaturePtMode::Computed,
+        }
+    }
+
+    /// Encode a 2-player state into `buf[..self.dim()]` without heap allocation.
+    pub fn encode_two_players_into(
+        self,
+        state: &GameState,
+        perspective: Option<PlayerId>,
+        buf: &mut [f32],
+    ) {
+        match self {
+            LeafEncoderKind::BasicE2Printed => {
+                BasicE2Encoder::for_two_players().encode_into(state, perspective, buf);
+            }
+            LeafEncoderKind::BasicE2Computed => {
+                BasicE2Encoder::for_two_players_computed_pt().encode_into(state, perspective, buf);
+            }
+            LeafEncoderKind::BasicE3 => {
+                BasicE3Encoder::for_two_players().encode_into(state, perspective, buf);
+            }
+        }
+    }
+}
 
 /// Encode the 44 perspective-symmetric `BasicE3` extra structural features for
 /// a 2-player game into `buf`.
@@ -1285,6 +1424,7 @@ mod tests {
     fn encoders(deck: &[CardId], reg: &CardRegistry) -> Vec<Box<dyn Encoder>> {
         vec![Box::new(BasicE2Encoder::for_two_players()),
              Box::new(BasicE2Encoder::for_two_players_computed_pt()),
+             Box::new(BasicE3Encoder::for_two_players()),
              Box::new(IdentityEncoder::from_card_ids(2, deck, reg))]
     }
 
@@ -1656,5 +1796,13 @@ mod tests {
         // Player 1 (indices 22..44): check blocking power = 2 and stack = 0.
         assert_eq!(buf[22 + 20], sat_tanh(2.0, 10.0), "p1 blocking_power = 2");
         assert_eq!(buf[22 + 21], log_size(0), "p1 stack entries = 0");
+
+        // BasicE3Encoder must equal BasicE2(computed_pt) ++ encode_e3_extras_into bit-for-bit.
+        let full = BasicE3Encoder::for_two_players().encode(&state, Some(0));
+        assert_eq!(full.len(), BASIC_E3_DIM_TWO_PLAYERS);
+        assert_eq!(BASIC_E3_DIM_TWO_PLAYERS, 167);
+        let base = BasicE2Encoder::for_two_players_computed_pt().encode(&state, Some(0));
+        assert_eq!(&full[..BASIC_E2_DIM_TWO_PLAYERS], &base[..]);
+        assert_eq!(&full[BASIC_E2_DIM_TWO_PLAYERS..], &buf[..]);
     }
 }

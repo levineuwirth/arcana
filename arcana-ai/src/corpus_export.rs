@@ -35,8 +35,8 @@ use arcana_core::types::{CardId, PlayerId, SmallString};
 
 use crate::information_set::project;
 use crate::observation::{
-    collect_visible_card_tokens, encode_e3_extras_into, BasicE2Encoder, CreaturePtMode, Encoder,
-    BASIC_E2_DIM_TWO_PLAYERS, BASIC_E3_EXTRA_DIM_TWO_PLAYERS, VISIBLE_ID_ZONES,
+    collect_visible_card_tokens, encode_e3_extras_into, CreaturePtMode, LeafEncoderKind,
+    BASIC_E3_DIM_TWO_PLAYERS, BASIC_E3_EXTRA_DIM_TWO_PLAYERS, VISIBLE_ID_ZONES,
 };
 
 /// Metadata for a single parsed `game` row.
@@ -439,6 +439,34 @@ pub fn export_corpus_files_with_encoder(
     expected_pimc: Option<&str>,
     pt_mode: CreaturePtMode,
 ) -> Result<ExportStats, String> {
+    export_corpus_files_with_leaf_encoder(
+        tsv_paths,
+        out_dir,
+        decks,
+        registry,
+        lab_stride,
+        both_perspectives,
+        expected_base,
+        expected_pimc,
+        LeafEncoderKind::from(pt_mode),
+    )
+}
+
+/// Like [`export_corpus_files`], selecting any [`LeafEncoderKind`]
+/// (`BasicE2Printed`, `BasicE2Computed`, or `BasicE3`) and recording `"encoder"`
+/// and `"dim"` in `meta.json`.
+#[allow(clippy::too_many_arguments)]
+pub fn export_corpus_files_with_leaf_encoder(
+    tsv_paths: &[impl AsRef<Path>],
+    out_dir: impl AsRef<Path>,
+    decks: &[Vec<CardId>],
+    registry: &CardRegistry,
+    lab_stride: usize,
+    both_perspectives: bool,
+    expected_base: Option<u64>,
+    expected_pimc: Option<&str>,
+    encoder: LeafEncoderKind,
+) -> Result<ExportStats, String> {
     if lab_stride == 0 {
         return Err("lab_stride must be >= 1".to_string());
     }
@@ -466,9 +494,8 @@ pub fn export_corpus_files_with_encoder(
     writeln!(games_w, "game_idx\tkey\tset\tpair_or_deck\trep\tseat0\tseat1\tending\twinner\tn_rows")
         .map_err(|e| format!("write games.tsv header: {e}"))?;
 
-    let encoder = BasicE2Encoder::with_pt_mode(2, pt_mode);
     let mut stats = ExportStats::default();
-    let mut feat_buf = [0.0f32; BASIC_E2_DIM_TWO_PLAYERS];
+    let mut feat_buf = [0.0f32; BASIC_E3_DIM_TWO_PLAYERS];
     let mut seen_keys: HashSet<String> = HashSet::new();
     let mut waves = WaveTracker::default();
     let mut meta_set: Option<String> = None;
@@ -636,7 +663,7 @@ pub fn export_corpus_files_with_encoder(
                         &labs,
                         decks,
                         registry,
-                        &encoder,
+                        encoder,
                         lab_stride,
                         both_perspectives,
                         game_idx,
@@ -689,11 +716,12 @@ pub fn export_corpus_files_with_encoder(
     // Write provenance metadata (`meta.json`) so downstream training/audit scripts
     // verify base, set, budget, stride, and encoder instead of trusting CLI paths alone.
     let meta_json = format!(
-        "{{\n  \"set\": {},\n  \"base\": {},\n  \"pimc\": {},\n  \"encoder\": \"{}\",\n  \"lab_stride\": {},\n  \"both_perspectives\": {},\n  \"games\": {},\n  \"rows\": {}\n}}\n",
+        "{{\n  \"set\": {},\n  \"base\": {},\n  \"pimc\": {},\n  \"encoder\": \"{}\",\n  \"dim\": {},\n  \"lab_stride\": {},\n  \"both_perspectives\": {},\n  \"games\": {},\n  \"rows\": {}\n}}\n",
         meta_set.as_deref().map(|s| format!("\"{s}\"")).unwrap_or_else(|| "null".to_string()),
         meta_base.map(|b| b.to_string()).unwrap_or_else(|| "null".to_string()),
         meta_pimc.as_deref().map(|s| format!("\"{s}\"")).unwrap_or_else(|| "null".to_string()),
-        pt_mode.meta_tag(),
+        encoder.meta_tag(),
+        encoder.dim(),
         lab_stride,
         both_perspectives,
         stats.games,
@@ -713,11 +741,11 @@ fn replay_and_export_game(
     labs: &[ParsedLab],
     decks: &[Vec<CardId>],
     registry: &CardRegistry,
-    encoder: &BasicE2Encoder,
+    encoder: LeafEncoderKind,
     lab_stride: usize,
     both_perspectives: bool,
     game_idx: u32,
-    feat_buf: &mut [f32; BASIC_E2_DIM_TWO_PLAYERS],
+    feat_buf: &mut [f32; BASIC_E3_DIM_TWO_PLAYERS],
     x_w: &mut BufWriter<File>,
     y_w: &mut BufWriter<File>,
     g_w: &mut BufWriter<File>,
@@ -799,8 +827,8 @@ fn write_projected_row(
     target: f32,
     is_mover: u8,
     game_idx: u32,
-    encoder: &BasicE2Encoder,
-    feat_buf: &mut [f32; BASIC_E2_DIM_TWO_PLAYERS],
+    encoder: LeafEncoderKind,
+    feat_buf: &mut [f32; BASIC_E3_DIM_TWO_PLAYERS],
     x_w: &mut BufWriter<File>,
     y_w: &mut BufWriter<File>,
     g_w: &mut BufWriter<File>,
@@ -808,8 +836,9 @@ fn write_projected_row(
     p_w: &mut BufWriter<File>,
 ) -> Result<(), String> {
     let obs = project(state, perspective);
-    encoder.encode_into(&obs.state, Some(perspective), feat_buf);
-    for &v in feat_buf.iter() {
+    let d = encoder.dim();
+    encoder.encode_two_players_into(&obs.state, Some(perspective), &mut feat_buf[..d]);
+    for &v in &feat_buf[..d] {
         x_w.write_all(&v.to_le_bytes()).map_err(|e| format!("write X.f32: {e}"))?;
     }
     y_w.write_all(&target.to_le_bytes()).map_err(|e| format!("write y.f32: {e}"))?;
@@ -1264,6 +1293,7 @@ fn write_probe_row(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::observation::{BasicE2Encoder, Encoder, BASIC_E2_DIM_TWO_PLAYERS};
     use crate::search::{RandomStatePolicy, StatePolicy};
 
     /// Build a synthetic `teacher_corpus.rs`-format TSV shard by playing two
@@ -1690,6 +1720,49 @@ mod tests {
             assert!(tok < max_tok, "token {tok} out of range < {max_tok}");
         }
 
+        // Native BasicE3 export must equal Computed (0..123) ++ X_extra.f32 (123..167) bit-for-bit.
+        let e3_out = tmp.join("e3_out");
+        let e3_stats = export_corpus_files_with_leaf_encoder(
+            &[&tsv],
+            &e3_out,
+            &decks,
+            &reg,
+            4,
+            true,
+            Some(9999),
+            Some("pimc 16/160/10"),
+            LeafEncoderKind::BasicE3,
+        )
+        .expect("native basic_e3 export succeeds");
+        assert_eq!(e3_stats, base_stats);
+        let e3_meta: serde_json::Value =
+            serde_json::from_str(&std::fs::read_to_string(e3_out.join("meta.json")).unwrap()).unwrap();
+        assert_eq!(e3_meta["encoder"], "basic_e3");
+        assert_eq!(e3_meta["dim"], BASIC_E3_DIM_TWO_PLAYERS);
+
+        let base_x_bytes = std::fs::read(base_out.join("X.f32")).unwrap();
+        let e3_x_bytes = std::fs::read(e3_out.join("X.f32")).unwrap();
+        assert_eq!(
+            e3_x_bytes.len(),
+            e3_stats.rows as usize * BASIC_E3_DIM_TWO_PLAYERS * 4
+        );
+        let base_stride = BASIC_E2_DIM_TWO_PLAYERS * 4;
+        let extra_stride = BASIC_E3_EXTRA_DIM_TWO_PLAYERS * 4;
+        let e3_stride = BASIC_E3_DIM_TWO_PLAYERS * 4;
+        for r in 0..(e3_stats.rows as usize) {
+            let row_e3 = &e3_x_bytes[r * e3_stride..(r + 1) * e3_stride];
+            assert_eq!(
+                &row_e3[..base_stride],
+                &base_x_bytes[r * base_stride..(r + 1) * base_stride],
+                "row {r} E2 prefix mismatch"
+            );
+            assert_eq!(
+                &row_e3[base_stride..],
+                &x_bytes[r * extra_stride..(r + 1) * extra_stride],
+                "row {r} E3 extra suffix mismatch"
+            );
+        }
+
         let _ = std::fs::remove_dir_all(&tmp);
     }
 
@@ -1815,9 +1888,9 @@ mod tests {
             Ok(s) => s.parse().unwrap_or_else(|_| panic!("EX_STRIDE={s:?} is not a valid usize")),
             Err(e) => panic!("failed reading EX_STRIDE: {e}"),
         };
-        let pt_mode: CreaturePtMode = match std::env::var("EX_ENCODER") {
-            Err(std::env::VarError::NotPresent) => CreaturePtMode::Printed,
-            Ok(s) => CreaturePtMode::from_tag(&s).unwrap_or_else(|e| panic!("EX_ENCODER: {e}")),
+        let encoder: LeafEncoderKind = match std::env::var("EX_ENCODER") {
+            Err(std::env::VarError::NotPresent) => LeafEncoderKind::BasicE2Printed,
+            Ok(s) => LeafEncoderKind::from_tag(&s).unwrap_or_else(|e| panic!("EX_ENCODER: {e}")),
             Err(e) => panic!("failed reading EX_ENCODER: {e}"),
         };
 
@@ -1850,7 +1923,7 @@ mod tests {
         }
         assert!(!files.is_empty(), "no verified .tsv shards found in {in_dirs}");
 
-        let stats = export_corpus_files_with_encoder(
+        let stats = export_corpus_files_with_leaf_encoder(
             &files,
             &out_dir,
             &decks,
@@ -1859,12 +1932,12 @@ mod tests {
             true,
             Some(expected_base),
             Some(expected_pimc.as_str()),
-            pt_mode,
+            encoder,
         )
         .expect("export failed");
         println!(
-            "exported set={set} base={expected_base} pimc={expected_pimc:?} encoder={} files={} games={} total_labs={} sampled_labs={} rows={} out={out_dir}",
-            pt_mode.meta_tag(), files.len(), stats.games, stats.total_labs, stats.sampled_labs, stats.rows
+            "exported set={set} base={expected_base} pimc={expected_pimc:?} encoder={} dim={} files={} games={} total_labs={} sampled_labs={} rows={} out={out_dir}",
+            encoder.meta_tag(), encoder.dim(), files.len(), stats.games, stats.total_labs, stats.sampled_labs, stats.rows
         );
     }
 }
