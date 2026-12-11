@@ -61,7 +61,7 @@ use arcana_core::objects::GameObject;
 use arcana_core::registry::CardRegistry;
 use arcana_core::state::GameState;
 use arcana_core::turn::{Phase, Step};
-use arcana_core::types::{CardId, Color, PlayerId, PtValue, SmallString};
+use arcana_core::types::{CardId, Color, CounterKind, PlayerId, PtValue, SmallString};
 use arcana_core::zones::Zone;
 
 // =============================================================================
@@ -288,6 +288,295 @@ impl Encoder for BasicE2Encoder {
 /// Deliberately excludes opponent hand + all libraries (hidden information a
 /// real player cannot see). Order is the per-vocab-card feature-block layout.
 const ID_ZONES: usize = 5; // own hand, own bf, opp bf, own gy, opp gy
+
+/// Public alias for the 5 perspective-relative visible zones used by sparse
+/// card-identity representations (`0=own hand`, `1=own bf`, `2=opp bf`,
+/// `3=own gy`, `4=opp gy`).
+pub const VISIBLE_ID_ZONES: usize = ID_ZONES;
+
+/// Collect sparse `(zone_slot * vocab_len + vocab_idx)` `u16` tokens for every
+/// vocabulary card present in the 5 perspective-visible zones of `state`
+/// (`0=own hand`, `1=own bf`, `2=opp bf`, `3=own gy`, `4=opp gy`).
+///
+/// Multiple copies of a card in the same zone emit multiple identical tokens so
+/// `EmbeddingBag(mode="sum")` equals a linear projection of the count vector.
+/// Tokens are appended to `out` and the appended slice is sorted for
+/// determinism across arena hash order.
+///
+/// Caller must pass a projected state (`information_set::project`) when
+/// opponent face-down permanents may exist on the battlefield.
+pub fn collect_visible_card_tokens(
+    state: &GameState,
+    perspective: Option<PlayerId>,
+    index: &HashMap<SmallString, usize>,
+    vocab_len: usize,
+    out: &mut Vec<u16>,
+) {
+    if vocab_len == 0 {
+        return;
+    }
+    assert!(
+        vocab_len * VISIBLE_ID_ZONES <= u16::MAX as usize,
+        "vocab_len ({vocab_len}) * VISIBLE_ID_ZONES exceeds u16::MAX"
+    );
+    let start = out.len();
+    let me = perspective.unwrap_or(0);
+    let opp = state.opponents_of(me).next();
+
+    let push_zone = |zone: Zone, slot: usize, out: &mut Vec<u16>| {
+        let base = slot * vocab_len;
+        for o in state.objects.objects_in_zone(zone) {
+            if let Some(&idx) = index.get(&o.characteristics.name) {
+                out.push((base + idx) as u16);
+            }
+        }
+    };
+
+    // Slot 0: own hand (visible to perspective player).
+    push_zone(Zone::Hand(me), 0, out);
+    // Slots 1 & 2: own and opponent battlefields (public zones).
+    for o in state.objects.objects_in_zone(Zone::Battlefield) {
+        let slot = if o.controller == me {
+            1
+        } else if Some(o.controller) == opp {
+            2
+        } else {
+            continue;
+        };
+        if let Some(&idx) = index.get(&o.characteristics.name) {
+            out.push((slot * vocab_len + idx) as u16);
+        }
+    }
+    // Slots 3 & 4: own and opponent graveyards (public zones).
+    push_zone(Zone::Graveyard(me), 3, out);
+    if let Some(opp) = opp {
+        push_zone(Zone::Graveyard(opp), 4, out);
+    }
+
+    out[start..].sort_unstable();
+}
+
+// =============================================================================
+// BasicE3 extra structural features (A2.5 Probe 2B)
+// =============================================================================
+
+/// Per-player structural extras appended to `BasicE2(computed_pt)` in `BasicE3`.
+///
+/// Layout per player (`22` floats, all in `[-1, 1]`, perspective-symmetric):
+/// - Group A (`0..3`, computed counts & mana):
+///   - `0`: `log_size(computed_creatures)` (includes animated lands/vehicles)
+///   - `1`: `log_size(tapped_computed_creatures)`
+///   - `2`: `log_size(untapped_lands)`
+/// - Group B (`3..8`, loyalty, counters, emblems):
+///   - `3`: `sat_tanh(total_planeswalker_loyalty, 10.0)`
+///   - `4`: `sat_tanh(max_planeswalker_loyalty, 6.0)`
+///   - `5`: `sat_tanh(total_plus_one_counters, 10.0)`
+///   - `6`: `log_size(creatures_with_plus_one_counters)`
+///   - `7`: `log_size(command_zone_emblems)`
+/// - Group C (`8..15`, board geometry):
+///   - `8`: `sat_tanh(untapped_creature_power, 10.0)`
+///   - `9`: `sat_tanh(untapped_creature_toughness, 10.0)`
+///   - `10`: `sat_tanh(ready_attack_power, 10.0)` (untapped & (!summoning_sick || Haste))
+///   - `11`: `sat_tanh(flying_power, 10.0)`
+///   - `12`: `sat_tanh(trample_power, 10.0)`
+///   - `13`: `sat_tanh(max_creature_power, 6.0)`
+///   - `14`: `sat_tanh(max_creature_toughness, 6.0)`
+/// - Group D (`15..18`, multi-scale):
+///   - `15`: `log_size(computed_total_power)`
+///   - `16`: `log_size(computed_total_toughness)`
+///   - `17`: `sat_tanh(life, 5.0)`
+/// - Group E (`18..22`, active combat & stack):
+///   - `18`: `sat_tanh(attacking_power, 10.0)`
+///   - `19`: `sat_tanh(unblocked_attacking_power, 10.0)`
+///   - `20`: `sat_tanh(blocking_power, 10.0)`
+///   - `21`: `log_size(stack_entries_controlled)`
+pub const BASIC_E3_EXTRA_PER_PLAYER: usize = 22;
+
+/// Total extra structural floats for a 2-player game (`2 * 22 = 44`), ordered
+/// `[perspective_player (22) | opponent (22)]` (canonical `[0, 1]` when `None`).
+pub const BASIC_E3_EXTRA_DIM_TWO_PLAYERS: usize = 2 * BASIC_E3_EXTRA_PER_PLAYER;
+
+/// Encode the 44 perspective-symmetric `BasicE3` extra structural features for
+/// a 2-player game into `buf`.
+///
+/// Like [`BasicE2Encoder::encode_into`], caller must pass a projected state
+/// (`information_set::project`) to enforce hidden-information honesty.
+pub fn encode_e3_extras_into(
+    state: &GameState,
+    perspective: Option<PlayerId>,
+    buf: &mut [f32; BASIC_E3_EXTRA_DIM_TWO_PLAYERS],
+) {
+    let order = player_order(2, perspective);
+    for (slot, &player_id) in order.iter().enumerate() {
+        let start = slot * BASIC_E3_EXTRA_PER_PLAYER;
+        encode_e3_player_extras(
+            state,
+            player_id,
+            &mut buf[start..start + BASIC_E3_EXTRA_PER_PLAYER],
+        );
+    }
+}
+
+fn encode_e3_player_extras(state: &GameState, player: PlayerId, buf: &mut [f32]) {
+    debug_assert_eq!(buf.len(), BASIC_E3_EXTRA_PER_PLAYER);
+
+    let mut computed_creatures: usize = 0;
+    let mut tapped_computed_creatures: usize = 0;
+    let mut untapped_lands: usize = 0;
+
+    let mut total_loyalty: u32 = 0;
+    let mut max_loyalty: u32 = 0;
+    let mut total_p1p1: u32 = 0;
+    let mut creatures_with_p1p1: usize = 0;
+
+    let mut computed_total_power: i32 = 0;
+    let mut computed_total_toughness: i32 = 0;
+    let mut untapped_power: i32 = 0;
+    let mut untapped_toughness: i32 = 0;
+    let mut ready_attack_power: i32 = 0;
+    let mut flying_power: i32 = 0;
+    let mut trample_power: i32 = 0;
+    let mut max_power: i32 = 0;
+    let mut max_toughness: i32 = 0;
+
+    for o in state.objects.objects_in_zone(Zone::Battlefield) {
+        if o.controller != player {
+            continue;
+        }
+        let Some(chars) = state.characteristics_view(o.id) else {
+            continue;
+        };
+        let tapped = o.is_tapped();
+
+        if chars.is_land() && !tapped {
+            untapped_lands += 1;
+        }
+        if chars.types.is_planeswalker() {
+            let loy = o.count_counters(CounterKind::Loyalty);
+            total_loyalty = total_loyalty.saturating_add(loy);
+            if loy > max_loyalty {
+                max_loyalty = loy;
+            }
+        }
+        let p1p1 = o.count_counters(CounterKind::PlusOnePlusOne);
+        total_p1p1 = total_p1p1.saturating_add(p1p1);
+
+        if chars.is_creature() {
+            computed_creatures += 1;
+            if tapped {
+                tapped_computed_creatures += 1;
+            }
+            if p1p1 > 0 {
+                creatures_with_p1p1 += 1;
+            }
+            let p = match chars.power {
+                Some(PtValue::Fixed(v)) => v.max(0),
+                _ => 0,
+            };
+            let t = match chars.toughness {
+                Some(PtValue::Fixed(v)) => v.max(0),
+                _ => 0,
+            };
+            computed_total_power = computed_total_power.saturating_add(p);
+            computed_total_toughness = computed_total_toughness.saturating_add(t);
+            if p > max_power {
+                max_power = p;
+            }
+            if t > max_toughness {
+                max_toughness = t;
+            }
+            if !tapped {
+                untapped_power = untapped_power.saturating_add(p);
+                untapped_toughness = untapped_toughness.saturating_add(t);
+                if !o.status.summoning_sick || chars.keywords.contains(&KeywordAbility::Haste) {
+                    ready_attack_power = ready_attack_power.saturating_add(p);
+                }
+            }
+            if chars.keywords.contains(&KeywordAbility::Flying) {
+                flying_power = flying_power.saturating_add(p);
+            }
+            if chars.keywords.contains(&KeywordAbility::Trample) {
+                trample_power = trample_power.saturating_add(p);
+            }
+        }
+    }
+
+    let emblems = state
+        .objects
+        .objects_in_zone(Zone::Command)
+        .filter(|o| o.controller == player)
+        .count();
+
+    let mut attacking_power: i32 = 0;
+    let mut unblocked_attacking_power: i32 = 0;
+    let mut blocking_power: i32 = 0;
+    if let Some(ref combat) = state.combat {
+        for a in &combat.attackers {
+            if state
+                .objects
+                .get(a.object_id)
+                .is_some_and(|o| o.controller == player)
+            {
+                let p = state.computed_power(a.object_id).unwrap_or(0).max(0);
+                attacking_power = attacking_power.saturating_add(p);
+                if !a.is_blocked {
+                    unblocked_attacking_power = unblocked_attacking_power.saturating_add(p);
+                }
+            }
+        }
+        for b in &combat.blockers {
+            if state
+                .objects
+                .get(b.object_id)
+                .is_some_and(|o| o.controller == player)
+            {
+                let p = state.computed_power(b.object_id).unwrap_or(0).max(0);
+                blocking_power = blocking_power.saturating_add(p);
+            }
+        }
+    }
+
+    let stack_ctrl = state
+        .stack
+        .iter()
+        .filter(|e| e.controller == player)
+        .count();
+
+    let mut i = 0;
+    // Group A (0..3): computed counts & untapped mana.
+    buf[i] = log_size(computed_creatures); i += 1;
+    buf[i] = log_size(tapped_computed_creatures); i += 1;
+    buf[i] = log_size(untapped_lands); i += 1;
+
+    // Group B (3..8): loyalty, +1/+1 counters, emblems.
+    buf[i] = sat_tanh(total_loyalty as f32, 10.0); i += 1;
+    buf[i] = sat_tanh(max_loyalty as f32, 6.0); i += 1;
+    buf[i] = sat_tanh(total_p1p1 as f32, 10.0); i += 1;
+    buf[i] = log_size(creatures_with_p1p1); i += 1;
+    buf[i] = log_size(emblems); i += 1;
+
+    // Group C (8..15): board geometry (untapped, attack-ready, evasive, max P/T).
+    buf[i] = sat_tanh(untapped_power as f32, 10.0); i += 1;
+    buf[i] = sat_tanh(untapped_toughness as f32, 10.0); i += 1;
+    buf[i] = sat_tanh(ready_attack_power as f32, 10.0); i += 1;
+    buf[i] = sat_tanh(flying_power as f32, 10.0); i += 1;
+    buf[i] = sat_tanh(trample_power as f32, 10.0); i += 1;
+    buf[i] = sat_tanh(max_power as f32, 6.0); i += 1;
+    buf[i] = sat_tanh(max_toughness as f32, 6.0); i += 1;
+
+    // Group D (15..18): multi-scale P/T and sharp low-life resolution.
+    buf[i] = log_size(computed_total_power.max(0) as usize); i += 1;
+    buf[i] = log_size(computed_total_toughness.max(0) as usize); i += 1;
+    buf[i] = sat_tanh(state.player(player).life as f32, 5.0); i += 1;
+
+    // Group E (18..22): active combat & stack ownership.
+    buf[i] = sat_tanh(attacking_power as f32, 10.0); i += 1;
+    buf[i] = sat_tanh(unblocked_attacking_power as f32, 10.0); i += 1;
+    buf[i] = sat_tanh(blocking_power as f32, 10.0); i += 1;
+    buf[i] = log_size(stack_ctrl); i += 1;
+
+    debug_assert_eq!(i, BASIC_E3_EXTRA_PER_PLAYER);
+}
 
 /// [`BasicE2Encoder`] plus **card-identity** features over a fixed vocabulary
 /// (e.g. a capsule's card pool). It APPENDS, per vocabulary card, a count in
@@ -1144,5 +1433,228 @@ mod tests {
             }
             assert_eq!(fp[idx], fc[idx], "unexpected difference at feature index {idx}");
         }
+    }
+
+    #[test]
+    fn e3_extras_perspective_symmetry_and_hidden_info_honesty() {
+        let (s, reg, deck) = opening();
+        let me = 0;
+        let view = |st: &GameState| project(st, me).state;
+
+        // Build deterministic sorted card vocabulary from `deck`.
+        let mut names: Vec<SmallString> = Vec::new();
+        for &cid in &deck {
+            if let Some(def) = reg.get(cid) {
+                if !names.contains(&def.name) {
+                    names.push(def.name);
+                }
+            }
+        }
+        let vocab_index: HashMap<SmallString, usize> =
+            names.iter().enumerate().map(|(i, &n)| (n, i)).collect();
+        let vlen = names.len();
+
+        let e3 = |st: &GameState, p: Option<PlayerId>| {
+            let mut buf = [0.0f32; BASIC_E3_EXTRA_DIM_TWO_PLAYERS];
+            encode_e3_extras_into(st, p, &mut buf);
+            buf
+        };
+        let toks = |st: &GameState, p: Option<PlayerId>| {
+            let mut out = Vec::new();
+            collect_visible_card_tokens(st, p, &vocab_index, vlen, &mut out);
+            out
+        };
+
+        // Perspective flip swaps [0..22] and [22..44].
+        let mut diff_life = s.clone();
+        diff_life.player_mut(0).life = 17;
+        diff_life.player_mut(1).life = 4;
+        let p0 = e3(&diff_life, Some(0));
+        let p1 = e3(&diff_life, Some(1));
+        assert_eq!(p0[..BASIC_E3_EXTRA_PER_PLAYER], p1[BASIC_E3_EXTRA_PER_PLAYER..]);
+        assert_eq!(p0[BASIC_E3_EXTRA_PER_PLAYER..], p1[..BASIC_E3_EXTRA_PER_PLAYER]);
+        assert_eq!(e3(&diff_life, None), p0);
+
+        // Hidden-info variants: opp hand/lib swap, own lib order, opp lib order, opp face-down.
+        let mut variants: Vec<(&str, GameState)> = Vec::new();
+        let mut t = s.clone();
+        let (land, spell) = land_and_spell(&s, 1, Zone::Hand(1), Zone::Library(1));
+        swap_identity(&mut t, land, spell);
+        variants.push(("opponent hand", t));
+
+        for p in [0, 1] {
+            let mut t = s.clone();
+            let lib = &s.player(p).library_top_to_bottom;
+            let top = lib[0];
+            let top_is_land = s.objects.get(top).unwrap().is_land();
+            let other = *lib.iter().find(|&&id| s.objects.get(id).unwrap().is_land() != top_is_land)
+                .expect("a card of the other kind in the library");
+            swap_identity(&mut t, top, other);
+            variants.push((if p == 0 { "own library order" } else { "opponent library order" }, t));
+        }
+
+        let base_e3 = e3(&view(&s), Some(me));
+        let base_toks = toks(&view(&s), Some(me));
+        for (what, v) in &variants {
+            assert_eq!(base_e3, e3(&view(v), Some(me)), "E3 extras leaked {what}");
+            assert_eq!(base_toks, toks(&view(v), Some(me)), "sparse card tokens leaked {what}");
+        }
+
+        // Face-down opponent permanent (land vs spell): projected E3 & tokens must match.
+        let (land, spell) = land_and_spell(&s, 1, Zone::Library(1), Zone::Library(1));
+        let mut a = s.clone();
+        a.objects.set_zone(land, Zone::Battlefield);
+        a.objects.get_mut(land).unwrap().status.face_down = true;
+        let mut b = a.clone();
+        swap_identity(&mut b, land, spell);
+        assert_eq!(e3(&view(&a), Some(me)), e3(&view(&b), Some(me)), "E3 extras leaked face-down card");
+        assert_eq!(toks(&view(&a), Some(me)), toks(&view(&b), Some(me)), "sparse tokens leaked face-down card");
+
+        // Own hand swap MUST change sparse tokens (proving the test is not vacuously blind).
+        let mut own_swap = s.clone();
+        let (own_land, own_spell) = land_and_spell(&s, 0, Zone::Hand(0), Zone::Library(0));
+        swap_identity(&mut own_swap, own_land, own_spell);
+        assert_ne!(toks(&view(&s), Some(me)), toks(&view(&own_swap), Some(me)));
+    }
+
+    #[test]
+    fn e3_extras_captures_rules_combat_counters_loyalty_and_emblems() {
+        use arcana_core::combat::{AttackerInfo, BlockerInfo, CombatState};
+        use arcana_core::layers::{ContinuousEffect, ContinuousEffectKind, Duration, Layer};
+        use arcana_core::objects::{Characteristics, GameObject};
+        use arcana_core::stack::StackEntry;
+        use arcana_core::targets::TargetSelection;
+        use arcana_core::types::TypeLine;
+
+        let mut state = GameState::new(2, 1);
+        state.player_mut(0).life = 6;
+        state.player_mut(1).life = 20;
+
+        // 1. Untapped land animated into a 3/3 creature via Layer 4 + Layer 7b effects
+        //    (tests computed_creatures & untapped_lands & ready_attack_power).
+        let mut land_ch = Characteristics::default();
+        land_ch.types = TypeLine(TypeLine::LAND);
+        let mut land = GameObject::new(1, 0, Zone::Battlefield, 0, land_ch);
+        land.status.summoning_sick = false;
+        state.objects.insert(land);
+        state.add_continuous_effect(ContinuousEffect {
+            source: 1,
+            layer: Layer::L4Type,
+            timestamp: 0,
+            duration: Duration::EndOfTurn,
+            dependency: None,
+            printed: None,
+            kind: ContinuousEffectKind::AddType {
+                target: 1,
+                types: TypeLine(TypeLine::CREATURE),
+            },
+        });
+        state.add_continuous_effect(ContinuousEffect::set_pt(
+            1,
+            1,
+            3,
+            3,
+            Duration::EndOfTurn,
+        ));
+
+        // 2. Tapped 2/2 flying creature with 2 +1/+1 counters -> computed 4/4 flying, tapped.
+        let mut flyer_ch = Characteristics::default();
+        flyer_ch.types = TypeLine(TypeLine::CREATURE);
+        flyer_ch.power = Some(PtValue::Fixed(2));
+        flyer_ch.toughness = Some(PtValue::Fixed(2));
+        flyer_ch.keywords.push(KeywordAbility::Flying);
+        let mut flyer = GameObject::new(2, 0, Zone::Battlefield, 0, flyer_ch);
+        flyer.status.tapped = true;
+        flyer.add_counters(CounterKind::PlusOnePlusOne, 2);
+        state.objects.insert(flyer);
+
+        // 3. Untapped summoning-sick 5/4 trample creature (cannot attack yet, counts for untapped & trample & max P/T).
+        let mut tramp_ch = Characteristics::default();
+        tramp_ch.types = TypeLine(TypeLine::CREATURE);
+        tramp_ch.power = Some(PtValue::Fixed(5));
+        tramp_ch.toughness = Some(PtValue::Fixed(4));
+        tramp_ch.keywords.push(KeywordAbility::Trample);
+        let mut tramp = GameObject::new(3, 0, Zone::Battlefield, 0, tramp_ch);
+        tramp.status.summoning_sick = true;
+        state.objects.insert(tramp);
+
+        // 4. Planeswalker with 5 loyalty counters + a Command-zone emblem.
+        let mut pw_ch = Characteristics::default();
+        pw_ch.types = TypeLine(TypeLine::PLANESWALKER);
+        let mut pw = GameObject::new(4, 0, Zone::Battlefield, 0, pw_ch);
+        pw.add_counters(CounterKind::Loyalty, 5);
+        state.objects.insert(pw);
+
+        let emblem = GameObject::new(5, 0, Zone::Command, 0, Characteristics::default());
+        state.objects.insert(emblem);
+
+        // 5. Opponent 2/3 blocker creature.
+        let mut opp_ch = Characteristics::default();
+        opp_ch.types = TypeLine(TypeLine::CREATURE);
+        opp_ch.power = Some(PtValue::Fixed(2));
+        opp_ch.toughness = Some(PtValue::Fixed(3));
+        let opp_cr = GameObject::new(6, 1, Zone::Battlefield, 0, opp_ch);
+        state.objects.insert(opp_cr);
+
+        // 6. Active combat: p0's animated 3/3 attacks (unblocked) and 4/4 flyer attacks (blocked by p1's 2/3).
+        let mut combat = CombatState::new();
+        combat.attackers.push(AttackerInfo {
+            object_id: 1,
+            defending_player: 1,
+            defending_planeswalker: None,
+            blocked_by: vec![],
+            is_blocked: false,
+        });
+        combat.attackers.push(AttackerInfo {
+            object_id: 2,
+            defending_player: 1,
+            defending_planeswalker: None,
+            blocked_by: vec![6],
+            is_blocked: true,
+        });
+        combat.blockers.push(BlockerInfo { object_id: 6, blocking: 2 });
+        state.combat = Some(combat);
+
+        // 7. One stack entry controlled by p0.
+        state.stack.push(StackEntry::new_spell(
+            7,
+            0,
+            0,
+            Characteristics::default(),
+            TargetSelection::default(),
+            vec![],
+            None,
+        ));
+
+        let mut buf = [0.0f32; BASIC_E3_EXTRA_DIM_TWO_PLAYERS];
+        encode_e3_extras_into(&state, Some(0), &mut buf);
+
+        // Player 0 (indices 0..22):
+        assert_eq!(buf[0], log_size(3), "computed_creatures = animated land + flyer + trampler");
+        assert_eq!(buf[1], log_size(1), "tapped_computed_creatures = flyer");
+        assert_eq!(buf[2], log_size(1), "untapped_lands = animated land");
+        assert_eq!(buf[3], sat_tanh(5.0, 10.0), "total_loyalty = 5");
+        assert_eq!(buf[4], sat_tanh(5.0, 6.0), "max_loyalty = 5");
+        assert_eq!(buf[5], sat_tanh(2.0, 10.0), "total_p1p1 = 2");
+        assert_eq!(buf[6], log_size(1), "creatures_with_p1p1 = 1");
+        assert_eq!(buf[7], log_size(1), "emblems = 1");
+        assert_eq!(buf[8], sat_tanh(8.0, 10.0), "untapped_power = 3 + 5");
+        assert_eq!(buf[9], sat_tanh(7.0, 10.0), "untapped_toughness = 3 + 4");
+        assert_eq!(buf[10], sat_tanh(3.0, 10.0), "ready_attack_power = 3 (trampler is sick)");
+        assert_eq!(buf[11], sat_tanh(4.0, 10.0), "flying_power = 4");
+        assert_eq!(buf[12], sat_tanh(5.0, 10.0), "trample_power = 5");
+        assert_eq!(buf[13], sat_tanh(5.0, 6.0), "max_power = 5");
+        assert_eq!(buf[14], sat_tanh(4.0, 6.0), "max_toughness = 4");
+        assert_eq!(buf[15], log_size(12), "computed_total_power = 3 + 4 + 5");
+        assert_eq!(buf[16], log_size(11), "computed_total_toughness = 3 + 4 + 4");
+        assert_eq!(buf[17], sat_tanh(6.0, 5.0), "sharp life scale");
+        assert_eq!(buf[18], sat_tanh(7.0, 10.0), "attacking_power = 3 + 4");
+        assert_eq!(buf[19], sat_tanh(3.0, 10.0), "unblocked_attacking_power = 3");
+        assert_eq!(buf[20], sat_tanh(0.0, 10.0), "p0 blocking_power = 0");
+        assert_eq!(buf[21], log_size(1), "p0 stack entries = 1");
+
+        // Player 1 (indices 22..44): check blocking power = 2 and stack = 0.
+        assert_eq!(buf[22 + 20], sat_tanh(2.0, 10.0), "p1 blocking_power = 2");
+        assert_eq!(buf[22 + 21], log_size(0), "p1 stack entries = 0");
     }
 }

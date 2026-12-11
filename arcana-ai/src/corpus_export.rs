@@ -31,10 +31,13 @@ use std::path::{Path, PathBuf};
 use arcana_core::engine::{new_game, step, EngineYield};
 use arcana_core::registry::CardRegistry;
 use arcana_core::state::GameResult;
-use arcana_core::types::{CardId, PlayerId};
+use arcana_core::types::{CardId, PlayerId, SmallString};
 
 use crate::information_set::project;
-use crate::observation::{BasicE2Encoder, CreaturePtMode, Encoder, BASIC_E2_DIM_TWO_PLAYERS};
+use crate::observation::{
+    collect_visible_card_tokens, encode_e3_extras_into, BasicE2Encoder, CreaturePtMode, Encoder,
+    BASIC_E2_DIM_TWO_PLAYERS, BASIC_E3_EXTRA_DIM_TWO_PLAYERS, VISIBLE_ID_ZONES,
+};
 
 /// Metadata for a single parsed `game` row.
 #[derive(Clone, Debug)]
@@ -816,6 +819,448 @@ fn write_projected_row(
     Ok(())
 }
 
+// =============================================================================
+// A2.5 Probe 2B sidecar exporter (BasicE3 extras + sparse 5-zone card IDs)
+// =============================================================================
+
+/// Summary returned by [`export_probe2b_extras`].
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct ProbeExtrasStats {
+    pub games: u64,
+    pub total_labs: u64,
+    pub sampled_labs: u64,
+    pub rows: u64,
+    pub vocab_len: usize,
+    pub total_tokens: u64,
+}
+
+/// Build a deterministic lexicographically-sorted card-name vocabulary over one
+/// or more deck sets (e.g. 64 field decks + 5 capsule decks).
+pub fn build_sorted_card_vocab(
+    deck_sets: &[&[Vec<CardId>]],
+    registry: &CardRegistry,
+) -> (Vec<(SmallString, String)>, HashMap<SmallString, usize>) {
+    let mut seen: HashSet<SmallString> = HashSet::new();
+    let mut entries: Vec<(SmallString, String)> = Vec::new();
+    for decks in deck_sets {
+        for deck in *decks {
+            for &cid in deck {
+                if let Some(def) = registry.get(cid) {
+                    if seen.insert(def.name) {
+                        if let Some(name_str) = registry.interner().resolve(def.name) {
+                            if !name_str.is_empty() {
+                                entries.push((def.name, name_str.to_string()));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    entries.sort_by(|a, b| a.1.cmp(&b.1));
+    let index: HashMap<SmallString, usize> = entries
+        .iter()
+        .enumerate()
+        .map(|(i, (sym, _))| (*sym, i))
+        .collect();
+    (entries, index)
+}
+
+/// Export row-aligned A2.5 Probe 2B sidecar arrays (`X_extra.f32`, `id_tokens.u16`,
+/// `id_offsets.u64`, `vocab.tsv`, `probe_meta.json`) without duplicating `X.f32`
+/// or labels from an existing `export_computed` directory.
+///
+/// Every row uses the exact same game order, `lab_stride`, perspective order, and
+/// `information_set::project` boundary as [`export_corpus_files_with_encoder`].
+#[allow(clippy::too_many_arguments)]
+pub fn export_probe2b_extras(
+    tsv_paths: &[impl AsRef<Path>],
+    out_dir: impl AsRef<Path>,
+    decks: &[Vec<CardId>],
+    vocab_entries: &[(SmallString, String)],
+    vocab_index: &HashMap<SmallString, usize>,
+    registry: &CardRegistry,
+    lab_stride: usize,
+    both_perspectives: bool,
+    expected_base: Option<u64>,
+    expected_pimc: Option<&str>,
+) -> Result<ProbeExtrasStats, String> {
+    if lab_stride == 0 {
+        return Err("lab_stride must be >= 1".to_string());
+    }
+    let vocab_len = vocab_entries.len();
+    if vocab_len * VISIBLE_ID_ZONES > u16::MAX as usize {
+        return Err(format!(
+            "vocab_len ({vocab_len}) * VISIBLE_ID_ZONES ({VISIBLE_ID_ZONES}) exceeds u16::MAX"
+        ));
+    }
+
+    let out_dir = out_dir.as_ref();
+    std::fs::create_dir_all(out_dir).map_err(|e| format!("create {}: {e}", out_dir.display()))?;
+
+    let mut vocab_w = BufWriter::new(
+        File::create(out_dir.join("vocab.tsv")).map_err(|e| format!("create vocab.tsv: {e}"))?,
+    );
+    writeln!(vocab_w, "idx\tname").map_err(|e| format!("write vocab.tsv header: {e}"))?;
+    for (idx, (_, name)) in vocab_entries.iter().enumerate() {
+        writeln!(vocab_w, "{idx}\t{name}").map_err(|e| format!("write vocab.tsv: {e}"))?;
+    }
+    vocab_w.flush().map_err(|e| format!("flush vocab.tsv: {e}"))?;
+
+    let mut x_w = BufWriter::new(
+        File::create(out_dir.join("X_extra.f32")).map_err(|e| format!("create X_extra.f32: {e}"))?,
+    );
+    let mut tok_w = BufWriter::new(
+        File::create(out_dir.join("id_tokens.u16"))
+            .map_err(|e| format!("create id_tokens.u16: {e}"))?,
+    );
+    let mut off_w = BufWriter::new(
+        File::create(out_dir.join("id_offsets.u64"))
+            .map_err(|e| format!("create id_offsets.u64: {e}"))?,
+    );
+    // Standard CSR offsets: N + 1 entries, starting with 0.
+    off_w
+        .write_all(&0u64.to_le_bytes())
+        .map_err(|e| format!("write id_offsets.u64: {e}"))?;
+
+    let mut stats = ProbeExtrasStats {
+        vocab_len,
+        ..Default::default()
+    };
+    let mut extra_buf = [0.0f32; BASIC_E3_EXTRA_DIM_TWO_PLAYERS];
+    let mut row_tokens: Vec<u16> = Vec::with_capacity(64);
+    let mut seen_keys: HashSet<String> = HashSet::new();
+    let mut waves = WaveTracker::default();
+    let mut meta_set: Option<String> = None;
+    let mut meta_base: Option<u64> = None;
+    let mut meta_pimc: Option<String> = None;
+
+    for path in tsv_paths {
+        let path = path.as_ref();
+        let file = File::open(path).map_err(|e| format!("open {}: {e}", path.display()))?;
+        let reader = BufReader::new(file);
+
+        let mut saw_cfg = false;
+        let mut file_wave: Option<(String, String, usize, u64)> = None;
+        let mut file_games = 0u64;
+        let mut pending_games: HashMap<String, ParsedGame> = HashMap::new();
+        let mut pending_labs: HashMap<String, Vec<ParsedLab>> = HashMap::new();
+
+        for (lineno, line) in reader.lines().enumerate() {
+            let line = line.map_err(|e| format!("{}:{}: read error: {e}", path.display(), lineno + 1))?;
+            if line.trim().is_empty() {
+                continue;
+            }
+            let f: Vec<&str> = line.split('\t').collect();
+            match f[0] {
+                "cfg" => {
+                    saw_cfg = true;
+                    if let Some(got_base) = parse_cfg_base(&f) {
+                        if let Some(prev) = meta_base {
+                            if prev != got_base {
+                                return Err(format!(
+                                    "{}:{}: mixed cfg base {got_base} != {prev}",
+                                    path.display(),
+                                    lineno + 1
+                                ));
+                            }
+                        } else {
+                            meta_base = Some(got_base);
+                        }
+                        if let Some(expected) = expected_base {
+                            if got_base != expected {
+                                return Err(format!(
+                                    "{}:{}: cfg base {got_base} != expected {expected}",
+                                    path.display(),
+                                    lineno + 1
+                                ));
+                            }
+                        }
+                    } else if expected_base.is_some() {
+                        return Err(format!(
+                            "{}:{}: cfg row missing `base <N>`",
+                            path.display(),
+                            lineno + 1
+                        ));
+                    }
+                    if let Some(s) = f.get(2).copied() {
+                        if let Some(ref prev) = meta_set {
+                            if prev != s {
+                                return Err(format!(
+                                    "{}:{}: mixed cfg set {s} != {prev}",
+                                    path.display(),
+                                    lineno + 1
+                                ));
+                            }
+                        } else {
+                            meta_set = Some(s.to_string());
+                        }
+                    }
+                    if let Some(got_pimc) = parse_cfg_pimc(&f) {
+                        if let Some(ref prev) = meta_pimc {
+                            if prev != got_pimc {
+                                return Err(format!(
+                                    "{}:{}: mixed cfg pimc {got_pimc:?} != {prev:?}",
+                                    path.display(),
+                                    lineno + 1
+                                ));
+                            }
+                        } else {
+                            meta_pimc = Some(got_pimc.to_string());
+                        }
+                    }
+                    if let Some(pimc) = expected_pimc {
+                        if !f.contains(&pimc) {
+                            return Err(format!(
+                                "{}:{}: cfg row missing expected `{pimc}`",
+                                path.display(),
+                                lineno + 1
+                            ));
+                        }
+                    }
+                    file_wave = waves.record_cfg(path, lineno + 1, &f)?;
+                }
+                "game" => {
+                    if f.len() < 5 {
+                        return Err(format!("{}:{}: malformed game row", path.display(), lineno + 1));
+                    }
+                    let key = f[1].to_string();
+                    if !seen_keys.insert(key.clone()) {
+                        return Err(format!(
+                            "{}:{}: duplicate game key {key}",
+                            path.display(),
+                            lineno + 1
+                        ));
+                    }
+                    let (set, pair_or_deck, rep) = parse_game_key(&key)?;
+                    let s0: usize = f[2].parse().map_err(|_| format!("{}:{}: bad seat0", path.display(), lineno + 1))?;
+                    let s1: usize = f[3].parse().map_err(|_| format!("{}:{}: bad seat1", path.display(), lineno + 1))?;
+                    let engine_seed: u64 = f[4].parse().map_err(|_| format!("{}:{}: bad seed", path.display(), lineno + 1))?;
+                    if s0 >= decks.len() || s1 >= decks.len() {
+                        return Err(format!("{}:{}: seat deck index out of bounds ({s0}, {s1} >= {})", path.display(), lineno + 1, decks.len()));
+                    }
+                    pending_games.insert(
+                        key.clone(),
+                        ParsedGame { key, set, pair_or_deck, rep, seats: [s0, s1], engine_seed },
+                    );
+                }
+                "lab" => {
+                    if f.len() < 8 {
+                        return Err(format!("{}:{}: malformed lab row", path.display(), lineno + 1));
+                    }
+                    let key = f[1].to_string();
+                    let decision_idx: usize = f[2].parse().map_err(|_| format!("{}:{}: bad decision idx", path.display(), lineno + 1))?;
+                    let player: PlayerId = f[3].parse().map_err(|_| format!("{}:{}: bad player", path.display(), lineno + 1))?;
+                    let turn: u32 = f[4].parse().map_err(|_| format!("{}:{}: bad turn", path.display(), lineno + 1))?;
+                    let legal_len: usize = f[5].parse().map_err(|_| format!("{}:{}: bad legal_len", path.display(), lineno + 1))?;
+                    let best_score: f32 = f[7].parse().map_err(|_| format!("{}:{}: bad best_score", path.display(), lineno + 1))?;
+                    if !best_score.is_finite() {
+                        return Err(format!("{}:{}: non-finite best_score {best_score}", path.display(), lineno + 1));
+                    }
+                    pending_labs.entry(key).or_default().push(ParsedLab {
+                        decision_idx,
+                        player,
+                        turn,
+                        legal_len,
+                        best_score,
+                    });
+                }
+                "end" => {
+                    if f.len() < 7 {
+                        return Err(format!("{}:{}: malformed end row", path.display(), lineno + 1));
+                    }
+                    let key = f[1];
+                    let g = pending_games.remove(key).ok_or_else(|| {
+                        format!("{}:{}: end row for unknown game {key}", path.display(), lineno + 1)
+                    })?;
+                    let n_acts: usize = f[2].parse().map_err(|_| format!("{}:{}: bad decision count", path.display(), lineno + 1))?;
+                    let ending = f[3];
+                    let winner = f[4];
+                    let acts: Vec<usize> = if f[6].is_empty() {
+                        Vec::new()
+                    } else {
+                        f[6].split(',')
+                            .map(|x| x.parse::<usize>().map_err(|_| format!("{}:{}: bad action index {x:?}", path.display(), lineno + 1)))
+                            .collect::<Result<Vec<_>, _>>()?
+                    };
+                    if acts.len() != n_acts {
+                        return Err(format!("{}:{}: {} action count {} != {}", path.display(), lineno + 1, g.key, acts.len(), n_acts));
+                    }
+                    let labs = pending_labs.remove(key).unwrap_or_default();
+                    replay_and_export_probe_game(
+                        &g,
+                        ending,
+                        winner,
+                        &acts,
+                        &labs,
+                        decks,
+                        vocab_index,
+                        vocab_len,
+                        registry,
+                        lab_stride,
+                        both_perspectives,
+                        &mut extra_buf,
+                        &mut row_tokens,
+                        &mut x_w,
+                        &mut tok_w,
+                        &mut off_w,
+                        &mut stats,
+                    )?;
+                    stats.games += 1;
+                    file_games += 1;
+                }
+                _ => {}
+            }
+        }
+
+        if (expected_base.is_some() || expected_pimc.is_some()) && !saw_cfg {
+            return Err(format!("{}: missing cfg row", path.display()));
+        }
+        if !pending_games.is_empty() || !pending_labs.is_empty() {
+            return Err(format!(
+                "{}: unfinished games without end row ({} games, {} lab buckets)",
+                path.display(),
+                pending_games.len(),
+                pending_labs.len()
+            ));
+        }
+        if let Some(ref wk) = file_wave {
+            waves.add_games(wk, file_games);
+        }
+    }
+
+    waves.verify_complete()?;
+
+    x_w.flush().map_err(|e| format!("flush X_extra.f32: {e}"))?;
+    tok_w.flush().map_err(|e| format!("flush id_tokens.u16: {e}"))?;
+    off_w.flush().map_err(|e| format!("flush id_offsets.u64: {e}"))?;
+
+    let meta_json = format!(
+        "{{\n  \"set\": {},\n  \"base\": {},\n  \"pimc\": {},\n  \"lab_stride\": {},\n  \"both_perspectives\": {},\n  \"extra_dim\": {},\n  \"vocab_len\": {},\n  \"id_zones\": {},\n  \"games\": {},\n  \"rows\": {},\n  \"total_tokens\": {}\n}}\n",
+        meta_set.as_deref().map(|s| format!("\"{s}\"")).unwrap_or_else(|| "null".to_string()),
+        meta_base.map(|b| b.to_string()).unwrap_or_else(|| "null".to_string()),
+        meta_pimc.as_deref().map(|s| format!("\"{s}\"")).unwrap_or_else(|| "null".to_string()),
+        lab_stride,
+        both_perspectives,
+        BASIC_E3_EXTRA_DIM_TWO_PLAYERS,
+        vocab_len,
+        VISIBLE_ID_ZONES,
+        stats.games,
+        stats.rows,
+        stats.total_tokens,
+    );
+    std::fs::write(out_dir.join("probe_meta.json"), meta_json)
+        .map_err(|e| format!("write probe_meta.json: {e}"))?;
+    Ok(stats)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn replay_and_export_probe_game(
+    g: &ParsedGame,
+    ending: &str,
+    winner: &str,
+    acts: &[usize],
+    labs: &[ParsedLab],
+    decks: &[Vec<CardId>],
+    vocab_index: &HashMap<SmallString, usize>,
+    vocab_len: usize,
+    registry: &CardRegistry,
+    lab_stride: usize,
+    both_perspectives: bool,
+    extra_buf: &mut [f32; BASIC_E3_EXTRA_DIM_TWO_PLAYERS],
+    row_tokens: &mut Vec<u16>,
+    x_w: &mut BufWriter<File>,
+    tok_w: &mut BufWriter<File>,
+    off_w: &mut BufWriter<File>,
+    stats: &mut ProbeExtrasStats,
+) -> Result<(), String> {
+    let seat_decks = vec![decks[g.seats[0]].clone(), decks[g.seats[1]].clone()];
+    let (mut state, mut yld) = new_game(seat_decks, registry, g.engine_seed);
+
+    let mut lab_cursor = 0usize;
+    for (n, &act_idx) in acts.iter().enumerate() {
+        let EngineYield::PendingDecision { player, legal_actions, .. } = yld else {
+            return Err(format!("{} decision {n}: game ended early during replay", g.key));
+        };
+        if act_idx >= legal_actions.len() {
+            return Err(format!("{} decision {n}: action index {act_idx} >= {}", g.key, legal_actions.len()));
+        }
+
+        if lab_cursor < labs.len() && labs[lab_cursor].decision_idx == n {
+            let lab = &labs[lab_cursor];
+            if lab.player != player || lab.turn != state.turn.turn_number || lab.legal_len != legal_actions.len() {
+                return Err(format!(
+                    "{} decision {n}: lab mismatch (file p={} t={} len={} vs replay p={} t={} len={})",
+                    g.key, lab.player, lab.turn, lab.legal_len, player, state.turn.turn_number, legal_actions.len()
+                ));
+            }
+            stats.total_labs += 1;
+            if lab_cursor % lab_stride == 0 {
+                stats.sampled_labs += 1;
+                write_probe_row(
+                    &state, player, vocab_index, vocab_len, extra_buf, row_tokens, x_w, tok_w, off_w, stats,
+                )?;
+                if both_perspectives {
+                    let opp: PlayerId = 1 - player;
+                    write_probe_row(
+                        &state, opp, vocab_index, vocab_len, extra_buf, row_tokens, x_w, tok_w, off_w, stats,
+                    )?;
+                }
+            }
+            lab_cursor += 1;
+        }
+
+        let (s, y) = step(state, legal_actions[act_idx].clone(), registry);
+        state = s;
+        yld = y;
+    }
+
+    if lab_cursor != labs.len() {
+        return Err(format!("{}: {} unconsumed lab rows after replay", g.key, labs.len() - lab_cursor));
+    }
+
+    match (ending, &yld) {
+        ("win", EngineYield::GameOver(GameResult::Win(w))) if w.to_string() == winner => {}
+        ("draw", EngineYield::GameOver(r)) if !matches!(r, GameResult::Win(_)) => {}
+        ("wall" | "cap", EngineYield::PendingDecision { legal_actions, .. }) if !legal_actions.is_empty() => {}
+        ("stuck", EngineYield::PendingDecision { legal_actions, .. }) if legal_actions.is_empty() => {}
+        _ => return Err(format!("{}: recorded ending {ending}/{winner} disagrees with replay {yld:?}", g.key)),
+    }
+
+    Ok(())
+}
+
+#[allow(clippy::too_many_arguments)]
+fn write_probe_row(
+    state: &arcana_core::state::GameState,
+    perspective: PlayerId,
+    vocab_index: &HashMap<SmallString, usize>,
+    vocab_len: usize,
+    extra_buf: &mut [f32; BASIC_E3_EXTRA_DIM_TWO_PLAYERS],
+    row_tokens: &mut Vec<u16>,
+    x_w: &mut BufWriter<File>,
+    tok_w: &mut BufWriter<File>,
+    off_w: &mut BufWriter<File>,
+    stats: &mut ProbeExtrasStats,
+) -> Result<(), String> {
+    let obs = project(state, perspective);
+    encode_e3_extras_into(&obs.state, Some(perspective), extra_buf);
+    for &v in extra_buf.iter() {
+        x_w.write_all(&v.to_le_bytes()).map_err(|e| format!("write X_extra.f32: {e}"))?;
+    }
+    row_tokens.clear();
+    collect_visible_card_tokens(&obs.state, Some(perspective), vocab_index, vocab_len, row_tokens);
+    for &tok in row_tokens.iter() {
+        tok_w.write_all(&tok.to_le_bytes()).map_err(|e| format!("write id_tokens.u16: {e}"))?;
+    }
+    stats.total_tokens += row_tokens.len() as u64;
+    off_w
+        .write_all(&stats.total_tokens.to_le_bytes())
+        .map_err(|e| format!("write id_offsets.u64: {e}"))?;
+    stats.rows += 1;
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1165,6 +1610,179 @@ mod tests {
         assert!(err.contains("missing/unreadable sidecar"), "unexpected err: {err}");
 
         let _ = std::fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn export_probe2b_extras_aligns_with_base_export_and_csr_invariants() {
+        let reg = arcana_cards::build_catalog();
+        let deck = crate::deckeval::sample_deck(&reg, 7);
+        let decks = vec![deck.clone(), deck];
+
+        let tmp = std::env::temp_dir().join(format!("arcana_probe2b_export_test_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&tmp);
+        std::fs::create_dir_all(&tmp).unwrap();
+        let tsv = tmp.join("shard0.tsv");
+        let base_out = tmp.join("base_out");
+        let probe_out = tmp.join("probe_out");
+
+        let _labs = make_synthetic_tsv(&reg, &decks, &tsv);
+        let base_stats = export_corpus_files_with_encoder(
+            &[&tsv],
+            &base_out,
+            &decks,
+            &reg,
+            4,
+            true,
+            Some(9999),
+            Some("pimc 16/160/10"),
+            CreaturePtMode::Computed,
+        )
+        .expect("base export succeeds");
+
+        let (vocab_entries, vocab_index) = build_sorted_card_vocab(&[&decks], &reg);
+        assert!(!vocab_entries.is_empty());
+
+        let probe_stats = export_probe2b_extras(
+            &[&tsv],
+            &probe_out,
+            &decks,
+            &vocab_entries,
+            &vocab_index,
+            &reg,
+            4,
+            true,
+            Some(9999),
+            Some("pimc 16/160/10"),
+        )
+        .expect("probe extras export succeeds");
+
+        assert_eq!(probe_stats.games, base_stats.games);
+        assert_eq!(probe_stats.total_labs, base_stats.total_labs);
+        assert_eq!(probe_stats.sampled_labs, base_stats.sampled_labs);
+        assert_eq!(probe_stats.rows, base_stats.rows);
+        assert_eq!(probe_stats.vocab_len, vocab_entries.len());
+        assert!(probe_stats.total_tokens > 0);
+
+        let x_bytes = std::fs::read(probe_out.join("X_extra.f32")).unwrap();
+        let tok_bytes = std::fs::read(probe_out.join("id_tokens.u16")).unwrap();
+        let off_bytes = std::fs::read(probe_out.join("id_offsets.u64")).unwrap();
+        assert_eq!(
+            x_bytes.len(),
+            probe_stats.rows as usize * BASIC_E3_EXTRA_DIM_TWO_PLAYERS * 4
+        );
+        assert_eq!(tok_bytes.len(), probe_stats.total_tokens as usize * 2);
+        assert_eq!(off_bytes.len(), (probe_stats.rows as usize + 1) * 8);
+
+        // CSR offsets must start at 0, be non-decreasing, and end at total_tokens;
+        // every token must be < vocab_len * VISIBLE_ID_ZONES.
+        let offsets: Vec<u64> = off_bytes
+            .chunks_exact(8)
+            .map(|c| u64::from_le_bytes(c.try_into().unwrap()))
+            .collect();
+        assert_eq!(offsets[0], 0);
+        assert_eq!(*offsets.last().unwrap(), probe_stats.total_tokens);
+        for w in offsets.windows(2) {
+            assert!(w[1] >= w[0]);
+        }
+        let max_tok = (probe_stats.vocab_len * VISIBLE_ID_ZONES) as u16;
+        for c in tok_bytes.chunks_exact(2) {
+            let tok = u16::from_le_bytes([c[0], c[1]]);
+            assert!(tok < max_tok, "token {tok} out of range < {max_tok}");
+        }
+
+        let _ = std::fs::remove_dir_all(&tmp);
+    }
+
+    /// CLI-style runner for A2.5 Probe 2B training-only sidecar export
+    /// (`X_extra.f32`, `id_tokens.u16`, `id_offsets.u64`, `vocab.tsv`).
+    ///
+    /// Refuses held-out bases (`22000`, `23000`); builds one shared sorted card
+    /// vocabulary across all 64 field decks + 5 capsule decks so `train_field`
+    /// and `train_capsule` share identical token IDs.
+    #[test]
+    #[ignore]
+    fn export_a25_probe_extras() {
+        use crate::deck_corpus::{decks_from_dir, field_decks, playable_decks};
+
+        let set = std::env::var("EX_SET").expect("set EX_SET to field or capsule");
+        let in_dirs = std::env::var("EX_IN_DIR").expect("set EX_IN_DIR");
+        let out_dir = std::env::var("EX_OUT_DIR").expect("set EX_OUT_DIR");
+        let expected_base: u64 = std::env::var("EX_EXPECTED_BASE")
+            .expect("set EX_EXPECTED_BASE (20000 or 21000 only)")
+            .parse()
+            .expect("EX_EXPECTED_BASE must be a u64");
+        assert!(
+            expected_base == 20000 || expected_base == 21000,
+            "Probe 2B refuses held-out or unknown base {expected_base} (allowed: 20000, 21000)"
+        );
+        let expected_pimc = std::env::var("EX_EXPECTED_PIMC")
+            .unwrap_or_else(|_| "pimc 16/160/10".to_string());
+        let stride: usize = match std::env::var("EX_STRIDE") {
+            Err(std::env::VarError::NotPresent) => 4,
+            Ok(s) => s.parse().unwrap_or_else(|_| panic!("EX_STRIDE={s:?} is not a valid usize")),
+            Err(e) => panic!("failed reading EX_STRIDE: {e}"),
+        };
+
+        let reg = arcana_cards::build_catalog();
+        // Always load BOTH field and capsule decklists so the shared vocabulary is identical.
+        let kaggle_dir = std::env::var("KAGGLE_DECKS").expect("set KAGGLE_DECKS");
+        let loaded = decks_from_dir(&Path::new(&kaggle_dir).join("PI"), "PI", &reg)
+            .expect("read KAGGLE_DECKS");
+        let manifest = std::fs::read_to_string(
+            std::env::var("CORPUS_MANIFEST").expect("set CORPUS_MANIFEST"),
+        )
+        .expect("read CORPUS_MANIFEST");
+        let f_decks: Vec<Vec<CardId>> = field_decks(playable_decks(&loaded, 60, 60), &manifest)
+            .unwrap_or_else(|why| panic!("the manifest's field cannot be played: {why}"))
+            .into_iter()
+            .map(|d| d.cards)
+            .collect();
+        let cap_dir = std::env::var("CAPSULE_DIR").expect("set CAPSULE_DIR");
+        let c_decks: Vec<Vec<CardId>> = decks_from_dir(&cap_dir, "PI", &reg)
+            .expect("read CAPSULE_DIR")
+            .into_iter()
+            .filter(|d| d.is_playable(60, 60))
+            .map(|d| d.to_deck().cards)
+            .collect();
+        assert_eq!(c_decks.len(), 5, "expected 5 capsule decks");
+
+        let (vocab_entries, vocab_index) = build_sorted_card_vocab(&[&f_decks, &c_decks], &reg);
+        let decks: &[Vec<CardId>] = match set.as_str() {
+            "field" => &f_decks,
+            "capsule" => &c_decks,
+            other => panic!("EX_SET {other}: expected field or capsule"),
+        };
+
+        let mut files: Vec<PathBuf> = Vec::new();
+        for dir in in_dirs.split(',').map(str::trim).filter(|s| !s.is_empty()) {
+            let verified = list_verified_tsv_shards(Path::new(dir))
+                .unwrap_or_else(|e| panic!("verify shards in {dir}: {e}"));
+            files.extend(verified);
+        }
+        assert!(!files.is_empty(), "no verified .tsv shards found in {in_dirs}");
+
+        let stats = export_probe2b_extras(
+            &files,
+            &out_dir,
+            decks,
+            &vocab_entries,
+            &vocab_index,
+            &reg,
+            stride,
+            true,
+            Some(expected_base),
+            Some(expected_pimc.as_str()),
+        )
+        .expect("probe2b export failed");
+        println!(
+            "exported_probe2b set={set} base={expected_base} files={} games={} rows={} vocab_len={} total_tokens={} avg_toks={:.2} out={out_dir}",
+            files.len(),
+            stats.games,
+            stats.rows,
+            stats.vocab_len,
+            stats.total_tokens,
+            stats.total_tokens as f64 / (stats.rows.max(1) as f64),
+        );
     }
 
     /// CLI-style runner for exporting real teacher-corpus TSV shards once R36
