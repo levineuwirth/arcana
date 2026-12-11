@@ -246,7 +246,22 @@ pub struct CardDefinition {
     /// does beyond not untapping is an ordinary triggered ability of the
     /// card on [`crate::triggers::self_exerted`].
     pub exert_as_attacks: bool,
+    /// "This spell costs {1} less to cast for each …" (CR 601.2f): the
+    /// card's own reduction of the generic part of its main face's cost,
+    /// read as the spell is cast. `None` for almost every card. Applied by
+    /// [`crate::legal_actions`] beside the continuous cost modifiers at
+    /// every site that prices a cast of the main face.
+    pub spell_cost_reduction: Option<SpellCostReductionFn>,
 }
+
+/// A spell's own dynamic reduction of its generic mana cost: "this spell
+/// costs {1} less to cast for each attacking creature you control"
+/// (Embercleave). Receives the game state, the card being cast (still in
+/// the zone it is cast from), the caster and the registry, and returns the
+/// generic mana to subtract; the generic part floors at zero (CR 601.2f).
+/// The spell analogue of [`ActivationCostReductionFn`].
+pub type SpellCostReductionFn =
+    fn(&GameState, ObjectId, PlayerId, &CardRegistry) -> u32;
 
 pub use crate::objects::CastTimingRestriction;
 
@@ -310,7 +325,15 @@ impl CardDefinition {
             cant_cast: None,
             free_cast_from_hand: None,
             exert_as_attacks: false,
+            spell_cost_reduction: None,
         }
+    }
+
+    /// "This spell costs {N} less to cast for …". See
+    /// [`Self::spell_cost_reduction`].
+    pub fn with_spell_cost_reduction(mut self, f: SpellCostReductionFn) -> Self {
+        self.spell_cost_reduction = Some(f);
+        self
     }
 
     /// "You may exert this creature as it attacks." See

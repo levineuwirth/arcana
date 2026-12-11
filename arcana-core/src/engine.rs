@@ -560,8 +560,8 @@ pub(crate) fn apply_cast_spell(
             let chars = state.objects.get(object_id)
                 .map(|o| o.characteristics.clone());
             match chars {
-                Some(ch) => c.with_generic_delta(
-                    state.spell_cost_delta(&ch, controller)),
+                Some(ch) => c.with_generic_delta(crate::legal_actions::cast_cost_delta(
+                    state, registry, object_id, &ch, controller)),
                 None => c,
             }
         });

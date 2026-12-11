@@ -1105,6 +1105,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::eld::castle_embereth::register(reg); n += 1;
     crate::eld::once_upon_a_time::register(reg); n += 1;
     crate::eld::torbran_thane_of_red_fell::register(reg); n += 1;
+    crate::eld::embercleave::register(reg); n += 1;
     // --- znr ---
     crate::znr::tangled_florahedron::register(reg); n += 1;
     crate::znr::highborn_vampire::register(reg); n += 1;
