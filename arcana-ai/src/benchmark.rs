@@ -225,8 +225,8 @@ mod tests {
     fn capsule_yardstick_is_well_formed() {
         let reg = arcana_cards::build_catalog();
         let decks = vec![
-            Deck { name: "mirrorA".into(), cards: arcana_cards::sample_deck(&reg, 7) },
-            Deck { name: "mirrorB".into(), cards: arcana_cards::sample_deck(&reg, 3) },
+            Deck { name: "mirrorA".into(), cards: crate::deckeval::sample_deck(&reg, 7) },
+            Deck { name: "mirrorB".into(), cards: crate::deckeval::sample_deck(&reg, 3) },
         ];
         let make = |_deck: &[CardId]| -> Vec<(String, Box<dyn Fn(u64) -> Box<dyn StatePolicy>>)> {
             vec![
@@ -644,7 +644,7 @@ mod tests {
     fn pair_game_ranges_sum_to_win_rate() {
         use crate::search::{pair_game, win_rate, PairOutcome};
         let reg = arcana_cards::build_catalog();
-        let (da, db) = (arcana_cards::sample_deck(&reg, 7), arcana_cards::sample_deck(&reg, 3));
+        let (da, db) = (crate::deckeval::sample_deck(&reg, 7), crate::deckeval::sample_deck(&reg, 3));
         let ma = |s: u64| Box::new(RandomStatePolicy::new(s)) as Box<dyn StatePolicy>;
         let mb = |s: u64| {
             Box::new(ValueMcPolicy::with_budget(Box::new(MaterialValue), s, 2, 10, 4)) as Box<dyn StatePolicy>

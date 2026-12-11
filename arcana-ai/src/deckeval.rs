@@ -142,6 +142,65 @@ pub fn play_deck_match_with(
 // Deck distribution
 // =============================================================================
 
+/// The random-game harness deck for `seed`: 18 basic lands and 22 catalog
+/// cards, drawn with replacement, the shape of `arcana_cards::sample_deck`.
+///
+/// Each of the 22 slots holds the registered card name whose hash with
+/// `(seed, slot)` is least, so a slot changes only when a card added to the
+/// catalog hashes below its holder (about 22 in 20,600 per deck) or its holder
+/// leaves. `arcana_cards::sample_deck` picks by index into the registered
+/// ids, so every card added reshuffles every deck it builds, and tests
+/// that hold a scenario by seed broke with an unrelated card (Embercleave
+/// broke three); it also never drew the last registered card, reading ids
+/// from 0 where they start at 1. The basics are the five basic land
+/// names, drawn by a generator over `seed` alone.
+pub fn sample_deck(reg: &CardRegistry, seed: u64) -> Vec<CardId> {
+    let basics: Vec<CardId> = ["Plains", "Island", "Swamp", "Mountain", "Forest"]
+        .iter()
+        .filter_map(|name| reg.card_id_by_name(name))
+        .collect();
+    draw_sample(&catalog_names(reg), &basics, seed)
+}
+
+/// Every registered card, as its name's hash and its id. Ids start at 1
+/// and names are unique (`CardRegistry::register` panics on a repeat);
+/// the order is the registry's map order, which the draw does not read.
+fn catalog_names(reg: &CardRegistry) -> Vec<(u64, CardId)> {
+    reg.iter()
+        .filter_map(|(id, def)| Some((name_hash(reg.interner().resolve(def.name)?), id)))
+        .collect()
+}
+
+/// SplitMix64's finalizer.
+fn mix(mut z: u64) -> u64 {
+    z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+    z ^ (z >> 31)
+}
+
+/// FNV-1a over the name's bytes: fixed across runs and platforms.
+fn name_hash(name: &str) -> u64 {
+    name.bytes().fold(0xCBF2_9CE4_8422_2325, |h, b| (h ^ b as u64).wrapping_mul(0x0100_0000_01B3))
+}
+
+/// [`sample_deck`]'s draw over `(name hash, id)` pairs and the basics.
+fn draw_sample(names: &[(u64, CardId)], basics: &[CardId], seed: u64) -> Vec<CardId> {
+    let stream = mix(seed ^ 0x9E37_79B9_7F4A_7C15);
+    let mut deck = Vec::with_capacity(40);
+    if !basics.is_empty() {
+        for i in 0..18u64 {
+            deck.push(basics[(mix(stream.wrapping_add(i)) % basics.len() as u64) as usize]);
+        }
+    }
+    for slot in 0..22u64 {
+        let key = mix(stream ^ mix(slot.wrapping_add(0xD1B5_4A32_D192_ED03)));
+        if let Some(&(_, id)) = names.iter().min_by_key(|&&(h, id)| (mix(h ^ key), id)) {
+            deck.push(id);
+        }
+    }
+    deck
+}
+
 /// The basic land name for a WUBRG color letter (colorless → "Wastes").
 fn basic_for(color: char) -> &'static str {
     match color.to_ascii_uppercase() {
@@ -207,7 +266,7 @@ pub fn mono_color_creature_deck(
 /// The fixed, documented deck distribution this harness ranks. Seven ~40-card
 /// decks, all deterministic in the catalog:
 ///
-/// * `sample-7`, `sample-13` — two [`arcana_cards::sample_deck`] piles (18 random
+/// * `sample-7`, `sample-13` — two [`sample_deck`] piles (18 random
 ///   basics + 22 random catalog cards; the random-game harness deck shape).
 /// * `mono-W/U/B/R/G` — one [`mono_color_creature_deck`] per color (22 cheap
 ///   creatures of the color = ~2 copies of 11 distinct + 18 basics).
@@ -215,11 +274,11 @@ pub fn standard_deck_set(reg: &CardRegistry) -> Vec<Deck> {
     let mut decks = vec![
         Deck {
             name: "sample-7".into(),
-            cards: arcana_cards::sample_deck(reg, 7),
+            cards: sample_deck(reg, 7),
         },
         Deck {
             name: "sample-13".into(),
-            cards: arcana_cards::sample_deck(reg, 13),
+            cards: sample_deck(reg, 13),
         },
     ];
     for color in ['W', 'U', 'B', 'R', 'G'] {
@@ -721,6 +780,48 @@ mod tests {
             mono_color_creature_deck(reg, 'G', 4, 8, 10, 4),
             mono_color_creature_deck(reg, 'R', 6, 8, 10, 5), // shares Mountain w/ deck 0
         ]
+    }
+
+    /// A card registered into the catalog changes a sampled deck only in the
+    /// slots it takes, and every other card keeps its slot under its shifted
+    /// id; dropping names no deck holds changes nothing. With
+    /// `arcana_cards::sample_deck`'s index draw, one card reshuffled them all.
+    #[test]
+    fn a_sampled_deck_holds_when_the_catalog_changes() {
+        let reg = arcana_cards::build_catalog();
+        let names = catalog_names(&reg);
+        let basics: Vec<CardId> = ["Plains", "Island", "Swamp", "Mountain", "Forest"]
+            .iter().filter_map(|n| reg.card_id_by_name(n)).collect();
+        assert_eq!(names.len(), reg.len(), "every registered card can be drawn");
+        assert!(names.len() > 20_000 && basics.len() == 5);
+        let mut taken = 0;
+        for seed in 0..24u64 {
+            let deck = sample_deck(&reg, seed);
+            assert_eq!(deck, draw_sample(&names, &basics, seed));
+            assert_eq!(deck.len(), 40);
+            assert!(deck[..18].iter().all(|c| basics.contains(c)));
+            let spells: std::collections::HashSet<_> = deck[18..].iter().collect();
+            assert!(spells.len() >= 18, "seed {seed}: the 22 draws spread over the catalog");
+
+            let fewer: Vec<_> = names.iter().enumerate()
+                .filter(|&(i, (_, id))| i % 7 != 3 || deck.contains(id))
+                .map(|(_, &n)| n).collect();
+            assert!(fewer.len() < names.len() * 7 / 8);
+            assert_eq!(draw_sample(&fewer, &basics, seed), deck, "seed {seed}: dropping unheld names moved a slot");
+
+            // Register a card at position `at`: every later id moves up one.
+            let at = (seed as usize * 811) % names.len();
+            let new_id = names[at].1;
+            let shift = |id: CardId| if id >= new_id { id + 1 } else { id };
+            let mut more: Vec<_> = names.iter().map(|&(h, id)| (h, shift(id))).collect();
+            more.insert(at, (name_hash(&format!("A3 sampler probe {seed}")), new_id));
+            let grown = draw_sample(&more, &basics, seed);
+            for (k, (&old, &new)) in deck.iter().zip(&grown).enumerate().skip(18) {
+                assert!(new == shift(old) || new == new_id, "seed {seed} slot {k}: {old} became {new}");
+                taken += (new == new_id) as usize;
+            }
+        }
+        assert!(taken <= 2, "a probe card took {taken} slots of 528");
     }
 
     #[test]

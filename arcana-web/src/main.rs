@@ -691,7 +691,7 @@ fn run_worker(mut rx: mpsc::UnboundedReceiver<Command>, reg: &'static CardRegist
                 let _ = reply.send(check_legality(&main, &sideboard, &spec, core.registry()));
             }
             Command::SampleDeck { reply } => {
-                let _ = reply.send(arcana_cards::sample_deck(reg, arcana_web::DECK_SEED));
+                let _ = reply.send(arcana_ai::deckeval::sample_deck(reg, arcana_web::DECK_SEED));
             }
             Command::DeckIdentity { deck, name, reply } => {
                 let _ = reply.send(deck_identity_view(core.registry(), &deck, name));
@@ -1775,7 +1775,7 @@ mod http_tests {
     }
 
     fn good_deck() -> Vec<CardId> {
-        arcana_cards::sample_deck(catalog(), arcana_web::DECK_SEED)
+        arcana_ai::deckeval::sample_deck(catalog(), arcana_web::DECK_SEED)
     }
 
     fn bad_deck() -> Vec<CardId> {

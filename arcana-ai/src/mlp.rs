@@ -519,7 +519,7 @@ mod tests {
         use crate::search::RandomStatePolicy;
         use arcana_core::engine::new_game;
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let mv = train_mlp_value(
             &deck, &reg, 3, 2000,
             &|s| Box::new(RandomStatePolicy::new(s)),
@@ -544,7 +544,7 @@ mod tests {
             round_robin, MaterialValue, PimcPolicy, RandomStatePolicy, StatePolicy, ValueMcPolicy,
         };
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
 
         // Both learned values trained from RANDOM self-play (which actually
         // attacks, so it sees combat→damage→win), same data regime.
@@ -616,7 +616,7 @@ mod tests {
     fn projected_mlp_binary_roundtrip_and_validation() {
         use arcana_core::engine::new_game;
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let (state, _y) = new_game(vec![deck.clone(), deck], &reg, 5);
 
         let orig = ProjectedMlpValue::random_dummy(128, Activation::Relu, 42);
@@ -664,7 +664,7 @@ mod tests {
         use arcana_core::zones::Zone;
 
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let (s, _y) = new_game(vec![deck.clone(), deck], &reg, 5);
 
         let swap = |st: &mut GameState, a: ObjectId, b: ObjectId| {
@@ -932,7 +932,7 @@ mod tests {
         use arcana_core::engine::{new_game, step, EngineYield};
 
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let decks = vec![deck.clone(), deck];
         let (mut state, mut yld) = new_game(decks.clone(), &reg, 17);
         let mut rp = RandomStatePolicy::new(19);
