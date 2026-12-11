@@ -44,7 +44,7 @@
 //! search::decision_trace::decision_trace --nocapture`.
 
 use super::*;
-use crate::deck_corpus::{decks_from_dir, field_manifest_mismatch, playable_decks};
+use crate::deck_corpus::{decks_from_dir, field_decks, playable_decks};
 use crate::deckeval_runner::{gauntlet_pairs, BlockDeck, BLOCK_GAMES};
 use std::io::BufRead;
 
@@ -260,12 +260,10 @@ fn decision_trace() {
         "field" => {
             let dir = std::env::var("KAGGLE_DECKS").expect("set KAGGLE_DECKS");
             let loaded = decks_from_dir(&std::path::Path::new(&dir).join("PI"), "PI", &reg).expect("read KAGGLE_DECKS");
-            let decks = playable_decks(&loaded, 60, 60);
             let manifest = std::fs::read_to_string(std::env::var("CORPUS_MANIFEST").expect("set CORPUS_MANIFEST"))
                 .expect("read CORPUS_MANIFEST");
-            if let Some(why) = field_manifest_mismatch(&decks, &manifest) {
-                panic!("the decks are not the manifest's field: {why}");
-            }
+            let decks = field_decks(playable_decks(&loaded, 60, 60), &manifest)
+                .unwrap_or_else(|why| panic!("the manifest's field cannot be played: {why}"));
             let (p, base) = (env_u64("DT_PAIR") as usize, env_u64("DT_BASE"));
             let (i, j) = gauntlet_pairs(decks.len())[p];
             let (s, c) = pimc_budget();

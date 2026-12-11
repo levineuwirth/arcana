@@ -563,7 +563,7 @@ mod tests {
         use crate::search::RandomStatePolicy;
         use arcana_core::engine::new_game;
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let mv = train_mlp_value(
             &deck, &reg, 3, 2000,
             &|s| Box::new(RandomStatePolicy::new(s)),
@@ -588,7 +588,7 @@ mod tests {
             round_robin, MaterialValue, PimcPolicy, RandomStatePolicy, StatePolicy, ValueMcPolicy,
         };
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
 
         // Both learned values trained from RANDOM self-play (which actually
         // attacks, so it sees combat→damage→win), same data regime.
@@ -660,7 +660,7 @@ mod tests {
     fn projected_mlp_binary_roundtrip_and_validation() {
         use arcana_core::engine::new_game;
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let (state, _y) = new_game(vec![deck.clone(), deck], &reg, 5);
 
         let orig = ProjectedMlpValue::random_dummy(128, Activation::Relu, 42);
@@ -708,7 +708,7 @@ mod tests {
         use arcana_core::zones::Zone;
 
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let (s, _y) = new_game(vec![deck.clone(), deck], &reg, 5);
 
         let swap = |st: &mut GameState, a: ObjectId, b: ObjectId| {
@@ -868,7 +868,7 @@ mod tests {
     #[test]
     #[ignore]
     fn a23_step3_dummy_mlp_pilot() {
-        use crate::deck_corpus::{decks_from_dir, field_manifest_mismatch, playable_decks};
+        use crate::deck_corpus::{decks_from_dir, field_decks, playable_decks};
         use crate::deckeval_runner::{gauntlet_pairs, play_block_with};
         use crate::information_set::DeckList;
         use crate::search::{MaterialValue, ValueMcPolicy};
@@ -896,13 +896,11 @@ mod tests {
         let dir = std::env::var("KAGGLE_DECKS").expect("set KAGGLE_DECKS");
         let loaded = decks_from_dir(&std::path::Path::new(&dir).join("PI"), "PI", &reg)
             .expect("read KAGGLE_DECKS/PI");
-        let decks = playable_decks(&loaded, 60, 60);
         let manifest_path = std::env::var("CORPUS_MANIFEST")
             .unwrap_or_else(|_| "docs/a2-field/manifest-PI.csv".into());
         let manifest = std::fs::read_to_string(&manifest_path).expect("read CORPUS_MANIFEST");
-        if let Some(why) = field_manifest_mismatch(&decks, &manifest) {
-            panic!("deck directory does not match manifest: {why}");
-        }
+        let decks = field_decks(playable_decks(&loaded, 60, 60), &manifest)
+            .unwrap_or_else(|why| panic!("the manifest's field cannot be played: {why}"));
 
         let mlp = ProjectedMlpValue::random_dummy(hidden, Activation::Relu, 20261208);
 
@@ -1063,7 +1061,7 @@ mod tests {
         use arcana_core::engine::{new_game, step, EngineYield};
 
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let decks = vec![deck.clone(), deck];
         let (mut state, mut yld) = new_game(decks.clone(), &reg, 17);
         let mut rp = RandomStatePolicy::new(19);
@@ -1105,7 +1103,7 @@ mod tests {
     #[test]
     #[ignore]
     fn a23_step3_h2h_shard() {
-        use crate::deck_corpus::{decks_from_dir, field_manifest_mismatch, playable_decks};
+        use crate::deck_corpus::{decks_from_dir, field_decks, playable_decks};
         use crate::deckeval_runner::{gauntlet_pairs, play_block_with};
         use crate::information_set::DeckList;
         use crate::search::{MaterialValue, ValueMcPolicy};
@@ -1154,12 +1152,10 @@ mod tests {
         let dir = std::env::var("KAGGLE_DECKS").expect("set KAGGLE_DECKS");
         let loaded = decks_from_dir(&std::path::Path::new(&dir).join("PI"), "PI", &reg)
             .expect("read KAGGLE_DECKS/PI");
-        let decks = playable_decks(&loaded, 60, 60);
         let manifest_path = std::env::var("CORPUS_MANIFEST").expect("set CORPUS_MANIFEST");
         let manifest = std::fs::read_to_string(&manifest_path).expect("read CORPUS_MANIFEST");
-        if let Some(why) = field_manifest_mismatch(&decks, &manifest) {
-            panic!("deck directory does not match manifest: {why}");
-        }
+        let decks = field_decks(playable_decks(&loaded, 60, 60), &manifest)
+            .unwrap_or_else(|why| panic!("the manifest's field cannot be played: {why}"));
 
         let model_sha = crate::corpus_export::sha256_file_hex(std::path::Path::new(&model_path))
             .expect("hash A23_MODEL");

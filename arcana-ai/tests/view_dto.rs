@@ -9,7 +9,7 @@ use arcana_ai::session::{Seat, Session, Turn};
 #[test]
 fn session_view_serializes_and_carries_the_perspective_hand() {
     let reg = arcana_cards::build_catalog();
-    let deck = arcana_cards::sample_deck(&reg, 7);
+    let deck = arcana_ai::deckeval::sample_deck(&reg, 7);
     let seats = vec![Seat::Human, Seat::Bot(Box::new(RandomStatePolicy::new(2)))];
     let mut session = Session::new(vec![deck.clone(), deck], &reg, seats, 1);
 

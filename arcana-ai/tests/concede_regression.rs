@@ -16,7 +16,7 @@ use arcana_core::state::GameResult;
 #[test]
 fn concede_when_decider_is_not_priority_holder_loses() {
     let reg = arcana_cards::build_catalog();
-    let deck = arcana_cards::sample_deck(&reg, 1);
+    let deck = arcana_ai::deckeval::sample_deck(&reg, 1);
     let pre = vec![
         Action::MulliganKeep, Action::MulliganKeep,
         Action::PassPriority, Action::PassPriority, Action::PassPriority,

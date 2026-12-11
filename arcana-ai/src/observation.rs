@@ -761,7 +761,7 @@ mod tests {
     fn identity_encoder_appends_and_matches_base() {
         use arcana_core::engine::new_game;
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         // Vocabulary = the deck's cards.
         let id = IdentityEncoder::from_card_ids(2, &deck, &reg);
         let base = BasicE2Encoder::for_two_players();
@@ -962,7 +962,7 @@ mod tests {
     /// A game after the opening draw, both seats on `sample_deck(7)`.
     fn opening() -> (GameState, CardRegistry, Vec<CardId>) {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let (state, _y) = arcana_core::engine::new_game(vec![deck.clone(), deck.clone()], &reg, 5);
         (state, reg, deck)
     }

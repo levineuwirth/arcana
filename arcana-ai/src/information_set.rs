@@ -764,8 +764,8 @@ mod tests {
         use arcana_core::engine::new_game;
         let reg = arcana_cards::build_catalog();
         let decks = vec![
-            arcana_cards::sample_deck(&reg, 4),
-            arcana_cards::sample_deck(&reg, 9),
+            crate::deckeval::sample_deck(&reg, 4),
+            crate::deckeval::sample_deck(&reg, 9),
         ];
         let (mut state, _y) = new_game(decks.clone(), &reg, 21);
         for a in [arcana_core::actions::Action::MulliganKeep,
@@ -813,8 +813,8 @@ mod tests {
         use arcana_core::engine::new_game;
         let reg = arcana_cards::build_catalog();
         let decks = vec![
-            arcana_cards::sample_deck(&reg, 4),
-            arcana_cards::sample_deck(&reg, 9),
+            crate::deckeval::sample_deck(&reg, 4),
+            crate::deckeval::sample_deck(&reg, 9),
         ];
         // Advance past mulligans so hands/libraries are populated.
         let (mut state, _y) = new_game(decks.clone(), &reg, 21);
@@ -866,8 +866,8 @@ mod tests {
         use std::collections::BTreeMap;
         let reg = arcana_cards::build_catalog();
         let decks = vec![
-            arcana_cards::sample_deck(&reg, 4),
-            arcana_cards::sample_deck(&reg, 9),
+            crate::deckeval::sample_deck(&reg, 4),
+            crate::deckeval::sample_deck(&reg, 9),
         ];
         let (mut state, _y) = new_game(decks.clone(), &reg, 21);
         for a in [arcana_core::actions::Action::MulliganKeep,
@@ -902,8 +902,8 @@ mod tests {
         use arcana_core::legal_actions::legal_actions;
         let reg = arcana_cards::build_catalog();
         let decks = vec![
-            arcana_cards::sample_deck(&reg, 4),
-            arcana_cards::sample_deck(&reg, 9),
+            crate::deckeval::sample_deck(&reg, 4),
+            crate::deckeval::sample_deck(&reg, 9),
         ];
         let (state, _y) = new_game(decks.clone(), &reg, 21);
         let view = project(&state, 0);
@@ -930,8 +930,8 @@ mod tests {
         use arcana_core::engine::new_game;
         let reg = arcana_cards::build_catalog();
         let decks = vec![
-            arcana_cards::sample_deck(&reg, 4),
-            arcana_cards::sample_deck(&reg, 9),
+            crate::deckeval::sample_deck(&reg, 4),
+            crate::deckeval::sample_deck(&reg, 9),
         ];
         let (state, _y) = new_game(decks.clone(), &reg, 21);
         let view = project(&state, 1);

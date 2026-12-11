@@ -880,7 +880,7 @@ mod tests {
     #[test]
     fn export_corpus_replays_projects_samples_and_validates() {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let decks = vec![deck.clone(), deck];
 
         let tmp = std::env::temp_dir().join(format!("arcana_corpus_export_test_{}", std::process::id()));
@@ -1172,7 +1172,7 @@ mod tests {
     #[test]
     #[ignore]
     fn export_teacher_corpus_features() {
-        use crate::deck_corpus::{decks_from_dir, field_manifest_mismatch, playable_decks};
+        use crate::deck_corpus::{decks_from_dir, field_decks, playable_decks};
 
         let set = std::env::var("EX_SET").expect("set EX_SET to field or capsule");
         let in_dirs = std::env::var("EX_IN_DIR").expect("set EX_IN_DIR");
@@ -1199,13 +1199,11 @@ mod tests {
             "field" => {
                 let dir = std::env::var("KAGGLE_DECKS").expect("set KAGGLE_DECKS");
                 let loaded = decks_from_dir(&Path::new(&dir).join("PI"), "PI", &reg).expect("read KAGGLE_DECKS");
-                let playable = playable_decks(&loaded, 60, 60);
                 let manifest = std::fs::read_to_string(std::env::var("CORPUS_MANIFEST").expect("set CORPUS_MANIFEST"))
                     .expect("read CORPUS_MANIFEST");
-                if let Some(why) = field_manifest_mismatch(&playable, &manifest) {
-                    panic!("decks do not match manifest: {why}");
-                }
-                playable.into_iter().map(|d| d.cards).collect()
+                field_decks(playable_decks(&loaded, 60, 60), &manifest)
+                    .unwrap_or_else(|why| panic!("the manifest's field cannot be played: {why}"))
+                    .into_iter().map(|d| d.cards).collect()
             }
             "capsule" => {
                 let dir = std::env::var("CAPSULE_DIR").expect("set CAPSULE_DIR");

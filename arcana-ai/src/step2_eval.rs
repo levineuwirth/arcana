@@ -959,12 +959,12 @@ mod tests {
         let reg = arcana_cards::build_catalog();
         // Distinct deck tables per set so mixing up per-set deck indices would fail replay.
         let field_decks = vec![
-            arcana_cards::sample_deck(&reg, 7),
-            arcana_cards::sample_deck(&reg, 8),
+            crate::deckeval::sample_deck(&reg, 7),
+            crate::deckeval::sample_deck(&reg, 8),
         ];
         let capsule_decks = vec![
-            arcana_cards::sample_deck(&reg, 19),
-            arcana_cards::sample_deck(&reg, 20),
+            crate::deckeval::sample_deck(&reg, 19),
+            crate::deckeval::sample_deck(&reg, 20),
         ];
 
         let tmp = std::env::temp_dir().join(format!("arcana_step2_test_{}", std::process::id()));
@@ -1277,7 +1277,7 @@ mod tests {
     fn rollout_end_shift_spreads_across_decks_counts_terminals_and_skips_forced_moves() {
         let reg = arcana_cards::build_catalog();
         // 4 distinct decks so shuffled pairs with max_per_game=3 must touch >2 decks.
-        let decks: Vec<Vec<CardId>> = (1..=4).map(|s| arcana_cards::sample_deck(&reg, s)).collect();
+        let decks: Vec<Vec<CardId>> = (1..=4).map(|s| crate::deckeval::sample_deck(&reg, s)).collect();
         let mlp = ProjectedMlpValue::random_dummy(32, Activation::Relu, 13);
 
         let res = eval_rollout_end_shift(
@@ -1354,7 +1354,7 @@ mod tests {
     #[ignore]
     fn a23_step2_label_check() {
         use crate::corpus_export::list_verified_tsv_shards;
-        use crate::deck_corpus::{decks_from_dir, field_manifest_mismatch, playable_decks};
+        use crate::deck_corpus::{decks_from_dir, field_decks, playable_decks};
 
         let model_path = std::env::var("A23_MODEL").expect("set A23_MODEL");
         let limit = parse_env_usize("S2_LIMIT", 5000);
@@ -1367,13 +1367,11 @@ mod tests {
         let field_decks: Vec<Vec<CardId>> = {
             let dir = std::env::var("KAGGLE_DECKS").expect("set KAGGLE_DECKS");
             let loaded = decks_from_dir(&Path::new(&dir).join("PI"), "PI", &reg).expect("read KAGGLE_DECKS");
-            let playable = playable_decks(&loaded, 60, 60);
             let manifest = std::fs::read_to_string(std::env::var("CORPUS_MANIFEST").expect("set CORPUS_MANIFEST"))
                 .expect("read CORPUS_MANIFEST");
-            if let Some(why) = field_manifest_mismatch(&playable, &manifest) {
-                panic!("manifest mismatch: {why}");
-            }
-            playable.into_iter().map(|d| d.cards).collect()
+            field_decks(playable_decks(&loaded, 60, 60), &manifest)
+                .unwrap_or_else(|why| panic!("the manifest's field cannot be played: {why}"))
+                .into_iter().map(|d| d.cards).collect()
         };
         let capsule_decks: Vec<Vec<CardId>> = {
             let dir = std::env::var("CAPSULE_DIR").expect("set CAPSULE_DIR");
@@ -1443,7 +1441,7 @@ mod tests {
     #[test]
     #[ignore]
     fn a23_step2_rollout_shift() {
-        use crate::deck_corpus::{decks_from_dir, field_manifest_mismatch, playable_decks};
+        use crate::deck_corpus::{decks_from_dir, field_decks, playable_decks};
 
         let model_path = std::env::var("A23_MODEL").expect("set A23_MODEL");
         let base_seed = parse_env_u64("S2_SHIFT_SEED", 9998);
@@ -1459,13 +1457,11 @@ mod tests {
         let reg = arcana_cards::build_catalog();
         let dir = std::env::var("KAGGLE_DECKS").expect("set KAGGLE_DECKS");
         let loaded = decks_from_dir(&Path::new(&dir).join("PI"), "PI", &reg).expect("read KAGGLE_DECKS");
-        let playable = playable_decks(&loaded, 60, 60);
         let manifest = std::fs::read_to_string(std::env::var("CORPUS_MANIFEST").expect("set CORPUS_MANIFEST"))
             .expect("read CORPUS_MANIFEST");
-        if let Some(why) = field_manifest_mismatch(&playable, &manifest) {
-            panic!("manifest mismatch: {why}");
-        }
-        let decks: Vec<Vec<CardId>> = playable.into_iter().map(|d| d.cards).collect();
+        let decks: Vec<Vec<CardId>> = field_decks(playable_decks(&loaded, 60, 60), &manifest)
+            .unwrap_or_else(|why| panic!("the manifest's field cannot be played: {why}"))
+            .into_iter().map(|d| d.cards).collect();
         let mlp = ProjectedMlpValue::from_file(&model_path).expect("load A23_MODEL");
 
         let res = eval_rollout_end_shift(

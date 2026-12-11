@@ -282,37 +282,57 @@ pub fn playable_decks(decks: &[LoadedDeck], min_main: u32, max_main: u32) -> Vec
 // Tests
 // =============================================================================
 
-/// Why `decks` are not exactly the field a manifest pins (A2.2's
-/// `docs/a2-field/manifest-PI.csv`: `index,name,source,sha256`), or `None` when
-/// they are: the same decks by index and name, in order, none extra and none
-/// missing. The field shards check this before any game, so a directory with
-/// one playable deck more or less refuses to run rather than shifting every
-/// index. (The decklists' digests are checked by `field.lsf`.)
-pub fn field_manifest_mismatch(decks: &[Deck], manifest_csv: &str) -> Option<String> {
-    let mut want = Vec::new();
+/// The field a manifest pins (A2.2's `docs/a2-field/manifest-PI.csv`:
+/// `index,name,source,sha256`), picked from `playable` by name, in the
+/// manifest's order, so the decks' indices are the manifest's. A deck that
+/// is playable and not in the manifest is left out: a new card that makes
+/// more decks playable moves neither the field nor any index (A3's
+/// Urborg made 66 more Pioneer decks playable). `Err` says why the field
+/// cannot be played: a malformed manifest, an index out of line, a name it
+/// lists twice, or a deck it lists that is not playable or is playable
+/// twice. The field shards call this before any game. (The decklists'
+/// digests are checked by `field.lsf`.)
+pub fn field_decks(playable: Vec<Deck>, manifest_csv: &str) -> Result<Vec<Deck>, String> {
+    let mut want: Vec<&str> = Vec::new();
     for (n, line) in manifest_csv.lines().enumerate().skip(1) {
         let fields: Vec<&str> = line.split(',').collect();
         let [index, name, _source, _sha] = fields[..] else {
-            return Some(format!("manifest line {}: {} fields, not 4", n + 1, fields.len()));
+            return Err(format!("manifest line {}: {} fields, not 4", n + 1, fields.len()));
         };
-        want.push((index.to_string(), name.to_string()));
+        if index != want.len().to_string() {
+            return Err(format!("manifest line {}: index {index}, not {}", n + 1, want.len()));
+        }
+        if want.contains(&name) {
+            return Err(format!("manifest line {}: {name} is listed twice", n + 1));
+        }
+        want.push(name);
     }
-    let got: Vec<(String, String)> = decks.iter().enumerate().map(|(i, d)| (i.to_string(), d.name.clone())).collect();
-    if got == want {
-        return None;
+    let mut by_name: std::collections::HashMap<String, Deck> = std::collections::HashMap::new();
+    for d in playable {
+        if want.contains(&d.name.as_str()) && by_name.contains_key(&d.name) {
+            return Err(format!("{} is playable twice", d.name));
+        }
+        by_name.insert(d.name.clone(), d);
     }
-    let first = (0..got.len().max(want.len())).find(|&k| got.get(k) != want.get(k)).unwrap_or(0);
-    Some(format!("{} playable decks against the manifest's {}; first difference at index {first}", got.len(), want.len()))
+    let missing: Vec<&str> = want.iter().copied().filter(|n| !by_name.contains_key(*n)).collect();
+    if !missing.is_empty() {
+        return Err(format!("{} of the manifest's {} decks are not playable, first {}",
+            missing.len(), want.len(), missing[0]));
+    }
+    Ok(want.iter().map(|n| by_name.remove(*n).expect("checked above")).collect())
 }
 
-/// The field shards' gate: with `CORPUS_MANIFEST` set, panic before any game
-/// unless `decks` are exactly the manifest's.
-fn require_manifest(decks: &[Deck]) {
-    if let Ok(path) = std::env::var("CORPUS_MANIFEST") {
-        let text = std::fs::read_to_string(&path).expect("read CORPUS_MANIFEST");
-        if let Some(why) = field_manifest_mismatch(decks, &text) {
-            panic!("the playable decks are not the manifest's field, so no game is played: {why}");
+/// The field shards' gate: with `CORPUS_MANIFEST` set, the manifest's field
+/// ([`field_decks`]), panicking before any game when it cannot be played;
+/// without it, every playable deck.
+fn require_manifest(decks: Vec<Deck>) -> Vec<Deck> {
+    match std::env::var("CORPUS_MANIFEST") {
+        Ok(path) => {
+            let text = std::fs::read_to_string(&path).expect("read CORPUS_MANIFEST");
+            field_decks(decks, &text).unwrap_or_else(|why|
+                panic!("the manifest's field cannot be played, so no game is played: {why}"))
         }
+        Err(_) => decks,
     }
 }
 
@@ -527,8 +547,7 @@ mod tests {
         let reg = arcana_cards::build_catalog();
         let dir = std::path::Path::new(&base).join(&format);
         let loaded = decks_from_dir(&dir, &format, &reg).expect("read corpus dir");
-        let decks = playable_decks(&loaded, 60, 60);
-        require_manifest(&decks);
+        let decks = require_manifest(playable_decks(&loaded, 60, 60));
         for (i, d) in decks.iter().enumerate() {
             println!("deck,{i},{}", d.name);
         }
@@ -650,8 +669,7 @@ mod tests {
         let reg = arcana_cards::build_catalog();
         let loaded = decks_from_dir(std::path::Path::new(&base).join("PI"), "PI", &reg)
             .expect("read corpus dir");
-        let decks = playable_decks(&loaded, 60, 60);
-        require_manifest(&decks);
+        let decks = require_manifest(playable_decks(&loaded, 60, 60));
         // A line of its own first: a single-threaded libtest prints the
         // test's name before its output, on the same line.
         println!();
@@ -771,24 +789,38 @@ mod tests {
         }
     }
 
-    /// The field gate refuses a directory whose playable decks differ from the
-    /// manifest's in membership or order, before any game; a review found
-    /// that one extra playable deck kept every digest and shifted indices.
+    /// The field is the manifest's decks in the manifest's order, whatever
+    /// else is playable. A review found that one extra playable deck kept
+    /// every digest and shifted indices; picking by name keeps every index,
+    /// and a new card that makes more decks playable leaves the field as it
+    /// was. A deck the manifest lists and the directory cannot play, or a
+    /// malformed manifest, is refused before any game.
     #[test]
-    fn field_manifest_gate_requires_exact_membership_and_order() {
-        let deck = |n: &str| Deck { name: n.to_string(), cards: Vec::new() };
+    fn the_field_is_the_manifests_decks_in_its_order() {
+        let deck = |n: &str, c: u32| Deck { name: n.to_string(), cards: vec![c] };
+        let names = |d: Vec<Deck>| d.iter().map(|d| (d.name.clone(), d.cards[0])).collect::<Vec<_>>();
         let manifest = "index,name,source,sha256\n0,A [1],1,x\n1,B [2],2,y\n";
-        assert_eq!(field_manifest_mismatch(&[deck("A [1]"), deck("B [2]")], manifest), None);
+        let want = vec![("A [1]".to_string(), 1), ("B [2]".to_string(), 2)];
         for (decks, why) in [
-            (vec![deck("A [1]"), deck("B [2]"), deck("C [3]")], "an extra deck"),
-            (vec![deck("A [1]")], "a missing deck"),
-            (vec![deck("B [2]"), deck("A [1]")], "another order"),
-            (vec![deck("A [1]"), deck("B [9]")], "another deck"),
+            (vec![deck("A [1]", 1), deck("B [2]", 2)], "the field alone"),
+            (vec![deck("C [3]", 3), deck("A [1]", 1), deck("B [2]", 2)], "an extra deck first"),
+            (vec![deck("A [1]", 1), deck("C [3]", 3), deck("B [2]", 2)], "an extra deck between"),
+            (vec![deck("B [2]", 2), deck("A [1]", 1)], "another order"),
         ] {
-            assert!(field_manifest_mismatch(&decks, manifest).is_some(), "{why} must be refused");
+            assert_eq!(field_decks(decks, manifest).map(names), Ok(want.clone()), "{why}");
         }
-        assert!(field_manifest_mismatch(&[deck("A [1]")], "index,name\n0,A [1]\n").is_some(),
-            "a malformed manifest must be refused");
+        for (decks, manifest, why) in [
+            (vec![deck("A [1]", 1)], manifest, "a missing deck"),
+            (vec![deck("A [1]", 1), deck("B [9]", 9)], manifest, "another deck"),
+            (vec![deck("A [1]", 1), deck("B [2]", 2), deck("B [2]", 2)], manifest, "a deck playable twice"),
+            (vec![deck("A [1]", 1)], "index,name\n0,A [1]\n", "a malformed manifest"),
+            (vec![deck("A [1]", 1), deck("B [2]", 2)], "index,name,source,sha256\n0,A [1],1,x\n2,B [2],2,y\n",
+                "an index out of line"),
+            (vec![deck("A [1]", 1)], "index,name,source,sha256\n0,A [1],1,x\n1,A [1],1,x\n",
+                "a name listed twice"),
+        ] {
+            assert!(field_decks(decks, manifest).is_err(), "{why} must be refused");
+        }
     }
 
     /// A2.2's arm X as shards for a cluster array: [`crate::deckeval_runner::play_block`]
@@ -829,8 +861,7 @@ mod tests {
         let reg = arcana_cards::build_catalog();
         let dir = std::path::Path::new(&base).join(&format);
         let loaded = decks_from_dir(&dir, &format, &reg).expect("read corpus dir");
-        let decks = playable_decks(&loaded, 60, 60);
-        require_manifest(&decks);
+        let decks = require_manifest(playable_decks(&loaded, 60, 60));
         for (i, d) in decks.iter().enumerate() {
             println!("deck,{i},{}", d.name);
         }
@@ -1099,8 +1130,7 @@ mod tests {
         let format = var("CORPUS_FORMAT").unwrap_or_else(|| "PI".into());
         let dir = std::path::Path::new(&var("KAGGLE_DECKS").expect("set KAGGLE_DECKS")).join(&format);
         let loaded = decks_from_dir(&dir, &format, &reg).expect("read corpus dir");
-        let decks = playable_decks(&loaded, 60, 60);
-        require_manifest(&decks);
+        let decks = require_manifest(playable_decks(&loaded, 60, 60));
         let (i, j) = gauntlet_pairs(decks.len())[pair];
         let b = RefereeBudgets::from_env();
         println!("config,xdiag,{b:?},{base},{pair},{i},{j},{d},{}", arcana_core::diag::enabled());

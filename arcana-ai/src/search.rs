@@ -1555,7 +1555,7 @@ mod tests {
         assert_ne!(Playstyle::Aggressive.label(), Playstyle::Controlling.label());
 
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 5);
+        let deck = crate::deckeval::sample_deck(&reg, 5);
         let (mut s, _y) = new_game(vec![deck.clone(), deck.clone()], &reg, 3);
 
         for style in [Playstyle::Aggressive, Playstyle::Balanced, Playstyle::Controlling] {
@@ -1579,7 +1579,7 @@ mod tests {
     #[test]
     fn random_match_terminates() {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let mut a = RandomStatePolicy::new(1);
         let mut b = RandomStatePolicy::new(2);
         let mut slots: Vec<&mut dyn StatePolicy> = vec![&mut a, &mut b];
@@ -1591,7 +1591,7 @@ mod tests {
     #[test]
     fn flat_mc_returns_a_legal_action() {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 3);
+        let deck = crate::deckeval::sample_deck(&reg, 3);
         let (state, yld) = new_game(vec![deck.clone(), deck], &reg, 5);
         if let EngineYield::PendingDecision { player, legal_actions, .. } = yld {
             let mut p = FlatMonteCarloPolicy::with_budget(1, 2, 30, 4);
@@ -1606,7 +1606,7 @@ mod tests {
     #[test]
     fn pimc_choose_is_argmax_of_score_actions() {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 5);
+        let deck = crate::deckeval::sample_deck(&reg, 5);
         let decks = vec![deck.clone(), deck.clone()];
         let mut rp = RandomStatePolicy::new(3);
         let (mut s, mut y) = new_game(decks.clone(), &reg, 7);
@@ -1648,7 +1648,7 @@ mod tests {
     #[test]
     fn rank_actions_ranks_legal_candidates() {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 3);
+        let deck = crate::deckeval::sample_deck(&reg, 3);
         let decks = vec![deck.clone(), deck];
         let (state, yld) = new_game(decks.clone(), &reg, 5);
         let EngineYield::PendingDecision { player, legal_actions, .. } = yld else {
@@ -1695,7 +1695,7 @@ mod tests {
     #[test]
     fn card_marginal_values_are_sane() {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let (state, yld) = new_game(vec![deck.clone(), deck], &reg, 11);
         // Develop a board with a short random playout.
         let mut rng = ChaCha8Rng::seed_from_u64(7);
@@ -2387,7 +2387,7 @@ mod tests {
     #[test]
     fn a_plays_actions_are_legal_in_every_sampled_world() {
         let reg = arcana_cards::build_catalog();
-        let decks = vec![arcana_cards::sample_deck(&reg, 4), arcana_cards::sample_deck(&reg, 9)];
+        let decks = vec![crate::deckeval::sample_deck(&reg, 4), crate::deckeval::sample_deck(&reg, 9)];
         let mut checked = 0;
         for (state, decider, legal, cands) in decisions_with_plays(&reg, &decks, 6) {
             let view = project(&state, decider);
@@ -2542,7 +2542,7 @@ mod tests {
             idxs
         }
         let reg = arcana_cards::build_catalog();
-        let decks = vec![arcana_cards::sample_deck(&reg, 4), arcana_cards::sample_deck(&reg, 9)];
+        let decks = vec![crate::deckeval::sample_deck(&reg, 4), crate::deckeval::sample_deck(&reg, 9)];
         let mut subsets = 0;
         for (state, decider, legal) in guard_states(&reg, &decks) {
             let pool = TopRule::Every.pool(&state, &reg, decider, &legal);
@@ -2568,7 +2568,7 @@ mod tests {
         use arcana_core::record::{replay, replay_to};
         use arcana_core::render::{render, render_oneline};
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 11);
+        let deck = crate::deckeval::sample_deck(&reg, 11);
         let mut a = RandomStatePolicy::new(1);
         let mut b = RandomStatePolicy::new(2);
         let mut slots: Vec<&mut dyn StatePolicy> = vec![&mut a, &mut b];
@@ -2606,7 +2606,7 @@ mod tests {
     #[ignore]
     fn flat_mc_beats_random_baseline() {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let (mc, rnd, draws) = win_rate(
             &deck, &deck, &reg, 30, 4000,
             &|s| Box::new(FlatMonteCarloPolicy::with_budget(s, 15, 200, 12)),
@@ -2621,7 +2621,7 @@ mod tests {
     #[test]
     fn imperfect_info_policies_return_a_legal_action() {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 3);
+        let deck = crate::deckeval::sample_deck(&reg, 3);
         let (state, yld) = new_game(vec![deck.clone(), deck.clone()], &reg, 5);
         if let EngineYield::PendingDecision { player, legal_actions, .. } = yld {
             let mut pimc = PimcPolicy::with_budget(1, vec![deck.clone(), deck.clone()], 4, 40, 6);
@@ -2637,7 +2637,7 @@ mod tests {
     #[ignore]
     fn pimc_beats_random_baseline() {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let d = deck.clone();
         let (pimc, rnd, draws) = win_rate(
             &deck, &deck, &reg, 16, 4000,
@@ -2658,7 +2658,7 @@ mod tests {
     #[ignore]
     fn search_policy_ladder() {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let d = deck.clone();
         let vs_random = |label: &str, mk: &dyn Fn(u64) -> Box<dyn StatePolicy>| {
             let (w, l, dr) = win_rate(&deck, &deck, &reg, 16, 4000, mk,
@@ -2685,7 +2685,7 @@ mod tests {
     #[test]
     fn round_robin_tallies_correctly() {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let a = |s: u64| -> Box<dyn StatePolicy> { Box::new(RandomStatePolicy::new(s)) };
         let b = |s: u64| -> Box<dyn StatePolicy> { Box::new(RandomStatePolicy::new(s ^ 0xABCD)) };
         let g = 4u32;
@@ -2709,7 +2709,7 @@ mod tests {
     #[ignore]
     fn pimc_budget_ladder() {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let mk = |samples: u32| {
             let d = deck.clone();
             move |s: u64| -> Box<dyn StatePolicy> {
@@ -2731,7 +2731,7 @@ mod tests {
     #[ignore]
     fn full_tournament() {
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let d_pimc = deck.clone();
         let d_is = deck.clone();
         let f_rand = |s: u64| -> Box<dyn StatePolicy> { Box::new(RandomStatePolicy::new(s)) };
@@ -2808,6 +2808,38 @@ mod tests {
     const PLAYS_FIXTURE: (u32, GameResult, u64, u64) =
         (1006, GameResult::Win(1), 0x9248_41f1_03cd_2b9e, 0x3c61_904d_3b60_7a13);
 
+    /// The fixture game's two decks, by name, in deck order: what
+    /// `arcana_cards::sample_deck` drew at seeds 4 and 9 on the catalog the
+    /// game was recorded on, last changed 2026-06-30. `sample_deck` draws by card
+    /// id, and a card landed since moves every later id (A3's Urborg did),
+    /// so the decks are pinned by name and a new card leaves the game as it
+    /// was.
+    const FIXTURE_DECK_A: [&str; 40] = [
+        "Island", "Mountain", "Forest", "Swamp", "Forest", "Swamp", "Plains",
+        "Mountain", "Forest", "Mountain", "Island", "Plains", "Swamp", "Forest",
+        "Swamp", "Forest", "Swamp", "Island", "Gobland", "Manglehorn",
+        "Unstable Obelisk", "Searing Barb", "Spoils of the Hunt",
+        "Riptide Survivor", "Trickster Mage", "Planar Void", "Shadow Guildmage",
+        "Bladecoil Serpent", "Geode Rager", "Weaselback Redcap", "Dream Cache",
+        "Betrayal", "Bothersome Quasit", "Cognivore", "Builder's Blessing",
+        "Ancient Craving", "Kozilek's Translator", "Bog Witch",
+        "Graverobber Spider", "Nettle Drone",
+    ];
+
+    /// [`FIXTURE_DECK_A`]'s opponent.
+    const FIXTURE_DECK_B: [&str; 40] = [
+        "Mountain", "Island", "Forest", "Swamp", "Swamp", "Forest", "Forest",
+        "Mountain", "Island", "Plains", "Plains", "Plains", "Forest", "Forest",
+        "Forest", "Island", "Island", "Plains", "Deadly Recluse",
+        "Taste for Mayhem", "Juniper Order Rootweaver", "Arcbound Slasher",
+        "Night Clubber", "Standing Troops", "Tranquil Domain",
+        "Satsuki, the Living Lore", "Mana Skimmer", "Archaeomender",
+        "Audience with Trostani", "Adriana, Captain of the Guard", "Grim Backwoods",
+        "Star of Extinction", "Fecund Greenshell", "Narset, Parter of Veils",
+        "Tenured Inkcaster", "Kaervek's Hex", "Civic Wayfinder",
+        "Tolarian Emissary", "Liberate", "Jet Collector",
+    ];
+
     /// The fixture game with `top` as the pool both seats search: decisions,
     /// result, the portable fingerprint, the scores' fingerprint, and the
     /// actions in order. A decision that carries out a kept play is not
@@ -2817,7 +2849,10 @@ mod tests {
         fn eat(h: &mut u64, b: &[u8]) { for &x in b { *h ^= x as u64; *h = h.wrapping_mul(0x0100_0000_01b3); } }
         const FNV: u64 = 0xcbf2_9ce4_8422_2325;
         let reg = arcana_cards::build_catalog();
-        let decks = vec![arcana_cards::sample_deck(&reg, 4), arcana_cards::sample_deck(&reg, 9)];
+        let deck = |names: &[&str]| names.iter()
+            .map(|n| reg.card_id_by_name(n).unwrap_or_else(|| panic!("{n} is registered")))
+            .collect::<Vec<_>>();
+        let decks = vec![deck(&FIXTURE_DECK_A), deck(&FIXTURE_DECK_B)];
         let pair = || {
             let mut pair = [ValueMcPolicy::with_budget(Box::new(MaterialValue), 11, 6, 25, 10),
                             ValueMcPolicy::with_budget(Box::new(MaterialValue), 12, 6, 25, 10)];
@@ -2964,7 +2999,7 @@ mod tests {
     #[test]
     fn sampled_vmc_depends_only_on_what_the_decider_sees() {
         let reg = arcana_cards::build_catalog();
-        let decks = vec![arcana_cards::sample_deck(&reg, 4), arcana_cards::sample_deck(&reg, 9)];
+        let decks = vec![crate::deckeval::sample_deck(&reg, 4), crate::deckeval::sample_deck(&reg, 9)];
         for (k, (state, decider, legal)) in guard_states(&reg, &decks).into_iter().enumerate() {
             let twin = visible_twin(&state, &reg, decider);
             let truth = |st: &GameState| {
@@ -3006,7 +3041,7 @@ mod tests {
     #[test]
     fn sampled_vmc_ignores_which_hidden_ids_sit_in_hand() {
         let reg = arcana_cards::build_catalog();
-        let decks = vec![arcana_cards::sample_deck(&reg, 4), arcana_cards::sample_deck(&reg, 9)];
+        let decks = vec![crate::deckeval::sample_deck(&reg, 4), crate::deckeval::sample_deck(&reg, 9)];
         let (state, decider, legal) = guard_states(&reg, &decks).swap_remove(2);
         let opp = 1 - decider;
         let hand: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Hand(opp)).map(|o| o.id).collect();
@@ -3040,7 +3075,7 @@ mod tests {
     #[test]
     fn sampled_vmc_with_plays_depends_only_on_what_the_decider_sees() {
         let reg = arcana_cards::build_catalog();
-        let decks = vec![arcana_cards::sample_deck(&reg, 4), arcana_cards::sample_deck(&reg, 9)];
+        let decks = vec![crate::deckeval::sample_deck(&reg, 4), crate::deckeval::sample_deck(&reg, 9)];
         let mut per_seat = [0usize; 2];
         for (state, decider, legal, cands) in decisions_with_plays(&reg, &decks, 12) {
             if per_seat[decider as usize] == 2 { continue; }
@@ -3071,7 +3106,7 @@ mod tests {
     #[test]
     fn sampled_and_true_state_modes_select_the_same_candidates() {
         let reg = arcana_cards::build_catalog();
-        let decks = vec![arcana_cards::sample_deck(&reg, 4), arcana_cards::sample_deck(&reg, 9)];
+        let decks = vec![crate::deckeval::sample_deck(&reg, 4), crate::deckeval::sample_deck(&reg, 9)];
         let (state, decider, legal) = guard_states(&reg, &decks).swap_remove(1);
         assert!(legal.len() > 2, "a subset is drawn only when legal exceeds the candidate cap");
         for seed in 0..8 {

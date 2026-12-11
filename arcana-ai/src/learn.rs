@@ -543,7 +543,7 @@ mod tests {
         use arcana_core::state::GameResult;
 
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
 
         // 1) The full pipeline (self-play → encode → logistic fit) runs on
         //    tiny params without panicking, and yields a finite, bounded value.
@@ -583,7 +583,7 @@ mod tests {
         use crate::search::{MaterialValue, RandomStatePolicy, StatePolicy, ValueFn};
 
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let lv = learn_value(
             &deck, &reg, 30, 4000,
             &|s| Box::new(RandomStatePolicy::new(s)), 300, 0.3, 1e-4, 1);
@@ -678,7 +678,7 @@ mod tests {
         use crate::search::{MaterialValue, RandomStatePolicy, StatePolicy, ValueFn};
 
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
 
         // Fixed held-out set: fresh games, seeds disjoint from training.
         let mut states: Vec<GameState> = Vec::new();
@@ -740,7 +740,7 @@ mod tests {
     fn pimc_value_distill_smoke() {
         use crate::search::ValueFn;
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 5);
+        let deck = crate::deckeval::sample_deck(&reg, 5);
 
         let enc = BasicE2Encoder::for_two_players();
         // n_games=1, max_states=8, stride=2, max_steps=400, PIMC 2/30/6, seed 1.
@@ -780,7 +780,7 @@ mod tests {
     fn learn_value_pipeline_runs() {
         use crate::search::RandomStatePolicy;
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let lv = learn_value(
             &deck, &reg, 3, 2000,
             &|s| Box::new(RandomStatePolicy::new(s)),
@@ -811,7 +811,7 @@ mod tests {
             StatePolicy,
         };
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
 
         // Learn from reasonable (greedy-material) self-play, on-distribution
         // for the greedy policy we'll deploy.
@@ -850,7 +850,7 @@ mod tests {
             round_robin, MaterialValue, PimcPolicy, RandomStatePolicy, StatePolicy, ValueMcPolicy,
         };
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
 
         // Train on 150 games, not 30: the learning-curve diagnostic showed
         // the value is overfit (worse-than-chance) at ~30 games but a
@@ -883,7 +883,7 @@ mod tests {
         use arcana_core::zones::Zone;
 
         let reg = arcana_cards::build_catalog();
-        let deck = arcana_cards::sample_deck(&reg, 7);
+        let deck = crate::deckeval::sample_deck(&reg, 7);
         let (s, _y) = new_game(vec![deck.clone(), deck], &reg, 5);
 
         let d = BASIC_E2_DIM_TWO_PLAYERS;

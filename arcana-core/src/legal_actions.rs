@@ -356,6 +356,30 @@ fn spell_faces<'a>(
     faces
 }
 
+/// The generic-cost delta for `caster` casting `object` as the face
+/// `chars` (CR 601.2f): the continuous cost modifiers
+/// ([`GameState::spell_cost_delta`]) less the card's own reduction
+/// ([`crate::registry::CardDefinition::spell_cost_reduction`]). The card's
+/// reduction is printed on its main face, so it applies only to a cast of
+/// that face, recognized by name; an adventure, the back of a modal
+/// double-faced card or a split card's half is priced without it. Every
+/// site that prices a cast reads this, so a reduction reaches each cast
+/// the enumerator offers.
+pub(crate) fn cast_cost_delta(
+    state: &GameState,
+    registry: &CardRegistry,
+    object: ObjectId,
+    chars: &crate::objects::Characteristics,
+    caster: PlayerId,
+) -> i32 {
+    let own = state.objects.get(object)
+        .and_then(|o| registry.get(o.card_id))
+        .filter(|def| def.name == chars.name)
+        .and_then(|def| def.spell_cost_reduction)
+        .map_or(0, |f| i32::try_from(f(state, object, caster, registry)).unwrap_or(i32::MAX));
+    state.spell_cost_delta(chars, caster).saturating_sub(own)
+}
+
 /// Can a free cast of `object` by `player` ask for mana at all: a kicker,
 /// or a cost increase on a face it may be cast as (CR 601.2f)? A cast that
 /// owes nothing asks for no payment, so it opens no mana window, and
@@ -365,7 +389,7 @@ fn free_cast_can_owe_mana(
 ) -> bool {
     let kicker = crate::engine::kicker_cost_for(state, object);
     resolution_cast_faces(state, registry, player, object).into_iter().any(|(_, chars, _)| {
-        let delta = state.spell_cost_delta(chars, player);
+        let delta = cast_cost_delta(state, registry, object, chars, player);
         !crate::mana::ManaCost::default().with_generic_delta(delta).is_empty()
             || kicker.as_ref().is_some_and(|k| !k.with_generic_delta(delta).is_empty())
     })
@@ -395,7 +419,7 @@ pub fn casts_during_resolution(
     for (face, chars, spell_ability) in resolution_cast_faces(state, registry, player, object) {
         // CR 118.6 — a face with no mana cost can't be paid for.
         let Some(printed) = chars.mana_cost.clone() else { continue };
-        let delta = state.spell_cost_delta(chars, player);
+        let delta = cast_cost_delta(state, registry, object, chars, player);
         let ctx = SpendContext::for_spell(chars.types, chars.colors);
         let has_x = printed.x_count() > 0;
         let x_values: Vec<u32> = if has_x { (0..=pool.total() as u32).collect() } else { vec![0] };
@@ -470,7 +494,7 @@ fn resolution_cast_can_owe_mana(
         .any(|(_, chars, spell_ability)| {
             let Some(printed) = chars.mana_cost.as_ref() else { return false };
             if castable_modes(state, object, player, spell_ability).is_empty() { return false; }
-            let delta = state.spell_cost_delta(chars, player);
+            let delta = cast_cost_delta(state, registry, object, chars, player);
             !printed.with_generic_delta(delta).is_empty()
                 || kicker.as_ref().is_some_and(|k| !k.with_generic_delta(delta).is_empty())
         })
@@ -490,7 +514,7 @@ fn free_casts_for_face(
     let kicker = crate::engine::kicker_cost_for(state, object);
     let mut out = Vec::new();
     if cast_restricted(state, player, registry, chars.types) { return Vec::new(); }
-    let delta = state.spell_cost_delta(chars, player);
+    let delta = cast_cost_delta(state, registry, object, chars, player);
     let ctx = SpendContext::for_spell(chars.types, chars.colors);
     let x_value = chars.mana_cost.as_ref().filter(|c| c.x_count() > 0).map(|_| 0);
     let mut variants = vec![(crate::mana::ManaCost::default().with_generic_delta(delta), Vec::new())];
@@ -1387,19 +1411,88 @@ fn enumerate_blocker_declarations(state: &GameState, defender: PlayerId) -> Vec<
     // emission, this yields declarations that block SEVERAL different
     // attackers at once — what a defender normally wants. Cap-threaded so a
     // wide board can't explode the output.
-    let mut used: crate::collections::HashSet<ObjectId> = crate::collections::HashSet::default();
-    let mut acc: Vec<BlockerDeclaration> = Vec::new();
-    product_block_assignments(&per_attacker, &attackers, 0, &mut used, &mut acc, &mut out);
+    product_block_assignments(&per_attacker, &attackers, &mut out);
     out
 }
 
-/// Recursive disjoint cross-product over the per-attacker blocker subsets
-/// (see [`enumerate_blocker_declarations`]). At attacker index `i`, try each
-/// of its candidate subsets that doesn't reuse an already-assigned creature;
-/// at the leaf (all attackers decided) emit the accumulated declaration if it
+/// Disjoint cross-product over the per-attacker blocker subsets (see
+/// [`enumerate_blocker_declarations`]). At attacker index `i`, try each of
+/// its candidate subsets that doesn't reuse an already-assigned creature;
+/// once every attacker is decided, emit the accumulated declaration if it
 /// blocks anything. `out[0]` is already the empty declaration, so the all-
 /// empty leaf is skipped. Bounded by [`MAX_COMBAT_ENUM`].
+///
+/// A depth-first search on an explicit stack, one level per attacker: a
+/// recursive search overflowed a 2 MiB thread stack at about 4,800
+/// attackers, which a Liliana, the Last Hope emblem board reaches. The
+/// emission order is the recursive search's.
 fn product_block_assignments(
+    per_attacker: &[Vec<Vec<ObjectId>>],
+    attackers: &[ObjectId],
+    out: &mut Vec<Action>,
+) {
+    let mut used: crate::collections::HashSet<ObjectId> = crate::collections::HashSet::default();
+    let mut acc: Vec<BlockerDeclaration> = Vec::new();
+    // `next[l]`: the next subset to try at level `l` (one level per
+    // attacker decided or being decided). `chosen[l]`: the subset
+    // applied at level `l`; `chosen` is one shorter than `next` while
+    // level `next.len() - 1` looks for its next subset.
+    let mut next: Vec<usize> = Vec::new();
+    let mut chosen: Vec<usize> = Vec::new();
+    'enter: loop {
+        if out.len() >= MAX_COMBAT_ENUM {
+            return;
+        }
+        let i = chosen.len();
+        if i == per_attacker.len() {
+            if !acc.is_empty() {
+                out.push(Action::DeclareBlockers { blockers: acc.clone() });
+            }
+        } else {
+            next.push(0);
+        }
+        // Advance the deepest open level to its next usable subset,
+        // closing levels that have none left.
+        loop {
+            let Some(lvl) = next.len().checked_sub(1) else { return };
+            if chosen.len() == lvl + 1 {
+                let k = chosen.pop().expect("a subset is applied at this level");
+                let subset = &per_attacker[lvl][k];
+                for _ in subset {
+                    acc.pop();
+                }
+                for b in subset {
+                    used.remove(b);
+                }
+            }
+            let atk = attackers[lvl];
+            while next[lvl] < per_attacker[lvl].len() {
+                if out.len() >= MAX_COMBAT_ENUM {
+                    return;
+                }
+                let k = next[lvl];
+                next[lvl] += 1;
+                let subset = &per_attacker[lvl][k];
+                // Skip subsets that reuse a creature already blocking another attacker.
+                if subset.iter().any(|b| used.contains(b)) {
+                    continue;
+                }
+                for &b in subset {
+                    used.insert(b);
+                    acc.push(BlockerDeclaration { blocker: b, blocking: atk });
+                }
+                chosen.push(k);
+                continue 'enter;
+            }
+            next.pop();
+        }
+    }
+}
+
+/// The recursive search [`product_block_assignments`] replaced, kept as
+/// the reference its order is tested against.
+#[cfg(test)]
+fn product_block_assignments_recursive(
     per_attacker: &[Vec<Vec<ObjectId>>],
     attackers: &[ObjectId],
     i: usize,
@@ -1421,7 +1514,6 @@ fn product_block_assignments(
         if out.len() >= MAX_COMBAT_ENUM {
             return;
         }
-        // Skip subsets that reuse a creature already blocking another attacker.
         if subset.iter().any(|b| used.contains(b)) {
             continue;
         }
@@ -1429,7 +1521,7 @@ fn product_block_assignments(
             used.insert(b);
             acc.push(BlockerDeclaration { blocker: b, blocking: atk });
         }
-        product_block_assignments(per_attacker, attackers, i + 1, used, acc, out);
+        product_block_assignments_recursive(per_attacker, attackers, i + 1, used, acc, out);
         for _ in subset {
             acc.pop();
         }
@@ -1611,7 +1703,7 @@ fn legal_priority_actions(
         // cost: the mana cost with X's value, plus additional costs
         // (kicker). Applied below, after X and kicker, so a reduction
         // reaches their generic too.
-        let cost_delta = state.spell_cost_delta(cast_chars, player);
+        let cost_delta = cast_cost_delta(state, registry, id, cast_chars, player);
 
         let ctx = SpendContext::for_spell(
             cast_chars.types, cast_chars.colors);
@@ -2018,7 +2110,7 @@ fn legal_priority_actions(
         let Some(back_cost) = back.characteristics.mana_cost.clone()
             else { continue; };
         let back_cost = back_cost.with_generic_delta(
-            state.spell_cost_delta(&back.characteristics, player));
+            cast_cost_delta(state, registry, id, &back.characteristics, player));
 
         let back_is_instant_speed = back.characteristics.types.is_instant();
         if !cast_timing_ok(back_is_instant_speed, sorcery_speed_ok, sorcery_only) { continue; }
@@ -2081,7 +2173,7 @@ fn legal_priority_actions(
         let Some(right_cost) = right.characteristics.mana_cost.clone()
             else { continue; };
         let right_cost = right_cost.with_generic_delta(
-            state.spell_cost_delta(&right.characteristics, player));
+            cast_cost_delta(state, registry, id, &right.characteristics, player));
 
         let right_is_instant_speed = right.characteristics.types.is_instant();
         if !cast_timing_ok(right_is_instant_speed, sorcery_speed_ok, sorcery_only) { continue; }
@@ -2151,7 +2243,7 @@ fn legal_priority_actions(
             continue;
         };
         let face_cost = face_cost.with_generic_delta(
-            state.spell_cost_delta(&face.characteristics, player));
+            cast_cost_delta(state, registry, id, &face.characteristics, player));
         let face_is_instant_speed = face.characteristics.types.is_instant();
         if !cast_timing_ok(face_is_instant_speed, sorcery_speed_ok, sorcery_only) { continue; }
 
@@ -2217,7 +2309,7 @@ fn legal_priority_actions(
         let Some(printed_cost) = obj.characteristics.mana_cost.clone()
             else { continue; };
         let printed_cost = printed_cost.with_generic_delta(
-            state.spell_cost_delta(&obj.characteristics, player));
+            cast_cost_delta(state, registry, id, &obj.characteristics, player));
 
         let reqs: Vec<TargetRequirement> = registry.get(obj.card_id)
             .and_then(|def| def.spell_ability.as_ref())
@@ -2283,7 +2375,7 @@ fn legal_priority_actions(
         let Some(printed_cost) = obj.characteristics.mana_cost.clone()
             else { continue; };
         let printed_cost = printed_cost.with_generic_delta(
-            state.spell_cost_delta(&obj.characteristics, player));
+            cast_cost_delta(state, registry, id, &obj.characteristics, player));
 
         let reqs: Vec<TargetRequirement> = registry.get(obj.card_id)
             .and_then(|def| def.spell_ability.as_ref())
@@ -2608,10 +2700,7 @@ where
         }
     }
 
-    let mut out = Vec::new();
-    let mut current = Vec::new();
-    enumerate_groups(&groups, max_size, 0, &mut current, &mut out, cap);
-    out
+    enumerate_groups(&groups, max_size, cap)
 }
 
 /// `cap` bounds the number of subsets emitted. Mana-reduction callers
@@ -2619,7 +2708,57 @@ where
 /// bounded by `max_size` (the cost's generic pips); the combat blocker
 /// enumerator passes [`MAX_COMBAT_ENUM`] because its `max_size` is the
 /// eligible-blocker count and the subset space is otherwise 2^k.
-fn enumerate_groups<T: Copy>(
+///
+/// Each group takes 0, 1, ... of its members in turn, the first group
+/// varying slowest. A depth-first search on an explicit stack, one level
+/// per group: the combat blocker enumerator makes each eligible blocker
+/// its own group, and a recursive search overflowed a 2 MiB thread stack
+/// at about 13,000 blockers. The emission order is the recursive search's.
+fn enumerate_groups<T: Copy>(groups: &[Vec<T>], max_size: usize, cap: usize) -> Vec<Vec<T>> {
+    let mut out: Vec<Vec<T>> = Vec::new();
+    let mut current: Vec<T> = Vec::new();
+    let mut remaining = max_size;
+    // `takes[g]`: how many of group `g`'s first members `current` holds.
+    let mut takes: Vec<usize> = Vec::new();
+    'enter: loop {
+        if out.len() >= cap {
+            return out;
+        }
+        let g = takes.len();
+        if g == groups.len() {
+            out.push(current.clone());
+        } else {
+            // Taking none of this group comes first.
+            takes.push(0);
+            continue 'enter;
+        }
+        // Take one more member at the deepest group that has one left,
+        // closing groups that are exhausted.
+        loop {
+            let Some(lvl) = takes.len().checked_sub(1) else { return out };
+            let take = takes[lvl];
+            if take < groups[lvl].len() && remaining > 0 {
+                if out.len() >= cap {
+                    return out;
+                }
+                current.push(groups[lvl][take]);
+                remaining -= 1;
+                takes[lvl] = take + 1;
+                continue 'enter;
+            }
+            for _ in 0..take {
+                current.pop();
+            }
+            remaining += take;
+            takes.pop();
+        }
+    }
+}
+
+/// The recursive search [`enumerate_groups`] replaced, kept as the
+/// reference its order is tested against.
+#[cfg(test)]
+fn enumerate_groups_recursive<T: Copy>(
     groups: &[Vec<T>],
     remaining: usize,
     gidx: usize,
@@ -2639,7 +2778,7 @@ fn enumerate_groups<T: Copy>(
         for item in group.iter().take(take) {
             current.push(*item);
         }
-        enumerate_groups(groups, remaining - take, gidx + 1, current, out, cap);
+        enumerate_groups_recursive(groups, remaining - take, gidx + 1, current, out, cap);
         for _ in 0..take {
             current.pop();
         }
@@ -2993,18 +3132,21 @@ fn enumerate_activation_actions(
         // Flat index space: 0..R registry, R..R+I intrinsic,
         // R+I.. granted by continuous effects (an Aura or Equipment's
         // "enchanted creature has '[cost]: …'", a static's "each
-        // creature you control with a counter on it has …").
+        // creature you control with a counter on it has …"), then the
+        // abilities of basic land types the land has gained (CR 305.6).
         // `lookup_activated_ability` inverts in the same order, from
         // the same `granted_activated_for` list.
         let reg_count = registry.get(obj.card_id)
             .map_or(0, |d| d.activated_abilities.len());
         let granted = state.granted_activated_for(obj.id);
+        let basic = basic_land_type_abilities(state, registry, obj);
         let abilities = registry.get(obj.card_id)
             .map(|d| d.activated_abilities.as_slice())
             .unwrap_or(&[])
             .iter()
             .chain(obj.intrinsic_activated_abilities.iter())
-            .chain(granted.iter().copied());
+            .chain(granted.iter().copied())
+            .chain(basic.iter().copied());
         for (i, ability) in abilities.enumerate() {
             // Mark which list the index falls into for the activator's
             // benefit (debug); not surfaced in the Action — `i` alone
@@ -3474,7 +3616,7 @@ fn count_mana_abilities(
         .filter(|a| a.is_mana_ability).count();
     let granted_n = state.granted_activated_for(obj.id).iter()
         .filter(|a| a.is_mana_ability).count();
-    reg_n + intr_n + granted_n
+    reg_n + intr_n + granted_n + basic_land_type_abilities(state, registry, obj).len()
 }
 
 /// Does `player` control an UNTAPPED flexible mana source (≥2 mana
@@ -3820,11 +3962,88 @@ pub fn auto_tap_for_keys<K: PartialEq>(
     (any.flatten(), each.into_iter().map(Option::flatten).collect())
 }
 
+/// The mana ability each basic land type gives (CR 305.6), in the
+/// rules' order: Plains, Island, Swamp, Mountain, Forest.
+static BASIC_LAND_TYPE_ABILITIES: std::sync::LazyLock<[(&str, crate::registry::ActivatedAbilityDef); 5]> =
+    std::sync::LazyLock::new(|| {
+        fn ability(text: &str,
+                   effect: fn(&GameState, &crate::registry::ActivationContext, &CardRegistry)
+                       -> Vec<crate::effects::Effect>)
+            -> crate::registry::ActivatedAbilityDef
+        {
+            crate::registry::ActivatedAbilityDef {
+                text: text.into(),
+                cost: ActivationCost::tap_only(),
+                target_requirements: Vec::new(),
+                is_mana_ability: true,
+                is_loyalty_ability: false,
+                activation_zone: crate::registry::ActivationZone::Battlefield,
+                is_instant_speed: false,
+                face_gate: None,
+                effect,
+            }
+        }
+        fn add(color: crate::types::ManaColor, ctx: &crate::registry::ActivationContext)
+            -> Vec<crate::effects::Effect>
+        {
+            vec![crate::effects::Effect::AddMana {
+                player: ctx.controller,
+                mana: vec![crate::mana::ManaUnit::plain(color, ctx.source)],
+            }]
+        }
+        use crate::types::ManaColor as C;
+        [
+            ("Plains", ability("{T}: Add {W}.", |_, ctx, _| add(C::White, ctx))),
+            ("Island", ability("{T}: Add {U}.", |_, ctx, _| add(C::Blue, ctx))),
+            ("Swamp", ability("{T}: Add {B}.", |_, ctx, _| add(C::Black, ctx))),
+            ("Mountain", ability("{T}: Add {R}.", |_, ctx, _| add(C::Red, ctx))),
+            ("Forest", ability("{T}: Add {G}.", |_, ctx, _| add(C::Green, ctx))),
+        ]
+    });
+
+/// The mana abilities `obj` has from basic land types it has gained (CR
+/// 305.6: "an object with the land type Swamp has '{T}: Add {B}'"), in
+/// the rules' order. A land's printed basic land types are left out: its
+/// card already prints their abilities (a Swamp's `{T}: Add {B}`, a
+/// shock land's two), so a Swamp that Urborg, Tomb of Yawgmoth makes a
+/// Swamp again does not gain a second one. Read from the computed
+/// subtypes, so a land has these while an effect gives it the type and
+/// not after. Empty off the battlefield, for a permanent that is not a
+/// land now, for one aimed at by a "loses all abilities" effect, and,
+/// without running the layer pipeline, whenever no copy effect and no
+/// effect that can add a subtype is in play.
+///
+/// They follow the granted abilities in the flat ability index, so every
+/// index the registry, intrinsic and granted lists give keeps its meaning.
+pub(crate) fn basic_land_type_abilities(
+    state: &GameState,
+    registry: &CardRegistry,
+    obj: &crate::objects::GameObject,
+) -> Vec<&'static crate::registry::ActivatedAbilityDef> {
+    if !state.may_add_subtypes() || !obj.zone.is_battlefield() {
+        return Vec::new();
+    }
+    if state.ability_loss_timestamp(obj.id).is_some() {
+        return Vec::new();
+    }
+    let Some(chars) = state.characteristics_view(obj.id) else { return Vec::new() };
+    if !chars.types.is_land() {
+        return Vec::new();
+    }
+    let interner = registry.interner();
+    BASIC_LAND_TYPE_ABILITIES.iter().filter_map(|(name, ability)| {
+        let ty = interner.lookup(name)?;
+        (chars.subtypes.contains(ty) && !obj.characteristics.subtypes.contains(ty))
+            .then_some(ability)
+    }).collect()
+}
+
 /// Look up an activated ability by flat index — registry abilities
 /// first, then [`crate::objects::GameObject::intrinsic_activated_abilities`],
 /// then the abilities continuous effects grant
-/// ([`GameState::granted_activated_for`]). The engine treats the three
-/// uniformly.
+/// ([`GameState::granted_activated_for`]), then those of basic land types
+/// the permanent has gained ([`basic_land_type_abilities`]). The engine
+/// treats the four uniformly.
 pub(crate) fn lookup_activated_ability<'a>(
     obj: &'a crate::objects::GameObject,
     registry: &'a crate::registry::CardRegistry,
@@ -3842,10 +4061,15 @@ pub(crate) fn lookup_activated_ability<'a>(
     } else {
         // Granted tier, attachment and filtered grants alike — the same
         // `granted_activated_for` list, in the same order, as the
-        // enumerator.
-        state.granted_activated_for(obj.id)
-            .get(index - reg_count - intrinsic_count)
-            .copied()
+        // enumerator — then the basic land types' abilities (CR 305.6).
+        let granted = state.granted_activated_for(obj.id);
+        let i = index - reg_count - intrinsic_count;
+        match granted.get(i) {
+            Some(&ability) => Some(ability),
+            None => basic_land_type_abilities(state, registry, obj)
+                .get(i - granted.len())
+                .copied(),
+        }
     }
 }
 
@@ -4498,6 +4722,93 @@ mod tests {
         // size<=2 over 5 distinct keys is small and fully enumerated.
         let bounded = enumerate_equivalence_subsets(&[1u32, 2, 3, 4, 5], 2, usize::MAX, |&x| x);
         assert_eq!(bounded.len(), 1 + 5 + 10); // C(5,0)+C(5,1)+C(5,2)
+    }
+
+    /// A small deterministic generator for the order-equivalence tests.
+    struct Lcg(u64);
+    impl Lcg {
+        fn below(&mut self, n: usize) -> usize {
+            self.0 = self.0.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            ((self.0 >> 33) as usize) % n.max(1)
+        }
+    }
+
+    /// The explicit-stack group search emits exactly what the recursive one
+    /// did, in the same order, under every cap and size bound tried.
+    #[test]
+    fn group_search_matches_the_recursive_order() {
+        let mut rng = Lcg(7);
+        let mut capped = 0;
+        for case in 0..3000 {
+            let groups: Vec<Vec<u32>> = (0..rng.below(9))
+                .map(|g| (0..1 + rng.below(4)).map(|m| (g * 10 + m) as u32).collect())
+                .collect();
+            let max_size = rng.below(12);
+            let cap = [0, 1, 2, 3, 17, 50, usize::MAX][rng.below(7)];
+            let mut want = Vec::new();
+            enumerate_groups_recursive(&groups, max_size, 0, &mut Vec::new(), &mut want, cap);
+            assert_eq!(enumerate_groups(&groups, max_size, cap), want,
+                "case {case}: groups {groups:?}, max_size {max_size}, cap {cap}");
+            capped += usize::from(cap > 0 && want.len() == cap);
+        }
+        assert!(capped > 100, "the cap cut the search short in only {capped} cases");
+    }
+
+    /// The explicit-stack blocker product emits exactly what the recursive
+    /// one did, in the same order, including where the cap cuts it off and
+    /// where a subset reuses a blocker another attacker holds.
+    #[test]
+    fn blocker_product_matches_the_recursive_order() {
+        let mut rng = Lcg(11);
+        let (mut capped, mut uncapped_emitting) = (0, 0);
+        for case in 0..3000 {
+            let attackers: Vec<ObjectId> = (0..rng.below(8) as u32).map(|a| 100 + a).collect();
+            let pool = 1 + rng.below(6) as u32;
+            let per_attacker: Vec<Vec<Vec<ObjectId>>> = attackers.iter().map(|_| {
+                let mut subsets: Vec<Vec<ObjectId>> = (0..rng.below(7))
+                    .map(|_| (0..rng.below(3)).map(|_| rng.below(pool as usize) as u32).collect())
+                    .collect();
+                subsets.insert(rng.below(subsets.len() + 1), Vec::new());
+                subsets
+            }).collect();
+            let prefill = [0, 1, MAX_COMBAT_ENUM - 5, MAX_COMBAT_ENUM][rng.below(4)];
+            let seed: Vec<Action> = vec![Action::PassPriority; prefill];
+            let mut want = seed.clone();
+            product_block_assignments_recursive(&per_attacker, &attackers, 0,
+                &mut crate::collections::HashSet::default(), &mut Vec::new(), &mut want);
+            let mut got = seed;
+            product_block_assignments(&per_attacker, &attackers, &mut got);
+            assert_eq!(got, want, "case {case}: attackers {attackers:?}, subsets {per_attacker:?}");
+            if prefill < MAX_COMBAT_ENUM {
+                if want.len() == MAX_COMBAT_ENUM { capped += 1 }
+                else if want.len() > prefill + 1 { uncapped_emitting += 1 }
+            }
+        }
+        assert!(capped > 50 && uncapped_emitting > 300,
+            "the cases must both reach the cap and finish under it: {capped} and {uncapped_emitting}");
+    }
+
+    /// A Liliana, the Last Hope emblem board reaches thousands of creatures.
+    /// Blocker enumeration on 100,000 attackers, and on one attacker against
+    /// 100,000 eligible blockers, runs on a 256 KiB stack; the recursive
+    /// searches overflowed a 2 MiB stack at about 4,800 attackers and 13,000
+    /// blockers.
+    #[test]
+    fn blocker_enumeration_does_not_recurse_per_creature() {
+        let run = std::thread::Builder::new().stack_size(256 * 1024).spawn(|| {
+            let blockers: Vec<ObjectId> = (0..100_000).collect();
+            let one = enumerate_equivalence_subsets(&blockers, blockers.len(), MAX_COMBAT_ENUM, |&id| id);
+            let attackers: Vec<ObjectId> = (0..100_000).collect();
+            let per_attacker: Vec<Vec<Vec<ObjectId>>> = attackers.iter()
+                .map(|&a| vec![Vec::new(), vec![1_000_000 + a]]).collect();
+            let mut many = Vec::new();
+            product_block_assignments(&per_attacker, &attackers, &mut many);
+            (one, many)
+        }).expect("spawn the small-stack thread");
+        let (one, many) = run.join().expect("no overflow");
+        assert_eq!(one.len(), MAX_COMBAT_ENUM);
+        assert!(one[0].is_empty(), "the empty subset comes first");
+        assert_eq!(many.len(), MAX_COMBAT_ENUM);
     }
 
     #[test]
