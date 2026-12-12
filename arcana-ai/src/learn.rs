@@ -28,7 +28,9 @@ use crate::mlp::{
     read_f32_vec_le, read_u32_le, write_f32_slice_le, write_u32_le, AWGT_KIND_LINEAR, AWGT_MAGIC,
     AWGT_VERSION, AWGT_VERSION_V2,
 };
-use crate::observation::{BasicE2Encoder, CreaturePtMode, Encoder, BASIC_E2_DIM_TWO_PLAYERS};
+use crate::observation::{
+    BasicE2Encoder, CreaturePtMode, Encoder, LeafEncoderKind, BASIC_E3_DIM_TWO_PLAYERS,
+};
 use crate::search::{PimcPolicy, RandomStatePolicy, StatePolicy, ValueFn};
 
 fn sigmoid(z: f32) -> f32 {
@@ -192,7 +194,7 @@ impl<E: Encoder + Clone> ValueFn for LinearValue<E> {
 /// [`crate::mlp::ProjectedMlpValue`].
 #[derive(Clone, Debug)]
 pub struct ProjectedLinearValue {
-    encoder: BasicE2Encoder,
+    encoder: LeafEncoderKind,
     means: Vec<f32>,
     stds: Vec<f32>,
     weights: Vec<f32>,
@@ -201,7 +203,7 @@ pub struct ProjectedLinearValue {
 
 impl ProjectedLinearValue {
     pub fn new(means: Vec<f32>, stds: Vec<f32>, weights: Vec<f32>, bias: f32) -> Result<Self, String> {
-        Self::new_with_pt_mode(means, stds, weights, bias, CreaturePtMode::Printed)
+        Self::new_with_encoder(means, stds, weights, bias, LeafEncoderKind::BasicE2Printed)
     }
 
     pub fn new_with_pt_mode(
@@ -211,11 +213,21 @@ impl ProjectedLinearValue {
         bias: f32,
         pt_mode: CreaturePtMode,
     ) -> Result<Self, String> {
-        let d = BASIC_E2_DIM_TWO_PLAYERS;
+        Self::new_with_encoder(means, stds, weights, bias, LeafEncoderKind::from(pt_mode))
+    }
+
+    pub fn new_with_encoder(
+        means: Vec<f32>,
+        stds: Vec<f32>,
+        weights: Vec<f32>,
+        bias: f32,
+        encoder: LeafEncoderKind,
+    ) -> Result<Self, String> {
+        let d = encoder.dim();
         if means.len() != d || stds.len() != d || weights.len() != d {
             return Err(format!(
-                "expected length {d}, got means={} stds={} weights={}",
-                means.len(), stds.len(), weights.len()
+                "expected length {d} for {:?}, got means={} stds={} weights={}",
+                encoder, means.len(), stds.len(), weights.len()
             ));
         }
         if means.iter().chain(&stds).chain(&weights).any(|v| !v.is_finite()) || !bias.is_finite() {
@@ -225,12 +237,16 @@ impl ProjectedLinearValue {
             return Err(format!("stds[{j}] must be > 0, got {s}"));
         }
         Ok(Self {
-            encoder: BasicE2Encoder::with_pt_mode(2, pt_mode),
+            encoder,
             means,
             stds,
             weights,
             bias,
         })
+    }
+
+    pub fn encoder_kind(&self) -> LeafEncoderKind {
+        self.encoder
     }
 
     pub fn pt_mode(&self) -> CreaturePtMode {
@@ -239,26 +255,30 @@ impl ProjectedLinearValue {
 
     pub fn win_prob(&self, state: &GameState, player: PlayerId) -> f32 {
         let obs = project(state, player);
-        let mut buf = [0.0f32; BASIC_E2_DIM_TWO_PLAYERS];
-        self.encoder.encode_into(&obs.state, Some(player), &mut buf);
-        self.win_prob_from_raw_features(&buf)
+        let d = self.encoder.dim();
+        let mut buf = [0.0f32; BASIC_E3_DIM_TWO_PLAYERS];
+        self.encoder.encode_two_players_into(&obs.state, Some(player), &mut buf[..d]);
+        self.win_prob_from_raw_features(&buf[..d])
     }
 
-    /// Forward pass on an already-encoded (unstandardized) 123-float feature
-    /// vector, for PyTorch↔Rust parity checks.
+    /// Forward pass on an already-encoded (unstandardized) feature vector,
+    /// for PyTorch↔Rust parity checks.
     pub fn win_prob_from_raw_features(&self, features: &[f32]) -> f32 {
-        assert_eq!(features.len(), BASIC_E2_DIM_TWO_PLAYERS, "feature dim mismatch");
+        let d = self.encoder.dim();
+        assert_eq!(features.len(), d, "feature dim mismatch");
         let mut z = self.bias;
-        for j in 0..BASIC_E2_DIM_TWO_PLAYERS {
+        for j in 0..d {
             z += (features[j] - self.means[j]) / self.stds[j] * self.weights[j];
         }
         sigmoid(z)
     }
 
     pub fn to_bytes(&self) -> Vec<u8> {
-        match self.encoder.pt_mode() {
-            CreaturePtMode::Printed => self.to_bytes_version(AWGT_VERSION),
-            CreaturePtMode::Computed => self.to_bytes_version(AWGT_VERSION_V2),
+        match self.encoder {
+            LeafEncoderKind::BasicE2Printed => self.to_bytes_version(AWGT_VERSION),
+            LeafEncoderKind::BasicE2Computed | LeafEncoderKind::BasicE3 => {
+                self.to_bytes_version(AWGT_VERSION_V2)
+            }
         }
     }
 
@@ -267,7 +287,7 @@ impl ProjectedLinearValue {
     }
 
     fn to_bytes_version(&self, version: u32) -> Vec<u8> {
-        let d = BASIC_E2_DIM_TWO_PLAYERS;
+        let d = self.encoder.dim();
         let hdr_bytes = if version == AWGT_VERSION_V2 { 28 } else { 24 };
         let mut out = Vec::with_capacity(hdr_bytes + 4 * (3 * d + 1));
         out.extend_from_slice(AWGT_MAGIC);
@@ -277,7 +297,7 @@ impl ProjectedLinearValue {
         write_u32_le(&mut out, d as u32);
         write_u32_le(&mut out, 0); // h = 0
         if version == AWGT_VERSION_V2 {
-            write_u32_le(&mut out, self.encoder.pt_mode().to_code());
+            write_u32_le(&mut out, self.encoder.to_code());
         }
         write_f32_slice_le(&mut out, &self.means);
         write_f32_slice_le(&mut out, &self.stds);
@@ -308,11 +328,18 @@ impl ProjectedLinearValue {
         if h != 0 {
             return Err(format!("expected h=0 for linear, got {h}"));
         }
-        let pt_mode = if ver == AWGT_VERSION_V2 {
-            CreaturePtMode::from_code(read_u32_le(bytes, &mut off)?)?
+        let encoder = if ver == AWGT_VERSION_V2 {
+            LeafEncoderKind::from_code(read_u32_le(bytes, &mut off)?)?
         } else {
-            CreaturePtMode::Printed
+            LeafEncoderKind::BasicE2Printed
         };
+        if d != encoder.dim() {
+            return Err(format!(
+                "AWGT dim {d} does not match {:?} expected dim {}",
+                encoder,
+                encoder.dim()
+            ));
+        }
         let means = read_f32_vec_le(bytes, &mut off, d, "means")?;
         let stds = read_f32_vec_le(bytes, &mut off, d, "stds")?;
         let weights = read_f32_vec_le(bytes, &mut off, d, "weights")?;
@@ -320,7 +347,7 @@ impl ProjectedLinearValue {
         if off != bytes.len() {
             return Err(format!("trailing bytes in AWGT file: {} remaining", bytes.len() - off));
         }
-        Self::new_with_pt_mode(means, stds, weights, bias, pt_mode)
+        Self::new_with_encoder(means, stds, weights, bias, encoder)
     }
 
     pub fn to_file(&self, path: impl AsRef<std::path::Path>) -> Result<(), String> {
@@ -528,6 +555,7 @@ pub fn learn_value_from_pimc_scores(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::observation::BASIC_E2_DIM_TWO_PLAYERS;
 
     /// Fast, NON-ignored smoke test for the RL value pipeline (the slow
     /// learn→yardstick measurements live behind `#[ignore]`). It guards
@@ -1019,5 +1047,41 @@ mod tests {
 
         assert_eq!(dec_v2_p.win_prob(&s0, 0).to_bits(), dec_v2_p.win_prob(&s1, 0).to_bits());
         assert_ne!(dec_v2_c.win_prob(&s0, 0).to_bits(), dec_v2_c.win_prob(&s1, 0).to_bits());
+
+        // A2.5 guard: BasicE3 (`dim = 167`, `code = 3`) round-trips, responds to E3-only
+        // features (planeswalker loyalty at index 123 + 3 = 126), and rejects dim/code mismatch.
+        let d3 = BASIC_E3_DIM_TWO_PLAYERS;
+        let mut w3 = vec![0.0f32; d3];
+        w3[BASIC_E2_DIM_TWO_PLAYERS + 3] = 2.0; // player-0 total_loyalty
+        let e3 = ProjectedLinearValue::new_with_encoder(
+            vec![0.0; d3],
+            vec![1.0; d3],
+            w3,
+            0.0,
+            LeafEncoderKind::BasicE3,
+        )
+        .expect("e3 linear");
+        let e3_bytes = e3.to_bytes();
+        assert_eq!(e3_bytes.len(), 28 + 4 * (3 * d3 + 1));
+        let dec_e3 = ProjectedLinearValue::from_bytes(&e3_bytes).expect("e3 decode");
+        assert_eq!(dec_e3.encoder_kind(), LeafEncoderKind::BasicE3);
+
+        // Tamper encoder_code 3 -> 2 on 167-dim payload -> must fail dim/code mismatch.
+        let mut bad_dim = e3_bytes.clone();
+        bad_dim[24..28].copy_from_slice(&2u32.to_le_bytes());
+        assert!(ProjectedLinearValue::from_bytes(&bad_dim).is_err());
+
+        // Tamper encoder_code 2 -> 3 on 123-dim payload -> must fail dim/code mismatch.
+        let mut bad_code = v2_c_bytes.clone();
+        bad_code[24..28].copy_from_slice(&3u32.to_le_bytes());
+        assert!(ProjectedLinearValue::from_bytes(&bad_code).is_err());
+
+        let mut pw0 = GameState::new(2, 1);
+        let mut pw_ch = Characteristics::default();
+        pw_ch.types = TypeLine(TypeLine::PLANESWALKER);
+        pw0.objects.insert(GameObject::new(1, 0, Zone::Battlefield, 0, pw_ch));
+        let mut pw1 = pw0.clone();
+        pw1.objects.get_mut(1).unwrap().add_counters(CounterKind::Loyalty, 4);
+        assert_ne!(dec_e3.win_prob(&pw0, 0).to_bits(), dec_e3.win_prob(&pw1, 0).to_bits());
     }
 }

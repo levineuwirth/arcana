@@ -96,7 +96,7 @@ def _match_config_shard(
         if comma < 0:
             return None
         enc_val = rest[len("encoder="):comma]
-        if enc_val not in ("printed_pt", "computed_pt"):
+        if enc_val not in ("printed_pt", "computed_pt", "basic_e3"):
             return None
         matched_enc = enc_val
         rest = rest[comma + 1:]
@@ -345,10 +345,12 @@ def head_to_head_by_pair(
     rows: list[tuple[int, int, int, tuple[int, int, int, int], float]],
     n: int,
     blocks_per_pair: int,
+    z_crit: float = Z_975,
 ) -> dict:
     """Sum half-points across all `blocks_per_pair` blocks per pair `(i, j)`,
-    then compute exact point-rate, delete-one-deck jackknife 95% CI, and
-    fixed-field pair-mean 95% CI."""
+    then compute exact point-rate, delete-one-deck jackknife CI at `z_crit`
+    (default 1.96; use 2.241 for 2-candidate Bonferroni), and fixed-field
+    pair-mean CI."""
     pair_hp: dict[tuple[int, int], int] = {}
     for i, j, _d, g, _secs in rows:
         pair_hp[(i, j)] = pair_hp.get((i, j), 0) + sum(g)
@@ -360,7 +362,7 @@ def head_to_head_by_pair(
     pair_means = [v / hp_per_pair for v in pair_hp.values()]
     m = sum(pair_means) / n_pairs
     sd = math.sqrt(sum((v - m) ** 2 for v in pair_means) / (n_pairs - 1))
-    pair_half = Z_975 * sd / math.sqrt(n_pairs)
+    pair_half = z_crit * sd / math.sqrt(n_pairs)
 
     loo = []
     for k in range(n):
@@ -368,8 +370,8 @@ def head_to_head_by_pair(
         loo.append(F(sum(kept), hp_per_pair * len(kept)))
     mean_loo = sum(loo) / n
     jack_se = math.sqrt((n - 1) / n * sum(float(v - mean_loo) ** 2 for v in loo))
-    jack_lo = float(s) - Z_975 * jack_se
-    jack_hi = float(s) + Z_975 * jack_se
+    jack_lo = float(s) - z_crit * jack_se
+    jack_hi = float(s) + z_crit * jack_se
 
     adopt = (s > F(1, 2)) and (jack_lo > 0.5)
     if adopt:
@@ -386,6 +388,7 @@ def head_to_head_by_pair(
         "blocks_per_pair": blocks_per_pair,
         "blocks": n_pairs * blocks_per_pair,
         "games": 4 * n_pairs * blocks_per_pair,
+        "z_crit": z_crit,
         "jack_se": jack_se,
         "jackknife": (jack_lo, jack_hi),
         "pair_ci": (float(s) - pair_half, float(s) + pair_half),
@@ -459,6 +462,7 @@ def archetype_split(
                 (kind == "S-S" and sa and sb)
                 or (kind == "N-N" and not sa and not sb)
                 or (kind == "S-N" and sa != sb)
+                or (kind == "non_S_S" and not (sa and sb))
             )
             if keep:
                 num += h
@@ -473,7 +477,12 @@ def archetype_split(
         cells[key] = {"rate": rate, "games": games, "jack_se": se}
 
     paired = {}
-    for kind, jk_decks in [("S-S", s_decks), ("S-N", list(range(len(manifest)))), ("N-N", n_decks)]:
+    for kind, jk_decks in [
+        ("S-S", s_decks),
+        ("S-N", list(range(len(manifest)))),
+        ("N-N", n_decks),
+        ("non_S_S", list(range(len(manifest)))),
+    ]:
         rate, games = paired_rate(kind)
         se = _jackknife_over_decks(jk_decks, lambda d, kind=kind: paired_rate(kind, drop=d)[0])
         paired[kind] = {"rate": rate, "games": games, "jack_se": se}
@@ -522,6 +531,7 @@ def paired_arm_diff(
         ("N_vs_S", lambda a, b: not is_s[a] and is_s[b], list(range(n))),
         ("N_vs_N", lambda a, b: not is_s[a] and not is_s[b], n_decks),
         ("paired_S_N", lambda a, b: is_s[a] != is_s[b], list(range(n))),
+        ("non_S_S", lambda a, b: not (is_s[a] and is_s[b]), list(range(n))),
     ]
     out = {}
     for name, pred, jk_decks in specs:
@@ -730,7 +740,27 @@ def cmd_self_test() -> None:
         diff_self = paired_arm_diff(rows_a24, rows_a24, manifest, SCALES_BROAD_RE)
         assert abs(diff_self["overall"]["delta"]) < 1e-12 and abs(diff_self["overall"]["jack_se"]) < 1e-12
 
-    print("self-test: OK (X.csv exact match, 2-block pair sum exact, A2.4 encoder/sha/ok/named-fills/split/diff & faults pass)")
+        # A2.5 guards: encoder=basic_e3 with hidden=256 and custom z_crit=2.241.
+        sha_e3 = "c" * 64
+        e3_shards = []
+        for k in range(2):
+            fp = td_path / f"e3_{k}.csv"
+            lines = [expected_config_prefix(256, "relu", 2, 28000, encoder="basic_e3", model_sha=sha_e3) + f"{k}/2"]
+            lines += [f"deck,{idx},{name}" for idx, name in manifest]
+            for pidx, (i, j) in enumerate(pairs_of(n)):
+                if pidx % 2 == k:
+                    lines.append(f"block,{i},{j},0,1,1,0,0,1.000")
+                    lines.append(f"block,{i},{j},1,1,1,0,0,1.000")
+            fp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            e3_shards.append(fp)
+        rows_e3, _, faults_e3, meta_e3 = check_shards(
+            e3_shards, manifest, 256, "relu", 2, 28000, encoder="basic_e3", model_sha=sha_e3
+        )
+        assert not faults_e3 and meta_e3["encoder"] == "basic_e3"
+        res_z = head_to_head_by_pair(rows_e3, n, 2, z_crit=2.241)
+        assert res_z["z_crit"] == 2.241 and res_z["s"] == F(1, 2)
+
+    print("self-test: OK (X.csv exact match, 2-block pair sum exact, A2.4/A2.5 encoder/sha/ok/named-fills/z_crit/split/diff & faults pass)")
 
 
 def main() -> None:
@@ -740,17 +770,19 @@ def main() -> None:
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--hidden", type=int, default=128)
     ap.add_argument("--act", default="relu")
-    ap.add_argument("--encoder", choices=["printed_pt", "computed_pt"], default=None)
+    ap.add_argument("--encoder", choices=["printed_pt", "computed_pt", "basic_e3"], default=None)
     ap.add_argument("--model-sha", default=None)
     ap.add_argument("--blocks-per-pair", type=int, default=2)
     ap.add_argument("--base-seed", type=int, default=24000)
+    ap.add_argument("--z-crit", type=float, default=Z_975, help="Critical z for jackknife CI (default 1.96; e.g. 2.241 for 2-arm Bonferroni)")
     ap.add_argument("--allow-missing-fill", choices=["high", "low"], default=None)
     ap.add_argument("--fill-pairs", default=None, help="Comma-separated i:j missing pairs authorized for fill")
     ap.add_argument("--max-missing-pairs", type=int, default=4)
     ap.add_argument("--require-ok", action="store_true", help="Verify .ok and .model_sha sidecars on every shard")
     ap.add_argument("--archetype-split", action="store_true")
     ap.add_argument("--compare-baseline", type=Path, nargs="+", default=None)
-    ap.add_argument("--baseline-encoder", choices=["printed_pt", "computed_pt"], default=None)
+    ap.add_argument("--baseline-hidden", type=int, default=None, help="Baseline hidden width if different from --hidden")
+    ap.add_argument("--baseline-encoder", choices=["printed_pt", "computed_pt", "basic_e3"], default=None)
     ap.add_argument("--baseline-model-sha", default=None)
     ap.add_argument("--baseline-missing-fill", choices=["high", "low"], default=None)
     ap.add_argument("--baseline-fill-pairs", default=None, help="Comma-separated i:j missing baseline pairs authorized for fill")
@@ -795,10 +827,11 @@ def main() -> None:
     base_rows = None
     base_meta = None
     if args.compare_baseline:
+        base_hidden = args.baseline_hidden if args.baseline_hidden is not None else args.hidden
         base_rows, _bt, bfaults, base_meta = check_shards(
             args.compare_baseline,
             manifest,
-            args.hidden,
+            base_hidden,
             args.act,
             args.blocks_per_pair,
             args.base_seed,
@@ -830,7 +863,7 @@ def main() -> None:
         print("VALID")
         return
 
-    res = head_to_head_by_pair(rows, len(manifest), args.blocks_per_pair)
+    res = head_to_head_by_pair(rows, len(manifest), args.blocks_per_pair, z_crit=args.z_crit)
     secs = [r[4] for r in rows]
     tsum = summarize_timings(timings)
     print(
@@ -845,8 +878,8 @@ def main() -> None:
         )
     print(
         f"s = {res['s'].numerator}/{res['s'].denominator} ({res['s_float']:.4f})  "
-        f"deck-jackknife 95% [{res['jackknife'][0]:.4f}, {res['jackknife'][1]:.4f}] (SE={res['jack_se']:.5f})  "
-        f"fixed-field pair 95% [{res['pair_ci'][0]:.4f}, {res['pair_ci'][1]:.4f}]"
+        f"deck-jackknife (z={res['z_crit']:.3f}) [{res['jackknife'][0]:.4f}, {res['jackknife'][1]:.4f}] (SE={res['jack_se']:.5f})  "
+        f"fixed-field pair [{res['pair_ci'][0]:.4f}, {res['pair_ci'][1]:.4f}]"
     )
     if tsum is not None:
         print(
@@ -859,6 +892,7 @@ def main() -> None:
     dec = {
         "s": f"{res['s'].numerator}/{res['s'].denominator}",
         "s_float": res["s_float"],
+        "z_crit": res["z_crit"],
         "jackknife": list(res["jackknife"]),
         "pair_ci": list(res["pair_ci"]),
         "adopt": res["adopt"],

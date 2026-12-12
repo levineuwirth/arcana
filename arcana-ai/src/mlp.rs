@@ -28,7 +28,9 @@ use rand_chacha::ChaCha8Rng;
 
 use crate::information_set::project;
 use crate::learn::{collect_value_data, standardize};
-use crate::observation::{BasicE2Encoder, CreaturePtMode, Encoder, BASIC_E2_DIM_TWO_PLAYERS};
+use crate::observation::{
+    BasicE2Encoder, CreaturePtMode, Encoder, LeafEncoderKind, BASIC_E3_DIM_TWO_PLAYERS,
+};
 use crate::search::{StatePolicy, ValueFn};
 
 /// Magic header for the `AWGT` v1/v2 binary weight format shared by
@@ -36,7 +38,8 @@ use crate::search::{StatePolicy, ValueFn};
 ///
 /// - v1 header (24 bytes): `magic | ver=1 | kind | act | d | h` (implicitly `Printed` P/T).
 /// - v2 header (28 bytes): `magic | ver=2 | kind | act | d | h | encoder_code`
-///   where `encoder_code` is `1` (`Printed`) or `2` (`Computed`).
+///   where `encoder_code` is `1` (`BasicE2Printed`, `d=123`), `2` (`BasicE2Computed`, `d=123`),
+///   or `3` (`BasicE3`, `d=167`).
 pub(crate) const AWGT_MAGIC: &[u8; 4] = b"AWGT";
 pub(crate) const AWGT_VERSION: u32 = 1;
 pub(crate) const AWGT_VERSION_V2: u32 = 2;
@@ -292,7 +295,7 @@ impl ValueFn for MlpValue {
 /// fidelity.
 #[derive(Clone, Debug)]
 pub struct ProjectedMlpValue {
-    encoder: BasicE2Encoder,
+    encoder: LeafEncoderKind,
     means: Vec<f32>,
     stds: Vec<f32>,
     params: MlpParams,
@@ -302,7 +305,7 @@ impl ProjectedMlpValue {
     /// Construct from validated standardization vectors and [`MlpParams`]
     /// using the default printed-P/T encoder (A2.3 baseline).
     pub fn new(means: Vec<f32>, stds: Vec<f32>, params: MlpParams) -> Result<Self, String> {
-        Self::new_with_pt_mode(means, stds, params, CreaturePtMode::Printed)
+        Self::new_with_encoder(means, stds, params, LeafEncoderKind::BasicE2Printed)
     }
 
     /// Construct from validated standardization vectors, [`MlpParams`], and an
@@ -313,9 +316,21 @@ impl ProjectedMlpValue {
         params: MlpParams,
         pt_mode: CreaturePtMode,
     ) -> Result<Self, String> {
-        let d = BASIC_E2_DIM_TWO_PLAYERS;
+        Self::new_with_encoder(means, stds, params, LeafEncoderKind::from(pt_mode))
+    }
+
+    /// Construct from validated standardization vectors, [`MlpParams`], and an
+    /// explicit [`LeafEncoderKind`] (A2.5: supports `BasicE2Printed`,
+    /// `BasicE2Computed`, and `BasicE3`).
+    pub fn new_with_encoder(
+        means: Vec<f32>,
+        stds: Vec<f32>,
+        params: MlpParams,
+        encoder: LeafEncoderKind,
+    ) -> Result<Self, String> {
+        let d = encoder.dim();
         if params.d != d {
-            return Err(format!("expected input dim {d}, got {}", params.d));
+            return Err(format!("expected input dim {d} for {encoder:?}, got {}", params.d));
         }
         if params.h == 0 {
             return Err("hidden width h must be > 0".to_string());
@@ -335,11 +350,16 @@ impl ProjectedMlpValue {
             return Err(format!("stds[{j}] must be > 0, got {s}"));
         }
         Ok(Self {
-            encoder: BasicE2Encoder::with_pt_mode(2, pt_mode),
+            encoder,
             means,
             stds,
             params,
         })
+    }
+
+    /// Which leaf encoder this checkpoint is bound to.
+    pub fn encoder_kind(&self) -> LeafEncoderKind {
+        self.encoder
     }
 
     /// Which creature P/T aggregation mode this leaf's encoder uses.
@@ -348,9 +368,19 @@ impl ProjectedMlpValue {
     }
 
     /// Deterministic random-weight MLP of width `hidden` for timing pilots and
-    /// tests (zero means, unit stds, Xavier-scaled random weights).
+    /// tests (zero means, unit stds, Xavier-scaled random weights; default `BasicE2Printed`).
     pub fn random_dummy(hidden: usize, activation: Activation, seed: u64) -> Self {
-        let d = BASIC_E2_DIM_TWO_PLAYERS;
+        Self::random_dummy_with_encoder(hidden, activation, LeafEncoderKind::BasicE2Printed, seed)
+    }
+
+    /// Deterministic random-weight MLP bound to `encoder` for timing pilots and tests.
+    pub fn random_dummy_with_encoder(
+        hidden: usize,
+        activation: Activation,
+        encoder: LeafEncoderKind,
+        seed: u64,
+    ) -> Self {
+        let d = encoder.dim();
         let mut rng = ChaCha8Rng::seed_from_u64(seed);
         let s1 = (1.0 / d as f32).sqrt();
         let s2 = (1.0 / hidden.max(1) as f32).sqrt();
@@ -359,7 +389,7 @@ impl ProjectedMlpValue {
         let w2: Vec<f32> = (0..hidden).map(|_| (rng.gen::<f32>() * 2.0 - 1.0) * s2).collect();
         let b2 = 0.0;
         let params = MlpParams { d, h: hidden, activation, w1, b1, w2, b2 };
-        Self::new(vec![0.0; d], vec![1.0; d], params).expect("valid dummy MLP")
+        Self::new_with_encoder(vec![0.0; d], vec![1.0; d], params, encoder).expect("valid dummy MLP")
     }
 
     /// Access the underlying parameters (for diagnostics / parity checks).
@@ -371,31 +401,37 @@ impl ProjectedMlpValue {
     /// alone (no terminal override).
     pub fn win_prob(&self, state: &GameState, player: PlayerId) -> f32 {
         let obs = project(state, player);
-        let mut buf = [0.0f32; BASIC_E2_DIM_TWO_PLAYERS];
-        self.encoder.encode_into(&obs.state, Some(player), &mut buf);
-        for j in 0..BASIC_E2_DIM_TWO_PLAYERS {
-            buf[j] = (buf[j] - self.means[j]) / self.stds[j];
+        let d = self.encoder.dim();
+        let mut buf = [0.0f32; BASIC_E3_DIM_TWO_PLAYERS];
+        let slice = &mut buf[..d];
+        self.encoder.encode_two_players_into(&obs.state, Some(player), slice);
+        for j in 0..d {
+            slice[j] = (slice[j] - self.means[j]) / self.stds[j];
         }
-        self.params.forward(&buf)
+        self.params.forward(slice)
     }
 
-    /// Forward pass on an already-encoded (unstandardized) 123-float feature
-    /// vector, for PyTorch↔Rust parity checks.
+    /// Forward pass on an already-encoded (unstandardized) feature vector,
+    /// for PyTorch↔Rust parity checks.
     pub fn win_prob_from_raw_features(&self, features: &[f32]) -> f32 {
-        assert_eq!(features.len(), BASIC_E2_DIM_TWO_PLAYERS, "feature dim mismatch");
-        let mut buf = [0.0f32; BASIC_E2_DIM_TWO_PLAYERS];
-        for j in 0..BASIC_E2_DIM_TWO_PLAYERS {
-            buf[j] = (features[j] - self.means[j]) / self.stds[j];
+        let d = self.encoder.dim();
+        assert_eq!(features.len(), d, "feature dim mismatch");
+        let mut buf = [0.0f32; BASIC_E3_DIM_TWO_PLAYERS];
+        let slice = &mut buf[..d];
+        for j in 0..d {
+            slice[j] = (features[j] - self.means[j]) / self.stds[j];
         }
-        self.params.forward(&buf)
+        self.params.forward(slice)
     }
 
-    /// Serialize to `AWGT` binary bytes: v1 for `Printed` (backwards-compatible
-    /// with A2.3), v2 with embedded `encoder_code` for `Computed`.
+    /// Serialize to `AWGT` binary bytes: v1 for `BasicE2Printed` (backwards-compatible
+    /// with A2.3), v2 with embedded `encoder_code` for `BasicE2Computed` and `BasicE3`.
     pub fn to_bytes(&self) -> Vec<u8> {
-        match self.encoder.pt_mode() {
-            CreaturePtMode::Printed => self.to_bytes_version(AWGT_VERSION),
-            CreaturePtMode::Computed => self.to_bytes_version(AWGT_VERSION_V2),
+        match self.encoder {
+            LeafEncoderKind::BasicE2Printed => self.to_bytes_version(AWGT_VERSION),
+            LeafEncoderKind::BasicE2Computed | LeafEncoderKind::BasicE3 => {
+                self.to_bytes_version(AWGT_VERSION_V2)
+            }
         }
     }
 
@@ -417,7 +453,7 @@ impl ProjectedMlpValue {
         write_u32_le(&mut out, d as u32);
         write_u32_le(&mut out, h as u32);
         if version == AWGT_VERSION_V2 {
-            write_u32_le(&mut out, self.encoder.pt_mode().to_code());
+            write_u32_le(&mut out, self.encoder.to_code());
         }
         write_f32_slice_le(&mut out, &self.means);
         write_f32_slice_le(&mut out, &self.stds);
@@ -428,7 +464,7 @@ impl ProjectedMlpValue {
         out
     }
 
-    /// Deserialize from `AWGT` v1 (implicitly `Printed`) or v2 (explicit `encoder_code`) bytes.
+    /// Deserialize from `AWGT` v1 (implicitly `BasicE2Printed`) or v2 (explicit `encoder_code`) bytes.
     pub fn from_bytes(bytes: &[u8]) -> Result<Self, String> {
         if bytes.len() < 24 || &bytes[0..4] != AWGT_MAGIC {
             return Err("not an AWGT weight file (bad magic)".to_string());
@@ -445,11 +481,18 @@ impl ProjectedMlpValue {
         let activation = Activation::from_code(read_u32_le(bytes, &mut off)?)?;
         let d = read_u32_le(bytes, &mut off)? as usize;
         let h = read_u32_le(bytes, &mut off)? as usize;
-        let pt_mode = if ver == AWGT_VERSION_V2 {
-            CreaturePtMode::from_code(read_u32_le(bytes, &mut off)?)?
+        let encoder = if ver == AWGT_VERSION_V2 {
+            LeafEncoderKind::from_code(read_u32_le(bytes, &mut off)?)?
         } else {
-            CreaturePtMode::Printed
+            LeafEncoderKind::BasicE2Printed
         };
+        if d != encoder.dim() {
+            return Err(format!(
+                "AWGT dim {d} does not match {:?} expected dim {}",
+                encoder,
+                encoder.dim()
+            ));
+        }
         let means = read_f32_vec_le(bytes, &mut off, d, "means")?;
         let stds = read_f32_vec_le(bytes, &mut off, d, "stds")?;
         let w1 = read_f32_vec_le(bytes, &mut off, h.checked_mul(d).ok_or("h*d overflow")?, "w1")?;
@@ -459,7 +502,7 @@ impl ProjectedMlpValue {
         if off != bytes.len() {
             return Err(format!("trailing bytes in AWGT file: {} remaining", bytes.len() - off));
         }
-        Self::new_with_pt_mode(means, stds, MlpParams { d, h, activation, w1, b1, w2, b2 }, pt_mode)
+        Self::new_with_encoder(means, stds, MlpParams { d, h, activation, w1, b1, w2, b2 }, encoder)
     }
 
     pub fn to_file(&self, path: impl AsRef<std::path::Path>) -> Result<(), String> {
@@ -509,6 +552,7 @@ pub fn train_mlp_value(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::observation::BASIC_E2_DIM_TWO_PLAYERS;
 
     /// KEY CORRECTNESS CHECK: the MLP learns XOR — a nonlinear pattern a linear
     /// model provably cannot separate. Inputs in {−1, +1}; label is "exactly one
@@ -853,6 +897,54 @@ mod tests {
             dec_v2_c.win_prob(&s1, 0).to_bits(),
             "Computed leaf must respond to +1/+1 counters on a 0/0"
         );
+
+        // A2.5 guard: BasicE3 (`dim = 167`, `code = 3`) round-trips, responds to E3-only
+        // planeswalker loyalty, rejects dim/code mismatch, and preserves hidden-info honesty.
+        let d3 = BASIC_E3_DIM_TWO_PLAYERS;
+        let mut w1_e3 = vec![0.0f32; 2 * d3];
+        w1_e3[BASIC_E2_DIM_TWO_PLAYERS + 3] = 2.0; // player-0 total_loyalty
+        w1_e3[d3 + 27] = 1.0; // player-0 computed total_power
+        let e3_mlp = ProjectedMlpValue::new_with_encoder(
+            vec![0.0; d3],
+            vec![1.0; d3],
+            MlpParams {
+                d: d3,
+                h: 2,
+                activation: Activation::Relu,
+                w1: w1_e3,
+                b1: vec![0.0, 0.0],
+                w2: vec![1.0, 1.0],
+                b2: 0.0,
+            },
+            LeafEncoderKind::BasicE3,
+        )
+        .expect("e3 mlp");
+        let e3_bytes = e3_mlp.to_bytes();
+        assert_eq!(e3_bytes.len(), 28 + 4 * (2 * d3 + 2 * d3 + 4 + 1));
+        let dec_e3 = ProjectedMlpValue::from_bytes(&e3_bytes).expect("e3 decode");
+        assert_eq!(dec_e3.encoder_kind(), LeafEncoderKind::BasicE3);
+
+        // Tamper encoder_code 3 -> 2 on 167-dim payload -> must fail dim/code mismatch.
+        let mut bad_dim = e3_bytes.clone();
+        bad_dim[24..28].copy_from_slice(&2u32.to_le_bytes());
+        assert!(ProjectedMlpValue::from_bytes(&bad_dim).is_err());
+
+        // Tamper encoder_code 2 -> 3 on 123-dim payload -> must fail dim/code mismatch.
+        let mut bad_code = v2_comp_bytes.clone();
+        bad_code[24..28].copy_from_slice(&3u32.to_le_bytes());
+        assert!(ProjectedMlpValue::from_bytes(&bad_code).is_err());
+
+        let mut pw0 = GameState::new(2, 1);
+        let mut pw_ch = Characteristics::default();
+        pw_ch.types = TypeLine(TypeLine::PLANESWALKER);
+        pw0.objects.insert(GameObject::new(1, 0, Zone::Battlefield, 0, pw_ch));
+        let mut pw1 = pw0.clone();
+        pw1.objects.get_mut(1).unwrap().add_counters(CounterKind::Loyalty, 5);
+        assert_ne!(
+            dec_e3.win_prob(&pw0, 0).to_bits(),
+            dec_e3.win_prob(&pw1, 0).to_bits(),
+            "BasicE3 leaf must respond to planeswalker loyalty counters"
+        );
     }
 
     /// Outcome-blind local timing pilot for A2.3 step 3 (Point 4): plays a
@@ -880,11 +972,16 @@ mod tests {
         let base_seed: u64 = std::env::var("PILOT_SEED")
             .ok().and_then(|s| s.parse().ok()).unwrap_or(9999);
         assert!(
-            ![1000u64, 2000, 3000, 4000, 20000, 21000, 22000, 23000, 24000, 25000, 26000, 27000].contains(&base_seed),
+            ![1000u64, 2000, 3000, 4000, 20000, 21000, 22000, 23000, 24000, 25000, 26000, 27000, 28000].contains(&base_seed),
             "PILOT_SEED {base_seed} collides with a registered A2 seed"
         );
         let hidden: usize = std::env::var("PILOT_HIDDEN")
             .ok().and_then(|s| s.parse().ok()).unwrap_or(128);
+        let encoder: LeafEncoderKind = match std::env::var("PILOT_ENCODER") {
+            Err(std::env::VarError::NotPresent) => LeafEncoderKind::BasicE2Printed,
+            Ok(s) => LeafEncoderKind::from_tag(&s).unwrap_or_else(|e| panic!("PILOT_ENCODER: {e}")),
+            Err(e) => panic!("failed reading PILOT_ENCODER: {e}"),
+        };
         let (k, n): (usize, usize) = std::env::var("PILOT_SHARD")
             .unwrap_or_else(|_| "0/200".into())
             .split_once('/')
@@ -902,7 +999,7 @@ mod tests {
         let decks = field_decks(playable_decks(&loaded, 60, 60), &manifest)
             .unwrap_or_else(|why| panic!("the manifest's field cannot be played: {why}"));
 
-        let mlp = ProjectedMlpValue::random_dummy(hidden, Activation::Relu, 20261208);
+        let mlp = ProjectedMlpValue::random_dummy_with_encoder(hidden, Activation::Relu, encoder, 20261208);
 
         struct TimedPolicy {
             inner: Box<dyn StatePolicy>,
@@ -929,7 +1026,8 @@ mod tests {
 
         println!();
         println!(
-            "pilot_cfg,hidden={hidden},act=relu,mode=sampled,budget=6/25/10,seed={base_seed},shard={k}/{n},blocks={}",
+            "pilot_cfg,encoder={},hidden={hidden},act=relu,mode=sampled,budget=6/25/10,seed={base_seed},shard={k}/{n},blocks={}",
+            encoder.short_tag(),
             selected.len()
         );
 
@@ -1049,6 +1147,32 @@ mod tests {
         println!("parity: n={n} max_mlp_diff={max_mlp:.3e} max_lin_diff={max_lin:.3e} v2_checked={}", mlp_v2.is_some());
         assert!(max_mlp < 1e-5, "MLP parity diff too large: {max_mlp}");
         assert!(max_lin < 1e-5, "Linear parity diff too large: {max_lin}");
+
+        // Optional A2.5 BasicE3 parity check (dim=167, encoder_code=3).
+        let mlp_e3_path = dir.join("mlp_v2_basic_e3.awgt");
+        let lin_e3_path = dir.join("linear_v2_basic_e3.awgt");
+        if mlp_e3_path.is_file() && lin_e3_path.is_file() {
+            let mlp_e3 = ProjectedMlpValue::from_file(&mlp_e3_path).expect("load mlp_v2_basic_e3.awgt");
+            let lin_e3 = ProjectedLinearValue::from_file(&lin_e3_path).expect("load linear_v2_basic_e3.awgt");
+            assert_eq!(mlp_e3.encoder_kind(), LeafEncoderKind::BasicE3);
+            assert_eq!(lin_e3.encoder_kind(), LeafEncoderKind::BasicE3);
+            let inputs_e3 = read_f32s("inputs_e3.f32");
+            let exp_mlp_e3 = read_f32s("expected_mlp_e3.f32");
+            let exp_lin_e3 = read_f32s("expected_linear_e3.f32");
+            let n3 = exp_mlp_e3.len();
+            assert_eq!(exp_lin_e3.len(), n3);
+            assert_eq!(inputs_e3.len(), n3 * BASIC_E3_DIM_TWO_PLAYERS);
+            let mut max_m3 = 0.0f32;
+            let mut max_l3 = 0.0f32;
+            for i in 0..n3 {
+                let x = &inputs_e3[i * BASIC_E3_DIM_TWO_PLAYERS..(i + 1) * BASIC_E3_DIM_TWO_PLAYERS];
+                max_m3 = max_m3.max((mlp_e3.win_prob_from_raw_features(x) - exp_mlp_e3[i]).abs());
+                max_l3 = max_l3.max((lin_e3.win_prob_from_raw_features(x) - exp_lin_e3[i]).abs());
+            }
+            println!("parity_e3: n={n3} max_mlp_diff={max_m3:.3e} max_lin_diff={max_l3:.3e}");
+            assert!(max_m3 < 1e-5, "BasicE3 MLP parity diff too large: {max_m3}");
+            assert!(max_l3 < 1e-5, "BasicE3 Linear parity diff too large: {max_l3}");
+        }
     }
 
     /// Guard for A2.3 step 2 (Blocker 4): `pimc_candidate_subset` returns the
@@ -1124,9 +1248,9 @@ mod tests {
             Err(e) => panic!("failed reading A23_BLOCKS_PER_PAIR: {e}"),
         };
         assert!(blocks_per_pair >= 1, "A23_BLOCKS_PER_PAIR must be >= 1");
-        let expect_encoder: Option<CreaturePtMode> = match std::env::var("A23_EXPECT_ENCODER") {
+        let expect_encoder: Option<LeafEncoderKind> = match std::env::var("A23_EXPECT_ENCODER") {
             Err(std::env::VarError::NotPresent) => None,
-            Ok(s) => Some(CreaturePtMode::from_tag(&s).unwrap_or_else(|e| panic!("A23_EXPECT_ENCODER: {e}"))),
+            Ok(s) => Some(LeafEncoderKind::from_tag(&s).unwrap_or_else(|e| panic!("A23_EXPECT_ENCODER: {e}"))),
             Err(e) => panic!("failed reading A23_EXPECT_ENCODER: {e}"),
         };
         let expect_model_sha: Option<String> = match std::env::var("A23_EXPECT_MODEL_SHA") {
@@ -1168,10 +1292,10 @@ mod tests {
         let mlp = ProjectedMlpValue::from_bytes(&model_bytes).expect("load A23_MODEL");
         if let Some(exp) = expect_encoder {
             assert_eq!(
-                mlp.pt_mode(),
+                mlp.encoder_kind(),
                 exp,
                 "A23_MODEL encoder {:?} != A23_EXPECT_ENCODER {:?}",
-                mlp.pt_mode(),
+                mlp.encoder_kind(),
                 exp
             );
         }
@@ -1179,7 +1303,7 @@ mod tests {
             Activation::Tanh => "tanh",
             Activation::Relu => "relu",
         };
-        let enc_name = mlp.pt_mode().short_tag();
+        let enc_name = mlp.encoder_kind().short_tag();
 
         struct TimedPolicy {
             inner: Box<dyn StatePolicy>,

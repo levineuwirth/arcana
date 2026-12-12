@@ -36,7 +36,9 @@ import torch
 import torch.nn as nn
 
 DIM = 123
-STD_FLOOR = 0.05  # natural floor for BasicE2Encoder features in [-1, 1]
+DIM_E3_EXTRA = 44
+DIM_E3 = DIM + DIM_E3_EXTRA
+STD_FLOOR = 0.05  # natural floor for BasicE2/BasicE3 features in [-1, 1]
 AWGT_MAGIC = b"AWGT"
 AWGT_VERSION = 1
 AWGT_VERSION_V2 = 2
@@ -45,11 +47,13 @@ AWGT_KIND_MLP = 2
 ACT_NONE = 0
 ACT_TANH = 1
 ACT_RELU = 2
-ENCODER_CODES = {"printed_pt": 1, "computed_pt": 2}
+ENCODER_CODES = {"printed_pt": 1, "computed_pt": 2, "basic_e3": 3}
 ENCODER_META_TAGS = {
     "printed_pt": "basic_e2_printed_pt",
     "computed_pt": "basic_e2_computed_pt",
+    "basic_e3": "basic_e3",
 }
+ENCODER_DIMS = {"printed_pt": DIM, "computed_pt": DIM, "basic_e3": DIM_E3}
 
 # Registered internal validation boundaries (Arcana A2.3 pre-registration 2026-12-08).
 FIELD_ACTIVE_MAX_REP = 29       # r = 0..=29 active (60,480 games); r = 30..=31 internal val (4,032)
@@ -72,17 +76,18 @@ def save_awgt_linear(
     encoder: str = "printed_pt",
     awgt_version: int = AWGT_VERSION_V2,
 ) -> None:
-    means = np.asarray(means, dtype="<f4").reshape(DIM)
-    stds = np.asarray(stds, dtype="<f4").reshape(DIM)
-    weights = np.asarray(weights, dtype="<f4").reshape(DIM)
+    d = ENCODER_DIMS[encoder]
+    means = np.asarray(means, dtype="<f4").reshape(d)
+    stds = np.asarray(stds, dtype="<f4").reshape(d)
+    weights = np.asarray(weights, dtype="<f4").reshape(d)
     bias_arr = np.asarray([bias], dtype="<f4")
     if awgt_version == AWGT_VERSION:
         if encoder != "printed_pt":
-            raise ValueError("AWGT v1 supports printed_pt only; use AWGT v2 for computed_pt")
-        header = struct.pack("<4sIIIII", AWGT_MAGIC, AWGT_VERSION, AWGT_KIND_LINEAR, ACT_NONE, DIM, 0)
+            raise ValueError("AWGT v1 supports printed_pt only; use AWGT v2 for computed_pt/basic_e3")
+        header = struct.pack("<4sIIIII", AWGT_MAGIC, AWGT_VERSION, AWGT_KIND_LINEAR, ACT_NONE, d, 0)
     elif awgt_version == AWGT_VERSION_V2:
         enc_code = ENCODER_CODES[encoder]
-        header = struct.pack("<4sIIIIII", AWGT_MAGIC, AWGT_VERSION_V2, AWGT_KIND_LINEAR, ACT_NONE, DIM, 0, enc_code)
+        header = struct.pack("<4sIIIIII", AWGT_MAGIC, AWGT_VERSION_V2, AWGT_KIND_LINEAR, ACT_NONE, d, 0, enc_code)
     else:
         raise ValueError(f"unsupported AWGT version {awgt_version}")
     with open(path, "wb") as f:
@@ -105,21 +110,22 @@ def save_awgt_mlp(
     encoder: str = "printed_pt",
     awgt_version: int = AWGT_VERSION_V2,
 ) -> None:
+    expected_d = ENCODER_DIMS[encoder]
     w1 = np.asarray(w1, dtype="<f4")
     h, d = w1.shape
-    assert d == DIM, f"expected input dim {DIM}, got {d}"
-    means = np.asarray(means, dtype="<f4").reshape(DIM)
-    stds = np.asarray(stds, dtype="<f4").reshape(DIM)
+    assert d == expected_d, f"expected input dim {expected_d} for {encoder}, got {d}"
+    means = np.asarray(means, dtype="<f4").reshape(d)
+    stds = np.asarray(stds, dtype="<f4").reshape(d)
     b1 = np.asarray(b1, dtype="<f4").reshape(h)
     w2 = np.asarray(w2, dtype="<f4").reshape(h)
     b2_arr = np.asarray([b2], dtype="<f4")
     if awgt_version == AWGT_VERSION:
         if encoder != "printed_pt":
-            raise ValueError("AWGT v1 supports printed_pt only; use AWGT v2 for computed_pt")
-        header = struct.pack("<4sIIIII", AWGT_MAGIC, AWGT_VERSION, AWGT_KIND_MLP, activation, DIM, h)
+            raise ValueError("AWGT v1 supports printed_pt only; use AWGT v2 for computed_pt/basic_e3")
+        header = struct.pack("<4sIIIII", AWGT_MAGIC, AWGT_VERSION, AWGT_KIND_MLP, activation, d, h)
     elif awgt_version == AWGT_VERSION_V2:
         enc_code = ENCODER_CODES[encoder]
-        header = struct.pack("<4sIIIIII", AWGT_MAGIC, AWGT_VERSION_V2, AWGT_KIND_MLP, activation, DIM, h, enc_code)
+        header = struct.pack("<4sIIIIII", AWGT_MAGIC, AWGT_VERSION_V2, AWGT_KIND_MLP, activation, d, h, enc_code)
     else:
         raise ValueError(f"unsupported AWGT version {awgt_version}")
     with open(path, "wb") as f:
@@ -139,6 +145,7 @@ def save_awgt_mlp(
 class LinearLeaf(nn.Module):
     def __init__(self, d: int = DIM):
         super().__init__()
+        self.d = d
         self.fc = nn.Linear(d, 1)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
@@ -146,14 +153,16 @@ class LinearLeaf(nn.Module):
 
 
 class ReluMlpLeaf(nn.Module):
-    def __init__(self, d: int = DIM, hidden: int = 128):
+    def __init__(self, d: int = DIM, hidden: int = 128, dropout: float = 0.0):
         super().__init__()
+        self.d = d
         self.fc1 = nn.Linear(d, hidden)
         self.act = nn.ReLU()
+        self.drop = nn.Dropout(p=dropout)
         self.fc2 = nn.Linear(hidden, 1)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.fc2(self.act(self.fc1(x))).squeeze(-1)
+        return self.fc2(self.drop(self.act(self.fc1(x)))).squeeze(-1)
 
 
 # ---------------------------------------------------------------------------
@@ -161,10 +170,17 @@ class ReluMlpLeaf(nn.Module):
 # ---------------------------------------------------------------------------
 
 class ExportedSplit:
-    """Memory-mapped view over a directory produced by `corpus_export.rs`."""
+    """Memory-mapped view over a directory produced by `corpus_export.rs`.
 
-    def __init__(self, directory: Path):
+    Supports both native `(N, dim)` `X.f32` exports (`dim=123` or `dim=167`)
+    and `basic_e3` assembled on-the-fly from a `computed_pt` base directory
+    (`dim=123`) plus a row-aligned Probe 2B `extra_dir` (`X_extra.f32`, `44`).
+    """
+
+    def __init__(self, directory: Path, dim: int = DIM, extra_dir: Path | None = None):
         self.dir = directory
+        self.extra_dir = extra_dir
+        self.dim = dim
         self.games: list[dict] = []
         with open(directory / "games.tsv", encoding="utf-8") as f:
             for row in csv.DictReader(f, delimiter="\t"):
@@ -179,7 +195,15 @@ class ExportedSplit:
                     "n_rows": int(row["n_rows"]),
                 })
         n_rows = sum(g["n_rows"] for g in self.games)
-        self.X = np.memmap(directory / "X.f32", dtype="<f4", mode="r", shape=(n_rows, DIM))
+        base_dim = DIM if extra_dir is not None else dim
+        self.X = np.memmap(directory / "X.f32", dtype="<f4", mode="r", shape=(n_rows, base_dim))
+        self.X_extra = (
+            np.memmap(extra_dir / "X_extra.f32", dtype="<f4", mode="r", shape=(n_rows, DIM_E3_EXTRA))
+            if extra_dir is not None
+            else None
+        )
+        if extra_dir is not None:
+            assert dim == DIM_E3, f"extra_dir requires dim={DIM_E3}, got {dim}"
         self.y = np.memmap(directory / "y.f32", dtype="<f4", mode="r", shape=(n_rows,))
         self.game_idx = np.memmap(directory / "game_idx.u32", dtype="<u4", mode="r", shape=(n_rows,))
         persp_path = directory / "perspective.u8"
@@ -189,6 +213,14 @@ class ExportedSplit:
             else None
         )
         self.n_rows = n_rows
+
+    def all_features(self) -> np.ndarray:
+        if self.X_extra is None:
+            return np.array(self.X, dtype=np.float32)
+        out = np.empty((self.n_rows, DIM_E3), dtype=np.float32)
+        out[:, :DIM] = self.X
+        out[:, DIM:] = self.X_extra
+        return out
 
     def _p0_outcomes(self) -> tuple[np.ndarray, np.ndarray]:
         """Return `(p0_outcome, is_non_win)` arrays indexed by `game_idx`."""
@@ -229,7 +261,23 @@ class ExportedSplit:
 
     def rows_for_games(self, game_ids: np.ndarray, target: str = "y16") -> tuple[np.ndarray, np.ndarray]:
         mask = np.isin(self.game_idx, game_ids)
-        x_sel = np.array(self.X[mask], dtype=np.float32)
+        if self.X_extra is None:
+            x_sel = np.array(self.X[mask], dtype=np.float32)
+        else:
+            n_sel = int(mask.sum())
+            x_sel = np.empty((n_sel, DIM_E3), dtype=np.float32)
+            # Copy via contiguous runs to avoid huge random-index allocations on memmap.
+            padded = np.concatenate(([False], mask, [False]))
+            diff = np.diff(padded.astype(np.int8))
+            starts = np.flatnonzero(diff == 1)
+            ends = np.flatnonzero(diff == -1)
+            cur = 0
+            for rs, re in zip(starts, ends):
+                cnt = int(re - rs)
+                x_sel[cur:cur + cnt, :DIM] = self.X[rs:re]
+                x_sel[cur:cur + cnt, DIM:] = self.X_extra[rs:re]
+                cur += cnt
+            assert cur == n_sel
         if target == "y16":
             return x_sel, np.array(self.y[mask], dtype=np.float32)
         if target == "winner":
@@ -243,6 +291,22 @@ class ExportedSplit:
             y_sel = np.where(persp == 0, g_p0, 1.0 - g_p0).astype(np.float32)
             return x_sel, y_sel
         raise ValueError(f"unknown target {target!r} (expected 'y16' or 'winner')")
+
+
+def validate_extra_sidecar_meta(base_meta: dict, extra_dir: Path) -> dict:
+    """Verify `probe_meta.json` in `extra_dir` aligns 1-to-1 with `base_meta`."""
+    pmeta_path = extra_dir / "probe_meta.json"
+    if not pmeta_path.is_file():
+        raise ValueError(f"{extra_dir}: missing sidecar metadata {pmeta_path}")
+    pmeta = json.loads(pmeta_path.read_text(encoding="utf-8"))
+    for key in ("set", "base", "pimc", "lab_stride", "both_perspectives", "games", "rows"):
+        if pmeta.get(key) != base_meta.get(key):
+            raise ValueError(
+                f"{pmeta_path}: {key}={pmeta.get(key)!r} != base meta {base_meta.get(key)!r}"
+            )
+    if pmeta.get("extra_dim") != DIM_E3_EXTRA:
+        raise ValueError(f"{pmeta_path}: extra_dim={pmeta.get('extra_dim')!r} != {DIM_E3_EXTRA}")
+    return pmeta
 
 
 def validate_export_meta(
@@ -305,20 +369,34 @@ def select_train_and_val(
     verify_meta: bool = True,
     target: str = "y16",
     expected_encoder: str | None = None,
+    extra_field_dir: Path | None = None,
+    extra_capsule_dir: Path | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, dict]:
     """Build nested training subset + fixed internal validation split by game."""
+    enc = expected_encoder or "printed_pt"
+    dim = ENCODER_DIMS[enc]
+    if extra_field_dir is not None or extra_capsule_dir is not None:
+        if enc != "basic_e3":
+            raise ValueError("--extra-*-dir is valid only with --encoder basic_e3")
+        if extra_field_dir is None or (capsule_dir is not None and extra_capsule_dir is None):
+            raise ValueError("sidecar basic_e3 mode requires --extra-field-dir (and --extra-capsule-dir when --capsule-dir is set)")
+    base_enc_for_meta = "computed_pt" if extra_field_dir is not None else expected_encoder
     if verify_meta:
-        validate_export_meta(
-            field_dir, expected_set="field", expected_base=20000, expected_encoder=expected_encoder
+        fm = validate_export_meta(
+            field_dir, expected_set="field", expected_base=20000, expected_encoder=base_enc_for_meta
         )
+        if extra_field_dir is not None:
+            validate_extra_sidecar_meta(fm, extra_field_dir)
         if capsule_dir is not None:
-            validate_export_meta(
-                capsule_dir, expected_set="capsule", expected_base=21000, expected_encoder=expected_encoder
+            cm = validate_export_meta(
+                capsule_dir, expected_set="capsule", expected_base=21000, expected_encoder=base_enc_for_meta
             )
+            if extra_capsule_dir is not None:
+                validate_extra_sidecar_meta(cm, extra_capsule_dir)
 
     rng = np.random.default_rng(SUBSET_ORDER_SEED)
 
-    field = ExportedSplit(field_dir)
+    field = ExportedSplit(field_dir, dim=dim, extra_dir=extra_field_dir)
     f_active = _canonical_active_game_ids(field.games, field_active_max_rep)
     f_val = np.array([g["game_idx"] for g in field.games if g["rep"] > field_active_max_rep], dtype=np.uint32)
     if len(f_val) == 0:
@@ -340,7 +418,7 @@ def select_train_and_val(
     n_non_win_val = field.count_non_win_games(f_val)
 
     if capsule_dir is not None:
-        cap = ExportedSplit(capsule_dir)
+        cap = ExportedSplit(capsule_dir, dim=dim, extra_dir=extra_capsule_dir)
         c_active = _canonical_active_game_ids(cap.games, capsule_active_max_rep)
         c_val = np.array([g["game_idx"] for g in cap.games if g["rep"] > capsule_active_max_rep], dtype=np.uint32)
         n_cap_train = min(len(c_active), round(n_field_games * len(c_active) / max(1, len(f_active))))
@@ -458,24 +536,30 @@ def train_model(
     batch_size: int = 1024,
     lr: float = 1e-3,
     weight_decay: float = 1e-4,
+    dropout: float = 0.0,
     patience: int = 5,
     min_delta: float = 1e-4,
     max_epochs: int = 50,
     min_steps: int = 500,
     device_str: str = "cpu",
 ) -> tuple[nn.Module, np.ndarray, np.ndarray, dict]:
+    if not (0.0 <= dropout < 1.0):
+        raise ValueError(f"dropout must be in [0, 1), got {dropout}")
+    d = int(x_train.shape[1])
     torch.manual_seed(seed)
     np_rng = np.random.default_rng(seed)
     device = torch.device(device_str)
+    if device.type == "cuda":
+        torch.cuda.manual_seed_all(seed)
 
     means, stds = fit_standardizer(x_train)
     # Standardize training array once in float32.
     x_tr_std = ((x_train - means) / stds).astype(np.float32, copy=False)
 
     if model_kind == "linear":
-        model: nn.Module = LinearLeaf(DIM).to(device)
+        model: nn.Module = LinearLeaf(d).to(device)
     elif model_kind == "mlp":
-        model = ReluMlpLeaf(DIM, hidden=hidden).to(device)
+        model = ReluMlpLeaf(d, hidden=hidden, dropout=dropout).to(device)
     else:
         raise ValueError(f"unknown model kind {model_kind}")
 
@@ -483,8 +567,20 @@ def train_model(
     loss_fn = nn.BCEWithLogitsLoss()
 
     n = len(y_train)
+    use_gpu_resident = device.type == "cuda"
+    if use_gpu_resident:
+        x_tr_gpu = torch.from_numpy(x_tr_std).to(device)
+        y_tr_gpu = torch.from_numpy(y_train).to(device)
+        x_va_gpu = torch.from_numpy(((x_val - means) / stds).astype(np.float32, copy=False)).to(device)
+        y_va_gpu = torch.from_numpy(y_val).to(device)
+        gpu_gen = torch.Generator(device=device)
+        gpu_gen.manual_seed(seed * 1_000_003 + 17)
+        val_loss_sum_fn = nn.BCEWithLogitsLoss(reduction="sum")
+    else:
+        x_tr_gpu = y_tr_gpu = x_va_gpu = y_va_gpu = gpu_gen = val_loss_sum_fn = None
+
     best_val = math.inf
-    best_state = copy.deepcopy(model.state_dict())
+    best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
     best_epoch = 0
     bad_epochs = 0
     total_steps = 0
@@ -492,32 +588,56 @@ def train_model(
 
     for epoch in range(1, max_epochs + 1):
         model.train()
-        perm = np_rng.permutation(n)
         epoch_loss_sum = 0.0
-        for i in range(0, n, batch_size):
-            idx = perm[i:i + batch_size]
-            xt = torch.from_numpy(x_tr_std[idx]).to(device)
-            yt = torch.from_numpy(y_train[idx]).to(device)
-            opt.zero_grad(set_to_none=True)
-            logits = model(xt)
-            loss = loss_fn(logits, yt)
-            loss.backward()
-            opt.step()
-            epoch_loss_sum += float(loss.item()) * len(idx)
-            total_steps += 1
+        if use_gpu_resident:
+            assert x_tr_gpu is not None and y_tr_gpu is not None and gpu_gen is not None
+            perm_g = torch.randperm(n, generator=gpu_gen, device=device)
+            for i in range(0, n, batch_size):
+                idx = perm_g[i:i + batch_size]
+                xt = x_tr_gpu.index_select(0, idx)
+                yt = y_tr_gpu.index_select(0, idx)
+                opt.zero_grad(set_to_none=True)
+                logits = model(xt)
+                loss = loss_fn(logits, yt)
+                loss.backward()
+                opt.step()
+                epoch_loss_sum += float(loss.item()) * int(idx.numel())
+                total_steps += 1
+
+            model.eval()
+            assert x_va_gpu is not None and y_va_gpu is not None and val_loss_sum_fn is not None
+            va_sum = 0.0
+            n_va = int(y_va_gpu.numel())
+            with torch.no_grad():
+                for i in range(0, n_va, 8192):
+                    va_sum += float(val_loss_sum_fn(model(x_va_gpu[i:i + 8192]), y_va_gpu[i:i + 8192]).item())
+            val_ce = va_sum / max(1, n_va)
+        else:
+            perm = np_rng.permutation(n)
+            for i in range(0, n, batch_size):
+                idx = perm[i:i + batch_size]
+                xt = torch.from_numpy(x_tr_std[idx]).to(device)
+                yt = torch.from_numpy(y_train[idx]).to(device)
+                opt.zero_grad(set_to_none=True)
+                logits = model(xt)
+                loss = loss_fn(logits, yt)
+                loss.backward()
+                opt.step()
+                epoch_loss_sum += float(loss.item()) * len(idx)
+                total_steps += 1
+            val_ce = eval_bce(model, x_val, y_val, means, stds, device=device)
 
         last_train_ce = epoch_loss_sum / max(1, n)
-        val_ce = eval_bce(model, x_val, y_val, means, stds, device=device)
 
         if val_ce < best_val - min_delta:
             best_val = val_ce
-            best_state = copy.deepcopy(model.state_dict())
+            best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
             best_epoch = epoch
             bad_epochs = 0
         else:
             if val_ce < best_val:
                 best_val = val_ce
-                best_state = copy.deepcopy(model.state_dict())
+                best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
                 best_epoch = epoch
             if total_steps >= min_steps:
                 bad_epochs += 1
@@ -525,11 +645,17 @@ def train_model(
         if total_steps >= min_steps and bad_epochs >= patience:
             break
 
+    model.cpu()
     model.load_state_dict(best_state)
-    model.cpu().eval()
+    model.eval()
+    if use_gpu_resident:
+        del x_tr_gpu, y_tr_gpu, x_va_gpu, y_va_gpu
+        torch.cuda.empty_cache()
     metrics = {
         "model": model_kind,
+        "dim": d,
         "hidden": hidden if model_kind == "mlp" else 0,
+        "dropout": dropout if model_kind == "mlp" else 0.0,
         "seed": seed,
         "best_epoch": best_epoch,
         "epochs_run": epoch,
@@ -550,12 +676,13 @@ def export_model(
     awgt_version: int = AWGT_VERSION_V2,
 ) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    d = ENCODER_DIMS[encoder]
     if isinstance(model, LinearLeaf):
-        w = model.fc.weight.detach().cpu().numpy().reshape(DIM)
+        w = model.fc.weight.detach().cpu().numpy().reshape(d)
         b = float(model.fc.bias.detach().cpu().item())
         save_awgt_linear(out_path, means, stds, w, b, encoder=encoder, awgt_version=awgt_version)
     elif isinstance(model, ReluMlpLeaf):
-        w1 = model.fc1.weight.detach().cpu().numpy()  # (H, 123) row-major
+        w1 = model.fc1.weight.detach().cpu().numpy()  # (H, d) row-major
         b1 = model.fc1.bias.detach().cpu().numpy()
         w2 = model.fc2.weight.detach().cpu().numpy().reshape(-1)
         b2 = float(model.fc2.bias.detach().cpu().item())
@@ -596,7 +723,24 @@ def cmd_parity_fixture(out_dir: Path, hidden: int, n_inputs: int, seed: int) -> 
     inputs.astype("<f4").tofile(out_dir / "inputs.f32")
     exp_mlp.tofile(out_dir / "expected_mlp.f32")
     exp_lin.tofile(out_dir / "expected_linear.f32")
-    print(f"wrote parity fixture to {out_dir} (n={n_inputs}, hidden={hidden})")
+
+    # A2.5 BasicE3 parity fixture (dim=167, encoder_code=3, trained with dropout=0.2 in eval mode).
+    means_e3 = rng.normal(0.0, 0.5, size=(DIM_E3,)).astype(np.float32)
+    stds_e3 = rng.uniform(0.2, 2.0, size=(DIM_E3,)).astype(np.float32)
+    inputs_e3 = rng.normal(0.0, 1.0, size=(n_inputs, DIM_E3)).astype(np.float32)
+    mlp_e3 = ReluMlpLeaf(DIM_E3, hidden=hidden, dropout=0.2).eval()
+    lin_e3 = LinearLeaf(DIM_E3).eval()
+    export_model(mlp_e3, means_e3, stds_e3, out_dir / "mlp_v2_basic_e3.awgt", encoder="basic_e3", awgt_version=AWGT_VERSION_V2)
+    export_model(lin_e3, means_e3, stds_e3, out_dir / "linear_v2_basic_e3.awgt", encoder="basic_e3", awgt_version=AWGT_VERSION_V2)
+    x_std_e3 = torch.from_numpy(((inputs_e3 - means_e3) / stds_e3).astype(np.float32))
+    with torch.no_grad():
+        exp_mlp_e3 = torch.sigmoid(mlp_e3(x_std_e3)).numpy().astype("<f4")
+        exp_lin_e3 = torch.sigmoid(lin_e3(x_std_e3)).numpy().astype("<f4")
+    inputs_e3.astype("<f4").tofile(out_dir / "inputs_e3.f32")
+    exp_mlp_e3.tofile(out_dir / "expected_mlp_e3.f32")
+    exp_lin_e3.tofile(out_dir / "expected_linear_e3.f32")
+
+    print(f"wrote parity fixture to {out_dir} (n={n_inputs}, hidden={hidden}, e2+e3)")
 
 
 def cmd_smoke() -> None:
@@ -845,7 +989,142 @@ def cmd_smoke() -> None:
             raise AssertionError("expected diff-exports rejection on col 26 difference")
         except ValueError as e:
             assert "col 26" in str(e), f"unexpected err: {e}"
-    print(json.dumps({"smoke": "OK", "linear": lin_met, "mlp": mlp_met}, indent=2))
+
+        # A2.5 guards: BasicE3 (`dim = 167`, `AWGT` v2 code `3`), `dropout = 0.2`,
+        # and sidecar `X_extra.f32` assembly + metadata mismatch rejection.
+        e3_tr = np.concatenate([x_tr, rng.normal(0.0, 1.0, size=(n_tr, DIM_E3_EXTRA)).astype(np.float32)], axis=1)
+        e3_va = np.concatenate([x_va, rng.normal(0.0, 1.0, size=(n_va, DIM_E3_EXTRA)).astype(np.float32)], axis=1)
+        e3_m, e3_means, e3_stds, e3_met = train_model(
+            e3_tr, y_tr, e3_va, y_va, "mlp", 256, seed=1, batch_size=256, dropout=0.2, max_epochs=5, min_steps=100
+        )
+        assert e3_met["dim"] == DIM_E3 and e3_met["dropout"] == 0.2
+        export_model(e3_m, e3_means, e3_stds, p / "mlp_e3.awgt", encoder="basic_e3", awgt_version=AWGT_VERSION_V2)
+        assert (p / "mlp_e3.awgt").stat().st_size == 28 + 4 * (2 * DIM_E3 + 256 * DIM_E3 + 512 + 1)
+
+        # Sidecar assembly: win_d (computed_pt, 8 rows) + extra_d (44 extras) -> (N, 167).
+        extra_d = p / "extra_d"
+        extra_d.mkdir()
+        ex_arr = np.arange(8 * DIM_E3_EXTRA, dtype=np.float32).reshape(8, DIM_E3_EXTRA)
+        ex_arr.astype("<f4").tofile(extra_d / "X_extra.f32")
+        (extra_d / "probe_meta.json").write_text(
+            json.dumps({
+                "set": "field",
+                "base": 20000,
+                "pimc": "pimc 16/160/10",
+                "lab_stride": 4,
+                "both_perspectives": True,
+                "extra_dim": DIM_E3_EXTRA,
+                "games": 4,
+                "rows": 8,
+            }),
+            encoding="utf-8",
+        )
+        xe3_tr, _, xe3_va, _, _ = select_train_and_val(
+            win_d, None, n_field_games=3, target="winner", expected_encoder="basic_e3", extra_field_dir=extra_d
+        )
+        assert xe3_tr.shape == (6, DIM_E3) and xe3_va.shape == (2, DIM_E3)
+        assert np.array_equal(xe3_va[:, DIM:], ex_arr[6:8])
+        # Corrupt probe_meta base -> must fail loudly.
+        (extra_d / "probe_meta.json").write_text(
+            (extra_d / "probe_meta.json").read_text(encoding="utf-8").replace("20000", "22000"),
+            encoding="utf-8",
+        )
+        try:
+            select_train_and_val(
+                win_d, None, n_field_games=3, target="winner", expected_encoder="basic_e3", extra_field_dir=extra_d
+            )
+            raise AssertionError("expected probe_meta base mismatch rejection")
+        except ValueError as e:
+            assert "base=22000" in str(e), f"unexpected err: {e}"
+
+        # Restore valid probe_meta and test verify_e3_export_alignment (both full and prefix_only).
+        (extra_d / "probe_meta.json").write_text(
+            (extra_d / "probe_meta.json").read_text(encoding="utf-8").replace("22000", "20000"),
+            encoding="utf-8",
+        )
+        native_e3 = p / "native_e3"
+        native_e3.mkdir()
+        np.concatenate([wx, ex_arr], axis=1).astype("<f4").tofile(native_e3 / "X.f32")
+        for fn in ("y.f32", "game_idx.u32", "perspective.u8", "games.tsv"):
+            (native_e3 / fn).write_bytes((win_d / fn).read_bytes())
+        np.ones(8, dtype=np.uint8).tofile(win_d / "is_mover.u8")
+        np.ones(8, dtype=np.uint8).tofile(native_e3 / "is_mover.u8")
+        (native_e3 / "meta.json").write_text(
+            json.dumps({
+                "set": "field",
+                "base": 20000,
+                "pimc": "pimc 16/160/10",
+                "encoder": "basic_e3",
+                "dim": DIM_E3,
+                "lab_stride": 4,
+                "both_perspectives": True,
+                "games": 4,
+                "rows": 8,
+            }),
+            encoding="utf-8",
+        )
+        al = verify_e3_export_alignment(
+            win_d, native_e3, expected_set="field", expected_base=20000, extra_dir=extra_d
+        )
+        assert al["prefix_bit_identical"] is True and al["extra_bit_identical"] is True
+        # Prefix-only subset (first 2 games = 4 rows) also passes and catches a 1-bit extra mismatch.
+        sub_e3 = p / "sub_e3"
+        sub_e3.mkdir()
+        np.concatenate([wx[:4], ex_arr[:4]], axis=1).astype("<f4").tofile(sub_e3 / "X.f32")
+        wy[:4].astype("<f4").tofile(sub_e3 / "y.f32")
+        wg[:4].tofile(sub_e3 / "game_idx.u32")
+        np.ones(4, dtype=np.uint8).tofile(sub_e3 / "is_mover.u8")
+        wp[:4].tofile(sub_e3 / "perspective.u8")
+        (sub_e3 / "games.tsv").write_text(
+            "\n".join((win_d / "games.tsv").read_text(encoding="utf-8").splitlines()[:3]) + "\n",
+            encoding="utf-8",
+        )
+        (sub_e3 / "meta.json").write_text(
+            json.dumps({
+                "set": "field",
+                "base": 20000,
+                "pimc": "pimc 16/160/10",
+                "encoder": "basic_e3",
+                "dim": DIM_E3,
+                "lab_stride": 4,
+                "both_perspectives": True,
+                "games": 2,
+                "rows": 4,
+            }),
+            encoding="utf-8",
+        )
+        al_sub = verify_e3_export_alignment(
+            win_d, sub_e3, expected_set="field", expected_base=20000, extra_dir=extra_d, prefix_only=True
+        )
+        assert al_sub["n_rows_checked"] == 4 and al_sub["extra_bit_identical"] is True
+        bad_sub_x = np.fromfile(sub_e3 / "X.f32", dtype="<f4").reshape(4, DIM_E3).copy()
+        bad_sub_x[1, DIM + 3] += 0.5
+        bad_sub_x.astype("<f4").tofile(sub_e3 / "X.f32")
+        try:
+            verify_e3_export_alignment(
+                win_d, sub_e3, expected_set="field", expected_base=20000, extra_dir=extra_d, prefix_only=True
+            )
+            raise AssertionError("expected E3 extra bit mismatch rejection")
+        except ValueError as e:
+            assert "extra bit mismatch" in str(e), f"unexpected err: {e}"
+
+        # Exercise the VRAM-resident GPU training path whenever a ROCm/CUDA GPU is available.
+        e3_cuda_met = None
+        if torch.cuda.is_available():
+            gpu_m, gpu_means, gpu_stds, e3_cuda_met = train_model(
+                e3_tr, y_tr, e3_va, y_va, "mlp", 256, seed=1, batch_size=256,
+                dropout=0.2, max_epochs=5, min_steps=100, device_str="cuda",
+            )
+            assert e3_cuda_met["dim"] == DIM_E3 and e3_cuda_met["dropout"] == 0.2
+            assert abs(e3_cuda_met["best_val_ce"] - e3_met["best_val_ce"]) < 0.02, (
+                f"GPU vs CPU val CE diverged: gpu={e3_cuda_met['best_val_ce']} cpu={e3_met['best_val_ce']}"
+            )
+            export_model(gpu_m, gpu_means, gpu_stds, p / "mlp_e3_gpu.awgt", encoder="basic_e3", awgt_version=AWGT_VERSION_V2)
+            assert (p / "mlp_e3_gpu.awgt").stat().st_size == 28 + 4 * (2 * DIM_E3 + 256 * DIM_E3 + 512 + 1)
+    out_smoke = {"smoke": "OK", "linear": lin_met, "mlp": mlp_met, "e3_drop02": e3_met}
+    if e3_cuda_met is not None:
+        out_smoke["e3_drop02_cuda"] = e3_cuda_met
+    print(json.dumps(out_smoke, indent=2))
 
 
 def _combine_metrics(ef_m: dict, ec_m: dict) -> dict:
@@ -869,6 +1148,8 @@ def cmd_train(args: argparse.Namespace) -> None:
         capsule_active_max_rep=args.capsule_active_max_rep,
         target=args.target,
         expected_encoder=args.encoder,
+        extra_field_dir=args.extra_field_dir,
+        extra_capsule_dir=args.extra_capsule_dir,
     )
     model, means, stds, metrics = train_model(
         x_tr,
@@ -881,6 +1162,7 @@ def cmd_train(args: argparse.Namespace) -> None:
         batch_size=args.batch_size,
         lr=args.lr,
         weight_decay=args.weight_decay,
+        dropout=args.dropout,
         patience=args.patience,
         min_delta=args.min_delta,
         max_epochs=args.max_epochs,
@@ -889,13 +1171,14 @@ def cmd_train(args: argparse.Namespace) -> None:
     )
     export_model(model, means, stds, args.out, encoder=args.encoder, awgt_version=AWGT_VERSION_V2)
     out = {**split_info, **metrics, "out": str(args.out)}
+    dim = ENCODER_DIMS[args.encoder]
     ef_m = ec_m = ef_y16 = ec_y16 = ef_win = ec_win = None
     if args.eval_field_dir is not None:
         validate_export_meta(
             args.eval_field_dir, expected_set="field", expected_base=22000, expected_encoder=args.encoder
         )
-        ef = ExportedSplit(args.eval_field_dir)
-        x_ef = np.array(ef.X, dtype=np.float32)
+        ef = ExportedSplit(args.eval_field_dir, dim=dim)
+        x_ef = ef.all_features()
         ef_y16 = eval_metrics(model, x_ef, ef.all_targets("y16"), means, stds)
         ef_win = eval_metrics(model, x_ef, ef.all_targets("winner"), means, stds)
         ef_m = ef_y16 if args.target == "y16" else ef_win
@@ -906,8 +1189,8 @@ def cmd_train(args: argparse.Namespace) -> None:
         validate_export_meta(
             args.eval_capsule_dir, expected_set="capsule", expected_base=23000, expected_encoder=args.encoder
         )
-        ec = ExportedSplit(args.eval_capsule_dir)
-        x_ec = np.array(ec.X, dtype=np.float32)
+        ec = ExportedSplit(args.eval_capsule_dir, dim=dim)
+        x_ec = ec.all_features()
         ec_y16 = eval_metrics(model, x_ec, ec.all_targets("y16"), means, stds)
         ec_win = eval_metrics(model, x_ec, ec.all_targets("winner"), means, stds)
         ec_m = ec_y16 if args.target == "y16" else ec_win
@@ -978,8 +1261,10 @@ def cmd_label_optimism(field_dir: Path, max_rep: int) -> None:
     }, indent=2))
 
 
-def _open_feature_memmaps(directory: Path) -> tuple[list[dict], np.memmap, np.memmap]:
-    """Open ONLY games.tsv, X.f32, and game_idx.u32 (never y.f32)."""
+def _open_feature_memmaps(
+    directory: Path, dim: int = DIM, extra_dir: Path | None = None
+) -> tuple[list[dict], np.memmap, np.memmap | None, np.memmap]:
+    """Open ONLY games.tsv, X.f32 (plus optional X_extra.f32), and game_idx.u32 (never y.f32)."""
     games: list[dict] = []
     with open(directory / "games.tsv", encoding="utf-8") as f:
         for row in csv.DictReader(f, delimiter="\t"):
@@ -990,24 +1275,31 @@ def _open_feature_memmaps(directory: Path) -> tuple[list[dict], np.memmap, np.me
                 "n_rows": int(row["n_rows"]),
             })
     n_rows = sum(g["n_rows"] for g in games)
-    x_mm = np.memmap(directory / "X.f32", dtype="<f4", mode="r", shape=(n_rows, DIM))
+    base_dim = DIM if extra_dir is not None else dim
+    x_mm = np.memmap(directory / "X.f32", dtype="<f4", mode="r", shape=(n_rows, base_dim))
+    ex_mm = (
+        np.memmap(extra_dir / "X_extra.f32", dtype="<f4", mode="r", shape=(n_rows, DIM_E3_EXTRA))
+        if extra_dir is not None
+        else None
+    )
     g_mm = np.memmap(directory / "game_idx.u32", dtype="<u4", mode="r", shape=(n_rows,))
-    return games, x_mm, g_mm
+    return games, x_mm, ex_mm, g_mm
 
 
 def _stream_column_stats(
-    sources: list[tuple[np.memmap, np.memmap, np.ndarray]],
+    sources: list[tuple[np.memmap, np.memmap | None, np.memmap, np.ndarray]],
+    dim: int = DIM,
     chunk_rows: int = 262_144,
 ) -> tuple[int, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Streaming parallel-batch (Chan's algorithm) column min/max/mean/std in float64.
     Never materializes the full dataset in memory."""
     count = 0
-    mean = np.zeros(DIM, dtype=np.float64)
-    m2 = np.zeros(DIM, dtype=np.float64)
-    mins = np.full(DIM, np.inf, dtype=np.float64)
-    maxs = np.full(DIM, -np.inf, dtype=np.float64)
+    mean = np.zeros(dim, dtype=np.float64)
+    m2 = np.zeros(dim, dtype=np.float64)
+    mins = np.full(dim, np.inf, dtype=np.float64)
+    maxs = np.full(dim, -np.inf, dtype=np.float64)
 
-    for x_mm, g_mm, game_ids in sources:
+    for x_mm, ex_mm, g_mm, game_ids in sources:
         if len(game_ids) == 0:
             continue
         id_set = np.sort(game_ids)
@@ -1019,7 +1311,16 @@ def _stream_column_stats(
             mask = (idx < len(id_set)) & (id_set[np.minimum(idx, len(id_set) - 1)] == g_chunk)
             if not np.any(mask):
                 continue
-            xb = np.asarray(x_mm[start:end][mask], dtype=np.float64)
+            if ex_mm is None:
+                xb = np.asarray(x_mm[start:end][mask], dtype=np.float64)
+            else:
+                xb = np.concatenate(
+                    [
+                        np.asarray(x_mm[start:end][mask], dtype=np.float64),
+                        np.asarray(ex_mm[start:end][mask], dtype=np.float64),
+                    ],
+                    axis=1,
+                )
             nb = len(xb)
             b_mean = xb.mean(axis=0)
             b_m2 = ((xb - b_mean) ** 2).sum(axis=0)
@@ -1049,29 +1350,42 @@ def compute_feature_stats(
     std_floor: float = STD_FLOOR,
     verify_meta: bool = True,
     expected_encoder: str = "printed_pt",
+    extra_field_dir: Path | None = None,
+    extra_capsule_dir: Path | None = None,
 ) -> dict:
     """Label-free feature variance audit matching `select_train_and_val` +
     `fit_standardizer` (pooling active field + proportional active capsule games):
     opens ONLY meta.json, games.tsv, game_idx.u32, and X.f32 (never y.f32), and
     streams in chunks to avoid copying the full dataset into float64 RAM."""
+    dim = ENCODER_DIMS[expected_encoder]
+    if extra_field_dir is not None or extra_capsule_dir is not None:
+        if expected_encoder != "basic_e3":
+            raise ValueError("--extra-*-dir is valid only with --encoder basic_e3")
+        if extra_field_dir is None or (capsule_dir is not None and extra_capsule_dir is None):
+            raise ValueError("sidecar basic_e3 mode requires --extra-field-dir (and --extra-capsule-dir when --capsule-dir is set)")
+    base_enc_for_meta = "computed_pt" if extra_field_dir is not None else expected_encoder
     if verify_meta:
-        validate_export_meta(
-            field_dir, expected_set="field", expected_base=20000, expected_encoder=expected_encoder
+        fm = validate_export_meta(
+            field_dir, expected_set="field", expected_base=20000, expected_encoder=base_enc_for_meta
         )
+        if extra_field_dir is not None:
+            validate_extra_sidecar_meta(fm, extra_field_dir)
         if capsule_dir is not None:
-            validate_export_meta(
-                capsule_dir, expected_set="capsule", expected_base=21000, expected_encoder=expected_encoder
+            cm = validate_export_meta(
+                capsule_dir, expected_set="capsule", expected_base=21000, expected_encoder=base_enc_for_meta
             )
+            if extra_capsule_dir is not None:
+                validate_extra_sidecar_meta(cm, extra_capsule_dir)
 
     rng = np.random.default_rng(SUBSET_ORDER_SEED)
-    f_games, f_x, f_g = _open_feature_memmaps(field_dir)
+    f_games, f_x, f_ex, f_g = _open_feature_memmaps(field_dir, dim=dim, extra_dir=extra_field_dir)
     f_active = _canonical_active_game_ids(f_games, field_max_rep)
     f_order = rng.permutation(f_active)
 
-    c_x = c_g = c_order = None
+    c_x = c_ex = c_g = c_order = None
     c_active_len = 0
     if capsule_dir is not None:
-        c_games, c_x, c_g = _open_feature_memmaps(capsule_dir)
+        c_games, c_x, c_ex, c_g = _open_feature_memmaps(capsule_dir, dim=dim, extra_dir=extra_capsule_dir)
         c_active = _canonical_active_game_ids(c_games, capsule_max_rep)
         c_active_len = len(c_active)
         c_order = rng.permutation(c_active)
@@ -1083,13 +1397,13 @@ def compute_feature_stats(
     for k in subset_sizes:
         if k > len(f_active):
             continue
-        sources: list[tuple[np.memmap, np.memmap, np.ndarray]] = [(f_x, f_g, f_order[:k])]
+        sources: list[tuple[np.memmap, np.memmap | None, np.memmap, np.ndarray]] = [(f_x, f_ex, f_g, f_order[:k])]
         n_cap = 0
         if c_order is not None and c_x is not None and c_g is not None:
             n_cap = min(c_active_len, round(k * c_active_len / max(1, len(f_active))))
-            sources.append((c_x, c_g, c_order[:n_cap]))
+            sources.append((c_x, c_ex, c_g, c_order[:n_cap]))
 
-        n_rows, mins, maxs, means, stds = _stream_column_stats(sources)
+        n_rows, mins, maxs, means, stds = _stream_column_stats(sources, dim=dim)
         below = [
             {
                 "col": int(j),
@@ -1098,7 +1412,7 @@ def compute_feature_stats(
                 "mean": float(means[j]),
                 "std": float(stds[j]),
             }
-            for j in range(DIM)
+            for j in range(dim)
             if stds[j] < std_floor
         ]
         reports.append({
@@ -1192,6 +1506,100 @@ def verify_computed_pt_export_diff(
     }
 
 
+def verify_e3_export_alignment(
+    computed_dir: Path,
+    e3_dir: Path,
+    expected_set: str,
+    expected_base: int,
+    extra_dir: Path | None = None,
+    prefix_only: bool = False,
+    chunk_rows: int = 262_144,
+) -> dict:
+    """Registered A2.5 alignment gate: verify that a native `basic_e3` export
+    (`e3_dir`, dim 167) matches `computed_dir` (dim 123) byte-for-byte on all
+    sidecars (`games.tsv`, `y.f32`, `game_idx.u32`, `is_mover.u8`, `perspective.u8`)
+    and bit-for-bit on `X.f32[:, :123]`, and when `extra_dir` is supplied, also
+    matches `extra_dir/X_extra.f32` bit-for-bit on `X.f32[:, 123:]`.
+
+    With `prefix_only=True` (for checking a single native `basic_e3` training
+    shard against the leading rows of the full `computed_dir` + `extra_dir`),
+    compares the first `e3_games` / `e3_rows` entries."""
+    mc = validate_export_meta(computed_dir, expected_set=expected_set, expected_base=expected_base, expected_encoder="computed_pt")
+    me = validate_export_meta(e3_dir, expected_set=expected_set, expected_base=expected_base, expected_encoder="basic_e3")
+    if extra_dir is not None:
+        validate_extra_sidecar_meta(mc, extra_dir)
+
+    n_games_c, n_rows_c = int(mc["games"]), int(mc["rows"])
+    n_games_e, n_rows_e = int(me["games"]), int(me["rows"])
+    if prefix_only:
+        if n_games_e > n_games_c or n_rows_e > n_rows_c or n_rows_e == 0:
+            raise ValueError(
+                f"invalid prefix shape: e3=({n_games_e}, {n_rows_e}) vs computed=({n_games_c}, {n_rows_c})"
+            )
+    else:
+        if n_games_e != n_games_c or n_rows_e != n_rows_c:
+            raise ValueError(
+                f"meta shape mismatch: computed=({n_games_c}, {n_rows_c}) vs e3=({n_games_e}, {n_rows_e})"
+            )
+
+    # Check games.tsv lines (header + n_games_e rows).
+    with open(computed_dir / "games.tsv", encoding="utf-8") as fc, open(e3_dir / "games.tsv", encoding="utf-8") as fe:
+        for lineno in range(n_games_e + 1):
+            lc = fc.readline()
+            le = fe.readline()
+            if lc != le:
+                raise ValueError(f"games.tsv mismatch at line {lineno + 1}: {lc!r} != {le!r}")
+        if not prefix_only and (fc.readline() != "" or fe.readline() != ""):
+            raise ValueError("games.tsv length mismatch")
+
+    # Check binary sidecars over the leading n_rows_e rows.
+    for fname, elem_bytes in (("y.f32", 4), ("game_idx.u32", 4), ("is_mover.u8", 1), ("perspective.u8", 1)):
+        expected_bytes = n_rows_e * elem_bytes
+        if not prefix_only:
+            _assert_files_byte_identical(computed_dir / fname, e3_dir / fname)
+        else:
+            with open(computed_dir / fname, "rb") as fc, open(e3_dir / fname, "rb") as fe:
+                bc = fc.read(expected_bytes)
+                be = fe.read()
+                if len(be) != expected_bytes or bc != be:
+                    raise ValueError(f"{fname} prefix byte mismatch over {n_rows_e} rows")
+
+    xc = np.memmap(computed_dir / "X.f32", dtype="<u4", mode="r", shape=(n_rows_c, DIM))
+    xe = np.memmap(e3_dir / "X.f32", dtype="<u4", mode="r", shape=(n_rows_e, DIM_E3))
+    xex = (
+        np.memmap(extra_dir / "X_extra.f32", dtype="<u4", mode="r", shape=(n_rows_c, DIM_E3_EXTRA))
+        if extra_dir is not None
+        else None
+    )
+
+    for start in range(0, n_rows_e, chunk_rows):
+        end = min(n_rows_e, start + chunk_rows)
+        diff_p = xe[start:end, :DIM] != xc[start:end, :]
+        if np.any(diff_p):
+            bad = np.argwhere(diff_p)[0]
+            raise ValueError(f"X.f32 prefix bit mismatch at row {start + int(bad[0])}, col {int(bad[1])}")
+        if xex is not None:
+            diff_ex = xe[start:end, DIM:] != xex[start:end, :]
+            if np.any(diff_ex):
+                bad = np.argwhere(diff_ex)[0]
+                raise ValueError(
+                    f"X.f32 extra bit mismatch at row {start + int(bad[0])}, extra_col {int(bad[1])}"
+                )
+
+    return {
+        "computed_dir": str(computed_dir),
+        "e3_dir": str(e3_dir),
+        "extra_dir": str(extra_dir) if extra_dir is not None else None,
+        "set": expected_set,
+        "base": expected_base,
+        "prefix_only": prefix_only,
+        "n_games_checked": n_games_e,
+        "n_rows_checked": n_rows_e,
+        "prefix_bit_identical": True,
+        "extra_bit_identical": (True if extra_dir is not None else None),
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1210,10 +1618,12 @@ def main() -> None:
     fs = sub.add_parser("feature-stats")
     fs.add_argument("--field-dir", type=Path, required=True)
     fs.add_argument("--capsule-dir", type=Path, default=None)
+    fs.add_argument("--extra-field-dir", type=Path, default=None)
+    fs.add_argument("--extra-capsule-dir", type=Path, default=None)
     fs.add_argument("--field-max-rep", type=int, default=FIELD_ACTIVE_MAX_REP)
     fs.add_argument("--capsule-max-rep", type=int, default=CAPSULE_ACTIVE_MAX_REP)
     fs.add_argument("--sizes", type=int, nargs="*", default=None)
-    fs.add_argument("--encoder", choices=["printed_pt", "computed_pt"], default="printed_pt")
+    fs.add_argument("--encoder", choices=["printed_pt", "computed_pt", "basic_e3"], default="printed_pt")
 
     de = sub.add_parser("diff-exports")
     de.add_argument("--printed-dir", type=Path, required=True)
@@ -1221,15 +1631,26 @@ def main() -> None:
     de.add_argument("--expected-set", choices=["field", "capsule"], required=True)
     de.add_argument("--expected-base", type=int, required=True)
 
+    ve = sub.add_parser("verify-e3-alignment")
+    ve.add_argument("--computed-dir", type=Path, required=True)
+    ve.add_argument("--e3-dir", type=Path, required=True)
+    ve.add_argument("--extra-dir", type=Path, default=None)
+    ve.add_argument("--expected-set", choices=["field", "capsule"], required=True)
+    ve.add_argument("--expected-base", type=int, required=True)
+    ve.add_argument("--prefix-only", action="store_true")
+
     tr = sub.add_parser("train")
     tr.add_argument("--field-dir", type=Path, required=True)
     tr.add_argument("--capsule-dir", type=Path, default=None)
+    tr.add_argument("--extra-field-dir", type=Path, default=None)
+    tr.add_argument("--extra-capsule-dir", type=Path, default=None)
     tr.add_argument("--eval-field-dir", type=Path, default=None)
     tr.add_argument("--eval-capsule-dir", type=Path, default=None)
     tr.add_argument("--model", choices=["linear", "mlp"], required=True)
     tr.add_argument("--target", choices=["y16", "winner"], default="y16")
-    tr.add_argument("--encoder", choices=["printed_pt", "computed_pt"], default="printed_pt")
+    tr.add_argument("--encoder", choices=["printed_pt", "computed_pt", "basic_e3"], default="printed_pt")
     tr.add_argument("--hidden", type=int, default=128)
+    tr.add_argument("--dropout", type=float, default=0.0)
     tr.add_argument("--n-field-games", type=int, required=True)
     tr.add_argument("--seed", type=int, default=0)
     tr.add_argument("--batch-size", type=int, default=1024)
@@ -1260,6 +1681,8 @@ def main() -> None:
                 capsule_max_rep=args.capsule_max_rep,
                 subset_sizes=args.sizes,
                 expected_encoder=args.encoder,
+                extra_field_dir=args.extra_field_dir,
+                extra_capsule_dir=args.extra_capsule_dir,
             ),
             indent=2,
         ))
@@ -1270,6 +1693,18 @@ def main() -> None:
                 args.computed_dir,
                 expected_set=args.expected_set,
                 expected_base=args.expected_base,
+            ),
+            indent=2,
+        ))
+    elif args.cmd == "verify-e3-alignment":
+        print(json.dumps(
+            verify_e3_export_alignment(
+                args.computed_dir,
+                args.e3_dir,
+                expected_set=args.expected_set,
+                expected_base=args.expected_base,
+                extra_dir=args.extra_dir,
+                prefix_only=args.prefix_only,
             ),
             indent=2,
         ))

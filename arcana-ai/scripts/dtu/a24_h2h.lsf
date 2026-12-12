@@ -4,7 +4,7 @@
 #   cd ~/arcana-runs && bsub -J "a24-<tag>[1-64]%32" \
 #     -env "all, ARCANA_COMMIT=<sha>, A24_TAG=<tag>, A24_K=64, \
 #           A23_MODEL=$HOME/arcana-runs/models/<model>.awgt, \
-#           A23_EXPECT_ENCODER=<printed_pt|computed_pt>, \
+#           A23_EXPECT_ENCODER=<printed_pt|computed_pt|basic_e3>, \
 #           A23_EXPECT_MODEL_SHA=<64-hex-sha256>, \
 #           A23_BASE_SEED=27000, A23_BLOCKS_PER_PAIR=2" \
 #     < ~/Repos/arcana/arcana-ai/scripts/dtu/a24_h2h.lsf
@@ -43,7 +43,11 @@ bin="$HOME/arcana-runs/$commit/arcana_ai_tests"
 
 model="${A23_MODEL:?set A23_MODEL to .awgt path}"
 [ -f "$model" ] || { echo "missing model file $model" >&2; exit 2; }
-expect_enc="${A23_EXPECT_ENCODER:?set A23_EXPECT_ENCODER to printed_pt or computed_pt}"
+expect_enc="${A23_EXPECT_ENCODER:?set A23_EXPECT_ENCODER to printed_pt, computed_pt, or basic_e3}"
+case "$expect_enc" in
+  printed_pt|computed_pt|basic_e3) ;;
+  *) echo "invalid A23_EXPECT_ENCODER=$expect_enc (expected printed_pt, computed_pt, or basic_e3)" >&2; exit 2 ;;
+esac
 expect_sha="${A23_EXPECT_MODEL_SHA:?set A23_EXPECT_MODEL_SHA to expected 64-hex model sha256}"
 base_seed="${A23_BASE_SEED:-27000}"
 blocks_per_pair="${A23_BLOCKS_PER_PAIR:-2}"
