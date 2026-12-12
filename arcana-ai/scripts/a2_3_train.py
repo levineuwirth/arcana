@@ -196,20 +196,42 @@ class ExportedSplit:
                 })
         n_rows = sum(g["n_rows"] for g in self.games)
         base_dim = DIM if extra_dir is not None else dim
-        self.X = np.memmap(directory / "X.f32", dtype="<f4", mode="r", shape=(n_rows, base_dim))
+
+        def _checked_memmap(path: Path, dtype: str, shape: tuple[int, ...]) -> np.memmap:
+            expected_bytes = int(np.prod(shape)) * np.dtype(dtype).itemsize
+            actual_bytes = path.stat().st_size
+            if actual_bytes != expected_bytes:
+                raise ValueError(
+                    f"{path}: size {actual_bytes} bytes != expected {expected_bytes} for shape={shape} dtype={dtype}"
+                )
+            return np.memmap(path, dtype=dtype, mode="r", shape=shape)
+
+        self.X = _checked_memmap(directory / "X.f32", "<f4", (n_rows, base_dim))
         self.X_extra = (
-            np.memmap(extra_dir / "X_extra.f32", dtype="<f4", mode="r", shape=(n_rows, DIM_E3_EXTRA))
+            _checked_memmap(extra_dir / "X_extra.f32", "<f4", (n_rows, DIM_E3_EXTRA))
             if extra_dir is not None
             else None
         )
         if extra_dir is not None:
             assert dim == DIM_E3, f"extra_dir requires dim={DIM_E3}, got {dim}"
-        self.y = np.memmap(directory / "y.f32", dtype="<f4", mode="r", shape=(n_rows,))
-        self.game_idx = np.memmap(directory / "game_idx.u32", dtype="<u4", mode="r", shape=(n_rows,))
+        self.y = _checked_memmap(directory / "y.f32", "<f4", (n_rows,))
+        self.game_idx = _checked_memmap(directory / "game_idx.u32", "<u4", (n_rows,))
         persp_path = directory / "perspective.u8"
         self.perspective = (
-            np.memmap(persp_path, dtype=np.uint8, mode="r", shape=(n_rows,))
+            _checked_memmap(persp_path, "uint8", (n_rows,))
             if persp_path.is_file()
+            else None
+        )
+        bp_path = directory / "burst_phase.u8"
+        self.burst_phase = (
+            _checked_memmap(bp_path, "uint8", (n_rows,))
+            if bp_path.is_file()
+            else None
+        )
+        hv_path = directory / "has_vsearch.u8"
+        self.has_vsearch = (
+            _checked_memmap(hv_path, "uint8", (n_rows,))
+            if hv_path.is_file()
             else None
         )
         self.n_rows = n_rows
@@ -259,12 +281,44 @@ class ExportedSplit:
         _, non_win = self._p0_outcomes()
         return int(non_win[game_ids].sum()) if len(game_ids) > 0 else 0
 
-    def rows_for_games(self, game_ids: np.ndarray, target: str = "y16") -> tuple[np.ndarray, np.ndarray]:
+    def count_endings(self, game_ids: np.ndarray) -> dict[str, int]:
+        counts = {"win": 0, "draw": 0, "cap": 0, "wall": 0, "stuck": 0, "other": 0}
+        if len(game_ids) == 0:
+            return counts
+        id_set = set(int(i) for i in game_ids.tolist())
+        for g in self.games:
+            if g["game_idx"] in id_set:
+                e = g["ending"]
+                counts[e if e in counts else "other"] += 1
+        return counts
+
+    def rows_for_games(
+        self,
+        game_ids: np.ndarray,
+        target: str = "y16",
+        exclude_burst_phases: tuple[int, ...] = (),
+        only_burst_phases: tuple[int, ...] | None = None,
+        vsearch_alpha: float = 0.0,
+    ) -> tuple[np.ndarray, np.ndarray]:
+        if not (0.0 <= vsearch_alpha <= 1.0):
+            raise ValueError(f"vsearch_alpha must be in [0, 1], got {vsearch_alpha}")
+        if len(game_ids) == 0:
+            return np.empty((0, self.dim), dtype=np.float32), np.empty((0,), dtype=np.float32)
         mask = np.isin(self.game_idx, game_ids)
+        if only_burst_phases is not None:
+            if self.burst_phase is None:
+                raise ValueError(f"{self.dir}: missing burst_phase.u8 required for only_burst_phases")
+            mask &= np.isin(self.burst_phase, np.array(only_burst_phases, dtype=np.uint8))
+        if exclude_burst_phases:
+            if self.burst_phase is None:
+                raise ValueError(f"{self.dir}: missing burst_phase.u8 required for exclude_burst_phases")
+            mask &= ~np.isin(self.burst_phase, np.array(exclude_burst_phases, dtype=np.uint8))
+        n_sel = int(mask.sum())
+        if n_sel == 0:
+            return np.empty((0, self.dim), dtype=np.float32), np.empty((0,), dtype=np.float32)
         if self.X_extra is None:
             x_sel = np.array(self.X[mask], dtype=np.float32)
         else:
-            n_sel = int(mask.sum())
             x_sel = np.empty((n_sel, DIM_E3), dtype=np.float32)
             # Copy via contiguous runs to avoid huge random-index allocations on memmap.
             padded = np.concatenate(([False], mask, [False]))
@@ -289,8 +343,25 @@ class ExportedSplit:
             p0, _ = self._p0_outcomes()
             g_p0 = p0[self.game_idx[mask]]
             y_sel = np.where(persp == 0, g_p0, 1.0 - g_p0).astype(np.float32)
+            if vsearch_alpha > 0.0:
+                if self.has_vsearch is None:
+                    raise ValueError(f"{self.dir}: missing has_vsearch.u8 required for vsearch_alpha > 0")
+                hv = np.asarray(self.has_vsearch[mask])
+                vs = np.asarray(self.y[mask], dtype=np.float32)
+                y_sel = np.where(
+                    hv == 1,
+                    (1.0 - vsearch_alpha) * y_sel + vsearch_alpha * vs,
+                    y_sel,
+                ).astype(np.float32)
             return x_sel, y_sel
         raise ValueError(f"unknown target {target!r} (expected 'y16' or 'winner')")
+
+    def count_phase_rows(self, game_ids: np.ndarray) -> dict[str, int]:
+        if self.burst_phase is None or len(game_ids) == 0:
+            return {}
+        mask = np.isin(self.game_idx, game_ids)
+        bp = np.asarray(self.burst_phase[mask])
+        return {str(p): int(np.sum(bp == p)) for p in range(5)}
 
 
 def validate_extra_sidecar_meta(base_meta: dict, extra_dir: Path) -> dict:
@@ -317,6 +388,8 @@ def validate_export_meta(
     expected_stride: int = 4,
     expected_both_perspectives: bool = True,
     expected_encoder: str | None = None,
+    expected_model_sha: str | None = None,
+    require_burst_phase: bool = False,
 ) -> dict:
     """Verify `meta.json` written by `corpus_export.rs` so held-out, wrong-budget,
     or wrong-encoder exports can never be passed silently as training data."""
@@ -346,7 +419,387 @@ def validate_export_meta(
         else:
             if got_tag != exp_tag:
                 raise ValueError(f"{meta_path}: encoder={got_tag!r} != expected {exp_tag!r}")
+    if expected_model_sha is not None:
+        got_sha = meta.get("model_sha")
+        if got_sha != expected_model_sha:
+            raise ValueError(f"{meta_path}: model_sha={got_sha!r} != expected {expected_model_sha!r}")
+    if require_burst_phase and meta.get("has_burst_phase") is not True:
+        raise ValueError(f"{meta_path}: missing has_burst_phase=true for selfplay export")
     return meta
+
+
+def parse_rep_ranges(spec: str | None) -> list[tuple[int, int]]:
+    """Parse comma-separated half-open rep intervals like '0..6,8..14' (or 'none'/'' for empty)."""
+    if spec is None:
+        return []
+    s = spec.strip().lower()
+    if not s or s == "none":
+        return []
+    ranges: list[tuple[int, int]] = []
+    for tok in s.split(","):
+        tok = tok.strip()
+        if not tok:
+            continue
+        if ".." not in tok:
+            raise ValueError(f"bad rep range {tok!r}: expected start..end")
+        lo_s, hi_s = tok.split("..", 1)
+        lo, hi = int(lo_s), int(hi_s)
+        if lo < 0 or hi <= lo:
+            raise ValueError(f"invalid rep range {tok!r}: require 0 <= start < end")
+        ranges.append((lo, hi))
+    ranges.sort()
+    for (a_lo, a_hi), (b_lo, b_hi) in zip(ranges, ranges[1:]):
+        if b_lo < a_hi:
+            raise ValueError(f"overlapping rep ranges {a_lo}..{a_hi} and {b_lo}..{b_hi}")
+    return ranges
+
+
+def _reps_set(ranges: list[tuple[int, int]]) -> set[int]:
+    out: set[int] = set()
+    for lo, hi in ranges:
+        out.update(range(lo, hi))
+    return out
+
+
+def _game_ids_in_reps(games: list[dict], ranges: list[tuple[int, int]], label: str) -> np.ndarray:
+    if not ranges:
+        return np.empty(0, dtype=np.uint32)
+    wanted = _reps_set(ranges)
+    sel = [g for g in games if g["rep"] in wanted]
+    found = {g["rep"] for g in sel}
+    missing = sorted(wanted - found)
+    if missing:
+        raise ValueError(f"{label}: requested reps missing from export: {missing[:10]}")
+    sel.sort(key=lambda g: (g["pair_or_deck"], g["rep"]))
+    keys = [(g["pair_or_deck"], g["rep"]) for g in sel]
+    if len(keys) != len(set(keys)):
+        raise ValueError(f"{label}: duplicate (pair_or_deck, rep) in selected games")
+    return np.array([g["game_idx"] for g in sel], dtype=np.uint32)
+
+
+def load_awgt(path: Path) -> tuple[nn.Module, np.ndarray, np.ndarray, str]:
+    """Load an AWGT v1/v2 checkpoint into a PyTorch module (`eval()` mode) plus `(means, stds, encoder)`."""
+    data = path.read_bytes()
+    if len(data) < 24 or data[:4] != AWGT_MAGIC:
+        raise ValueError(f"{path}: invalid AWGT magic")
+    magic, ver, kind, act, d, h = struct.unpack_from("<4sIIIII", data, 0)
+    off = 24
+    if ver == AWGT_VERSION:
+        encoder = "printed_pt"
+    elif ver == AWGT_VERSION_V2:
+        (enc_code,) = struct.unpack_from("<I", data, off)
+        off += 4
+        inv_enc = {v: k for k, v in ENCODER_CODES.items()}
+        if enc_code not in inv_enc:
+            raise ValueError(f"{path}: unknown AWGT v2 encoder code {enc_code}")
+        encoder = inv_enc[enc_code]
+    else:
+        raise ValueError(f"{path}: unsupported AWGT version {ver}")
+    if d != ENCODER_DIMS[encoder]:
+        raise ValueError(f"{path}: dim {d} != expected {ENCODER_DIMS[encoder]} for {encoder}")
+
+    def read_f32(n: int) -> np.ndarray:
+        nonlocal off
+        arr = np.frombuffer(data, dtype="<f4", count=n, offset=off).copy()
+        off += 4 * n
+        return arr
+
+    means = read_f32(d)
+    stds = read_f32(d)
+    if kind == AWGT_KIND_LINEAR:
+        w = read_f32(d)
+        b = read_f32(1)
+        m: nn.Module = LinearLeaf(d)
+        with torch.no_grad():
+            m.fc.weight.copy_(torch.from_numpy(w.reshape(1, d)))
+            m.fc.bias.copy_(torch.from_numpy(b))
+    elif kind == AWGT_KIND_MLP:
+        if act != ACT_RELU:
+            raise ValueError(f"{path}: load_awgt supports ReLU MLP only (got act={act})")
+        w1 = read_f32(h * d).reshape(h, d)
+        b1 = read_f32(h)
+        w2 = read_f32(h).reshape(1, h)
+        b2 = read_f32(1)
+        m = ReluMlpLeaf(d, hidden=h, dropout=0.0)
+        with torch.no_grad():
+            m.fc1.weight.copy_(torch.from_numpy(w1))
+            m.fc1.bias.copy_(torch.from_numpy(b1))
+            m.fc2.weight.copy_(torch.from_numpy(w2))
+            m.fc2.bias.copy_(torch.from_numpy(b2))
+    else:
+        raise ValueError(f"{path}: unknown AWGT kind {kind}")
+    if off != len(data):
+        raise ValueError(f"{path}: {len(data) - off} trailing bytes")
+    m.eval()
+    return m, means, stds, encoder
+
+
+def select_mixed_train_and_val(
+    *,
+    onpolicy_field_dir: Path,
+    onpolicy_capsule_dir: Path | None,
+    onpolicy_field_train_reps: list[tuple[int, int]],
+    onpolicy_field_val_reps: list[tuple[int, int]],
+    onpolicy_capsule_train_reps: list[tuple[int, int]],
+    onpolicy_capsule_val_reps: list[tuple[int, int]],
+    a23_field_dir: Path | None = None,
+    a23_capsule_dir: Path | None = None,
+    extra_a23_field_dir: Path | None = None,
+    extra_a23_capsule_dir: Path | None = None,
+    a23_field_train_reps: list[tuple[int, int]] = (),
+    a23_field_val_reps: list[tuple[int, int]] = ((30, 32),),
+    a23_capsule_train_reps: list[tuple[int, int]] = (),
+    a23_capsule_val_reps: list[tuple[int, int]] = ((938, 1000),),
+    encoder: str = "basic_e3",
+    expected_model_sha: str | None = None,
+    vsearch_alpha: float = 0.0,
+    verify_meta: bool = True,
+    allow_unbalanced_field_reps: bool = False,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, dict[str, tuple[np.ndarray, np.ndarray]], dict]:
+    """A2.5b exact rep-sliced multi-source training + validation builder.
+
+    Combines exact seat-balanced rep slices from A2.3 (`20000`/`21000`) and
+    A2.5b on-policy self-play (`29000`/`30000`), excluding `burst_phase == 1`
+    (mid-burst) rows from both training and validation. Uses pooled on-policy
+    internal validation as the primary `(x_val, y_val)` for early stopping /
+    seed selection, and returns per-split / per-phase eval arrays separately.
+    """
+    dim = ENCODER_DIMS[encoder]
+    # Hard error if any training rep slice was requested without supplying its directory.
+    if a23_field_train_reps and a23_field_dir is None:
+        raise ValueError("a23_field_train_reps specified without --a23-field-dir")
+    if a23_capsule_train_reps and a23_capsule_dir is None:
+        raise ValueError("a23_capsule_train_reps specified without --a23-capsule-dir")
+    if onpolicy_capsule_train_reps and onpolicy_capsule_dir is None:
+        raise ValueError("onpolicy_capsule_train_reps specified without --onpolicy-capsule-dir")
+
+    # Field games alternate seat order by rep parity: refuse seat-unbalanced field slices.
+    if not allow_unbalanced_field_reps:
+        for fname, rlist in (
+            ("onpolicy_field_train", onpolicy_field_train_reps),
+            ("onpolicy_field_val", onpolicy_field_val_reps),
+            ("a23_field_train", a23_field_train_reps),
+        ):
+            rset = _reps_set(rlist)
+            if rset:
+                n_even = sum(1 for r in rset if r % 2 == 0)
+                n_odd = len(rset) - n_even
+                if n_even != n_odd:
+                    raise ValueError(
+                        f"{fname}: seat-unbalanced field rep slice (even={n_even} != odd={n_odd}); "
+                        "field seats swap by rep parity"
+                    )
+
+    for name, tr_r, va_r in (
+        ("onpolicy_field", onpolicy_field_train_reps, onpolicy_field_val_reps),
+        ("onpolicy_capsule", onpolicy_capsule_train_reps, onpolicy_capsule_val_reps),
+        ("a23_field", a23_field_train_reps, a23_field_val_reps),
+        ("a23_capsule", a23_capsule_train_reps, a23_capsule_val_reps),
+    ):
+        overlap = _reps_set(tr_r) & _reps_set(va_r)
+        if overlap:
+            raise ValueError(f"{name}: train/val rep overlap: {sorted(overlap)[:10]}")
+
+    if (extra_a23_field_dir is not None or extra_a23_capsule_dir is not None) and encoder != "basic_e3":
+        raise ValueError("--extra-a23-*-dir requires --encoder basic_e3")
+
+    if verify_meta:
+        if expected_model_sha is None:
+            raise ValueError("expected_model_sha is required when verify_meta=True")
+        sha_norm = expected_model_sha.strip().lower()
+        if len(sha_norm) != 64 or any(c not in "0123456789abcdef" for c in sha_norm):
+            raise ValueError(f"expected_model_sha must be 64 lowercase hex chars, got {expected_model_sha!r}")
+        expected_model_sha = sha_norm
+        op_f_meta = validate_export_meta(
+            onpolicy_field_dir,
+            expected_set="field",
+            expected_base=29000,
+            expected_pimc="pimc none",
+            expected_encoder=encoder,
+            expected_model_sha=expected_model_sha,
+            require_burst_phase=True,
+        )
+        if onpolicy_capsule_dir is not None:
+            op_c_meta = validate_export_meta(
+                onpolicy_capsule_dir,
+                expected_set="capsule",
+                expected_base=30000,
+                expected_pimc="pimc none",
+                expected_encoder=encoder,
+                expected_model_sha=expected_model_sha,
+                require_burst_phase=True,
+            )
+            if op_f_meta.get("model_sha") != op_c_meta.get("model_sha"):
+                raise ValueError(
+                    f"onpolicy field model_sha {op_f_meta.get('model_sha')!r} != "
+                    f"capsule model_sha {op_c_meta.get('model_sha')!r}"
+                )
+        if a23_field_dir is not None:
+            base_enc = "computed_pt" if extra_a23_field_dir is not None else encoder
+            fm = validate_export_meta(
+                a23_field_dir,
+                expected_set="field",
+                expected_base=20000,
+                expected_pimc="pimc 16/160/10",
+                expected_encoder=base_enc,
+            )
+            if extra_a23_field_dir is not None:
+                validate_extra_sidecar_meta(fm, extra_a23_field_dir)
+        if a23_capsule_dir is not None:
+            base_enc = "computed_pt" if extra_a23_capsule_dir is not None else encoder
+            cm = validate_export_meta(
+                a23_capsule_dir,
+                expected_set="capsule",
+                expected_base=21000,
+                expected_pimc="pimc 16/160/10",
+                expected_encoder=base_enc,
+            )
+            if extra_a23_capsule_dir is not None:
+                validate_extra_sidecar_meta(cm, extra_a23_capsule_dir)
+
+    xs_tr: list[np.ndarray] = []
+    ys_tr: list[np.ndarray] = []
+    xs_va: list[np.ndarray] = []
+    ys_va: list[np.ndarray] = []
+    extra_evals: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+    info: dict = {
+        "target": "winner" if vsearch_alpha == 0.0 else f"winner_blend_vsearch_{vsearch_alpha:.3f}",
+        "vsearch_alpha": vsearch_alpha,
+        "encoder": encoder,
+        "sources": {},
+    }
+
+    # On-policy field (base 29000)
+    opf = ExportedSplit(onpolicy_field_dir, dim=dim)
+    opf_tr_ids = _game_ids_in_reps(opf.games, onpolicy_field_train_reps, "onpolicy_field_train")
+    opf_va_ids = _game_ids_in_reps(opf.games, onpolicy_field_val_reps, "onpolicy_field_val")
+    if len(opf_va_ids) == 0:
+        raise ValueError("onpolicy_field_val_reps must select at least one validation game")
+    x_opf_tr, y_opf_tr = opf.rows_for_games(
+        opf_tr_ids, target="winner", exclude_burst_phases=(1,), vsearch_alpha=vsearch_alpha
+    )
+    x_opf_va, y_opf_va = opf.rows_for_games(opf_va_ids, target="winner", exclude_burst_phases=(1,))
+    if len(y_opf_tr) > 0:
+        xs_tr.append(x_opf_tr)
+        ys_tr.append(y_opf_tr)
+    xs_va.append(x_opf_va)
+    ys_va.append(y_opf_va)
+    extra_evals["val_onpolicy_field"] = (x_opf_va, y_opf_va)
+    p2_xs, p2_ys = [], []
+    x_opf_p2, y_opf_p2 = opf.rows_for_games(opf_va_ids, target="winner", only_burst_phases=(2,))
+    if len(y_opf_p2) > 0:
+        extra_evals["val_onpolicy_field_phase2"] = (x_opf_p2, y_opf_p2)
+        p2_xs.append(x_opf_p2)
+        p2_ys.append(y_opf_p2)
+    for ph_name, ph_code in (("pure", 0), ("postburst", 3), ("preburst", 4)):
+        x_ph, y_ph = opf.rows_for_games(opf_va_ids, target="winner", only_burst_phases=(ph_code,))
+        if len(y_ph) > 0:
+            extra_evals[f"val_onpolicy_field_{ph_name}"] = (x_ph, y_ph)
+    info["sources"]["onpolicy_field"] = {
+        "train_games": int(len(opf_tr_ids)),
+        "train_rows": int(len(y_opf_tr)),
+        "train_endings": opf.count_endings(opf_tr_ids),
+        "train_phase_rows_all": opf.count_phase_rows(opf_tr_ids),
+        "val_games": int(len(opf_va_ids)),
+        "val_rows": int(len(y_opf_va)),
+        "val_endings": opf.count_endings(opf_va_ids),
+        "val_phase_rows_all": opf.count_phase_rows(opf_va_ids),
+    }
+
+    # On-policy capsule (base 30000)
+    if onpolicy_capsule_dir is not None:
+        opc = ExportedSplit(onpolicy_capsule_dir, dim=dim)
+        opc_tr_ids = _game_ids_in_reps(opc.games, onpolicy_capsule_train_reps, "onpolicy_capsule_train")
+        opc_va_ids = _game_ids_in_reps(opc.games, onpolicy_capsule_val_reps, "onpolicy_capsule_val")
+        x_opc_tr, y_opc_tr = opc.rows_for_games(
+            opc_tr_ids, target="winner", exclude_burst_phases=(1,), vsearch_alpha=vsearch_alpha
+        )
+        x_opc_va, y_opc_va = opc.rows_for_games(opc_va_ids, target="winner", exclude_burst_phases=(1,))
+        if len(y_opc_tr) > 0:
+            xs_tr.append(x_opc_tr)
+            ys_tr.append(y_opc_tr)
+        if len(y_opc_va) > 0:
+            xs_va.append(x_opc_va)
+            ys_va.append(y_opc_va)
+            extra_evals["val_onpolicy_capsule"] = (x_opc_va, y_opc_va)
+            x_opc_p2, y_opc_p2 = opc.rows_for_games(opc_va_ids, target="winner", only_burst_phases=(2,))
+            if len(y_opc_p2) > 0:
+                extra_evals["val_onpolicy_capsule_phase2"] = (x_opc_p2, y_opc_p2)
+                p2_xs.append(x_opc_p2)
+                p2_ys.append(y_opc_p2)
+        info["sources"]["onpolicy_capsule"] = {
+            "train_games": int(len(opc_tr_ids)),
+            "train_rows": int(len(y_opc_tr)),
+            "train_endings": opc.count_endings(opc_tr_ids),
+            "train_phase_rows_all": opc.count_phase_rows(opc_tr_ids),
+            "val_games": int(len(opc_va_ids)),
+            "val_rows": int(len(y_opc_va)),
+            "val_endings": opc.count_endings(opc_va_ids),
+            "val_phase_rows_all": opc.count_phase_rows(opc_va_ids),
+        }
+
+    if p2_xs:
+        extra_evals["val_onpolicy_phase2"] = (np.concatenate(p2_xs, axis=0), np.concatenate(p2_ys, axis=0))
+
+    # A2.3 true-state field (base 20000)
+    a23_va_xs, a23_va_ys = [], []
+    if a23_field_dir is not None:
+        af = ExportedSplit(a23_field_dir, dim=dim, extra_dir=extra_a23_field_dir)
+        af_tr_ids = _game_ids_in_reps(af.games, a23_field_train_reps, "a23_field_train")
+        af_va_ids = _game_ids_in_reps(af.games, a23_field_val_reps, "a23_field_val")
+        x_af_tr, y_af_tr = af.rows_for_games(af_tr_ids, target="winner")
+        x_af_va, y_af_va = af.rows_for_games(af_va_ids, target="winner")
+        if len(y_af_tr) > 0:
+            xs_tr.append(x_af_tr)
+            ys_tr.append(y_af_tr)
+        if len(y_af_va) > 0:
+            extra_evals["val_a23_field"] = (x_af_va, y_af_va)
+            a23_va_xs.append(x_af_va)
+            a23_va_ys.append(y_af_va)
+        info["sources"]["a23_field"] = {
+            "train_games": int(len(af_tr_ids)),
+            "train_rows": int(len(y_af_tr)),
+            "train_endings": af.count_endings(af_tr_ids),
+            "val_games": int(len(af_va_ids)),
+            "val_rows": int(len(y_af_va)),
+            "val_endings": af.count_endings(af_va_ids),
+        }
+
+    # A2.3 true-state capsule (base 21000)
+    if a23_capsule_dir is not None:
+        ac = ExportedSplit(a23_capsule_dir, dim=dim, extra_dir=extra_a23_capsule_dir)
+        ac_tr_ids = _game_ids_in_reps(ac.games, a23_capsule_train_reps, "a23_capsule_train")
+        ac_va_ids = _game_ids_in_reps(ac.games, a23_capsule_val_reps, "a23_capsule_val")
+        x_ac_tr, y_ac_tr = ac.rows_for_games(ac_tr_ids, target="winner")
+        x_ac_va, y_ac_va = ac.rows_for_games(ac_va_ids, target="winner")
+        if len(y_ac_tr) > 0:
+            xs_tr.append(x_ac_tr)
+            ys_tr.append(y_ac_tr)
+        if len(y_ac_va) > 0:
+            extra_evals["val_a23_capsule"] = (x_ac_va, y_ac_va)
+            a23_va_xs.append(x_ac_va)
+            a23_va_ys.append(y_ac_va)
+        info["sources"]["a23_capsule"] = {
+            "train_games": int(len(ac_tr_ids)),
+            "train_rows": int(len(y_ac_tr)),
+            "train_endings": ac.count_endings(ac_tr_ids),
+            "val_games": int(len(ac_va_ids)),
+            "val_rows": int(len(y_ac_va)),
+            "val_endings": ac.count_endings(ac_va_ids),
+        }
+
+    if a23_va_xs:
+        extra_evals["val_a23_combined"] = (np.concatenate(a23_va_xs, axis=0), np.concatenate(a23_va_ys, axis=0))
+
+    if not xs_tr:
+        raise ValueError("mixed training selection produced zero training rows")
+    x_train = np.concatenate(xs_tr, axis=0)
+    y_train = np.concatenate(ys_tr, axis=0)
+    x_val = np.concatenate(xs_va, axis=0)
+    y_val = np.concatenate(ys_va, axis=0)
+    info["n_train_rows"] = int(len(y_train))
+    info["n_val_onpolicy_rows"] = int(len(y_val))
+    return x_train, y_train, x_val, y_val, extra_evals, info
 
 
 def _canonical_active_game_ids(games: list[dict], max_rep: int) -> np.ndarray:
@@ -1121,6 +1574,242 @@ def cmd_smoke() -> None:
             )
             export_model(gpu_m, gpu_means, gpu_stds, p / "mlp_e3_gpu.awgt", encoder="basic_e3", awgt_version=AWGT_VERSION_V2)
             assert (p / "mlp_e3_gpu.awgt").stat().st_size == 28 + 4 * (2 * DIM_E3 + 256 * DIM_E3 + 512 + 1)
+
+        # A2.5b guards: exact rep-range parsing, multi-source training/val selection,
+        # burst_phase == 1 exclusion, burst_phase == 2 evaluation, vsearch_alpha blend,
+        # train/val overlap rejection, base/model_sha guards, and load_awgt round-trip.
+        assert parse_rep_ranges("0..6,8..14") == [(0, 6), (8, 14)]
+        assert parse_rep_ranges("none") == [] and parse_rep_ranges("") == []
+        try:
+            parse_rep_ranges("0..8,6..12")
+            raise AssertionError("expected overlapping rep range rejection")
+        except ValueError as e:
+            assert "overlapping" in str(e)
+
+        op_f = p / "op_field"
+        op_f.mkdir()
+        # 8 seat-balanced games: reps 0,1 (pure train), 6,7 (pure val),
+        # 8,9 (burst train), 14,15 (burst val).
+        op_specs = [
+            (0, "win", "0", False),
+            (1, "win", "1", False),
+            (6, "win", "1", False),
+            (7, "win", "0", False),
+            (8, "win", "0", True),
+            (9, "win", "1", True),
+            (14, "draw", "-", True),
+            (15, "win", "0", True),
+        ]
+        op_rows_per_game = 8  # 4 decisions x 2 perspectives
+        op_n = len(op_specs) * op_rows_per_game
+        op_x = rng.normal(0.0, 1.0, size=(op_n, DIM_E3)).astype(np.float32)
+        op_y = np.full((op_n,), 0.8, dtype=np.float32)  # synthetic V_search
+        op_g = np.repeat(np.arange(len(op_specs), dtype="<u4"), op_rows_per_game)
+        op_p = np.tile(np.array([0, 1], dtype=np.uint8), op_n // 2)
+        op_bp = np.concatenate([
+            np.array([4, 4, 1, 1, 2, 2, 3, 3], dtype=np.uint8) if is_b else np.zeros(8, dtype=np.uint8)
+            for _r, _e, _w, is_b in op_specs
+        ])
+        op_hv = np.where(op_bp == 1, 0, 1).astype(np.uint8)
+        op_x.astype("<f4").tofile(op_f / "X.f32")
+        op_y.astype("<f4").tofile(op_f / "y.f32")
+        op_g.tofile(op_f / "game_idx.u32")
+        op_p.tofile(op_f / "perspective.u8")
+        op_bp.tofile(op_f / "burst_phase.u8")
+        op_hv.tofile(op_f / "has_vsearch.u8")
+        op_lines = ["game_idx\tkey\tset\tpair_or_deck\trep\tseat0\tseat1\tending\twinner\tn_rows"]
+        for gi, (rep, ending, winner, _is_b) in enumerate(op_specs):
+            s0, s1 = (0, 1) if rep % 2 == 0 else (1, 0)
+            op_lines.append(f"{gi}\tfield:0:{rep}\tfield\t0\t{rep}\t{s0}\t{s1}\t{ending}\t{winner}\t8")
+        (op_f / "games.tsv").write_text("\n".join(op_lines) + "\n", encoding="utf-8")
+        sp_sha = "c" * 64
+        (op_f / "meta.json").write_text(
+            json.dumps({
+                "set": "field",
+                "base": 29000,
+                "pimc": "pimc none",
+                "model_sha": sp_sha,
+                "burst": "burst rep>=8/len=25/max=1110",
+                "has_burst_phase": True,
+                "has_vsearch": True,
+                "encoder": "basic_e3",
+                "dim": DIM_E3,
+                "lab_stride": 4,
+                "both_perspectives": True,
+                "games": len(op_specs),
+                "rows": op_n,
+            }),
+            encoding="utf-8",
+        )
+
+        # Native E3 A2.3 field mock (reps 0, 1 active + reps 30, 31 val).
+        a23_f = p / "a23_field_e3"
+        a23_f.mkdir()
+        a23_x = rng.normal(0.0, 1.0, size=(8, DIM_E3)).astype(np.float32)
+        a23_y = np.full((8,), 0.3, dtype=np.float32)
+        a23_g = np.array([0, 0, 1, 1, 2, 2, 3, 3], dtype="<u4")
+        a23_p = np.array([0, 1, 0, 1, 0, 1, 0, 1], dtype=np.uint8)
+        a23_x.astype("<f4").tofile(a23_f / "X.f32")
+        a23_y.astype("<f4").tofile(a23_f / "y.f32")
+        a23_g.tofile(a23_f / "game_idx.u32")
+        a23_p.tofile(a23_f / "perspective.u8")
+        (a23_f / "games.tsv").write_text(
+            "game_idx\tkey\tset\tpair_or_deck\trep\tseat0\tseat1\tending\twinner\tn_rows\n"
+            "0\tfield:0:0\tfield\t0\t0\t0\t1\twin\t0\t2\n"
+            "1\tfield:0:1\tfield\t0\t1\t1\t0\twin\t1\t2\n"
+            "2\tfield:0:30\tfield\t0\t30\t0\t1\twin\t0\t2\n"
+            "3\tfield:0:31\tfield\t0\t31\t1\t0\twin\t1\t2\n",
+            encoding="utf-8",
+        )
+        (a23_f / "meta.json").write_text(
+            json.dumps({
+                "set": "field",
+                "base": 20000,
+                "pimc": "pimc 16/160/10",
+                "encoder": "basic_e3",
+                "dim": DIM_E3,
+                "lab_stride": 4,
+                "both_perspectives": True,
+                "games": 4,
+                "rows": 8,
+            }),
+            encoding="utf-8",
+        )
+
+        # Mixed selection: 28 on-policy train rows (16 pure + 12 burst, excluding 4 phase-1 rows)
+        # + 4 A2.3 train rows (reps 0..2) = 32 train rows; 28 on-policy val rows (excluding 4 phase-1);
+        # 4 phase-2 handover val rows.
+        mx_tr, my_tr, mx_va, my_va, mx_ev, mx_info = select_mixed_train_and_val(
+            onpolicy_field_dir=op_f,
+            onpolicy_capsule_dir=None,
+            onpolicy_field_train_reps=[(0, 2), (8, 10)],
+            onpolicy_field_val_reps=[(6, 8), (14, 16)],
+            onpolicy_capsule_train_reps=[],
+            onpolicy_capsule_val_reps=[],
+            a23_field_dir=a23_f,
+            a23_field_train_reps=[(0, 2)],
+            a23_field_val_reps=[(30, 32)],
+            expected_model_sha=sp_sha,
+        )
+        assert mx_tr.shape == (32, DIM_E3), mx_tr.shape
+        assert mx_va.shape == (28, DIM_E3), mx_va.shape
+        assert mx_ev["val_onpolicy_phase2"][0].shape == (4, DIM_E3)
+        assert mx_ev["val_a23_combined"][0].shape == (4, DIM_E3)
+        assert mx_info["sources"]["onpolicy_field"]["train_phase_rows_all"]["1"] == 4
+        # Pure on-policy (E3_ON100 mode, zero A2.3 training reps) works and still builds A2.3 val!
+        on_tr, on_y_blend, _, _, _, _ = select_mixed_train_and_val(
+            onpolicy_field_dir=op_f,
+            onpolicy_capsule_dir=None,
+            onpolicy_field_train_reps=[(0, 2), (8, 10)],
+            onpolicy_field_val_reps=[(6, 8), (14, 16)],
+            onpolicy_capsule_train_reps=[],
+            onpolicy_capsule_val_reps=[],
+            a23_field_dir=a23_f,
+            a23_field_train_reps=[],
+            a23_field_val_reps=[(30, 32)],
+            expected_model_sha=sp_sha,
+            vsearch_alpha=0.25,
+        )
+        assert on_tr.shape == (28, DIM_E3)
+        # g0 winner=0 -> persp0 y_win=1.0 -> blend 0.75*1.0 + 0.25*0.8 = 0.95; persp1 y_win=0.0 -> 0.20.
+        assert abs(float(on_y_blend[0]) - 0.95) < 1e-5 and abs(float(on_y_blend[1]) - 0.20) < 1e-5
+        # Guard 1: train_reps passed without its directory MUST fail loudly.
+        try:
+            select_mixed_train_and_val(
+                onpolicy_field_dir=op_f,
+                onpolicy_capsule_dir=None,
+                onpolicy_field_train_reps=[(0, 2)],
+                onpolicy_field_val_reps=[(6, 8)],
+                onpolicy_capsule_train_reps=[],
+                onpolicy_capsule_val_reps=[],
+                a23_field_dir=None,
+                a23_field_train_reps=[(0, 2)],
+                expected_model_sha=sp_sha,
+            )
+            raise AssertionError("expected missing a23_field_dir rejection")
+        except ValueError as e:
+            assert "without --a23-field-dir" in str(e), f"unexpected err: {e}"
+        # Guard 2: missing expected_model_sha when verify_meta=True MUST fail loudly.
+        try:
+            select_mixed_train_and_val(
+                onpolicy_field_dir=op_f,
+                onpolicy_capsule_dir=None,
+                onpolicy_field_train_reps=[(0, 2)],
+                onpolicy_field_val_reps=[(6, 8)],
+                onpolicy_capsule_train_reps=[],
+                onpolicy_capsule_val_reps=[],
+                expected_model_sha=None,
+            )
+            raise AssertionError("expected missing expected_model_sha rejection")
+        except ValueError as e:
+            assert "expected_model_sha is required" in str(e), f"unexpected err: {e}"
+        # Guard 3: seat-unbalanced (odd) field rep slice MUST fail loudly.
+        try:
+            select_mixed_train_and_val(
+                onpolicy_field_dir=op_f,
+                onpolicy_capsule_dir=None,
+                onpolicy_field_train_reps=[(0, 1)],
+                onpolicy_field_val_reps=[(6, 8)],
+                onpolicy_capsule_train_reps=[],
+                onpolicy_capsule_val_reps=[],
+                expected_model_sha=sp_sha,
+            )
+            raise AssertionError("expected odd field rep slice rejection")
+        except ValueError as e:
+            assert "seat-unbalanced" in str(e), f"unexpected err: {e}"
+        # Guard 4: exclude_burst_phases without burst_phase.u8 MUST fail loudly.
+        try:
+            ExportedSplit(a23_f, dim=DIM_E3).rows_for_games(
+                np.array([0], dtype=np.uint32), target="winner", exclude_burst_phases=(1,)
+            )
+            raise AssertionError("expected missing burst_phase.u8 rejection")
+        except ValueError as e:
+            assert "missing burst_phase.u8" in str(e), f"unexpected err: {e}"
+        # Guard 5: over-long sidecar file (+1 trailing byte) MUST fail loudly.
+        bad_bp = op_f / "burst_phase.u8"
+        orig_bp = bad_bp.read_bytes()
+        bad_bp.write_bytes(orig_bp + b"\x00")
+        try:
+            ExportedSplit(op_f, dim=DIM_E3)
+            raise AssertionError("expected over-long burst_phase.u8 rejection")
+        except ValueError as e:
+            assert "size " in str(e) and "!= expected" in str(e), f"unexpected err: {e}"
+        finally:
+            bad_bp.write_bytes(orig_bp)
+        # Overlap between train and val reps MUST fail loudly.
+        try:
+            select_mixed_train_and_val(
+                onpolicy_field_dir=op_f,
+                onpolicy_capsule_dir=None,
+                onpolicy_field_train_reps=[(0, 2), (6, 8)],
+                onpolicy_field_val_reps=[(6, 8)],
+                onpolicy_capsule_train_reps=[],
+                onpolicy_capsule_val_reps=[],
+                expected_model_sha=sp_sha,
+            )
+            raise AssertionError("expected train/val rep overlap rejection")
+        except ValueError as e:
+            assert "overlap" in str(e)
+        # Wrong expected_model_sha MUST fail loudly.
+        try:
+            select_mixed_train_and_val(
+                onpolicy_field_dir=op_f,
+                onpolicy_capsule_dir=None,
+                onpolicy_field_train_reps=[(0, 2)],
+                onpolicy_field_val_reps=[(6, 8)],
+                onpolicy_capsule_train_reps=[],
+                onpolicy_capsule_val_reps=[],
+                expected_model_sha="d" * 64,
+            )
+            raise AssertionError("expected model_sha mismatch rejection")
+        except ValueError as e:
+            assert "model_sha" in str(e)
+        # load_awgt round-trip parity check on BasicE3 MLP.
+        ld_m, ld_means, ld_stds, ld_enc = load_awgt(p / "mlp_e3.awgt")
+        assert ld_enc == "basic_e3"
+        m_orig = eval_metrics(e3_m, e3_va[:64], y_va[:64], e3_means, e3_stds)
+        m_load = eval_metrics(ld_m, e3_va[:64], y_va[:64], ld_means, ld_stds)
+        assert abs(m_orig["ce"] - m_load["ce"]) < 1e-6, (m_orig, m_load)
     out_smoke = {"smoke": "OK", "linear": lin_met, "mlp": mlp_met, "e3_drop02": e3_met}
     if e3_cuda_met is not None:
         out_smoke["e3_drop02_cuda"] = e3_cuda_met
@@ -1201,6 +1890,195 @@ def cmd_train(args: argparse.Namespace) -> None:
         out["heldout_combined"] = _combine_metrics(ef_m, ec_m)
         out["heldout_combined_y16"] = _combine_metrics(ef_y16, ec_y16)
         out["heldout_combined_winner"] = _combine_metrics(ef_win, ec_win)
+    print(json.dumps(out, indent=2))
+
+
+def cmd_train_mix(args: argparse.Namespace) -> None:
+    x_tr, y_tr, x_va, y_va, extra_evals, split_info = select_mixed_train_and_val(
+        onpolicy_field_dir=args.onpolicy_field_dir,
+        onpolicy_capsule_dir=args.onpolicy_capsule_dir,
+        onpolicy_field_train_reps=parse_rep_ranges(args.onpolicy_field_train_reps),
+        onpolicy_field_val_reps=parse_rep_ranges(args.onpolicy_field_val_reps),
+        onpolicy_capsule_train_reps=parse_rep_ranges(args.onpolicy_capsule_train_reps),
+        onpolicy_capsule_val_reps=parse_rep_ranges(args.onpolicy_capsule_val_reps),
+        a23_field_dir=args.a23_field_dir,
+        a23_capsule_dir=args.a23_capsule_dir,
+        extra_a23_field_dir=args.extra_a23_field_dir,
+        extra_a23_capsule_dir=args.extra_a23_capsule_dir,
+        a23_field_train_reps=parse_rep_ranges(args.a23_field_train_reps),
+        a23_field_val_reps=parse_rep_ranges(args.a23_field_val_reps),
+        a23_capsule_train_reps=parse_rep_ranges(args.a23_capsule_train_reps),
+        a23_capsule_val_reps=parse_rep_ranges(args.a23_capsule_val_reps),
+        encoder=args.encoder,
+        expected_model_sha=args.expected_model_sha,
+        vsearch_alpha=args.vsearch_alpha,
+    )
+    model, means, stds, metrics = train_model(
+        x_tr,
+        y_tr,
+        x_va,
+        y_va,
+        model_kind=args.model,
+        hidden=args.hidden,
+        seed=args.seed,
+        batch_size=args.batch_size,
+        lr=args.lr,
+        weight_decay=args.weight_decay,
+        dropout=args.dropout,
+        patience=args.patience,
+        min_delta=args.min_delta,
+        max_epochs=args.max_epochs,
+        min_steps=args.min_steps,
+        device_str=args.device,
+    )
+    export_model(model, means, stds, args.out, encoder=args.encoder, awgt_version=AWGT_VERSION_V2)
+    out = {**split_info, **metrics, "out": str(args.out)}
+    out["val_onpolicy_combined"] = eval_metrics(model, x_va, y_va, means, stds)
+    for key, (xe, ye) in extra_evals.items():
+        out[key] = eval_metrics(model, xe, ye, means, stds)
+
+    dim = ENCODER_DIMS[args.encoder]
+    sf_win = sc_win = None
+    if args.sampled_field_dir is not None:
+        validate_export_meta(
+            args.sampled_field_dir, expected_set="field", expected_base=25000, expected_encoder=args.encoder
+        )
+        sf = ExportedSplit(args.sampled_field_dir, dim=dim)
+        sf_win = eval_metrics(model, sf.all_features(), sf.all_targets("winner"), means, stds)
+        out["val_sampled_25k_field"] = sf_win
+    if args.sampled_capsule_dir is not None:
+        validate_export_meta(
+            args.sampled_capsule_dir, expected_set="capsule", expected_base=26000, expected_encoder=args.encoder
+        )
+        sc = ExportedSplit(args.sampled_capsule_dir, dim=dim)
+        sc_win = eval_metrics(model, sc.all_features(), sc.all_targets("winner"), means, stds)
+        out["val_sampled_26k_capsule"] = sc_win
+    if sf_win is not None and sc_win is not None:
+        out["val_sampled_25k26k_combined"] = _combine_metrics(sf_win, sc_win)
+
+    ef_win = ec_win = None
+    if args.eval_field_dir is not None:
+        validate_export_meta(
+            args.eval_field_dir, expected_set="field", expected_base=22000, expected_encoder=args.encoder
+        )
+        ef = ExportedSplit(args.eval_field_dir, dim=dim)
+        x_ef = ef.all_features()
+        ef_win = eval_metrics(model, x_ef, ef.all_targets("winner"), means, stds)
+        out["heldout_field_winner"] = ef_win
+    if args.eval_capsule_dir is not None:
+        validate_export_meta(
+            args.eval_capsule_dir, expected_set="capsule", expected_base=23000, expected_encoder=args.encoder
+        )
+        ec = ExportedSplit(args.eval_capsule_dir, dim=dim)
+        x_ec = ec.all_features()
+        ec_win = eval_metrics(model, x_ec, ec.all_targets("winner"), means, stds)
+        out["heldout_capsule_winner"] = ec_win
+    if ef_win is not None and ec_win is not None:
+        out["heldout_combined_winner"] = _combine_metrics(ef_win, ec_win)
+    print(json.dumps(out, indent=2))
+
+
+def cmd_eval_model(args: argparse.Namespace) -> None:
+    model, means, stds, encoder = load_awgt(args.model_path)
+    # Reuse ExportedSplit directly so eval-model works with zero training rows.
+    dim = ENCODER_DIMS[encoder]
+    out: dict = {"model_path": str(args.model_path), "encoder": encoder}
+    va_xs, va_ys, p2_xs, p2_ys = [], [], [], []
+    op_f_sha = op_c_sha = None
+    if args.onpolicy_field_dir is not None:
+        op_f_meta = validate_export_meta(
+            args.onpolicy_field_dir,
+            expected_set="field",
+            expected_base=29000,
+            expected_pimc="pimc none",
+            expected_encoder=encoder,
+            expected_model_sha=args.expected_model_sha,
+            require_burst_phase=True,
+        )
+        op_f_sha = op_f_meta.get("model_sha")
+        opf = ExportedSplit(args.onpolicy_field_dir, dim=dim)
+        ids = _game_ids_in_reps(opf.games, parse_rep_ranges(args.onpolicy_field_val_reps), "onpolicy_field_val")
+        xf, yf = opf.rows_for_games(ids, target="winner", exclude_burst_phases=(1,))
+        out["val_onpolicy_field"] = eval_metrics(model, xf, yf, means, stds)
+        va_xs.append(xf)
+        va_ys.append(yf)
+        xp2, yp2 = opf.rows_for_games(ids, target="winner", only_burst_phases=(2,))
+        if len(yp2) > 0:
+            out["val_onpolicy_field_phase2"] = eval_metrics(model, xp2, yp2, means, stds)
+            p2_xs.append(xp2)
+            p2_ys.append(yp2)
+    if args.onpolicy_capsule_dir is not None:
+        op_c_meta = validate_export_meta(
+            args.onpolicy_capsule_dir,
+            expected_set="capsule",
+            expected_base=30000,
+            expected_pimc="pimc none",
+            expected_encoder=encoder,
+            expected_model_sha=args.expected_model_sha,
+            require_burst_phase=True,
+        )
+        op_c_sha = op_c_meta.get("model_sha")
+        if op_f_sha is not None and op_f_sha != op_c_sha:
+            raise ValueError(f"onpolicy field model_sha {op_f_sha!r} != capsule model_sha {op_c_sha!r}")
+        opc = ExportedSplit(args.onpolicy_capsule_dir, dim=dim)
+        ids = _game_ids_in_reps(opc.games, parse_rep_ranges(args.onpolicy_capsule_val_reps), "onpolicy_capsule_val")
+        xc, yc = opc.rows_for_games(ids, target="winner", exclude_burst_phases=(1,))
+        out["val_onpolicy_capsule"] = eval_metrics(model, xc, yc, means, stds)
+        va_xs.append(xc)
+        va_ys.append(yc)
+        xp2, yp2 = opc.rows_for_games(ids, target="winner", only_burst_phases=(2,))
+        if len(yp2) > 0:
+            out["val_onpolicy_capsule_phase2"] = eval_metrics(model, xp2, yp2, means, stds)
+            p2_xs.append(xp2)
+            p2_ys.append(yp2)
+    if va_xs:
+        out["val_onpolicy_combined"] = eval_metrics(
+            model, np.concatenate(va_xs, axis=0), np.concatenate(va_ys, axis=0), means, stds
+        )
+    if p2_xs:
+        out["val_onpolicy_phase2"] = eval_metrics(
+            model, np.concatenate(p2_xs, axis=0), np.concatenate(p2_ys, axis=0), means, stds
+        )
+    sf_win = sc_win = None
+    if args.sampled_field_dir is not None:
+        validate_export_meta(args.sampled_field_dir, expected_set="field", expected_base=25000, expected_encoder=encoder)
+        sf = ExportedSplit(args.sampled_field_dir, dim=dim)
+        sf_win = eval_metrics(model, sf.all_features(), sf.all_targets("winner"), means, stds)
+        out["val_sampled_25k_field"] = sf_win
+    if args.sampled_capsule_dir is not None:
+        validate_export_meta(args.sampled_capsule_dir, expected_set="capsule", expected_base=26000, expected_encoder=encoder)
+        sc = ExportedSplit(args.sampled_capsule_dir, dim=dim)
+        sc_win = eval_metrics(model, sc.all_features(), sc.all_targets("winner"), means, stds)
+        out["val_sampled_26k_capsule"] = sc_win
+    if sf_win is not None and sc_win is not None:
+        out["val_sampled_25k26k_combined"] = _combine_metrics(sf_win, sc_win)
+    a23_xs, a23_ys = [], []
+    if args.a23_field_dir is not None:
+        base_enc = "computed_pt" if args.extra_a23_field_dir is not None else encoder
+        fm = validate_export_meta(args.a23_field_dir, expected_set="field", expected_base=20000, expected_encoder=base_enc)
+        if args.extra_a23_field_dir is not None:
+            validate_extra_sidecar_meta(fm, args.extra_a23_field_dir)
+        af = ExportedSplit(args.a23_field_dir, dim=dim, extra_dir=args.extra_a23_field_dir)
+        ids = _game_ids_in_reps(af.games, parse_rep_ranges(args.a23_field_val_reps), "a23_field_val")
+        xaf, yaf = af.rows_for_games(ids, target="winner")
+        out["val_a23_field"] = eval_metrics(model, xaf, yaf, means, stds)
+        a23_xs.append(xaf)
+        a23_ys.append(yaf)
+    if args.a23_capsule_dir is not None:
+        base_enc = "computed_pt" if args.extra_a23_capsule_dir is not None else encoder
+        cm = validate_export_meta(args.a23_capsule_dir, expected_set="capsule", expected_base=21000, expected_encoder=base_enc)
+        if args.extra_a23_capsule_dir is not None:
+            validate_extra_sidecar_meta(cm, args.extra_a23_capsule_dir)
+        ac = ExportedSplit(args.a23_capsule_dir, dim=dim, extra_dir=args.extra_a23_capsule_dir)
+        ids = _game_ids_in_reps(ac.games, parse_rep_ranges(args.a23_capsule_val_reps), "a23_capsule_val")
+        xac, yac = ac.rows_for_games(ids, target="winner")
+        out["val_a23_capsule"] = eval_metrics(model, xac, yac, means, stds)
+        a23_xs.append(xac)
+        a23_ys.append(yac)
+    if a23_xs:
+        out["val_a23_combined"] = eval_metrics(
+            model, np.concatenate(a23_xs, axis=0), np.concatenate(a23_ys, axis=0), means, stds
+        )
     print(json.dumps(out, indent=2))
 
 
@@ -1665,6 +2543,58 @@ def main() -> None:
     tr.add_argument("--device", default="cpu")
     tr.add_argument("--out", type=Path, required=True)
 
+    tm = sub.add_parser("train-mix")
+    tm.add_argument("--onpolicy-field-dir", type=Path, required=True)
+    tm.add_argument("--onpolicy-capsule-dir", type=Path, default=None)
+    tm.add_argument("--onpolicy-field-train-reps", type=str, required=True)
+    tm.add_argument("--onpolicy-field-val-reps", type=str, default="6..8,14..16")
+    tm.add_argument("--onpolicy-capsule-train-reps", type=str, default="none")
+    tm.add_argument("--onpolicy-capsule-val-reps", type=str, default="200..250,450..500")
+    tm.add_argument("--a23-field-dir", type=Path, default=None)
+    tm.add_argument("--a23-capsule-dir", type=Path, default=None)
+    tm.add_argument("--extra-a23-field-dir", type=Path, default=None)
+    tm.add_argument("--extra-a23-capsule-dir", type=Path, default=None)
+    tm.add_argument("--a23-field-train-reps", type=str, default="none")
+    tm.add_argument("--a23-field-val-reps", type=str, default="30..32")
+    tm.add_argument("--a23-capsule-train-reps", type=str, default="none")
+    tm.add_argument("--a23-capsule-val-reps", type=str, default="938..1000")
+    tm.add_argument("--sampled-field-dir", type=Path, default=None)
+    tm.add_argument("--sampled-capsule-dir", type=Path, default=None)
+    tm.add_argument("--eval-field-dir", type=Path, default=None)
+    tm.add_argument("--eval-capsule-dir", type=Path, default=None)
+    tm.add_argument("--expected-model-sha", type=str, required=True)
+    tm.add_argument("--vsearch-alpha", type=float, default=0.0)
+    tm.add_argument("--model", choices=["linear", "mlp"], default="mlp")
+    tm.add_argument("--encoder", choices=["printed_pt", "computed_pt", "basic_e3"], default="basic_e3")
+    tm.add_argument("--hidden", type=int, default=256)
+    tm.add_argument("--dropout", type=float, default=0.2)
+    tm.add_argument("--seed", type=int, default=0)
+    tm.add_argument("--batch-size", type=int, default=1024)
+    tm.add_argument("--lr", type=float, default=1e-3)
+    tm.add_argument("--weight-decay", type=float, default=1e-4)
+    tm.add_argument("--patience", type=int, default=5)
+    tm.add_argument("--min-delta", type=float, default=1e-4)
+    tm.add_argument("--max-epochs", type=int, default=50)
+    tm.add_argument("--min-steps", type=int, default=500)
+    tm.add_argument("--device", default="cpu")
+    tm.add_argument("--out", type=Path, required=True)
+
+    em = sub.add_parser("eval-model")
+    em.add_argument("--model-path", type=Path, required=True)
+    em.add_argument("--onpolicy-field-dir", type=Path, default=None)
+    em.add_argument("--onpolicy-capsule-dir", type=Path, default=None)
+    em.add_argument("--onpolicy-field-val-reps", type=str, default="6..8,14..16")
+    em.add_argument("--onpolicy-capsule-val-reps", type=str, default="200..250,450..500")
+    em.add_argument("--a23-field-dir", type=Path, default=None)
+    em.add_argument("--a23-capsule-dir", type=Path, default=None)
+    em.add_argument("--extra-a23-field-dir", type=Path, default=None)
+    em.add_argument("--extra-a23-capsule-dir", type=Path, default=None)
+    em.add_argument("--a23-field-val-reps", type=str, default="30..32")
+    em.add_argument("--a23-capsule-val-reps", type=str, default="938..1000")
+    em.add_argument("--sampled-field-dir", type=Path, default=None)
+    em.add_argument("--sampled-capsule-dir", type=Path, default=None)
+    em.add_argument("--expected-model-sha", type=str, default=None)
+
     args = ap.parse_args()
     if args.cmd == "smoke":
         cmd_smoke()
@@ -1708,6 +2638,10 @@ def main() -> None:
             ),
             indent=2,
         ))
+    elif args.cmd == "train-mix":
+        cmd_train_mix(args)
+    elif args.cmd == "eval-model":
+        cmd_eval_model(args)
     else:
         cmd_train(args)
 

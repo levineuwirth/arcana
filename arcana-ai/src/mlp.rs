@@ -972,7 +972,7 @@ mod tests {
         let base_seed: u64 = std::env::var("PILOT_SEED")
             .ok().and_then(|s| s.parse().ok()).unwrap_or(9999);
         assert!(
-            ![1000u64, 2000, 3000, 4000, 20000, 21000, 22000, 23000, 24000, 25000, 26000, 27000, 28000].contains(&base_seed),
+            ![1000u64, 2000, 3000, 4000, 20000, 21000, 22000, 23000, 24000, 25000, 26000, 27000, 28000, 29000, 30000, 31000].contains(&base_seed),
             "PILOT_SEED {base_seed} collides with a registered A2 seed"
         );
         let hidden: usize = std::env::var("PILOT_HIDDEN")

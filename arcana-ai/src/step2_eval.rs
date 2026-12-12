@@ -150,7 +150,7 @@ fn parse_set_games(
     for path in &input.tsv_paths {
         let file = File::open(path).map_err(|e| format!("open {}: {e}", path.display()))?;
         let mut saw_cfg = false;
-        let mut file_wave: Option<(String, String, usize, u64)> = None;
+        let mut file_wave: Option<crate::corpus_export::WaveKey> = None;
         let mut file_games = 0u64;
         let mut pending_meta: HashMap<String, ([usize; 2], u64)> = HashMap::new();
         let mut pending_labs: HashMap<String, Vec<LabRow>> = HashMap::new();
@@ -1446,7 +1446,7 @@ mod tests {
         let model_path = std::env::var("A23_MODEL").expect("set A23_MODEL");
         let base_seed = parse_env_u64("S2_SHIFT_SEED", 9998);
         assert!(
-            ![1000u64, 2000, 3000, 4000, 20000, 21000, 22000, 23000, 24000, 25000, 26000, 27000, 28000].contains(&base_seed),
+            ![1000u64, 2000, 3000, 4000, 20000, 21000, 22000, 23000, 24000, 25000, 26000, 27000, 28000, 29000, 30000, 31000].contains(&base_seed),
             "S2_SHIFT_SEED collides with registered seed"
         );
         let pimc_seed = parse_env_u64("S2_PIMC_SEED", 20261211);
