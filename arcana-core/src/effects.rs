@@ -907,7 +907,7 @@ pub enum Effect {
     LoseAllAbilities { target: ObjectId, duration: Duration },
     /// Layer 4 — "Target becomes a/an [types] in addition to its other
     /// types" (additive type overlay; "becomes an artifact", "is also a
-    /// creature"). Pair with [`Self::SetPt`] for "becomes a 0/0
+    /// creature"). Pair with [`Self::SetBasePT`] for "becomes a 0/0
     /// creature in addition".
     AddType { target: ObjectId, types: crate::types::TypeLine, duration: Duration },
     /// Layer 5 — "Target becomes [colors]" (replaces the color set;

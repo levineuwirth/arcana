@@ -215,49 +215,82 @@ pub fn check_batch(sources: &[String]) -> BatchReport {
 
     let stdout = String::from_utf8_lossy(&output.stdout).into_owned();
     let stderr = String::from_utf8_lossy(&output.stderr).into_owned();
-    let errors: Vec<CompileError> = parse_diagnostics(&stdout)
+    let per_slot = classify_batch_output(
+        output.status.success(),
+        output.status.code(),
+        &stdout,
+        &stderr,
+        sources.len(),
+    );
+
+    BatchReport { per_slot, duration: start.elapsed() }
+}
+
+/// Partition `cargo check --message-format=json` output for a batch chunk of
+/// `n_slots` active scratch slots (`candidate_0.rs..candidate_{n-1}.rs`).
+///
+/// Mirrors [`check`]:
+/// - Exit 0 -> every active slot is [`VerifyResult::Passed`].
+/// - Non-zero exit with zero parseable `error`-level diagnostics -> every
+///   active slot gets [`VerifyResult::InfrastructureError`] (never silently
+///   reported as `Passed`).
+/// - Any `error`-level diagnostic outside the active batch slots -> every
+///   active slot gets [`VerifyResult::FailedElsewhere`].
+/// - Otherwise, each slot gets [`VerifyResult::FailedInCandidate`] with its
+///   own errors, or [`VerifyResult::Passed`] if it had none.
+fn classify_batch_output(
+    status_success: bool,
+    exit_code: Option<i32>,
+    stdout: &str,
+    stderr: &str,
+    n_slots: usize,
+) -> Vec<VerifyResult> {
+    if status_success {
+        return vec![VerifyResult::Passed; n_slots];
+    }
+
+    let errors: Vec<CompileError> = parse_diagnostics(stdout)
         .into_iter()
         .filter(|d| d.level == "error")
         .collect();
 
-    // Bucket errors by slot. An error whose file isn't any
-    // `candidate*` slot means arcana-cards itself is broken —
-    // batch-wide FailedElsewhere (per-slot signal is meaningless).
-    let elsewhere: Vec<CompileError> = errors
-        .iter()
-        .filter(|e| !e.file.contains("generated/_scratch/candidate"))
-        .cloned()
-        .collect();
-    if !elsewhere.is_empty() && output.status.code() != Some(0) {
-        return BatchReport {
-            per_slot: vec![
-                VerifyResult::FailedElsewhere(elsewhere);
-                sources.len()
-            ],
-            duration: start.elapsed(),
-        };
+    if errors.is_empty() {
+        let msg = format!(
+            "cargo check exited {exit_code:?} but produced no parseable \
+             errors; first 2000 chars of stderr: {}",
+            truncate(stderr, 2000),
+        );
+        return vec![VerifyResult::InfrastructureError(msg); n_slots];
     }
 
-    let per_slot = (0..sources.len())
-        .map(|i| {
-            let suffix = format!("generated/_scratch/candidate_{i}.rs");
-            let mine: Vec<CompileError> = errors
-                .iter()
-                .filter(|e| e.file.ends_with(&suffix))
-                .cloned()
-                .collect();
+    let suffixes: Vec<String> = (0..n_slots)
+        .map(|i| format!("generated/_scratch/candidate_{i}.rs"))
+        .collect();
+
+    let mut per_slot_errors: Vec<Vec<CompileError>> = vec![Vec::new(); n_slots];
+    let mut elsewhere: Vec<CompileError> = Vec::new();
+    for err in errors {
+        if let Some(idx) = suffixes.iter().position(|s| err.file.ends_with(s)) {
+            per_slot_errors[idx].push(err);
+        } else {
+            elsewhere.push(err);
+        }
+    }
+
+    if !elsewhere.is_empty() {
+        return vec![VerifyResult::FailedElsewhere(elsewhere); n_slots];
+    }
+
+    per_slot_errors
+        .into_iter()
+        .map(|mine| {
             if mine.is_empty() {
                 VerifyResult::Passed
             } else {
                 VerifyResult::FailedInCandidate(mine)
             }
         })
-        .collect();
-
-    // `stderr` retained only for debugging a parser disagreement;
-    // not surfaced per-slot.
-    let _ = stderr;
-    BatchReport { per_slot, duration: start.elapsed() }
+        .collect()
 }
 
 /// Run layer-1 verification on `candidate_source`. See module docs
@@ -743,5 +776,101 @@ mod tests {
         assert!(t.len() > 100, "truncate appends a suffix indicator");
         assert!(t.starts_with(&"x".repeat(100)));
         assert!(t.contains("truncated"));
+    }
+
+    fn json_error_line(file: &str, code: &str, msg: &str) -> String {
+        serde_json::json!({
+            "reason": "compiler-message",
+            "message": {
+                "message": msg,
+                "level": "error",
+                "code": { "code": code },
+                "spans": [{
+                    "file_name": file,
+                    "line_start": 10,
+                    "column_start": 5,
+                    "is_primary": true
+                }]
+            }
+        })
+        .to_string()
+    }
+
+    #[test]
+    fn batch_nonzero_exit_without_diagnostics_returns_infrastructure_error() {
+        // Regression test for A1.5ao: a non-zero cargo exit with zero
+        // parsed JSON error diagnostics (e.g. lock/manifest/linker failure
+        // or rustc ICE) must NOT mark slots Passed.
+        let results = classify_batch_output(
+            false,
+            Some(101),
+            "",
+            "error: failed to parse manifest at Cargo.toml",
+            3,
+        );
+        assert_eq!(results.len(), 3);
+        for r in results {
+            match r {
+                VerifyResult::InfrastructureError(msg) => {
+                    assert!(msg.contains("Some(101)"), "got: {msg}");
+                    assert!(msg.contains("failed to parse manifest"), "got: {msg}");
+                }
+                other => panic!("expected InfrastructureError, got {other:?}"),
+            }
+        }
+    }
+
+    #[test]
+    fn batch_attributes_errors_to_matching_slots() {
+        let stdout = format!(
+            "{}\n{}",
+            json_error_line("arcana-cards/src/generated/_scratch/candidate_1.rs", "E0433", "undeclared"),
+            json_error_line("arcana-cards/src/generated/_scratch/candidate_1.rs", "E0308", "mismatch"),
+        );
+        let results = classify_batch_output(false, Some(101), &stdout, "", 3);
+        assert_eq!(results.len(), 3);
+        assert!(matches!(results[0], VerifyResult::Passed));
+        match &results[1] {
+            VerifyResult::FailedInCandidate(errs) => {
+                assert_eq!(errs.len(), 2);
+                assert_eq!(errs[0].code.as_deref(), Some("E0433"));
+                assert_eq!(errs[1].code.as_deref(), Some("E0308"));
+            }
+            other => panic!("expected FailedInCandidate for slot 1, got {other:?}"),
+        }
+        assert!(matches!(results[2], VerifyResult::Passed));
+    }
+
+    #[test]
+    fn batch_elsewhere_error_fails_whole_chunk() {
+        let stdout = json_error_line("arcana-cards/src/lib.rs", "E0425", "not found");
+        let results = classify_batch_output(false, Some(101), &stdout, "", 2);
+        assert_eq!(results.len(), 2);
+        for r in results {
+            assert!(matches!(r, VerifyResult::FailedElsewhere(_)), "got {r:?}");
+        }
+    }
+
+    #[test]
+    fn batch_inactive_slot_error_counts_as_elsewhere() {
+        // An error in an inactive scratch slot (e.g. candidate_5.rs when
+        // only 2 slots were checked) must not silently pass the active slots.
+        let stdout = json_error_line(
+            "arcana-cards/src/generated/_scratch/candidate_5.rs",
+            "E0425",
+            "stale slot poison",
+        );
+        let results = classify_batch_output(false, Some(101), &stdout, "", 2);
+        assert_eq!(results.len(), 2);
+        for r in results {
+            assert!(matches!(r, VerifyResult::FailedElsewhere(_)), "got {r:?}");
+        }
+    }
+
+    #[test]
+    fn batch_success_passes_all_slots() {
+        let results = classify_batch_output(true, Some(0), "", "", 4);
+        assert_eq!(results.len(), 4);
+        assert!(results.iter().all(|r| matches!(r, VerifyResult::Passed)));
     }
 }

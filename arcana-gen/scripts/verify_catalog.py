@@ -30,10 +30,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
+from collections.abc import Mapping
 from pathlib import Path
 
 # Reuse the exact set→module-ident rule cards were landed with.
@@ -41,17 +43,53 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from land_cards import mod_ident  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
-VERIFY_DIR_BIN = REPO / "target" / "debug" / "verify_dir"
 
 
-def build_verify_dir() -> None:
-    if VERIFY_DIR_BIN.exists():
-        return
-    print("verify_catalog: building verify_dir …")
+def _cargo_metadata_target_dir(repo: Path) -> Path | None:
+    """Ask Cargo for `target_directory` (honors build.target-dir in config)."""
+    try:
+        proc = subprocess.run(
+            ["cargo", "metadata", "--no-deps", "--format-version", "1"],
+            cwd=repo,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        data = json.loads(proc.stdout)
+        td = data.get("target_directory")
+        return Path(td) if td else None
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+
+
+def resolve_verify_dir_bin(
+    repo: Path = REPO,
+    env: Mapping[str, str] | None = None,
+    *,
+    use_cargo_metadata: bool | None = None,
+) -> Path:
+    """Resolve the `verify_dir` debug binary respecting CARGO_TARGET_DIR and Cargo config."""
+    src = os.environ if env is None else env
+    raw = src.get("CARGO_TARGET_DIR", "").strip()
+    if raw:
+        target_dir = Path(raw)
+        if not target_dir.is_absolute():
+            target_dir = repo / target_dir
+    else:
+        query_meta = (env is None) if use_cargo_metadata is None else use_cargo_metadata
+        meta_dir = _cargo_metadata_target_dir(repo) if query_meta else None
+        target_dir = meta_dir if meta_dir is not None else (repo / "target")
+    return target_dir / "debug" / "verify_dir"
+
+
+def build_verify_dir(bin_path: Path | None = None) -> Path:
+    resolved = resolve_verify_dir_bin() if bin_path is None else bin_path
+    print("verify_catalog: ensuring verify_dir is up to date …")
     subprocess.run(
         ["cargo", "build", "-q", "-p", "arcana-gen", "--bin", "verify_dir"],
         cwd=REPO, check=True,
     )
+    return resolved
 
 
 def main() -> int:
@@ -67,7 +105,12 @@ def main() -> int:
                     help="copy the per-card JSONL report here")
     ap.add_argument("--no-batch", action="store_true",
                     help="serial verify (default: batched)")
+    ap.add_argument("--self-test", action="store_true",
+                    help="run internal path-resolution self-tests and exit")
     args = ap.parse_args()
+
+    if args.self_test:
+        return _self_test()
 
     if not args.manifest.exists():
         print(f"manifest not found: {args.manifest}\n"
@@ -82,7 +125,7 @@ def main() -> int:
     rows = [json.loads(l) for l in args.manifest.read_text().splitlines() if l.strip()]
     supported = [r for r in rows if r.get("supported")]
 
-    build_verify_dir()
+    verify_bin = build_verify_dir()
 
     staged = 0
     not_landed = 0
@@ -105,7 +148,7 @@ def main() -> int:
             print("no landed catalog cards mapped to manifest rows")
             return 2
 
-        cmd = [str(VERIFY_DIR_BIN), "--dir", str(stage)]
+        cmd = [str(verify_bin), "--dir", str(stage)]
         if not args.no_batch:
             cmd.append("--batch")
         print(f"verify_catalog: attesting {staged} landed card(s) "
@@ -146,6 +189,31 @@ def main() -> int:
 
     print("\n  catalog clean — every landed, manifest-mapped card passes "
           "strict 3-layer verify.")
+    return 0
+
+
+def _self_test() -> int:
+    fake_repo = Path("/tmp/arcana-test-repo")
+    # Unset -> falls back to <repo>/target/debug/verify_dir
+    assert resolve_verify_dir_bin(fake_repo, {}) == (
+        fake_repo / "target" / "debug" / "verify_dir"
+    )
+    # Empty / whitespace -> same fallback as Cargo
+    assert resolve_verify_dir_bin(fake_repo, {"CARGO_TARGET_DIR": "  "}) == (
+        fake_repo / "target" / "debug" / "verify_dir"
+    )
+    # Absolute CARGO_TARGET_DIR -> honored verbatim
+    assert resolve_verify_dir_bin(
+        fake_repo, {"CARGO_TARGET_DIR": "/var/build/cargo-target"}
+    ) == Path("/var/build/cargo-target/debug/verify_dir")
+    # Relative CARGO_TARGET_DIR -> resolved relative to repo root
+    assert resolve_verify_dir_bin(
+        fake_repo, {"CARGO_TARGET_DIR": "alt-target"}
+    ) == (fake_repo / "alt-target" / "debug" / "verify_dir")
+    # Cargo metadata lookup on the live workspace resolves debug/verify_dir
+    live = resolve_verify_dir_bin(REPO, env={}, use_cargo_metadata=True)
+    assert live.parts[-2:] == ("debug", "verify_dir"), f"unexpected live path: {live}"
+    print("verify_catalog.py self-test OK")
     return 0
 
 
