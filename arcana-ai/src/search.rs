@@ -412,6 +412,11 @@ impl ValueMcPolicy {
     pub fn is_sampled(&self) -> bool {
         self.sampled.is_some()
     }
+    /// Drop any multi-action play queued from a prior decision (used at
+    /// A2.5b burst boundaries so a pre-burst plan cannot fire post-burst).
+    pub fn clear_plan(&mut self) {
+        self.plan = KeptPlan::default();
+    }
     /// The pool its candidates are selected from: [`top_candidates`].
     fn pool(&self, state: &GameState, registry: &CardRegistry, decider: PlayerId,
             legal: &[Action]) -> Vec<Candidate> {
@@ -539,21 +544,46 @@ impl ValueMcPolicy {
         scored.sort_by(|a, b| b.value.partial_cmp(&a.value).unwrap_or(std::cmp::Ordering::Equal));
         scored
     }
-}
-impl StatePolicy for ValueMcPolicy {
-    fn choose(&mut self, state: &GameState, registry: &CardRegistry,
-              decider: PlayerId, legal: &[Action]) -> Action {
-        if let Some(a) = self.plan.next(state, decider, legal) { return a; }
-        if legal.len() <= 1 { return legal[0].clone(); }
+    /// Like [`StatePolicy::choose`], also returning the chosen candidate's
+    /// mean rollout value `V_search` in `[-1, 1]` when a search actually ran
+    /// (`Some(v)`), or `None` when no search ran (executing a kept play,
+    /// `legal.len() <= 1`, or `pool.len() <= 1`).
+    ///
+    /// [`StatePolicy::choose`] delegates directly to this method so action
+    /// selection and RNG consumption are bit-identical.
+    pub fn choose_with_score(
+        &mut self,
+        state: &GameState,
+        registry: &CardRegistry,
+        decider: PlayerId,
+        legal: &[Action],
+    ) -> (Action, Option<f32>) {
+        if let Some(a) = self.plan.next(state, decider, legal) {
+            return (a, None);
+        }
+        if legal.len() <= 1 {
+            return (legal[0].clone(), None);
+        }
         let pool = self.pool(state, registry, decider, legal);
-        if pool.len() <= 1 { return take(&mut self.plan, &pool[0], state, decider); }
+        if pool.len() <= 1 {
+            return (take(&mut self.plan, &pool[0], state, decider), None);
+        }
         let scored = self.score_pool(state, registry, decider, legal, pool);
         let mut best = 0usize;
         let mut best_avg = f32::NEG_INFINITY;
         for (k, (_, avg)) in scored.iter().enumerate() {
-            if *avg > best_avg { best_avg = *avg; best = k; }
+            if *avg > best_avg {
+                best_avg = *avg;
+                best = k;
+            }
         }
-        take(&mut self.plan, &scored[best].0, state, decider)
+        (take(&mut self.plan, &scored[best].0, state, decider), Some(best_avg))
+    }
+}
+impl StatePolicy for ValueMcPolicy {
+    fn choose(&mut self, state: &GameState, registry: &CardRegistry,
+              decider: PlayerId, legal: &[Action]) -> Action {
+        self.choose_with_score(state, registry, decider, legal).0
     }
 }
 
@@ -3136,5 +3166,65 @@ mod tests {
         assert!(lens.contains(&2) && lens.contains(&6),
             "both an unkicked (one tap) and a kicked (five taps) play: {lens:?}");
         assert_eq!(exact::counts().planner_walks, 1, "one walk for the group");
+    }
+
+    /// A2.5b guard: `ValueMcPolicy::choose_with_score` returns finite scores in
+    /// `[-1, 1]` whenever search runs, agrees with `choose` across a multi-step
+    /// game in both true-state and sampled-state modes, and matches the
+    /// independent `rank_actions` path (`plan[0]` and bit-identical top score)
+    /// from the same seed on scored decisions.
+    #[test]
+    fn value_mc_choose_with_score_matches_rank_actions_in_both_modes() {
+        let reg = arcana_cards::build_catalog();
+        let decks = vec![
+            crate::deckeval::sample_deck(&reg, 5),
+            crate::deckeval::sample_deck(&reg, 7),
+        ];
+        for sampled in [false, true] {
+            let make = |seed: u64| -> ValueMcPolicy {
+                if sampled {
+                    ValueMcPolicy::sampled_with_budget(
+                        Box::new(MaterialValue), seed, 2, 10, 6, decks.clone(),
+                    )
+                } else {
+                    ValueMcPolicy::with_budget(Box::new(MaterialValue), seed, 2, 10, 6)
+                }
+            };
+            let mut pa = [make(101), make(202)];
+            let mut pb = [make(101), make(202)];
+            let (mut s, mut y) = new_game(decks.clone(), &reg, 42);
+            let mut scored_count = 0usize;
+            let mut rank_checked = 0usize;
+            for step_i in 0..80 {
+                let EngineYield::PendingDecision { player, legal_actions, .. } = y else {
+                    break;
+                };
+                if legal_actions.is_empty() {
+                    break;
+                }
+                let a = pa[player as usize].choose(&s, &reg, player, &legal_actions);
+                let (b, score) = pb[player as usize].choose_with_score(&s, &reg, player, &legal_actions);
+                assert_eq!(a, b, "sampled={sampled} step {step_i}: action mismatch");
+                if let Some(v) = score {
+                    assert!(v.is_finite() && (-1.0001..=1.0001).contains(&v), "bad V_search {v}");
+                    scored_count += 1;
+                    // Cross-check against the independent `rank_actions` path on fresh
+                    // same-seed policies at this exact decision state.
+                    let probe_seed = 777 + step_i as u64;
+                    let mut p_cws = make(probe_seed);
+                    let mut p_rank = make(probe_seed);
+                    let (act_cws, sc_cws) = p_cws.choose_with_score(&s, &reg, player, &legal_actions);
+                    let ranked = p_rank.rank_actions(&s, &reg, player, &legal_actions);
+                    if let Some(sv) = sc_cws {
+                        assert_eq!(act_cws, ranked[0].plan[0], "sampled={sampled} step {step_i}: top action vs rank_actions");
+                        assert_eq!(sv.to_bits(), ranked[0].value.to_bits(), "sampled={sampled} step {step_i}: top score vs rank_actions");
+                        rank_checked += 1;
+                    }
+                }
+                (s, y) = step(s, a, &reg);
+            }
+            assert!(scored_count >= 5, "sampled={sampled}: expected >=5 scored decisions, got {scored_count}");
+            assert!(rank_checked >= 5, "sampled={sampled}: expected >=5 rank_actions parity checks, got {rank_checked}");
+        }
     }
 }

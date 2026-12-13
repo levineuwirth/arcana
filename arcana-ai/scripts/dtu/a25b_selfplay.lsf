@@ -1,0 +1,161 @@
+#!/bin/bash
+# a25b_selfplay.lsf — A2.5b on-policy learned_sampled self-play corpus generation on HPC LSF.
+#
+# Usage (from ~/arcana-runs):
+#   # Field (32,256 games, base 29000, r=0..8 pure, r=8..16 single heuristic_pick burst):
+#   bsub -J "a25b-field[1-128]%32" \
+#     -env "all, ARCANA_COMMIT=<sha>, A25B_TAG=field-b29000-e3d, A25B_K=128, \
+#           CT_SET=field, CT_BASE=29000, CT_REP_FROM=0, CT_REPS=16, CT_STRIDE=1, CT_GAME_SECS=900, \
+#           CT_BURST_REP_FROM=8, CT_BURST_LEN=25, CT_BURST_MAX_START=1110, \
+#           A23_MODEL=$HOME/arcana-runs/models/E3_D_s2.awgt, \
+#           A23_EXPECT_ENCODER=basic_e3, \
+#           A23_EXPECT_MODEL_SHA=babf4f6c88856170cba504703882e9741fe94e716e3375ce6a8c7258c96a195a" \
+#     < ~/Repos/arcana/arcana-ai/scripts/dtu/a25b_selfplay.lsf
+#
+#   # Capsule (2,500 games, base 30000, r=0..250 pure, r=250..500 single heuristic_pick burst):
+#   bsub -J "a25b-cap[1-16]%16" \
+#     -env "all, ARCANA_COMMIT=<sha>, A25B_TAG=capsule-b30000-e3d, A25B_K=16, \
+#           CT_SET=capsule, CT_BASE=30000, CT_REP_FROM=0, CT_REPS=500, CT_STRIDE=1, CT_GAME_SECS=900, \
+#           CT_BURST_REP_FROM=250, CT_BURST_LEN=25, CT_BURST_MAX_START=1110, \
+#           A23_MODEL=$HOME/arcana-runs/models/E3_D_s2.awgt, \
+#           A23_EXPECT_ENCODER=basic_e3, \
+#           A23_EXPECT_MODEL_SHA=babf4f6c88856170cba504703882e9741fe94e716e3375ce6a8c7258c96a195a" \
+#     < ~/Repos/arcana/arcana-ai/scripts/dtu/a25b_selfplay.lsf
+#
+# Sub-shard retry for a killed shard k/K (splits the exact games of k/K into m disjoint tasks;
+# remove the incomplete parent .tsv before exporting so WaveTracker sees exact partition):
+#   bsub -J "a25b-field-r5[1-4]" \
+#     -env "all, ..., A25B_RETRY_PARENT=5/128, A25B_RETRY_M=4" \
+#     < ~/Repos/arcana/arcana-ai/scripts/dtu/a25b_selfplay.lsf
+#
+# Direct single sub-shard or single-game retry (e.g. q/32256): pass A25B_SHARD=<k>/<K> via -env.
+#BSUB -q hpc
+#BSUB -J arcana-a25b[1-128]%32
+#BSUB -n 1
+#BSUB -R "rusage[mem=2GB]"
+#BSUB -M 2GB
+#BSUB -W 1:00
+#BSUB -o a25b_%J_%I.out
+#BSUB -e a25b_%J_%I.err
+set -euo pipefail
+
+repo="${ARCANA_REPO:-$HOME/Repos/arcana}"
+repo_head="$(git -C "$repo" rev-parse HEAD)"
+commit="${ARCANA_COMMIT:-$repo_head}"
+if [ "$repo_head" != "$commit" ]; then
+  echo "repo $repo HEAD ($repo_head) != ARCANA_COMMIT ($commit)" >&2
+  exit 2
+fi
+
+out="$HOME/arcana-runs/$commit/${A25B_TAG:?set A25B_TAG}"
+mkdir -p "$out"
+bin="$HOME/arcana-runs/$commit/arcana_ai_tests"
+[ -x "$bin" ] || { echo "missing test binary $bin (run build.lsf first)" >&2; exit 2; }
+
+set_name="${CT_SET:?set CT_SET to field or capsule}"
+case "$set_name" in
+  field|capsule) ;;
+  *) echo "invalid CT_SET=$set_name (expected field or capsule)" >&2; exit 2 ;;
+esac
+base="${CT_BASE:?set CT_BASE}"
+rep_from="${CT_REP_FROM:-0}"
+reps="${CT_REPS:?set CT_REPS}"
+stride="${CT_STRIDE:-1}"
+game_secs="${CT_GAME_SECS:-900}"
+
+model="${A23_MODEL:?set A23_MODEL to .awgt path}"
+[ -f "$model" ] || { echo "missing model file $model" >&2; exit 2; }
+expect_enc="${A23_EXPECT_ENCODER:?set A23_EXPECT_ENCODER}"
+expect_sha="${A23_EXPECT_MODEL_SHA:?set A23_EXPECT_MODEL_SHA to 64-hex model sha256}"
+decks="${KAGGLE_DECKS:-$HOME/arcana-runs/decks}"
+capsule_dir="${CAPSULE_DIR:-$repo/docs/capsule-pioneer/seeds}"
+
+if [ -n "${A25B_SHARD:-}" ]; then
+  shard="$A25B_SHARD"
+elif [ -n "${A25B_RETRY_PARENT:-}" ]; then
+  pk="${A25B_RETRY_PARENT%/*}"
+  pK="${A25B_RETRY_PARENT#*/}"
+  rm_m="${A25B_RETRY_M:?set A25B_RETRY_M when A25B_RETRY_PARENT is set}"
+  idx="$(( LSB_JOBINDEX - 1 ))"
+  if [ "$idx" -lt 0 ] || [ "$idx" -ge "$rm_m" ]; then
+    echo "LSB_JOBINDEX=$LSB_JOBINDEX out of range 1..$rm_m for A25B_RETRY_PARENT=$A25B_RETRY_PARENT" >&2
+    exit 2
+  fi
+  shard="$(( pk + pK * idx ))/$(( pK * rm_m ))"
+else
+  shard="$(( LSB_JOBINDEX - 1 ))/${A25B_K:?set A25B_K, the number of shards}"
+fi
+k="${shard%/*}"
+K="${shard#*/}"
+
+if [ "$set_name" = "field" ]; then
+  tail -n +2 "$repo/docs/a2-field/manifest-PI.csv" | while IFS=, read -r _idx _name source sha; do
+    got="$(sha256sum "$decks/PI/$source.txt" | cut -c1-64)"
+    [ "$got" = "$sha" ] || { echo "decklist $source: sha256 $got, manifest $sha" >&2; exit 1; }
+  done
+else
+  [ -d "$capsule_dir" ] || { echo "missing CAPSULE_DIR $capsule_dir" >&2; exit 2; }
+  n_cap="$(find "$capsule_dir" -maxdepth 1 -type f -name '*.txt' | wc -l)"
+  [ "$n_cap" -eq 5 ] || { echo "expected 5 .txt capsule decks in $capsule_dir, found $n_cap" >&2; exit 1; }
+  while read -r exp_sha fname; do
+    [ -f "$capsule_dir/$fname" ] || { echo "missing capsule deck $capsule_dir/$fname" >&2; exit 1; }
+    got="$(sha256sum "$capsule_dir/$fname" | cut -c1-64)"
+    [ "$got" = "$exp_sha" ] || { echo "capsule deck $fname: sha256 $got != pinned $exp_sha" >&2; exit 1; }
+  done <<'CAPSULE_SHAS'
+92341bcff30bfbb9c0835b48c6920bf22289d06199941d73725de20d826164d4 23729_364730.txt
+e895ec46a421ffa325ad0b698eae0378eca118677442f4039b61002000deee61 23743_364886.txt
+ed8a29d82d17c965a766f4bed971afafe5ae9cd4e305381178a22808b602f48a 23846_365831.txt
+08e97927c8eab9414a3301d29f6bf46137196a2775a808ef3fbd1364671b38dc 24126_368389.txt
+12cb2e4930e8c22220eea6bdeb8da37837d82377f6772d8bc476373f28bebbe5 24148_368536.txt
+CAPSULE_SHAS
+fi
+
+model_sha="$(sha256sum "$model" | cut -c1-64)"
+if [ "$model_sha" != "$expect_sha" ]; then
+  echo "model $model: sha256 $model_sha != A23_EXPECT_MODEL_SHA $expect_sha" >&2
+  exit 2
+fi
+
+echo "a25b_selfplay start: tag=$A25B_TAG commit=$commit set=$set_name base=$base reps=${rep_from}..${reps} shard=$shard burst_from=${CT_BURST_REP_FROM:-none} model_sha=$model_sha host=$(hostname)"
+
+file="$out/${A25B_TAG}-shard${k}of${K}.tsv"
+rm -f "${file}.ok" "${file}.model_sha"
+
+env_args=(
+  "RUST_MIN_STACK=67108864"
+  "ARCANA_EXACT=on"
+  "KAGGLE_DECKS=$decks"
+  "CORPUS_MANIFEST=$repo/docs/a2-field/manifest-PI.csv"
+  "CAPSULE_DIR=$capsule_dir"
+  "CT_SET=$set_name"
+  "CT_BASE=$base"
+  "CT_REP_FROM=$rep_from"
+  "CT_REPS=$reps"
+  "CT_SHARD=$shard"
+  "CT_STRIDE=$stride"
+  "CT_GAME_SECS=$game_secs"
+  "CT_PILOT=learned_sampled"
+  "A23_MODEL=$model"
+  "A23_EXPECT_ENCODER=$expect_enc"
+  "A23_EXPECT_MODEL_SHA=$expect_sha"
+)
+if [ -n "${CT_BURST_REP_FROM:-}" ]; then
+  env_args+=(
+    "CT_BURST_REP_FROM=${CT_BURST_REP_FROM}"
+    "CT_BURST_LEN=${CT_BURST_LEN:-25}"
+    "CT_BURST_MAX_START=${CT_BURST_MAX_START:-1110}"
+  )
+fi
+
+env "${env_args[@]}" \
+  "$bin" --ignored --exact search::teacher_corpus::teacher_corpus --nocapture \
+  | grep --line-buffered -E $'^(cfg|game|lab|end|done)\t' > "$file"
+
+if ! tail -n 1 "$file" | grep -qE $'^done\t'; then
+  echo "shard $shard did not end with done row" >&2
+  exit 3
+fi
+
+sha256sum "$file" | cut -c1-64 > "${file}.ok"
+printf '%s\n' "$model_sha" > "${file}.model_sha"
+echo "a25b_selfplay done: shard=$shard tag=$A25B_TAG games=$(grep -c $'^end\t' "$file") host=$(hostname)"
