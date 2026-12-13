@@ -23,17 +23,17 @@ Usage (via uv, no global torch install required):
 """
 
 import argparse
-import copy
 import csv
 import json
 import math
 import struct
 import tempfile
+from collections.abc import Sequence
 from pathlib import Path
 
 import numpy as np
 import torch
-import torch.nn as nn
+from torch import nn
 
 DIM = 123
 DIM_E3_EXTRA = 44
@@ -285,7 +285,7 @@ class ExportedSplit:
         counts = {"win": 0, "draw": 0, "cap": 0, "wall": 0, "stuck": 0, "other": 0}
         if len(game_ids) == 0:
             return counts
-        id_set = set(int(i) for i in game_ids.tolist())
+        id_set = {int(i) for i in game_ids.tolist()}
         for g in self.games:
             if g["game_idx"] in id_set:
                 e = g["ending"]
@@ -454,14 +454,14 @@ def parse_rep_ranges(spec: str | None) -> list[tuple[int, int]]:
     return ranges
 
 
-def _reps_set(ranges: list[tuple[int, int]]) -> set[int]:
+def _reps_set(ranges: Sequence[tuple[int, int]]) -> set[int]:
     out: set[int] = set()
     for lo, hi in ranges:
         out.update(range(lo, hi))
     return out
 
 
-def _game_ids_in_reps(games: list[dict], ranges: list[tuple[int, int]], label: str) -> np.ndarray:
+def _game_ids_in_reps(games: list[dict], ranges: Sequence[tuple[int, int]], label: str) -> np.ndarray:
     if not ranges:
         return np.empty(0, dtype=np.uint32)
     wanted = _reps_set(ranges)
@@ -546,10 +546,10 @@ def select_mixed_train_and_val(
     a23_capsule_dir: Path | None = None,
     extra_a23_field_dir: Path | None = None,
     extra_a23_capsule_dir: Path | None = None,
-    a23_field_train_reps: list[tuple[int, int]] = (),
-    a23_field_val_reps: list[tuple[int, int]] = ((30, 32),),
-    a23_capsule_train_reps: list[tuple[int, int]] = (),
-    a23_capsule_val_reps: list[tuple[int, int]] = ((938, 1000),),
+    a23_field_train_reps: Sequence[tuple[int, int]] = (),
+    a23_field_val_reps: Sequence[tuple[int, int]] = ((30, 32),),
+    a23_capsule_train_reps: Sequence[tuple[int, int]] = (),
+    a23_capsule_val_reps: Sequence[tuple[int, int]] = ((938, 1000),),
     encoder: str = "basic_e3",
     expected_model_sha: str | None = None,
     vsearch_alpha: float = 0.0,
@@ -696,12 +696,12 @@ def select_mixed_train_and_val(
         if len(y_ph) > 0:
             extra_evals[f"val_onpolicy_field_{ph_name}"] = (x_ph, y_ph)
     info["sources"]["onpolicy_field"] = {
-        "train_games": int(len(opf_tr_ids)),
-        "train_rows": int(len(y_opf_tr)),
+        "train_games": len(opf_tr_ids),
+        "train_rows": len(y_opf_tr),
         "train_endings": opf.count_endings(opf_tr_ids),
         "train_phase_rows_all": opf.count_phase_rows(opf_tr_ids),
-        "val_games": int(len(opf_va_ids)),
-        "val_rows": int(len(y_opf_va)),
+        "val_games": len(opf_va_ids),
+        "val_rows": len(y_opf_va),
         "val_endings": opf.count_endings(opf_va_ids),
         "val_phase_rows_all": opf.count_phase_rows(opf_va_ids),
     }
@@ -728,12 +728,12 @@ def select_mixed_train_and_val(
                 p2_xs.append(x_opc_p2)
                 p2_ys.append(y_opc_p2)
         info["sources"]["onpolicy_capsule"] = {
-            "train_games": int(len(opc_tr_ids)),
-            "train_rows": int(len(y_opc_tr)),
+            "train_games": len(opc_tr_ids),
+            "train_rows": len(y_opc_tr),
             "train_endings": opc.count_endings(opc_tr_ids),
             "train_phase_rows_all": opc.count_phase_rows(opc_tr_ids),
-            "val_games": int(len(opc_va_ids)),
-            "val_rows": int(len(y_opc_va)),
+            "val_games": len(opc_va_ids),
+            "val_rows": len(y_opc_va),
             "val_endings": opc.count_endings(opc_va_ids),
             "val_phase_rows_all": opc.count_phase_rows(opc_va_ids),
         }
@@ -757,11 +757,11 @@ def select_mixed_train_and_val(
             a23_va_xs.append(x_af_va)
             a23_va_ys.append(y_af_va)
         info["sources"]["a23_field"] = {
-            "train_games": int(len(af_tr_ids)),
-            "train_rows": int(len(y_af_tr)),
+            "train_games": len(af_tr_ids),
+            "train_rows": len(y_af_tr),
             "train_endings": af.count_endings(af_tr_ids),
-            "val_games": int(len(af_va_ids)),
-            "val_rows": int(len(y_af_va)),
+            "val_games": len(af_va_ids),
+            "val_rows": len(y_af_va),
             "val_endings": af.count_endings(af_va_ids),
         }
 
@@ -780,11 +780,11 @@ def select_mixed_train_and_val(
             a23_va_xs.append(x_ac_va)
             a23_va_ys.append(y_ac_va)
         info["sources"]["a23_capsule"] = {
-            "train_games": int(len(ac_tr_ids)),
-            "train_rows": int(len(y_ac_tr)),
+            "train_games": len(ac_tr_ids),
+            "train_rows": len(y_ac_tr),
             "train_endings": ac.count_endings(ac_tr_ids),
-            "val_games": int(len(ac_va_ids)),
-            "val_rows": int(len(y_ac_va)),
+            "val_games": len(ac_va_ids),
+            "val_rows": len(y_ac_va),
             "val_endings": ac.count_endings(ac_va_ids),
         }
 
@@ -797,8 +797,8 @@ def select_mixed_train_and_val(
     y_train = np.concatenate(ys_tr, axis=0)
     x_val = np.concatenate(xs_va, axis=0)
     y_val = np.concatenate(ys_va, axis=0)
-    info["n_train_rows"] = int(len(y_train))
-    info["n_val_onpolicy_rows"] = int(len(y_val))
+    info["n_train_rows"] = len(y_train)
+    info["n_val_onpolicy_rows"] = len(y_val)
     return x_train, y_train, x_val, y_val, extra_evals, info
 
 
@@ -895,14 +895,14 @@ def select_train_and_val(
     info = {
         "target": target,
         "encoder": expected_encoder or "printed_pt",
-        "n_field_train_games": int(len(f_train_ids)),
-        "n_field_val_games": int(len(f_val)),
+        "n_field_train_games": len(f_train_ids),
+        "n_field_val_games": len(f_val),
         "n_capsule_train_games": int(n_cap_train),
         "n_capsule_val_games": int(n_cap_val),
         "n_non_win_train_games": int(n_non_win_train),
         "n_non_win_val_games": int(n_non_win_val),
-        "n_train_rows": int(len(y_train)),
-        "n_val_rows": int(len(y_val)),
+        "n_train_rows": len(y_train),
+        "n_val_rows": len(y_val),
     }
     return x_train, y_train, x_val, y_val, info
 
