@@ -142,6 +142,19 @@ pub enum PromptShape {
     /// clause. The engine already carries arbitrary N of each — pure
     /// decomposition.
     MultiAbilityCreature,
+    /// Wave-4: a `normal`-layout instant or sorcery that exceeds the T2
+    /// single-effect heuristic — modal spells (`ModalSpec` /
+    /// `dispatch_modal_effect` / `with_mode_effects`), `{X}` spells
+    /// (`entry.x_value`), multi-paragraph spells, Kicker (`entry.kicked`) /
+    /// Flashback / Madness / Delve / Convoke / Storm spells, and self cost
+    /// reduction spells (`with_spell_cost_reduction`).
+    ComplexSpell,
+    /// Wave-4: a `normal`-layout non-Aura, non-creature enchantment with
+    /// activated abilities (Shrines, survival/pay-life engines) or multiple
+    /// ability lines combining any mix of statics (`.with_static`),
+    /// triggered abilities (`.with_triggered_ability`), and activated
+    /// abilities (`.with_activated_ability`).
+    MultiAbilityEnchantment,
 }
 
 /// Why a (card, tier) combination is not currently renderable. The
@@ -265,6 +278,8 @@ fn user_for_shape(card: &Card, shape: PromptShape) -> String {
         PromptShape::Aura => user_aura(card),
         PromptShape::Planeswalker => user_planeswalker(card),
         PromptShape::MultiAbilityCreature => user_multi_ability_creature(card),
+        PromptShape::ComplexSpell => user_complex_spell(card),
+        PromptShape::MultiAbilityEnchantment => user_multi_ability_enchantment(card),
     }
 }
 
@@ -312,21 +327,39 @@ fn select_shape(card: &Card, tier: Tier) -> Result<PromptShape, Unsupported> {
     if card.is_planeswalker() && card.layout == "normal" {
         return Ok(PromptShape::Planeswalker);
     }
-    // Wave-3: a single-faced creature at T4/T5 (the single-ability
-    // creature shapes already claimed T1/T2/T3) is a multi-ability
-    // creature — keyword line + N triggered/activated abilities. Gated
-    // to T4/T5 so it doesn't preempt the vanilla/french-vanilla/
-    // triggered/activated routing below. Typed layouts and PWs are
-    // dispatched above, so this only catches plain `normal` creatures.
-    if matches!(tier, Tier::Four | Tier::Five)
-        && card.is_creature() && card.layout == "normal"
-    {
-        return Ok(PromptShape::MultiAbilityCreature);
+    // Wave-3 & Wave-4: `normal`-layout cards at T4/T5 route to their
+    // multi-ability / complex-spell packs instead of being blanket-refused.
+    // Non-normal layouts (split, meld, leveler, flip, transform/MDFC
+    // non-creatures, etc.) and non-card types (Conspiracy, Stickers,
+    // Dungeon) fall through to `Unsupported::TierOutOfScope`.
+    if matches!(tier, Tier::Four | Tier::Five) && card.layout == "normal" {
+        if card.is_creature() {
+            return Ok(PromptShape::MultiAbilityCreature);
+        }
+        if card.is_instant() || card.is_sorcery() {
+            return Ok(PromptShape::ComplexSpell);
+        }
+        if card.is_enchantment() && !card.is_land() {
+            if card.type_line.contains("Aura") {
+                return Ok(PromptShape::Aura);
+            }
+            return Ok(PromptShape::MultiAbilityEnchantment);
+        }
+        if card.is_artifact() && !card.is_land() {
+            if crate::classifier::is_equipment(card) {
+                return Ok(PromptShape::Equipment);
+            }
+            return Ok(PromptShape::ActivatedArtifact);
+        }
+        if card.is_land()
+            && !crate::scryfall::type_part(&card.type_line).contains("Basic")
+        {
+            return Ok(PromptShape::UtilityLand);
+        }
     }
-    // Tier 4/5 are explicitly out-of-scope for the classifier; refuse
-    // AFTER the typed-card layout dispatch so Saga/Class/Battle
-    // (which would otherwise score as Tier::Four on multi-line text)
-    // still route to their proper prompts.
+    // Tier 4/5 are explicitly out-of-scope for anything not claimed above
+    // (unsupported layouts, non-normal non-creatures, transform/MDFC PWs,
+    // Conspiracy/Stickers/Dungeon).
     if matches!(tier, Tier::Four | Tier::Five) {
         return Err(Unsupported::TierOutOfScope(tier));
     }
@@ -334,10 +367,7 @@ fn select_shape(card: &Card, tier: Tier) -> Result<PromptShape, Unsupported> {
     // Card-TYPE dispatch comes before the per-tier creature/spell
     // routing below, so enchantments, non-creature artifacts, and
     // nonbasic lands reach their own few-shot packs instead of the
-    // legacy "non-creature" refusals. Runs only for T1–T3 cards —
-    // T4/T5 were refused just above (multi-line cards stay out of
-    // Wave 1, except the two-line land / mana-rock / Equipment
-    // carve-out the classifier now routes to T3).
+    // legacy "non-creature" refusals.
     let text = card.effective_oracle_text();
     if card.is_enchantment() && !card.is_creature() && !card.is_land() {
         // Auras (Wave-2): the engine attaches the Aura to its enchant
@@ -352,13 +382,7 @@ fn select_shape(card: &Card, tier: Tier) -> Result<PromptShape, Unsupported> {
             return Ok(PromptShape::TriggeredEnchantment);
         }
         if crate::classifier::has_activated_ability(&text) {
-            // Activated-ability enchantments (e.g. shrines with
-            // "{cost}: …") have no Wave-1 pack — neither the
-            // triggered nor the static pack would anchor them.
-            return Err(Unsupported::NoFewShotForShape {
-                tier,
-                detail: "enchantment with activated ability (no pack yet)",
-            });
+            return Ok(PromptShape::MultiAbilityEnchantment);
         }
         return Ok(PromptShape::StaticEnchantment);
     }
@@ -507,8 +531,9 @@ ENGINE CONVENTIONS (match the reference examples exactly)
 - Ward (parametrized, fully implemented): for Scryfall keyword `Ward {cost}` with a MANA cost (e.g. "Ward {2}"), emit `KeywordAbility::Ward(ManaCost::parse("{2}").expect("valid cost"))`. If the ward cost is non-mana ("Ward—Pay 3 life", "Ward—Discard a card"), that form is NOT expressible — emit `keywords: vec![]` and note the gap.
 - Cycling (parametrized, fully implemented): for Scryfall keyword `Cycling {cost}` (a mana cost in the rules text, e.g. "Cycling {2}"), emit `KeywordAbility::Cycling(ManaCost::parse("{2}").expect("valid cost"))`. The engine synthesizes the "[cost], discard this card: draw a card" activated ability from the keyword. (Typecycling/landcycling variants: just emit the generic `Cycling` with its printed cost; the type-search variant is not separately modeled.)
 - Scavenge (parametrized, fully implemented): for Scryfall keyword `Scavenge {cost}` (a mana cost in the rules text, e.g. "Scavenge {1}{B/G}"), emit `KeywordAbility::Scavenge(ManaCost::parse("{1}{B/G}").expect("valid cost"))`. The engine synthesizes the graveyard activated ability ("[cost], exile this card from your graveyard: put +1/+1 counters equal to this card's power on target creature; sorcery speed").
+- Spell cast-modifier keywords (fully implemented): unit variants `KeywordAbility::Convoke`, `KeywordAbility::Delve`, `KeywordAbility::Storm`; parametrized mana-cost variants `KeywordAbility::Flashback(ManaCost::parse("{cost}").expect("valid cost"))`, `KeywordAbility::Kicker(ManaCost::parse("{cost}").expect("valid cost"))` (read `entry.kicked` in the resolver for "if this spell was kicked"), and `KeywordAbility::Madness(ManaCost::parse("{cost}").expect("valid cost"))`.
 - Pre-wired marker keyword (recognized but rules NOT yet implemented): `Warp`. If the card's Scryfall keyword is `Warp`, DO emit it as `KeywordAbility::Warp` so the catalog records it. It will be quarantined by the verify pipeline as "rules unimplemented" (the warp cast mechanic is deferred) — that is expected and correct; still emit the marker.
-- The above is the COMPLETE usable keyword surface. Any other keyword (Prowess, Protection, Convoke, etc.) is NOT available for this card class: emit `keywords: vec![]` and note the gap in the doc comment.
+- The above is the COMPLETE usable keyword surface. Any other keyword (Prowess, Protection on creatures, Escalate, Spree, etc.) is NOT available for this card class: emit `keywords: vec![]` and note the gap in the doc comment.
 - Spell abilities: `.with_spell_ability(SpellAbilityDef { text, target_requirements, modal: None, effect: resolve })` where `resolve` is a free fn `fn(_: &GameState, entry: &StackEntry, _: &CardRegistry) -> Vec<Effect>`.
 - Modal spells (Charms, "Choose one — …"): use `modal: Some(ModalSpec { min_modes: 1, max_modes: 1, clauses: vec![ModeClause { text: "…".into(), target_requirements: vec![req_for_this_mode] }, …] })`. Each clause owns its own targets (the engine concatenates chosen clauses' targets in card order). Set `effect: arcana_core::registry::dispatch_modal_effect` (a STATIC function pointer — do not invent your own dispatcher). Then attach per-mode callbacks: `.with_mode_effects(vec![mode_0_resolve, mode_1_resolve, …])`. Each `mode_N_resolve` is a free fn with the same `(&GameState, &StackEntry, &CardRegistry) -> Vec<Effect>` signature; the dispatcher calls only the chosen ones. For "Choose one OR both" use `min_modes: 1, max_modes: 2`; for "Choose two" use `min_modes: 2, max_modes: 2`. Import `ModalSpec, ModeClause, dispatch_modal_effect` from `arcana_core::registry`.
 - Triggered abilities: `.with_triggered_ability(TriggeredAbilityDef { id, trigger_condition, intervening_if, effect, trigger_zones, frequency, target_requirements })`. `id` is a per-card `u32` starting at 1. `effect` is a free fn `fn(_: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec<Effect>`.
@@ -538,7 +563,7 @@ fn if_control_three_artifacts(
   - `EntersWithSpec::TappedUnlessPayLife { life: 2 }` (shock-lands: "you may pay 2 life; if you don't, enters tapped")
   - `EntersWithSpec::TappedUnlessReveal { filter }` (reveal-lands: "you may reveal a [filter] card from your hand; if you don't, enters tapped")
 - Spell self cost reduction (CR 601.2f — "This spell costs {1} less to cast for each …", e.g. Embercleave): chain `.with_spell_cost_reduction(my_reduction_fn)` on `CardDefinition`, where `fn my_reduction_fn(state: &GameState, _card: ObjectId, caster: PlayerId, _reg: &CardRegistry) -> u32` returns the generic mana to subtract (floored at 0).
-- Printed static abilities (CR 604): chain `.with_static(vec![...])` on `CardDefinition`, building each `ContinuousEffect` with `arcana_core::objects::NULL_OBJECT_ID` as its source and `Duration::WhileSourceOnBattlefield` (or `Duration::WhileControllerTurn` / `Duration::WhileSourceShowsFace(face)`). The engine repoints the source on entry before SBAs, so printed statics need no ETB trigger (ETB `InstallContinuousEffect` also remains valid for one-shot or level-up installs).
+- Printed static abilities (CR 604): chain `.with_static(vec![...])` on `CardDefinition`, building each `ContinuousEffect` with `arcana_core::objects::NULL_OBJECT_ID` as its source and `Duration::WhileSourceOnBattlefield` (or `Duration::WhileControllerTurn` / `Duration::WhileSourceShowsFace(face)`). Use only source-live builders (`filtered_*`, `attached_*`, `attack_tax`, `spell_cost_modifier`, `cast_as_though_flash`, `spell_cast_limit`, etc. — never `anthem`/`keyword_anthem`, which hardcode a `PlayerId`). The engine repoints the source on entry before SBAs, so printed statics need no ETB trigger (ETB `InstallContinuousEffect` also remains valid for one-shot or level-up installs).
 - Exert ("You may exert this creature as it attacks. When you do, …"): chain `.with_exert_as_it_attacks()` on `CardDefinition` and author the payoff trigger with `trigger_condition: TriggerCondition::Custom(arcana_core::triggers::self_exerted)`.
 - CardDefinition chaining ends with `reg.register(CardDefinition::new(name, chars).with_...(...))`."#;
 
@@ -1550,7 +1575,7 @@ Then build ONE `TriggeredAbilityDef` per trigger clause (ids 1, 2, … in printe
 /// triggered ability.
 fn user_activated_artifact(card: &Card) -> String {
     format!(
-        "Generate a NON-CREATURE ARTIFACT WITH ACTIVATED ABILITIES — a `CardDefinition` carrying one `ActivatedAbilityDef` per activated clause (plus a `TriggeredAbilityDef` if the text also has a trigger), each with a free `effect` fn referenced as a fn pointer. An artifact's abilities are wired EXACTLY like a creature's — only the characteristics differ: `types: TypeLine::ARTIFACT.into()`, usually `colors: ColorSet::new()` (colorless), and NO power/toughness.
+        "Generate a NON-CREATURE ARTIFACT — a `CardDefinition` carrying any combination of activated abilities (`.with_activated_ability`), triggered abilities (`.with_triggered_ability`), and printed static abilities (`.with_static(vec![...])`). An artifact's abilities are wired EXACTLY like a creature's — only the characteristics differ: `types: TypeLine::ARTIFACT.into()`, usually `colors: ColorSet::new()` (colorless), and NO power/toughness.
 
 REFERENCE — Mind Stone ({{1}} artifact, '{{T}}: Add {{C}}.' + '{{1}}, {{T}}, Sacrifice Mind Stone: Draw a card.' — the mana-rock archetype: a tap-only `is_mana_ability: true` colorless-mana ability CHAINED with a second utility activation whose cost combines mana + tap + sacrifice on one `ActivationCost`):
 ```rust
@@ -1564,6 +1589,8 @@ ACTIVATED EFFECT FN BINDING — your effect fn's signature is `fn(_: &GameState,
 MANA ROCKS — '{{T}}: Add {{C}}' / 'Add {{G}}' etc. is a mana ability: `cost: ActivationCost::tap_only()`, `is_mana_ability: true`, effect `Effect::AddMana {{ player: ctx.controller, mana: vec![ManaUnit::plain(ManaColor::Colorless, ctx.source)] }}` (one `ManaUnit::plain(color, ctx.source)` per pip — `{{C}}{{C}}` is two units). For 'Add one mana of any color' or 'Add {{U}} or {{B}}': author ONE mana ability PER color, each `{{T}}: Add {{X}}.` — choosing which ability to activate IS the color choice (for any-color, five abilities, one per WUBRG color).
 
 IF THE TEXT ALSO HAS A TRIGGERED ABILITY (\"Whenever …\", \"At the beginning of …\"), add a `TriggeredAbilityDef` exactly as the trigger catalog below describes — its effect fn binding is `trig: &PendingTrigger` (NOT `ctx`); chain `.with_triggered_ability(…)` alongside the `.with_activated_ability(…)` calls.
+
+IF THE TEXT HAS A PRINTED STATIC ABILITY (cost modifier, flash grant, spell-cast limit, untap restriction, anthem/pump, max hand size, play from top of library): chain `.with_static(vec![...])` using `arcana_core::objects::NULL_OBJECT_ID` as the source and `Duration::WhileSourceOnBattlefield` with source-live `ContinuousEffect` builders (`filtered_pump`, `filtered_keyword`, `filtered_dont_untap`, `untap_cap`, `spell_cost_modifier`, `ability_cost_modifier`, `cast_as_though_flash`, `spell_cast_limit`, `max_hand_size`, `play_from_top_of_library`, `attack_tax`, etc. — never fixed-player `anthem`/`keyword_anthem`). For replacement statics (counter doubling, opponents enter tapped, etc.), install `Effect::InstallReplacementEffect` from an ETB `SelfEntersBattlefield` trigger.
 
 {trigcat}
 
@@ -1616,7 +1643,9 @@ LAND RULES — apply these exactly:
 - '{{T}}: Add {{U}} or {{B}}.' → TWO mana abilities, '{{T}}: Add {{U}}.' and '{{T}}: Add {{B}}.' — choosing which to activate IS the color choice (the Dimir Guildgate reference). 'Add one mana of any color' → FIVE mana abilities, one per WUBRG color.
 - '{{T}}: Add {{C}}{{C}}.' → ONE ability whose effect has two `ManaUnit::plain(ManaColor::Colorless, ctx.source)` entries in the `mana` vec.
 - Conditional / restricted mana ('Spend this mana only to cast creature spells', '~ doesn't untap', 'Add {{B}} for each Swamp') — spend restrictions are NOT expressible: emit the plain mana ability and add `// GAP: <restriction>`.
-- One extra utility activation (the Rogue's Passage shape) is wired per the ACTIVATION COST CATALOG below, `is_mana_ability: false`.
+- One or more utility activations (the Rogue's Passage shape) are wired per the ACTIVATION COST CATALOG below, `is_mana_ability: false`.
+- Triggered abilities on lands (e.g. 'When ~ enters, scry 1 / surveil 1 / exile target player's graveyard'): chain `.with_triggered_ability(TriggeredAbilityDef {{ id: 1, trigger_condition: TriggerCondition::SelfEntersBattlefield, intervening_if: None, effect: etb_fn, trigger_zones: vec![Zone::Battlefield], frequency: TriggerFrequency::EachTime, target_requirements: vec![] }})` where `etb_fn` takes `trig: &PendingTrigger` (NOT `ctx`).
+- Printed static abilities on lands (e.g. Urborg, Tomb of Yawgmoth): chain `.with_static(vec![ContinuousEffect::filtered_add_subtypes(arcana_core::objects::NULL_OBJECT_ID, ...)])`.
 
 {actcost}
 
@@ -1914,6 +1943,138 @@ BONES ARE AUTHORITATIVE AND COME ONLY FROM THE TARGET CARD SPEC ABOVE — transc
     )
 }
 
+/// Per-card prompt block for ComplexSpell (Wave 4) — a `normal`-layout
+/// instant or sorcery exceeding the T2 single-effect heuristic: modal
+/// spells, `{X}` spells, multi-paragraph spells, Kicker/Flashback/Madness/
+/// Delve/Convoke/Storm spells, and self-cost-reduction spells.
+fn user_complex_spell(card: &Card) -> String {
+    format!(
+        "Generate a COMPLEX INSTANT OR SORCERY — a `CardDefinition` with a `SpellAbilityDef` (plus `with_mode_effects`, `with_spell_cost_reduction`, or spell keywords as the oracle text requires).
+
+REFERENCE — Lightning Bolt ({{R}} instant, targeted damage resolver):
+```rust
+{FS_LIGHTNING_BOLT}
+```
+
+REFERENCE — Counterspell ({{U}}{{U}} instant, counter target spell):
+```rust
+{FS_COUNTERSPELL}
+```
+
+REFERENCE — Preordain ({{U}} sorcery, multi-effect `vec![Effect::A, Effect::B]`):
+```rust
+{FS_PREORDAIN}
+```
+
+COMPLEX SPELL IDIOMS — use these exact engine APIs (never invent fields or variants):
+1. MODAL SPELLS (CR 700.2 — 'Choose one —', 'Choose two —', 'Choose one or both —'):
+   - Import `ModalSpec, ModeClause, dispatch_modal_effect` from `arcana_core::registry`.
+   - Set `target_requirements: vec![]` on `SpellAbilityDef` (each `ModeClause` owns its own `target_requirements`), `modal: Some(ModalSpec {{ min_modes, max_modes, clauses }})`, and `effect: dispatch_modal_effect`.
+   - Chain `.with_mode_effects(vec![mode_0, mode_1, ...])` on `CardDefinition` (one `fn(&GameState, &StackEntry, &CardRegistry) -> Vec<Effect>` per clause, in card order).
+   - For 'Choose one' (`min_modes: 1, max_modes: 1`), `entry.targets.targets.first()` is the chosen mode's target.
+   - For multi-mode ('Choose two' / 'Choose one or both', `max_modes >= 2`), `entry.targets.targets` holds chosen clauses' targets concatenated in ascending mode index order (`entry.modes.first()` has `.mode_indices: Vec<usize>`); count how many earlier chosen indices had a target to compute a mode's slice offset.
+   - Cost-contingent mode expansion (Escalate / Spree / Entwine with variable extra costs per mode) is NOT yet modeled — emit the base `ModalSpec` or GAP the extra-cost clause honestly.
+   Worked modal spell shape:
+```rust
+let spell = SpellAbilityDef {{
+    text: \"Choose one — Destroy target creature; or draw two cards.\".into(),
+    target_requirements: vec![],
+    modal: Some(ModalSpec {{
+        min_modes: 1,
+        max_modes: 1,
+        clauses: vec![
+            ModeClause {{
+                text: \"Destroy target creature.\".into(),
+                target_requirements: vec![TargetRequirement::target_creature()],
+            }},
+            ModeClause {{
+                text: \"Draw two cards.\".into(),
+                target_requirements: vec![],
+            }},
+        ],
+    }}),
+    effect: dispatch_modal_effect,
+}};
+reg.register(
+    CardDefinition::new(name, chars)
+        .with_spell_ability(spell)
+        .with_mode_effects(vec![mode_destroy, mode_draw]),
+)
+```
+2. `{{X}}` SPELLS: parse `{{X}}` verbatim in `ManaCost::parse(\"{{X}}{{R}}\").expect(\"valid cost\")` and read the chosen X at resolution via `let x = entry.x_value.unwrap_or(0);` (`entry.x_value` is `Option<u32>`).
+3. KICKER / FLASHBACK / MADNESS / DELVE / CONVOKE / STORM:
+   - Put `KeywordAbility::Kicker(ManaCost::parse(\"...\").expect(\"valid cost\"))` in `chars.keywords`, and branch on `if entry.kicked {{ ... }}` in `resolve`.
+   - Put `KeywordAbility::Flashback(cost)`, `KeywordAbility::Madness(cost)`, `KeywordAbility::Delve`, `KeywordAbility::Convoke`, or `KeywordAbility::Storm` in `chars.keywords` — the engine handles casting/copying automatically.
+4. SELF COST REDUCTION ('This spell costs {{1}} less to cast for each ...'): chain `.with_spell_cost_reduction(my_reduction_fn)` where `fn my_reduction_fn(state: &GameState, _card: ObjectId, caster: PlayerId, _reg: &CardRegistry) -> u32`.
+5. MULTI-PARAGRAPH SPELLS: emit every expressible step in printed order in the returned `Vec<Effect>`. If a clause requires an unmodeled mechanic (e.g., mandatory additional non-mana spell cost), implement the expressible clauses or return `Vec::new()` with a `// GAP: <missing>` comment.
+
+{cat}
+
+=== TARGET CARD ===
+{spec}
+
+BONES ARE AUTHORITATIVE AND COME ONLY FROM THE TARGET CARD SPEC ABOVE — transcribe verbatim: `mana_cost` into `ManaCost::parse(\"…\")` (including `{{X}}` if present); `colors` = exact colored pips (or `ColorSet::new()` if colorless); `types` = `TypeLine::INSTANT.into()` or `TypeLine::SORCERY.into()` (for Kindred/Tribal spells combine with `TypeLine::KINDRED`, e.g. `TypeLine(TypeLine::KINDRED | TypeLine::SORCERY)`); intern any subtypes after `—` (e.g. `Arcane`, `Lesson`, `Trap`, creature types on Kindred spells) into `SubtypeSet`; Legendary → `supertypes: SupertypeSet(SupertypeSet::LEGENDARY)` (note `// GAP: CR 205.4e legendary sorcery casting restriction` on Legendary Sorceries); no power/toughness. Never invent an `Effect` variant, keyword, or field not shown. Generate the Rust source. Output only the file contents.",
+        spec = card_spec(card),
+        cat = effect_catalog("entry"),
+        FS_LIGHTNING_BOLT = FS_LIGHTNING_BOLT,
+        FS_COUNTERSPELL = FS_COUNTERSPELL,
+        FS_PREORDAIN = FS_PREORDAIN,
+    )
+}
+
+/// Per-card prompt block for MultiAbilityEnchantment (Wave 4) — a
+/// `normal`-layout non-Aura, non-creature enchantment with activated
+/// abilities or multiple ability lines combining any mix of statics,
+/// triggered abilities, and activated abilities.
+fn user_multi_ability_enchantment(card: &Card) -> String {
+    format!(
+        "Generate an ENCHANTMENT WITH ACTIVATED AND/OR MULTIPLE ABILITIES — a non-Aura enchantment `CardDefinition` carrying any combination of printed static abilities (`.with_static(vec![...])`), triggered abilities (`.with_triggered_ability(...)`), and activated abilities (`.with_activated_ability(...)`).
+
+REFERENCE — Underworld Dreams (enchantment bones + `TriggeredAbilityDef`, effect fn takes `trig: &PendingTrigger`):
+```rust
+{FS_UNDERWORLD_DREAMS}
+```
+
+REFERENCE — Glorious Anthem (enchantment static continuous effect):
+```rust
+{FS_GLORIOUS_ANTHEM}
+```
+
+REFERENCE — Mind Stone (activated-ability chaining with `ActivatedAbilityDef`, effect fn takes `ctx: &ActivationContext`):
+```rust
+{FS_MIND_STONE}
+```
+
+DECOMPOSE the oracle text into independent abilities in printed order:
+1. Printed static continuous abilities (no trigger word, no cost — 'Creatures you control get +1/+1', 'Goblins have haste', 'Spells cost {{1}} more', 'You may cast spells as though they had flash', 'Each player can't cast more than one spell each turn', 'Each land is a Swamp in addition to its other land types') → chain `.with_static(vec![...])` using `arcana_core::objects::NULL_OBJECT_ID` as the source and `Duration::WhileSourceOnBattlefield` (or `Duration::WhileControllerTurn`). Common `ContinuousEffect` builders that read their source live (import `ContinuousEffect, Duration` from `arcana_core::layers`): `filtered_pump` (use with `ObjectFilter::creature().controlled_by(ControllerConstraint::You)` for anthems — do NOT pass `anthem`/`keyword_anthem` to `.with_static`, since those hardcode a `PlayerId`), `filtered_pump_dynamic`, `filtered_pump_per_match`, `filtered_keyword`, `filtered_remove_keyword`, `filtered_cant_attack`, `filtered_cant_block`, `filtered_must_attack`, `filtered_lose_abilities`, `filtered_add_type`, `filtered_add_subtypes`, `filtered_set_base_pt`, `filtered_grant_triggered`, `filtered_grant_activated`, `filtered_dont_untap`, `untap_cap`, `filtered_max_blockers`, `attack_tax`, `spell_cost_modifier`, `ability_cost_modifier`, `max_hand_size`, `cast_as_though_flash`, `spell_cast_limit`, `play_from_top_of_library`. (Or install `anthem`/`keyword_anthem`/replacement effects via an ETB `SelfEntersBattlefield` trigger returning `Effect::InstallContinuousEffect` / `Effect::InstallReplacementEffect`.)
+2. Each 'When' / 'Whenever' / 'At' clause → `.with_triggered_ability(TriggeredAbilityDef {{ ... }})` with distinct `id` (1, 2, ...), effect fn `fn(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect>`.
+3. Each '[cost]: [effect]' clause → `.with_activated_ability(ActivatedAbilityDef {{ ... }})` with `cost` from the ACTIVATION COST CATALOG and effect fn `fn(state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect>`.
+
+{trigcat}
+
+{paccess}
+
+{actcost}
+
+EFFECT FN BINDINGS — triggered effect fns receive `trig: &PendingTrigger`; activated effect fns receive `ctx: &ActivationContext` (which also carries `ctx.x_value: Option<u32>`). The shared catalog below writes `trig.<field>`; inside an activated fn use `ctx.<field>` identically.
+
+{cat}
+
+=== TARGET CARD ===
+{spec}
+
+BONES ARE AUTHORITATIVE AND COME ONLY FROM THE TARGET CARD SPEC ABOVE — transcribe verbatim: `mana_cost` into `ManaCost::parse(\"…\")`; `colors` = exact colored pips; `types` = exact `Type line` (`TypeLine::ENCHANTMENT.into()`, or `TypeLine(TypeLine::ARTIFACT | TypeLine::ENCHANTMENT)` for Artifact Enchantments like Bident of Thassa; no power/toughness); intern any subtypes after `—` (e.g. `Shrine`, `Background`, `Curse`); Legendary → `supertypes: SupertypeSet(SupertypeSet::LEGENDARY)`. Per-ability GAP (return `Vec::new()` + `// GAP: …`) when one ability is unexpressible, while still emitting every ability you CAN express. Never invent an `Effect` / `TriggerCondition` / `ActivationCost` / `ContinuousEffect` variant or field. Generate the Rust source. Output only the file contents.",
+        spec = card_spec(card),
+        trigcat = TRIGGER_CONDITION_CATALOG,
+        paccess = TRIGGER_PENDING_ACCESSORS,
+        actcost = ACTIVATION_COST_CATALOG,
+        cat = effect_catalog("trig"),
+        FS_UNDERWORLD_DREAMS = FS_UNDERWORLD_DREAMS,
+        FS_GLORIOUS_ANTHEM = FS_GLORIOUS_ANTHEM,
+        FS_MIND_STONE = FS_MIND_STONE,
+    )
+}
+
 // =============================================================================
 // tests
 // =============================================================================
@@ -2077,7 +2238,11 @@ mod tests {
 
     #[test]
     fn t4_and_t5_return_tier_out_of_scope() {
+        // Non-normal layouts (e.g. split, meld) and non-card types stay
+        // out of automated scope at T4/T5; normal-layout non-creatures
+        // now route to Wave-4 packs.
         let c = mk_card(|c| {
+            c.layout = "meld".into();
             c.oracle_text = Some("Anything".into());
         });
         assert_eq!(
@@ -2585,20 +2750,173 @@ mod tests {
     }
 
     #[test]
-    fn activated_enchantment_is_refused() {
-        // Shrines / activated enchantments have no Wave-1 pack.
-        let c = mk_card(|c| {
+    fn activated_and_t4_enchantments_route_to_multi_ability_enchantment() {
+        // Wave-4: activated enchantments (Shrines, Necropotence, etc.) and
+        // T4 multi-line enchantments now route to MultiAbilityEnchantment.
+        let activated = mk_card(|c| {
             c.name = "Strange Shrine".into();
             c.type_line = "Enchantment — Shrine".into();
             c.oracle_text =
                 Some("{2}, Sacrifice Strange Shrine: Draw a card.".into());
         });
-        match render_prompt(&c, Tier::Three).unwrap_err() {
-            Unsupported::NoFewShotForShape { detail, .. } => {
-                assert!(detail.contains("activated"), "got detail {detail}");
-            }
-            other => panic!("expected NoFewShotForShape, got {other:?}"),
+        let p = render_prompt(&activated, Tier::Three)
+            .expect("activated enchantment renders");
+        assert_eq!(p.shape, PromptShape::MultiAbilityEnchantment);
+        assert!(p.user.contains("ACTIVATION COST CATALOG"));
+        assert!(p.user.contains("TRIGGER CONDITION CATALOG"));
+        assert!(p.user.contains("ENGINE EFFECT CATALOG"));
+        assert!(p.user.contains(".with_static("));
+        assert!(!p.user.contains("{BINDING}"));
+
+        let multi = mk_card(|c| {
+            c.name = "Hybrid Engine".into();
+            c.type_line = "Enchantment".into();
+            c.oracle_text = Some(
+                "Creatures you control get +1/+1.\n\
+                 Whenever a creature you control dies, draw a card.\n\
+                 {1}{B}, Pay 2 life: Create a 1/1 black Skeleton creature token."
+                    .into(),
+            );
+        });
+        let p4 = render_prompt(&multi, Tier::Four)
+            .expect("T4 multi-ability enchantment renders");
+        assert_eq!(p4.shape, PromptShape::MultiAbilityEnchantment);
+    }
+
+    #[test]
+    fn modal_x_and_multiline_spells_route_to_complex_spell() {
+        let modal = mk_card(|c| {
+            c.name = "Azorius Charm".into();
+            c.mana_cost = Some("{W}{U}".into());
+            c.type_line = "Instant".into();
+            c.colors = vec!["W".into(), "U".into()];
+            c.oracle_text = Some(
+                "Choose one —\n\
+                 • Creatures you control gain lifelink until end of turn.\n\
+                 • Draw a card.\n\
+                 • Put target attacking or blocking creature on top of its owner's library."
+                    .into(),
+            );
+        });
+        assert_eq!(crate::classifier::classify(&modal).tier, Tier::Four);
+        let p = render_prompt(&modal, Tier::Four).expect("modal spell renders");
+        assert_eq!(p.shape, PromptShape::ComplexSpell);
+        assert!(p.user.contains(&effect_catalog("entry")));
+        for expected in [
+            "ModalSpec",
+            "ModeClause",
+            "dispatch_modal_effect",
+            "with_mode_effects",
+            "entry.x_value",
+            "entry.kicked",
+            "KeywordAbility::Flashback",
+            "with_spell_cost_reduction",
+        ] {
+            assert!(p.user.contains(expected), "ComplexSpell missing {expected}");
         }
+        assert!(!p.user.contains("{BINDING}"));
+        assert!(!p.user.contains("trig.source"));
+
+        // {X} spell at T4 and non-heuristic normal instant at T5 both route to ComplexSpell.
+        let fireball = mk_card(|c| {
+            c.name = "Fireball".into();
+            c.mana_cost = Some("{X}{R}".into());
+            c.type_line = "Sorcery".into();
+            c.oracle_text = Some("Fireball deals X damage to any target.".into());
+        });
+        assert_eq!(crate::classifier::classify(&fireball).tier, Tier::Four);
+        assert_eq!(
+            render_prompt(&fireball, Tier::Four).unwrap().shape,
+            PromptShape::ComplexSpell
+        );
+
+        let t5_spell = mk_card(|c| {
+            c.name = "Goading Wave".into();
+            c.type_line = "Instant".into();
+            c.oracle_text = Some("Goad target creature.".into());
+        });
+        assert_eq!(
+            render_prompt(&t5_spell, Tier::Five).unwrap().shape,
+            PromptShape::ComplexSpell
+        );
+    }
+
+    #[test]
+    fn t4_normal_permanents_route_to_their_packs() {
+        let land = mk_card(|c| {
+            c.name = "Surveil Dual".into();
+            c.mana_cost = None;
+            c.type_line = "Land — Island Swamp".into();
+            c.oracle_text = Some(
+                "Surveil Dual enters tapped.\n\
+                 When Surveil Dual enters, surveil 1.\n\
+                 {T}: Add {U} or {B}."
+                    .into(),
+            );
+        });
+        let lp = render_prompt(&land, Tier::Four).expect("T4 land renders");
+        assert_eq!(lp.shape, PromptShape::UtilityLand);
+        assert!(lp.user.contains("with_triggered_ability"));
+
+        let artifact = mk_card(|c| {
+            c.name = "Complex Rock".into();
+            c.type_line = "Artifact".into();
+            c.oracle_text = Some(
+                "Line one.\nLine two.\n{T}: Add {C}.".into(),
+            );
+        });
+        assert_eq!(
+            render_prompt(&artifact, Tier::Four).unwrap().shape,
+            PromptShape::ActivatedArtifact
+        );
+
+        let equip = mk_card(|c| {
+            c.name = "Embercleave".into();
+            c.type_line = "Legendary Artifact — Equipment".into();
+            c.oracle_text = Some(
+                "Flash\nThis spell costs {1} less to cast for each attacking creature you control.\nEquip {3}".into(),
+            );
+        });
+        assert_eq!(
+            render_prompt(&equip, Tier::Four).unwrap().shape,
+            PromptShape::Equipment
+        );
+
+        let aura = mk_card(|c| {
+            c.name = "Complex Aura".into();
+            c.type_line = "Enchantment — Aura".into();
+            c.oracle_text = Some(
+                "Enchant creature\nEnchanted creature gets +1/+1.\nWhen enchanted creature dies, draw a card.".into(),
+            );
+        });
+        assert_eq!(
+            render_prompt(&aura, Tier::Four).unwrap().shape,
+            PromptShape::Aura
+        );
+    }
+
+    #[test]
+    fn non_normal_and_non_card_types_stay_unsupported_at_t4_t5() {
+        let split = mk_card(|c| {
+            c.name = "Fire // Ice".into();
+            c.layout = "split".into();
+            c.type_line = "Instant // Instant".into();
+            c.oracle_text = Some("Fire deals 2 damage.\n---\nTap target permanent.".into());
+        });
+        assert_eq!(
+            render_prompt(&split, Tier::Four).unwrap_err(),
+            Unsupported::TierOutOfScope(Tier::Four)
+        );
+
+        let conspiracy = mk_card(|c| {
+            c.name = "Power Play".into();
+            c.type_line = "Conspiracy".into();
+            c.oracle_text = Some("You are the starting player.".into());
+        });
+        assert_eq!(
+            render_prompt(&conspiracy, Tier::Five).unwrap_err(),
+            Unsupported::TierOutOfScope(Tier::Five)
+        );
     }
 
     #[test]

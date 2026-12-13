@@ -780,6 +780,8 @@ fn prompt_shape_name(s: PromptShape) -> &'static str {
         PromptShape::Aura => "Aura",
         PromptShape::Planeswalker => "Planeswalker",
         PromptShape::MultiAbilityCreature => "MultiAbilityCreature",
+        PromptShape::ComplexSpell => "ComplexSpell",
+        PromptShape::MultiAbilityEnchantment => "MultiAbilityEnchantment",
     }
 }
 
@@ -1136,12 +1138,13 @@ mod tests {
             "rarity":"common","set":"tst","layout":"normal"
         },
         {
-            "id":"fireball-1","oracle_id":"fireball","name":"Test Fireball",
-            "mana_cost":"{X}{R}","cmc":1.0,
-            "type_line":"Sorcery","oracle_text":"Test Fireball deals X damage to any target.",
-            "colors":["R"],"color_identity":["R"],"keywords":[],
+            "id":"flip-pw-1","oracle_id":"flip-pw","name":"Test Flip Walker",
+            "mana_cost":"{2}{U}","cmc":3.0,
+            "type_line":"Legendary Planeswalker — Test","oracle_text":"+1: Draw a card.\n-2: Return target creature to its owner's hand.",
+            "loyalty":"3",
+            "colors":["U"],"color_identity":["U"],"keywords":[],
             "legalities":{"standard":"legal"},
-            "rarity":"common","set":"tst","layout":"normal"
+            "rarity":"mythic","set":"tst","layout":"transform"
         }
     ]"#;
 
