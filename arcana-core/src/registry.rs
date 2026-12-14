@@ -252,6 +252,111 @@ pub struct CardDefinition {
     /// [`crate::legal_actions`] beside the continuous cost modifiers at
     /// every site that prices a cast of the main face.
     pub spell_cost_reduction: Option<SpellCostReductionFn>,
+    /// Mandatory additional costs printed on this card's main spell face
+    /// ("As an additional cost to cast this spell, …", CR 118.8 / 601.2f).
+    /// Empty for almost every card. Multiple entries are conjunctive (all
+    /// must be paid); use [`SpellAdditionalCost::Either`] for an "or"
+    /// choice such as Lightning Axe ("discard a card or pay {5}"). Enforced
+    /// at every site that casts the main face, including alternative-cost
+    /// and free casts (CR 118.9d).
+    pub spell_additional_costs: Vec<SpellAdditionalCost>,
+}
+
+/// A mandatory additional cost printed on a spell's main face
+/// ("As an additional cost to cast this spell, …", CR 118.8 / 601.2f).
+///
+/// Unlike optional additional costs such as Kicker (CR 702.32), a mandatory
+/// additional cost must be paid on every cast of the face it is printed on,
+/// including alternative-cost and free casts (Flashback, Madness, Spell
+/// Queller's `WithoutPayingManaCost`, resolution-time casts; CR 118.9d).
+/// Paying a [`Self::PayMana`] branch adds to the total mana cost without
+/// marking the spell kicked and without changing its mana value (CR 202.3).
+#[derive(Clone, Debug)]
+pub enum SpellAdditionalCost {
+    /// Discard `count` chosen card(s) matching `filter` from your hand
+    /// (excluding the card being cast itself, CR 601.2a). Use
+    /// `ObjectFilter::default()` for "a card".
+    Discard {
+        filter: crate::targets::ObjectFilter,
+        count: u32,
+    },
+    /// Sacrifice `count` chosen permanent(s) you control matching `filter`
+    /// (CR 118.8). Controller is always restricted to the caster at
+    /// enumeration time.
+    Sacrifice {
+        filter: crate::targets::ObjectFilter,
+        count: u32,
+    },
+    /// Pay `amount` life (legal only when `player.life >= amount as i32` or
+    /// `amount == 0`, CR 119.4).
+    PayLife(u32),
+    /// Pay additional mana. Concatenated onto the spell's mana cost before
+    /// CR 601.2f cost modifiers and reductions apply; does NOT set
+    /// `StackEntry::kicked` and does NOT change the spell's mana value.
+    PayMana(ManaCost),
+    /// Exile `count` chosen card(s) matching `filter` from your graveyard
+    /// (excluding the card being cast itself).
+    ExileFromGraveyard {
+        filter: crate::targets::ObjectFilter,
+        count: u32,
+    },
+    /// Choose one of two mandatory additional cost alternatives ("discard
+    /// a card or pay {5}", Lightning Axe; "sacrifice a creature or discard
+    /// a card", Bone Shards).
+    Either(Box<SpellAdditionalCost>, Box<SpellAdditionalCost>),
+}
+
+impl SpellAdditionalCost {
+    /// "Discard `count` card(s)" (any card in hand, excluding self).
+    pub fn discard(count: u32) -> Self {
+        Self::Discard { filter: crate::targets::ObjectFilter::default(), count }
+    }
+
+    /// "Discard `count` [filtered] card(s)" from hand, excluding self.
+    pub fn discard_filtered(filter: crate::targets::ObjectFilter, count: u32) -> Self {
+        Self::Discard { filter, count }
+    }
+
+    /// "Sacrifice `count` [filtered] permanent(s)" you control.
+    pub fn sacrifice(filter: crate::targets::ObjectFilter, count: u32) -> Self {
+        Self::Sacrifice { filter, count }
+    }
+
+    /// "Pay `amount` life."
+    pub fn pay_life(amount: u32) -> Self {
+        Self::PayLife(amount)
+    }
+
+    /// "Pay `{...}`" as an additional mana cost (not kicker).
+    pub fn pay_mana(cost: ManaCost) -> Self {
+        Self::PayMana(cost)
+    }
+
+    /// "Exile `count` [filtered] card(s) from your graveyard."
+    pub fn exile_from_graveyard(filter: crate::targets::ObjectFilter, count: u32) -> Self {
+        Self::ExileFromGraveyard { filter, count }
+    }
+
+    /// "Pay `a` or `b`" (disjunctive mandatory additional cost).
+    pub fn either(a: Self, b: Self) -> Self {
+        Self::Either(Box::new(a), Box::new(b))
+    }
+
+    /// Upper bound on generic mana pips this clause can add to a spell's
+    /// total mana cost. Used by delve/improvise validation in `engine.rs`.
+    pub(crate) fn max_additional_generic(&self) -> u32 {
+        match self {
+            Self::PayMana(cost) => cost.components.iter().filter_map(|c| match c {
+                crate::mana::ManaCostComponent::Generic(n) => Some(*n),
+                _ => None,
+            }).sum(),
+            Self::Either(a, b) => a.max_additional_generic().max(b.max_additional_generic()),
+            Self::Discard { .. }
+            | Self::Sacrifice { .. }
+            | Self::PayLife(_)
+            | Self::ExileFromGraveyard { .. } => 0,
+        }
+    }
 }
 
 /// A spell's own dynamic reduction of its generic mana cost: "this spell
@@ -326,7 +431,17 @@ impl CardDefinition {
             free_cast_from_hand: None,
             exert_as_attacks: false,
             spell_cost_reduction: None,
+            spell_additional_costs: Vec::new(),
         }
+    }
+
+    /// "As an additional cost to cast this spell, …" (CR 118.8 / 601.2f).
+    /// Chain multiple calls for conjunctive costs; use
+    /// [`SpellAdditionalCost::either`] for an "or" choice. See
+    /// [`Self::spell_additional_costs`].
+    pub fn with_additional_cost(mut self, cost: SpellAdditionalCost) -> Self {
+        self.spell_additional_costs.push(cost);
+        self
     }
 
     /// "This spell costs {N} less to cast for …". See

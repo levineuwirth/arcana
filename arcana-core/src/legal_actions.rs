@@ -279,12 +279,14 @@ fn enumerate_pick_subsets(
 /// selection, X fixed at 0 (CR 107.3b), unkicked and kicked (kicker is an
 /// additional cost, still paid), each with a payment plan for what is owed.
 /// What is owed follows CR 601.2f: nothing for the mana cost, plus the
-/// kicker, plus cost increases, less cost reductions, so a reduction
-/// applies to the kicker. Card-type timing doesn't apply (CR 608.2g); the
-/// casting restrictions the engine models do. No cost-reduction track:
-/// delve and convoke reduce a mana cost, and none is paid. Empty when
-/// `object` isn't an exiled card `player` owns, or has no legal cast.
-/// Mandatory additional casting costs aren't modeled for any cast.
+/// kicker and any mandatory additional mana cost, plus cost increases, less
+/// cost reductions, so a reduction applies to kicker and additional mana
+/// costs. Mandatory additional costs (CR 118.8 / 118.9d) on the main face
+/// still apply. Card-type timing doesn't apply (CR 608.2g); the casting
+/// restrictions the engine models do. No cost-reduction track: delve and
+/// convoke reduce a mana cost, and none is paid. Empty when `object` isn't
+/// an exiled card `player` owns, or has no legal cast with the current
+/// floating mana pool.
 pub fn casts_without_paying(
     state: &GameState,
     registry: &CardRegistry,
@@ -297,6 +299,51 @@ pub fn casts_without_paying(
             face, chars, spell_ability));
     }
     out
+}
+
+/// True if `player` can cast the exiled card `object` without paying its
+/// mana cost — either right now from their floating pool, or after tapping
+/// mana abilities in the resolution mana window (A1.5cd) to cover a
+/// mandatory additional mana cost (e.g. Lightning Axe's `{5}` with an empty
+/// hand) or a cost tax (e.g. Thalia). Used by effects like Spell Queller's
+/// leave-the-battlefield trigger to decide whether to post
+/// [`crate::effects::Effect::OfferCastWithoutPaying`].
+pub fn can_cast_without_paying(
+    state: &GameState,
+    registry: &CardRegistry,
+    player: PlayerId,
+    object: ObjectId,
+) -> bool {
+    if !casts_without_paying(state, registry, player, object).is_empty() {
+        return true;
+    }
+    if !free_cast_can_owe_mana(state, registry, player, object) {
+        return false;
+    }
+    let avail = available_mana(state, player, registry);
+    let mut sim = state.clone();
+    sim.player_mut(player).mana_pool = avail.clone();
+    if !casts_without_paying(&sim, registry, player, object).is_empty() {
+        return true;
+    }
+    // Flexible-source fallback (dual lands whose non-default color might
+    // pay a colored mandatory additional cost): only fall back when total
+    // available mana can actually cover the cheapest castable variant.
+    if !player_has_flexible_mana_source(state, player, registry) {
+        return false;
+    }
+    let kicker = crate::engine::kicker_cost_for(state, object);
+    let min_pips = resolution_cast_faces(state, registry, player, object)
+        .into_iter()
+        .filter(|(_, _, sa)| !castable_modes(state, object, player, *sa).is_empty())
+        .flat_map(|(_, chars, _)| {
+            let mandatory = mandatory_additional_cost_variants(state, registry, object, chars, player);
+            let delta = cast_cost_delta(state, registry, object, chars, player);
+            combine_cost_variants(&crate::mana::ManaCost::default(), kicker.as_ref(), &mandatory, delta)
+        })
+        .map(|(cost, _)| total_pips(&cost))
+        .min();
+    min_pips.is_some_and(|need| avail.total() >= need as usize)
 }
 
 /// The faces `player` may cast the exiled card `object` as during the
@@ -380,18 +427,402 @@ pub(crate) fn cast_cost_delta(
     state.spell_cost_delta(chars, caster).saturating_sub(own)
 }
 
+/// Bound on mandatory additional-cost combinations enumerated for one spell
+/// cast (mirrors [`MAX_TARGET_SELECTIONS`]). Normal hands/boards stay well
+/// below this; the cap prevents combinatorial blow-up on huge boards.
+const MAX_ADDITIONAL_COST_VARIANTS: usize = 256;
+
+/// Equivalence key for a battlefield permanent when deduplicating
+/// mandatory spell sacrifice costs (`SpellAdditionalCost::Sacrifice`).
+/// Collapses identical permanents (e.g. 24 untapped Treasure tokens) while
+/// keeping permanents distinct whenever tapping, summoning sickness,
+/// counters, damage, attachments, owner, token/commodity identity, P/T, or
+/// keywords differ.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+struct SacrificeEquivKey {
+    card_id: crate::types::CardId,
+    name: crate::types::SmallString,
+    commodity: Option<crate::effects::CommodityToken>,
+    is_token: bool,
+    owner: PlayerId,
+    status: crate::types::PermanentStatus,
+    damage_marked: u32,
+    has_deathtouch_damage: bool,
+    attached_to: Option<ObjectId>,
+    attachments: Vec<ObjectId>,
+    counters: Vec<(String, u32)>,
+    power: Option<i32>,
+    toughness: Option<i32>,
+    keywords: Vec<crate::effects::KeywordAbility>,
+}
+
+fn sacrifice_equivalence_key(state: &GameState, id: ObjectId) -> SacrificeEquivKey {
+    let Some(o) = state.objects.get(id) else {
+        return SacrificeEquivKey {
+            card_id: 0,
+            name: crate::types::SmallString::default(),
+            commodity: None,
+            is_token: false,
+            owner: 0,
+            status: crate::types::PermanentStatus::default(),
+            damage_marked: 0,
+            has_deathtouch_damage: false,
+            attached_to: None,
+            attachments: Vec::new(),
+            counters: Vec::new(),
+            power: None,
+            toughness: None,
+            keywords: Vec::new(),
+        };
+    };
+    let mut counters: Vec<(String, u32)> = o.counters.iter()
+        .filter(|(_, &v)| v > 0)
+        .map(|(k, &v)| (format!("{k:?}"), v))
+        .collect();
+    counters.sort();
+    let mut keywords = state.effective_keywords(id);
+    keywords.sort_by_key(|k| format!("{k:?}"));
+    SacrificeEquivKey {
+        card_id: o.card_id,
+        name: o.characteristics.name,
+        commodity: o.commodity,
+        is_token: o.is_token,
+        owner: o.owner,
+        status: o.status,
+        damage_marked: o.damage_marked,
+        has_deathtouch_damage: o.has_deathtouch_damage,
+        attached_to: o.attached_to,
+        attachments: o.attachments.clone(),
+        counters,
+        power: state.computed_power(id),
+        toughness: state.computed_toughness(id),
+        keywords,
+    }
+}
+
+/// Enumerate up to `cap` exact-size `k`-combinations of `items`, grouped by
+/// equivalence key so identical items collapse onto a count axis (picking
+/// the lowest-id representatives of each group). Generates lazily without
+/// ever materializing the full ungrouped combination space.
+fn enumerate_equivalence_exact<T, K, F>(
+    items: &[T],
+    k: usize,
+    cap: usize,
+    key_fn: F,
+) -> Vec<Vec<T>>
+where
+    T: Copy,
+    K: Eq + std::hash::Hash,
+    F: Fn(&T) -> K,
+{
+    if cap == 0 {
+        return Vec::new();
+    }
+    if k == 0 {
+        return vec![Vec::new()];
+    }
+    if items.len() < k {
+        return Vec::new();
+    }
+    let mut groups: Vec<Vec<T>> = Vec::new();
+    let mut key_to_idx: crate::collections::HashMap<K, usize> =
+        crate::collections::HashMap::default();
+    for item in items {
+        let key = key_fn(item);
+        match key_to_idx.get(&key) {
+            Some(&idx) => groups[idx].push(*item),
+            None => {
+                let idx = groups.len();
+                key_to_idx.insert(key, idx);
+                groups.push(vec![*item]);
+            }
+        }
+    }
+    let mut suffix_cap = vec![0usize; groups.len() + 1];
+    for g in (0..groups.len()).rev() {
+        suffix_cap[g] = suffix_cap[g + 1] + groups[g].len();
+    }
+    if suffix_cap[0] < k {
+        return Vec::new();
+    }
+
+    let mut out: Vec<Vec<T>> = Vec::new();
+    let mut current: Vec<T> = Vec::with_capacity(k);
+    let mut remaining = k;
+    let mut takes: Vec<usize> = Vec::with_capacity(groups.len());
+    'enter: loop {
+        if out.len() >= cap {
+            return out;
+        }
+        let g = takes.len();
+        if g == groups.len() {
+            out.push(current.clone());
+        } else {
+            let min_take = remaining.saturating_sub(suffix_cap[g + 1]);
+            for item in groups[g].iter().take(min_take) {
+                current.push(*item);
+            }
+            remaining -= min_take;
+            takes.push(min_take);
+            continue 'enter;
+        }
+        loop {
+            let Some(lvl) = takes.len().checked_sub(1) else { return out };
+            let take = takes[lvl];
+            let max_take = groups[lvl].len().min(remaining + take);
+            if take < max_take {
+                current.push(groups[lvl][take]);
+                remaining -= 1;
+                takes[lvl] = take + 1;
+                continue 'enter;
+            }
+            for _ in 0..take {
+                current.pop();
+            }
+            remaining += take;
+            takes.pop();
+        }
+    }
+}
+
+/// Collect every object id already consumed by earlier additional-cost
+/// payments (discard, sacrifice, or graveyard exile).
+fn consumed_object_ids(payments: &[crate::actions::AdditionalCostPayment]) -> Vec<ObjectId> {
+    use crate::actions::AdditionalCostPayment as A;
+    let mut ids = Vec::new();
+    for p in payments {
+        match p {
+            A::Discard(id) | A::Sacrifice(id) => ids.push(*id),
+            A::ExileFromGraveyard(list) => ids.extend(list.iter().copied()),
+            _ => {}
+        }
+    }
+    ids
+}
+
+/// Enumerate every legal payment option for one [`crate::registry::SpellAdditionalCost`]
+/// clause as `(extra_mana, non_mana_payments)`, excluding `object` itself
+/// and any id in `already_consumed` (from earlier conjunctive clauses).
+/// Returns an empty `Vec` when the clause cannot be paid in the current game state.
+fn enumerate_spell_additional_cost(
+    clause: &crate::registry::SpellAdditionalCost,
+    state: &GameState,
+    player: PlayerId,
+    object: ObjectId,
+    already_consumed: &[ObjectId],
+    cap: usize,
+) -> Vec<(crate::mana::ManaCost, Vec<crate::actions::AdditionalCostPayment>)> {
+    use crate::actions::AdditionalCostPayment as A;
+    use crate::registry::SpellAdditionalCost as C;
+    if cap == 0 {
+        return Vec::new();
+    }
+    match clause {
+        C::Discard { filter, count } => {
+            let n = *count as usize;
+            if n == 0 {
+                return vec![(crate::mana::ManaCost::default(), Vec::new())];
+            }
+            let candidates: Vec<ObjectId> = sorted_ids_in_zone(state, Zone::Hand(player))
+                .into_iter()
+                .filter(|&id| id != object && !already_consumed.contains(&id))
+                .filter(|&id| state.objects.get(id)
+                    .is_some_and(|o| filter.matches_with_source(o, state, object, player)))
+                .collect();
+            enumerate_equivalence_exact(&candidates, n, cap, |&id| object_equivalence_key(state, id))
+                .into_iter()
+                .map(|combo| (
+                    crate::mana::ManaCost::default(),
+                    combo.into_iter().map(A::Discard).collect(),
+                ))
+                .collect()
+        }
+        C::Sacrifice { filter, count } => {
+            let n = *count as usize;
+            if n == 0 {
+                return vec![(crate::mana::ManaCost::default(), Vec::new())];
+            }
+            let candidates: Vec<ObjectId> = sorted_ids_in_zone(state, Zone::Battlefield)
+                .into_iter()
+                .filter(|&id| id != object && !already_consumed.contains(&id))
+                .filter(|&id| state.objects.get(id).is_some_and(|o|
+                    o.controller == player
+                        && filter.matches_with_source(o, state, object, player)))
+                .collect();
+            enumerate_equivalence_exact(&candidates, n, cap, |&id| sacrifice_equivalence_key(state, id))
+                .into_iter()
+                .map(|combo| (
+                    crate::mana::ManaCost::default(),
+                    combo.into_iter().map(A::Sacrifice).collect(),
+                ))
+                .collect()
+        }
+        C::PayLife(amount) => {
+            // CR 119.4 — a player can't pay more life than they have; paying
+            // 0 life is always legal.
+            if *amount == 0 {
+                vec![(crate::mana::ManaCost::default(), Vec::new())]
+            } else if state.player(player).life >= *amount as i32 {
+                vec![(crate::mana::ManaCost::default(), vec![A::PayLife(*amount)])]
+            } else {
+                Vec::new()
+            }
+        }
+        C::PayMana(cost) => {
+            vec![(cost.clone(), Vec::new())]
+        }
+        C::ExileFromGraveyard { filter, count } => {
+            let n = *count as usize;
+            if n == 0 {
+                return vec![(crate::mana::ManaCost::default(), Vec::new())];
+            }
+            let candidates: Vec<ObjectId> = sorted_ids_in_zone(state, Zone::Graveyard(player))
+                .into_iter()
+                .filter(|&id| id != object && !already_consumed.contains(&id))
+                .filter(|&id| state.objects.get(id)
+                    .is_some_and(|o| filter.matches_with_source(o, state, object, player)))
+                .collect();
+            enumerate_equivalence_exact(&candidates, n, cap, |&id| object_equivalence_key(state, id))
+                .into_iter()
+                .map(|combo| (
+                    crate::mana::ManaCost::default(),
+                    vec![A::ExileFromGraveyard(combo)],
+                ))
+                .collect()
+        }
+        C::Either(a, b) => {
+            let mut out = enumerate_spell_additional_cost(a, state, player, object, already_consumed, cap);
+            let rem = cap.saturating_sub(out.len());
+            if rem > 0 {
+                out.extend(enumerate_spell_additional_cost(b, state, player, object, already_consumed, rem));
+            }
+            out
+        }
+    }
+}
+
+/// Total life spent across a list of additional-cost payments.
+fn total_life_paid(list: &[crate::actions::AdditionalCostPayment]) -> u32 {
+    list.iter().filter_map(|p| match p {
+        crate::actions::AdditionalCostPayment::PayLife(n) => Some(*n),
+        _ => None,
+    }).fold(0u32, u32::saturating_add)
+}
+
+/// Enumerate every legal way to satisfy the mandatory additional costs
+/// printed on `object`'s main face ([`crate::registry::CardDefinition::spell_additional_costs`]).
+///
+/// Applies only when casting the main face (`def.name == chars.name`),
+/// matching [`cast_cost_delta`]. Returns a single empty `(ManaCost::default(),
+/// Vec::new())` entry when no mandatory additional cost is declared; returns
+/// an empty `Vec` when a declared mandatory cost cannot be paid.
+fn mandatory_additional_cost_variants(
+    state: &GameState,
+    registry: &CardRegistry,
+    object: ObjectId,
+    chars: &crate::objects::Characteristics,
+    player: PlayerId,
+) -> Vec<(crate::mana::ManaCost, Vec<crate::actions::AdditionalCostPayment>)> {
+    let Some(clauses) = state.objects.get(object)
+        .and_then(|o| registry.get(o.card_id))
+        .filter(|def| def.name == chars.name && !def.spell_additional_costs.is_empty())
+        .map(|def| &def.spell_additional_costs)
+    else {
+        return vec![(crate::mana::ManaCost::default(), Vec::new())];
+    };
+
+    let mut acc: Vec<(crate::mana::ManaCost, Vec<crate::actions::AdditionalCostPayment>)> =
+        vec![(crate::mana::ManaCost::default(), Vec::new())];
+    let life = state.player(player).life;
+    for clause in clauses {
+        let mut next = Vec::new();
+        'outer: for (acc_mana, acc_pay) in &acc {
+            let consumed = consumed_object_ids(acc_pay);
+            let rem_cap = MAX_ADDITIONAL_COST_VARIANTS.saturating_sub(next.len());
+            let options = enumerate_spell_additional_cost(
+                clause, state, player, object, &consumed, rem_cap);
+            let acc_life = total_life_paid(acc_pay);
+            for (opt_mana, opt_pay) in options {
+                let opt_life = total_life_paid(&opt_pay);
+                let combined_life = acc_life.saturating_add(opt_life);
+                if combined_life > 0 && life < combined_life as i32 { continue; }
+                let mut mana = acc_mana.clone();
+                mana.components.extend(opt_mana.components.iter().copied());
+                let mut pay = acc_pay.clone();
+                pay.extend(opt_pay);
+                next.push((mana, pay));
+                if next.len() >= MAX_ADDITIONAL_COST_VARIANTS {
+                    break 'outer;
+                }
+            }
+        }
+        if next.is_empty() {
+            return Vec::new();
+        }
+        acc = next;
+    }
+    acc
+}
+
+/// Combine a cast's base mana cost, optional kicker cost, mandatory
+/// additional cost variants, and CR 601.2f `delta` (taxes less reductions).
+///
+/// Per CR 601.2f, additional mana costs (kicker and [`SpellAdditionalCost::PayMana`])
+/// are summed with the base/alternative cost BEFORE `delta` is applied, so
+/// cost reductions reach their generic component too.
+fn combine_cost_variants(
+    base: &crate::mana::ManaCost,
+    kicker: Option<&crate::mana::ManaCost>,
+    mandatory: &[(crate::mana::ManaCost, Vec<crate::actions::AdditionalCostPayment>)],
+    delta: i32,
+) -> Vec<(crate::mana::ManaCost, Vec<crate::actions::AdditionalCostPayment>)> {
+    let mut out = Vec::with_capacity(mandatory.len() * if kicker.is_some() { 2 } else { 1 });
+    for (mand_mana, mand_pay) in mandatory {
+        let mut cost = base.clone();
+        cost.components.extend(mand_mana.components.iter().copied());
+        out.push((cost.with_generic_delta(delta), mand_pay.clone()));
+    }
+    if let Some(kc) = kicker {
+        for (mand_mana, mand_pay) in mandatory {
+            let mut cost = base.clone();
+            cost.components.extend(kc.components.iter().copied());
+            cost.components.extend(mand_mana.components.iter().copied());
+            let mut pay = Vec::with_capacity(mand_pay.len() + 1);
+            pay.push(crate::actions::AdditionalCostPayment::Kicker);
+            pay.extend(mand_pay.iter().cloned());
+            out.push((cost.with_generic_delta(delta), pay));
+        }
+    }
+    out
+}
+
+/// True if at least one legal cost variant of a cast owes non-zero mana
+/// after applying `delta`. Used to decide whether a resolution-time cast
+/// choice opens a mana-tapping window (A1.5cd).
+fn any_variant_owes_mana(
+    base: &crate::mana::ManaCost,
+    kicker: Option<&crate::mana::ManaCost>,
+    mandatory: &[(crate::mana::ManaCost, Vec<crate::actions::AdditionalCostPayment>)],
+    delta: i32,
+) -> bool {
+    combine_cost_variants(base, kicker, mandatory, delta)
+        .iter()
+        .any(|(cost, _)| !cost.is_empty())
+}
+
 /// Can a free cast of `object` by `player` ask for mana at all: a kicker,
-/// or a cost increase on a face it may be cast as (CR 601.2f)? A cast that
-/// owes nothing asks for no payment, so it opens no mana window, and
-/// neither does a card that can't be cast (A1.5cd).
+/// a mandatory additional mana cost, or a cost increase on a face it may be
+/// cast as (CR 601.2f)? A cast that owes nothing asks for no payment, so it
+/// opens no mana window, and neither does a card that can't be cast (A1.5cd).
 fn free_cast_can_owe_mana(
     state: &GameState, registry: &CardRegistry, player: PlayerId, object: ObjectId,
 ) -> bool {
     let kicker = crate::engine::kicker_cost_for(state, object);
-    resolution_cast_faces(state, registry, player, object).into_iter().any(|(_, chars, _)| {
+    resolution_cast_faces(state, registry, player, object).into_iter().any(|(_, chars, spell_ability)| {
+        if castable_modes(state, object, player, spell_ability).is_empty() { return false; }
+        let mandatory = mandatory_additional_cost_variants(state, registry, object, chars, player);
         let delta = cast_cost_delta(state, registry, object, chars, player);
-        !crate::mana::ManaCost::default().with_generic_delta(delta).is_empty()
-            || kicker.as_ref().is_some_and(|k| !k.with_generic_delta(delta).is_empty())
+        any_variant_owes_mana(&crate::mana::ManaCost::default(), kicker.as_ref(), &mandatory, delta)
     })
 }
 
@@ -401,11 +832,11 @@ fn free_cast_can_owe_mana(
 /// as a spell, under the gates of [`resolution_cast_faces`]: card-type
 /// timing doesn't apply, the casting restrictions the engine models do.
 /// For each face: every mode combination with a legal target selection,
-/// each X the pool could cover, unkicked and kicked, each with a payment
-/// plan from the pool for the face's mana cost and the kicker, after cost
-/// changes (CR 601.2f). No alternative cost and no cost-reduction track
-/// (delve, convoke, improvise); mandatory additional costs aren't modeled
-/// for any cast. Empty while nothing is affordable: the choice's mana
+/// each X the pool could cover, unkicked and kicked, combined with any
+/// mandatory additional costs printed on the main face, each with a payment
+/// plan from the pool for the total mana cost after cost changes (CR 601.2f).
+/// No alternative cost and no cost-reduction track (delve, convoke,
+/// improvise). Empty while nothing is affordable: the choice's mana
 /// window (A1.5cd) lets the player tap for it.
 pub fn casts_during_resolution(
     state: &GameState,
@@ -419,6 +850,8 @@ pub fn casts_during_resolution(
     for (face, chars, spell_ability) in resolution_cast_faces(state, registry, player, object) {
         // CR 118.6 — a face with no mana cost can't be paid for.
         let Some(printed) = chars.mana_cost.clone() else { continue };
+        let mandatory = mandatory_additional_cost_variants(state, registry, object, chars, player);
+        if mandatory.is_empty() { continue; }
         let delta = cast_cost_delta(state, registry, object, chars, player);
         let ctx = SpendContext::for_spell(chars.types, chars.colors);
         let has_x = printed.x_count() > 0;
@@ -426,13 +859,7 @@ pub fn casts_during_resolution(
         for (modes, selections) in castable_modes(state, object, player, spell_ability) {
             for &x in &x_values {
                 let base = if has_x { printed.with_x_expanded(x) } else { printed.clone() };
-                let mut variants = vec![(base.with_generic_delta(delta), Vec::new())];
-                if let Some(kicker) = &kicker {
-                    let mut kicked = base.clone();
-                    kicked.components.extend(kicker.components.iter().copied());
-                    variants.push((kicked.with_generic_delta(delta),
-                        vec![crate::actions::AdditionalCostPayment::Kicker]));
-                }
+                let variants = combine_cost_variants(&base, kicker.as_ref(), &mandatory, delta);
                 for (cost, additional_costs) in &variants {
                     for plan in enumerate_payment_plans(cost, pool, None, &ctx) {
                         for targets in &selections {
@@ -494,9 +921,9 @@ fn resolution_cast_can_owe_mana(
         .any(|(_, chars, spell_ability)| {
             let Some(printed) = chars.mana_cost.as_ref() else { return false };
             if castable_modes(state, object, player, spell_ability).is_empty() { return false; }
+            let mandatory = mandatory_additional_cost_variants(state, registry, object, chars, player);
             let delta = cast_cost_delta(state, registry, object, chars, player);
-            !printed.with_generic_delta(delta).is_empty()
-                || kicker.as_ref().is_some_and(|k| !k.with_generic_delta(delta).is_empty())
+            any_variant_owes_mana(printed, kicker.as_ref(), &mandatory, delta)
         })
 }
 
@@ -514,14 +941,13 @@ fn free_casts_for_face(
     let kicker = crate::engine::kicker_cost_for(state, object);
     let mut out = Vec::new();
     if cast_restricted(state, player, registry, chars.types) { return Vec::new(); }
+    let mandatory = mandatory_additional_cost_variants(state, registry, object, chars, player);
+    if mandatory.is_empty() { return Vec::new(); }
     let delta = cast_cost_delta(state, registry, object, chars, player);
     let ctx = SpendContext::for_spell(chars.types, chars.colors);
     let x_value = chars.mana_cost.as_ref().filter(|c| c.x_count() > 0).map(|_| 0);
-    let mut variants = vec![(crate::mana::ManaCost::default().with_generic_delta(delta), Vec::new())];
-    if let Some(kicker) = &kicker {
-        variants.push((kicker.with_generic_delta(delta),
-            vec![crate::actions::AdditionalCostPayment::Kicker]));
-    }
+    let variants = combine_cost_variants(
+        &crate::mana::ManaCost::default(), kicker.as_ref(), &mandatory, delta);
     let mode_combos: Vec<Vec<crate::stack::ModeChoice>> =
         match spell_ability.and_then(|sa| sa.modal.as_ref()) {
             None => vec![Vec::new()],
@@ -1767,6 +2193,9 @@ fn legal_priority_actions(
         // emitted action is a snapshot marker only (the actual mana
         // is in `mana_payment`).
         let kicker_cost_opt = crate::engine::kicker_cost_for(state, id);
+        let mandatory_variants =
+            mandatory_additional_cost_variants(state, registry, id, cast_chars, player);
+        if mandatory_variants.is_empty() { continue; }
 
         for modes in &mode_combos {
             // Effective target requirements for this mode combo.
@@ -1794,31 +2223,27 @@ fn legal_priority_actions(
             };
             let x_value = if has_x { Some(x) } else { None };
 
-            // Kicker fork. For a kickable spell we enumerate both the
-            // unkicked and the kicked track; the kicked variant adds
-            // the kicker cost's components to the base cost and
-            // stamps `AdditionalCostPayment::Kicker` into the emitted
-            // action so the stack entry can be flagged at apply time.
-            let mut kicker_variants: Vec<(
-                crate::mana::ManaCost,
-                Vec<crate::actions::AdditionalCostPayment>,
-            )> = vec![(base_cost.with_generic_delta(cost_delta), Vec::new())];
-            if let Some(ref kc) = kicker_cost_opt {
-                let mut kicked_cost = base_cost.clone();
-                kicked_cost.components.extend(kc.components.iter().copied());
-                kicker_variants.push((
-                    kicked_cost.with_generic_delta(cost_delta),
-                    vec![crate::actions::AdditionalCostPayment::Kicker],
-                ));
-            }
+            // Additional-cost fork: combine base cost with any mandatory
+            // additional cost branches (CR 118.8) and optional kicker
+            // (CR 702.32), then apply CR 601.2f cost modifiers/reductions.
+            let cost_variants = combine_cost_variants(
+                &base_cost, kicker_cost_opt.as_ref(), &mandatory_variants, cost_delta);
 
-            for (cost, kicker_additional) in &kicker_variants {
+            for (cost, kicker_additional) in &cost_variants {
             let gen_cap = generic_total(cost);
 
             // --- Delve track (only generic pips reducible) ----------
             let delve_subsets: Vec<Vec<ObjectId>> =
                 if delve_available && gen_cap > 0 {
-                    enumerate_delve_subsets(state, player, gen_cap as usize)
+                    let already_exiled: Vec<ObjectId> = kicker_additional.iter()
+                        .filter_map(|p| match p {
+                            crate::actions::AdditionalCostPayment::ExileFromGraveyard(ids) => Some(ids.as_slice()),
+                            _ => None,
+                        })
+                        .flatten()
+                        .copied()
+                        .collect();
+                    enumerate_delve_subsets(state, player, gen_cap as usize, &already_exiled)
                 } else {
                     vec![Vec::new()]
                 };
@@ -1968,6 +2393,9 @@ fn legal_priority_actions(
         // CR 702.33c), enumerate each separately.
         let flashback_costs = crate::engine::all_flashback_costs_for(state, id);
         if flashback_costs.is_empty() { continue; }
+        let mandatory_variants =
+            mandatory_additional_cost_variants(state, registry, id, &obj.characteristics, player);
+        if mandatory_variants.is_empty() { continue; }
 
         let reqs: Vec<TargetRequirement> = registry.get(obj.card_id)
             .and_then(|def| def.spell_ability.as_ref())
@@ -2000,26 +2428,29 @@ fn legal_priority_actions(
             };
 
             for &x in &x_values {
-                let cost = if has_x {
+                let base_cost = if has_x {
                     printed_fb_cost.with_x_expanded(x)
                 } else {
                     printed_fb_cost.clone()
                 };
                 let x_value = if has_x { Some(x) } else { None };
-                let plans = enumerate_payment_plans(
-                    &cost, &state.player(player).mana_pool, None, &ctx);
-                for plan in plans {
-                    for targets in &target_selections {
-                        actions.push(Action::CastSpell {
-                            object_id: id,
-                            targets: targets.clone(),
-                            modes: Vec::new(),
-                            mana_payment: plan.clone(),
-                            additional_costs: Vec::new(),
-                            x_value,
-                            cast_modifier: crate::actions::CastModifier::Flashback,
-                            cost_reductions: crate::actions::CostReductions::default(),
-                        });
+                let variants = combine_cost_variants(&base_cost, None, &mandatory_variants, 0);
+                for (cost, additional_costs) in &variants {
+                    let plans = enumerate_payment_plans(
+                        cost, &state.player(player).mana_pool, None, &ctx);
+                    for plan in plans {
+                        for targets in &target_selections {
+                            actions.push(Action::CastSpell {
+                                object_id: id,
+                                targets: targets.clone(),
+                                modes: Vec::new(),
+                                mana_payment: plan.clone(),
+                                additional_costs: additional_costs.clone(),
+                                x_value,
+                                cast_modifier: crate::actions::CastModifier::Flashback,
+                                cost_reductions: crate::actions::CostReductions::default(),
+                            });
+                        }
                     }
                 }
             }
@@ -2045,6 +2476,9 @@ fn legal_priority_actions(
 
         let Some(madness_cost) = crate::engine::madness_cost_for(state, id)
             else { continue; };
+        let mandatory_variants =
+            mandatory_additional_cost_variants(state, registry, id, &obj.characteristics, player);
+        if mandatory_variants.is_empty() { continue; }
 
         let reqs: Vec<TargetRequirement> = registry.get(obj.card_id)
             .and_then(|def| def.spell_ability.as_ref())
@@ -2065,26 +2499,29 @@ fn legal_priority_actions(
         };
 
         for &x in &x_values {
-            let cost = if has_x {
+            let base_cost = if has_x {
                 madness_cost.with_x_expanded(x)
             } else {
                 madness_cost.clone()
             };
             let x_value = if has_x { Some(x) } else { None };
-            let plans = enumerate_payment_plans(
-                &cost, &state.player(player).mana_pool, None, &ctx);
-            for plan in plans {
-                for targets in &target_selections {
-                    actions.push(Action::CastSpell {
-                        object_id: id,
-                        targets: targets.clone(),
-                        modes: Vec::new(),
-                        mana_payment: plan.clone(),
-                        additional_costs: Vec::new(),
-                        x_value,
-                        cast_modifier: crate::actions::CastModifier::Madness,
-                        cost_reductions: crate::actions::CostReductions::default(),
-                    });
+            let variants = combine_cost_variants(&base_cost, None, &mandatory_variants, 0);
+            for (cost, additional_costs) in &variants {
+                let plans = enumerate_payment_plans(
+                    cost, &state.player(player).mana_pool, None, &ctx);
+                for plan in plans {
+                    for targets in &target_selections {
+                        actions.push(Action::CastSpell {
+                            object_id: id,
+                            targets: targets.clone(),
+                            modes: Vec::new(),
+                            mana_payment: plan.clone(),
+                            additional_costs: additional_costs.clone(),
+                            x_value,
+                            cast_modifier: crate::actions::CastModifier::Madness,
+                            cost_reductions: crate::actions::CostReductions::default(),
+                        });
+                    }
                 }
             }
         }
@@ -2308,8 +2745,10 @@ fn legal_priority_actions(
 
         let Some(printed_cost) = obj.characteristics.mana_cost.clone()
             else { continue; };
-        let printed_cost = printed_cost.with_generic_delta(
-            cast_cost_delta(state, registry, id, &obj.characteristics, player));
+        let mandatory_variants =
+            mandatory_additional_cost_variants(state, registry, id, &obj.characteristics, player);
+        if mandatory_variants.is_empty() { continue; }
+        let cost_delta = cast_cost_delta(state, registry, id, &obj.characteristics, player);
 
         let reqs: Vec<TargetRequirement> = registry.get(obj.card_id)
             .and_then(|def| def.spell_ability.as_ref())
@@ -2330,27 +2769,30 @@ fn legal_priority_actions(
         };
 
         for &x in &x_values {
-            let cost = if has_x {
+            let base_cost = if has_x {
                 printed_cost.with_x_expanded(x)
             } else {
                 printed_cost.clone()
             };
             let x_value = if has_x { Some(x) } else { None };
-            let plans = enumerate_payment_plans(
-                &cost, &state.player(player).mana_pool, None, &ctx);
-            for plan in plans {
-                for targets in &target_selections {
-                    actions.push(Action::CastSpell {
-                        object_id: id,
-                        targets: targets.clone(),
-                        modes: Vec::new(),
-                        mana_payment: plan.clone(),
-                        additional_costs: Vec::new(),
-                        x_value,
-                        cast_modifier:
-                            crate::actions::CastModifier::AdventureCreature,
-                        cost_reductions: crate::actions::CostReductions::default(),
-                    });
+            let variants = combine_cost_variants(&base_cost, None, &mandatory_variants, cost_delta);
+            for (cost, additional_costs) in &variants {
+                let plans = enumerate_payment_plans(
+                    cost, &state.player(player).mana_pool, None, &ctx);
+                for plan in plans {
+                    for targets in &target_selections {
+                        actions.push(Action::CastSpell {
+                            object_id: id,
+                            targets: targets.clone(),
+                            modes: Vec::new(),
+                            mana_payment: plan.clone(),
+                            additional_costs: additional_costs.clone(),
+                            x_value,
+                            cast_modifier:
+                                crate::actions::CastModifier::AdventureCreature,
+                            cost_reductions: crate::actions::CostReductions::default(),
+                        });
+                    }
                 }
             }
         }
@@ -2374,8 +2816,10 @@ fn legal_priority_actions(
 
         let Some(printed_cost) = obj.characteristics.mana_cost.clone()
             else { continue; };
-        let printed_cost = printed_cost.with_generic_delta(
-            cast_cost_delta(state, registry, id, &obj.characteristics, player));
+        let mandatory_variants =
+            mandatory_additional_cost_variants(state, registry, id, &obj.characteristics, player);
+        if mandatory_variants.is_empty() { continue; }
+        let cost_delta = cast_cost_delta(state, registry, id, &obj.characteristics, player);
 
         let reqs: Vec<TargetRequirement> = registry.get(obj.card_id)
             .and_then(|def| def.spell_ability.as_ref())
@@ -2396,27 +2840,30 @@ fn legal_priority_actions(
         };
 
         for &x in &x_values {
-            let cost = if has_x {
+            let base_cost = if has_x {
                 printed_cost.with_x_expanded(x)
             } else {
                 printed_cost.clone()
             };
             let x_value = if has_x { Some(x) } else { None };
-            let plans = enumerate_payment_plans(
-                &cost, &state.player(player).mana_pool, None, &ctx);
-            for plan in plans {
-                for targets in &target_selections {
-                    actions.push(Action::CastSpell {
-                        object_id: id,
-                        targets: targets.clone(),
-                        modes: Vec::new(),
-                        mana_payment: plan.clone(),
-                        additional_costs: Vec::new(),
-                        x_value,
-                        cast_modifier:
-                            crate::actions::CastModifier::ImpulsePlay,
-                        cost_reductions: crate::actions::CostReductions::default(),
-                    });
+            let variants = combine_cost_variants(&base_cost, None, &mandatory_variants, cost_delta);
+            for (cost, additional_costs) in &variants {
+                let plans = enumerate_payment_plans(
+                    cost, &state.player(player).mana_pool, None, &ctx);
+                for plan in plans {
+                    for targets in &target_selections {
+                        actions.push(Action::CastSpell {
+                            object_id: id,
+                            targets: targets.clone(),
+                            modes: Vec::new(),
+                            mana_payment: plan.clone(),
+                            additional_costs: additional_costs.clone(),
+                            x_value,
+                            cast_modifier:
+                                crate::actions::CastModifier::ImpulsePlay,
+                            cost_reductions: crate::actions::CostReductions::default(),
+                        });
+                    }
                 }
             }
         }
@@ -2863,9 +3310,13 @@ fn enumerate_delve_subsets(
     state: &GameState,
     player: PlayerId,
     max_generic: usize,
+    excluded: &[ObjectId],
 ) -> Vec<Vec<ObjectId>> {
     let candidates: Vec<ObjectId> =
-        sorted_ids_in_zone(state, Zone::Graveyard(player));
+        sorted_ids_in_zone(state, Zone::Graveyard(player))
+            .into_iter()
+            .filter(|id| !excluded.contains(id))
+            .collect();
     enumerate_equivalence_subsets(
         &candidates, max_generic, usize::MAX,
         |&id| object_equivalence_key(state, id),

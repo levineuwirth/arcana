@@ -82,7 +82,7 @@ fn offer_exiled_card(state: &GameState, trig: &PendingTrigger, reg: &CardRegistr
     linked.sort_unstable();
     linked.into_iter()
         .filter(|&(id, owner)|
-            !arcana_core::legal_actions::casts_without_paying(state, reg, owner, id).is_empty())
+            arcana_core::legal_actions::can_cast_without_paying(state, reg, owner, id))
         .map(|(id, _)| Effect::OfferCastWithoutPaying { object: id })
         .collect()
 }

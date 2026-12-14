@@ -563,6 +563,7 @@ fn if_control_three_artifacts(
   - `EntersWithSpec::TappedUnlessPayLife { life: 2 }` (shock-lands: "you may pay 2 life; if you don't, enters tapped")
   - `EntersWithSpec::TappedUnlessReveal { filter }` (reveal-lands: "you may reveal a [filter] card from your hand; if you don't, enters tapped")
 - Spell self cost reduction (CR 601.2f — "This spell costs {1} less to cast for each …", e.g. Embercleave): chain `.with_spell_cost_reduction(my_reduction_fn)` on `CardDefinition`, where `fn my_reduction_fn(state: &GameState, _card: ObjectId, caster: PlayerId, _reg: &CardRegistry) -> u32` returns the generic mana to subtract (floored at 0).
+- Mandatory additional spell costs (CR 118.8 / 601.2f — "As an additional cost to cast this spell, …", e.g. Lightning Axe, Thrill of Possibility, Village Rites, Bone Shards): import `SpellAdditionalCost` from `arcana_core::registry` and chain `.with_additional_cost(<SpellAdditionalCost>)` on `CardDefinition` (multiple calls are conjunctive). Constructors: `SpellAdditionalCost::discard(n)`, `SpellAdditionalCost::discard_filtered(filter, n)`, `SpellAdditionalCost::sacrifice(filter, n)`, `SpellAdditionalCost::pay_life(n)`, `SpellAdditionalCost::pay_mana(ManaCost::parse("...").expect("valid cost"))`, `SpellAdditionalCost::exile_from_graveyard(filter, n)`, and `SpellAdditionalCost::either(a, b)` for "… or …" choices (e.g. `SpellAdditionalCost::either(SpellAdditionalCost::discard(1), SpellAdditionalCost::pay_mana(ManaCost::parse("{5}").expect("valid cost")))`). Enforced on every main-face cast including flashback/madness/free casts; a `PayMana` branch is not marked kicked and does not change mana value. (Note: `StackEntry` does not yet carry sacrificed-permanent LKI for Fling-style effects that read the sacrificed creature's power — GAP that clause.)
 - Printed static abilities (CR 604): chain `.with_static(vec![...])` on `CardDefinition`, building each `ContinuousEffect` with `arcana_core::objects::NULL_OBJECT_ID` as its source and `Duration::WhileSourceOnBattlefield` (or `Duration::WhileControllerTurn` / `Duration::WhileSourceShowsFace(face)`). Use only source-live builders (`filtered_*`, `attached_*`, `attack_tax`, `spell_cost_modifier`, `cast_as_though_flash`, `spell_cast_limit`, etc. — never `anthem`/`keyword_anthem`, which hardcode a `PlayerId`). The engine repoints the source on entry before SBAs, so printed statics need no ETB trigger (ETB `InstallContinuousEffect` also remains valid for one-shot or level-up installs).
 - Exert ("You may exert this creature as it attacks. When you do, …"): chain `.with_exert_as_it_attacks()` on `CardDefinition` and author the payoff trigger with `trigger_condition: TriggerCondition::Custom(arcana_core::triggers::self_exerted)`.
 - CardDefinition chaining ends with `reg.register(CardDefinition::new(name, chars).with_...(...))`."#;
@@ -2006,7 +2007,8 @@ reg.register(
    - Put `KeywordAbility::Kicker(ManaCost::parse(\"...\").expect(\"valid cost\"))` in `chars.keywords`, and branch on `if entry.kicked {{ ... }}` in `resolve`.
    - Put `KeywordAbility::Flashback(cost)`, `KeywordAbility::Madness(cost)`, `KeywordAbility::Delve`, `KeywordAbility::Convoke`, or `KeywordAbility::Storm` in `chars.keywords` — the engine handles casting/copying automatically.
 4. SELF COST REDUCTION ('This spell costs {{1}} less to cast for each ...'): chain `.with_spell_cost_reduction(my_reduction_fn)` where `fn my_reduction_fn(state: &GameState, _card: ObjectId, caster: PlayerId, _reg: &CardRegistry) -> u32`.
-5. MULTI-PARAGRAPH SPELLS: emit every expressible step in printed order in the returned `Vec<Effect>`. If a clause requires an unmodeled mechanic (e.g., mandatory additional non-mana spell cost), implement the expressible clauses or return `Vec::new()` with a `// GAP: <missing>` comment.
+5. MANDATORY ADDITIONAL COSTS ('As an additional cost to cast this spell, ...'): import `SpellAdditionalCost` from `arcana_core::registry` and chain `.with_additional_cost(...)` (`SpellAdditionalCost::discard(n)`, `SpellAdditionalCost::discard_filtered(filter, n)`, `SpellAdditionalCost::sacrifice(filter, n)`, `SpellAdditionalCost::pay_life(n)`, `SpellAdditionalCost::pay_mana(cost)`, `SpellAdditionalCost::exile_from_graveyard(filter, n)`, or `SpellAdditionalCost::either(a, b)` for '... or ...' choices like Lightning Axe / Bone Shards). If the spell's *effect* reads the sacrificed permanent's power/toughness (e.g. Fling), GAP that effect clause — `StackEntry` does not yet carry sacrificed-permanent LKI.
+6. MULTI-PARAGRAPH SPELLS: emit every expressible step in printed order in the returned `Vec<Effect>`. If a clause requires an unmodeled mechanic (e.g., reading a sacrificed permanent's LKI on a spell, or Escalate/Spree/Entwine variable mode costs), implement the expressible clauses or return `Vec::new()` with a `// GAP: <missing>` comment.
 
 {cat}
 
@@ -2811,6 +2813,8 @@ mod tests {
             "entry.kicked",
             "KeywordAbility::Flashback",
             "with_spell_cost_reduction",
+            "with_additional_cost",
+            "SpellAdditionalCost::either",
         ] {
             assert!(p.user.contains(expected), "ComplexSpell missing {expected}");
         }
@@ -3151,6 +3155,8 @@ mod tests {
             "EntersWithSpec::TappedUnlessPayLife",
             "EntersWithSpec::TappedUnlessReveal",
             "with_spell_cost_reduction",
+            "with_additional_cost",
+            "SpellAdditionalCost",
             "with_static",
             "with_exert_as_it_attacks",
         ] {
