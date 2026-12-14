@@ -441,6 +441,7 @@ fn parse_args(raw: Vec<String>) -> Result<Args> {
                         "mdfc" | "modal-dfc" | "modaldfccreature" => {
                             "ModalDfcCreature"
                         }
+                        "transform" | "transformcreature" => "TransformCreature",
                         "saga" => "Saga",
                         "class" | "classenchantment" => "ClassEnchantment",
                         "battle" => "Battle",
@@ -458,14 +459,21 @@ fn parse_args(raw: Vec<String>) -> Result<Args> {
                         "multi" | "multi-ability" | "multiabilitycreature" => {
                             "MultiAbilityCreature"
                         }
+                        "complex-spell" | "complexspell" | "modal-spell" => {
+                            "ComplexSpell"
+                        }
+                        "multi-enchantment" | "multiabilityenchantment"
+                        | "activated-enchantment" => "MultiAbilityEnchantment",
                         other => {
                             return Err(anyhow!(
                                 "--shapes: unknown shape '{other}' \
                                  (use vanilla, french-vanilla, spell, \
-                                 triggered, activated, adventure, mdfc, \
-                                 saga, class, battle, \
-                                 triggered-enchantment, artifact, land, \
-                                 equipment, static-enchantment, aura)"
+                                 complex-spell, triggered, activated, \
+                                 adventure, mdfc, transform, saga, class, \
+                                 battle, triggered-enchantment, \
+                                 multi-enchantment, artifact, land, \
+                                 equipment, static-enchantment, aura, \
+                                 planeswalker, multi)"
                             ))
                         }
                     };

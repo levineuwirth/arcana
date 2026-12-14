@@ -55,6 +55,10 @@ fn shape_requires_effect(shape: Option<&str>) -> bool {
             // GAP'd (or that's purely keywords, which would have routed
             // french-vanilla) constructs none → caught as a stub.
             | Some("MultiAbilityCreature")
+            // Wave-4 shapes: complex/modal/X spells and activated or
+            // multi-ability enchantments always carry rules text.
+            | Some("ComplexSpell")
+            | Some("MultiAbilityEnchantment")
     )
 }
 
@@ -486,5 +490,42 @@ mod tests {
         let src = "KeywordAbility::Riotous";
         assert!(!mentions_variant(src, "Riot"));
         assert!(mentions_variant("KeywordAbility::Riot,", "Riot"));
+    }
+
+    #[test]
+    fn wave4_shapes_require_effects() {
+        for shape in ["ComplexSpell", "MultiAbilityEnchantment"] {
+            assert!(
+                stub_reason(Some(shape), STUB_SPELL).is_some(),
+                "{shape} stub must be quarantined"
+            );
+            assert!(
+                stub_reason(Some(shape), "vec![Effect::DrawCards { player: p, count: 1 }]")
+                    .is_none(),
+                "{shape} with real Effect must pass"
+            );
+        }
+    }
+
+    #[test]
+    fn printed_static_continuous_effect_passes_stub_gate_while_empty_fails() {
+        // Pins existing behavior: `ContinuousEffect::` already satisfies the
+        // `Effect::` substring check in `stub_reason`, while an empty
+        // `.with_static(vec![])` still quarantines as a stub.
+        let printed_static = r#"
+            reg.register(CardDefinition::new(name, chars).with_static(vec![
+                ContinuousEffect::filtered_pump(
+                    NULL_OBJECT_ID,
+                    ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    1, 1, Duration::WhileSourceOnBattlefield),
+            ]))
+        "#;
+        assert!(stub_reason(Some("StaticEnchantment"), printed_static).is_none());
+        assert!(stub_reason(Some("MultiAbilityEnchantment"), printed_static).is_none());
+
+        let empty_static = r#"
+            reg.register(CardDefinition::new(name, chars).with_static(vec![]))
+        "#;
+        assert!(stub_reason(Some("StaticEnchantment"), empty_static).is_some());
     }
 }
