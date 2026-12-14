@@ -556,7 +556,18 @@ pub(crate) fn apply_cast_spell(
             // This cast has no cost-reduction track.
             crate::actions::CastModifier::DuringResolution { .. } => None,
         };
-        let cost_opt = cost_opt.map(|c| {
+        let extra_generic: u32 = if cast_modifier.face() == crate::actions::CastFace::Main {
+            state.objects.get(object_id)
+                .and_then(|o| registry.get(o.card_id))
+                .map(|def| def.spell_additional_costs.iter()
+                    .map(|c| c.max_additional_generic())
+                    .fold(0u32, u32::saturating_add))
+                .unwrap_or(0)
+        } else { 0 };
+        let cost_opt = cost_opt.map(|mut c| {
+            if extra_generic > 0 {
+                c.components.push(crate::mana::ManaCostComponent::Generic(extra_generic));
+            }
             let chars = state.objects.get(object_id)
                 .map(|o| o.characteristics.clone());
             match chars {
@@ -610,6 +621,25 @@ pub(crate) fn apply_cast_spell(
             }
         }
     }
+
+    // Additional-cost self-consumption and delve/exile-overlap guards
+    // (CR 601.2a): run before step 1a mutates any zone or tap state so a
+    // rejected off-list packet leaves the game untouched.
+    let self_consumed = additional_costs.iter().any(|c| match c {
+        crate::actions::AdditionalCostPayment::Discard(id)
+        | crate::actions::AdditionalCostPayment::Sacrifice(id) => *id == object_id,
+        crate::actions::AdditionalCostPayment::ExileFromGraveyard(ids) => ids.contains(&object_id),
+        _ => false,
+    });
+    if self_consumed { return; }
+    let delve_exile_overlap = !delve_exiles_vec.is_empty() && additional_costs.iter().any(|c| {
+        matches!(
+            c,
+            crate::actions::AdditionalCostPayment::ExileFromGraveyard(ids)
+                if ids.iter().any(|id| delve_exiles_vec.contains(id))
+        )
+    });
+    if delve_exile_overlap { return; }
 
     // 1a. Exile delve payment (CR 702.66, CR 601.2f-h). This is a
     //     cost-payment sub-event alongside `spend_mana_plan` and
@@ -680,12 +710,21 @@ pub(crate) fn apply_cast_spell(
             // This cast has no cost-reduction track.
             crate::actions::CastModifier::DuringResolution { .. } => None,
         };
+        let extra_generic: u32 = if cast_modifier.face() == crate::actions::CastFace::Main {
+            state.objects.get(object_id)
+                .and_then(|o| registry.get(o.card_id))
+                .map(|def| def.spell_additional_costs.iter()
+                    .map(|c| c.max_additional_generic())
+                    .fold(0u32, u32::saturating_add))
+                .unwrap_or(0)
+        } else { 0 };
         let generic_total: u32 = cost_opt.as_ref()
             .map(|c| c.components.iter().filter_map(|comp|
                 if let crate::mana::ManaCostComponent::Generic(n) = comp {
                     Some(*n)
-                } else { None }).sum())
-            .unwrap_or(0);
+                } else { None }).sum::<u32>())
+            .unwrap_or(0)
+            .saturating_add(extra_generic);
         let used_generic = delve_exiles_vec.len() as u32
             + improvise_taps_vec.len() as u32;
         if used_generic > generic_total { return; }
@@ -738,8 +777,18 @@ pub(crate) fn apply_cast_spell(
     //     not the printed cost.
     spend_mana_plan(state, controller, &mana_payment);
 
-    // 2. Pay additional costs (sacrifice, discard, life, etc.).
-    apply_additional_costs(state, controller, &additional_costs);
+    // 2. Pay additional costs (sacrifice, discard, life, etc.). When
+    //    multiple permanents are sacrificed together, stage their
+    //    departures together (A1.5bp) so each sees the pre-sacrifice board.
+    let sacrificed: Vec<ObjectId> = additional_costs.iter().filter_map(|c| match c {
+        crate::actions::AdditionalCostPayment::Sacrifice(id) => Some(*id),
+        _ => None,
+    }).collect();
+    if sacrificed.len() > 1 {
+        apply_costs_sacrificing_together(state, controller, &additional_costs, &sacrificed);
+    } else {
+        apply_additional_costs(state, controller, &additional_costs);
+    }
 
     // 3. Announce on the stack (CR 601.2a). Moves card Hand→Stack,
     //    emits ZoneChange(Cast). Snapshots the spell's targeting

@@ -357,10 +357,27 @@ pub fn render_action(action: &Action, state: &GameState, registry: &CardRegistry
             let name = card_name(state, registry, *object_id);
             if *mdfc_back { format!("Play {name} (back face)") } else { format!("Play {name}") }
         }
-        Action::CastSpell { object_id, targets, x_value, .. } => {
+        Action::CastSpell { object_id, targets, x_value, additional_costs, .. } => {
             let mut s = format!("Cast {}", card_name(state, registry, *object_id));
             if let Some(x) = x_value { let _ = write!(s, " (X={x})"); }
             s.push_str(&render_targets(targets, state, registry));
+            let cost_parts: Vec<String> = additional_costs.iter().filter_map(|c| {
+                use crate::actions::AdditionalCostPayment as A;
+                match c {
+                    A::Discard(id) => Some(format!("discard {}", card_name(state, registry, *id))),
+                    A::Sacrifice(id) => Some(format!("sacrifice {}", card_name(state, registry, *id))),
+                    A::PayLife(n) => Some(format!("pay {n} life")),
+                    A::ExileFromGraveyard(ids) if !ids.is_empty() => {
+                        let names: Vec<String> = ids.iter()
+                            .map(|id| card_name(state, registry, *id)).collect();
+                        Some(format!("exile {}", names.join(", ")))
+                    }
+                    _ => None,
+                }
+            }).collect();
+            if !cost_parts.is_empty() {
+                let _ = write!(s, " ({})", cost_parts.join(", "));
+            }
             s
         }
         Action::ActivateAbility { source, ability_index, targets, .. } => {

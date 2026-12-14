@@ -13789,6 +13789,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::inr::wild_field_scarecrow::register(reg); n += 1;
     crate::inr::bloodmad_vampire::register(reg); n += 1;
     crate::inr::cobbled_lancer::register(reg); n += 1;
+    crate::inr::lightning_axe::register(reg); n += 1;
     // --- ddi ---
     crate::ddi::vulshok_berserker::register(reg); n += 1;
     crate::ddi::spire_barrage::register(reg); n += 1;
