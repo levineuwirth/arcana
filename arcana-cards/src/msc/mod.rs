@@ -8,3 +8,5 @@ pub mod vision_synthezoid_avenger;
 pub mod invisible_woman;
 pub mod lucky_the_pizza_dog;
 pub mod mister_fantastic;
+pub mod black_widow_natasha_romanoff;
+pub mod power_boost;

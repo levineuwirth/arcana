@@ -96,3 +96,4 @@ pub mod sphinx_of_foresight;
 pub mod cult_guildmage;
 pub mod aeromunculus;
 pub mod skatewing_spy;
+pub mod final_payment;

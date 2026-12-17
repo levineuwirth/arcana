@@ -291,7 +291,7 @@ pub(crate) fn has_triggered_ability(text: &str) -> bool {
     // the separator before the trigger word is `\n`, not a space.
     for line in stripped.lines() {
         let line_lower = line.trim_start().to_lowercase();
-        for trigger in ["when ", "whenever ", "at the beginning", "at the end"] {
+        for trigger in ["when ", "whenever ", "at the beginning", "at the end", "at end of "] {
             if line_lower.starts_with(trigger) {
                 return true;
             }
@@ -930,6 +930,40 @@ mod tests {
             strip_reminder_text("Keyword (outer (nested) end)"),
             "Keyword "
         );
+    }
+
+    #[test]
+    fn at_end_of_combat_classifies_as_triggered() {
+        assert!(has_triggered_ability(
+            "At end of combat, destroy each creature that blocked or was blocked this turn."
+        ));
+        assert!(has_triggered_ability("At end of turn, sacrifice this creature."));
+        let heat_stroke = Card {
+            id: "test-hs".into(),
+            oracle_id: "test-hs-oracle".into(),
+            name: "Heat Stroke".into(),
+            mana_cost: Some("{2}{R}".into()),
+            cmc: 3.0,
+            type_line: "Enchantment".into(),
+            oracle_text: Some(
+                "At end of combat, destroy each creature that blocked or was blocked this turn."
+                    .into(),
+            ),
+            power: None,
+            toughness: None,
+            loyalty: None,
+            defense: None,
+            colors: vec!["R".into()],
+            color_identity: vec!["R".into()],
+            keywords: vec![],
+            produced_mana: None,
+            legalities: Default::default(),
+            rarity: "rare".into(),
+            set: "wth".into(),
+            layout: "normal".into(),
+            card_faces: None,
+        };
+        assert_eq!(classify(&heat_stroke).tier, Tier::Three);
     }
 
     // --- live-pool tier distribution (ignored by default) ----------
