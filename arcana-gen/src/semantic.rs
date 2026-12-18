@@ -107,8 +107,23 @@ fn mentions_variant(src: &str, variant: &str) -> bool {
 }
 
 /// `Some(reason)` if `source` is a stub; `None` if the card is fine
-/// or exempt.
+/// or exempt. Equivalent to [`stub_reason_with_oracle`] with an empty
+/// oracle string (so oracle-gated exemptions like enters-with-only fail
+/// closed).
 pub fn stub_reason(shape: Option<&str>, source: &str) -> Option<String> {
+    stub_reason_with_oracle(shape, "", source)
+}
+
+/// Oracle-aware stub check used by `verify_dir`. In addition to
+/// [`stub_reason`], exempts `.with_enters_with(...)` when the card's
+/// stripped oracle text has no rules beyond evergreen keywords and its
+/// enters-with replacement (e.g. Diregraf Ghoul), while still catching
+/// stubs on cards that enter with counters and GAP a second ability.
+pub fn stub_reason_with_oracle(
+    shape: Option<&str>,
+    oracle: &str,
+    source: &str,
+) -> Option<String> {
     let clean = strip_comments(source);
 
     // Pass 2 honesty guard: a pre-wired deferred-keyword marker means
@@ -137,12 +152,77 @@ pub fn stub_reason(shape: Option<&str>, source: &str) -> Option<String> {
     if shape == Some("Equipment") && clean.contains(".with_equip(") {
         return None;
     }
+    // Permanents whose ONLY printed non-keyword rules text is an enters-with
+    // replacement (e.g. Diregraf Ghoul's "This creature enters tapped.") are
+    // functional through `.with_enters_with(...)` alone — no `Effect::` is
+    // required. Cards with any other rules text (e.g. enters with counters
+    // plus a trigger/activation) must still construct an `Effect::`.
+    if clean.contains(".with_enters_with(") && oracle_is_enters_with_only(oracle) {
+        return None;
+    }
     Some(format!(
         "layer-3 stub: shape {} requires rules text but the source \
          constructs no `Effect::` — resolver is a stub (rules not \
          implemented)",
         shape.unwrap_or("?"),
     ))
+}
+
+/// True when `oracle` (after stripping reminder text) consists exclusively of
+/// one or more single-sentence enters-with replacement lines ("… enters tapped."
+/// / "… enters with …") plus optional evergreen keyword lines (no `:`, no
+/// trigger words, no other sentences). Returns `false` for empty oracle text so
+/// callers without oracle text fail closed.
+fn oracle_is_enters_with_only(oracle: &str) -> bool {
+    const KEYWORD_WORDS: &[&str] = &[
+        "deathtouch", "defender", "double", "first", "flash", "flying",
+        "haste", "hexproof", "indestructible", "lifelink", "menace",
+        "reach", "shroud", "strike", "trample", "vigilance", "and", "or",
+    ];
+    let stripped = crate::classifier::strip_reminder_text(oracle);
+    let lines: Vec<String> = stripped
+        .lines()
+        .map(|l| l.trim().to_lowercase())
+        .filter(|l| !l.is_empty())
+        .collect();
+    if lines.is_empty() {
+        return false;
+    }
+    let mut saw_enters_with = false;
+    for line in &lines {
+        if line.contains(':') {
+            return false;
+        }
+        let is_enters = line.contains("enters tapped")
+            || line.contains("enters the battlefield tapped")
+            || line.contains("enters with ")
+            || line.contains("enters the battlefield with ");
+        if is_enters {
+            // Must be a single replacement sentence — reject extra sentences
+            // tacked onto the same paragraph and reject triggered lines.
+            if line.starts_with("when ") || line.starts_with("whenever ") {
+                return false;
+            }
+            let body = line.trim_end_matches('.');
+            if body.contains('.') {
+                return false;
+            }
+            saw_enters_with = true;
+            continue;
+        }
+        // Otherwise the line must be pure evergreen keywords (e.g. "Flying").
+        if line.contains('.') {
+            return false;
+        }
+        let words: Vec<&str> = line
+            .split(|ch: char| !ch.is_alphabetic())
+            .filter(|w| !w.is_empty())
+            .collect();
+        if words.is_empty() || !words.iter().all(|w| KEYWORD_WORDS.contains(w)) {
+            return false;
+        }
+    }
+    saw_enters_with
 }
 
 /// Oracle phrases that denote a *resolution-time computed magnitude*
@@ -188,7 +268,11 @@ pub fn dynamic_literal_reason(
     if !shape_requires_effect(shape) {
         return None;
     }
-    let ol = oracle.to_lowercase();
+    // Strip parenthetical reminder text before cue scanning so reminder
+    // blocks like fight's "(Each deals damage equal to its power to the
+    // other.)" don't false-positive on "equal to its power".
+    let stripped_oracle = crate::classifier::strip_reminder_text(oracle);
+    let ol = stripped_oracle.to_lowercase();
     let cue = DYNAMIC_CUES.iter().find(|c| ol.contains(**c))?;
     let clean = strip_comments(source);
     // The resolver computed the magnitude the sanctioned way.
@@ -206,15 +290,17 @@ pub fn dynamic_literal_reason(
     //    apply time (attached_pt_per_match / filtered_pump_per_match) — the
     //    "for each [count_filter]" lives in the builder, not a script amount
     //    (Blanchwood Armor, Hold the Gates).
-    //  - self_pt_from_match(src, count_filter, dur): a `*/*` CDA whose value is
-    //    the engine-side count of count_filter (Layer 7a) — the "equal to the
-    //    number of [filter]" scaling is in the builder (Veteran Warleader class).
+    //  - self_pt_from_match(src, count_filter, dur) and
+    //    self_pt_from_match_asym(src, count_filter, fixed_t, dur): Layer 7a
+    //    CDAs whose value is the engine-side count of count_filter (Veteran
+    //    Warleader, Tempest Djinn).
     //  - self_pt_cda(src, compute, dur): a `*/*` CDA whose value is a free
     //    compute fn; the "equal to …" lives in that fn (which may read scalars
     //    inline without `script::`), so the install IS the sanctioned form.
     if clean.contains("attack_tax(")
         || clean.contains("_per_match(")
         || clean.contains("self_pt_from_match(")
+        || clean.contains("self_pt_from_match_asym(")
         || clean.contains("self_pt_cda(")
     {
         return None;
@@ -527,5 +613,85 @@ mod tests {
             reg.register(CardDefinition::new(name, chars).with_static(vec![]))
         "#;
         assert!(stub_reason(Some("StaticEnchantment"), empty_static).is_some());
+    }
+
+    #[test]
+    fn enters_with_exemption_requires_enters_with_only_oracle() {
+        // Diregraf Ghoul: sole printed rule is "enters tapped", expressed via
+        // `.with_enters_with(EntersWithSpec::Tapped)` with no `Effect::`.
+        let src = r#"
+            reg.register(CardDefinition::new(name, chars)
+                .with_enters_with(EntersWithSpec::Tapped))
+        "#;
+        assert!(
+            stub_reason_with_oracle(
+                Some("MultiAbilityCreature"),
+                "This creature enters tapped.",
+                src,
+            )
+            .is_none()
+        );
+        // Keyword + enters-with also passes.
+        assert!(
+            stub_reason_with_oracle(
+                Some("MultiAbilityCreature"),
+                "Flying\nThis creature enters with two +1/+1 counters on it.",
+                src,
+            )
+            .is_none()
+        );
+        // A card with enters-with PLUS another ability (whose code does
+        // nothing) MUST stay quarantined as a stub.
+        assert!(
+            stub_reason_with_oracle(
+                Some("MultiAbilityCreature"),
+                "This creature enters with two +1/+1 counters on it.\n\
+                 {1}, Remove a +1/+1 counter from this creature: Draw a card.",
+                src,
+            )
+            .is_some()
+        );
+        assert!(
+            stub_reason_with_oracle(
+                Some("MultiAbilityCreature"),
+                "This creature enters tapped.\nWhen this creature dies, draw a card.",
+                src,
+            )
+            .is_some()
+        );
+        // Empty oracle fails closed (no exemption without verifying oracle).
+        assert!(stub_reason(Some("MultiAbilityCreature"), src).is_some());
+    }
+
+    #[test]
+    fn dynamic_literal_ignores_fight_reminder_text_and_allows_asym_cda() {
+        // Fight reminder text contains "equal to its power", which is NOT a
+        // computed-amount oracle clause.
+        let fight_oracle = "Choose one —\n\
+            • Search your library for a basic land card, reveal it, put it into your hand, then shuffle.\n\
+            • Target creature you control fights target creature you don't control. \
+              (Each deals damage equal to its power to the other.)";
+        let fight_src = "vec![Effect::Fight { first: a, second: b }]";
+        assert!(
+            dynamic_literal_reason(Some("ComplexSpell"), fight_oracle, fight_src).is_none()
+        );
+        // Outside parens, "equal to its power" still triggers the guard.
+        let real_dynamic = "Target creature deals damage equal to its power to any target.";
+        assert!(
+            dynamic_literal_reason(Some("SingleEffectSpell"), real_dynamic, fight_src).is_some()
+        );
+
+        // `self_pt_from_match_asym` scales intrinsically engine-side, just
+        // like `self_pt_from_match`.
+        let djinn_oracle =
+            "Flying\nThis creature gets +1/+0 for each basic Island you control.";
+        let djinn_src = r#"
+            ContinuousEffect::self_pt_from_match_asym(
+                NULL_OBJECT_ID, filter, 4, Duration::WhileSourceOnBattlefield)
+        "#;
+        assert!(
+            dynamic_literal_reason(Some("MultiAbilityCreature"), djinn_oracle, djinn_src)
+                .is_none()
+        );
     }
 }

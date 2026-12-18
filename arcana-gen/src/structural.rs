@@ -124,8 +124,23 @@ impl Expected {
         // deriving trigger expectations from the whole thing would
         // demand triggers the front-face card legitimately doesn't
         // carry. Scope the trigger derivation to the front face.
+        // Instant/Sorcery-only spells can carry real triggered abilities (cycle
+        // triggers like Deem Worthy, cast triggers like Empyrial Storm, or
+        // graveyard triggers like Punishing Fire), which MUST stay checked.
+        // Only paragraphs phrased as spell-created delayed triggers ("When you
+        // next…", "Whenever … this turn", "At the beginning of the next…")
+        // resolve via `Effect::*` rather than `CardDefinition::triggered_abilities`.
+        let is_spell_only = (has("Instant") || has("Sorcery"))
+            && !has("Creature")
+            && !has("Artifact")
+            && !has("Enchantment")
+            && !has("Land")
+            && !has("Planeswalker");
         let trig_source = front_face_oracle(multiface, oracle);
-        let trig_lines = trigger_lines(&trig_source);
+        let mut trig_lines = trigger_lines(&trig_source);
+        if is_spell_only {
+            trig_lines.retain(|l| !is_spell_delayed_trigger_line(l));
+        }
 
         // Multi-face cards: Scryfall's top-level `keywords` is the COMBINED
         // set across both faces, but the generated card implements only the
@@ -386,6 +401,24 @@ fn trigger_lines(oracle: &str) -> Vec<String> {
         .collect()
 }
 
+/// True when a lower-cased trigger-word paragraph on an Instant/Sorcery-only
+/// spell is a spell-created delayed trigger (resolved via `Effect::*` such as
+/// `NextCastThisTurn` / `EachCastThisTurn` / `DelayedAction`) rather than a
+/// `CardDefinition::triggered_abilities` entry (cycle, cast, or graveyard
+/// triggers).
+fn is_spell_delayed_trigger_line(line: &str) -> bool {
+    line.starts_with("when you next ")
+        || line.starts_with("at the beginning of the next ")
+        || line.starts_with("at the beginning of your next ")
+        || line.starts_with("at the end of ")
+        || (line.starts_with("at the beginning of") && line.contains(" this turn"))
+        || (line.starts_with("whenever ") && line.contains(" this turn"))
+        || (line.starts_with("when ")
+            && line.contains(" this turn")
+            && !line.starts_with("when you cast ")
+            && !line.starts_with("when you cycle "))
+}
+
 /// Map trigger lines to `TriggerCondition` variant idents, keeping
 /// only the phrasings that pin to exactly one variant. `card_name`
 /// disambiguates a *self* trigger ("When <name> enters") from a
@@ -536,7 +569,10 @@ pub fn render_harness(exp: &Expected) -> String {
         let pat = match *kind {
             "SelfDies" => "TriggerCondition::SelfDies",
             "SelfEntersBattlefield" => "TriggerCondition::SelfEntersBattlefield",
-            "SpellCast" => "TriggerCondition::SpellCast { .. }",
+            // Heroic / targeting-self cast triggers ("Whenever you cast a spell
+            // that targets this creature") must use `TriggerCondition::Custom`
+            // because `SpellCast` has no target filter.
+            "SpellCast" => "TriggerCondition::SpellCast { .. } | TriggerCondition::Custom(_)",
             "StepBegins" => "TriggerCondition::StepBegins { .. }",
             _ => continue,
         };
@@ -919,6 +955,88 @@ mod tests {
         assert!(h.contains("def.triggered_abilities.len() < 1"));
         assert!(h.contains("TriggerCondition::SelfEntersBattlefield"));
         assert!(h.contains("use arcana_core::triggers::TriggerCondition;"));
+    }
+
+    #[test]
+    fn spell_delayed_trigger_skipped_while_real_spell_triggers_stay_checked() {
+        // Teach by Example & Glimpse of Nature: delayed triggers created by
+        // resolving the spell (`Effect::NextCastThisTurn` / `EachCastThisTurn`),
+        // not permanent `triggered_abilities`.
+        let tbe = Expected::from_row(
+            &row(|r| {
+                r.name = "Teach by Example".into();
+                r.type_line = "Instant".into();
+            }),
+            "When you next cast an instant or sorcery spell this turn, copy that spell.",
+        );
+        assert_eq!(tbe.min_triggered_abilities, 0);
+        assert!(tbe.trigger_kinds.is_empty());
+
+        let glimpse = Expected::from_row(
+            &row(|r| {
+                r.name = "Glimpse of Nature".into();
+                r.type_line = "Sorcery".into();
+            }),
+            "Whenever you cast a creature spell this turn, draw a card.",
+        );
+        assert_eq!(glimpse.min_triggered_abilities, 0);
+
+        // Real triggered paragraphs on instants/sorceries MUST remain enforced:
+        // cycle triggers (Deem Worthy), cast triggers (Empyrial Storm, Show of
+        // Confidence), and graveyard triggers (Punishing Fire, Death Spark).
+        for (name, ty, oracle) in [
+            (
+                "Deem Worthy",
+                "Instant",
+                "Cycling {3}{R}\nWhen you cycle this card, you may have it deal 2 damage to target creature.",
+            ),
+            (
+                "Empyrial Storm",
+                "Sorcery",
+                "When you cast this spell, copy it for each time you've cast your commander from the command zone this game.",
+            ),
+            (
+                "Show of Confidence",
+                "Instant",
+                "When you cast this spell, copy it for each other instant and sorcery spell you've cast this turn.",
+            ),
+            (
+                "Punishing Fire",
+                "Instant",
+                "Punishing Fire deals 2 damage to any target.\nWhenever an opponent gains life, you may pay {R}. If you do, return this card from your graveyard to your hand.",
+            ),
+            (
+                "Death Spark",
+                "Instant",
+                "Death Spark deals 1 damage to any target.\nAt the beginning of your upkeep, if this card is in your graveyard with a creature card directly above it, you may pay {1}. If you do, return this card to your hand.",
+            ),
+        ] {
+            let e = Expected::from_row(
+                &row(|r| {
+                    r.name = name.into();
+                    r.type_line = ty.into();
+                }),
+                oracle,
+            );
+            assert_eq!(
+                e.min_triggered_abilities, 1,
+                "{name} must keep its real trigger expectation"
+            );
+        }
+    }
+
+    #[test]
+    fn spell_cast_trigger_harness_allows_custom_condition() {
+        // Gnarlback Rhino: targeting-self spell-cast triggers use
+        // `TriggerCondition::Custom`, so the generated harness must accept it.
+        let h = render_harness(&Expected::from_row(
+            &row(|r| {
+                r.name = "Gnarlback Rhino".into();
+                r.type_line = "Creature — Rhino".into();
+            }),
+            "Trample\nWhenever you cast a spell that targets this creature, draw a card.",
+        ));
+        assert!(h.contains("TriggerCondition::SpellCast { .. } | TriggerCondition::Custom(_)"));
     }
 }
 

@@ -30,7 +30,7 @@ use std::process::{Command, ExitCode};
 
 use anyhow::{anyhow, Context, Result};
 use arcana_gen::bakeoff::DumpRow;
-use arcana_gen::semantic::{dynamic_literal_reason, stub_reason};
+use arcana_gen::semantic::{dynamic_literal_reason, stub_reason_with_oracle};
 use arcana_gen::structural::{render_harness, Expected};
 use arcana_gen::verify::{
     check, check_batch, known_good_source, n_scratch_slots, restore_known_good,
@@ -356,10 +356,11 @@ fn outcomes_batched<'a>(
         }
         let src = std::fs::read_to_string(&p)
             .with_context(|| format!("reading {}", p.display()))?;
-        if let Some(reason) = stub_reason(row.shape.as_deref(), &src) {
+        let oracle = oracle_text(&args.dir, row);
+        if let Some(reason) = stub_reason_with_oracle(row.shape.as_deref(), &oracle, &src) {
             staged.push((*row, None, Some(Outcome::Layer3Failed { reason })));
         } else if let Some(reason) = dynamic_literal_reason(
-            row.shape.as_deref(), &oracle_text(&args.dir, row), &src)
+            row.shape.as_deref(), &oracle, &src)
         {
             staged.push((*row, None, Some(Outcome::Layer3Failed { reason })));
         } else {
@@ -603,7 +604,7 @@ fn verify_one(
     // Layer 3: cheap source heuristic — a shape that must implement
     // rules text but constructs no `Effect::` is a stub. Run before
     // the expensive layer-2 cargo test so we don't compile a stub.
-    if let Some(reason) = stub_reason(row.shape.as_deref(), source) {
+    if let Some(reason) = stub_reason_with_oracle(row.shape.as_deref(), oracle, source) {
         return Ok(Outcome::Layer3Failed { reason });
     }
     // Layer 3b: oracle calls for a computed amount but the resolver

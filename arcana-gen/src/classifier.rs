@@ -112,6 +112,13 @@ pub fn classify(card: &Card) -> Classification {
     if card.type_line.contains("Aura") && !card.is_creature() {
         return Classification::new(Tier::Three, "aura (Wave-2 attach)");
     }
+    // Check french-vanilla before `has_multiple_ability_lines`: Foundations
+    // and similar printings put each keyword + its reminder text on its own
+    // paragraph (`Flying\nDeathtouch (…)\nLifelink (…)`), which has 2+ lines
+    // even though the creature has only evergreen keywords.
+    if is_french_vanilla_creature(card, &text) {
+        return Classification::new(Tier::Two, "french-vanilla creature (keywords only)");
+    }
     if has_multiple_ability_lines(&text) {
         // Wave-1 carve-out (catalog-breadth plan §2): lands, mana-rock
         // artifacts, and Equipment are INHERENTLY two-line cards whose
@@ -136,9 +143,6 @@ pub fn classify(card: &Card) -> Classification {
         return Classification::new(Tier::Three, "activated ability");
     }
 
-    if is_french_vanilla_creature(card, &text) {
-        return Classification::new(Tier::Two, "french-vanilla creature (keywords only)");
-    }
     if matches_single_effect_spell(card, &text) {
         return Classification::new(Tier::Two, "single-effect instant/sorcery");
     }
@@ -353,6 +357,9 @@ fn is_french_vanilla_creature(c: &Card, text: &str) -> bool {
     }
 
     let stripped = strip_reminder_text(text).to_lowercase();
+    if stripped.contains(':') {
+        return false;
+    }
 
     let text_words: Vec<&str> = stripped
         .split(|ch: char| !ch.is_alphabetic())
@@ -410,7 +417,7 @@ fn matches_single_effect_spell(c: &Card, text: &str) -> bool {
     T2_VERBS.iter().any(|v| lower.contains(v))
 }
 
-fn strip_reminder_text(s: &str) -> String {
+pub(crate) fn strip_reminder_text(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     let mut depth: u32 = 0;
     for ch in s.chars() {
@@ -558,6 +565,28 @@ mod tests {
             c.keywords = vec!["Flying".into()];
             c.power = Some("1".into());
             c.toughness = Some("1".into());
+        });
+        let cls = classify(&c);
+        assert_eq!(cls.tier, Tier::Two, "rationale={}", cls.rationale);
+    }
+
+    #[test]
+    fn t2_french_vanilla_multiline_reminder_text() {
+        // Foundations prints multi-keyword creatures with one keyword +
+        // reminder text per paragraph (e.g. Vampire Nighthawk). Must still
+        // classify as T2 French-vanilla rather than T4 multi-line.
+        let c = mk_card(|c| {
+            c.name = "Vampire Nighthawk".into();
+            c.type_line = "Creature — Vampire Shaman".into();
+            c.oracle_text = Some(
+                "Flying\n\
+                 Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\n\
+                 Lifelink (Damage dealt by this creature also causes you to gain that much life.)"
+                    .into(),
+            );
+            c.keywords = vec!["Flying".into(), "Deathtouch".into(), "Lifelink".into()];
+            c.power = Some("2".into());
+            c.toughness = Some("3".into());
         });
         let cls = classify(&c);
         assert_eq!(cls.tier, Tier::Two, "rationale={}", cls.rationale);
