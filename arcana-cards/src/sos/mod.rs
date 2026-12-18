@@ -127,3 +127,4 @@ pub mod charging_strifeknight;
 pub mod deluge_virtuoso;
 pub mod garrison_excavator;
 pub mod flashback;
+pub mod seize_the_spoils;
