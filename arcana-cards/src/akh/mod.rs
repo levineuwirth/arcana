@@ -98,3 +98,4 @@ pub mod lay_claim;
 pub mod censor;
 pub mod syncopate;
 pub mod soul_scar_mage;
+pub mod haze_of_pollen;

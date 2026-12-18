@@ -85,7 +85,20 @@ fn real_main() -> Result<()> {
                 s.iter().cloned().collect::<Vec<_>>().join(", ")
             );
         }
-        let (sup, unsup) = bakeoff::dump_prompts(&pool, &config, dir, shapes)?;
+        let (sup, unsup) = if let Some(cards_file) = &args.cards_file {
+            let contents = std::fs::read_to_string(cards_file)
+                .with_context(|| format!("reading --cards-file {}", cards_file.display()))?;
+            let names = bakeoff::parse_card_name_list(&contents);
+            if names.is_empty() {
+                return Err(anyhow!(
+                    "--cards-file {} contained no card names",
+                    cards_file.display()
+                ));
+            }
+            bakeoff::dump_prompts_by_names(&pool, &names, dir, shapes)?
+        } else {
+            bakeoff::dump_prompts(&pool, &config, dir, shapes)?
+        };
         println!(
             "dumped {sup} prompt(s), {unsup} skipped/unsupported → {}",
             dir.display()
@@ -250,6 +263,9 @@ struct Args {
     /// When set, render the sample's prompts to this dir and exit
     /// without constructing any model clients (subagent backend).
     dump_prompts: Option<PathBuf>,
+    /// Explicit newline-delimited list of Scryfall card names to dump
+    /// instead of seeded tier sampling. Requires `--dump-prompts`.
+    cards_file: Option<PathBuf>,
     /// Sample the whole oracle pool instead of Standard-legal only.
     all_sets: bool,
     /// Restrict dumped prompts to these `PromptShape` names. `None`
@@ -283,6 +299,7 @@ fn parse_args(raw: Vec<String>) -> Result<Args> {
     let mut ollama_endpoint: String = "http://localhost:11434".to_string();
     let mut output: Option<PathBuf> = None;
     let mut dump_prompts: Option<PathBuf> = None;
+    let mut cards_file: Option<PathBuf> = None;
     let mut all_sets = false;
     let mut shapes: Option<std::collections::HashSet<String>> = None;
 
@@ -415,6 +432,12 @@ fn parse_args(raw: Vec<String>) -> Result<Args> {
                         .ok_or_else(|| anyhow!("--dump-prompts needs a value"))?,
                 ));
             }
+            "--cards-file" => {
+                cards_file = Some(PathBuf::from(
+                    it.next()
+                        .ok_or_else(|| anyhow!("--cards-file needs a value"))?,
+                ));
+            }
             "--all-sets" => {
                 all_sets = true;
             }
@@ -492,6 +515,11 @@ fn parse_args(raw: Vec<String>) -> Result<Args> {
         }
     }
 
+    if cards_file.is_some() && dump_prompts.is_none() {
+        return Err(anyhow!(
+            "--cards-file is only supported together with --dump-prompts"
+        ));
+    }
     if dump_prompts.is_none()
         && models.is_empty()
         && anthropic_models.is_empty()
@@ -531,6 +559,7 @@ fn parse_args(raw: Vec<String>) -> Result<Args> {
         ollama_endpoint,
         output,
         dump_prompts,
+        cards_file,
         all_sets,
         shapes,
     })
@@ -658,6 +687,12 @@ Subagent backend:
                                  No --model is required in this mode.
                                  Use with the verify_dir bin to ingest
                                  candidates generated out-of-process.
+  --cards-file <path>            With --dump-prompts, render prompts for
+                                 the exact Scryfall card names listed in
+                                 <path> (one per line; `#` comments and
+                                 blank lines ignored) instead of random
+                                 tier sampling. Errors if any name is
+                                 absent from the Scryfall pool.
   --all-sets                     Sample the whole oracle pool instead of
                                  Standard-legal only. Needed for large runs
                                  of a structurally-safe class (vanilla /

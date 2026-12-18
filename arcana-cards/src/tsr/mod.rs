@@ -133,3 +133,5 @@ pub mod ivory_giant;
 pub mod dormant_sliver;
 pub mod benalish_commander;
 pub mod aeon_chronicler;
+pub mod chromatic_star;
+pub mod tolaria_west;

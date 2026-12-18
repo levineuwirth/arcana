@@ -141,3 +141,5 @@ pub mod oona_s_prowler;
 pub mod thistledown_liege;
 pub mod domestication;
 pub mod mayael_s_aria;
+pub mod thought_scour;
+pub mod atarka_s_command;

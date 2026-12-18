@@ -100,3 +100,5 @@ pub mod in_bolas_s_clutches;
 pub mod opt;
 pub mod steel_leaf_champion;
 pub mod fiery_intervention;
+pub mod wizard_s_lightning;
+pub mod seal_away;

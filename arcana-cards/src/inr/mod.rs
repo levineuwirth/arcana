@@ -175,3 +175,4 @@ pub mod wild_field_scarecrow;
 pub mod bloodmad_vampire;
 pub mod cobbled_lancer;
 pub mod lightning_axe;
+pub mod traverse_the_ulvenwald;

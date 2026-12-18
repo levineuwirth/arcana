@@ -92,3 +92,4 @@ pub mod singing_bell_strike;
 pub mod stubborn_denial;
 pub mod treasure_cruise;
 pub mod dig_through_time;
+pub mod murderous_cut;

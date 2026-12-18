@@ -158,3 +158,5 @@ pub mod keiga_the_tide_star;
 pub mod wall_of_roots;
 pub mod skarrgan_hellkite;
 pub mod haughty_djinn;
+pub mod grisly_salvage;
+pub mod narset_s_reversal;

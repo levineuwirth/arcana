@@ -64,3 +64,6 @@ pub mod scuttling_death;
 pub mod root_kin_ally;
 pub mod aquastrand_spider;
 pub mod shrewd_hatchling;
+pub mod dismember;
+pub mod mutagenic_growth;
+pub mod eye_of_ugin;

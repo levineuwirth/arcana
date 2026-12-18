@@ -83,3 +83,4 @@ pub mod deepfathom_skulker;
 pub mod mindmelter;
 pub mod bearer_of_silence;
 pub mod containment_membrane;
+pub mod hissing_quagmire;

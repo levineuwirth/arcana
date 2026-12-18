@@ -73,3 +73,4 @@ pub mod reya_dawnbringer;
 pub mod glen_elendra_archmage;
 pub mod verdant_eidolon;
 pub mod kitchen_finks;
+pub mod become_immense;

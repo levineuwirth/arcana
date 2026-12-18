@@ -166,3 +166,6 @@ pub mod wingblade_disciple;
 pub mod sonic_shrieker;
 pub mod sultai_devotee;
 pub mod magmatic_hellkite;
+pub mod thornwood_falls;
+pub mod tranquil_cove;
+pub mod blossoming_sands;

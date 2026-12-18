@@ -114,3 +114,8 @@ pub mod vampire_hexmage;
 pub mod wound_reflection;
 pub mod rush_of_knowledge;
 pub mod mana_reflection;
+pub mod glimmervoid;
+pub mod blinkmoth_nexus;
+pub mod cranial_plating;
+pub mod galvanic_blast;
+pub mod ancient_stirrings;

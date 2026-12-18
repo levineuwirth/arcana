@@ -122,3 +122,4 @@ pub mod phantom_flock;
 pub mod aven_fateshaper;
 pub mod terravore;
 pub mod entomb;
+pub mod gemstone_mine;
