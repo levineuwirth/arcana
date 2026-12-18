@@ -4232,6 +4232,7 @@ fn execute_effects_or_park(
     is_spell: bool,
 ) {
     state.currently_resolving = Some(entry.id);
+    state.currently_resolving_controller = Some(entry.controller);
     // A1.5bp: a `ForEach` of a removal is one simultaneous departure, so
     // its permanents' last-known characteristics are taken before its
     // first move. Flattening hoists it for the park loop and hands back
@@ -4263,6 +4264,7 @@ fn execute_effects_or_park(
     }
     // All effects drained — finalize now.
     state.currently_resolving = None;
+    state.currently_resolving_controller = None;
     if is_spell {
         state.finalize_resolved_spell(entry);
     } else {

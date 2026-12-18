@@ -19,23 +19,17 @@
 //!
 //! `with_equip({1})` on [`CardDefinition`] appends the canonical Equip
 //! activated ability (cost + target-creature-you-control + attach
-//! effect). The "+2/+0 to equipped creature" pump is installed as a
-//! [`ContinuousEffect::attached_pt`] via an ETB trigger, mirroring
-//! [`Glorious Anthem`](arcana_cards::po2::glorious_anthem)'s pattern.
+//! effect). The "+2/+0 to equipped creature" pump is a printed static
+//! [`ContinuousEffect::attached_pt`] installed via `with_static` with
+//! `NULL_OBJECT_ID` (repointed on entry before SBAs, zero ETB trigger).
 //! The layer's `applies_to` reads `attached_to` dynamically so the
-//! pump follows the equipment.
+//! pump follows every re-equip.
 
-use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::state::GameState;
-use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
-};
 use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
-use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Bonesplitter");
@@ -53,34 +47,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars)
             .with_equip(ManaCost::parse("{1}").expect("valid cost"))
-            .with_triggered_ability(TriggeredAbilityDef {
-                id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
-                effect: etb_install_attached_pump,
-                trigger_zones: vec![Zone::Battlefield],
-                frequency: TriggerFrequency::EachTime,
-                target_requirements: Vec::new(),
-            }),
+            .with_static(vec![ContinuousEffect::attached_pt(
+                NULL_OBJECT_ID,
+                2,
+                0,
+                Duration::WhileSourceOnBattlefield,
+            )]),
     )
-}
-
-/// ETB trigger: install a layer-7c "attached creature gets +2/+0"
-/// continuous effect anchored to this Equipment. The effect's
-/// `applies_to` dereferences `attached_to` every time characteristics
-/// are computed, so the pump automatically follows each re-equip and
-/// expires when the Equipment leaves the battlefield.
-fn etb_install_attached_pump(
-    _state: &GameState,
-    trig: &PendingTrigger,
-    _: &CardRegistry,
-) -> Vec<Effect> {
-    vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::attached_pt(
-            trig.source,
-            2,
-            0,
-            Duration::WhileSourceOnBattlefield,
-        ),
-    }]
 }

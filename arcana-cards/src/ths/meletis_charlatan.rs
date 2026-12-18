@@ -1,6 +1,5 @@
 //! Meletis Charlatan — `{2}{U}` 2/3 blue Human Wizard.
 //! `{2}{U}, {T}: The controller of target instant or sorcery spell copies it. That player may choose new targets for the copy.`
-//! GAP: CopySpell copies the spell for the activator; "for the spell's controller" nuance is not modeled.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -9,6 +8,7 @@ use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
@@ -57,11 +57,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn copy_spell(
-    _state: &GameState,
+    state: &GameState,
     ctx: &ActivationContext,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::CopySpell { target: *id }]
+    let copier = script::target_controller(state, *id, ctx.controller);
+    vec![Effect::CopySpellFor { target: *id, copier }]
 }

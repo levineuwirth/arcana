@@ -414,11 +414,12 @@ impl TargetFilter {
                         && f.matches_with_source(o, state, source, source_controller))
             }
 
-            // --- Spell: on the stack + inner filter ---
+            // --- Spell: on the stack + inner filter (CR 115.5: cannot target self) ---
             (TargetFilter::Spell(f), TargetChoice::Object(id)) => {
-                state.objects.get(*id).is_some_and(|o|
-                    o.zone == Zone::Stack
-                        && f.matches_with_source(o, state, source, source_controller))
+                *id != source
+                    && state.objects.get(*id).is_some_and(|o|
+                        o.zone == Zone::Stack
+                            && f.matches_with_source(o, state, source, source_controller))
             }
 
             // --- Ability on the stack (entry id, not an object) ---
@@ -528,7 +529,7 @@ impl TargetFilter {
             }
             TargetFilter::Spell(f) => {
                 for o in state.objects.objects_in_zone(Zone::Stack) {
-                    if f.matches_with_source(o, state, source, source_controller) {
+                    if o.id != source && f.matches_with_source(o, state, source, source_controller) {
                         out.push(TargetChoice::Object(o.id));
                     }
                 }
