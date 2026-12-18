@@ -29,6 +29,13 @@ use crate::targets::ObjectFilter;
 use crate::types::PlayerId;
 use crate::zones::Zone;
 
+/// "When you cast this spell": is `event` the casting of `source` itself?
+/// For [`crate::triggers::TriggerCondition::Custom`] on an ability that works
+/// on the stack (`trigger_zones: vec![Zone::Stack]`), where the spell is.
+pub fn is_own_cast(event: &crate::events::GameEvent, _: &GameState, source: ObjectId) -> bool {
+    matches!(event, crate::events::GameEvent::SpellCast { object_id, .. } if *object_id == source)
+}
+
 /// An [`ObjectFilter`] for PERMANENTS of a given subtype name
 /// (`"Goblin"`, `"Zombie"`, `"Mountain"`, `"Equipment"`, …), resolving
 /// the interned symbol via `reg` so a generated resolver never touches

@@ -224,11 +224,17 @@ impl TriggeredAbilityDef {
         source_controller: PlayerId,
         state: &GameState,
     ) -> bool {
-        // Zone gate.
-        if let Some(obj) = state.objects.get(source) {
-            let in_valid_zone = self.trigger_zones.iter()
-                .any(|z| z.same_kind(obj.zone));
-            if !in_valid_zone {
+        // Zone gate. A source that has moved on is let through for what is
+        // looked back on, its departure above all; an arrival or a cast is
+        // not (CR 603.6a, 603.10), so there it answers for the zone it was
+        // last in. A card in a hand watches nothing, its own casting included.
+        let gated = match state.objects.get(source) {
+            Some(obj) => Some(obj.zone),
+            None if event.is_arrival_or_cast() => state.lki(source).map(|o| o.zone),
+            None => None,
+        };
+        if let Some(zone) = gated {
+            if !self.trigger_zones.iter().any(|z| z.same_kind(zone)) {
                 return false;
             }
         }
@@ -578,12 +584,11 @@ impl TriggerCondition {
                     if let Some(f) = from {
                         if !evf.same_kind(*f) { return false; }
                     }
-                    // "Whenever another ... enters": the filter is matched
-                    // against the object under the id it left with, while
-                    // an ability that watches arrivals has its source under
-                    // the id it arrived with. Compare both, or a permanent's
-                    // own entry counts as another's (A1.5bp, Mausoleum
-                    // Wanderer).
+                    // "Whenever another ... enters": an ability that watches
+                    // arrivals has its source under the id it arrived with;
+                    // the scan drops the one it left with. Compare it here,
+                    // or a permanent's own entry counts as another's
+                    // (A1.5bp, Mausoleum Wanderer).
                     if filter.exclude_source && *new_id == source { return false; }
                     // CR 603.6a: enters-the-battlefield triggers check the
                     // permanent as it exists on the battlefield (`new_id`, with

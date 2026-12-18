@@ -251,6 +251,15 @@ pub enum DamageTarget {
 // =============================================================================
 
 impl GameEvent {
+    /// Does this event put a permanent onto the battlefield, or finish
+    /// casting a spell? Abilities do not look back on either (CR 603.6a,
+    /// 603.10), so only a source still in its zone watches them.
+    pub fn is_arrival_or_cast(&self) -> bool {
+        matches!(self, GameEvent::ZoneChange { to: Zone::Battlefield, .. }
+            | GameEvent::EntersBattlefield { .. } | GameEvent::TokenCreated { .. }
+            | GameEvent::SpellCast { .. })
+    }
+
     /// Coarse category of this event. Useful as a fast prefilter in trigger
     /// dispatch before doing per-variant matching.
     pub fn kind(&self) -> EventKind {

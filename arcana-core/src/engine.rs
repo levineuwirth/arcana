@@ -3010,6 +3010,10 @@ fn collect_pending_triggers(
     let mut attached = std::mem::take(&mut state.captured_attachment_triggers)
         .into_iter().filter(|c| c.event_index >= event_start).peekable();
 
+    // The ids moved away from so far, this event's included. Such a source no
+    // longer watches arrivals or casts, its own under its new id among them.
+    let mut gone: Vec<ObjectId> = Vec::new();
+
     /// Where an event's collection stands.
     #[derive(Clone, Copy)]
     enum Phase {
@@ -3042,7 +3046,12 @@ fn collect_pending_triggers(
                 match phase {
                     Phase::Matching => {
                         crate::exact::count(|n| n.source_visits += trigger_sources.len() as u64);
+                        if let crate::events::GameEvent::ZoneChange { object_id, .. } = event {
+                            gone.push(*object_id);
+                        }
+                        let here_only = event.is_arrival_or_cast();
                         for &(source, card_id, controller, visible_face) in &trigger_sources {
+                            if here_only && gone.contains(&source) { continue; }
                             // A token has no registry definition (card_id 0); its
                             // printed triggers are granted abilities, scanned below. A
                             // `continue` here skipped that scan, so no token's trigger

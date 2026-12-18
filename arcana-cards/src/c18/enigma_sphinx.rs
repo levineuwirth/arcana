@@ -5,13 +5,14 @@
 //!   put it into your library third from the top." — modeled as a
 //!   battlefield→graveyard `ZoneChange` trigger; the "third from the top"
 //!   library placement is not expressible with the demonstrated Effect API.
-//! * Cascade — "When you cast this spell, …" wired as a `SpellCast`
-//!   trigger emitting `Effect::Cascade`.
+//! * Cascade — "When you cast this spell, …" wired as a trigger
+//!   on its own casting, emitting `Effect::Cascade`.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
@@ -55,13 +56,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::SpellCast {
-                    filter: None,
-                    caster: ControllerConstraint::You,
-                },
+                trigger_condition: TriggerCondition::Custom(script::is_own_cast),
                 intervening_if: None,
                 effect: cascade,
-                trigger_zones: vec![Zone::Battlefield],
+                trigger_zones: vec![Zone::Stack],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
