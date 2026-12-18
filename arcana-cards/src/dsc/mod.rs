@@ -111,3 +111,5 @@ pub mod gleeful_arsonist;
 pub mod metamorphosis_fanatic;
 pub mod old_stickfingers;
 pub mod scroll_of_fate;
+pub mod cast_out;
+pub mod dryad_arbor;

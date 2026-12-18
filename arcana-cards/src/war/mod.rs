@@ -108,3 +108,4 @@ pub mod goblin_assault_team;
 pub mod grim_initiate;
 pub mod dovins_veto;
 pub mod blast_zone;
+pub mod oath_of_kaya;

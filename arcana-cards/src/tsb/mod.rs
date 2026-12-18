@@ -38,3 +38,4 @@ pub mod shadow_guildmage;
 pub mod defiant_vanguard;
 pub mod goblin_snowman;
 pub mod whirling_dervish;
+pub mod lord_of_atlantis;

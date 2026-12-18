@@ -46,3 +46,5 @@ pub mod generous_pup;
 pub mod slinza_the_spiked_stampede;
 pub mod urdnan_dromoka_warrior;
 pub mod braulios_of_pheres_band;
+pub mod supreme_will;
+pub mod blink_of_an_eye;

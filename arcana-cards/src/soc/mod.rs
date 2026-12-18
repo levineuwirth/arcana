@@ -223,3 +223,5 @@ pub mod sage_s_reverie;
 pub mod ghostly_prison;
 pub mod gift_of_immortality;
 pub mod hardened_scales;
+pub mod temple_of_malady;
+pub mod lotus_field;

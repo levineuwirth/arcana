@@ -940,6 +940,70 @@ pub fn dump_prompts(
     out_dir: &Path,
     allowed_shapes: Option<&std::collections::HashSet<String>>,
 ) -> Result<(usize, usize)> {
+    let sampled = sample_cards(pool, config);
+    eprintln!(
+        "dump: sampled {} cards (card_seed={}, size_per_tier={}, t4_control={})",
+        sampled.len(),
+        config.card_seed,
+        config.sample_size_per_tier,
+        config.t4_control_sample,
+    );
+    let refs: Vec<(&Card, Tier)> = sampled.iter().map(|(c, t)| (c, *t)).collect();
+    dump_prompts_for_cards(&refs, out_dir, allowed_shapes)
+}
+
+/// Parse a card-list file (one Scryfall card name per line; blank lines
+/// and `#`-prefixed comments are ignored; duplicate names are dropped
+/// while preserving first-seen order).
+pub fn parse_card_name_list(contents: &str) -> Vec<String> {
+    let mut seen = std::collections::HashSet::new();
+    let mut out = Vec::new();
+    for raw in contents.lines() {
+        let name = raw.trim();
+        if name.is_empty() || name.starts_with('#') {
+            continue;
+        }
+        if seen.insert(name.to_string()) {
+            out.push(name.to_string());
+        }
+    }
+    out
+}
+
+/// Render prompts for an explicit ordered list of exact Scryfall card
+/// names (e.g. a format staple list or recent-set sweep). Returns an
+/// error listing any name not found in `pool` so typos never silently
+/// drop cards from a wave.
+pub fn dump_prompts_by_names(
+    pool: &ScryfallPool,
+    names: &[String],
+    out_dir: &Path,
+    allowed_shapes: Option<&std::collections::HashSet<String>>,
+) -> Result<(usize, usize)> {
+    let mut missing = Vec::new();
+    let mut cards: Vec<(&Card, Tier)> = Vec::with_capacity(names.len());
+    for name in names {
+        match pool.find_by_name(name) {
+            Some(card) => cards.push((card, classify(card).tier)),
+            None => missing.push(name.as_str()),
+        }
+    }
+    if !missing.is_empty() {
+        return Err(anyhow!(
+            "dump_prompts_by_names: {} card(s) not found in Scryfall pool: {}",
+            missing.len(),
+            missing.join(", "),
+        ));
+    }
+    eprintln!("dump: resolved {} named card(s)", cards.len());
+    dump_prompts_for_cards(&cards, out_dir, allowed_shapes)
+}
+
+fn dump_prompts_for_cards(
+    sampled: &[(&Card, Tier)],
+    out_dir: &Path,
+    allowed_shapes: Option<&std::collections::HashSet<String>>,
+) -> Result<(usize, usize)> {
     let prompts_dir = out_dir.join("prompts");
     std::fs::create_dir_all(&prompts_dir)
         .with_context(|| format!("creating {}", prompts_dir.display()))?;
@@ -954,15 +1018,6 @@ pub fn dump_prompts(
     std::fs::create_dir_all(&conventions_dir)
         .with_context(|| format!("creating {}", conventions_dir.display()))?;
     let mut conv_written: std::collections::HashSet<String> = Default::default();
-
-    let sampled = sample_cards(pool, config);
-    eprintln!(
-        "dump: sampled {} cards (card_seed={}, size_per_tier={}, t4_control={})",
-        sampled.len(),
-        config.card_seed,
-        config.sample_size_per_tier,
-        config.t4_control_sample,
-    );
 
     let manifest_path = out_dir.join("manifest.jsonl");
     let mut manifest = File::create(&manifest_path)
@@ -1352,5 +1407,56 @@ mod tests {
         let models: Vec<&dyn LlmClient> = vec![&mock];
         let err = run(&pool, &models, &config).unwrap_err();
         assert!(err.to_string().contains("max_attempts"));
+    }
+
+    #[test]
+    fn parse_card_name_list_strips_comments_blanks_and_dups() {
+        let raw = "\n# Wave 1\n  Grizzly Bears  \n\nShock\nGrizzly Bears\n# tail\n";
+        assert_eq!(
+            parse_card_name_list(raw),
+            vec!["Grizzly Bears".to_string(), "Shock".to_string()]
+        );
+    }
+
+    #[test]
+    fn dump_prompts_by_names_writes_exact_order_and_rejects_unknown() {
+        let pool = ScryfallPool::from_json_str(FIXTURE_POOL).expect("fixture parses");
+        let out_dir = std::env::temp_dir().join(format!(
+            "arcana-dump-by-names-{}",
+            std::process::id()
+        ));
+        let _ = std::fs::remove_dir_all(&out_dir);
+
+        let names = vec![
+            "Test Flip Walker".to_string(),
+            "Test Bear".to_string(),
+        ];
+        let (sup, unsup) = dump_prompts_by_names(&pool, &names, &out_dir, None)
+            .expect("dump_prompts_by_names succeeds on known names");
+        assert_eq!((sup, unsup), (1, 1));
+
+        let manifest = std::fs::read_to_string(out_dir.join("manifest.jsonl"))
+            .expect("manifest exists");
+        let rows: Vec<DumpRow> = manifest
+            .lines()
+            .map(|l| serde_json::from_str(l).expect("valid DumpRow"))
+            .collect();
+        assert_eq!(rows.len(), 2);
+        assert_eq!(rows[0].name, "Test Flip Walker");
+        assert!(!rows[0].supported);
+        assert_eq!(rows[1].name, "Test Bear");
+        assert!(rows[1].supported);
+        assert!(out_dir.join("prompts/001_test_bear.txt").exists());
+
+        let err = dump_prompts_by_names(
+            &pool,
+            &["Test Bear".to_string(), "No Such Card".to_string()],
+            &out_dir,
+            None,
+        )
+        .unwrap_err();
+        assert!(err.to_string().contains("No Such Card"));
+
+        let _ = std::fs::remove_dir_all(&out_dir);
     }
 }

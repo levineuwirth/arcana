@@ -314,3 +314,4 @@ pub mod enigma_drake;
 pub mod inspiring_call;
 pub mod lunar_insight;
 pub mod raise_the_past;
+pub mod surrak_the_hunt_caller;

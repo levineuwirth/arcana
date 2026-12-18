@@ -60,3 +60,4 @@ pub mod fireflux_squad;
 pub mod thalia_s_lieutenant;
 pub mod herald_of_the_forgotten;
 pub mod majestic_myriarch;
+pub mod hieroglyphic_illumination;
