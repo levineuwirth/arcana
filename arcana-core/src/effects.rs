@@ -291,6 +291,10 @@ pub enum Effect {
         count: u32,
     },
     CopySpell { target: ObjectId },
+    /// CR 707.10 — like [`Self::CopySpell`], except an explicit `copier`
+    /// creates, controls, and owns the copy ("The controller of target
+    /// spell copies it", e.g. Meletis Charlatan).
+    CopySpellFor { target: ObjectId, copier: PlayerId },
     CopyPermanent { target: ObjectId },
 
     // --- cascade (CR 702.85) -----------------------------------------------
@@ -1215,6 +1219,7 @@ impl Effect {
             | Effect::PutOntoBattlefieldTappedAttacking { target, .. }
             | Effect::Regenerate { target, .. }
             | Effect::CopySpell { target, .. }
+            | Effect::CopySpellFor { target, .. }
             | Effect::CopyPermanent { target, .. }
             | Effect::AddCounters { target, .. }
             | Effect::RemoveCounters { target, .. }
@@ -1428,6 +1433,9 @@ impl Effect {
             Effect::ExileTopMayCast { player, otherwise } => {
                 *player = p;
                 **otherwise = otherwise.for_player(p);
+            }
+            Effect::CopySpellFor { copier, .. } => {
+                *copier = p;
             }
             Effect::Conditional { then, otherwise, .. } => {
                 *then = Box::new(then.for_player(p));
@@ -1920,7 +1928,10 @@ impl Effect {
                 }
             }
             Effect::CopySpell { target } => {
-                copy_spell_on_stack(state, *target);
+                copy_spell_on_stack(state, *target, None);
+            }
+            Effect::CopySpellFor { target, copier } => {
+                copy_spell_on_stack(state, *target, Some(*copier));
             }
             Effect::CopyPermanent { target } => {
                 // TODO(decision): copies may choose to enter tapped,
@@ -4201,12 +4212,29 @@ fn create_emblem(
     }
 }
 
-/// Push a copy of `target` onto the stack. If the original has any
-/// target requirements, push a [`crate::actions::ChoiceKind::ChooseTargets`]
-/// so the controller picks new targets per CR 706.10. Otherwise the
-/// copy resolves immediately with empty targets.
-fn copy_spell_on_stack(state: &mut GameState, target: ObjectId) {
+/// Push a copy of `target` onto the stack under `explicit_copier` (when
+/// given, e.g. `CopySpellFor`) or the resolving spell/ability's controller
+/// (CR 707.10 / CR 112.2). If the original has any target requirements and
+/// at least one legal target selection exists for the copy's controller,
+/// push a [`crate::actions::ChoiceKind::ChooseTargets`] so the copy's
+/// controller picks new targets per CR 707.10c. Otherwise the copy retains
+/// its inherited targets (or empty targets for untargeted spells) without
+/// pushing an unanswerable choice.
+fn copy_spell_on_stack(
+    state: &mut GameState,
+    target: ObjectId,
+    explicit_copier: Option<PlayerId>,
+) {
     let Some(entry) = state.find_stack_entry(target).cloned() else { return; };
+    // CR 707.10 / CR 112.2: the player creating a spell copy controls and
+    // owns it. Inside stack resolution, `currently_resolving_controller`
+    // identifies that player (for spells, activated abilities, and triggered
+    // abilities alike); direct unit-test calls outside a resolution fall
+    // back to the original entry's controller.
+    let copy_controller = explicit_copier
+        .or(state.currently_resolving_controller)
+        .unwrap_or(entry.controller);
+    if !valid_player(state, copy_controller) { return; }
     let new_id = state.allocate_object_id();
     // Mirror the original's GameObject in the arena under the new id so
     // resolution/counter paths (which look up via state.objects) find
@@ -4215,19 +4243,24 @@ fn copy_spell_on_stack(state: &mut GameState, target: ObjectId) {
     // just like any other spell — that path needs the arena entry.
     let Some(src_obj) = state.objects.get(target).cloned() else { return; };
     let mut copy_obj = GameObject::new(
-        new_id, src_obj.controller, Zone::Stack, src_obj.card_id,
+        new_id, copy_controller, Zone::Stack, src_obj.card_id,
         src_obj.characteristics.clone());
-    copy_obj.owner = src_obj.owner;
+    copy_obj.owner = copy_controller;
     state.objects.insert(copy_obj);
     let mut copy = entry;
     copy.id = new_id;
     copy.source = new_id;
-    let copy_controller = copy.controller;
+    copy.controller = copy_controller;
     let requirements = copy.target_requirements.clone();
     state.push_stack_entry(copy);
     state.emit(GameEvent::CopyCreated { object_id: new_id, copying: target });
 
-    if !requirements.is_empty() {
+    if !requirements.is_empty()
+        && !crate::legal_actions::enumerate_target_selections(
+            &requirements, state, new_id, copy_controller,
+        )
+        .is_empty()
+    {
         state.pending_target_requirements = Some(requirements);
         state.pending_choice_follow_up = Some(
             crate::actions::ChoiceFollowUp::ApplyTargetsToStackEntry {

@@ -786,7 +786,8 @@ Mechanics — named MTG primitives the engine implements. Use the named variant 
 - `Effect::Goad { target: id, goader: {BINDING}.controller, duration: Duration::EndOfTurn }`  — "Goad target creature." The goaded creature must attack each combat, can't attack `goader`.
 - `Effect::ForbidAttacking { target: id, duration: Duration::EndOfTurn }`  — "Target creature can't attack" (counterpart to `Goad`).
 - `Effect::Cascade { source: {BINDING}.source, controller: {BINDING}.controller }`  — "Cascade" body (exile-until-lower-cost-card, free-cast it).
-- `Effect::CopySpell { target: id }`  — "Copy target spell" (`id` is the spell's stack-object id). NOTE: the engine's `copy_spell_on_stack` currently preserves the copied spell's original controller (`src_obj.controller`), so copying an opponent's spell *under your control* (e.g. Narset's Reversal, Twincast targeting an opponent's spell) is NOT yet faithful — GAP copying an opponent's spell under your control.
+- `Effect::CopySpell { target: id }`  — "Copy target spell" (`id` is the spell's stack-object id). Creates a copy on the stack controlled and owned by the resolving spell or ability's controller (CR 707.10 / 112.2) — works for copying both your own and an opponent's spells (Twincast, Narset's Reversal, Dualcaster Mage). If the copied spell has targets and legal targets exist for the copy's controller, the engine automatically prompts them to choose new targets (excluding the copy itself per CR 115.5).
+- `Effect::CopySpellFor { target: id, copier: p }`  — "The controller of target spell copies it" / "that player copies it" (e.g. Meletis Charlatan): creates the copy under `copier` (`copier: script::target_controller(state, id, {BINDING}.controller)`) and sends any new-target choice to `copier`. Do NOT use bare `Effect::CopySpell` when a different player is the one who copies the spell.
 - `Effect::CopyPermanent { target: id }`  — "Create a token that's a copy of target permanent/creature." This MINTS A NEW TOKEN copy (it does not transform an existing object), so it IS the answer for any "create a token that's a copy of …" line — use it instead of GAP-ing "no token-copy effect". For "copy of target X", read `id` from `{BINDING}.targets.targets.first()` (the `TargetChoice::Object(id)` arm). For "create a token that's a copy of EACH creature you control" (or "of it"/"of this creature"), either wrap per-id `CopyPermanent` effects in `Effect::Sequence(ids.into_iter().map(|id| Effect::CopyPermanent { target: id }).collect())` or use `Effect::ForEach { targets: ids, effect: Box::new(Effect::CopyPermanent { target: arcana_core::objects::NULL_OBJECT_ID }) }` (`Effect::ForEach` retargets `NULL_OBJECT_ID` per id).
 - `Effect::Attach { equipment_or_aura: {BINDING}.source, target: id }`  — Equip / attach an Aura. For an ETB-Aura ("enchant target creature" — Auramancer's-class), pass `{BINDING}.source` as the Aura and `id` as the chosen target.
 - `Effect::BecomeRenowned { target: id }`  — "Target permanent becomes renowned" (CR 702.111).
@@ -1521,7 +1522,7 @@ REFERENCE — Underworld Dreams ({{B}}{{B}}{{B}} enchantment, 'Whenever an oppon
 {FS_UNDERWORLD_DREAMS}
 ```
 
-REFERENCE — Glorious Anthem ({{1}}{{W}} enchantment, 'Creatures you control get +1/+1' — shows the ETB-install `ContinuousEffect` idiom. Use it ONLY when one line of the target's text is a static anthem alongside the trigger; a pure-trigger enchantment doesn't need it):
+REFERENCE — Glorious Anthem ({{1}}{{W}} enchantment, 'Creatures you control get +1/+1' — shows the `.with_static(vec![ContinuousEffect::filtered_pump(NULL_OBJECT_ID, ...)])` idiom. Use it ONLY when one line of the target's text is a printed static alongside the trigger; a pure-trigger enchantment doesn't need it):
 ```rust
 {FS_GLORIOUS_ANTHEM}
 ```
@@ -1680,7 +1681,7 @@ fn user_equipment(card: &Card) -> String {
 1. `.with_equip(ManaCost::parse(\"{{N}}\").expect(\"valid cost\"))` — synthesizes the canonical 'Equip {{N}}' activated ability (sorcery speed, target creature you control, attach on resolution). NEVER author the Equip activation by hand; the builder is the only path that wires attachment correctly.
 2. The 'Equipped creature gets +P/+T / has ...' static: chain `.with_static(vec![ContinuousEffect::attached_pt(arcana_core::objects::NULL_OBJECT_ID, P, T, Duration::WhileSourceOnBattlefield), ...])` directly on `CardDefinition`. The engine repoints `NULL_OBJECT_ID` to the Equipment on entry before SBAs (no ETB trigger needed, active immediately on entry), and the layer system dereferences `attached_to` dynamically so every grant follows re-equips and expires when the Equipment leaves.
 
-REFERENCE — Bonesplitter ({{1}} artifact — Equipment, 'Equipped creature gets +2/+0. Equip {{1}}' — shows the card bones and `.with_equip(...)`; note this older reference uses an ETB install trigger, whereas NEW Equipment should chain `.with_static(vec![ContinuousEffect::attached_pt(NULL_OBJECT_ID, P, T, Duration::WhileSourceOnBattlefield)])` directly with zero ETB trigger):
+REFERENCE — Bonesplitter ({{1}} artifact — Equipment, 'Equipped creature gets +2/+0. Equip {{1}}' — the COMPLETE `.with_equip(...)` + `.with_static(vec![...])` pattern; mirror it with only the numbers / builders / cost changed):
 ```rust
 {FS_BONESPLITTER}
 ```
@@ -1726,7 +1727,7 @@ fn user_static_enchantment(card: &Card) -> String {
 - For PRINTED STATIC CONTINUOUS EFFECTS (all `ContinuousEffect::*` builders below): chain `.with_static(vec![...])` directly on `CardDefinition`, passing `arcana_core::objects::NULL_OBJECT_ID` as the source and `Duration::WhileSourceOnBattlefield`. The engine repoints the source on entry before SBAs and reads the source's *current* controller live — so there is NO ETB trigger on the stack and control changes work correctly. NEVER use an ETB `InstallContinuousEffect` trigger for a printed static, and NEVER use `ContinuousEffect::anthem` / `ContinuousEffect::keyword_anthem` (those hardcode a fixed `PlayerId`).
 - For REPLACEMENT STATICS (`ReplacementEffect` — counter/token/mana/life doubling, damage doubling/prevention, opponents enter tapped): install via an ETB `TriggeredAbilityDef` (`TriggerCondition::SelfEntersBattlefield`) returning `Effect::InstallReplacementEffect`.
 
-REFERENCE — Glorious Anthem ({{1}}{{W}} enchantment — shows enchantment bones ONLY; note this older reference uses the legacy ETB `anthem` trigger, whereas NEW static enchantments MUST use `.with_static(vec![ContinuousEffect::filtered_pump(NULL_OBJECT_ID, ObjectFilter::creature().controlled_by(ControllerConstraint::You), 1, 1, Duration::WhileSourceOnBattlefield)])` with NO ETB trigger):
+REFERENCE — Glorious Anthem ({{1}}{{W}} enchantment, 'Creatures you control get +1/+1' — the COMPLETE `.with_static(vec![...])` pattern; mirror it with only the builder/filter swapped):
 ```rust
 {FS_GLORIOUS_ANTHEM}
 ```
@@ -1787,12 +1788,12 @@ fn user_aura(card: &Card) -> String {
         "Generate an AURA — an enchantment that attaches to a permanent and modifies it ('Enchant creature. Enchanted creature gets +1/+2.', 'Enchant creature. Enchanted creature can't attack or block.'). The engine handles attachment for you: `CardDefinition::with_enchant(<TargetFilter>)` installs the spell's enchant target requirement, and on resolution the engine attaches the Aura to the chosen target (CR 303.4f) — you NEVER write an `Effect::Attach`.
 For the Aura's printed static grant(s), chain `.with_static(vec![ContinuousEffect::attached_*(arcana_core::objects::NULL_OBJECT_ID, ..., Duration::WhileSourceOnBattlefield)])` directly on `CardDefinition`! The engine repoints `NULL_OBJECT_ID` to the Aura on entry before SBAs, so the grant applies immediately (essential for Flash Auras cast mid-combat — zero ETB trigger window!), follows `source.attached_to`, and auto-expires when the Aura leaves the battlefield. NEVER use an ETB `InstallContinuousEffect` trigger for an Aura's printed static grant.
 
-REFERENCE 1 — Holy Strength ({{W}} Aura — shows Aura bones, `Aura` subtype, and `.with_enchant(...)`; note this older reference uses an ETB trigger, whereas NEW Auras MUST chain `.with_static(vec![ContinuousEffect::attached_pt(NULL_OBJECT_ID, 1, 2, Duration::WhileSourceOnBattlefield)])` directly with zero ETB trigger):
+REFERENCE 1 — Holy Strength ({{W}} Aura, 'Enchant creature. Enchanted creature gets +1/+2.' — the COMPLETE `.with_enchant(...)` + `.with_static(vec![...])` buff pattern; mirror it with only the numbers / builder swapped):
 ```rust
 {FS_HOLY_STRENGTH}
 ```
 
-REFERENCE 2 — Pacifism ({{1}}{{W}} Aura — shows combining multiple `attached_*` builders; in NEW Auras put both in `.with_static(vec![ContinuousEffect::attached_cant_attack(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield), ContinuousEffect::attached_cant_block(NULL_OBJECT_ID, Duration::WhileSourceOnBattlefield)])`):
+REFERENCE 2 — Pacifism ({{1}}{{W}} Aura, 'Enchant creature. Enchanted creature can't attack or block.' — the COMPLETE multi-static restriction pattern):
 ```rust
 {FS_PACIFISM}
 ```
@@ -3165,12 +3166,37 @@ mod tests {
         assert!(TRIGGER_CONDITION_CATALOG.contains("Some(my_condition)"));
 
         // 2. ENGINE_EFFECT_CATALOG no longer claims ForEach fails to substitute per-id
-        //    or that ObjectFilter { name: None } matches nothing; notes CopySpell controller gap.
+        //    or that ObjectFilter { name: None } matches nothing; documents CR 707.10 CopySpell controller.
         assert!(!ENGINE_EFFECT_CATALOG.contains("does NOT substitute per-id"));
         assert!(!ENGINE_EFFECT_CATALOG.contains("yields `None` and matches nothing"));
-        assert!(ENGINE_EFFECT_CATALOG.contains("copy_spell_on_stack"));
+        assert!(!ENGINE_EFFECT_CATALOG.contains("currently preserves the copied spell's original controller"));
+        assert!(ENGINE_EFFECT_CATALOG.contains("CR 707.10"));
+        assert!(ENGINE_EFFECT_CATALOG.contains("Effect::CopySpellFor"));
         assert!(ENGINE_EFFECT_CATALOG.contains("script::last_known_power"));
         assert!(ENGINE_EFFECT_CATALOG.contains("script::last_known_toughness"));
+
+        // 2b. All four static few-shot reference files use .with_static + NULL_OBJECT_ID (zero ETB installs).
+        for (name, src) in [
+            ("FS_GLORIOUS_ANTHEM", FS_GLORIOUS_ANTHEM),
+            ("FS_HOLY_STRENGTH", FS_HOLY_STRENGTH),
+            ("FS_PACIFISM", FS_PACIFISM),
+            ("FS_BONESPLITTER", FS_BONESPLITTER),
+        ] {
+            assert!(src.contains(".with_static("), "{name} must use .with_static");
+            assert!(src.contains("NULL_OBJECT_ID"), "{name} must use NULL_OBJECT_ID");
+            assert!(
+                !src.contains("InstallContinuousEffect"),
+                "{name} must not use ETB InstallContinuousEffect"
+            );
+            assert!(
+                !src.contains("SelfEntersBattlefield"),
+                "{name} must not have an ETB trigger"
+            );
+            assert!(
+                !src.contains("ContinuousEffect::anthem("),
+                "{name} must not use fixed-player anthem"
+            );
+        }
 
         // 3. ACTIVATION_COST_CATALOG teaches cost_reduction and ctx.sacrificed.
         assert!(ACTIVATION_COST_CATALOG.contains("cost_reduction"));

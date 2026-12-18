@@ -154,6 +154,12 @@ pub struct GameState {
     /// Only non-`None` while inside an effect call dispatched from
     /// [`crate::engine::resolve_top_of_stack`] (or its resumption).
     pub currently_resolving: Option<ObjectId>,
+    /// Controller of the currently resolving stack entry (spell, activated
+    /// ability, or triggered ability). Set and cleared alongside
+    /// [`Self::currently_resolving`] so effects such as [`crate::effects::Effect::CopySpell`]
+    /// assign ownership/control of copies to the resolving player per CR 707.10
+    /// even when the resolving entry is an ability with no arena object.
+    pub currently_resolving_controller: Option<PlayerId>,
     /// Follow-up semantics for the current [`Self::pending_choice`]
     /// when it's a [`crate::actions::ChoiceKind::PickCards`]. The
     /// effect that pushed the choice fills this slot; the dispatcher
@@ -362,6 +368,7 @@ impl GameState {
             pending_entry: None,
             entry_continuations: Default::default(),
             currently_resolving: None,
+            currently_resolving_controller: None,
             pending_choice_follow_up: None,
             lki: HashMap::default(),
             lki_held: HashMap::default(),
