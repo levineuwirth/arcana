@@ -604,7 +604,7 @@ pub(crate) fn apply_cast_spell(
             };
             if creature.controller != controller { return; }
             if creature.zone != crate::zones::Zone::Battlefield { return; }
-            if !creature.characteristics.is_creature() { return; }
+            if !state.is_creature_now(assignment.creature) { return; }
             if creature.is_tapped() { return; }
             // Color check: a Color(c) payment requires the creature
             // to be that color. Layer-aware via effective colors
@@ -3920,6 +3920,7 @@ fn next_turn(state: &mut GameState) {
     // turn that just ended: `event_log[prev..turn_event_log_start]`.
     state.prev_turn_event_log_start = state.turn_event_log_start;
     state.turn_event_log_start = state.event_log.len();
+    state.turn_deaths.clear();
     // CR 726.4 — day/night flips at the start of a turn based on last
     // turn's spell activity (no-op while Neither). Done after the log
     // markers are set so it reads the just-ended turn's slice.

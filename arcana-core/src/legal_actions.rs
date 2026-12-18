@@ -3336,8 +3336,8 @@ fn convoke_candidate_creatures(
         .filter(|&id| {
             state.objects.get(id).is_some_and(|obj|
                 obj.controller == player
-                && obj.characteristics.is_creature()
                 && !obj.is_tapped())
+            && state.is_creature_now(id)
         })
         .collect()
 }
@@ -3839,7 +3839,7 @@ fn enumerate_cost_taps(
         let candidate_ids: Vec<ObjectId> = state.objects
             .objects_in_zone(Zone::Battlefield)
             .filter(|o| o.controller == player && o.id != source
-                && !o.is_tapped() && o.is_creature())
+                && !o.is_tapped() && state.is_creature_now(o.id))
             .map(|o| o.id)
             .collect();
         let mut crewers: Vec<(ObjectId, i32)> = candidate_ids.into_iter()

@@ -347,7 +347,7 @@ pub fn your_turn_before_attackers(state: &GameState, you: PlayerId) -> bool {
 /// [`crate::replacement::ReplacementEffect::state_gate`].
 pub fn controls_a_creature(state: &GameState, _source: ObjectId, you: PlayerId) -> bool {
     state.objects.iter().any(|o|
-        o.zone.is_battlefield() && o.controller == you && o.is_creature())
+        o.zone.is_battlefield() && o.controller == you && state.is_creature_now(o.id))
 }
 
 /// "during your turn" — Personal Sanctuary's gate; same state_gate

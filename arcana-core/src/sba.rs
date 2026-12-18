@@ -612,8 +612,8 @@ fn is_equipment_style(obj: &crate::objects::GameObject) -> bool {
 }
 
 fn is_legal_equipment_target(state: &GameState, target: ObjectId) -> bool {
-    state.objects.get(target).is_some_and(|t|
-        t.zone.is_battlefield() && t.is_creature())
+    state.objects.get(target).is_some_and(|t| t.zone.is_battlefield())
+        && state.is_creature_now(target)
 }
 
 // =============================================================================

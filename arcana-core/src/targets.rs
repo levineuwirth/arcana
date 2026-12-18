@@ -360,10 +360,10 @@ impl TargetFilter {
                     .is_some_and(|o| owner.matches(o.owner, source_controller))
                     && filter.matches(choice, state, source, source_controller)
             }
-            // --- Creature: battlefield, creature type ---
+            // --- Creature: battlefield, computed creature type (A1.5cm) ---
             (TargetFilter::Creature, TargetChoice::Object(id)) => {
-                state.objects.get(*id).is_some_and(|o|
-                    o.zone.is_battlefield() && o.is_creature())
+                state.objects.get(*id).is_some_and(|o| o.zone.is_battlefield())
+                    && state.is_creature_now(*id)
             }
 
             // --- Player: a live player ---
@@ -382,11 +382,10 @@ impl TargetFilter {
             }
             (TargetFilter::CreatureOrPlayer, TargetChoice::Object(id))
             | (TargetFilter::AnyTarget, TargetChoice::Object(id)) => {
-                state.objects.get(*id).is_some_and(|o|
-                    o.zone.is_battlefield()
-                        && (o.is_creature()
-                            || (matches!(self, TargetFilter::AnyTarget)
-                                && o.is_planeswalker())))
+                state.objects.get(*id).is_some_and(|o| o.zone.is_battlefield())
+                    && (state.is_creature_now(*id)
+                        || (matches!(self, TargetFilter::AnyTarget)
+                            && state.is_planeswalker_now(*id)))
             }
 
             // --- Creature-or-player: either branch legal ---
@@ -394,11 +393,10 @@ impl TargetFilter {
             | (TargetFilter::AnyTarget, TargetChoice::ObjectOrPlayer(oop)) => {
                 match oop {
                     ObjectOrPlayer::Object(id) => {
-                        state.objects.get(*id).is_some_and(|o|
-                            o.zone.is_battlefield()
-                                && (o.is_creature()
-                                    || (matches!(self, TargetFilter::AnyTarget)
-                                        && o.is_planeswalker())))
+                        state.objects.get(*id).is_some_and(|o| o.zone.is_battlefield())
+                            && (state.is_creature_now(*id)
+                                || (matches!(self, TargetFilter::AnyTarget)
+                                    && state.is_planeswalker_now(*id)))
                     }
                     ObjectOrPlayer::Player(p) => {
                         (*p as usize) < state.players.len()
@@ -447,13 +445,13 @@ impl TargetFilter {
 
             // --- Source-relative combat pairings ---
             (TargetFilter::CreatureBlockingSource, TargetChoice::Object(id)) => {
-                state.objects.get(*id).is_some_and(|o|
-                    o.zone.is_battlefield() && o.is_creature())
+                state.objects.get(*id).is_some_and(|o| o.zone.is_battlefield())
+                    && state.is_creature_now(*id)
                     && blocking_pairing(state, *id, source, false)
             }
             (TargetFilter::CreatureBlockingOrBlockedBySource, TargetChoice::Object(id)) => {
-                state.objects.get(*id).is_some_and(|o|
-                    o.zone.is_battlefield() && o.is_creature())
+                state.objects.get(*id).is_some_and(|o| o.zone.is_battlefield())
+                    && state.is_creature_now(*id)
                     && blocking_pairing(state, *id, source, true)
             }
 
@@ -489,7 +487,7 @@ impl TargetFilter {
             }
             TargetFilter::Creature => {
                 for o in state.objects.objects_in_zone(Zone::Battlefield) {
-                    if o.is_creature() {
+                    if state.is_creature_now(o.id) {
                         out.push(TargetChoice::Object(o.id));
                     }
                 }
@@ -503,9 +501,9 @@ impl TargetFilter {
             }
             TargetFilter::CreatureOrPlayer | TargetFilter::AnyTarget => {
                 for o in state.objects.objects_in_zone(Zone::Battlefield) {
-                    let legal = o.is_creature()
+                    let legal = state.is_creature_now(o.id)
                         || (matches!(self, TargetFilter::AnyTarget)
-                            && o.is_planeswalker());
+                            && state.is_planeswalker_now(o.id));
                     if legal {
                         out.push(TargetChoice::ObjectOrPlayer(
                             ObjectOrPlayer::Object(o.id)));
@@ -563,7 +561,7 @@ impl TargetFilter {
                 let both = matches!(self,
                     TargetFilter::CreatureBlockingOrBlockedBySource);
                 for o in state.objects.objects_in_zone(Zone::Battlefield) {
-                    if o.is_creature() && blocking_pairing(state, o.id, source, both) {
+                    if state.is_creature_now(o.id) && blocking_pairing(state, o.id, source, both) {
                         out.push(TargetChoice::Object(o.id));
                     }
                 }
@@ -989,20 +987,29 @@ impl ObjectFilter {
             return false;
         }
         let chars = in_flight.unwrap_or(&obj.characteristics);
-        // --- type bits: all required, at least one of any, none forbidden ---
-        if let Some(required) = self.types {
-            if (chars.types.0 & required.0) != required.0 {
-                return false;
+        // --- type bits: layer-aware when `!base_only` and a copy/type-changing
+        // effect is in play (crewed Vehicles, animated lands — A1.5cm); base
+        // characteristics (or LKI departure snapshot) otherwise. ---
+        if self.types.is_some() || self.types_any.is_some() || self.not_types.is_some() {
+            let types = if !base_only && state.may_change_types() {
+                state.characteristics_view_through_l6(obj.id).map(|c| c.types)
+            } else {
+                None
+            }.unwrap_or(chars.types);
+            if let Some(required) = self.types {
+                if (types.0 & required.0) != required.0 {
+                    return false;
+                }
             }
-        }
-        if let Some(any) = self.types_any {
-            if chars.types.0 & any.0 == 0 {
-                return false;
+            if let Some(any) = self.types_any {
+                if types.0 & any.0 == 0 {
+                    return false;
+                }
             }
-        }
-        if let Some(forbidden) = self.not_types {
-            if chars.types.0 & forbidden.0 != 0 {
-                return false;
+            if let Some(forbidden) = self.not_types {
+                if types.0 & forbidden.0 != 0 {
+                    return false;
+                }
             }
         }
 
@@ -1011,7 +1018,7 @@ impl ObjectFilter {
         // characteristics otherwise. ---
         if self.colors.is_some() || self.not_colors.is_some() {
             let colors = if base_only { None } else {
-                state.characteristics_view(obj.id).map(|c| c.colors)
+                state.characteristics_view_through_l6(obj.id).map(|c| c.colors)
             }.unwrap_or(chars.colors);
             // All colors in the filter must be in the object.
             if let Some(required) = self.colors {
@@ -1048,7 +1055,7 @@ impl ObjectFilter {
             || self.not_subtypes.is_some()
         {
             let computed = if base_only { None } else {
-                state.characteristics_view(obj.id)
+                state.characteristics_view_through_l6(obj.id)
             };
             // CR 702.73a — "is every creature type": the flagged
             // object satisfies any positive subtype requirement and
@@ -1095,16 +1102,23 @@ impl ObjectFilter {
                 }
             }
         }
-        // --- supertypes: every required supertype bit must be set ---
-        if let Some(required) = self.supertypes {
-            if (chars.supertypes.0 & required.0) != required.0 {
-                return false;
+        // --- supertypes: layer-aware when `!base_only` and a Layer 1/4 effect
+        // is in play (e.g. `ContinuousEffect::add_supertypes`). ---
+        if self.supertypes.is_some() || self.not_supertypes.is_some() {
+            let supertypes = if !base_only && state.may_change_types() {
+                state.characteristics_view_through_l6(obj.id).map(|c| c.supertypes)
+            } else {
+                None
+            }.unwrap_or(chars.supertypes);
+            if let Some(required) = self.supertypes {
+                if (supertypes.0 & required.0) != required.0 {
+                    return false;
+                }
             }
-        }
-        // --- supertype exclusion: none of these bits may be set ---
-        if let Some(forbidden) = self.not_supertypes {
-            if chars.supertypes.0 & forbidden.0 != 0 {
-                return false;
+            if let Some(forbidden) = self.not_supertypes {
+                if supertypes.0 & forbidden.0 != 0 {
+                    return false;
+                }
             }
         }
 

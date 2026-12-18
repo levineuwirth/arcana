@@ -256,6 +256,12 @@ pub struct GameState {
     /// slice instead of the full game log. Resilient to mid-game
     /// snapshot resets (defaults to 0 = scan-all).
     pub turn_event_log_start: usize,
+    /// Per-turn ledger of permanents that emitted [`crate::events::GameEvent::Dies`]
+    /// this turn: `object_id -> (controller_at_death, was_creature)`. Persists
+    /// across [`Self::release_held_lki`] until the next `TurnBegins` so morbid
+    /// helpers (`script::creatures_died_this_turn*`) filter out planeswalkers
+    /// reliably even after the stack empties (A1.5cn).
+    pub(crate) turn_deaths: HashMap<ObjectId, (PlayerId, bool)>,
     /// The value [`Self::turn_event_log_start`] held during the
     /// PREVIOUS turn — i.e. the event-log index where last turn began.
     /// Lets `script::*_last_turn` helpers scan exactly last turn's
@@ -377,6 +383,7 @@ impl GameState {
             loyalty_activated_this_turn: crate::collections::HashSet::default(),
             abilities_activated_this_turn: crate::collections::HashSet::default(),
             turn_event_log_start: 0,
+            turn_deaths: HashMap::default(),
             prev_turn_event_log_start: 0,
             day_night: crate::turn::DayNight::Neither,
             pending_discover: None,
@@ -867,8 +874,10 @@ impl GameState {
             }
         }
 
-        let was_creature_or_pw = self.objects.get(id).map_or(false,
-            |o| o.is_creature() || o.is_planeswalker());
+        let was_creature = self.is_creature_now(id);
+        let was_pw = self.is_planeswalker_now(id);
+        let was_creature_or_pw = was_creature || was_pw;
+        let departing_controller = self.objects.get(id).map(|o| o.controller).unwrap_or(0);
         let from_battlefield = from.is_battlefield();
         let to_graveyard = matches!(destination, Zone::Graveyard(_));
         let to_exile = destination.is_exile();
@@ -901,6 +910,7 @@ impl GameState {
             object_id: id, from, to: destination, new_id, cause,
         });
         if from_battlefield && to_graveyard && was_creature_or_pw {
+            self.turn_deaths.insert(id, (departing_controller, was_creature));
             self.emit(GameEvent::Dies { object_id: id });
         }
         if to_graveyard {
