@@ -585,7 +585,13 @@ impl TriggerCondition {
                     // own entry counts as another's (A1.5bp, Mausoleum
                     // Wanderer).
                     if filter.exclude_source && *new_id == source { return false; }
-                    match_filter_from(state, *object_id, filter, source, source_controller)
+                    // CR 603.6a: enters-the-battlefield triggers check the
+                    // permanent as it exists on the battlefield (`new_id`, with
+                    // its battlefield controller and entered state — A1.5cp).
+                    // Non-ETB zone changes (including LTB / dies, CR 603.10a)
+                    // inspect the pre-move object (`object_id`).
+                    let check_id = if evt.is_battlefield() { *new_id } else { *object_id };
+                    match_filter_from(state, check_id, filter, source, source_controller)
                 }
                 // CR 603.6a — a created token enters the battlefield. It
                 // came from no zone, so only a condition that names none

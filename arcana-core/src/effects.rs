@@ -4885,11 +4885,26 @@ fn venture(state: &mut GameState, player: PlayerId) {
 fn copy_permanent(state: &mut GameState, target: ObjectId) {
     let Some(src) = state.objects.get(target).cloned() else { return; };
     let id = state.allocate_object_id();
+    // Preserve `card_id`, face state, and intrinsic token abilities so the
+    // token copy retains the copied permanent's triggered and activated
+    // abilities (CR 707.2, A1.5co).
     let mut token = GameObject::new(
-        id, src.controller, Zone::Battlefield, /*card_id=*/ 0,
+        id, src.controller, Zone::Battlefield, src.card_id,
         src.characteristics.clone(),
     );
     token.is_token = true;
+    token.visible_face = src.visible_face;
+    token.default_face_characteristics = src.default_face_characteristics;
+    token.back_face_characteristics = src.back_face_characteristics;
+    token.intrinsic_activated_abilities = src.intrinsic_activated_abilities;
+    token.commodity = src.commodity;
+    if src.is_token && src.card_id == 0 {
+        token.granted_triggered_abilities = src
+            .granted_triggered_abilities
+            .into_iter()
+            .filter(|g| g.duration == crate::layers::Duration::WhileSourceOnBattlefield)
+            .collect();
+    }
     state.objects.insert(token);
     state.emit(GameEvent::TokenCreated { object_id: id, controller: src.controller });
     state.emit(GameEvent::CopyCreated { object_id: id, copying: target });

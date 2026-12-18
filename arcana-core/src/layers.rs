@@ -2126,7 +2126,9 @@ impl ContinuousEffectKind {
             }
             Self::AttachedCreatureGetsPtPerMatch { filter, per_power, per_toughness } => {
                 let who = state.objects.get(source).map(|s| s.controller).unwrap_or(0);
-                let n = crate::script::count_matching(state, filter, who) as i32;
+                // Layer 1–6 count — respects type/subtype/color/keyword changes
+                // (crewed Vehicles, Urborg) while staying recursion-proof at Layer 7.
+                let n = state.count_matching_pre_pt(filter, source, who) as i32;
                 add_to_pt(chars, per_power * n, per_toughness * n);
             }
             Self::AttachedCreatureAddSubtypes { subtypes }
@@ -2165,21 +2167,16 @@ impl ContinuousEffectKind {
             Self::SetBasePtFromMatch { count_filter } => {
                 let who = state.objects.get(source)
                     .map(|s| s.controller).unwrap_or(0);
-                // BASE-characteristics count — recursion-proof at Layer 7a.
-                let n = state.objects
-                    .objects_in_zone(crate::zones::Zone::Battlefield)
-                    .filter(|o| count_filter.matches_base_with_source(o, state, source, who))
-                    .count() as i32;
+                // Layer 1–6 count — recursion-proof at Layer 7a while seeing
+                // animated lands and crewed Vehicles (A1.5cm).
+                let n = state.count_matching_pre_pt(count_filter, source, who) as i32;
                 chars.power = Some(PtValue::Fixed(n));
                 chars.toughness = Some(PtValue::Fixed(n));
             }
             Self::SetBasePtFromMatchAsym { count_filter, count_is_power, other_fixed } => {
                 let who = state.objects.get(source)
                     .map(|s| s.controller).unwrap_or(0);
-                let n = state.objects
-                    .objects_in_zone(crate::zones::Zone::Battlefield)
-                    .filter(|o| count_filter.matches_base_with_source(o, state, source, who))
-                    .count() as i32;
+                let n = state.count_matching_pre_pt(count_filter, source, who) as i32;
                 let (p, t) = if *count_is_power { (n, *other_fixed) }
                              else { (*other_fixed, n) };
                 chars.power = Some(PtValue::Fixed(p));
@@ -2190,13 +2187,9 @@ impl ContinuousEffectKind {
             } => {
                 let who = state.objects.get(source)
                     .map(|s| s.controller).unwrap_or(0);
-                // Count via BASE characteristics — recursion-proof: never
-                // re-enters the layer system (cf. `script::count_matching`,
-                // which uses layer-aware `matches` and could recurse).
-                let n = state.objects
-                    .objects_in_zone(crate::zones::Zone::Battlefield)
-                    .filter(|o| count_filter.matches_base_with_source(o, state, source, who))
-                    .count() as i32;
+                // Layer 1–6 count — recursion-proof at Layer 7c while seeing
+                // animated lands, crewed Vehicles, and subtype grants (A1.5cm).
+                let n = state.count_matching_pre_pt(count_filter, source, who) as i32;
                 add_to_pt(chars, per_power * n, per_toughness * n);
             }
             Self::FilteredGrantKeyword { keyword, .. } => {
@@ -2529,6 +2522,12 @@ impl EffectList {
 
     fn may_write_keywords(&self) -> bool { self.prepared.may_write_keywords }
 
+    /// Is any Layer 1 (copy) or Layer 5 (color) effect present?
+    fn may_change_colors(&self) -> bool {
+        let p = &*self.prepared;
+        p.starts[1] > p.starts[0] || p.starts[5] > p.starts[4]
+    }
+
     /// Moves on every write ([`Self::modify`]); a clone keeps it.
     pub(crate) fn version(&self) -> u64 { self.prepared.version }
 
@@ -2566,6 +2565,41 @@ impl std::fmt::Debug for EffectList {
 pub enum CharsView<'a> {
     Printed(&'a Characteristics),
     Computed(std::sync::Arc<Characteristics>),
+}
+
+thread_local! {
+    /// Objects currently executing Layer 7 on this thread (outermost first).
+    /// Any re-entrant query for an object already in this stack — and any
+    /// Layer 1–6 query while any Layer-7 evaluation is active — stops at
+    /// `Layer::L6Ability` without touching `char_cache` or `exact::memo`,
+    /// preventing self/mutual stack overflows and `O(N!)` nested Layer-7
+    /// blowups (A1.5cm).
+    static IN_LAYER_7: std::cell::RefCell<Vec<ObjectId>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+struct Layer7Guard;
+
+impl Layer7Guard {
+    fn enter(id: ObjectId) -> Self {
+        IN_LAYER_7.with(|s| s.borrow_mut().push(id));
+        Self
+    }
+}
+
+impl Drop for Layer7Guard {
+    fn drop(&mut self) {
+        IN_LAYER_7.with(|s| {
+            s.borrow_mut().pop();
+        });
+    }
+}
+
+fn in_layer_7_for(id: ObjectId) -> bool {
+    IN_LAYER_7.with(|s| s.borrow().contains(&id))
+}
+
+fn in_any_layer_7() -> bool {
+    IN_LAYER_7.with(|s| !s.borrow().is_empty())
 }
 
 impl CharsView<'_> {
@@ -2772,8 +2806,20 @@ impl GameState {
         if !self.may_change_types() {
             return obj.is_creature();
         }
-        self.characteristics_view(object_id)
+        self.characteristics_view_through_l6(object_id)
             .is_some_and(|c| c.types.is_creature())
+    }
+
+    /// Is `object_id` a planeswalker right now after copy and type-changing
+    /// effects? Fast-pathed to printed types when no type-changing effect is
+    /// in play, matching [`Self::is_creature_now`].
+    pub fn is_planeswalker_now(&self, object_id: ObjectId) -> bool {
+        let Some(obj) = self.objects.get(object_id) else { return false };
+        if !self.may_change_types() {
+            return obj.is_planeswalker();
+        }
+        self.characteristics_view_through_l6(object_id)
+            .is_some_and(|c| c.types.is_planeswalker())
     }
 
     /// `object_id`'s characteristics view when it is a creature right now,
@@ -2793,7 +2839,7 @@ impl GameState {
 
     /// Is a copy or type-changing effect in play? Without one, every
     /// object's computed types are its printed types.
-    fn may_change_types(&self) -> bool {
+    pub(crate) fn may_change_types(&self) -> bool {
         self.continuous_effects.may_change_types()
     }
 
@@ -2825,6 +2871,55 @@ impl GameState {
         })
     }
 
+    /// Like [`Self::printed_is_final`], restricted to `Layers 1..=max_layer`
+    /// (`max_layer <= Layer::L6Ability`): skips Layer 7 and counters so a
+    /// pre-P/T query avoids cloning/running the pipeline for objects untouched
+    /// by any live effect through `max_layer`.
+    fn printed_is_final_through(
+        &self,
+        object_id: ObjectId,
+        obj: &crate::objects::GameObject,
+        max_layer: Layer,
+    ) -> bool {
+        let chars = &obj.characteristics;
+        if !chars.every_creature_type
+            && chars.keywords.contains(&KeywordAbility::Changeling)
+        {
+            return false;
+        }
+        self.continuous_effects.iter().all(|e| {
+            e.layer > max_layer
+                || match e.kind.reach(e.source, self) {
+                    Reach::None => true,
+                    Reach::Only(id) if id != object_id => true,
+                    _ => !e.duration_is_live(self),
+                }
+        })
+    }
+
+    /// `object_id`'s computed characteristics for Layer 1–6 properties (types,
+    /// supertypes, subtypes, colors, keywords). Outside Layer-7 evaluation
+    /// this delegates to [`Self::characteristics_view`] so `char_cache` and
+    /// `exact::memo` stay warm; while ANY Layer-7 evaluation is active on this
+    /// thread (e.g. a card-supplied `SetBasePtFromCda` calling
+    /// `script::count_matching`), it stops at `Layer::L6Ability` without
+    /// writing to caches — preventing both self/mutual stack overflows and
+    /// `O(N!)` nested Layer-7 blowups (A1.5cm).
+    pub(crate) fn characteristics_view_through_l6(
+        &self,
+        object_id: ObjectId,
+    ) -> Option<CharsView<'_>> {
+        if !in_any_layer_7() {
+            return self.characteristics_view(object_id);
+        }
+        let obj = self.objects.get(object_id)?;
+        if self.printed_is_final_through(object_id, obj, Layer::L6Ability) {
+            return Some(CharsView::Printed(&obj.characteristics));
+        }
+        self.compute_characteristics_through(object_id, Layer::L6Ability)
+            .map(|c| CharsView::Computed(std::sync::Arc::new(c)))
+    }
+
     /// `object_id`'s computed characteristics, borrowed from the object when
     /// the pipeline would leave its printed ones unchanged
     /// ([`Self::printed_is_final`]), computed as
@@ -2850,6 +2945,15 @@ impl GameState {
     /// [`Self::compute_characteristics`], shared with the memo and the
     /// characteristics cache rather than copied out of them.
     fn computed_shared(&self, object_id: ObjectId) -> Option<std::sync::Arc<Characteristics>> {
+        // Re-entrancy guard (A1.5cm): if `object_id` is already inside Layer-7
+        // evaluation further out on this thread (self or mutual CDA recursion),
+        // answer with Layers 1–6 only and bypass caches so no truncated result
+        // can poison `char_cache` or `exact::memo`.
+        if in_layer_7_for(object_id) {
+            return self
+                .compute_characteristics_through(object_id, Layer::L6Ability)
+                .map(std::sync::Arc::new);
+        }
         if let Some(c) = crate::exact::memo_get(self, object_id) {
             crate::exact::count(|n| n.memo_hits += 1);
             return Some(c);
@@ -2866,6 +2970,82 @@ impl GameState {
     /// call): each layer sees the same live effects in the same timestamp
     /// order as a per-layer filter of the whole list would give.
     fn compute_characteristics_partitioned(&self, object_id: ObjectId) -> Option<Characteristics> {
+        self.compute_characteristics_through(object_id, Layer::L7ePTSwitching)
+    }
+
+    /// Count battlefield permanents matching `filter` using only the layers
+    /// `filter` actually reads (at most Layers 1–6), never entering Layer 7.
+    /// Per-filter relevance gating + per-object `printed_is_final_through`
+    /// ensures a keyword anthem or unrelated static incurs zero pipeline runs
+    /// for a type-only count (`Crusader of Odric`), and a single crewed Vehicle
+    /// runs Layers 1–4 only for that Vehicle (A1.5cm).
+    pub(crate) fn count_matching_pre_pt(
+        &self,
+        filter: &crate::targets::ObjectFilter,
+        source: ObjectId,
+        controller: PlayerId,
+    ) -> usize {
+        let checks_types = filter.types.is_some()
+            || filter.types_any.is_some()
+            || filter.not_types.is_some()
+            || filter.supertypes.is_some()
+            || filter.not_supertypes.is_some();
+        let checks_subtypes = filter.subtypes.is_some()
+            || filter.subtypes_any.is_some()
+            || filter.not_subtypes.is_some();
+        let checks_colors = filter.colors.is_some() || filter.not_colors.is_some();
+        let checks_keywords = filter.keywords.is_some()
+            || filter.keywords_any.is_some()
+            || filter.not_keywords.is_some();
+
+        let max_needed: Option<Layer> = if checks_keywords && self.continuous_effects.may_write_keywords() {
+            Some(Layer::L6Ability)
+        } else if checks_colors && self.continuous_effects.may_change_colors() {
+            Some(Layer::L5Color)
+        } else if (checks_types && self.may_change_types())
+            || (checks_subtypes && self.may_add_subtypes())
+        {
+            Some(Layer::L4Type)
+        } else {
+            None
+        };
+
+        self.objects
+            .objects_in_zone(crate::zones::Zone::Battlefield)
+            .filter(|o| {
+                // Cheap object-level rejection before any layer pipeline work.
+                if let Some(ctrl) = &filter.controller {
+                    if !ctrl.matches(o.controller, controller) {
+                        return false;
+                    }
+                }
+                if filter.exclude_source && (source == crate::objects::NULL_OBJECT_ID || o.id == source) {
+                    return false;
+                }
+                let unflagged_changeling = checks_subtypes
+                    && !o.characteristics.every_creature_type
+                    && o.characteristics.keywords.contains(&KeywordAbility::Changeling);
+                let run_layer = match max_needed {
+                    Some(max_l) if !self.printed_is_final_through(o.id, o, max_l) => Some(max_l),
+                    _ if unflagged_changeling => Some(Layer::L4Type),
+                    _ => None,
+                };
+                if let Some(max_l) = run_layer {
+                    self.compute_characteristics_through(o.id, max_l)
+                        .is_some_and(|c| filter.matches_in_layer(o, &c, self, source, controller))
+                } else {
+                    filter.matches_base_with_source(o, self, source, controller)
+                }
+            })
+            .count()
+    }
+
+    /// Run the partitioned CR 613 pipeline up through `max_layer` (inclusive).
+    fn compute_characteristics_through(
+        &self,
+        object_id: ObjectId,
+        max_layer: Layer,
+    ) -> Option<Characteristics> {
         crate::exact::count(|n| n.pipelines += 1);
         let obj = self.objects.get(object_id)?;
         crate::diag::char_call(self.continuous_effects.len());
@@ -2883,6 +3063,7 @@ impl GameState {
         // board with none in force pays nothing for the question.
         let mut lost_abilities: Option<Vec<ObjectId>> = None;
         let mut group_applies: Vec<((ObjectId, u16), bool)> = Vec::new();
+        let mut _layer7_guard: Option<Layer7Guard> = None;
 
         // The effects of each layer in the order the pipeline applies them
         // (timestamp order, ties in list order) come from the list
@@ -2891,6 +3072,12 @@ impl GameState {
         // object table and the active player, never `chars`, so asking it
         // as each layer comes answers as asking it of all effects first.
         for (li, &layer) in Layer::all_in_order().iter().enumerate() {
+            if layer > max_layer {
+                break;
+            }
+            if layer >= Layer::L7aPTCharacteristicDefining && _layer7_guard.is_none() {
+                _layer7_guard = Some(Layer7Guard::enter(object_id));
+            }
             if layer == Layer::L7dPTCounters {
                 // Inline: fold the object's own +1/+1 and -1/-1
                 // counters. Each pair contributes (+1, +1) / (-1, -1)
@@ -2991,7 +3178,7 @@ impl GameState {
         if let Some(k) = self.printed_keywords_if_final(object_id) {
             return k.to_vec();
         }
-        match self.characteristics_view(object_id) {
+        match self.characteristics_view_through_l6(object_id) {
             Some(c) => c.keywords.clone(),
             None => Vec::new(),
         }
@@ -3002,7 +3189,7 @@ impl GameState {
         if let Some(k) = self.printed_keywords_if_final(object_id) {
             return k.contains(kw);
         }
-        self.characteristics_view(object_id)
+        self.characteristics_view_through_l6(object_id)
             .is_some_and(|c| c.keywords.contains(kw))
     }
 

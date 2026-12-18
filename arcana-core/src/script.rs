@@ -522,13 +522,21 @@ pub fn permanent_left_battlefield_this_turn(state: &GameState, player: PlayerId)
     })
 }
 
-/// Creatures (and planeswalkers — both emit `Dies`) that died this
-/// turn, ANY controller. Morbid ("if a creature died this turn") and
-/// "for each creature that died this turn" scaling.
+/// Creatures that died this turn, ANY controller (planeswalkers excluded even
+/// though they also emit `Dies` — A1.5cn). Morbid ("if a creature died this
+/// turn") and "for each creature that died this turn" scaling.
 pub fn creatures_died_this_turn(state: &GameState) -> u32 {
-    this_turn_events(state).iter()
-        .filter(|ev| matches!(ev, crate::events::GameEvent::Dies { .. }))
-        .count() as u32
+    this_turn_events(state).iter().filter(|ev| match ev {
+        crate::events::GameEvent::Dies { object_id } => {
+            if let Some(&(_, was_creature)) = state.turn_deaths.get(object_id) {
+                was_creature
+            } else {
+                state.object_or_lki(*object_id)
+                    .map_or(true, |o| o.is_creature())
+            }
+        }
+        _ => false,
+    }).count() as u32
 }
 
 /// Total life `player` has lost this turn. Sums
@@ -698,17 +706,20 @@ pub fn distinct_mana_values_in_graveyard(
     set.len() as u32
 }
 
-/// Creatures (and planeswalkers — both emit `Dies`) that died this turn while
-/// `player` controlled them. The controller-scoped variant of
+/// Creatures that died this turn while `player` controlled them (planeswalkers
+/// excluded — A1.5cn). The controller-scoped variant of
 /// [`creatures_died_this_turn`] — for "for each creature YOU CONTROL that died
 /// this turn" (Fresh Meat-class), which the all-player count over-states.
-/// Controller-at-death is read from LKI (CR 603.10) when the object has moved.
 pub fn creatures_died_this_turn_controlled_by(state: &GameState, player: PlayerId) -> u32 {
     if !valid(state, player) { return 0; }
     this_turn_events(state).iter().filter(|ev| match ev {
         crate::events::GameEvent::Dies { object_id } => {
-            state.objects.get(*object_id).or_else(|| state.lki(*object_id))
-                .is_some_and(|o| o.controller == player)
+            if let Some(&(ctrl, was_creature)) = state.turn_deaths.get(object_id) {
+                was_creature && ctrl == player
+            } else {
+                state.object_or_lki(*object_id)
+                    .is_some_and(|o| o.controller == player && o.is_creature())
+            }
         }
         _ => false,
     }).count() as u32
