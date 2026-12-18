@@ -6,8 +6,8 @@
 //! A shard carries a game's decisions only on its `end` row, so a game the
 //! run never finished has labels and no moves; it is counted, not returned.
 
-use std::collections::BTreeMap;
-use std::path::Path;
+use std::collections::{BTreeMap, HashSet};
+use std::path::{Path, PathBuf};
 
 use anyhow::{bail, ensure, Context, Result};
 use arcana_core::actions::Action;
@@ -76,6 +76,8 @@ pub struct Label {
     /// The mover's value in [-1, 1]; `None` when no search ran.
     pub value: Option<f32>,
     pub candidates: Vec<(Candidate, f32)>,
+    /// The same candidates' scores from a second labeling, in order.
+    pub second: Option<Vec<f32>>,
     /// Self-play's burst phase; phase 2 is labeled even when forced.
     pub phase: Option<u8>,
 }
@@ -91,6 +93,19 @@ impl Label {
             Some(&(_, s)) if s >= best => Verdict::Agree,
             Some(&(_, s)) => Verdict::Gap(best - s),
         }
+    }
+
+    /// How much higher than the move made the second labeling scored the line
+    /// the first one liked best; negative when it prefers the move made.
+    /// `None` without a second labeling or a score for the move made.
+    pub fn second_gap(&self) -> Option<f32> {
+        let second = self.second.as_ref()?;
+        let made = self.candidates.iter().position(|c| c.0 == Candidate::Action(self.chosen))?;
+        let mut best = 0;
+        for (i, c) in self.candidates.iter().enumerate() {
+            if c.1 > self.candidates[best].1 { best = i; }
+        }
+        Some(second[best] - second[made])
     }
 }
 
@@ -120,6 +135,15 @@ pub struct Game {
     /// game carries no labels at all.
     pub stride: Option<u64>,
     pub ending: Ending,
+    /// The second labeling's budget, once [`attach_second`] has found one.
+    pub second: Option<String>,
+}
+
+impl Game {
+    /// The teacher's budget in its `cfg` row, as `16/160/10`.
+    pub fn budget(&self) -> Option<&str> {
+        self.settings.split("  ").find_map(|t| t.strip_prefix("pimc ")).filter(|b| *b != "none")
+    }
 }
 
 #[derive(Debug, Default)]
@@ -149,6 +173,7 @@ pub fn load(path: &Path) -> Result<Loaded> {
             labels: BTreeMap::new(),
             stride: None,
             ending,
+            second: None,
         };
         return Ok(Loaded { games: vec![game], unfinished: 0 });
     }
@@ -192,6 +217,7 @@ pub fn parse_shard(text: &str) -> Result<Loaded> {
                         labels: BTreeMap::new(),
                         stride,
                         ending: Ending::Open,
+                        second: None,
                     };
                     ensure!(open.insert(f[1].into(), game).is_none(), "game {} opened twice", f[1]);
                 }
@@ -208,6 +234,7 @@ pub fn parse_shard(text: &str) -> Result<Loaded> {
                         chosen: f[6].parse()?,
                         value: searched.then_some(value),
                         candidates,
+                        second: None,
                         phase,
                     });
                 }
@@ -233,6 +260,75 @@ pub fn parse_shard(text: &str) -> Result<Loaded> {
     }
     out.unfinished = open.len();
     Ok(out)
+}
+
+/// Attach a second labeling of `games` from `path`, a shard or a directory of
+/// them, and return how many games it covers. The two labelings must be of
+/// one game: the same seed and moves, the same labels, the same candidates in
+/// the same order (PIMC picks them without a seed, so they are). Anything
+/// else is an error rather than a quiet mismatch.
+pub fn attach_second(games: &mut [Game], path: &Path) -> Result<usize> {
+    let files: Vec<PathBuf> = if path.is_dir() {
+        // The shards' `.err` and `.tsv.ok` sidecars sit beside them.
+        let mut v = std::fs::read_dir(path).with_context(|| format!("reading {}", path.display()))?
+            .map(|e| Ok(e?.path())).collect::<std::io::Result<Vec<_>>>()?;
+        v.retain(|p| p.extension().is_some_and(|e| e == "tsv"));
+        v.sort();
+        v
+    } else {
+        vec![path.to_path_buf()]
+    };
+    ensure!(!files.is_empty(), "no .tsv shards in {}", path.display());
+    let wanted: HashSet<String> = games.iter().map(|g| g.key.clone()).collect();
+    for file in files {
+        let text = std::fs::read_to_string(&file).with_context(|| format!("reading {}", file.display()))?;
+        // Parse only the rows of the games asked for; a set runs to 200 MB.
+        let mine: Vec<&str> = text.lines().filter(|l| {
+            let mut f = l.split('\t');
+            match f.next() {
+                Some("cfg") => true,
+                Some("game" | "lab" | "end") => f.next().is_some_and(|k| wanted.contains(k)),
+                _ => false,
+            }
+        }).collect();
+        if mine.len() < 2 { continue; }
+        let other = parse_shard(&mine.join("\n")).with_context(|| format!("parsing {}", file.display()))?;
+        for o in &other.games {
+            // A key alone recurs across base seeds; the engine seed does not.
+            for g in games.iter_mut().filter(|g| g.key == o.key && g.engine_seed == o.engine_seed) {
+                attach_game(g, o).with_context(|| format!("{} in {}", o.key, file.display()))?;
+            }
+        }
+    }
+    let n = games.iter().filter(|g| g.second.is_some()).count();
+    ensure!(n > 0, "{} labels none of these games again", path.display());
+    Ok(n)
+}
+
+fn attach_game(g: &mut Game, o: &Game) -> Result<()> {
+    ensure!(g.second.is_none(), "labeled a second time twice");
+    let (Some(a), Some(b)) = (g.budget(), o.budget()) else { bail!("no teacher budget in a cfg row") };
+    ensure!(a != b, "both labelings are PIMC {a}; a second one needs its own budget");
+    let budget = b.to_string();
+    let (Moves::Indices(x), Moves::Indices(y)) = (&g.moves, &o.moves) else { bail!("not a corpus game") };
+    let shared = x.len().min(y.len());
+    ensure!(x[..shared] == y[..shared], "the two labelings' moves differ");
+    if x.len() != y.len() {
+        // The wall clock can stop one labeling of a long game sooner.
+        let shorter = if x.len() < y.len() { &g.ending } else { &o.ending };
+        ensure!(*shorter == Ending::Stopped("wall".into()), "one labeling ends at {shared} moves, {shorter:?}");
+    }
+    ensure!(g.labels.range(..shared).map(|l| l.0).eq(o.labels.range(..shared).map(|l| l.0)),
+        "the two labelings label different decisions");
+    for (n, l) in g.labels.range_mut(..shared) {
+        let m = &o.labels[n];
+        ensure!((l.player, l.turn, l.legal_len, l.chosen) == (m.player, m.turn, m.legal_len, m.chosen)
+            && l.candidates.iter().map(|c| c.0).eq(m.candidates.iter().map(|c| c.0)),
+            "decision {n}: the two labelings score different candidates");
+        l.second = Some(m.candidates.iter().map(|c| c.1).collect());
+    }
+    g.second = Some(budget);
+    Ok(())
 }
 
 type Scores = (Vec<(Candidate, f32)>, Option<u8>, bool);
@@ -289,6 +385,69 @@ mod tests {
         let off = parse_shard(&mk("vsearch=0;phase=1")).unwrap();
         assert_eq!(off.games[0].labels[&0].value, None);
         assert_eq!(off.games[0].labels[&0].verdict(), Verdict::NoScores);
+    }
+
+    /// SHARD relabeled at 32/320: the gap at decision 0 shrinks to 0.1.
+    fn relabeled() -> String {
+        SHARD.replace("16/160", "32/320").replace("0:0.5000;1:-0.2500", "0:0.2000;1:0.1000")
+    }
+
+    fn attach(second: &str) -> Result<Game> {
+        let mut g = parse_shard(SHARD).unwrap().games.remove(0);
+        attach_game(&mut g, &parse_shard(second).unwrap().games[0]).map(|()| g)
+    }
+
+    #[test]
+    fn a_second_labeling_scores_the_firsts_best_line_against_the_move_made() {
+        let g = attach(&relabeled()).unwrap();
+        assert_eq!(g.second.as_deref(), Some("32/320/10"));
+        assert!((g.labels[&0].second_gap().unwrap() - 0.1).abs() < 1e-6);
+        assert_eq!(g.labels[&2].second_gap(), None, "the move made has no score");
+        // The second may prefer the move made: the gap is then negative.
+        let g = attach(&relabeled().replace("1:0.1000", "1:0.6000")).unwrap();
+        assert!((g.labels[&0].second_gap().unwrap() + 0.4).abs() < 1e-6);
+    }
+
+    #[test]
+    fn a_second_labeling_of_anything_else_is_refused() {
+        let r = relabeled();
+        for (from, to, why) in [
+            ("32/320", "16/160", "its own budget"),
+            ("1,0,2", "1,1,2", "moves differ"),
+            ("3\twin\t1\t2.50\t1,0,2", "2\twin\t1\t2.50\t1,0", "ends at 2 moves"),
+            ("0:0.1000;p2:0.0000", "p2:0.0000;0:0.1000", "different candidates"),
+            ("lab\tfield:7:20\t1\t", "lab\tfield:7:20\t9\t", "different decisions"),
+        ] {
+            assert!(r.contains(from), "{from}");
+            let e = format!("{:#}", attach(&r.replace(from, to)).unwrap_err());
+            assert!(e.contains(why), "{from} -> {to}: {e}");
+        }
+    }
+
+    #[test]
+    fn a_labeling_the_clock_stopped_covers_the_moves_it_reached() {
+        let cut = relabeled()
+            .replace("3\twin\t1\t2.50\t1,0,2", "2\twall\t-\t2.50\t1,0")
+            .replace("lab\tfield:7:20\t2\t1\t1\t3\t2\t0.1000\t0:0.1000;p2:0.0000\n", "");
+        let g = attach(&cut).unwrap();
+        assert!(g.labels[&1].second.is_some() && g.labels[&2].second.is_none());
+    }
+
+    #[test]
+    fn a_directory_is_searched_by_key_and_seed_past_its_sidecars() {
+        let dir = std::env::temp_dir().join(format!("arcana-inspect-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("0.tsv"), relabeled().replace("\t99\t", "\t98\t")).unwrap();
+        std::fs::write(dir.join("1.tsv"), relabeled()).unwrap();
+        std::fs::write(dir.join("1.tsv.ok"), "not a shard").unwrap();
+        let mut games = parse_shard(SHARD).unwrap().games;
+        let found = attach_second(&mut games, &dir);
+        games[0].second = None;
+        games[0].engine_seed = 5;
+        let none = attach_second(&mut games, &dir);
+        std::fs::remove_dir_all(&dir).unwrap();
+        assert_eq!(found.unwrap(), 1);
+        assert!(none.is_err(), "the same key from another seed is another game");
     }
 
     #[test]

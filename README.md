@@ -84,7 +84,8 @@ Flags: `--p0 KIND --p1 KIND --seed N`, where `KIND` is one of
 `human|snappy|pimc|mc|random`. Run `cargo run -p arcana-cli` with no
 arguments for the full command list (`selfplay`, `replay`, `inspect`, `eval`,
 `arena`). `inspect` steps through recorded games and teacher-corpus shards in
-the terminal, with the teacher's scores beside the moves made.
+the terminal, with the teacher's scores beside the moves made; `--second`
+adds the same games' scores at another budget.
 
 ## Build & test
 

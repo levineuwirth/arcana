@@ -21,6 +21,7 @@ use timeline::Timeline;
 pub const USAGE: &str = "\
 usage: arcana inspect [options] <shard.tsv | record.json>...
   --game KEY       open at this game (as field:7:20)
+  --second PATH    a second labeling of the same games at another budget: a shard, or a directory of them
   --check          replay every game, print one row each, and exit
   --jobs N         threads for --check (default 4)
   --decks DIR      the decklists holding PI/ (default $KAGGLE_DECKS)
@@ -31,6 +32,7 @@ usage: arcana inspect [options] <shard.tsv | record.json>...
 struct Options {
     files: Vec<PathBuf>,
     game: Option<String>,
+    second: Option<PathBuf>,
     check: bool,
     jobs: usize,
     decks: Option<PathBuf>,
@@ -45,6 +47,7 @@ fn parse_args(args: &[String]) -> Result<Options> {
         let mut value = || it.next().cloned().with_context(|| format!("{a} needs a value\n{USAGE}"));
         match a.as_str() {
             "--check" => o.check = true,
+            "--second" => o.second = Some(value()?.into()),
             "--game" => o.game = Some(value()?),
             "--jobs" => o.jobs = value()?.parse::<usize>().context("--jobs must be a number")?.max(1),
             "--decks" => o.decks = Some(value()?.into()),
@@ -121,6 +124,10 @@ pub fn run(args: &[String]) -> Result<()> {
         ensure!(games.iter().any(|g| &g.key == k), "no finished game {k} in the files");
     }
     ensure!(!games.is_empty(), "no finished games in the files ({unfinished} unfinished)");
+    if let Some(p) = &o.second {
+        let n = corpus::attach_second(&mut games, p)?;
+        eprintln!("second labels cover {n} of {} games", games.len());
+    }
     let reg = arcana_cards::build_catalog();
     let book = DeckBook::load(&o, &games, &reg)?;
     if o.check {
@@ -175,5 +182,14 @@ fn check(games: &[Game], unfinished: usize, book: &DeckBook, reg: &CardRegistry,
     println!("# {} of {} finished games replay to their recorded ending; {unfinished} unfinished games skipped",
         matched.into_inner(), games.len());
     println!("# labels: {agree} agree with the teacher, {gap} score below its best, {unscored} moves it did not score");
+    let both: Vec<(f32, f32)> = games.iter().flat_map(|g| g.labels.values())
+        .filter_map(|l| Some((match l.verdict() { Verdict::Gap(g) => g, _ => return None }, l.second_gap()?))).collect();
+    if games.iter().any(|g| g.second.is_some()) {
+        for t in [0.05, 0.1, 0.2, 0.4] {
+            let first: Vec<_> = both.iter().filter(|g| g.0 >= t).collect();
+            println!("# gaps of {t:.2} or more: {} at the first budget; the second favors the same line in {}, by as much in {}",
+                first.len(), first.iter().filter(|g| g.1 > 0.0).count(), first.iter().filter(|g| g.1 >= t).count());
+        }
+    }
     Ok(())
 }

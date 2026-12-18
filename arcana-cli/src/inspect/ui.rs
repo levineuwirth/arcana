@@ -25,9 +25,12 @@ const MIN_SIZE: (u16, u16) = (80, 24);
 /// Gap thresholds the `t` key steps through. The teacher's score is a mean of
 /// a few rollouts, so most gaps are noise: over 504 field games (base 20000)
 /// labeled at both budgets, the line PIMC 16/160 preferred by 0.1 or more beat
-/// the move made at 32/320 in 53% of decisions, and by 0.4 or more in 69%.
+/// the move made at 32/320 in 54% of decisions, and by 0.4 or more in 68%.
 const THRESHOLDS: [f32; 5] = [0.0, 0.05, 0.1, 0.2, 0.4];
 const DEFAULT_THRESHOLD: usize = 4;
+/// With a second labeling, 0.1 at both budgets: about 3 decisions a game in
+/// the same 504, against 11 at the first alone.
+const BOTH_THRESHOLD: usize = 2;
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum View {
@@ -49,6 +52,8 @@ pub struct App<'a> {
     here: Option<Position>,
     view: View,
     threshold: usize,
+    /// Count a gap only when both labelings have it.
+    both: bool,
     scroll: u16,
     /// The list of disagreements, and its cursor, when open.
     list: Option<usize>,
@@ -62,7 +67,8 @@ impl<'a> App<'a> {
         let timeline = Timeline::replay(&games[first], decks, reg);
         let mut app = App {
             games, book, reg, game: first, names, timeline, pos: 0, here: None, view: View::True,
-            threshold: DEFAULT_THRESHOLD, scroll: 0, list: None, help: false, message: None,
+            threshold: if games.iter().any(|g| g.second.is_some()) { BOTH_THRESHOLD } else { DEFAULT_THRESHOLD },
+            both: true, scroll: 0, list: None, help: false, message: None,
         };
         app.go(0);
         Ok(app)
@@ -86,14 +92,27 @@ impl<'a> App<'a> {
         self.games[self.game].labels.get(&self.pos)
     }
 
-    /// The game's disagreements at or over the threshold, in game order.
+    /// Whether gaps here must hold at both budgets.
+    fn needs_both(&self) -> bool {
+        self.both && self.games[self.game].second.is_some()
+    }
+
+    fn gap_kind(&self) -> String {
+        let g = &self.games[self.game];
+        let at = if self.needs_both() { " at both budgets" } else if g.second.is_some() { " at the first budget" } else { "" };
+        format!("gaps of {:.2} or more{at}", THRESHOLDS[self.threshold])
+    }
+
+    /// The game's disagreements at or over the threshold, in game order. When
+    /// both budgets must have one, its size is the smaller of the two.
     fn gaps(&self) -> Vec<(usize, f32)> {
         let min = THRESHOLDS[self.threshold];
         self.games[self.game].labels.range(..self.timeline.len())
             .filter_map(|(&n, l)| match l.verdict() {
-                Verdict::Gap(g) if g >= min => Some((n, g)),
+                Verdict::Gap(g) if self.needs_both() => l.second_gap().map(|s| (n, g.min(s))),
+                Verdict::Gap(g) => Some((n, g)),
                 _ => None,
-            }).collect()
+            }).filter(|&(_, g)| g >= min).collect()
     }
 
     /// The same, widest first.
@@ -123,6 +142,10 @@ impl<'a> App<'a> {
                     self.threshold = (self.threshold + 1) % THRESHOLDS.len();
                     self.list = Some(0);
                 }
+                KeyCode::Char('b') => {
+                    self.toggle_both();
+                    self.list = Some(0);
+                }
                 KeyCode::Char('q') | KeyCode::Char('d') | KeyCode::Esc => self.list = None,
                 _ => {}
             }
@@ -148,6 +171,7 @@ impl<'a> App<'a> {
             },
             KeyCode::Char('d') => self.list = Some(0),
             KeyCode::Char('t') => self.threshold = (self.threshold + 1) % THRESHOLDS.len(),
+            KeyCode::Char('b') => self.toggle_both(),
             KeyCode::Char('v') => self.view = if self.view == View::True { View::Mover } else { View::True },
             KeyCode::Char(']') if self.game + 1 < self.games.len() => self.open(self.game + 1)?,
             KeyCode::Char('[') if self.game > 0 => self.open(self.game - 1)?,
@@ -158,6 +182,16 @@ impl<'a> App<'a> {
         Ok(true)
     }
 
+    fn toggle_both(&mut self) {
+        if self.games[self.game].second.is_some() {
+            self.both = !self.both;
+        }
+        self.message = Some(match self.games[self.game].second {
+            Some(_) => format!("counting {}", self.gap_kind()),
+            None => "this game has one labeling; --second adds another".into(),
+        });
+    }
+
     pub fn draw(&self, f: &mut Frame) {
         let area = f.area();
         if area.width < MIN_SIZE.0 || area.height < MIN_SIZE.1 {
@@ -166,27 +200,27 @@ impl<'a> App<'a> {
                 MIN_SIZE.0, MIN_SIZE.1, area.width, area.height)).wrap(Wrap { trim: true }), area);
             return;
         }
+        if self.help {
+            f.render_widget(Paragraph::new(HELP).block(Block::bordered().title(" Keys ")), area);
+            return;
+        }
         let curve = (area.height / 4).clamp(7, 12);
         let [head, main, chart, foot] = Layout::vertical([
             Constraint::Length(3), Constraint::Min(8), Constraint::Length(curve), Constraint::Length(1),
         ]).areas(area);
         self.draw_head(f, head);
         let [left, right] = Layout::horizontal([Constraint::Percentage(50), Constraint::Percentage(50)]).areas(main);
-        if self.help {
-            f.render_widget(Paragraph::new(HELP).block(Block::bordered().title(" Keys ")), main);
-        } else {
-            match &self.here {
-                None => f.render_widget(Paragraph::new("No position of this game could be verified.")
-                    .block(Block::bordered()), main),
-                Some(p) => {
-                    self.draw_board(f, left, p);
-                    if let Some(cur) = self.list { self.draw_list(f, right, cur) } else { self.draw_decision(f, right, p) }
-                }
+        match &self.here {
+            None => f.render_widget(Paragraph::new("No position of this game could be verified.")
+                .block(Block::bordered()), main),
+            Some(p) => {
+                self.draw_board(f, left, p);
+                if let Some(cur) = self.list { self.draw_list(f, right, cur) } else { self.draw_decision(f, right, p) }
             }
         }
         self.draw_curve(f, chart);
         let foot_text = self.message.clone().unwrap_or_else(||
-            "←/→ step  n/N next/prev gap  d gaps by size  t threshold  v view  [/] game  ? keys  q quit".into());
+            "←/→ step  n/N next/prev gap  d gaps by size  t threshold  b both/first  v view  [/] game  ? keys  q quit".into());
         f.render_widget(Paragraph::new(foot_text).dim(), foot);
     }
 
@@ -202,7 +236,10 @@ impl<'a> App<'a> {
                 Span::raw(format!("{}  ", g.key)).bold(),
                 Span::raw(format!("game {}/{}  P0 {}  vs  P1 {}", self.game + 1, self.games.len(), self.names[0], self.names[1])),
             ]),
-            Line::from(g.settings.as_str()).dim(),
+            Line::from(match &g.second {
+                Some(b) => format!("second labels pimc {b}  |  {}", g.settings),
+                None => g.settings.clone(),
+            }).dim(),
             Line::from(vec![Span::raw(format!("{:?}  ", g.ending)), status]),
         ];
         f.render_widget(Paragraph::new(lines), area);
@@ -261,6 +298,7 @@ impl<'a> App<'a> {
 
     fn draw_decision(&self, f: &mut Frame, area: Rect, p: &Position) {
         let label = self.label();
+        let g = &self.games[self.game];
         let verdict = match label.map(Label::verdict) {
             None if p.legal.len() == 1 => "forced move".into(),
             None | Some(Verdict::NoScores) => match label.and_then(|l| l.value) {
@@ -268,7 +306,10 @@ impl<'a> App<'a> {
                 None => "no candidate scores recorded".into(),
             },
             Some(Verdict::Agree) => "the move made has the teacher's best score".into(),
-            Some(Verdict::Gap(g)) => format!("the teacher scored another line {g:.3} higher"),
+            Some(Verdict::Gap(d)) => match label.and_then(Label::second_gap) {
+                Some(s) => format!("gap {d:+.3}, then {s:+.3} relabeled"),
+                None => format!("the teacher scored another line {d:.3} higher"),
+            },
             Some(Verdict::Unscored) => "the teacher did not score the move made".to_string(),
         };
         let color = match label.map(Label::verdict) { Some(Verdict::Gap(_)) => Color::Yellow, _ => Color::Reset };
@@ -276,10 +317,14 @@ impl<'a> App<'a> {
         let block = Block::bordered().title(title);
         let inner = block.inner(area);
         f.render_widget(block, area);
-        let [top, body] = Layout::vertical([Constraint::Length(2), Constraint::Min(1)]).areas(inner);
+        let [top, body] = Layout::vertical([Constraint::Length(if g.second.is_some() { 3 } else { 2 }), Constraint::Min(1)]).areas(inner);
         f.render_widget(Paragraph::new(vec![
             Line::from(verdict).fg(color),
-            Line::from("> made   * teacher's best   score is the mover's, -1 to 1").dim(),
+            Line::from("> made   * best of its column   scores are the mover's, -1 to 1").dim(),
+            match (&g.second, g.budget()) {
+                (Some(b), Some(a)) => Line::from(format!("  {:<8} {:<8}", short(a), short(b))).dim(),
+                _ => Line::default(),
+            },
         ]), top);
         let state = match self.view { View::True => p.state.clone(), View::Mover => project(&p.state, p.player).state };
         let rows: Vec<Line> = rows(label, p).into_iter().map(|r| {
@@ -287,12 +332,17 @@ impl<'a> App<'a> {
                 Candidate::Action(i) => render_action(&p.legal[i], &state, self.reg),
                 Candidate::Play(n) => format!("a play of {n} actions (the corpus does not say which)"),
             };
-            let score = r.score.map_or("      ".into(), |s| format!("{s:+.3}"));
+            let cell = |s: Option<f32>, best: bool| match s {
+                Some(s) => format!("{s:+.3}{} ", if best { '*' } else { ' ' }),
+                None => " ".repeat(8),
+            };
+            let mut scores = cell(r.score, r.best);
+            if g.second.is_some() { scores += &format!(" {}", cell(r.second, r.second_best)); }
             let mut style = Style::default();
             if r.score.is_none() && !r.made { style = style.add_modifier(Modifier::DIM); }
             if r.made { style = style.add_modifier(Modifier::BOLD); }
             if r.best { style = style.fg(Color::Green); }
-            Line::styled(format!("{}{} {score}  {text}", if r.made { '>' } else { ' ' }, if r.best { '*' } else { ' ' }), style)
+            Line::styled(format!("{} {scores} {text}", if r.made { '>' } else { ' ' }), style)
         }).collect();
         let max = (rows.len() as u16).saturating_sub(body.height);
         f.render_widget(Paragraph::new(rows).scroll((self.scroll.min(max), 0)), body);
@@ -300,11 +350,15 @@ impl<'a> App<'a> {
 
     fn draw_list(&self, f: &mut Frame, area: Rect, cur: usize) {
         let rows = self.ranked();
-        let title = format!(" {} disagreements of {:.2} or more, widest first ", rows.len(), THRESHOLDS[self.threshold]);
+        let title = format!(" {} {}, widest first ", rows.len(), self.gap_kind());
         let labels = &self.games[self.game].labels;
         let lines: Vec<Line> = rows.iter().enumerate().map(|(i, (n, g))| {
             let l = &labels[n];
-            let line = Line::from(format!("{} {g:.3}  decision {:>4}  turn {:>2}  P{}",
+            let sizes = match (l.verdict(), l.second_gap()) {
+                (Verdict::Gap(a), Some(b)) => format!("{a:.3} {b:+.3}"),
+                _ => format!("{g:.3}"),
+            };
+            let line = Line::from(format!("{} {sizes}  decision {:>4}  turn {:>2}  P{}",
                 if i == cur { '>' } else { ' ' }, n + 1, l.turn, l.player));
             if i == cur { line.reversed() } else { line }
         }).collect();
@@ -325,7 +379,7 @@ impl<'a> App<'a> {
         let cursor = [(x, -1.0), (x, 1.0)];
         let end = self.timeline.len().max(2) as f64;
         let title = if curve.is_empty() { " No values recorded for this game ".to_string() } else {
-            format!(" Recorded value for P0, by decision; dots are gaps of {:.2} or more ", THRESHOLDS[self.threshold])
+            format!(" Recorded value for P0, by decision; dots are {} ", self.gap_kind())
         };
         let sets = vec![
             Dataset::default().marker(Marker::Braille).graph_type(GraphType::Line).style(Style::new().dark_gray()).data(&cursor),
@@ -348,21 +402,32 @@ fn brief(state: &GameState, reg: &CardRegistry, id: ObjectId) -> String {
     }
 }
 
-struct Row { what: Candidate, score: Option<f32>, made: bool, best: bool }
+/// A budget's rollouts and cap, without the candidate limit: "16/160".
+fn short(budget: &str) -> &str {
+    budget.rsplit_once('/').map_or(budget, |b| b.0)
+}
+
+struct Row { what: Candidate, score: Option<f32>, second: Option<f32>, made: bool, best: bool, second_best: bool }
 
 /// The scored candidates, best first, then every other legal action.
 fn rows(label: Option<&Label>, p: &Position) -> Vec<Row> {
     let cands = label.map_or(&[][..], |l| &l.candidates);
     let best = cands.iter().map(|c| c.1).fold(f32::NEG_INFINITY, f32::max);
-    let mut out: Vec<Row> = cands.iter()
+    let second = label.and_then(|l| l.second.as_ref());
+    let second_max = second.into_iter().flatten().copied().fold(f32::NEG_INFINITY, f32::max);
+    let mut out: Vec<Row> = cands.iter().enumerate()
         // A candidate past the list would be a malformed row, not an action.
-        .filter(|(c, _)| !matches!(c, Candidate::Action(i) if *i >= p.legal.len()))
-        .map(|&(what, s)| Row { what, score: Some(s), made: what == Candidate::Action(p.chosen), best: s >= best })
+        .filter(|(_, (c, _))| !matches!(c, Candidate::Action(i) if *i >= p.legal.len()))
+        .map(|(k, &(what, s))| {
+            let second = second.map(|v| v[k]);
+            Row { what, score: Some(s), second, made: what == Candidate::Action(p.chosen), best: s >= best,
+                second_best: second.is_some_and(|s| s >= second_max) }
+        })
         .collect();
     out.sort_by(|a, b| b.score.unwrap_or(0.0).total_cmp(&a.score.unwrap_or(0.0)));
     let mut rest: Vec<Row> = (0..p.legal.len())
         .filter(|&i| !cands.iter().any(|c| c.0 == Candidate::Action(i)))
-        .map(|i| Row { what: Candidate::Action(i), score: None, made: i == p.chosen, best: false }).collect();
+        .map(|i| Row { what: Candidate::Action(i), score: None, second: None, made: i == p.chosen, best: false, second_best: false }).collect();
     rest.sort_by_key(|r| !r.made);
     out.extend(rest);
     out
@@ -388,14 +453,16 @@ Home/End       first or last decision
 n / N          next or previous disagreement over the threshold
 d              this game's disagreements, widest first; Enter jumps
 t              change the threshold (0, 0.05, 0.1, 0.2, 0.4)
+b              with --second: gaps at both budgets, or at the first alone
 v              true state, or only what the mover can see
 ↑/↓ or k/j     scroll the actions
 [ / ]          previous or next game
 q              quit
 
 A gap is not a proven mistake: scores are means of a few rollouts. Relabeled
-at 32/320, 53% of 16/160's gaps of 0.1 or more still favored the same line,
-and 69% of those of 0.4 or more.
+at 32/320, 54% of 16/160's gaps of 0.1 or more still favored the same line,
+and 68% of those of 0.4 or more. --second loads such a relabeling, and gaps
+then count only when both budgets have them.
 Any key closes this.";
 
 pub fn run(games: &[Game], first: usize, book: &DeckBook, reg: &CardRegistry) -> Result<()> {
@@ -477,6 +544,35 @@ mod tests {
             for v in [View::True, View::Mover] { app.view = v; screen(&app, 100, 30); }
         }
         assert!(screen(&app, 60, 10).contains("needs 80x24"));
+        app.help = true;
+        assert!(screen(&app, 80, 24).contains("Any key closes this"), "the help fits the smallest screen");
+    }
+
+    #[test]
+    fn with_a_second_labeling_only_gaps_both_have_are_visited() {
+        let reg = arcana_cards::build_catalog();
+        let mut g = labeled_game(&reg, 5);
+        g.settings = "pimc 16/160/10".into();
+        g.second = Some("32/320/10".into());
+        // Gaps of 0.2 at the first; the second keeps every other one, at 0.15.
+        let wide: Vec<usize> = g.labels.iter().filter(|(_, l)| l.verdict() == Verdict::Gap(0.2)).map(|l| *l.0).collect();
+        assert!(wide.len() >= 4);
+        for l in g.labels.values_mut() { l.second = Some(vec![0.0, -0.3]); }
+        let kept: Vec<usize> = wide.iter().copied().step_by(2).collect();
+        for n in &kept { g.labels.get_mut(n).unwrap().second = Some(vec![0.0, 0.15]); }
+        let games = [g];
+        let book = DeckBook { field: Decks(Vec::new()), capsule: Decks(Vec::new()) };
+        let mut app = App::new(&games, 0, &book, &reg).unwrap();
+        assert_eq!(app.gaps(), kept.iter().map(|&n| (n, 0.15)).collect::<Vec<_>>());
+        app.go(kept[0]);
+        let s = screen(&app, 200, 40);
+        assert!(s.contains("16/160") && s.contains("32/320") && s.contains("+0.200*  +0.150*"), "{s}");
+        assert!(s.contains("gap +0.200, then +0.150 relabeled"), "{s}");
+        app.go(wide[1]);
+        assert!(screen(&app, 200, 40).contains("then -0.300 relabeled"));
+        // The first alone has them all, at 0.1 and up.
+        app.key(KeyCode::Char('b')).unwrap();
+        assert!(wide.iter().all(|n| app.gaps().contains(&(*n, 0.2))));
     }
 
     #[test]

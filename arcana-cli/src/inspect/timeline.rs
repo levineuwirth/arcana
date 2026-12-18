@@ -203,6 +203,7 @@ pub(super) mod tests {
                 labels.insert(n, Label {
                     player, turn: state.turn.turn_number, legal_len: legal_actions.len(), chosen, value: Some(0.0),
                     candidates: vec![(Candidate::Action(chosen), 0.0), (Candidate::Action(other), (n % 3) as f32 / 10.0)],
+                    second: None,
                     phase: None,
                 });
             }
@@ -215,7 +216,7 @@ pub(super) mod tests {
             _ => Ending::Stopped("cap".into()),
         };
         Game { key: "test".into(), settings: String::new(), decks: DeckSource::Inline(decks), engine_seed: seed,
-            moves: Moves::Indices(idx), labels, stride: Some(1), ending }
+            moves: Moves::Indices(idx), labels, stride: Some(1), ending, second: None }
     }
 
     fn replay(g: &Game, reg: &CardRegistry) -> Timeline {
