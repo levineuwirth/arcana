@@ -9,6 +9,7 @@
 //! ending, but not the board.
 
 use std::cell::Cell;
+use std::collections::BTreeMap;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
 use arcana_core::actions::Action;
@@ -17,7 +18,8 @@ use arcana_core::registry::CardRegistry;
 use arcana_core::state::{GameResult, GameState};
 use arcana_core::types::{CardId, PlayerId};
 
-use super::corpus::{Ending, Game, Moves};
+use super::corpus::{Ending, Game, Label, Moves};
+use super::decisions::{self, Decision};
 
 /// A state is kept every this many decisions; the rest are stepped to.
 const KEEP_EVERY: usize = 32;
@@ -72,22 +74,30 @@ pub struct Timeline {
     kept: Vec<(GameState, EngineYield)>,
     /// Each replayed move's index in its legal list.
     chosen: Vec<usize>,
+    /// The labeled decisions whose candidates this build lists as the file
+    /// does.
+    pub decisions: BTreeMap<usize, Decision>,
     pub divergence: Option<Divergence>,
 }
 
 impl Timeline {
-    pub fn replay(game: &Game, decks: Vec<Vec<CardId>>, reg: &CardRegistry) -> Timeline {
-        let mut t = Timeline { kept: Vec::new(), chosen: Vec::new(), divergence: None };
-        if let Err(why) = t.run(game, decks, reg) {
+    /// Replay `game`. `list` also works out its labels' candidates
+    /// ([`Self::decisions`]), which takes far longer than the replay.
+    pub fn replay(game: &Game, decks: Vec<Vec<CardId>>, reg: &CardRegistry, list: bool) -> Timeline {
+        let mut t = Timeline { kept: Vec::new(), chosen: Vec::new(), decisions: BTreeMap::new(), divergence: None };
+        let (mut listed, mut moves) = (BTreeMap::new(), Vec::new());
+        if let Err(why) = t.run(game, decks, reg, list, &mut listed, &mut moves) {
             t.divergence = Some(Divergence { decision: t.chosen.len(), why });
             // The mismatch is seen at this decision but was caused by an
             // earlier step, so the state here is already wrong.
             t.kept.truncate(t.chosen.len().div_ceil(KEEP_EVERY));
         }
+        t.decisions = decisions::resolve(listed, &moves);
         t
     }
 
-    fn run(&mut self, game: &Game, decks: Vec<Vec<CardId>>, reg: &CardRegistry) -> Result<(), String> {
+    fn run(&mut self, game: &Game, decks: Vec<Vec<CardId>>, reg: &CardRegistry, list: bool,
+           listed: &mut BTreeMap<usize, Vec<Vec<Action>>>, moves: &mut Vec<(PlayerId, Action)>) -> Result<(), String> {
         let (mut state, mut yld) = contain(|| new_game(decks, reg, game.engine_seed))?;
         let mut choices = 0u64;
         for n in 0..game.moves.len() {
@@ -95,9 +105,15 @@ impl Timeline {
             if n % KEEP_EVERY == 0 {
                 self.kept.push((state.clone(), yld.clone()));
             }
+            let EngineYield::PendingDecision { player, mut legal_actions, .. } = yld else { unreachable!("checked") };
+            if list {
+                if let Some(c) = contain(|| decisions::candidates(game, n, &state, player, &legal_actions, reg))? {
+                    listed.insert(n, c);
+                }
+            }
             self.chosen.push(i);
-            let EngineYield::PendingDecision { mut legal_actions, .. } = yld else { unreachable!("checked") };
             let a = legal_actions.swap_remove(i);
+            moves.push((player, a.clone()));
             (state, yld) = contain(|| step(state, a, reg))?;
         }
         check_ending(&game.ending, &yld)
@@ -105,6 +121,22 @@ impl Timeline {
 
     /// Decisions whose positions can be shown.
     pub fn len(&self) -> usize { self.chosen.len() }
+
+    /// Visit every position in order, stepping the game once.
+    pub fn walk(&self, reg: &CardRegistry, mut f: impl FnMut(usize, &GameState, PlayerId, &[Action])) {
+        let Some((mut state, mut yld)) = self.kept.first().cloned() else { return };
+        for (n, &i) in self.chosen.iter().enumerate() {
+            let EngineYield::PendingDecision { player, mut legal_actions, .. } = yld else { unreachable!("replayed") };
+            f(n, &state, player, &legal_actions);
+            if n + 1 == self.chosen.len() { return; }
+            (state, yld) = step(state, legal_actions.swap_remove(i), reg);
+        }
+    }
+
+    /// The candidate taken at decision `n`, whose label is `l`.
+    pub fn made(&self, n: usize, l: &Label) -> Option<usize> {
+        self.decisions.get(&n).map_or_else(|| l.made_in_file(), |d| d.made)
+    }
 
     /// The position at decision `n`, which must be below [`Self::len`].
     pub fn at(&self, n: usize, reg: &CardRegistry) -> Position {
@@ -221,7 +253,7 @@ pub(super) mod tests {
 
     fn replay(g: &Game, reg: &CardRegistry) -> Timeline {
         let DeckSource::Inline(d) = &g.decks else { unreachable!() };
-        Timeline::replay(g, d.clone(), reg)
+        Timeline::replay(g, d.clone(), reg, true)
     }
 
     #[test]
@@ -236,13 +268,21 @@ pub(super) mod tests {
         let DeckSource::Inline(d) = &g.decks else { unreachable!() };
         let Moves::Indices(acts) = &g.moves else { unreachable!() };
         let (mut state, mut yld) = new_game(d.clone(), &reg, g.engine_seed);
+        let mut straight = Vec::new();
         for (n, &i) in acts.iter().enumerate() {
             let EngineYield::PendingDecision { player, legal_actions, .. } = yld else { panic!() };
             let p = t.at(n, &reg);
             assert_eq!((p.player, &p.legal, p.chosen), (player, &legal_actions, i), "decision {n}");
             assert_eq!(arcana_core::render::render(&p.state, &reg), arcana_core::render::render(&state, &reg));
+            straight.push((player, arcana_core::render::render(&state, &reg)));
             (state, yld) = step(state, legal_actions[i].clone(), &reg);
         }
+        let mut walked = Vec::new();
+        t.walk(&reg, |n, s, p, _| {
+            assert_eq!(n, walked.len());
+            walked.push((p, arcana_core::render::render(s, &reg)));
+        });
+        assert_eq!(walked, straight);
     }
 
     #[test]

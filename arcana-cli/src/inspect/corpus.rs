@@ -83,29 +83,33 @@ pub struct Label {
 }
 
 impl Label {
-    pub fn verdict(&self) -> Verdict {
+    /// The candidate the move made is, as far as the file alone can say: a
+    /// play's first tap is not a candidate. `Timeline::made` knows more.
+    pub fn made_in_file(&self) -> Option<usize> {
+        self.candidates.iter().position(|c| c.0 == Candidate::Action(self.chosen))
+    }
+
+    /// The candidate with the best score, the first of equals.
+    pub fn best(&self) -> Option<usize> {
+        (0..self.candidates.len()).reduce(|b, i| if self.candidates[i].1 > self.candidates[b].1 { i } else { b })
+    }
+
+    /// The verdict on taking candidate `made`.
+    pub fn verdict(&self, made: Option<usize>) -> Verdict {
         if self.candidates.is_empty() {
             return Verdict::NoScores;
         }
-        let best = self.candidates.iter().map(|c| c.1).fold(f32::NEG_INFINITY, f32::max);
-        match self.candidates.iter().find(|c| c.0 == Candidate::Action(self.chosen)) {
-            None => Verdict::Unscored,
-            Some(&(_, s)) if s >= best => Verdict::Agree,
-            Some(&(_, s)) => Verdict::Gap(best - s),
-        }
+        let (Some(made), Some(best)) = (made, self.best()) else { return Verdict::Unscored };
+        let gap = self.candidates[best].1 - self.candidates[made].1;
+        if gap > 0.0 { Verdict::Gap(gap) } else { Verdict::Agree }
     }
 
-    /// How much higher than the move made the second labeling scored the line
-    /// the first one liked best; negative when it prefers the move made.
+    /// How much higher than candidate `made` the second labeling scored the line
+    /// the first one liked best; negative when it prefers `made`.
     /// `None` without a second labeling or a score for the move made.
-    pub fn second_gap(&self) -> Option<f32> {
+    pub fn second_gap(&self, made: Option<usize>) -> Option<f32> {
         let second = self.second.as_ref()?;
-        let made = self.candidates.iter().position(|c| c.0 == Candidate::Action(self.chosen))?;
-        let mut best = 0;
-        for (i, c) in self.candidates.iter().enumerate() {
-            if c.1 > self.candidates[best].1 { best = i; }
-        }
-        Some(second[best] - second[made])
+        Some(second[self.best()?] - second[made?])
     }
 }
 
@@ -372,9 +376,9 @@ mod tests {
         let g = &l.games[0];
         assert_eq!((g.decks.clone(), g.engine_seed, g.stride), (DeckSource::Field([0, 8]), 99, Some(1)));
         assert_eq!((g.moves.len(), g.ending.clone()), (3, Ending::Win(1)));
-        assert_eq!(g.labels[&0].verdict(), Verdict::Gap(0.75));
-        assert_eq!(g.labels[&1].verdict(), Verdict::Agree, "a tie is not a disagreement");
-        assert_eq!(g.labels[&2].verdict(), Verdict::Unscored);
+        assert_eq!(g.labels[&0].verdict(g.labels[&0].made_in_file()), Verdict::Gap(0.75));
+        assert_eq!(g.labels[&1].verdict(g.labels[&1].made_in_file()), Verdict::Agree, "a tie is not a disagreement");
+        assert_eq!(g.labels[&2].verdict(g.labels[&2].made_in_file()), Verdict::Unscored);
     }
 
     #[test]
@@ -384,7 +388,7 @@ mod tests {
         assert_eq!((on.games[0].labels[&0].value, on.games[0].labels[&0].phase), (Some(0.5), Some(3)));
         let off = parse_shard(&mk("vsearch=0;phase=1")).unwrap();
         assert_eq!(off.games[0].labels[&0].value, None);
-        assert_eq!(off.games[0].labels[&0].verdict(), Verdict::NoScores);
+        assert_eq!(off.games[0].labels[&0].verdict(off.games[0].labels[&0].made_in_file()), Verdict::NoScores);
     }
 
     /// SHARD relabeled at 32/320: the gap at decision 0 shrinks to 0.1.
@@ -401,11 +405,11 @@ mod tests {
     fn a_second_labeling_scores_the_firsts_best_line_against_the_move_made() {
         let g = attach(&relabeled()).unwrap();
         assert_eq!(g.second.as_deref(), Some("32/320/10"));
-        assert!((g.labels[&0].second_gap().unwrap() - 0.1).abs() < 1e-6);
-        assert_eq!(g.labels[&2].second_gap(), None, "the move made has no score");
+        assert!((g.labels[&0].second_gap(g.labels[&0].made_in_file()).unwrap() - 0.1).abs() < 1e-6);
+        assert_eq!(g.labels[&2].second_gap(g.labels[&2].made_in_file()), None, "the move made has no score");
         // The second may prefer the move made: the gap is then negative.
         let g = attach(&relabeled().replace("1:0.1000", "1:0.6000")).unwrap();
-        assert!((g.labels[&0].second_gap().unwrap() + 0.4).abs() < 1e-6);
+        assert!((g.labels[&0].second_gap(g.labels[&0].made_in_file()).unwrap() + 0.4).abs() < 1e-6);
     }
 
     #[test]

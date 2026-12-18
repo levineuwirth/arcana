@@ -85,7 +85,8 @@ Flags: `--p0 KIND --p1 KIND --seed N`, where `KIND` is one of
 arguments for the full command list (`selfplay`, `replay`, `inspect`, `eval`,
 `arena`). `inspect` steps through recorded games and teacher-corpus shards in
 the terminal, with the teacher's scores beside the moves made; `--second`
-adds the same games' scores at another budget.
+adds the same games' scores at another budget, and `--rank` then reports where
+the two agree that another line was better, over every game.
 
 ## Build & test
 

@@ -3,6 +3,8 @@
 //! on this build's engine, and never runs inside a training or cluster job.
 
 mod corpus;
+mod decisions;
+mod rank;
 mod timeline;
 mod ui;
 
@@ -22,8 +24,11 @@ pub const USAGE: &str = "\
 usage: arcana inspect [options] <shard.tsv | record.json>...
   --game KEY       open at this game (as field:7:20)
   --second PATH    a second labeling of the same games at another budget: a shard, or a directory of them
+  --rank           rank the disagreements of every game (needs --second), print a report, and exit
+  --top N          how many single decisions --rank prints (default 30)
+  --out FILE       with --rank, also write every disagreement of 0.10 or more at both budgets, tab-separated
   --check          replay every game, print one row each, and exit
-  --jobs N         threads for --check (default 4)
+  --jobs N         threads for --check and --rank (default 4)
   --decks DIR      the decklists holding PI/ (default $KAGGLE_DECKS)
   --manifest FILE  the field's manifest (default $CORPUS_MANIFEST, then docs/a2-field/manifest-PI.csv)
   --capsule DIR    the capsule's decks (default $CAPSULE_DIR, then docs/capsule-pioneer/seeds)";
@@ -34,6 +39,9 @@ struct Options {
     game: Option<String>,
     second: Option<PathBuf>,
     check: bool,
+    rank: bool,
+    top: usize,
+    out: Option<PathBuf>,
     jobs: usize,
     decks: Option<PathBuf>,
     manifest: Option<PathBuf>,
@@ -41,12 +49,15 @@ struct Options {
 }
 
 fn parse_args(args: &[String]) -> Result<Options> {
-    let mut o = Options { jobs: 4, ..Default::default() };
+    let mut o = Options { jobs: 4, top: 30, ..Default::default() };
     let mut it = args.iter();
     while let Some(a) = it.next() {
         let mut value = || it.next().cloned().with_context(|| format!("{a} needs a value\n{USAGE}"));
         match a.as_str() {
             "--check" => o.check = true,
+            "--rank" => o.rank = true,
+            "--top" => o.top = value()?.parse().context("--top must be a number")?,
+            "--out" => o.out = Some(value()?.into()),
             "--second" => o.second = Some(value()?.into()),
             "--game" => o.game = Some(value()?),
             "--jobs" => o.jobs = value()?.parse::<usize>().context("--jobs must be a number")?.max(1),
@@ -58,6 +69,8 @@ fn parse_args(args: &[String]) -> Result<Options> {
         }
     }
     ensure!(!o.files.is_empty(), "{USAGE}");
+    ensure!(!o.rank || o.second.is_some(), "--rank needs --second: at one budget most gaps are noise");
+    ensure!(!(o.rank && o.check), "--rank and --check are separate runs");
     Ok(o)
 }
 
@@ -130,49 +143,38 @@ pub fn run(args: &[String]) -> Result<()> {
     }
     let reg = arcana_cards::build_catalog();
     let book = DeckBook::load(&o, &games, &reg)?;
-    if o.check {
+    if o.check || o.rank {
         if let Some(k) = &o.game {
             games.retain(|g| &g.key == k);
         }
+        timeline::install_quiet_hook();
+    }
+    if o.rank {
+        return rank::report(&games, &book, &reg, o.jobs, o.top, o.out.as_deref());
+    }
+    if o.check {
         return check(&games, unfinished, &book, &reg, o.jobs);
     }
     let first = o.game.as_ref().and_then(|k| games.iter().position(|g| &g.key == k)).unwrap_or(0);
-    ui::run(&games, first, &book, &reg)
+    ui::run(&games, first, &book, &reg, o.jobs)
 }
 
 /// Replay every game and print whether it still matches its record.
 fn check(games: &[Game], unfinished: usize, book: &DeckBook, reg: &CardRegistry, jobs: usize) -> Result<()> {
-    timeline::install_quiet_hook();
-    let seats: Vec<_> = games.iter().map(|g| book.seats(&g.decks)).collect::<Result<_>>()?;
-    let next = AtomicUsize::new(0);
     let matched = AtomicUsize::new(0);
     let out = Mutex::new(std::io::stdout());
     println!("game\tmoves\tmatched\tverdict");
-    std::thread::scope(|s| -> Result<()> {
-        let workers: Vec<_> = (0..jobs.min(games.len())).map(|_| {
-            // Deep boards recurse further than a spawned thread's 2 MiB.
-            std::thread::Builder::new().stack_size(64 << 20).spawn_scoped(s, || -> std::io::Result<()> {
-                loop {
-                    let k = next.fetch_add(1, Ordering::Relaxed);
-                    let Some(g) = games.get(k) else { return Ok(()) };
-                    let t = Timeline::replay(g, seats[k].1.clone(), reg);
-                    let verdict = match &t.divergence {
-                        None => { matched.fetch_add(1, Ordering::Relaxed); "ok".to_string() }
-                        Some(d) => format!("diverged at {}: {}", d.decision, d.why.replace(['\n', '\t'], " ")),
-                    };
-                    use std::io::Write;
-                    writeln!(out.lock().unwrap(), "{}\t{}\t{}\t{verdict}", g.key, g.moves.len(), t.len())?;
-                }
-            })
-        }).collect::<std::io::Result<_>>()?;
-        for w in workers {
-            w.join().map_err(|_| anyhow::anyhow!("a replay thread panicked"))??;
-        }
-        Ok(())
+    each_game(games, book, reg, jobs, false, |g, _, t| {
+        let verdict = match &t.divergence {
+            None => { matched.fetch_add(1, Ordering::Relaxed); "ok".to_string() }
+            Some(d) => format!("diverged at {}: {}", d.decision, d.why.replace(['\n', '\t'], " ")),
+        };
+        use std::io::Write;
+        Ok(writeln!(out.lock().unwrap(), "{}\t{}\t{}\t{verdict}", games[g].key, games[g].moves.len(), t.len())?)
     })?;
     let (mut agree, mut gap, mut unscored) = (0, 0, 0);
     for l in games.iter().flat_map(|g| g.labels.values()) {
-        match l.verdict() {
+        match l.verdict(l.made_in_file()) {
             Verdict::Agree => agree += 1,
             Verdict::Gap(_) => gap += 1,
             Verdict::Unscored => unscored += 1,
@@ -183,7 +185,7 @@ fn check(games: &[Game], unfinished: usize, book: &DeckBook, reg: &CardRegistry,
         matched.into_inner(), games.len());
     println!("# labels: {agree} agree with the teacher, {gap} score below its best, {unscored} moves it did not score");
     let both: Vec<(f32, f32)> = games.iter().flat_map(|g| g.labels.values())
-        .filter_map(|l| Some((match l.verdict() { Verdict::Gap(g) => g, _ => return None }, l.second_gap()?))).collect();
+        .filter_map(|l| Some((match l.verdict(l.made_in_file()) { Verdict::Gap(g) => g, _ => return None }, l.second_gap(l.made_in_file())?))).collect();
     if games.iter().any(|g| g.second.is_some()) {
         for t in [0.05, 0.1, 0.2, 0.4] {
             let first: Vec<_> = both.iter().filter(|g| g.0 >= t).collect();
@@ -192,4 +194,30 @@ fn check(games: &[Game], unfinished: usize, book: &DeckBook, reg: &CardRegistry,
         }
     }
     Ok(())
+}
+
+/// Replay every game on `jobs` threads and hand each to `f` with its index and
+/// deck names, in no order. `list` is [`Timeline::replay`]'s.
+fn each_game(
+    games: &[Game], book: &DeckBook, reg: &CardRegistry, jobs: usize, list: bool,
+    f: impl Fn(usize, &[String; 2], Timeline) -> Result<()> + Sync,
+) -> Result<()> {
+    let seats: Vec<_> = games.iter().map(|g| book.seats(&g.decks)).collect::<Result<_>>()?;
+    let next = AtomicUsize::new(0);
+    std::thread::scope(|s| {
+        let workers: Vec<_> = (0..jobs.min(games.len())).map(|_| {
+            // Deep boards recurse further than a spawned thread's 2 MiB.
+            std::thread::Builder::new().stack_size(64 << 20).spawn_scoped(s, || -> Result<()> {
+                loop {
+                    let k = next.fetch_add(1, Ordering::Relaxed);
+                    let Some(g) = games.get(k) else { return Ok(()) };
+                    f(k, &seats[k].0, Timeline::replay(g, seats[k].1.clone(), reg, list))?;
+                }
+            })
+        }).collect::<std::io::Result<_>>()?;
+        for w in workers {
+            w.join().map_err(|_| anyhow::anyhow!("a replay thread panicked"))??;
+        }
+        Ok(())
+    })
 }
