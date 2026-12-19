@@ -2,7 +2,7 @@
 # file, id, outcome, class (engine, card, adapter, oracle, untriaged), reason.
 # Regenerate with PREME_ORACLE_UPDATE=1, then read the diff.
 scenarios	15800
-selected	10144
+selected	10178
 scenarios/cards/abattoir-ghoul.yaml	gains-life-equal-to-increased-last-known-toughness	fail	untriaged	step 5 expect: alice has 20 life, not 23
 scenarios/cards/abattoir-ghoul.yaml	gains-life-equal-to-reduced-last-known-toughness	fail	untriaged	step 9 expect: alice has 20 life, not 22
 scenarios/cards/abnormal-endurance.yaml	returns-once-as-new-creature-and-second-death-does-not-return	fail	untriaged	step 7 expect: 0 on the stack, not 1
@@ -793,6 +793,9 @@ scenarios/cards/crackling-drake.yaml	cda-works-in-all-zones	fail	untriaged	step 
 scenarios/cards/crackling-drake.yaml	library-power-checked-by-squad-rallier-counts-exile-and-graveyard	fail	untriaged	step 0 expect: drake power is None, not 3
 scenarios/cards/crackling-drake.yaml	library-power-two-accepted-by-squad-rallier	fail	untriaged	step 0 expect: drake power is None, not 2
 scenarios/cards/cradle-of-safety.yaml	leaves-battlefield-before-etb-trigger-resolves-still-grants-hexproof	fail	untriaged	step 3 expect: cub power is Some(2), not 3; cub toughness is Some(2), not 3
+scenarios/cards/craftwork-crusher.yaml	illegal-creature-target-prevents-cadet-token	unsupported	adapter	choices.trigger_targets of this shape
+scenarios/cards/craftwork-crusher.yaml	illegal-planeswalker-target-prevents-card-draw	unsupported	adapter	choices.trigger_targets of this shape
+scenarios/cards/craftwork-crusher.yaml	legal-mode-one-and-two-deals-damage-and-creates-cadet-token	unsupported	adapter	choices.trigger_targets of this shape
 scenarios/cards/crafty-pathmage.yaml	pumping-power-after-resolution-keeps-creature-unblockable	fail	untriaged	step 6 illegal: accepted an illegal move: Block([("bob_cub", "cub")])
 scenarios/cards/cranial-plating.yaml	instant-speed-attach-on-opponents-turn-during-combat	unsupported	adapter	step 3 illegal: which ability
 scenarios/cards/cranial-plating.yaml	instant-speed-attach-while-stack-is-nonempty	unsupported	adapter	step 3 illegal: which ability
@@ -1129,6 +1132,7 @@ scenarios/cards/dying-wail.yaml	target-with-fewer-than-two-cards-discards-all	fa
 scenarios/cards/eager-trufflesnout.yaml	trample-excess-damage-triggers-food	fail	untriaged	step 5 expect: alice's tokens are {"": 1}, not {"Food": 1}
 scenarios/cards/eager-trufflesnout.yaml	unblocked-combat-damage-creates-one-food	fail	untriaged	step 5 expect: alice's tokens are {"": 1}, not {"Food": 1}
 scenarios/cards/eagles-of-the-north.yaml	only-creatures-controlled-at-resolution-are-affected	fail	untriaged	step 8 expect: bob_cub controller is player 1, not alice
+scenarios/cards/eardrum-rattler.yaml	power-raised-above-two-before-resolution-fails-and-can-be-blocked	fail	engine	A1.5cy
 scenarios/cards/earth-kingdom-jailer.yaml	exiles-while-on-battlefield-and-returns-when-it-leaves	unsupported	adapter	cast.mode
 scenarios/cards/earth-kingdom-jailer.yaml	leaves-battlefield-before-trigger-resolves-target-never-exiled	unsupported	adapter	cast.mode
 scenarios/cards/eat-to-extinction.yaml	exiles-target-and-surveil-keeps-card-on-top-or-puts-in-graveyard	partial	adapter	object.shown_to, object.visible_to, player.library
@@ -1883,6 +1887,7 @@ scenarios/cards/icetill-explorer.yaml	cumulative-with-other-additional-land-effe
 scenarios/cards/icetill-explorer.yaml	graveyard-land-timing-restrictions-still-apply	unsupported	adapter	start in upkeep
 scenarios/cards/icetill-explorer.yaml	two-explorers-are-cumulative	fail	untriaged	step 2 play_land: refused a legal move: PlayLand("f2")
 scenarios/cards/ichthyomorphosis.yaml	ability-gained-after-attachment-is-kept	fail	untriaged	step 2 expect: hawk has flying; hawk has lifelink
+scenarios/cards/ichthyomorphosis.yaml	base-pt-setting-uses-timestamp-order	unsupported	adapter	cast.mode
 scenarios/cards/ichthyomorphosis.yaml	enchanted-vehicle-drops-aura-when-no-longer-creature	unsupported	adapter	activate.tap
 scenarios/cards/ichthyomorphosis.yaml	overwrites-colors-and-creature-types-keeps-supertypes-and-other-types	fail	untriaged	step 2 expect: ayli has deathtouch
 scenarios/cards/icy-manipulator.yaml	cannot-tap-creature-after-tap-ability-announced	unsupported	adapter	step 0 activate: which ability
@@ -2128,6 +2133,8 @@ scenarios/cards/kor-sanctifiers.yaml	kicked-destroys-target-artifact-or-enchantm
 scenarios/cards/kor-sanctifiers.yaml	unkicked-does-not-trigger	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/cards/kor-skyfisher.yaml	does-not-target-chooses-on-resolution-and-can-return-shroud	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/kor-skyfisher.yaml	may-return-itself-on-resolution	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
+scenarios/cards/koth-of-the-homestead.yaml	plains-triggers-both-controller-stacks-counter-above-lifegain	partial	engine	A1.5dy
+scenarios/cards/koth-of-the-homestead.yaml	plains-triggers-both-controller-stacks-lifegain-above-counter	fail	engine	A1.5dy
 scenarios/cards/kozileks-pathfinder.yaml	activating-after-blocked-does-not-undo-block	fail	untriaged	step 3 illegal: accepted an illegal move: Block([("cub_a", "pathfinder")])
 scenarios/cards/krakens-eye.yaml	trigger-resolves-before-own-blue-spell	partial	untriaged	never asked for may
 scenarios/cards/krakens-eye.yaml	triggers-for-opponents-blue-spell-and-resolves-first	partial	untriaged	never asked for may
@@ -4210,6 +4217,8 @@ scenarios/cards/wurmweaver-coil.yaml	put-into-owners-graveyard-when-creature-sto
 scenarios/cards/yahenni-undying-partisan.yaml	simultaneous-fight-death-does-not-save-yahenni	unsupported	adapter	cast.mode
 scenarios/cards/yaroks-wavecrasher.yaml	alone-on-battlefield-returns-nothing-with-no-penalty	fail	untriaged	step 6 expect: wavecrasher zone is hand, not battlefield; alice's hand has 1 cards, not 0
 scenarios/cards/yaroks-wavecrasher.yaml	other-creature-removed-before-resolution-returns-nothing-while-present-creature-must-return	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
+scenarios/cards/your-fate-ends-here.yaml	x-creature-cast-with-large-x-has-x-zero-on-battlefield	partial	adapter	object.mana_value
+scenarios/cards/your-fate-ends-here.yaml	x-creature-with-base-mana-value-three-is-legal-target	partial	adapter	object.mana_value
 scenarios/cards/youthful-valkyrie.yaml	becoming-an-angel-on-battlefield-does-not-trigger	fail	untriaged	step 3 expect: cub power is Some(2), not 6; cub toughness is Some(2), not 6; 1 on the stack, not 0
 scenarios/cards/youthful-valkyrie.yaml	has-flying	partial	adapter	object.subtypes
 scenarios/cards/zadas-commando.yaml	cohort-accepts-newly-cast-ally-and-refuses-self-or-non-ally	unsupported	adapter	activate.tap
@@ -4247,6 +4256,8 @@ scenarios/core/animated-permanents.yaml	animated-land-summoning-sickness-bars-at
 scenarios/core/animated-permanents.yaml	animated-permanent-summoning-sickness-depends-on-control-since-turn-start	unsupported	adapter	step 1 activate: which ability
 scenarios/core/animated-permanents.yaml	animating-land-does-not-trigger-creature-enters-abilities	unsupported	adapter	step 0 activate: which ability
 scenarios/core/animated-permanents.yaml	newly-entered-noncreature-can-tap-before-animating-and-stolen-one-is-sick-when-animated	unsupported	adapter	step 1 activate: which ability
+scenarios/core/animated-permanents.yaml	reanimating-land-overrides-pt-setting-and-keeps-modifiers	unsupported	adapter	cast.mode
+scenarios/core/animated-permanents.yaml	reanimating-overrides-earlier-pt-setting-but-keeps-modifiers-and-yields-to-later-set	unsupported	adapter	cast.mode
 scenarios/core/attack-restrictions.yaml	cant-attack-you-forbids-player-but-allows-planeswalker	fail	untriaged	step 0 illegal: accepted an illegal move: Attack([("cub", None)])
 scenarios/core/attack-restrictions.yaml	power-filter-checks-dynamic-characteristics-at-declare-attackers	fail	untriaged	step 7 illegal: accepted an illegal move: Attack([("vampire_pre", None)])
 scenarios/core/attack-restrictions.yaml	restriction-applies-only-to-attacking-its-controller	fail	untriaged	step 4 illegal: accepted an illegal move: Attack([("vampire", None)])
@@ -4426,8 +4437,11 @@ scenarios/core/cumulative-upkeep.yaml	cumulative-upkeep-follows-control-change-u
 scenarios/core/cumulative-upkeep.yaml	cumulative-upkeep-life-cost-scales-and-cannot-pay-more-life-than-available	unsupported	adapter	start in end
 scenarios/core/cumulative-upkeep.yaml	cumulative-upkeep-source-leaves-before-resolution-adds-no-counter-and-asks-no-payment	unsupported	adapter	start in end
 scenarios/core/cycling.yaml	another-card-cycling-trigger-ignores-cycling-itself-but-fires-on-other-copy	fail	engine	A1.5dq
+scenarios/core/cycling.yaml	basic-landcycling-is-activated-ability-stifle-counters-cancel-and-spell-triggers-ignore	unsupported	adapter	cast.targets by description
+scenarios/core/cycling.yaml	basic-landcycling-searches-reveals-shuffles-and-allows-fail-to-find	partial	adapter	object.shown_to, object.visible_to
 scenarios/core/cycling.yaml	cleanup-step-discard-triggers-cycle-or-discard-grants-priority-and-second-cleanup	unsupported	adapter	start in end
 scenarios/core/cycling.yaml	discard-trigger-gives-no-permission-and-triggers-on-normal-discard	partial	untriaged	never asked for trigger_order, refused for want of any activated ability
+scenarios/core/cycling.yaml	effect-looking-for-card-with-cycling-finds-typecycling	fail	card	A1.5dz: akh/sacred_excavation.rs accepts any graveyard card
 scenarios/core/cycling.yaml	granted-cycling-from-rhet-tomb-mystic-applies-only-to-your-creature-cards	unsupported	adapter	activate.from
 scenarios/core/cycling.yaml	landcycling-finds-nonbasic-land-with-matching-subtype-and-may-fail-to-find	fail	untriaged	step 5 expect: alice's hand has 2 cards, not 1; alice's library has 2 cards, not 3; alice's library: lib_island breaks includes
 scenarios/core/cycling.yaml	non-mana-cycling-cost-pays-life-upfront-and-requires-enough-life	fail	untriaged	step 2 illegal: accepted an illegal move: Activate(Play { card: "wraith_b", targets: None, pay: None, x: None })
@@ -5239,6 +5253,7 @@ scenarios/templates/cost-increases-and-fuse-1.yaml	thalia-flashback-alternative-
 scenarios/templates/cost-increases-and-fuse-1.yaml	thalia-increase-before-reduction-and-colored-mana-unchanged	partial	adapter	object.mana_value
 scenarios/templates/cost-increases-and-fuse-1.yaml	thalia-increases-noncreature-spells-for-both-players	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "alice_bolt", targets: Some(["bob"]), pay: Some(["m1"]), x: None })
 scenarios/templates/cost-increases-and-fuse-1.yaml	thalia-leaving-battlefield-ends-cost-increase	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["bob"]), pay: None, x: None })
+scenarios/templates/cost-increases-and-fuse-1.yaml	thalia-survivor-filters-opponents-noncreature-spells	partial	adapter	object.mana_value
 scenarios/templates/cost-increases-and-fuse-1.yaml	thalia-x-spell-chosen-before-cost-calculation	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "exsanguinate", targets: None, pay: None, x: Some(3) })
 scenarios/templates/counters-and-prevention-1.yaml	protection-of-the-hekma-prevents-opponents-source-not-yours	unsupported	adapter	cast.mode
 scenarios/templates/counters-and-prevention-1.yaml	shield-of-the-realm-prevents-two-to-equipped-creature-only	unsupported	adapter	cast.mode
@@ -5290,6 +5305,9 @@ scenarios/templates/creature-keywords-1.yaml	intimidate-nonblack-attacker-refuse
 scenarios/templates/creature-keywords-1.yaml	intimidate-refuses-nonartifact-different-color-allows-shared-color	partial	adapter	object.colors, object.has
 scenarios/templates/creature-keywords-1.yaml	unleash-decline-counter-can-block	fail	untriaged	step 3 expect: 1 on the stack, not 0
 scenarios/templates/creature-keywords-1.yaml	unleash-enter-with-counter-cannot-block	fail	untriaged	step 3 expect: 1 on the stack, not 0; giant counters is {}, not +1/+1: 1; giant power is Some(4), not 5; giant toughness is Some(3), not 4
+scenarios/templates/cycling-1.yaml	apex-witchstalker-basic-landcycling-at-most-one-and-may-fail-to-find	partial	adapter	object.shown_to, object.visible_to
+scenarios/templates/cycling-1.yaml	apex-witchstalker-basic-landcycling-rejects-nonbasic-and-nonland	partial	adapter	object.shown_to, object.visible_to
+scenarios/templates/cycling-1.yaml	apex-witchstalker-basic-landcycling-searches-reveals-and-puts-in-hand	partial	adapter	object.shown_to, object.visible_to
 scenarios/templates/cycling-1.yaml	rhet-tomb-mystic-granted-cycling-requires-blue-and-two-mana	unsupported	adapter	activate.from
 scenarios/templates/cycling-1.yaml	rhet-tomb-mystic-grants-cycling-to-creature-cards-in-hand	unsupported	adapter	activate.from
 scenarios/templates/cycling-1.yaml	rhet-tomb-mystic-inactive-off-battlefield-and-ends-when-removed	unsupported	adapter	activate.from
