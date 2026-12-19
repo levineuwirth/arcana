@@ -4,7 +4,7 @@
 //!
 //! Host-death trigger (`AttachedCreatureDoes { SelfDies }`): the dying
 //! creature's controller loses life equal to the creature's toughness
-//! (`script::toughness_of`).
+//! (`script::last_known_toughness`).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -69,7 +69,7 @@ fn on_host_dies(
     let Some(controller) = state.object_or_lki(dead).map(|o| o.controller) else {
         return Vec::new();
     };
-    let amount = script::toughness_of(state, dead).max(0) as u32;
+    let amount = script::last_known_toughness(state, dead).unwrap_or(0).max(0) as u32;
     if amount == 0 {
         return Vec::new();
     }

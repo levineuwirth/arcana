@@ -3,7 +3,7 @@
 //!  1/1 white Soldier creature tokens, where X is its power."
 //!
 //! Host-death trigger: on the enchanted creature's death we read its
-//! (last-known) power via `script::power_of` and create that many 1/1 white
+//! (last-known) power via `script::last_known_power` and create that many 1/1 white
 //! Soldier tokens by repeating the `CreateToken` effect in the returned vec.
 //! NOTE: controller wording ("you control") approximated by caster's choice.
 
@@ -56,7 +56,7 @@ fn on_host_dies(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) ->
     let Some(id) = trig.dying_object() else {
         return Vec::new();
     };
-    let x = script::power_of(state, id);
+    let x = script::last_known_power(state, id).unwrap_or(0);
     if x <= 0 {
         return Vec::new();
     }

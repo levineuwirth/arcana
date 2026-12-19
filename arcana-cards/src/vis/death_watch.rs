@@ -4,8 +4,8 @@
 //!
 //! Host death trigger (`AttachedCreatureDoes { SelfDies }`): the dying
 //! creature's controller loses life equal to its power and the Aura's
-//! controller gains life equal to its toughness (`script::power_of` /
-//! `script::toughness_of` read the dying object's last-known P/T).
+//! controller gains life equal to its toughness (`script::last_known_power` /
+//! `script::last_known_toughness` read the dying object's last-known P/T).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -67,10 +67,10 @@ fn on_host_dies(
     let Some(dead) = trig.dying_object() else {
         return Vec::new();
     };
-    let power = script::power_of(state, dead).max(0) as u32;
-    let toughness = script::toughness_of(state, dead).max(0) as u32;
+    let power = script::last_known_power(state, dead).unwrap_or(0).max(0) as u32;
+    let toughness = script::last_known_toughness(state, dead).unwrap_or(0).max(0) as u32;
     let mut effects = Vec::new();
-    if let Some(controller) = state.objects.get(dead).map(|o| o.controller) {
+    if let Some(controller) = state.object_or_lki(dead).map(|o| o.controller) {
         if power > 0 {
             effects.push(Effect::LoseLife {
                 player: controller,
@@ -78,13 +78,11 @@ fn on_host_dies(
             });
         }
     }
-    if let Some(you) = state.objects.get(trig.source).map(|o| o.controller) {
-        if toughness > 0 {
-            effects.push(Effect::GainLife {
-                player: you,
-                amount: toughness,
-            });
-        }
+    if toughness > 0 {
+        effects.push(Effect::GainLife {
+            player: trig.controller,
+            amount: toughness,
+        });
     }
     effects
 }

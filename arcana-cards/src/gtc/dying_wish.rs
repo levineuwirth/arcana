@@ -5,7 +5,7 @@
 //! Host death trigger (`AttachedCreatureDoes { SelfDies }`) with a
 //! target-player requirement: the target player loses X life and the
 //! Aura's controller gains X life, where X is the dying creature's power
-//! (`script::power_of`).
+//! (`script::last_known_power`).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -71,20 +71,12 @@ fn on_host_dies(
     let Some(TargetChoice::Player(target)) = trig.targets.targets.first() else {
         return Vec::new();
     };
-    let x = script::power_of(state, dead).max(0) as u32;
+    let x = script::last_known_power(state, dead).unwrap_or(0).max(0) as u32;
     if x == 0 {
         return Vec::new();
     }
-    let you = state.objects.get(trig.source).map(|o| o.controller);
-    let mut effects = vec![Effect::LoseLife {
-        player: *target,
-        amount: x,
-    }];
-    if let Some(you) = you {
-        effects.push(Effect::GainLife {
-            player: you,
-            amount: x,
-        });
-    }
-    effects
+    vec![
+        Effect::LoseLife { player: *target, amount: x },
+        Effect::GainLife { player: trig.controller, amount: x },
+    ]
 }

@@ -3164,6 +3164,13 @@ fn collect_pending_triggers(
                             // ever fired (A1.5bg).
                             if let Some(def) = registry.get(card_id) {
                                 for ability in &def.triggered_abilities {
+                                    // An Aura gone before its host was tapped or
+                                    // struck saw nothing; only a departure is
+                                    // looked back on (CR 603.10).
+                                    if matches!(ability.trigger_condition,
+                                            crate::triggers::TriggerCondition::AttachedCreatureDoes { .. })
+                                        && !event.is_departure() && gone.contains(&source)
+                                    { continue; }
                                     // CR 712 — face gate: a back-face-only (or front-only)
                                     // trigger on a transforming DFC fires only while the
                                     // object shows that face. Sidecar lookup; absent = any
@@ -4156,6 +4163,11 @@ fn mask_illegal_targets(
 /// ability's source (CR 603.7e; A1.5bh, A1.5az). Murderous Rider reaches
 /// the library, and The Scarab God's end-step return finds it in the
 /// graveyard.
+/// An Aura's or Equipment's ability that triggers on its host leaving finds
+/// the host the same way. An Aura also finds itself, in the graveyard only,
+/// where it went along with its host or because it had none (CR 400.7;
+/// A1.5dp): Guardian Zendikon returns the land, Angelic Destiny itself. An
+/// ability that returns any other permanent's card does nothing (A1.5ed).
 /// Nothing else follows the card. Source attribution, last-known
 /// information and general lookup keep the old id. Once the card has left
 /// that zone it is a new object again, its id gone, and the link finds
@@ -4168,9 +4180,28 @@ fn follow_moved_source(
 ) -> Vec<crate::effects::Effect> {
     let crate::stack::StackEntryKind::TriggeredAbility { trigger_event, .. } = &entry.kind
         else { return effects; };
-    let Some(moved) = first_public_destination(state, entry.source, trigger_event)
-        else { return effects; };
-    effects.into_iter().map(|e| relink_moved_card(e, entry.source, moved)).collect()
+    let mut links = Vec::new();
+    if let Some(moved) = first_public_destination(state, entry.source, trigger_event) {
+        links.push((entry.source, moved));
+    } else if let GameEvent::Dies { object_id: host }
+        | GameEvent::LeavesBattlefield { object_id: host, .. } = trigger_event
+    {
+        let aura = state.lki(entry.source);
+        if aura.is_some_and(|a| a.attached_to == Some(*host))
+            || state.lki(*host).is_some_and(|h| h.attachments.contains(&entry.source))
+        {
+            links.extend(first_public_destination(state, *host, trigger_event)
+                .map(|moved| (*host, moved)));
+            if aura.is_some_and(|a| a.characteristics.is_aura) {
+                links.extend(public_zone_change(state, entry.source)
+                    .filter(|moved| state.objects.get(*moved)
+                        .is_some_and(|o| matches!(o.zone, crate::zones::Zone::Graveyard(_))))
+                    .map(|moved| (entry.source, moved)));
+            }
+        }
+    }
+    links.into_iter().fold(effects, |effects, (old, new)|
+        effects.into_iter().map(|e| relink_moved_card(e, old, new)).collect())
 }
 
 /// The object `source` became when the triggering event moved it to a
@@ -4183,21 +4214,29 @@ fn first_public_destination(
     source: ObjectId,
     event: &GameEvent,
 ) -> Option<ObjectId> {
-    let public = |z: &crate::zones::Zone| matches!(z,
-        crate::zones::Zone::Graveyard(_) | crate::zones::Zone::Exile);
     let new_id = match event {
         GameEvent::ZoneChange { object_id, new_id, to, .. }
-            if *object_id == source && public(to) => *new_id,
+            if *object_id == source && is_public_destination(to) => *new_id,
         GameEvent::Dies { object_id } | GameEvent::LeavesBattlefield { object_id, .. }
             if *object_id == source =>
-            state.event_log.iter().rev().find_map(|e| match e {
-                GameEvent::ZoneChange { object_id, new_id, to, .. }
-                    if *object_id == source && public(to) => Some(*new_id),
-                _ => None,
-            })?,
+            return public_zone_change(state, source),
         _ => return None,
     };
     state.objects.get(new_id).map(|_| new_id)
+}
+
+/// The object `old` became in the graveyard or exile its one zone change
+/// took it to, if that object is still there.
+fn public_zone_change(state: &GameState, old: ObjectId) -> Option<ObjectId> {
+    state.event_log.iter().rev().find_map(|e| match e {
+        GameEvent::ZoneChange { object_id, new_id, to, .. }
+            if *object_id == old && is_public_destination(to) => Some(*new_id),
+        _ => None,
+    }).filter(|new_id| state.objects.get(*new_id).is_some())
+}
+
+fn is_public_destination(z: &crate::zones::Zone) -> bool {
+    matches!(z, crate::zones::Zone::Graveyard(_) | crate::zones::Zone::Exile)
 }
 
 /// Point the effects that move or return the card from `old` to `new`;
