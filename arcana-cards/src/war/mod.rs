@@ -109,3 +109,4 @@ pub mod grim_initiate;
 pub mod dovins_veto;
 pub mod blast_zone;
 pub mod oath_of_kaya;
+pub mod angrath_s_rampage;

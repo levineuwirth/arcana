@@ -281,3 +281,6 @@ pub mod pathrazer_of_ulamog;
 pub mod firewake_sliver;
 pub mod verdeloth_the_ancient;
 pub mod teysa_karlov;
+pub mod the_great_henge;
+pub mod spatial_contortion;
+pub mod temur_battle_rage;

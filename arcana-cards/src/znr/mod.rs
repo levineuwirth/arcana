@@ -134,3 +134,4 @@ pub mod shadow_stinger;
 pub mod charix_the_raging_isle;
 pub mod tajuru_paragon;
 pub mod scourge_of_the_skyclaves;
+pub mod tormenting_voice;

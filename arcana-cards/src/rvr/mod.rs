@@ -129,3 +129,4 @@ pub mod dimir_house_guard;
 pub mod woebringer_demon;
 pub mod blind_hunter;
 pub mod assemble_the_legion;
+pub mod sinister_sabotage;

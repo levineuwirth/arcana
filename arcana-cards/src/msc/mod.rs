@@ -10,3 +10,5 @@ pub mod lucky_the_pizza_dog;
 pub mod mister_fantastic;
 pub mod black_widow_natasha_romanoff;
 pub mod power_boost;
+pub mod think_twice;
+pub mod cinder_glade;

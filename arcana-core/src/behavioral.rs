@@ -950,7 +950,15 @@ fn add_dummy_stack_spell(state: &mut GameState) -> ObjectId {
 
 fn make_typed_card(state: &mut GameState, owner: PlayerId, zone: Zone, types: TypeLine) -> ObjectId {
     let id = state.allocate_object_id();
-    let chars = Characteristics { types, ..Default::default() };
+    // Instants and sorceries normally carry a printed mana cost; leaving it
+    // `None` makes `Effect::GrantFlashback` (which derives the flashback cost
+    // from printed `mana_cost`) silently bail on the seeded graveyard cards.
+    let mana_cost = if types.is_spell() {
+        crate::mana::ManaCost::parse("{1}").ok()
+    } else {
+        None
+    };
+    let chars = Characteristics { types, mana_cost, ..Default::default() };
     state.objects.insert(GameObject::new(id, owner, zone, 0, chars));
     id
 }
@@ -1203,5 +1211,22 @@ mod tests {
         let r = probe_spell(&reg, id).unwrap();
         assert!(!r.had_effects);
         assert!(!r.is_silent_noop(), "an honest GAP is not a silent no-op");
+    }
+
+    #[test]
+    fn grant_flashback_on_seeded_graveyard_spell_shows_a_delta() {
+        fn grant_all(s: &GameState, e: &StackEntry, _r: &CardRegistry) -> Vec<Effect> {
+            let filter = crate::targets::ObjectFilter::new()
+                .with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY));
+            crate::script::graveyard_ids_matching(s, &filter, e.controller, e.controller)
+                .into_iter()
+                .map(|target| Effect::GrantFlashback { target })
+                .collect()
+        }
+        let mut reg = CardRegistry::new();
+        let id = register(&mut reg, "FlashbackGranter", grant_all);
+        let r = probe_spell(&reg, id).unwrap();
+        assert!(r.had_effects && r.observable_delta, "granting flashback installs continuous effects");
+        assert!(!r.is_silent_noop());
     }
 }

@@ -55,3 +55,6 @@ pub mod keldon_champion;
 pub mod orcish_oriflamme;
 pub mod fog;
 pub mod relic_of_progenitus;
+pub mod zealous_persecution;
+pub mod kird_ape;
+pub mod commune_with_the_gods;

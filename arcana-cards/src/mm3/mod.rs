@@ -53,3 +53,4 @@ pub mod vithian_stinger;
 pub mod vital_splicer;
 pub mod stoic_angel;
 pub mod gruul_war_chant;
+pub mod past_in_flames;
