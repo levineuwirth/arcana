@@ -52,7 +52,7 @@
 use crate::actions::{
     Action, ChoiceAction, DecisionContext,
 };
-use crate::combat::CombatPhase;
+use crate::combat::{CombatPhase, PendingDamagePass};
 use crate::events::{GameEvent, LoseReason, MoveCause};
 use crate::legal_actions::legal_actions;
 use crate::objects::{Characteristics, GameObject, ObjectId};
@@ -216,24 +216,9 @@ pub(crate) fn apply_action(state: &mut GameState, action: Action, registry: &Car
 
         Action::DeclareBlockers { blockers } => {
             state.apply_declared_blockers(blockers);
-            // After blocks are declared, the active player receives
-            // priority first for any damage-order reassignments and
-            // then the usual response window opens.
+            // Blocks declared, the active player gets priority (CR 509.2).
             let ap = state.active_player();
             state.priority.give_to(ap);
-        }
-
-        Action::OrderBlockers { orderings } => {
-            let applied = state.apply_blocker_ordering(orderings);
-            if applied {
-                // CR 509.2 completes; enter PostDeclareBlockers with
-                // priority to the active player for the triggers +
-                // response window.
-                let ap = state.active_player();
-                state.priority.give_to(ap);
-            }
-            // If invalid (applied == false), phase stays at OrderBlockers
-            // and the next compute_next_decision call re-prompts.
         }
 
         Action::AssignCombatDamage { distributions } => {
@@ -2798,6 +2783,13 @@ fn decision_pending(state: &GameState) -> bool {
     false
 }
 
+/// Is a combat step's turn-based action waiting for a player's choice: the
+/// attack, the blocks, or the division of combat damage?
+fn turn_based_action_pending(state: &GameState) -> bool {
+    combat_decision_pending(state)
+        || state.combat.as_ref().is_some_and(|c| c.pending_damage_assignment.is_some())
+}
+
 fn combat_decision_pending(state: &GameState) -> bool {
     let Some(combat) = state.combat.as_ref() else { return false; };
     matches!(
@@ -2866,6 +2858,10 @@ fn run_sba_and_triggers(state: &mut GameState, registry: &CardRegistry) {
         // scanned together after the last answer, so their abilities are
         // one APNAP batch (CR 603.3b).
         if exert_decision_pending(state) { return; }
+        // Nor while a step's turn-based action waits for its player: what
+        // triggered as the step began goes on the stack with what the
+        // action triggers, before priority (CR 508.2, 509.2, 510.3a).
+        if turn_based_action_pending(state) { return; }
 
         // 2. Collect triggers from events since the last scan. We
         //    snapshot the cursor, advance it to the current tail, and
@@ -3681,8 +3677,10 @@ fn apply_prowess_on_cast(state: &mut GameState, event: &crate::events::GameEvent
 // advance_phase — the (phase, step) state machine
 // =============================================================================
 
-/// Transition the turn state machine by one step. After transition,
-/// priority is (re)granted according to CR 117 rules for the new step.
+/// Transition the turn state machine by one step: leave the old step, enter
+/// the new one, do its turn-based action (the draw, blocks, combat damage),
+/// and grant priority. `settle` runs state-based actions and puts triggers on
+/// the stack before anyone acts on that priority.
 pub fn advance_phase(state: &mut GameState, _registry: &CardRegistry) {
     match (state.turn.phase, state.turn.step) {
         (Phase::Beginning, Step::Untap) => {
@@ -3691,18 +3689,22 @@ pub fn advance_phase(state: &mut GameState, _registry: &CardRegistry) {
             emit_step_begins(state);
         }
         (Phase::Beginning, Step::Upkeep) => {
-            state.turn.step = Step::Draw;
-            emit_step_begins(state);
-        }
-        (Phase::Beginning, Step::Draw) => {
-            // CR 103.7a: active player on turn 1 of a 2-player game
-            // does not draw. For 3+ players, everyone draws on turn 1.
-            let skip_draw = state.turn.turn_number == 1
-                && state.num_players() == 2;
-            if !skip_draw {
+            // CR 103.8a: in a two-player game the player who plays first
+            // skips the draw step of their first turn. With more players
+            // nobody does (CR 103.8c).
+            if state.turn.turn_number == 1 && state.num_players() == 2 {
+                state.turn.phase = Phase::PreCombatMain;
+                state.turn.step = Step::Main;
+                emit_phase_and_step_begins(state);
+            } else {
+                state.turn.step = Step::Draw;
+                emit_step_begins(state);
+                // CR 504.1 — before anyone has priority.
                 let ap = state.active_player();
                 state.draw_one_card(ap);
             }
+        }
+        (Phase::Beginning, Step::Draw) => {
             state.turn.phase = Phase::PreCombatMain;
             state.turn.step = Step::Main;
             emit_phase_and_step_begins(state);
@@ -3719,57 +3721,34 @@ pub fn advance_phase(state: &mut GameState, _registry: &CardRegistry) {
             emit_step_begins(state);
         }
         (Phase::Combat, Step::DeclareAttackers) => {
-            state.turn.step = Step::DeclareBlockers;
-            state.enter_declare_blockers();
-            emit_step_begins(state);
+            // CR 508.8 — with no creature declared as an attacker or put
+            // onto the battlefield attacking, blockers and damage are
+            // skipped. One that attacked and has left does not skip them.
+            if state.combat.as_ref()
+                .is_some_and(|c| c.any_attacked || !c.attackers.is_empty())
+            {
+                state.turn.step = Step::DeclareBlockers;
+                state.enter_declare_blockers();
+                emit_step_begins(state);
+                // CR 509.1 — blocks are declared before anyone has priority.
+                let defender = state.blocking_player();
+                state.priority.give_to(defender);
+                return;
+            }
+            enter_end_of_combat(state);
         }
         (Phase::Combat, Step::DeclareBlockers) => {
-            // First-strike gating: enter the FS damage sub-step only
-            // if some creature in combat has FS/double strike. Until
-            // keywords are real, skip straight to regular damage.
-            let has_fs = state.combat.as_ref()
-                .map(|c| c.has_first_strike).unwrap_or(false);
-            state.turn.step = if has_fs {
-                Step::CombatDamage
+            let first_strike = state.begin_first_strike_step();
+            enter_combat_damage_step(state, if first_strike {
+                PendingDamagePass::FirstStrike
             } else {
-                Step::CombatDamageRegular
-            };
-            emit_step_begins(state);
+                PendingDamagePass::Regular
+            });
         }
         (Phase::Combat, Step::CombatDamage) => {
-            // CR 510.1c — if any attacker needs a player-chosen
-            // distribution in the first-strike pass, pause for the
-            // active player to submit it; otherwise deal immediately.
-            if state.needs_damage_assignment(
-                crate::combat::PendingDamagePass::FirstStrike)
-            {
-                let combat = state.combat.as_mut().unwrap();
-                combat.damage_assignments.clear();
-                combat.pending_damage_assignment =
-                    Some(crate::combat::PendingDamagePass::FirstStrike);
-                // Don't advance the step; compute_next_decision will
-                // yield a DistributeDamage decision. Step advances
-                // inside the AssignCombatDamage handler.
-            } else {
-                state.deal_first_strike_damage();
-                state.turn.step = Step::CombatDamageRegular;
-                emit_step_begins(state);
-            }
+            enter_combat_damage_step(state, PendingDamagePass::Regular);
         }
-        (Phase::Combat, Step::CombatDamageRegular) => {
-            if state.needs_damage_assignment(
-                crate::combat::PendingDamagePass::Regular)
-            {
-                let combat = state.combat.as_mut().unwrap();
-                combat.damage_assignments.clear();
-                combat.pending_damage_assignment =
-                    Some(crate::combat::PendingDamagePass::Regular);
-            } else {
-                state.deal_combat_damage();
-                state.turn.step = Step::EndCombat;
-                emit_step_begins(state);
-            }
-        }
+        (Phase::Combat, Step::CombatDamageRegular) => enter_end_of_combat(state),
         (Phase::Combat, Step::EndCombat) => {
             state.end_combat();
             state.turn.phase = Phase::PostCombatMain;
@@ -3831,10 +3810,48 @@ fn grant_priority_for_current_step(state: &mut GameState) {
     state.priority.give_to(player);
 }
 
+fn enter_end_of_combat(state: &mut GameState) {
+    state.turn.step = Step::EndCombat;
+    if let Some(combat) = state.combat.as_mut() {
+        combat.phase = CombatPhase::EndOfCombat;
+    }
+    emit_step_begins(state);
+}
+
+/// Enter a combat damage step. Damage is assigned and dealt as it begins,
+/// before anyone has priority (CR 510.1, 510.2). If a player must divide an
+/// attacker's damage, the step waits for that choice and
+/// [`apply_assign_combat_damage`] deals it.
+fn enter_combat_damage_step(state: &mut GameState, pass: PendingDamagePass) {
+    let (step, phase) = match pass {
+        PendingDamagePass::FirstStrike => (Step::CombatDamage, CombatPhase::FirstStrikeDamage),
+        PendingDamagePass::Regular => (Step::CombatDamageRegular, CombatPhase::RegularDamage),
+    };
+    state.turn.step = step;
+    if let Some(combat) = state.combat.as_mut() {
+        combat.phase = phase;
+        combat.damage_assignments.clear();
+    }
+    emit_step_begins(state);
+    if state.needs_damage_assignment(pass) {
+        state.combat.as_mut().unwrap().pending_damage_assignment = Some(pass);
+    } else {
+        deal_damage_for(state, pass);
+    }
+}
+
+fn deal_damage_for(state: &mut GameState, pass: PendingDamagePass) {
+    match pass {
+        PendingDamagePass::FirstStrike => state.deal_first_strike_damage(),
+        PendingDamagePass::Regular => state.deal_combat_damage(),
+    }
+}
+
 /// CR 510.1c handler: validate + post the player-chosen damage
-/// distributions, run the damage pass, advance the step. Rejects
-/// (no-op, stays pending) if any distribution is illegal or required
-/// attackers are missing, so the agent can re-submit.
+/// distributions, deal the damage, and give the active player priority in
+/// the same step (CR 510.3). Rejects (no-op, stays pending) if any
+/// distribution is illegal or required attackers are missing, so the agent
+/// can re-submit.
 fn apply_assign_combat_damage(
     state: &mut GameState,
     distributions: Vec<crate::combat::DamageAssignment>,
@@ -3860,24 +3877,11 @@ fn apply_assign_combat_damage(
         state.set_damage_assignment(d);
     }
 
-    // Deal the pass.
-    match pass {
-        crate::combat::PendingDamagePass::FirstStrike =>
-            state.deal_first_strike_damage(),
-        crate::combat::PendingDamagePass::Regular =>
-            state.deal_combat_damage(),
-    }
-
-    // Advance step + clear pending state.
+    deal_damage_for(state, pass);
     if let Some(combat) = state.combat.as_mut() {
         combat.pending_damage_assignment = None;
         combat.damage_assignments.clear();
     }
-    state.turn.step = match pass {
-        crate::combat::PendingDamagePass::FirstStrike => Step::CombatDamageRegular,
-        crate::combat::PendingDamagePass::Regular => Step::EndCombat,
-    };
-    emit_step_begins(state);
     grant_priority_for_current_step(state);
 }
 
@@ -5547,7 +5551,7 @@ fn current_decider(state: &GameState) -> PlayerId {
     // Everything else — combat declarations, the priority windows inside combat
     // steps, special actions, normal priority — is decided by the priority
     // holder. The engine sets priority to the right player (active to declare
-    // attackers / order blockers, the defender to declare blockers, the active
+    // attackers, the defender to declare blockers, the active
     // player for response windows), so this matches what `legal_actions`
     // returns. Computing the decider independently per combat phase (the old
     // code) drifted from priority during the in-step priority windows, which
@@ -5605,15 +5609,6 @@ fn compute_next_decision(state: &GameState, registry: &CardRegistry) -> EngineYi
             let context = match combat.phase {
                 CombatPhase::DeclareAttackers => DecisionContext::DeclareAttackers,
                 CombatPhase::DeclareBlockers => DecisionContext::DeclareBlockers,
-                // CR 509.2 — active player orders each multi-blocked attacker's
-                // blockers before priority opens in PostDeclareBlockers.
-                CombatPhase::OrderBlockers => {
-                    let multi: Vec<ObjectId> = combat.attackers.iter()
-                        .filter(|a| a.blocked_by.len() >= 2)
-                        .map(|a| a.object_id)
-                        .collect();
-                    DecisionContext::OrderBlockers { attackers: multi }
-                }
                 _ => unreachable!("combat_declaration_pending gated the phase"),
             };
             return EngineYield::PendingDecision {
@@ -5658,9 +5653,8 @@ fn emit_phase_and_step_begins(state: &mut GameState) {
 
 /// The one place a step begins, and so the one place the step before it
 /// ends. Every transition of the step machine announces its new step
-/// through here, the skipped first-strike step, an extra combat and a
-/// damage assignment's deferred transition included, after the turn-based
-/// actions of the step it is leaving (the untap, the draw, combat damage).
+/// through here, an extra combat included, before the turn-based actions of
+/// the step it enters (the draw, combat damage).
 ///
 /// CR 500.5 — "As a step or phase ends ... any unspent mana left in a
 /// player's mana pool empties. This is a turn-based action that doesn't use

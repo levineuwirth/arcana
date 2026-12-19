@@ -2821,6 +2821,10 @@ mod tests {
     /// differently. The one with plays agrees to decision 124 and parts at 125,
     /// in turn 6's main phase, where player 1, offered the same nine actions,
     /// plays another of its lands. They are re-recorded at 524 and 484 decisions.
+    /// With each step's turn-based action on entering it (A1.5cs to A1.5cv)
+    /// both games part at decision 4: player 0, who plays first, has no draw
+    /// step on turn 1, where both players used to pass. They are re-recorded
+    /// at 1075 and 1101 decisions.
     /// The portable one covers every scored candidate's index, every action and
     /// how far the deciding policy's stream has advanced after it, so a change
     /// in true-state mode's draws fails at the first decision it touches. The
@@ -2841,15 +2845,15 @@ mod tests {
         assert_eq!(plays.2, PLAYS_FIXTURE.2, "portable fingerprint {:#018x}", plays.2);
         assert_eq!(plays.3, PLAYS_FIXTURE.3, "fingerprint {:#018x}", plays.3);
         let every = fixture_game(TopRule::Every);
-        assert_eq!((every.0, every.1), (484, GameResult::Win(0)));
-        assert_eq!(every.2, 0x4117_b980_4335_f1d5, "portable fingerprint {:#018x}", every.2);
-        assert_eq!(every.3, 0xadc2_1484_22b6_581b, "fingerprint {:#018x}", every.3);
+        assert_eq!((every.0, every.1), (1101, GameResult::Win(0)));
+        assert_eq!(every.2, 0x6ef7_b12a_cca7_1b78, "portable fingerprint {:#018x}", every.2);
+        assert_eq!(every.3, 0x4100_f5b1_cacd_b060, "fingerprint {:#018x}", every.3);
     }
 
     /// The fixture game with plays as candidates: its decisions, result and
     /// two fingerprints.
     const PLAYS_FIXTURE: (u32, GameResult, u64, u64) =
-        (524, GameResult::Win(1), 0xdfef_d511_11a0_24a9, 0x3726_4bdf_a5dc_fd38);
+        (1075, GameResult::Win(0), 0x27b9_1498_3205_962f, 0xfb60_42f5_28d8_c3bb);
 
     /// The fixture game's two decks, by name, in deck order: what
     /// `arcana_cards::sample_deck` drew at seeds 4 and 9 on the catalog the

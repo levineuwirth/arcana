@@ -1,9 +1,7 @@
 //! Setting a scenario up and playing it through.
 //!
 //! Moves go through [`legal_actions`], as any other host's do: a move is
-//! legal if the engine lists it. The three `pass_to_*` functions work around
-//! engine defects so that the rest of a scenario can still be checked. Each
-//! names the roadmap item it covers and goes when that item is repaired.
+//! legal if the engine lists it.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
@@ -11,7 +9,7 @@ use arcana_core::actions::{
     Action, AdditionalCostPayment, CardDestination, CastModifier, ChoiceAction, ChoiceKind,
     ChoiceResponse, OptionalPaymentKind,
 };
-use arcana_core::combat::{CombatPhase, DefendingEntity};
+use arcana_core::combat::DefendingEntity;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::engine;
 use arcana_core::events::GameEvent;
@@ -58,7 +56,7 @@ pub struct Checked {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Declaring { Attackers, Blockers, Order, Damage }
+enum Declaring { Attackers, Blockers, Damage }
 
 struct Game<'a> {
     state: GameState,
@@ -67,8 +65,6 @@ struct Game<'a> {
     labels: HashMap<String, Vec<ObjectId>>,
     events_seen: usize,
     unchecked: BTreeSet<String>,
-    /// The last action was taken in the first-strike damage step.
-    in_first_strike: bool,
     answers: [Answers; 2],
 }
 
@@ -179,7 +175,7 @@ impl<'a> Game<'a> {
         state.priority.give_to(active);
         let mut g = Game {
             state, registry, labels: HashMap::new(), events_seen: 0, unchecked: BTreeSet::new(),
-            in_first_strike: false, answers: Default::default(),
+            answers: Default::default(),
         };
 
         let mut attached: Vec<(ObjectId, String)> = Vec::new();
@@ -376,7 +372,6 @@ impl<'a> Game<'a> {
     }
 
     fn act(&mut self, a: Action) {
-        self.in_first_strike = self.state.turn.step == TurnStep::CombatDamage;
         if std::env::var_os("PREME_ORACLE_TRACE").is_some() {
             let mut what = format!("{a:?}");
             what.truncate(200);
@@ -722,7 +717,6 @@ impl<'a> Game<'a> {
         self.legal().iter().find_map(|a| Some(match a {
             Action::DeclareAttackers { .. } => Declaring::Attackers,
             Action::DeclareBlockers { .. } => Declaring::Blockers,
-            Action::OrderBlockers { .. } => Declaring::Order,
             Action::AssignCombatDamage { .. } => Declaring::Damage,
             _ => return None,
         }))
@@ -746,31 +740,10 @@ impl<'a> Game<'a> {
                     .ok_or_else(|| Fail("refused to block with nothing".into()))?;
                 self.act(none);
             }
-            Some(Declaring::Order) => self.pass_the_blocker_order(),
             Some(Declaring::Damage) => self.assign_damage()?,
             None => self.act(Action::PassPriority),
         }
         self.settle()
-    }
-
-    /// A1.5cs: Arcana asks for an order the rules no longer have. Blockers
-    /// that the scenario's division kills go first, which is the order that
-    /// lets Arcana accept it when any does.
-    fn pass_the_blocker_order(&mut self) {
-        let wanted: Vec<_> = self.answers.iter().filter_map(Answers::damage).flatten().collect();
-        let killed = |attacker: ObjectId, blocker: ObjectId| wanted.iter().any(|(source, to)|
-            self.was(source, attacker) && to.iter().any(|(l, n)| self.was(l, blocker)
-                && self.state.objects.get(blocker).is_some_and(|o| *n as i32
-                    >= self.state.computed_toughness(blocker).unwrap_or(0) - o.damage_marked as i32)));
-        let late = |a: &Action| match a {
-            Action::OrderBlockers { orderings } => orderings.iter().map(|(attacker, order)| {
-                let dead: Vec<_> = order.iter().map(|b| killed(*attacker, *b)).collect();
-                dead.windows(2).filter(|w| !w[0] && w[1]).count()
-            }).sum(),
-            _ => usize::MAX,
-        };
-        let best = self.legal().into_iter().min_by_key(late).expect("an order is pending");
-        self.act(best);
     }
 
     fn assign_damage(&mut self) -> Result {
@@ -853,7 +826,7 @@ impl<'a> Game<'a> {
                 "beginning_of_combat" => step == TurnStep::BeginCombat,
                 "declare_attackers" => step == TurnStep::DeclareAttackers,
                 "declare_blockers" => step == TurnStep::DeclareBlockers,
-                "combat_damage" => self.pass_to_dealt_damage(start),
+                "combat_damage" => matches!(step, TurnStep::CombatDamage | TurnStep::CombatDamageRegular),
                 "end_of_combat" => step == TurnStep::EndCombat,
                 "end" => step == TurnStep::End,
                 other => return Err(Unsupported(format!("pass_until {other}"))),
@@ -868,30 +841,17 @@ impl<'a> Game<'a> {
         Err(Unsupported(format!("never reached {goal}")))
     }
 
-    /// A1.5ct: Arcana deals combat damage on leaving the damage step, so the
-    /// players who should have priority in it have it one step later.
-    fn pass_to_dealt_damage(&self, start: (u32, Phase, TurnStep, PlayerId)) -> bool {
-        match self.state.turn.step {
-            TurnStep::CombatDamageRegular => self.in_first_strike
-                && (start.1, start.2, start.3) != (self.at().1, self.at().2, self.at().3),
-            step => step == TurnStep::EndCombat,
-        }
-    }
-
-    /// A1.5ct: the active player gets priority in the declare blockers step
-    /// before blocks, so passes until the engine asks for them. `false` if
-    /// it is too late to block.
+    /// A scenario may go from the attack straight to the blocks, so both
+    /// players pass until the engine asks for them. `false` if it is too late
+    /// to block.
     fn pass_to_the_blocks(&mut self) -> Result<bool> {
         for _ in 0..30 {
-            if self.declaring() == Some(Declaring::Blockers) { break; }
-            let open = matches!(self.state.combat.as_ref().map(|c| c.phase),
-                Some(CombatPhase::PreDeclareAttackers | CombatPhase::DeclareAttackers
-                    | CombatPhase::PostDeclareAttackers | CombatPhase::DeclareBlockers));
-            if !open { return Ok(false); }
+            if self.declaring() == Some(Declaring::Blockers) { return Ok(true); }
+            if !matches!(self.state.turn.step, TurnStep::BeginCombat | TurnStep::DeclareAttackers) { break; }
             self.act(Action::PassPriority);
             self.settle()?;
         }
-        Ok(true)
+        Ok(false)
     }
 
     // --- Steps ---------------------------------------------------------------
@@ -909,13 +869,12 @@ impl<'a> Game<'a> {
         if let Act::Expect(want) = act { self.expect(want)?; return Ok(true); }
         if let Act::PassUntil(goal) = act { self.pass_until(goal)?; return Ok(true); }
         if let Act::Illegal(inner) = act {
-            let before = (self.state.clone(), self.labels.clone(), self.events_seen,
-                self.in_first_strike);
+            let before = (self.state.clone(), self.labels.clone(), self.events_seen);
             if self.take(inner)? { return Err(Fail(format!("accepted an illegal move: {inner:?}"))); }
             // An attack or a block is refused where it is declared, and the
             // scenario goes on from there.
             if !matches!(**inner, Act::Attack(_) | Act::Block(_)) {
-                (self.state, self.labels, self.events_seen, self.in_first_strike) = before;
+                (self.state, self.labels, self.events_seen) = before;
             }
             return Ok(true);
         }

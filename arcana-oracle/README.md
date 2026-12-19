@@ -64,9 +64,6 @@ selected than before. The message prints the lines to add, remove or replace.
 - Permanents are placed on the battlefield and do not enter it, so nothing
   that triggers on entering happens. Static abilities that a card installs
   through such a trigger are installed all the same.
-- The functions named `pass_...` in `src/game.rs` pass over an engine defect
-  so that the rest of a scenario can be checked. Each names its roadmap item,
-  and goes when that item is repaired.
 - An answer in a scenario's `choices` that the engine never asks for makes
   the scenario `partial`. That can be an engine fault: Arcana does not ask in
   what order triggers go on the stack.

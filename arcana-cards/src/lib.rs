@@ -960,7 +960,7 @@ mod tests {
                     if attackers.is_empty() { 1 } else { 10 },
                 DeclareBlockers { blockers } =>
                     if blockers.is_empty() { 1 } else { 8 },
-                OrderBlockers { .. } | AssignCombatDamage { .. } => 4,
+                AssignCombatDamage { .. } => 4,
                 MakeChoice(_) | SubmitResolutionChoice { .. } => 4,
                 MulliganKeep => 4,
                 MulliganAgain => 2,

@@ -408,9 +408,8 @@
   #combat .ctrls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
   #combat .csec { border-top: 1px solid var(--border); padding: 6px 0; }
   #combat .csec-h { font-size: 13px; font-weight: 500; margin-bottom: 5px; }
-  #combat .ord-row, #combat .dmg-row { display: flex; gap: 8px; align-items: center; margin: 4px 0; font-size: 13px; }
-  #combat .ord-num { width: 20px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
-  #combat .ord-nm, #combat .dmg-nm { flex: 1; }
+  #combat .dmg-row { display: flex; gap: 8px; align-items: center; margin: 4px 0; font-size: 13px; }
+  #combat .dmg-nm { flex: 1; }
   #combat .dmg-amt { min-width: 22px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
   #combat .stepper { padding: 1px 9px; font-size: 14px; line-height: 1.4; }
   #combat .dmg-status { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
@@ -503,7 +502,6 @@ const G = {
   atk: new Map(),      // attackerId -> defending entity object
   blk: new Map(),      // blockerId  -> attackerId
   pendingBlocker: null,
-  order: new Map(),    // attackerId -> [blockerId,...] in chosen damage order
   damage: new Map(),   // attackerId -> Map(blockerId -> amount)
   bottomSel: new Set(),// mulligan: hand card ids selected to put on the bottom
   busy: false,
@@ -1081,10 +1079,9 @@ function combatMaps() {
     for (const o of cb.blockers) base.blkOpts.set(o.id, o.can_block);
     base.incoming = new Set(cb.incoming);
   } else {
-    const groups = cb.kind === "orderblockers" ? cb.orderings : cb.damage;
-    for (const g of groups) {
+    for (const g of cb.damage) {
       base.hiAtk.add(g.attacker);
-      for (const b of (g.blockers || g.targets)) base.hiBlk.add(b);
+      for (const b of g.targets) base.hiBlk.add(b);
     }
   }
   return base;
@@ -1103,7 +1100,6 @@ function combatTokenOf(cb) {
   let ids;
   if (cb.kind === "attackers") ids = cb.attackers.map((o) => o.id);
   else if (cb.kind === "blockers") ids = cb.blockers.map((o) => o.id);
-  else if (cb.kind === "orderblockers") ids = cb.orderings.map((o) => o.attacker);
   else ids = cb.damage.map((o) => o.attacker);
   return cb.kind + ":" + ids.slice().sort((a, b) => a - b).join(",");
 }
@@ -1485,7 +1481,7 @@ function combatDecor(c, isYou, cm) {
       });
     }
   }
-  if (cm.mode === "orderblockers" || cm.mode === "assigndamage") {
+  if (cm.mode === "assigndamage") {
     if (cm.hiAtk.has(c.id)) return Object.assign(base, { classes: ["atk"], badge: "attacking" });
     if (cm.hiBlk.has(c.id)) return Object.assign(base, { classes: ["blk"], badge: "blocking" });
   }
@@ -1822,20 +1818,14 @@ function cardLabel(id) {
   const pt = (c.power !== null && c.power !== undefined) ? " " + c.power + "/" + c.toughness : "";
   return c.name + pt;
 }
-function cardToughness(id) {
-  const c = G.cardById.get(id);
-  return (c && c.toughness !== null && c.toughness !== undefined) ? c.toughness : 1;
-}
-
 const COMBAT_HINTS = {
   attackers: "Click your creatures on the board to attack; if a planeswalker/battle is in play, click again to cycle which one they attack. Then confirm.",
   blockers: "Click a creature on the board to block with, then click the attacker it should block. Click again to clear.",
-  orderblockers: "Each attacker is blocked by several creatures — set the order damage is assigned in (first takes lethal first).",
-  assigndamage: "Distribute each attacker's combat damage. 'Auto' assigns lethal-first; for tramplers the unassigned remainder hits the opponent.",
+  assigndamage: "Distribute each attacker's combat damage among its blockers as you like. 'Auto' kills as many as it can; a trampler's unassigned damage hits what it attacks, once every blocker has lethal damage.",
 };
 const COMBAT_TITLES = {
   attackers: "Declare attackers", blockers: "Declare blockers",
-  orderblockers: "Order blockers", assigndamage: "Assign combat damage",
+  assigndamage: "Assign combat damage",
 };
 
 function renderCombatPanel() {
@@ -1854,7 +1844,6 @@ function renderCombatPanel() {
 
   if (cb.kind === "attackers") buildDeclarePanel(panel, "attacker");
   else if (cb.kind === "blockers") buildDeclarePanel(panel, "block");
-  else if (cb.kind === "orderblockers") buildOrderPanel(panel, cb);
   else if (cb.kind === "assigndamage") buildDamagePanel(panel, cb);
 }
 
@@ -1898,64 +1887,9 @@ function buildDeclarePanel(panel, word) {
   panel.appendChild(ctrls);
 }
 
-function buildOrderPanel(panel, cb) {
-  for (const g of cb.orderings) {
-    if (!G.order.has(g.attacker)) G.order.set(g.attacker, g.blockers.slice());
-  }
-  for (const g of cb.orderings) {
-    const ord = G.order.get(g.attacker);
-    const sec = document.createElement("div"); sec.className = "csec";
-    const h = document.createElement("div"); h.className = "csec-h";
-    h.textContent = cardLabel(g.attacker) + " blocked by " + ord.length + ":";
-    sec.appendChild(h);
-    ord.forEach((bid, i) => {
-      const row = document.createElement("div"); row.className = "ord-row";
-      const num = document.createElement("span"); num.className = "ord-num"; num.textContent = (i + 1) + ".";
-      const nm = document.createElement("span"); nm.className = "ord-nm"; nm.textContent = cardLabel(bid);
-      const up = document.createElement("button"); up.className = "stepper"; up.textContent = "▲"; up.disabled = i === 0;
-      up.onclick = () => moveOrder(g.attacker, i, -1);
-      const dn = document.createElement("button"); dn.className = "stepper"; dn.textContent = "▼"; dn.disabled = i === ord.length - 1;
-      dn.onclick = () => moveOrder(g.attacker, i, 1);
-      row.append(num, nm, up, dn);
-      sec.appendChild(row);
-    });
-    panel.appendChild(sec);
-  }
-  const ctrls = document.createElement("div"); ctrls.className = "ctrls";
-  const go = document.createElement("button"); go.className = "primary"; go.textContent = "Confirm order";
-  go.onclick = confirmOrder;
-  ctrls.appendChild(go);
-  panel.appendChild(ctrls);
-}
-
-function moveOrder(atk, i, d) {
-  const ord = G.order.get(atk);
-  const j = i + d;
-  if (j < 0 || j >= ord.length) return;
-  [ord[i], ord[j]] = [ord[j], ord[i]];
-  renderAll();
-}
-
-async function confirmOrder() {
-  const orderings = [];
-  for (const [atk, ord] of G.order) orderings.push([atk, ord]);
-  logLine("you", "Order blockers");
-  await postCombat({ kind: "order", orderings });
-}
-
-// lethal-first auto-assignment
-function autoLethal(g) {
-  const m = new Map();
-  let rem = g.power;
-  for (const tid of g.targets) {
-    const give = Math.min(rem, Math.max(1, cardToughness(tid)));
-    m.set(tid, give); rem -= give;
-  }
-  if (!g.trample && rem > 0 && g.targets.length) {
-    const last = g.targets[g.targets.length - 1];
-    m.set(last, (m.get(last) || 0) + rem);
-  }
-  return m;
+// the engine's suggestion: the division that kills the most blockers
+function autoDamage(g) {
+  return new Map(g.targets.map((tid, i) => [tid, g.auto[i]]));
 }
 
 function setDmg(atk, tid, val, power) {
@@ -1966,36 +1900,32 @@ function setDmg(atk, tid, val, power) {
 
 function buildDamagePanel(panel, cb) {
   for (const g of cb.damage) {
-    if (!G.damage.has(g.attacker)) G.damage.set(g.attacker, autoLethal(g));
+    if (!G.damage.has(g.attacker)) G.damage.set(g.attacker, autoDamage(g));
   }
   let allValid = true;
   for (const g of cb.damage) {
     const m = G.damage.get(g.attacker);
-    const order = g.targets;
-    const amtOf = (i) => (m.get(order[i]) || 0);
-    const lethalOf = (i) => Math.max(1, cardToughness(order[i]));
-    const sum = order.reduce((s, t) => s + (m.get(t) || 0), 0);
-    const earlierAllLethal = (i) => order.slice(0, i).every((t, j) => (m.get(t) || 0) >= lethalOf(j));
-    const laterAnyNonzero = (i) => order.slice(i + 1).some((t) => (m.get(t) || 0) > 0);
+    const amtOf = (i) => (m.get(g.targets[i]) || 0);
+    const sum = g.targets.reduce((s, t) => s + (m.get(t) || 0), 0);
 
     const sec = document.createElement("div"); sec.className = "csec";
     const h = document.createElement("div"); h.className = "csec-h";
     h.textContent = cardLabel(g.attacker) + " — assign " + g.power + " damage:";
     sec.appendChild(h);
-    order.forEach((tid, i) => {
+    g.targets.forEach((tid, i) => {
       const row = document.createElement("div"); row.className = "dmg-row";
       const nm = document.createElement("span"); nm.className = "dmg-nm"; nm.textContent = cardLabel(tid);
       const minus = document.createElement("button"); minus.className = "stepper"; minus.textContent = "−";
-      minus.disabled = !(amtOf(i) > 0 && (!laterAnyNonzero(i) || amtOf(i) - 1 >= lethalOf(i)));
+      minus.disabled = amtOf(i) <= 0;
       minus.onclick = () => setDmg(g.attacker, tid, amtOf(i) - 1, g.power);
       const amt = document.createElement("span"); amt.className = "dmg-amt"; amt.textContent = amtOf(i);
       const plus = document.createElement("button"); plus.className = "stepper"; plus.textContent = "+";
-      plus.disabled = !(sum < g.power && earlierAllLethal(i));
+      plus.disabled = sum >= g.power;
       plus.onclick = () => setDmg(g.attacker, tid, amtOf(i) + 1, g.power);
       row.append(nm, minus, amt, plus);
       sec.appendChild(row);
     });
-    const allLethal = order.every((t, i) => (m.get(t) || 0) >= lethalOf(i));
+    const allLethal = g.lethal.every((n, i) => amtOf(i) >= n);
     const validG = sum === g.power || (g.trample && sum < g.power && allLethal);
     allValid = allValid && validG;
 
@@ -2012,8 +1942,8 @@ function buildDamagePanel(panel, cb) {
     panel.appendChild(sec);
   }
   const ctrls = document.createElement("div"); ctrls.className = "ctrls";
-  const auto = document.createElement("button"); auto.textContent = "Auto (lethal-first)";
-  auto.onclick = () => { for (const g of cb.damage) G.damage.set(g.attacker, autoLethal(g)); renderAll(); };
+  const auto = document.createElement("button"); auto.textContent = "Auto";
+  auto.onclick = () => { for (const g of cb.damage) G.damage.set(g.attacker, autoDamage(g)); renderAll(); };
   const go = document.createElement("button"); go.className = "primary"; go.textContent = "Confirm damage";
   go.disabled = !allValid;
   go.onclick = confirmDamage;
@@ -2234,7 +2164,7 @@ function adopt(resp, isAdvance) {
   if (newToken !== G.combatToken) {
     G.combatToken = newToken;
     G.atk.clear(); G.blk.clear(); G.pendingBlocker = null;
-    G.order.clear(); G.damage.clear();
+    G.damage.clear();
   }
   if (resp.bottom == null) G.bottomSel.clear();
   if (isAdvance && resp.recent && resp.recent.length) {

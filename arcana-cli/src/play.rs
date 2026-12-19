@@ -9,7 +9,7 @@ use anyhow::{Context, Result};
 use arcana_core::actions::Action;
 use arcana_core::combat::{
     attacker_options, blocker_options, damage_targets, match_attack, match_block, match_damage,
-    match_ordering, ordering_targets, AttackerDeclaration, BlockerDeclaration, DamageAssignment,
+    AttackerDeclaration, BlockerDeclaration, DamageAssignment,
     DefendingEntity,
 };
 use arcana_core::registry::CardRegistry;
@@ -106,8 +106,6 @@ fn prompt_action(
         choose_attackers(state, reg, legal)
     } else if legal.iter().any(|a| matches!(a, Action::DeclareBlockers { .. })) {
         choose_blockers(state, reg, legal)
-    } else if legal.iter().any(|a| matches!(a, Action::OrderBlockers { .. })) {
-        choose_ordering(state, reg, legal)
     } else if legal.iter().any(|a| matches!(a, Action::AssignCombatDamage { .. })) {
         choose_damage(state, reg, legal)
     } else {
@@ -222,49 +220,10 @@ fn choose_blockers(
     }
 }
 
-/// CR 509.2 — order each multi-blocked attacker's blockers (the damage-
-/// assignment order). The human enters all blocker numbers in order; matched to
-/// a legal ordering. Re-prompts on an incomplete / illegal order.
-fn choose_ordering(
-    state: &GameState, reg: &CardRegistry, legal: &[Action],
-) -> Result<Option<Action>> {
-    let targets = ordering_targets(legal);
-    if targets.is_empty() {
-        return Ok(legal.first().cloned());
-    }
-    loop {
-        let mut chosen: Vec<(ObjectIdAlias, Vec<ObjectIdAlias>)> = Vec::new();
-        let mut restart = false;
-        for (atk, blockers) in &targets {
-            println!("Order the blockers of {} — damage is dealt in this order:",
-                render_object_brief(state, reg, *atk));
-            for (j, b) in blockers.iter().enumerate() {
-                println!("  [{j}] {}", render_object_brief(state, reg, *b));
-            }
-            println!("  enter ALL blocker numbers in order (e.g. {}):", order_hint(blockers.len()));
-            let Some(line) = read_line()? else { return Ok(None) };
-            match parse_indices(&line, blockers.len()) {
-                Some(idxs) if idxs.len() == blockers.len() =>
-                    chosen.push((*atk, idxs.iter().map(|&j| blockers[j]).collect())),
-                _ => {
-                    println!("  enter all {} distinct numbers in order", blockers.len());
-                    restart = true;
-                    break;
-                }
-            }
-        }
-        if restart { continue; }
-        match match_ordering(legal, &chosen) {
-            Some(a) => return Ok(Some(a)),
-            None => println!("  that ordering isn't legal here — try again"),
-        }
-    }
-}
-
-/// CR 510.1c — distribute each attacker's combat damage among its blockers in
-/// the established order. The human enters amounts per blocker (earlier blockers
-/// need lethal first; trample overflows to the defender); matched to a legal
-/// distribution. `auto` picks the engine's first legal assignment.
+/// CR 510.1c — distribute each attacker's combat damage among its blockers as
+/// the human chooses, one amount per blocker (a trampling attacker may assign
+/// less once each has lethal damage, and the rest goes past); matched to a legal
+/// distribution. `auto` picks the engine's first, which kills the most blockers.
 fn choose_damage(
     state: &GameState, reg: &CardRegistry, legal: &[Action],
 ) -> Result<Option<Action>> {
@@ -277,12 +236,12 @@ fn choose_damage(
         let mut restart = false;
         let mut auto = false;
         for (atk, blockers) in &targets {
-            println!("Assign {}'s damage, in order (lethal to earlier blockers first; \
-                      'auto' for a default):", render_object_brief(state, reg, *atk));
+            println!("Assign {}'s damage among its blockers ('auto' to kill \
+                      the most):", render_object_brief(state, reg, *atk));
             for (j, b) in blockers.iter().enumerate() {
                 println!("  [{j}] {}", render_object_brief(state, reg, *b));
             }
-            println!("  enter damage to each in order (e.g. {}):", order_hint(blockers.len()));
+            println!("  enter damage to each, in this order (e.g. {}):", order_hint(blockers.len()));
             let Some(line) = read_line()? else { return Ok(None) };
             let t = line.trim();
             if t == "auto" { auto = true; break; }
@@ -299,8 +258,8 @@ fn choose_damage(
         if restart { continue; }
         match match_damage(legal, &dists) {
             Some(a) => return Ok(Some(a)),
-            None => println!("  not a legal assignment (lethal-first; total = power; \
-                              trample overflows) — try again, or 'auto'"),
+            None => println!("  not a legal assignment (total = power, or less with trample \
+                              and lethal to each) — try again, or 'auto'"),
         }
     }
 }

@@ -195,6 +195,7 @@ fn mana_floated_in_the_upkeep_is_gone_at_the_draw_step() {
     let r = registry();
     for (floater, active) in arrangements() {
         let mut s = table(&r, active, floater, Phase::Beginning, Step::Upkeep);
+        s.turn.turn_number = 2; // the first turn has no draw step
         let mountain = enter(&mut s, &r, floater, "Mountain");
         let s = tap(s, &r, mountain);
         assert_eq!(s.player(floater).mana_pool.total(), 1);
@@ -361,14 +362,13 @@ fn mana_floated_at_end_of_combat_does_not_reach_an_extra_combat() {
         let one = [
             (Phase::Combat, Step::BeginCombat),
             (Phase::Combat, Step::DeclareAttackers),
-            (Phase::Combat, Step::DeclareBlockers),
-            (Phase::Combat, Step::CombatDamageRegular),
             (Phase::Combat, Step::EndCombat),
         ];
         let mut expected = one.to_vec();
         expected.extend(one);
         expected.push((Phase::PostCombatMain, Step::Main));
-        // No attack is declared in either combat; the steps are the same.
+        // No attack is declared in either combat, so neither has a declare
+        // blockers or a combat damage step (CR 508.8).
         let mut s = table(&r, active, active, Phase::PreCombatMain, Step::Main);
         s.turn.queue_extra_combat();
         let mut seen = Vec::new();
@@ -384,9 +384,9 @@ fn mana_floated_at_end_of_combat_does_not_reach_an_extra_combat() {
     }
 }
 
-/// A trampler's damage is assigned by its controller, and the step ends
-/// only once it is: mana floated in the damage step is still there while
-/// the assignment is asked for, and gone when it has been dealt.
+/// A trampler's damage is assigned by its controller as the damage step
+/// begins. Mana from the blockers step is gone by then; mana floated once
+/// the damage is dealt lasts until that step ends.
 #[test]
 fn a_damage_assignment_ends_its_step_and_empties_the_pools() {
     let r = registry();
@@ -409,16 +409,18 @@ fn a_damage_assignment_ends_its_step_and_empties_the_pools() {
         assert_eq!(s.turn.step, Step::DeclareBlockers);
         let s = act(s, &r, |a| matches!(a, Action::DeclareBlockers { blockers }
             if blockers.len() == 1 && blockers[0].blocker == blocker));
-        let mut s = next_step(s, &r);
-        assert_eq!(s.turn.step, Step::CombatDamageRegular);
+        let mut s = s;
         float_both(&mut s);
         let assign = |a: &Action| matches!(a, Action::AssignCombatDamage { .. });
         let s = until(s, &r, |s| offered(s, &r, assign));
         assert_eq!(s.turn.step, Step::CombatDamageRegular, "the assignment is asked within the step");
-        assert_eq!(pools(&s), [1, 1], "active {active}: the step has not ended");
-        let s = act(s, &r, assign);
+        assert_eq!(pools(&s), [0, 0], "active {active}: the blockers step has ended");
+        let mut s = act(s, &r, assign);
+        assert_eq!(s.turn.step, Step::CombatDamageRegular, "dealing the damage does not end it");
+        float_both(&mut s);
+        let s = next_step(s, &r);
         assert_eq!(s.turn.step, Step::EndCombat);
-        assert_eq!(pools(&s), [0, 0], "active {active}: dealing the damage ended the step");
+        assert_eq!(pools(&s), [0, 0], "active {active}");
     }
 }
 
@@ -431,12 +433,17 @@ fn every_transition_of_a_turn_empties_the_pools() {
     let r = registry();
     for active in [0, 1] {
         let mut s = table(&r, active, active, Phase::Beginning, Step::Untap);
+        s.turn.turn_number = 2; // the first turn has no draw step
         let turn = s.turn.turn_number;
         let mut left = Vec::new();
         for _ in 0..14 {
             if s.turn.turn_number != turn && s.turn.step == Step::Upkeep { break; }
             float_both(&mut s);
             let from = (s.turn.phase, s.turn.step);
+            if s.turn.step == Step::DeclareAttackers {
+                // Without an attack the next two steps are skipped.
+                s.combat.as_mut().unwrap().any_attacked = true;
+            }
             advance_phase(&mut s, &r);
             assert_ne!((s.turn.phase, s.turn.step), from);
             assert_eq!(pools(&s), [0, 0], "active {active}: leaving {from:?}");
@@ -511,6 +518,7 @@ fn kept_mana_survives_step_ends_and_empties_at_cleanup() {
     let r = registry();
     for (keeper, active) in arrangements() {
         let mut s = table(&r, active, keeper, Phase::Beginning, Step::Upkeep);
+        s.turn.turn_number = 2; // the first turn has no draw step
         let battery = enter(&mut s, &r, keeper, BATTERY);
         let mountain = enter(&mut s, &r, keeper, "Mountain");
         let bolt = add(&mut s, &r, keeper, BOLT, Zone::Hand(keeper));
@@ -546,8 +554,6 @@ fn kept_mana_survives_step_ends_and_empties_at_cleanup() {
             (Phase::PreCombatMain, Step::Main),
             (Phase::Combat, Step::BeginCombat),
             (Phase::Combat, Step::DeclareAttackers),
-            (Phase::Combat, Step::DeclareBlockers),
-            (Phase::Combat, Step::CombatDamageRegular),
             (Phase::Combat, Step::EndCombat),
             (Phase::PostCombatMain, Step::Main),
             (Phase::Ending, Step::End),

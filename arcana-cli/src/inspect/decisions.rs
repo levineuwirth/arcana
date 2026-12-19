@@ -100,12 +100,8 @@ pub fn describe(plan: &[Action], state: &GameState, reg: &CardRegistry) -> Strin
     let Some(last) = plan.last() else { return String::new() };
     let mut s = match last {
         // The engine's own labels fall back to debug text for these.
-        Action::OrderBlockers { orderings } => orderings.iter().map(|(a, bs)| {
-            let bs: Vec<String> = bs.iter().map(|b| brief(state, reg, *b)).collect();
-            format!("{} damages {}", brief(state, reg, *a), bs.join(", then "))
-        }).collect::<Vec<_>>().join("; "),
         Action::AssignCombatDamage { distributions } => distributions.iter().map(|d| {
-            let to: Vec<String> = d.distribution.iter().map(|(t, n)| format!("{n} to {}", brief(state, reg, *t))).collect();
+            let to: Vec<String> = d.distribution.iter().filter(|(_, n)| *n > 0).map(|(t, n)| format!("{n} to {}", brief(state, reg, *t))).collect();
             format!("{} deals {}", brief(state, reg, d.attacker), if to.is_empty() { "all to the player".into() } else { to.join(", ") })
         }).collect::<Vec<_>>().join("; "),
         _ => render_action(last, state, reg),
