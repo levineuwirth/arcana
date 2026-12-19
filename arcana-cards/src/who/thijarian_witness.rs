@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             id: 1,
             // "another creature dies" — any creature moving battlefield→graveyard.
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::creature(),
+                filter: ObjectFilter::creature().excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },

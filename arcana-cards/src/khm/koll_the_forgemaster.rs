@@ -58,7 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 // GAP: intervening-if "if it was enchanted or equipped" left
                 // None (no enchanted/equipped condition); trigger over-fires.
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: nontoken_creature,
+                    filter: nontoken_creature.excluding_source(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },

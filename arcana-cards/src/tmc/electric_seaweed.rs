@@ -85,7 +85,7 @@ fn etb_grant_death_ping(
     let granted = TriggeredAbilityDef {
         id: GRANTED_TRIGGER_ID_BASE + 1,
         trigger_condition: TriggerCondition::ZoneChange {
-            filter: ObjectFilter::creature(),
+            filter: ObjectFilter::creature().excluding_source(),
             from: Some(Zone::Battlefield),
             to: Zone::Graveyard(0),
         },

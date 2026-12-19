@@ -31,11 +31,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(
             TriggeredAbilityDef {
                 id: 1,
-                // GAP: "another" — the sacrificed-permanent filter
-                // cannot exclude this source; over-fires if Furnace
-                // Celebration itself is sacrificed.
                 trigger_condition: TriggerCondition::Sacrificed {
-                    filter: ObjectFilter::permanent(),
+                    filter: ObjectFilter::permanent().excluding_source(),
                 },
                 intervening_if: None,
                 effect: celebrate,

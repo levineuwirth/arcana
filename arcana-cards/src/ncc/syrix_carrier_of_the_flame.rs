@@ -81,7 +81,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 2,
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: script::subtype_filter(reg, "Phoenix")
-                        .controlled_by(ControllerConstraint::You),
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },

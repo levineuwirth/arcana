@@ -28,7 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::default(),
+                    filter: ObjectFilter::default().excluding_source(),
                     // "from anywhere"
                     from: None,
                     to: Zone::Graveyard(0),

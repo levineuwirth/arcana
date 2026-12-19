@@ -121,7 +121,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 3,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::Any),
+                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::Any).excluding_source(),
                     from: None,
                     to: Zone::Graveyard(0),
                 },

@@ -43,7 +43,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_condition: TriggerCondition::ZoneChange {
                 filter: arcana_core::targets::ObjectFilter::creature()
                     .controlled_by(ControllerConstraint::You)
-                    .nontoken(),
+                    .nontoken()
+                    .excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },

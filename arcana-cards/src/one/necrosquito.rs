@@ -62,7 +62,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::permanent()
                         .controlled_by(ControllerConstraint::You)
-                        .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT)),
+                        .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT))
+                        .excluding_source(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },

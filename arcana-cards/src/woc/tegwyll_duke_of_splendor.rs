@@ -7,9 +7,7 @@
 //!   lose 1 life.
 //!
 //! The death trigger is modeled as a ZoneChange (battlefield →
-//! graveyard) of a Faerie you control; the "another" self-exclusion is
-//! a minor documented fidelity gap (ZoneChange filters cannot exclude
-//! the source).
+//! graveyard) of another Faerie you control.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -55,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: faerie_filter,
+                filter: faerie_filter.excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },

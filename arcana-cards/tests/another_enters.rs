@@ -1,7 +1,8 @@
 //! "Whenever another ... enters": the cards whose printed text leaves their
 //! own entry out, and which once answered it because an arrival's filter could
 //! not say so. The list was taken from the printed text. "This creature or
-//! another" and "Anje and/or one or more other Vampires" are not on it.
+//! another" and "Anje and/or one or more other Vampires" are not on it. City of
+//! Traitors says "when you play another land".
 
 use arcana_core::events::{GameEvent, MoveCause};
 use arcana_core::objects::{GameObject, ObjectId};
@@ -19,22 +20,22 @@ const ANOTHER: &[&str] = &[
     "Boss's Chauffeur", "Bramble Sovereign", "Bristlebane Battler", "Bronzebeak Moa",
     "Cadric, Soul Kindler", "Canoptek Spyder", "Captain America, Team Leader",
     "Captain of the Mists", "Champion of Lambholt", "Champion of the Parish",
-    "Champion of the Perished", "Cleric of Life's Bond", "Corpse Knight", "Court Street Denizen",
-    "Crossroads Watcher", "Dawnhart Disciple", "Daxos, Blessed by the Sun", "Dazzling Angel",
-    "Decorated Champion", "Deeproot Elite", "Devilish Valet", "Distinguished Conjurer",
-    "Earth King's Lieutenant", "East Wind Avatar", "Elas il-Kor, Sadistic Pilgrim",
-    "Eldrazi Mimic", "Elvish Vanguard", "Elvish Warmaster", "Emcee", "Emiel the Blessed",
-    "Emperor Apatzec Intli IV", "Enduring Courage", "Enduring Innocence", "Essence Warden",
-    "Evolving Adaptive", "Flame-Kin War Scout", "Flayer Drone", "Flying Octobot",
-    "Foundry Street Denizen", "Gala Greeters", "Galadriel, Light of Valinor",
-    "Garruk's Packleader", "General Kreat, the Boltbringer", "Gimli of the Glittering Caves",
-    "Glaring Fleshraker", "Glassdust Hulk", "Glaze Fiend", "Goldnight Commander",
-    "Good-Fortune Unicorn", "Griffin Protector", "Guide of Souls", "Haberthrasher",
-    "Halana, Kessig Ranger", "Hamletback Goliath", "Healer of the Pride", "Herd Gnarr",
-    "Hinterland Sanctifier", "Honored Dreyleader", "Iceberg Cancrix", "Impassioned Orator",
-    "Inalla, Archmage Ritualist", "Inspiring Commander", "Invasion of Theros",
-    "Isamaru and Yoshimaru", "Isu the Abominable", "Ivy Lane Denizen", "Jackknight",
-    "Juniper Order Ranger", "Kavu Monarch", "Kinsbaile Aspirant", "Knightfisher",
+    "Champion of the Perished", "City of Traitors", "Cleric of Life's Bond", "Corpse Knight",
+    "Court Street Denizen", "Crossroads Watcher", "Dawnhart Disciple",
+    "Daxos, Blessed by the Sun", "Dazzling Angel", "Decorated Champion", "Deeproot Elite",
+    "Devilish Valet", "Distinguished Conjurer", "Earth King's Lieutenant", "East Wind Avatar",
+    "Elas il-Kor, Sadistic Pilgrim", "Eldrazi Mimic", "Elvish Vanguard", "Elvish Warmaster",
+    "Emcee", "Emiel the Blessed", "Emperor Apatzec Intli IV", "Enduring Courage",
+    "Enduring Innocence", "Essence Warden", "Evolving Adaptive", "Flame-Kin War Scout",
+    "Flayer Drone", "Flying Octobot", "Foundry Street Denizen", "Gala Greeters",
+    "Galadriel, Light of Valinor", "Garruk's Packleader", "General Kreat, the Boltbringer",
+    "Gimli of the Glittering Caves", "Glaring Fleshraker", "Glassdust Hulk", "Glaze Fiend",
+    "Goldnight Commander", "Good-Fortune Unicorn", "Griffin Protector", "Guide of Souls",
+    "Haberthrasher", "Halana, Kessig Ranger", "Hamletback Goliath", "Healer of the Pride",
+    "Herd Gnarr", "Hinterland Sanctifier", "Honored Dreyleader", "Iceberg Cancrix",
+    "Impassioned Orator", "Inalla, Archmage Ritualist", "Inspiring Commander",
+    "Invasion of Theros", "Isamaru and Yoshimaru", "Isu the Abominable", "Ivy Lane Denizen",
+    "Jackknight", "Juniper Order Ranger", "Kavu Monarch", "Kinsbaile Aspirant", "Knightfisher",
     "Kodama of the East Tree", "Kruin Striker", "Kyler, Sigardian Emissary",
     "Lathliss, Dragon Queen", "Leaf-Leap Guide", "Legolas Greenleaf", "Lifecreed Duo",
     "Lita, Little Orphan Amphibian", "Llanowar Stalker", "Lonis, Cryptozoologist",

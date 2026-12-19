@@ -63,13 +63,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     controller: None,
                 }],
             })
-            // GAP DETAIL: "another" self-exclusion isn't expressible; filter is
-            // "nontoken Soldier you control" dying (over-fires on Siege Veteran
-            // itself if it is a Soldier that dies).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: soldier_filter,
+                    filter: soldier_filter.excluding_source(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },

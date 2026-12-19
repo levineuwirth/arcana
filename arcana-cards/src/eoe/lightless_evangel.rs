@@ -36,7 +36,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_condition: TriggerCondition::Sacrificed {
                 filter: ObjectFilter::permanent()
                     .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT))
-                    .controlled_by(ControllerConstraint::You),
+                    .controlled_by(ControllerConstraint::You)
+                    .excluding_source(),
             },
             intervening_if: None,
             effect: add_counter,

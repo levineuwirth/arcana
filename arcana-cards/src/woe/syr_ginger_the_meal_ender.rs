@@ -12,9 +12,6 @@
 //! GAP: the conditional static "has trample, hexproof, and haste as long as
 //! an opponent controls a planeswalker" is a condition-gated keyword grant
 //! with no demonstrated static primitive — omitted.
-//! GAP (partial): the "another" self-exclusion on the artifact-dies trigger
-//! filter is not expressible (no self-id predicate); the trigger fires for
-//! any artifact you control put into a graveyard from the battlefield.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -63,7 +60,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: artifact_dies,
+                    filter: artifact_dies.excluding_source(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },

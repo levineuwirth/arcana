@@ -43,7 +43,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 filter: ObjectFilter::creature()
                     .with_subtypes_any(vec![elf])
                     .controlled_by(ControllerConstraint::You)
-                    .nontoken(),
+                    .nontoken()
+                    .excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },

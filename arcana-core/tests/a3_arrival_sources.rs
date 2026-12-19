@@ -8,7 +8,7 @@
 use arcana_core::actions::Action;
 use arcana_core::effects::Effect;
 use arcana_core::engine::step;
-use arcana_core::events::MoveCause;
+use arcana_core::events::{GameEvent, MoveCause};
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::{Characteristics, GameObject, ObjectId};
@@ -25,6 +25,10 @@ use arcana_core::zones::Zone;
 const GREETER: &str = "Arrival Test Greeter";
 /// "Whenever a creature you control dies, you gain 1 life."
 const MOURNER: &str = "Arrival Test Mourner";
+/// "Whenever another creature you control dies, you gain 1 life."
+const KIN: &str = "Arrival Test Kin";
+/// "Whenever you sacrifice another creature, you gain 1 life."
+const PRIEST: &str = "Arrival Test Priest";
 /// "Whenever you cast a creature spell, you gain 1 life."
 const HERALD: &str = "Arrival Test Herald";
 const OX: &str = "Arrival Test Ox";
@@ -41,6 +45,9 @@ fn registry() -> CardRegistry {
         (GREETER, Some(TriggerCondition::ZoneChange { filter: mine(), from: None, to: Zone::Battlefield })),
         (MOURNER, Some(TriggerCondition::ZoneChange {
             filter: mine(), from: Some(Zone::Battlefield), to: Zone::Graveyard(0) })),
+        (KIN, Some(TriggerCondition::ZoneChange {
+            filter: mine().excluding_source(), from: Some(Zone::Battlefield), to: Zone::Graveyard(0) })),
+        (PRIEST, Some(TriggerCondition::Sacrificed { filter: mine().excluding_source() })),
         (HERALD, Some(TriggerCondition::SpellCast {
             filter: Some(ObjectFilter::creature()), caster: ControllerConstraint::You })),
     ] {
@@ -207,6 +214,30 @@ fn creatures_dying_together_are_each_seen_by_a_watcher_among_them() {
             let order = if mourner_first { [mourner, ox] } else { [ox, mourner] };
             for id in order { go(&mut s, id, Zone::Graveyard(p)); }
             assert_eq!(gained(s, &r, p), 2, "seat {p}, Mourner first {mourner_first}");
+        }
+    }
+}
+
+/// "Another" in a departure: the watcher looks back on what went with it and
+/// not on itself.
+#[test]
+fn a_watcher_of_others_deaths_and_sacrifices_leaves_out_its_own() {
+    let r = registry();
+    for p in [0, 1] {
+        for (watcher, sacrificed) in [(KIN, false), (PRIEST, true)] {
+            for (with, want) in [(vec![], 0), (vec![OX], 1), (vec![watcher], 2)] {
+                for watcher_first in [true, false] {
+                    let mut s = table(&r, p);
+                    let mut ids = vec![add(&mut s, &r, p, watcher, Zone::Battlefield)];
+                    ids.extend(with.iter().map(|n| add(&mut s, &r, p, n, Zone::Battlefield)));
+                    if !watcher_first { ids.reverse(); }
+                    for id in ids {
+                        go(&mut s, id, Zone::Graveyard(p));
+                        if sacrificed { s.emit(GameEvent::Sacrifice { player: p, object_id: id }); }
+                    }
+                    assert_eq!(gained(s, &r, p), want, "seat {p}: {watcher} with {with:?}, first {watcher_first}");
+                }
+            }
         }
     }
 }

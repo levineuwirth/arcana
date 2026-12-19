@@ -5,8 +5,7 @@
 //! * Deathtouch.
 //! * "Whenever another creature dies, each opponent loses 1 life." — a
 //!   creature-death ZoneChange trigger (battlefield → graveyard) that drains
-//!   each opponent for 1. ("another" excludes this creature itself; that
-//!   self-exclusion is a minor fidelity note not enforced here.)
+//!   each opponent for 1.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -46,7 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::creature(),
+                    filter: ObjectFilter::creature().excluding_source(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },

@@ -520,15 +520,15 @@ impl TriggerCondition {
             SelfBecomesBlockedBy { filter } => matches!(event,
                 GameEvent::CreatureBlocked { attacker, blockers }
                     if *attacker == source && blockers.iter().any(|b|
-                        match_filter_on(state, *b, filter, source_controller))),
+                        match_filter_from(state, *b, filter, source, source_controller))),
 
             SelfBlocksOrBecomesBlockedBy { filter } => match event {
                 GameEvent::CreatureBlocks { blocker, attacker } =>
                     *blocker == source
-                        && match_filter_on(state, *attacker, filter, source_controller),
+                        && match_filter_from(state, *attacker, filter, source, source_controller),
                 GameEvent::CreatureBlocked { attacker, blockers } =>
                     *attacker == source && blockers.iter().any(|b|
-                        match_filter_on(state, *b, filter, source_controller)),
+                        match_filter_from(state, *b, filter, source, source_controller)),
                 _ => false,
             },
 
@@ -538,7 +538,7 @@ impl TriggerCondition {
             BecomesTapped { filter } => {
                 let GameEvent::Tapped { object_id } = event
                     else { return false; };
-                match_filter_on(state, *object_id, filter, source_controller)
+                match_filter_from(state, *object_id, filter, source, source_controller)
             }
 
             SelfSpecializes => matches!(event,
@@ -562,9 +562,9 @@ impl TriggerCondition {
                 let GameEvent::AttacksDeclared { attackers } = event
                     else { return false; };
                 attackers.len() == 1
-                    && match_filter_on(
+                    && match_filter_from(
                         state, attackers[0].attacker, filter,
-                        source_controller)
+                        source, source_controller)
             }
 
             SelfIsDealtDamage { combat_only } => {
@@ -613,7 +613,7 @@ impl TriggerCondition {
                 if !caster.matches(*controller, source_controller) { return false; }
                 match filter {
                     None => true,
-                    Some(f) => match_filter_on(state, *object_id, f, source_controller),
+                    Some(f) => match_filter_from(state, *object_id, f, source, source_controller),
                 }
             }
 
@@ -629,7 +629,7 @@ impl TriggerCondition {
                 }
                 match filter {
                     None => true,
-                    Some(f) => match_filter_on(state, *object_id, f, source_controller),
+                    Some(f) => match_filter_from(state, *object_id, f, source, source_controller),
                 }
             }
 
@@ -637,7 +637,7 @@ impl TriggerCondition {
                 let GameEvent::DamageDealt { source: dmg_src, target, is_combat, .. } = event
                     else { return false; };
                 if *combat_only && !is_combat { return false; }
-                if !match_filter_on(state, *dmg_src, source_filter, source_controller) {
+                if !match_filter_from(state, *dmg_src, source_filter, source, source_controller) {
                     return false;
                 }
                 let choice = crate::targets::TargetChoice::Object(match target {
@@ -706,13 +706,13 @@ impl TriggerCondition {
             CreatureAttacks { filter } => {
                 let GameEvent::CreatureAttacks { attacker, .. } = event
                     else { return false; };
-                match_filter_on(state, *attacker, filter, source_controller)
+                match_filter_from(state, *attacker, filter, source, source_controller)
             }
 
             Sacrificed { filter } => {
                 let GameEvent::Sacrifice { object_id, .. } = event
                     else { return false; };
-                match_filter_on(state, *object_id, filter, source_controller)
+                match_filter_from(state, *object_id, filter, source, source_controller)
             }
 
             AttachedCreatureDoes { condition } => {
@@ -770,10 +770,10 @@ impl TriggerSelf {
         match self {
             TriggerSelf::Source => event_object == source,
             TriggerSelf::AnyMatching(f) =>
-                match_filter_on(state, event_object, f, source_controller),
+                match_filter_from(state, event_object, f, source, source_controller),
             TriggerSelf::AnotherMatching(f) =>
                 event_object != source
-                    && match_filter_on(state, event_object, f, source_controller),
+                    && match_filter_from(state, event_object, f, source, source_controller),
         }
     }
 }
@@ -786,25 +786,9 @@ pub enum TriggerFrequency {
     OncePerGame,
 }
 
-// Helper: apply an ObjectFilter to an id, handling missing objects as
-// a non-match. Consults LKI as a fallback so leaves-the-battlefield
-// triggers can filter on the pre-move characteristics of a permanent
-// that has already been re-id'd into its new zone (CR 603.10 / 400.7).
-fn match_filter_on(
-    state: &GameState,
-    id: ObjectId,
-    filter: &ObjectFilter,
-    source_controller: PlayerId,
-) -> bool {
-    state.object_or_lki(id)
-        .is_some_and(|o| filter.matches(o, state, source_controller))
-}
-
-/// [`match_filter_on`] for a condition that may say "another": the
-/// ability's source goes to the filter, which rejects the source itself
-/// when it was built with `excluding_source`. Only the zone-change
-/// condition passes its source so far; the other conditions still match
-/// without one.
+/// Does the object with `id`, or what is last known of it, pass `filter` for
+/// an ability of `source`? A filter that says "another"
+/// ([`ObjectFilter::excluding_source`]) rejects the source itself.
 fn match_filter_from(
     state: &GameState,
     id: ObjectId,

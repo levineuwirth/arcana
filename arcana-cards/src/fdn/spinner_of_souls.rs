@@ -4,9 +4,8 @@
 //! Put that card into your hand and the rest on the bottom of your
 //! library in a random order."
 //!
-//! The "another" self-exclusion and the optional "you may" are minor
-//! fidelity gaps (the filter matches any nontoken creature you control;
-//! the reveal resolves unconditionally).
+//! The optional "you may" is a minor fidelity gap (the reveal resolves
+//! unconditionally).
 
 use arcana_core::effects::{DigRest, Effect, KeywordAbility, RevealDest};
 use arcana_core::mana::ManaCost;
@@ -46,7 +45,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_condition: TriggerCondition::ZoneChange {
                 filter: ObjectFilter::creature()
                     .controlled_by(ControllerConstraint::You)
-                    .nontoken(),
+                    .nontoken()
+                    .excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },

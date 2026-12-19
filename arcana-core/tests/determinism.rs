@@ -181,10 +181,10 @@ const LKI_CHILDREN: usize = 4;
 const LKI_SEED: u64 = 0x4c4b_4900;
 
 /// Five creatures of one controller, each with a "whenever a creature
-/// you control dies" trigger and an effect that leaves a different
-/// trace in the event log, die to one Wrath of God. Each death event
-/// then fires all five from last-known information, so they reach
-/// the stack in `GameState::lki`'s iteration order, and the event
+/// you control dies" trigger (three of them say "another") and an
+/// effect that leaves a different trace in the event log, die to one
+/// Wrath of God. Each death event then fires all of them but a dying
+/// "another" from last-known information, so they reach the stack in `GameState::lki`'s iteration order, and the event
 /// log records the order they resolve in. A self-"dies" trigger
 /// would not do: each matches only its own event, so its order is
 /// the event order whatever the map's.
@@ -278,8 +278,10 @@ fn lki_trigger_order_replays_identically_across_processes() {
     assert_eq!(deaths, 5, "Wrath of God should kill all five watchers");
     let resolved = s.event_log.iter()
         .filter(|e| matches!(e, GameEvent::AbilityResolved { .. })).count();
-    assert_eq!(resolved, 25,
-        "each of the five deaths should trigger all five watchers from LKI");
+    // Vindictive Vampire, Pitiless Plunderer and Elas il-Kor say "another", so
+    // each sits out its own death.
+    assert_eq!(resolved, 5 * 5 - 3,
+        "each death should trigger every watcher from LKI but those that say another");
     // A resolution that finds no effect leaves no trace of its order.
     let draws = s.event_log.iter()
         .filter(|e| matches!(e, GameEvent::DrawCard { .. })).count();

@@ -5,8 +5,7 @@
 //!   Add X mana of any one color."
 //!
 //! The death trigger is modeled with a battlefield→graveyard ZoneChange on
-//! creatures; engine self-exclusion for "another" is not expressible via
-//! the filter (documented limitation), so it may also see its own death.
+//! other creatures.
 //!
 //! GAP (activated ability): "Remove X +1/+1 counters: Add X mana of any
 //! one color." — the ActivationCost remove-counter field takes a fixed
@@ -50,7 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::creature(),
+                filter: ObjectFilter::creature().excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },

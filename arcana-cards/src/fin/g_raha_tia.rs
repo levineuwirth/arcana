@@ -48,11 +48,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             id: 1,
             trigger_condition: TriggerCondition::ZoneChange {
                 // "creatures and/or artifacts you control" — match a creature OR
-                // artifact you control moving to the graveyard. ("other" exclusion
-                // of G'raha Tia itself is a minor fidelity gap.)
+                // artifact you control moving to the graveyard.
                 filter: ObjectFilter::new()
                     .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT))
-                    .controlled_by(ControllerConstraint::You),
+                    .controlled_by(ControllerConstraint::You)
+                    .excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },

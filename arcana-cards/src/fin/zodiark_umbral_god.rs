@@ -53,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 // "Whenever a player sacrifices another creature, put a
                 // +1/+1 counter on Zodiark."
                 trigger_condition: TriggerCondition::Sacrificed {
-                    filter: ObjectFilter::creature(),
+                    filter: ObjectFilter::creature().excluding_source(),
                 },
                 intervening_if: None,
                 effect: add_counter_on_sac,
