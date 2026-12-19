@@ -1,0 +1,74 @@
+# arcana-oracle
+
+Runs the rules scenarios of [PREME Oracle](https://github.com/PASDSALT/preme-oracle)
+(Pat McGee, MIT) against Arcana. Each is a board, a list of moves and the
+state the Comprehensive Rules expect, written apart from any engine. This
+crate is tests only; the scenarios stay in their own repository, at the
+commit `.github/workflows/ci.yml` pins.
+
+## Running it
+
+    git clone https://github.com/PASDSALT/preme-oracle ~/somewhere/preme-oracle
+    git -C ~/somewhere/preme-oracle checkout <the commit ci.yml pins>
+    PREME_ORACLE_DIR=~/somewhere/preme-oracle cargo test -p arcana-oracle -- --nocapture
+
+Without `PREME_ORACLE_DIR` the test says it was skipped and passes. CI sets
+`PREME_ORACLE_REQUIRED`, which makes that an error.
+
+| Variable | Effect |
+|---|---|
+| `PREME_ORACLE_DIR` | the checkout to read |
+| `PREME_ORACLE_REQUIRED=1` | fail if the checkout is not given |
+| `PREME_ORACLE_ONLY=text` | run and print only the scenarios whose `file#id` contains the text |
+| `PREME_ORACLE_TRACE=1` | print every action taken; use it with `ONLY` |
+| `PREME_ORACLE_UPDATE=1` | rewrite `expected.tsv` from this run |
+
+## What is checked
+
+A scenario is selected when every card in its setup is registered. Anything
+selected must pass or be listed in `expected.tsv`, with its outcome, a class
+and a reason:
+
+| Outcome | Meaning |
+|---|---|
+| `partial` | nothing failed, but some assertion or answer could not be checked |
+| `fail` | the engine did something else |
+| `prompt` | the engine asked a question the scenario does not answer |
+| `unsupported` | this crate cannot set up or do what the scenario says |
+| `panic`, `timeout` | the engine panicked, or ran for 60 seconds |
+
+| Class | Whose fault |
+|---|---|
+| `engine` | the rules engine; the reason names the roadmap item |
+| `card` | a card file; the reason names the item or the file's `GAP`, or says there is no item yet |
+| `adapter` | this crate |
+| `oracle` | the scenario, judged by the Comprehensive Rules |
+| `untriaged` | nobody has looked; the reason is what the run said |
+
+`adapter` is assigned by the crate only to `unsupported` scenarios and to
+assertions it cannot check. The other classes are a person's judgment.
+
+The test fails when something unlisted does not pass, when something listed
+passes, when an outcome is not the one listed, or when fewer scenarios are
+selected than before. The message prints the lines to add, remove or replace.
+
+- **A repair** makes listed scenarios pass: remove their lines in the same
+  commit.
+- **New cards** make more scenarios run, and some will not pass. Read each,
+  add its line with a class, and raise `selected`.
+- `PREME_ORACLE_UPDATE=1` does both. It keeps the class and reason of a line
+  whose outcome did not change. Read the diff before committing it.
+
+## What to know when reading a failure
+
+- Permanents are placed on the battlefield and do not enter it, so nothing
+  that triggers on entering happens. Static abilities that a card installs
+  through such a trigger are installed all the same.
+- The functions named `pass_...` in `src/game.rs` pass over an engine defect
+  so that the rest of a scenario can be checked. Each names its roadmap item,
+  and goes when that item is repaired.
+- An answer in a scenario's `choices` that the engine never asks for makes
+  the scenario `partial`. That can be an engine fault: Arcana does not ask in
+  what order triggers go on the stack.
+- The engine does not say what a pick is for, so a `sacrifice` answer fits
+  any pick that offers those cards.
