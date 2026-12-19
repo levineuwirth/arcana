@@ -1,9 +1,7 @@
 //! Claws of Gix — `{0}` artifact (Urza's Saga).
 //! "{1}, Sacrifice a permanent: You gain 1 life."
 //!
-//! Fidelity note: the engine's `sacrifice_other` cost always excludes this
-//! card itself; the printed cost permits sacrificing the Claws — a minor
-//! narrowing.
+//! The Claws can be the permanent they sacrifice.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;

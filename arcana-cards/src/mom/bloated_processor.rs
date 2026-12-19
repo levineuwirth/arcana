@@ -46,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice another Phyrexian: Put a +1/+1 counter on this creature.".into(),
                 cost: ActivationCost {
-                    sacrifice_other: Some(phyrexian_filter),
+                    sacrifice_other: Some(phyrexian_filter.excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

@@ -1,9 +1,8 @@
 //! Rath's Edge — Legendary Land.
 //! "{T}: Add {C}." and "{4}, {T}, Sacrifice a land: Rath's Edge deals 1
 //! damage to any target."
-//! Colorless mana ability plus a sac-a-land ping. GAP: the engine's
-//! `sacrifice_other` always excludes this card itself, but the oracle's
-//! "Sacrifice a land" legally includes Rath's Edge — minor fidelity gap.
+//! Colorless mana ability plus a sac-a-land ping. Rath's
+//! Edge can be the land it sacrifices.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;

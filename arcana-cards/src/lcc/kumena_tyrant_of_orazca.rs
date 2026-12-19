@@ -5,7 +5,8 @@
 //! you control."
 //!
 //! Three activated abilities, each paying by tapping N untapped Merfolk you
-//! control (tap_other / tap_other_count; the engine excludes Kumena itself).
+//! control (tap_other / tap_other_count). Only the first says "another"; Kumena can
+//! be one of the three or five.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
@@ -47,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Tap another untapped Merfolk you control: Kumena can't be blocked this turn.".into(),
                 cost: ActivationCost {
-                    tap_other: Some(merfolk_filter.clone()),
+                    tap_other: Some(merfolk_filter.clone().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

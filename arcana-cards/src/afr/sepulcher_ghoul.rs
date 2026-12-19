@@ -37,6 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Sacrifice another creature: This creature gets +2/+2 until end of turn. Activate only once each turn.".into(),
                 cost: ActivationCost {
                     sacrifice_other: Some(arcana_core::targets::ObjectFilter {
+                        exclude_source: true,
                         types: Some(TypeLine::CREATURE.into()),
                         ..Default::default()
                     }),

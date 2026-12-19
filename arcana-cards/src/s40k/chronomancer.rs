@@ -50,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 mana_cost: ManaCost::parse("{1}").expect("valid cost"),
                 tap: true,
                 sacrifice_other: Some(
-                    ObjectFilter::new().with_types(TypeLine::ARTIFACT.into()),
+                    ObjectFilter::new().with_types(TypeLine::ARTIFACT.into()).excluding_source()
                 ),
                 ..ActivationCost::default()
             },

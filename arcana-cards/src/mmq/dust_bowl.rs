@@ -1,9 +1,7 @@
 //! Dust Bowl — nonbasic land (Mercadian Masques, 1999).
 //! "{T}: Add {C}." and "{3}, {T}, Sacrifice a land: Destroy target
 //! nonbasic land."
-//! Fidelity note: the engine's `sacrifice_other` cost always excludes
-//! this card itself, while the oracle "Sacrifice a land" allows
-//! sacrificing Dust Bowl — a documented small over-restriction.
+//! Dust Bowl can be the land it sacrifices.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};

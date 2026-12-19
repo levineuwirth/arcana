@@ -43,6 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             text: "Sacrifice three other creatures: You may put a creature card from your hand onto the battlefield. Activate only as a sorcery and only once each turn.".into(),
             cost: ActivationCost {
                 sacrifice_other: Some(ObjectFilter {
+                    exclude_source: true,
                     types: Some(TypeLine::CREATURE.into()),
                     ..ObjectFilter::default()
                 }),

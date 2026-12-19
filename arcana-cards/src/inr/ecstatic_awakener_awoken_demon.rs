@@ -71,7 +71,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{2}{B}, Sacrifice another creature: Draw a card, then transform this creature. Activate only once each turn.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}{B}").expect("valid cost"),
-                    sacrifice_other: Some(ObjectFilter::creature()),
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     once_per_turn: true,
                     ..ActivationCost::default()
                 },

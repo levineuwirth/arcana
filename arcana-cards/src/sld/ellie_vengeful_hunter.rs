@@ -44,6 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     life: 2,
                     sacrifice_other: Some(ObjectFilter {
+                        exclude_source: true,
                         types: Some(TypeLine::CREATURE.into()),
                         ..ObjectFilter::default()
                     }),

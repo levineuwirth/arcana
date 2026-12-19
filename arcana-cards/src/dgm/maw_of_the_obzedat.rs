@@ -1,8 +1,7 @@
 //! Maw of the Obzedat — `{3}{W}{B}` 3/3 white/black Thrull.
 //! "Sacrifice a creature: Creatures you control get +1/+1 until end of turn."
 //!
-//! "Sacrifice a creature" cost modeled via `sacrifice_other` (creature filter;
-//! the enumerator excludes the source, the standard approximation).
+//! "Sacrifice a creature" cost modeled via `sacrifice_other` (creature filter).
 //! The pump-all effect is expressible.
 
 use arcana_core::effects::Effect;

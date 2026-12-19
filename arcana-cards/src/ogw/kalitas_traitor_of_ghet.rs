@@ -43,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     // "Sacrifice another Vampire or Zombie" — a subtype-OR filter over
-    // creatures you control (the engine excludes Kalitas itself).
+    // creatures you control other than Kalitas.
     let sac_filter = ObjectFilter::creature().with_subtypes_any(vec![vampire, zombie]);
 
     reg.register(
@@ -52,7 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 .into(),
             cost: ActivationCost {
                 mana_cost: ManaCost::parse("{2}{B}").expect("valid cost"),
-                sacrifice_other: Some(sac_filter),
+                sacrifice_other: Some(sac_filter.excluding_source()),
                 ..ActivationCost::default()
             },
             target_requirements: Vec::new(),

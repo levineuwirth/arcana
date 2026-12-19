@@ -67,7 +67,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{1}, Sacrifice another Thopter: Put a +1/+1 counter on this creature. Activate only as a sorcery.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").expect("valid cost"),
-                    sacrifice_other: Some(thopter_sac_filter),
+                    sacrifice_other: Some(thopter_sac_filter.excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

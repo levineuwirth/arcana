@@ -46,7 +46,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 tap: true,
                 sacrifice_other: Some(
                     ObjectFilter::new()
-                        .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT)),
+                        .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT))
+                        .excluding_source()
                 ),
                 ..ActivationCost::default()
             },

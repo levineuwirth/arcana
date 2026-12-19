@@ -57,6 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     // GAP: "or Vehicle" subtype branch not expressible in one filter;
                     // GAP: the "Max speed" precondition (speed == 4) is not modeled.
                     sacrifice_other: Some(ObjectFilter {
+                        exclude_source: true,
                         types: Some(TypeLine::CREATURE.into()),
                         ..ObjectFilter::default()
                     }),

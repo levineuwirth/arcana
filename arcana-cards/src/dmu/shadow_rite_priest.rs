@@ -22,7 +22,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human);
     subtypes.0.insert(cleric);
 
-    // sacrifice-cost filter: another Cleric (the source is auto-excluded).
+    // sacrifice-cost filter: another Cleric.
     let sac_cleric = script_subtype(reg, "Cleric");
 
     let chars = Characteristics {
@@ -45,7 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             cost: ActivationCost {
                 mana_cost: ManaCost::parse("{3}{B}{B}").expect("valid cost"),
                 tap: true,
-                sacrifice_other: Some(sac_cleric),
+                sacrifice_other: Some(sac_cleric.excluding_source()),
                 ..ActivationCost::default()
             },
             target_requirements: Vec::new(),

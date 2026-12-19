@@ -53,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     sacrifice_other: Some(ObjectFilter::new().with_types_any(TypeLine(
                         TypeLine::CREATURE | TypeLine::ARTIFACT,
-                    ))),
+                    )).excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

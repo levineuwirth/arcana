@@ -51,6 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}").expect("valid cost"),
                     sacrifice_other: Some(ObjectFilter {
+                        exclude_source: true,
                         types: Some(TypeLine::CREATURE.into()),
                         ..ObjectFilter::default()
                     }),
@@ -69,6 +70,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{1}{W}{B}").expect("valid cost"),
                     sacrifice_other: Some(ObjectFilter {
+                        exclude_source: true,
                         types: Some(TypeLine::CREATURE.into()),
                         ..ObjectFilter::default()
                     }),

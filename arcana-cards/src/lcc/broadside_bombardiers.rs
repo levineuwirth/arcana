@@ -53,7 +53,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         ObjectFilter::new()
                             .with_types_any(TypeLine(
                                 TypeLine::CREATURE | TypeLine::ARTIFACT,
-                            )),
+                            ))
+                            .excluding_source()
                     ),
                     once_per_turn: true,
                     activation_condition: Some(boast_attacked),

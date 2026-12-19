@@ -1288,14 +1288,15 @@ fn activate_ability_as(
     //
     // The other permanents sacrificed to pay, for "the sacrificed
     // creature's toughness" (A1.5bp): the ability reads what they last
-    // were. The action also declares the source's own sacrifice; that
-    // permanent is the context's `source`. An activation's only chosen
+    // were. "Sacrifice this" is declared in the action too, and that
+    // permanent is the context's `source`; a source chosen for "sacrifice
+    // a creature" is one of these. An activation's only chosen
     // sacrifices are its `sacrifice_other` cost, "sacrifice N [filtered]":
     // one cost, paid whole (CR 601.2h, 602.2b), so its permanents leave
     // together.
     let cost_sacrificed: Vec<ObjectId> = additional_costs.iter()
         .filter_map(|c| match c {
-            crate::actions::AdditionalCostPayment::Sacrifice(id) if *id != source => Some(*id),
+            crate::actions::AdditionalCostPayment::Sacrifice(id) if !(sacrifice && *id == source) => Some(*id),
             _ => None,
         })
         .collect();

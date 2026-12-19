@@ -3,8 +3,8 @@
 //! Front: {3}{B}{B} Creature — Vampire Horror 3/3.
 //! Flying.
 //! Sacrifice three other creatures: Transform this creature. (Activated ability;
-//!   wired via ActivationCost::sacrifice_other = creature, sacrifice_other_count = 3.
-//!   The enumerator excludes the source, matching "three OTHER creatures".)
+//!   wired via ActivationCost::sacrifice_other = creature, sacrifice_other_count = 3;
+//!   the filter excludes the source, for "three OTHER creatures".)
 //! GAP: Madness {B}{B}{B} — madness mechanic not modeled.
 //!
 //! Back: Creature — Eldrazi Vampire. Flying.
@@ -83,7 +83,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice three other creatures: Transform this creature.".into(),
                 cost: ActivationCost {
-                    sacrifice_other: Some(ObjectFilter::creature()),
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     sacrifice_other_count: 3,
                     ..ActivationCost::default()
                 },

@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                             | ColorSet::black()
                             | ColorSet::red()
                             | ColorSet::green(),
-                    ),
+                    ).excluding_source()
                 ),
                 ..ActivationCost::default()
             },

@@ -1,7 +1,7 @@
 //! Krark-Clan Ironworks — `{4}` artifact (Fifth Dawn, 2004).
 //! "Sacrifice an artifact: Add {C}{C}."
 //! One mana ability whose cost is sacrificing an artifact you
-//! control (a chosen artifact, not this card).
+//! control (a chosen artifact, which can be this card).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};

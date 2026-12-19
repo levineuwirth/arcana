@@ -160,7 +160,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Sacrifice another creature: Draw a card.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{0}").expect("valid cost"),
-                    sacrifice_other: Some(ObjectFilter::creature()),
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![],

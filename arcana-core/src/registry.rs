@@ -1499,31 +1499,29 @@ pub struct ActivationCost {
     /// semantics as the loyalty ledger).
     pub once_per_turn: bool,
     /// "Sacrifice a [filtered permanent]: …" where the sacrificed
-    /// permanent is CHOSEN, not the ability's own source (CR 118.3 —
-    /// an additional cost the activator pays by sacrificing one
-    /// permanent they control matching this filter). Distinct from
-    /// [`Self::sacrifice`] (which always sacrifices the source).
-    /// Legal-action enumeration emits one activation per matching
-    /// permanent the activator controls, each carrying an
-    /// [`crate::actions::AdditionalCostPayment::Sacrifice`] for that
-    /// choice. The filter's [`crate::targets::ObjectFilter::controller`]
-    /// is forced to the activator at enumeration time, so a bare
-    /// type/subtype filter ("a creature", "an artifact", "another
-    /// Goblin") is all the caller supplies. For "sacrifice ANOTHER
-    /// creature" add an `exclude_self` via the filter's name/id is not
-    /// expressible — instead the enumerator always excludes the
-    /// source object id, matching the common "sacrifice another ~"
-    /// wording (a plain "sacrifice a creature" that could include the
-    /// source is rare on an activated ability and over-excluding the
-    /// source is the safe, almost-always-correct choice).
+    /// permanent is CHOSEN, unlike [`Self::sacrifice`], which always
+    /// sacrifices the source (CR 118.3 — an additional cost the
+    /// activator pays by sacrificing one permanent they control
+    /// matching this filter). Legal-action enumeration emits one
+    /// activation per matching permanent the activator controls, each
+    /// carrying an [`crate::actions::AdditionalCostPayment::Sacrifice`]
+    /// for that choice. The controller is the activator's at
+    /// enumeration time, so a bare type/subtype filter ("a creature",
+    /// "an artifact") is all the caller supplies. Despite the field's
+    /// name the source is one of the candidates when it matches
+    /// (Skirk Prospector can sacrifice itself); "sacrifice ANOTHER
+    /// creature" ends the filter with
+    /// [`crate::targets::ObjectFilter::excluding_source`]. With
+    /// [`Self::sacrifice`] also set the source is not a candidate.
     pub sacrifice_other: Option<crate::targets::ObjectFilter>,
     /// "Tap an untapped [filtered permanent] you control: …" — tap one
     /// (or `tap_other_count`) chosen untapped permanent(s) as an
     /// additional cost (CR 118.3; Springleaf Drum, Holdout
     /// Settlement). Same enumeration/exclusion conventions as
     /// [`Self::sacrifice_other`]: one activation per matching untapped
-    /// permanent the activator controls, source always excluded;
-    /// payment rides as
+    /// permanent the activator controls, the source among them unless
+    /// the filter says "another" or the cost already taps ({T}) or
+    /// sacrifices it; payment rides as
     /// [`crate::actions::AdditionalCostPayment::TapCreatures`].
     pub tap_other: Option<crate::targets::ObjectFilter>,
     /// How many permanents [`Self::tap_other`] taps (default 0 means 1
@@ -1566,7 +1564,7 @@ pub struct ActivationCost {
     /// cost. `0` or `1` means one permanent (back-compat default); `N > 1`
     /// expresses "sacrifice N [filtered]" — legal-action enumeration emits
     /// one activation per N-permanent combination of matching controlled
-    /// permanents (excluding the source). Ignored when `sacrifice_other`
+    /// permanents. Ignored when `sacrifice_other`
     /// is `None`. Mirrors [`Self::discard_other_count`].
     pub sacrifice_other_count: u32,
     /// "Discard N cards at random: …" (CR 701.8d). Unlike

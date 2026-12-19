@@ -44,7 +44,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 mana_cost: ManaCost::parse("{3}").expect("valid cost"),
                 sacrifice_other: Some(
                     ObjectFilter::permanent()
-                        .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT)),
+                        .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT))
+                        .excluding_source()
                 ),
                 ..ActivationCost::default()
             },

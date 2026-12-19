@@ -1,7 +1,7 @@
 //! Vampire Warlord — `{4}{B}` 4/2 Vampire Warrior.
 //! `Sacrifice another creature: Regenerate this creature.`
 //! "Sacrifice another creature" cost modeled via `sacrifice_other` (creature
-//! filter; the enumerator excludes the source).
+//! filter excluding the source).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -36,6 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Sacrifice another creature: Regenerate this creature.".into(),
                 cost: ActivationCost {
                     sacrifice_other: Some(arcana_core::targets::ObjectFilter {
+                        exclude_source: true,
                         types: Some(TypeLine::CREATURE.into()),
                         ..Default::default()
                     }),

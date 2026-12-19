@@ -64,7 +64,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice another creature: Rakdos gains indestructible until end of turn. Tap it. Activate only once each turn.".into(),
                 cost: ActivationCost {
-                    sacrifice_other: Some(ObjectFilter::creature()),
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     once_per_turn: true,
                     ..ActivationCost::default()
                 },

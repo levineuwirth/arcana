@@ -105,7 +105,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}").expect("valid cost"),
                     tap: true,
-                    sacrifice_other: Some(ObjectFilter::permanent()),
+                    sacrifice_other: Some(ObjectFilter::permanent().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
