@@ -1357,19 +1357,18 @@ fn legal_special_actions(
 // =============================================================================
 
 /// Upper bound on how many actions any single combat enumerator emits.
-/// The blocker-subset (2^k), damage-assignment-order (k!), and damage-
-/// distribution spaces are combinatorial, and a large board can push one
-/// `legal_actions` result into the millions — enough to OOM the process
-/// (the random-game harness, before this cap, drove a single enumeration
-/// to a 43 GB allocation; the damage-order space alone reached 9! =
-/// 362880). Past this many the enumerator stops early. The canonical /
-/// lowest-id selections are generated first, so a representative legal
-/// action is always present, and a search/AI consumer that wants the
-/// full space constructs the remaining selections itself — the same
-/// contract as `BottomCards` and multi-attacker block batches.
+/// The blocker-subset (2^k) and damage-distribution spaces are
+/// combinatorial, and a large board can push one `legal_actions` result into
+/// the millions — enough to OOM the process (the random-game harness, before
+/// this cap, drove a single enumeration to a 43 GB allocation). Past this
+/// many the enumerator stops early. The canonical / lowest-id selections are
+/// generated first, so a representative legal action is always present, and
+/// a search/AI consumer that wants the full space constructs the remaining
+/// selections itself — the same contract as `BottomCards` and multi-attacker
+/// block batches.
 const MAX_COMBAT_ENUM: usize = 1024;
 
-/// Is a combat DECLARATION (attackers / blockers / damage-order) pending for
+/// Is a combat DECLARATION (attackers / blockers) pending for
 /// `player`? True only in the matching combat phase for the player who makes
 /// that declaration — NOT for the priority windows that share the same combat
 /// step (which key on the same `player == priority_player()` but produce a
@@ -1380,8 +1379,7 @@ const MAX_COMBAT_ENUM: usize = 1024;
 pub(crate) fn combat_declaration_pending(state: &GameState, player: PlayerId) -> bool {
     let Some(combat) = state.combat.as_ref() else { return false; };
     match combat.phase {
-        CombatPhase::DeclareAttackers | CombatPhase::OrderBlockers =>
-            player == state.active_player(),
+        CombatPhase::DeclareAttackers => player == state.active_player(),
         CombatPhase::DeclareBlockers => player != state.active_player(),
         _ => false,
     }
@@ -1398,61 +1396,17 @@ fn legal_combat_declaration_actions(
     Some(match combat.phase {
         CombatPhase::DeclareAttackers => enumerate_attacker_declarations(state, player),
         CombatPhase::DeclareBlockers => enumerate_blocker_declarations(state, player),
-        CombatPhase::OrderBlockers => enumerate_blocker_orderings(state),
         _ => unreachable!("combat_declaration_pending gated the phase"),
     })
-}
-
-/// CR 509.2 — emit every legal assignment of damage-assignment order
-/// across the multi-blocked attackers, as a Cartesian product of per-
-/// attacker permutations.
-///
-/// Blows up as product of k_i! for attackers with k_i blockers each.
-/// For the seed set (typical multi-block depth ≤3) the enumeration
-/// stays small; deeper blocks come back as a truncation-with-policy
-/// refinement when deeper board states enter the test pool.
-fn enumerate_blocker_orderings(state: &GameState) -> Vec<Action> {
-    let Some(combat) = state.combat.as_ref() else { return Vec::new(); };
-    let per_attacker: Vec<(ObjectId, Vec<Vec<ObjectId>>)> = combat.attackers.iter()
-        .filter(|a| a.blocked_by.len() >= 2)
-        .map(|a| (a.object_id, permutations(&a.blocked_by)))
-        .collect();
-    if per_attacker.is_empty() { return Vec::new(); }
-
-    // Cartesian product across attackers, bounded each round so the
-    // running product can't explode (see [`MAX_COMBAT_ENUM`]).
-    let mut acc: Vec<Vec<(ObjectId, Vec<ObjectId>)>> = vec![Vec::new()];
-    for (atk, perms) in &per_attacker {
-        let mut next: Vec<Vec<(ObjectId, Vec<ObjectId>)>> = Vec::new();
-        'product: for partial in &acc {
-            for p in perms {
-                let mut extended = partial.clone();
-                extended.push((*atk, p.clone()));
-                next.push(extended);
-                if next.len() >= MAX_COMBAT_ENUM { break 'product; }
-            }
-        }
-        acc = next;
-    }
-    acc.into_iter()
-        .map(|orderings| Action::OrderBlockers { orderings })
-        .collect()
 }
 
 /// CR 510.1c — enumerate every legal [`Action::AssignCombatDamage`]
 /// for the attackers currently needing a distribution. One entry per
 /// attacker in the action; Cartesian product across attackers.
 ///
-/// Blowup rides on per-attacker distribution count, which scales
-/// polynomially with attacker power and blocker count (~O(P * k!)
-/// in the worst case). Seed-set scale keeps this comfortably small;
-/// a deeper-board refinement (sampling / heuristic pruning) will be
-/// required when training runs surface it.
-///
-/// Trample (CR 702.19b) is handled via an extra "stop at the last
-/// blocker and let the remainder overflow to the defender" branch
-/// in [`recurse_distributions`]. Overflow requires every blocker to
-/// have received ≥ lethal, matching [`is_legal_damage_assignment`].
+/// An attacker of power p with k blockers has C(p+k-1, k-1) divisions, so
+/// the list can reach [`MAX_COMBAT_ENUM`]. The first action gives every
+/// attacker the division that kills the most blockers.
 fn enumerate_combat_damage_assignments(state: &GameState) -> Vec<Action> {
     let Some(combat) = state.combat.as_ref() else { return Vec::new(); };
     let Some(pass) = combat.pending_damage_assignment else { return Vec::new(); };
@@ -1487,98 +1441,56 @@ fn enumerate_combat_damage_assignments(state: &GameState) -> Vec<Action> {
         .collect()
 }
 
-/// Enumerate every CR 510.1c–legal distribution of `attacker`'s
-/// computed power across its ordered `blocked_by`. Uses a recursive
-/// "terminate-here or pay-lethal-and-recurse" generator.
+/// Every legal division of `attacker`'s computed power among its live
+/// blockers (CR 510.1c), each naming all of them in the order they were
+/// declared, up to [`MAX_COMBAT_ENUM`]: first the one that kills the most,
+/// then the rest from everything on the first blocker down. With trample the
+/// divisions that send some past the blockers are among them (CR 702.19b);
+/// `power - sum` is what goes past.
 fn enumerate_distributions_for_attacker(
     state: &GameState,
     attacker: ObjectId,
 ) -> Vec<Vec<(ObjectId, u32)>> {
-    let Some(_combat) = state.combat.as_ref() else { return Vec::new(); };
+    let live = state.live_blockers_of(attacker);
     let power = state.computed_power(attacker).unwrap_or(0).max(0) as u32;
-    if power == 0 { return vec![Vec::new()]; }
-
-    let has_dt = state.has_keyword(attacker, &crate::effects::KeywordAbility::Deathtouch);
-    let has_trample = state.has_keyword(
-        attacker, &crate::effects::KeywordAbility::Trample);
-    // (id, lethal) pairs in damage-assignment order. CR 510.1c —
-    // blockers that have already been dealt lethal damage are
-    // "treated as though they weren't there", so they drop out of
-    // the enumeration entirely. Critical in the regular pass after
-    // the first-strike pass has killed earlier blockers, which
-    // would otherwise let the enumerator spend all of the attacker's
-    // damage on a corpse and skip the live blocker.
-    let live_blockers = state.live_blockers_of(attacker);
-    let ordered: Vec<(ObjectId, u32)> = live_blockers.iter().map(|&id| {
-        let lethal = if has_dt { 1 } else { raw_remaining_lethal(state, id) };
-        (id, lethal)
-    }).collect();
-
-    let mut out: Vec<Vec<(ObjectId, u32)>> = Vec::new();
-    recurse_distributions(power, &ordered, Vec::new(), has_trample, &mut out);
-    out
+    let lethal: Vec<u32> = live.iter()
+        .map(|&b| crate::combat::lethal_assignment(state, attacker, b)).collect();
+    let tramples = state.has_keyword(attacker, &crate::effects::KeywordAbility::Trample);
+    let (best, _) = crate::combat::default_damage_distribution(state, attacker, &live, power);
+    let best: Vec<u32> = live.iter()
+        .map(|b| best.iter().find(|(id, _)| id == b).map_or(0, |(_, n)| *n)).collect();
+    let mut out = vec![best];
+    if !live.is_empty() {
+        divide(power, &lethal, tramples, &mut Vec::with_capacity(live.len()), &mut out);
+    }
+    out.into_iter().map(|to| live.iter().copied().zip(to).collect()).collect()
 }
 
-fn recurse_distributions(
-    remaining: u32,
-    blockers: &[(ObjectId, u32)],
-    current: Vec<(ObjectId, u32)>,
-    has_trample: bool,
-    out: &mut Vec<Vec<(ObjectId, u32)>>,
-) {
-    // Bound the distribution space (it grows ~O(power^blockers)). The
-    // canonical "dump all on the first blocker" is emitted before any
-    // recursion, so the cap never starves the caller of a legal
-    // assignment. See [`MAX_COMBAT_ENUM`].
-    if out.len() >= MAX_COMBAT_ENUM { return; }
-    if remaining == 0 {
-        out.push(current);
-        return;
-    }
-    if blockers.is_empty() { return; }
-    let (blk, lethal) = blockers[0];
-    let rest = &blockers[1..];
-    // Option 1 — terminate: dump all remaining on this blocker.
-    let mut term = current.clone();
-    term.push((blk, remaining));
-    out.push(term);
-    // Option 2 — pay lethal-or-more, continue to next blocker.
-    let lb = lethal.max(1);
-    for k in lb..remaining {
+/// Append to `out`, whose first entry is already the best division, every
+/// other way to give `left` to the blockers after those in `to`.
+/// `tramples` holds while each blocker in `to` has lethal damage and the
+/// attacker has trample.
+fn divide(left: u32, lethal: &[u32], tramples: bool, to: &mut Vec<u32>, out: &mut Vec<Vec<u32>>) {
+    let (i, last) = (to.len(), to.len() + 1 == lethal.len());
+    for n in (0..=left).rev() {
         if out.len() >= MAX_COMBAT_ENUM { return; }
-        let mut next = current.clone();
-        next.push((blk, k));
-        recurse_distributions(remaining - k, rest, next, has_trample, out);
-    }
-    // Option 3 (CR 702.19b trample) — pay ≥ lethal to this (last) blocker
-    // and stop. The unassigned remainder overflows to the defender;
-    // `is_legal_damage_assignment` reconstructs the overflow from
-    // `power - sum(distribution)`. Only valid as the final blocker,
-    // since every earlier blocker must be paid ≥ lethal before overflow
-    // can exist.
-    if has_trample && rest.is_empty() {
-        for k in lb..remaining {
-            if out.len() >= MAX_COMBAT_ENUM { return; }
-            let mut next = current.clone();
-            next.push((blk, k));
-            out.push(next);
+        let tramples = tramples && n >= lethal[i];
+        if last && n < left && !tramples { return; }
+        to.push(n);
+        if !last {
+            divide(left - n, lethal, tramples, to, out);
+        } else if *to != out[0] {
+            out.push(to.clone());
         }
+        to.pop();
     }
-}
-
-fn raw_remaining_lethal(state: &GameState, id: ObjectId) -> u32 {
-    let Some(obj) = state.objects.get(id) else { return 0; };
-    let Some(t) = obj.raw_toughness_with_counters(None) else { return 0; };
-    if t <= 0 { return 0; }
-    (t as u32).saturating_sub(obj.damage_marked)
 }
 
 /// Lexicographic permutations of `items`, identity-order first, capped
 /// at [`MAX_COMBAT_ENUM`] total. The cap threads INTO the recursion (via
 /// the shared `out`), so the intermediate sub-permutation lists never
-/// blow up either — a 9-blocked attacker yields ≤1024 orderings rather
-/// than 9! = 362880. The first ordering emitted is the input order, so a
-/// canonical damage-assignment order is always available.
+/// blow up either. The first ordering emitted is the input order, so a
+/// canonical order is always available.
 fn permutations(items: &[ObjectId]) -> Vec<Vec<ObjectId>> {
     let mut out = Vec::new();
     permute_capped(items, Vec::new(), &mut out);
@@ -5076,7 +4988,7 @@ mod tests {
     fn permutations_capped_and_identity_first() {
         // 9 blockers => 9! = 362880 orderings uncapped. The cap bounds it,
         // and the identity (input) order is emitted first so a canonical
-        // OrderBlockers is always available.
+        // answer is always available.
         let items: Vec<ObjectId> = (1..=9).collect();
         let perms = permutations(&items);
         assert!(perms.len() <= MAX_COMBAT_ENUM,
@@ -7140,62 +7052,6 @@ mod tests {
     }
 
     #[test]
-    fn enumerate_blocker_orderings_emits_all_permutations() {
-        use crate::combat::{
-            AttackerDeclaration, BlockerDeclaration, DefendingEntity,
-        };
-        let reg = CardRegistry::new();
-        let mut s = GameState::new(2, 0);
-        s.begin_combat();
-        let atk = {
-            let id = s.allocate_object_id();
-            let chars = creature_chars(5, 5);
-            let mut obj = GameObject::new(id, 0, Zone::Battlefield, 0, chars);
-            obj.controller = 0;
-            obj.status.summoning_sick = false;
-            s.objects.insert(obj);
-            id
-        };
-        let b1 = {
-            let id = s.allocate_object_id();
-            let chars = creature_chars(2, 2);
-            let mut obj = GameObject::new(id, 1, Zone::Battlefield, 0, chars);
-            obj.controller = 1;
-            obj.status.summoning_sick = false;
-            s.objects.insert(obj);
-            id
-        };
-        let b2 = {
-            let id = s.allocate_object_id();
-            let chars = creature_chars(1, 4);
-            let mut obj = GameObject::new(id, 1, Zone::Battlefield, 0, chars);
-            obj.controller = 1;
-            obj.status.summoning_sick = false;
-            s.objects.insert(obj);
-            id
-        };
-        s.apply_declared_attackers(vec![AttackerDeclaration {
-            attacker: atk, defending: DefendingEntity::Player(1),
-        }]);
-        s.enter_declare_blockers();
-        s.apply_declared_blockers(vec![
-            BlockerDeclaration { blocker: b1, blocking: atk },
-            BlockerDeclaration { blocker: b2, blocking: atk },
-        ]);
-        // Active player (0) gets the OrderBlockers decision.
-        let actions = legal_actions(&s, &reg);
-        let orderings: Vec<_> = actions.iter().filter_map(|a| match a {
-            Action::OrderBlockers { orderings } => Some(orderings.clone()),
-            _ => None,
-        }).collect();
-        assert_eq!(orderings.len(), 2, "both permutations emitted");
-        assert!(orderings.iter().any(|o|
-            o == &vec![(atk, vec![b1, b2])]));
-        assert!(orderings.iter().any(|o|
-            o == &vec![(atk, vec![b2, b1])]));
-    }
-
-    #[test]
     fn enumerate_combat_damage_assignments_covers_legal_distributions() {
         use crate::combat::{
             AttackerDeclaration, BlockerDeclaration, DamageAssignment,
@@ -7239,7 +7095,6 @@ mod tests {
             BlockerDeclaration { blocker: b1, blocking: atk },
             BlockerDeclaration { blocker: b2, blocking: atk },
         ]);
-        s.apply_blocker_ordering(vec![(atk, vec![b1, b2])]);
         s.combat.as_mut().unwrap().pending_damage_assignment
             = Some(PendingDamagePass::Regular);
 
@@ -7251,32 +7106,25 @@ mod tests {
                 _ => None,
             })
             .collect();
-        // Power=5, b1 lethal=2, b2 lethal=4. Legal distributions:
-        // (5, 0), (2, 3), (3, 2), (4, 1). The enumerator generates in
-        // terminate-first + lethal-or-more recursion order. Canonical
-        // set is the 4 distributions above.
-        let flattened: crate::collections::HashSet<_> = dists.iter()
-            .map(|d| d[0].distribution.clone())
-            .collect();
-        assert!(flattened.contains(&vec![(b1, 5)]),
-            "all damage to first blocker is legal");
-        assert!(flattened.contains(&vec![(b1, 2), (b2, 3)]),
-            "minimum-lethal-then-rest is legal");
-        assert!(flattened.contains(&vec![(b1, 3), (b2, 2)]),
-            "overkill-first, rest-to-second is legal");
-        assert!(flattened.contains(&vec![(b1, 4), (b2, 1)]));
-        // Illegal: sub-lethal to b1 with anything on b2.
-        assert!(!flattened.contains(&vec![(b1, 1), (b2, 4)]));
+        // Power 5: every division among the two, each once (CR 510.1c), the
+        // one that kills the 1/2 and puts the rest on the 1/4 first.
+        let all: Vec<_> = dists.iter().map(|d| d[0].distribution.clone()).collect();
+        assert_eq!(all[0], vec![(b1, 2), (b2, 3)]);
+        let mut to_b1: Vec<u32> = all.iter().map(|d| {
+            assert_eq!((d[0].0, d[1].0, d[0].1 + d[1].1), (b1, b2, 5));
+            d[0].1
+        }).collect();
+        to_b1.sort_unstable();
+        assert_eq!(to_b1, vec![0, 1, 2, 3, 4, 5]);
     }
 
-    /// The incremental-combat helpers (ordering_targets / match_ordering /
-    /// damage_targets / match_damage) work against the ENGINE's real enumerated
+    /// The incremental-combat helpers (damage_targets / match_damage) work against the ENGINE's real enumerated
     /// legal lists, not just synthetic ones — the path the human-play frontend
     /// drives. 5/5 attacker double-blocked by a 2/2 and a 1/4.
     #[test]
     fn combat_ui_helpers_match_real_enumeration() {
         use crate::combat::{
-            damage_targets, match_damage, match_ordering, ordering_targets,
+            damage_targets, match_damage,
             AttackerDeclaration, BlockerDeclaration, DamageAssignment, DefendingEntity,
             PendingDamagePass,
         };
@@ -7303,30 +7151,18 @@ mod tests {
             BlockerDeclaration { blocker: b2, blocking: atk },
         ]);
 
-        // --- ordering ---
-        let legal = legal_actions(&s, &reg);
-        let targets = ordering_targets(&legal);
-        assert_eq!(targets.len(), 1);
-        assert_eq!(targets[0].0, atk);
-        assert_eq!(targets[0].1.len(), 2, "two blockers to order");
-        // Both permutations match a real legal ordering; a bogus one doesn't.
-        assert!(match_ordering(&legal, &[(atk, vec![b1, b2])]).is_some());
-        assert!(match_ordering(&legal, &[(atk, vec![b2, b1])]).is_some());
-        assert!(match_ordering(&legal, &[(atk, vec![b1, 9999])]).is_none());
-
-        // --- damage (after committing an order + opening the damage pass) ---
-        s.apply_blocker_ordering(vec![(atk, vec![b1, b2])]);
         s.combat.as_mut().unwrap().pending_damage_assignment = Some(PendingDamagePass::Regular);
         let legal = legal_actions(&s, &reg);
         let dt = damage_targets(&legal);
         assert_eq!(dt.len(), 1);
         assert_eq!(dt[0].0, atk);
-        assert_eq!(dt[0].1, vec![b1, b2], "live order from the longest distribution");
+        assert_eq!(dt[0].1, vec![b1, b2], "every live blocker");
         let da = |dist| DamageAssignment { attacker: atk, distribution: dist };
         assert!(match_damage(&legal, &[da(vec![(b1, 2), (b2, 3)])]).is_some());
         assert!(match_damage(&legal, &[da(vec![(b1, 5)])]).is_some());
-        assert!(match_damage(&legal, &[da(vec![(b1, 1), (b2, 4)])]).is_none(),
-            "sub-lethal to first blocker is illegal");
+        assert!(match_damage(&legal, &[da(vec![(b1, 1), (b2, 4)])]).is_some());
+        assert!(match_damage(&legal, &[da(vec![(b1, 1), (b2, 3)])]).is_none(),
+            "all 5 must be assigned");
     }
 
     #[test]
@@ -7456,7 +7292,6 @@ mod tests {
             BlockerDeclaration { blocker: b2, blocking: atk },
             BlockerDeclaration { blocker: b3, blocking: atk },
         ]);
-        s.apply_blocker_ordering(vec![(atk, vec![b1, b2, b3])]);
         // Simulate the first-strike pass having killed B1 and B2.
         s.objects.get_mut(b1).unwrap().damage_marked = 1;
         s.objects.get_mut(b2).unwrap().damage_marked = 2;

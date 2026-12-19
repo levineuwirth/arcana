@@ -15,7 +15,8 @@
 //!   apply_declared_attackers    ->  PostDeclareAttackers
 //!   enter_declare_blockers      ->  DeclareBlockers      (defenders decide)
 //!   apply_declared_blockers     ->  PostDeclareBlockers
-//!   deal_combat_damage          ->  RegularDamage / EndOfCombat
+//!   begin_first_strike_step     ->  FirstStrikeDamage    (only with first or double strike)
+//!   deal_combat_damage          ->  RegularDamage
 //!   end_combat                  ->  (combat cleared)
 //! ```
 //!
@@ -29,28 +30,19 @@
 //!   `blocked_by` relationships, emits `CreatureAttacks`,
 //!   `CreatureBlocks`, `CreatureBlocked` / `CreatureNotBlocked`,
 //!   `AttacksDeclared`, `BlocksDeclared` events.
-//! - Damage assignment: a **default distribution** that matches CR
-//!   510.1c's "at least lethal damage in order" rule. An explicit
+//! - Damage assignment: an attacker's controller divides its damage among
+//!   its blockers as they choose (CR 510.1c); there is no order. An explicit
 //!   [`DamageAssignment`] posted via [`GameState::set_damage_assignment`]
-//!   overrides the default for that attacker.
+//!   overrides the default, which kills as many blockers as it can.
 //! - Damage dealing: unblocked → defending player (or planeswalker);
 //!   blocked → distributed among blockers per assignment; blockers →
 //!   attacker they block.
 //! - Shared `GameState::deal_damage` primitive used by both combat
 //!   and the [`crate::effects::Effect::DealDamage`] variant.
 //!
-//! # Deferred (keyword-dependent)
-//!
-//! - **First strike / double strike** (CR 702.7 / 702.4): scaffolding
-//!   is in place via `deal_combat_damage(first_strike: bool)` and
-//!   `CombatState.has_first_strike`, but the keyword lookup is a
-//!   no-op today, so the first-strike sub-step never fires. Both
-//!   sub-step methods exist for the engine to call once keywords
-//!   are tracked.
-//! - **Lifelink** (CR 702.15), **Deathtouch** (CR 702.2), **Trample**
-//!   (CR 702.19), **Vigilance** (CR 702.20): each waits on keyword
-//!   tracking. Trample in particular changes the default damage
-//!   distribution (excess spills to the defender).
+//! - First strike and double strike (CR 702.7, 702.4): who had either as the
+//!   first combat damage step began is recorded in
+//!   [`CombatState::first_strikers`] and decides who strikes in the second.
 
 use serde::{Serialize, Deserialize};
 
@@ -79,11 +71,17 @@ pub struct CombatState {
     /// whose controller has posted a choice. Missing entries fall
     /// back to [`default_damage_distribution`].
     pub damage_assignments: Vec<DamageAssignment>,
-    pub has_first_strike: bool,
-    pub first_strike_done: bool,
-    /// CR 510.1c — set when `advance_phase` enters a damage sub-step
-    /// that has at least one attacker requiring a player-chosen
-    /// distribution (≥2 blockers dealing damage this pass). The engine
+    /// The attackers and blockers with first or double strike as the first
+    /// of two combat damage steps began; `None` when this combat has had no
+    /// such step (CR 510.4).
+    pub first_strikers: Option<Vec<ObjectId>>,
+    /// Whether a creature was declared as an attacker or put onto the
+    /// battlefield attacking in this combat, though it may have left since.
+    /// Without one the declare blockers and combat damage steps are skipped
+    /// (CR 508.8).
+    pub any_attacked: bool,
+    /// CR 510.1c — set as a combat damage step begins with at least one
+    /// attacker requiring a player-chosen distribution. The engine
     /// yields a [`DecisionContext::DistributeDamage`] in that state and
     /// defers the actual damage deal until the active player responds
     /// with [`Action::AssignCombatDamage`].
@@ -96,7 +94,7 @@ pub struct CombatState {
     pub must_block: Vec<(ObjectId, ObjectId)>,
 }
 
-/// Which damage sub-step is awaiting CR 510.1c assignment.
+/// Which combat damage step: the first of two, or the only or second one.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum PendingDamagePass {
     FirstStrike,
@@ -110,8 +108,8 @@ impl CombatState {
             attackers: Vec::new(),
             blockers: Vec::new(),
             damage_assignments: Vec::new(),
-            has_first_strike: false,
-            first_strike_done: false,
+            first_strikers: None,
+            any_attacked: false,
             pending_damage_assignment: None,
             must_block: Vec::new(),
         }
@@ -164,29 +162,12 @@ pub struct BlockerInfo {
     pub blocking: ObjectId,
 }
 
-/// Which damage pass is running: the first-strike sub-step or the
-/// regular combat-damage step. Drives [`GameState::deal_damage_pass`].
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum DamagePass {
-    FirstStrike,
-    Regular { first_strike_already_ran: bool },
-}
-
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum CombatPhase {
     PreDeclareAttackers,
     DeclareAttackers,
     PostDeclareAttackers,  // triggers, priority
     DeclareBlockers,
-    /// CR 509.2 — the active player chooses the damage-assignment
-    /// order for each attacker blocked by two or more creatures. The
-    /// engine yields a [`DecisionContext::OrderBlockers`] to the
-    /// active player; the answering [`Action::OrderBlockers`]
-    /// rewrites each attacker's `blocked_by` vector in the chosen
-    /// order. Entered only when at least one attacker is multi-blocked;
-    /// otherwise [`apply_declared_blockers`] routes straight to
-    /// [`CombatPhase::PostDeclareBlockers`].
-    OrderBlockers,
     PostDeclareBlockers,   // triggers, priority
     FirstStrikeDamage,
     RegularDamage,
@@ -347,35 +328,10 @@ pub fn legal_block_declaration(
     Some(Action::DeclareBlockers { blockers: chosen.to_vec() })
 }
 
-/// CR 509.2 — multi-blocked attackers needing a damage-assignment ORDER, each
-/// paired with its blockers (one legal permutation, the canonical list the
-/// attacking player reorders). Taken from the first legal `OrderBlockers`.
-pub fn ordering_targets(legal: &[Action]) -> Vec<(ObjectId, Vec<ObjectId>)> {
-    legal.iter().find_map(|a| match a {
-        Action::OrderBlockers { orderings } => Some(orderings.clone()),
-        _ => None,
-    }).unwrap_or_default()
-}
-
-/// Find the legal `OrderBlockers` whose per-attacker orderings equal `chosen`
-/// (order WITHIN each attacker's list is the chosen damage order and matters;
-/// the order of attackers between entries does not). `None` if not offered.
-pub fn match_ordering(legal: &[Action], chosen: &[(ObjectId, Vec<ObjectId>)]) -> Option<Action> {
-    use crate::collections::HashMap;
-    let want: HashMap<ObjectId, &Vec<ObjectId>> =
-        chosen.iter().map(|(atk, ord)| (*atk, ord)).collect();
-    legal.iter().find(|a| match a {
-        Action::OrderBlockers { orderings } =>
-            orderings.len() == want.len()
-                && orderings.iter().all(|(atk, ord)| want.get(atk) == Some(&ord)),
-        _ => false,
-    }).cloned()
-}
-
 /// CR 510.1c — attackers needing a combat-damage DISTRIBUTION, each paired with
-/// its live blockers in damage-assignment ORDER (taken from the longest legal
-/// distribution, since each legal one is a prefix of the same order). The
-/// frontend assigns amounts to these in order; [`match_damage`] validates.
+/// its live blockers. Every enumerated distribution names all of them, with 0
+/// for one that is dealt nothing. The frontend assigns amounts to these;
+/// [`match_damage`] validates.
 pub fn damage_targets(legal: &[Action]) -> Vec<(ObjectId, Vec<ObjectId>)> {
     let mut out: Vec<(ObjectId, Vec<ObjectId>)> = Vec::new();
     for a in legal {
@@ -392,20 +348,23 @@ pub fn damage_targets(legal: &[Action]) -> Vec<(ObjectId, Vec<ObjectId>)> {
     out
 }
 
-/// Find the legal `AssignCombatDamage` whose per-attacker distributions equal
-/// `chosen` (the (blocker, amount) sequence, in order). `None` if the built
-/// distribution isn't legal (lethal-first / sum / trample rules) or wasn't
-/// enumerated — the frontend re-prompts.
+/// Find the legal `AssignCombatDamage` that deals each blocker what `chosen`
+/// does; the order of the entries and entries of 0 don't matter. `None` if the
+/// built distribution isn't legal (sum / trample rules) or wasn't enumerated —
+/// the frontend re-prompts.
 pub fn match_damage(legal: &[Action], chosen: &[DamageAssignment]) -> Option<Action> {
-    use crate::collections::HashMap;
-    let want: HashMap<ObjectId, &Vec<(ObjectId, u32)>> =
-        chosen.iter().map(|d| (d.attacker, &d.distribution)).collect();
-    legal.iter().find(|a| match a {
-        Action::AssignCombatDamage { distributions } =>
-            distributions.len() == want.len()
-                && distributions.iter().all(|d| want.get(&d.attacker) == Some(&&d.distribution)),
-        _ => false,
-    }).cloned()
+    let dealt = |ds: &[DamageAssignment]| {
+        let mut v: Vec<(ObjectId, Vec<(ObjectId, u32)>)> = ds.iter().map(|d| {
+            let mut to: Vec<_> = d.distribution.iter().copied().filter(|&(_, n)| n > 0).collect();
+            to.sort_unstable();
+            (d.attacker, to)
+        }).collect();
+        v.sort_unstable();
+        v
+    };
+    let want = dealt(chosen);
+    legal.iter().find(|a| matches!(a, Action::AssignCombatDamage { distributions }
+        if dealt(distributions) == want)).cloned()
 }
 
 /// CR-derived aggregate count constraints on how many blockers may be
@@ -468,11 +427,10 @@ impl AttackerBlockConstraints {
     }
 }
 
-/// How an attacker distributes its damage among its blockers.
-/// `distribution` is a `(blocker_id, amount)` list whose sum must
-/// equal the attacker's combat-damage-dealt amount and whose order
-/// follows CR 510.1c — each entry before the last must be at least
-/// the blocker's remaining lethal.
+/// How an attacker distributes its damage among its blockers: a
+/// `(blocker_id, amount)` list in any order. Amounts sum to the attacker's
+/// power; a trampling attacker may assign less, the rest going to what it
+/// attacks, once every blocker is assigned lethal damage.
 #[derive(Clone, Debug, Hash, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DamageAssignment {
     pub attacker: ObjectId,
@@ -791,6 +749,7 @@ impl GameState {
 
         // Record.
         let combat = self.combat.as_mut().unwrap();
+        combat.any_attacked |= !infos.is_empty();
         combat.attackers = infos;
         combat.phase = CombatPhase::PostDeclareAttackers;
     }
@@ -970,6 +929,17 @@ impl GameState {
         c
     }
 
+    /// The player who declares blockers: the first in turn order whom, or
+    /// whose permanent, a creature attacks, and the next player if no
+    /// attacker is left.
+    pub fn blocking_player(&self) -> PlayerId {
+        let active = self.active_player();
+        crate::priority::apnap_order(active, self.num_players()).skip(1)
+            .find(|p| self.combat.as_ref()
+                .is_some_and(|c| c.attackers.iter().any(|a| a.defending_player == *p)))
+            .unwrap_or_else(|| crate::priority::next_in_turn_order(active, self.num_players()))
+    }
+
     /// Move into the DeclareBlockers sub-step.
     pub fn enter_declare_blockers(&mut self) {
         if let Some(c) = self.combat.as_mut() {
@@ -1101,93 +1071,38 @@ impl GameState {
         // Batch event.
         self.emit(GameEvent::BlocksDeclared { blockers: valid });
 
-        // Flag first-strike for the engine to gate the FS sub-step.
-        // Recompute every declare-blockers — blockers may grant reach
-        // to attackers, FS to blockers, etc.
-        let has_fs = self.any_combatant_has_first_strike();
-        let combat = self.combat.as_mut().unwrap();
-        combat.has_first_strike = has_fs;
-        // CR 509.2 — if any attacker is blocked by multiple creatures,
-        // pause in OrderBlockers for the active player to choose the
-        // damage-assignment order. Otherwise skip the substep.
-        let needs_ordering = combat.attackers.iter()
-            .any(|a| a.blocked_by.len() >= 2);
-        combat.phase = if needs_ordering {
-            CombatPhase::OrderBlockers
-        } else {
-            CombatPhase::PostDeclareBlockers
-        };
+        self.combat.as_mut().unwrap().phase = CombatPhase::PostDeclareBlockers;
     }
 
-    /// CR 509.2 — apply the active player's damage-assignment ordering.
-    ///
-    /// Each ordering is `(attacker, ordered_blockers)`. For every
-    /// multi-blocked attacker, the ordering must be a permutation of
-    /// that attacker's current `blocked_by` set; otherwise the entry
-    /// is rejected. Attackers with 0 or 1 blocker don't need an
-    /// ordering and may be omitted; including one is a no-op.
-    ///
-    /// Returns `true` if every multi-blocked attacker received a valid
-    /// ordering and the phase advanced to [`CombatPhase::PostDeclareBlockers`].
-    /// Returns `false` (phase unchanged) if any multi-blocked attacker
-    /// is missing a valid ordering — lets the caller re-prompt.
-    pub fn apply_blocker_ordering(
-        &mut self,
-        orderings: Vec<(ObjectId, Vec<ObjectId>)>,
-    ) -> bool {
-        let Some(combat) = self.combat.as_mut() else { return false; };
-        if combat.phase != CombatPhase::OrderBlockers { return false; }
-
-        use crate::collections::HashSet;
-        // Validate + apply each ordering.
-        for (atk_id, new_order) in &orderings {
-            let Some(atk) = combat.attackers.iter_mut()
-                .find(|a| a.object_id == *atk_id) else { continue; };
-            if new_order.len() != atk.blocked_by.len() { continue; }
-            let current: HashSet<ObjectId> = atk.blocked_by.iter().copied().collect();
-            let proposed: HashSet<ObjectId> = new_order.iter().copied().collect();
-            if current != proposed { continue; }
-            atk.blocked_by = new_order.clone();
-        }
-
-        // Verify every multi-blocked attacker now has an accepted
-        // ordering. Simplest check: every multi-blocked attacker must
-        // appear in `orderings` with a valid permutation — which, since
-        // invalid entries are skipped above, means the attacker's
-        // `blocked_by` now matches the corresponding `new_order`.
-        let all_ordered = combat.attackers.iter()
-            .filter(|a| a.blocked_by.len() >= 2)
-            .all(|a| {
-                orderings.iter().any(|(id, order)|
-                    *id == a.object_id && *order == a.blocked_by)
-            });
-        if !all_ordered { return false; }
-
-        combat.phase = CombatPhase::PostDeclareBlockers;
-        true
+    /// Does this creature have first strike or double strike?
+    fn strikes_first(&self, id: ObjectId) -> bool {
+        self.has_keyword(id, &KeywordAbility::FirstStrike)
+            || self.has_keyword(id, &KeywordAbility::DoubleStrike)
     }
 
-    /// Does any attacker or blocker have First Strike or Double Strike?
-    fn any_combatant_has_first_strike(&self) -> bool {
+    /// CR 510.4 — as the first combat damage step begins: if an attacking or
+    /// blocking creature has first or double strike there are two such steps,
+    /// and which creatures had either is recorded for both. Returns whether
+    /// there are two.
+    pub fn begin_first_strike_step(&mut self) -> bool {
         let Some(combat) = self.combat.as_ref() else { return false; };
-        let ids = combat.attackers.iter().map(|a| a.object_id)
-            .chain(combat.blockers.iter().map(|b| b.object_id));
-        for id in ids {
-            if self.has_keyword(id, &KeywordAbility::FirstStrike)
-                || self.has_keyword(id, &KeywordAbility::DoubleStrike)
-            {
-                return true;
-            }
-        }
-        false
+        let ids: Vec<ObjectId> = combat.attackers.iter().map(|a| a.object_id)
+            .chain(combat.blockers.iter().map(|b| b.object_id))
+            .filter(|&id| self.strikes_first(id))
+            .collect();
+        if ids.is_empty() { return false; }
+        let combat = self.combat.as_mut().unwrap();
+        combat.first_strikers = Some(ids);
+        combat.phase = CombatPhase::FirstStrikeDamage;
+        true
     }
 
     /// Post an explicit damage distribution for a multi-blocker
     /// attacker. Overrides the default for that attacker when
     /// `deal_combat_damage` runs.
     ///
-    /// Rejects distributions that violate CR 510.1c (order mismatch,
-    /// sub-lethal to an earlier blocker, wrong total). Returns `true`
+    /// Rejects distributions that violate CR 510.1c (not its blockers,
+    /// wrong total, trample past a blocker not assigned lethal damage). Returns `true`
     /// on acceptance. Subsequent accepted calls for the same attacker
     /// replace the prior assignment.
     pub fn set_damage_assignment(&mut self, assignment: DamageAssignment) -> bool {
@@ -1204,75 +1119,36 @@ impl GameState {
 
     /// CR 510.1c legality predicate for a proposed assignment.
     ///
-    /// Rules enforced:
-    /// 1. Each `(blocker, amount)` entry appears in `blocked_by` order
-    ///    (distribution is a prefix of the ordered blocker list).
-    /// 2. Every entry **except possibly the last** assigns ≥ the
-    ///    blocker's lethal damage (toughness − marked damage, or 1 if
-    ///    the attacker has deathtouch per CR 702.2c).
-    /// 3. Sum rule:
-    ///    - non-trample: sum == attacker's computed power.
-    ///    - trample (CR 702.19b): sum ≤ computed power; any shortfall
-    ///      (overflow to defender) requires every blocker to have
-    ///      received ≥ lethal.
+    /// Each entry names a different live blocker of `attacker`. Their
+    /// amounts sum to the attacker's computed power, divided as its
+    /// controller chooses. With trample (CR 702.19b) they may sum to less,
+    /// the rest going to what it attacks, if every live blocker is assigned
+    /// at least lethal damage.
     pub fn is_legal_damage_assignment(
         &self,
         attacker: ObjectId,
         distribution: &[(ObjectId, u32)],
     ) -> bool {
-        let Some(combat) = self.combat.as_ref() else { return false; };
-        let Some(_atk) = combat.attackers.iter().find(|a| a.object_id == attacker)
-            else { return false; };
-        // CR 510.1c — damage is assigned to the original ordered
-        // blockers "as though creatures dealt lethal damage weren't
-        // there". Filter the declared order to surviving blockers
-        // before checking prefix/lethal/sum rules.
-        let live_blocked_by = self.live_blockers_of(attacker);
-
-        // Rule 1a — length ≤ live_blocked_by length.
-        if distribution.len() > live_blocked_by.len() { return false; }
-        // Rule 1b — order matches prefix of live_blocked_by.
+        if !self.combat.as_ref().is_some_and(|c| c.is_attacker(attacker)) { return false; }
+        let live = self.live_blockers_of(attacker);
         for (i, (id, _)) in distribution.iter().enumerate() {
-            if live_blocked_by[i] != *id { return false; }
-        }
-
-        let has_dt = self.has_keyword(attacker, &KeywordAbility::Deathtouch);
-        let has_trample = self.has_keyword(attacker, &KeywordAbility::Trample);
-        let lethal_of = |blk: ObjectId| -> u32 {
-            if has_dt { 1 } else { remaining_lethal(self, blk) }
-        };
-
-        // Rule 2 — earlier entries must have ≥ lethal.
-        for i in 0..distribution.len().saturating_sub(1) {
-            let (blk, amt) = distribution[i];
-            if amt < lethal_of(blk) { return false; }
-        }
-
-        // Rule 3 — sum constraint.
-        let atk_power = self.computed_power(attacker).unwrap_or(0);
-        if atk_power <= 0 {
-            return distribution.iter().all(|(_, a)| *a == 0);
-        }
-        let atk_power = atk_power as u32;
-        let total: u32 = distribution.iter().map(|(_, a)| *a).sum();
-
-        if has_trample {
-            if total > atk_power { return false; }
-            if total < atk_power {
-                // Overflow to defender — every live blocker must have
-                // received ≥ lethal.
-                if distribution.len() < live_blocked_by.len() { return false; }
-                for (blk, amt) in distribution {
-                    if *amt < lethal_of(*blk) { return false; }
-                }
+            if !live.contains(id) || distribution[..i].iter().any(|(b, _)| b == id) {
+                return false;
             }
-            true
-        } else {
-            total == atk_power
         }
+        let power = self.computed_power(attacker).unwrap_or(0).max(0) as u64;
+        let total: u64 = distribution.iter().map(|(_, a)| u64::from(*a)).sum();
+        if total == power { return true; }
+        total < power
+            && self.has_keyword(attacker, &KeywordAbility::Trample)
+            && live.iter().all(|&blk| {
+                let assigned = distribution.iter().find(|(b, _)| *b == blk).map_or(0, |(_, a)| *a);
+                assigned >= lethal_assignment(self, attacker, blk)
+            })
     }
 
-    /// CR 511: assign and deal combat damage (regular strike).
+    /// CR 510.1-510.2: assign and deal combat damage in the only combat
+    /// damage step, or in the second of two.
     ///
     /// Each attacker:
     /// - If unblocked: full damage → defending player (or planeswalker).
@@ -1281,42 +1157,26 @@ impl GameState {
     ///   [`default_damage_distribution`].
     /// Each blocker deals its power to the attacker it blocks.
     ///
-    /// Creatures with First Strike (and without Double Strike) that
-    /// already dealt damage in the first-strike sub-step are skipped —
-    /// they've already hit. Creatures that died during first-strike
-    /// (marked damage ≥ toughness) are also skipped, matching the
-    /// CR 510.2 intent without relying on the SBA to remove them
-    /// mid-combat. Double Strike deals damage in both passes.
-    ///
-    /// Advances combat phase to `EndOfCombat`. Damage events carry
-    /// `is_combat = true`.
+    /// In the second step only creatures that had neither first nor double
+    /// strike as the first began, and those that have double strike now,
+    /// deal damage (CR 510.4, 702.7c). Damage events carry `is_combat = true`.
     pub fn deal_combat_damage(&mut self) {
-        let Some(combat) = self.combat.clone() else { return; };
-        let first_strike_already_ran = combat.first_strike_done;
-        self.deal_damage_pass(&combat, DamagePass::Regular { first_strike_already_ran });
-        if let Some(c) = self.combat.as_mut() {
-            c.phase = CombatPhase::EndOfCombat;
-        }
+        self.deal_damage_pass(PendingDamagePass::Regular);
     }
 
-    /// CR 510.2-510.5 — first-strike damage sub-step.
-    ///
-    /// Runs the damage pass filtered to creatures that have First Strike
-    /// or Double Strike. Creatures without either keyword deal no damage
-    /// in this pass. Called by the engine when
-    /// [`CombatState::has_first_strike`] is set.
+    /// CR 510.4 — deal combat damage in the first of two combat damage
+    /// steps: only creatures that had first or double strike as it began.
+    /// The engine begins the step with [`Self::begin_first_strike_step`].
     pub fn deal_first_strike_damage(&mut self) {
-        let Some(combat) = self.combat.clone() else { return; };
-        self.deal_damage_pass(&combat, DamagePass::FirstStrike);
-        if let Some(c) = self.combat.as_mut() {
-            c.first_strike_done = true;
-            c.phase = CombatPhase::RegularDamage;
+        if self.combat.as_ref().is_some_and(|c| c.first_strikers.is_none()) {
+            self.begin_first_strike_step();
         }
+        self.deal_damage_pass(PendingDamagePass::FirstStrike);
     }
 
-    /// Shared damage-pass implementation used by both the first-strike
-    /// sub-step and regular combat damage.
-    fn deal_damage_pass(&mut self, combat: &CombatState, pass: DamagePass) {
+    /// Shared damage-pass implementation used by both combat damage steps.
+    fn deal_damage_pass(&mut self, pass: PendingDamagePass) {
+        let Some(combat) = self.combat.clone() else { return; };
         // CR 510.1 — damage within a single pass is assigned
         // simultaneously, so snapshot which combatants are dead going
         // INTO this pass. Mid-pass deaths don't prevent their damage.
@@ -1333,7 +1193,6 @@ impl GameState {
             if atk_power <= 0 { continue; }
 
             let has_trample = self.has_keyword(atk.object_id, &KeywordAbility::Trample);
-            let has_dt = self.has_keyword(atk.object_id, &KeywordAbility::Deathtouch);
 
             // --- Attacker → defender / blockers ---
             if !atk.is_blocked {
@@ -1379,14 +1238,8 @@ impl GameState {
                         } else { 0 };
                         (a.distribution.clone(), overflow)
                     }
-                    None if has_trample => trample_damage_distribution(
-                        self, &live_blockers, atk_power as u32, has_dt),
-                    None => (
-                        default_damage_distribution(
-                            self, atk.object_id, &live_blockers,
-                            atk_power as u32),
-                        0u32,
-                    ),
+                    None => default_damage_distribution(
+                        self, atk.object_id, &live_blockers, atk_power as u32),
                 };
                 for (blk, amt) in dist {
                     self.deal_damage(
@@ -1442,18 +1295,16 @@ impl GameState {
             .chain(combat.blockers.iter().map(|b| b.object_id))
             .filter(|id| self.is_dead_in_combat(*id))
             .collect();
-        let internal_pass = match pass {
-            PendingDamagePass::FirstStrike => DamagePass::FirstStrike,
-            PendingDamagePass::Regular => DamagePass::Regular {
-                first_strike_already_ran: combat.first_strike_done,
-            },
-        };
         combat.attackers.iter()
             .filter(|a| {
                 if dead.contains(&a.object_id) { return false; }
-                if !self.should_deal_damage_this_pass(a.object_id, internal_pass) {
+                if !self.should_deal_damage_this_pass(a.object_id, pass) {
                     return false;
                 }
+                // CR 510.1a — a creature that would assign 0 or less
+                // assigns none.
+                let power = self.computed_power(a.object_id).unwrap_or(0);
+                if power <= 0 { return false; }
                 let live: Vec<ObjectId> = a.blocked_by.iter()
                     .copied()
                     .filter(|id| !dead.contains(id))
@@ -1466,14 +1317,7 @@ impl GameState {
                 if live.len() == 1
                     && self.has_keyword(a.object_id, &KeywordAbility::Trample)
                 {
-                    let power = self.computed_power(a.object_id).unwrap_or(0);
-                    if power <= 0 { return false; }
-                    let has_dt = self.has_keyword(
-                        a.object_id, &KeywordAbility::Deathtouch);
-                    let lethal = if has_dt { 1 } else {
-                        remaining_lethal(self, live[0])
-                    };
-                    return (power as u32) > lethal;
+                    return (power as u32) > lethal_assignment(self, a.object_id, live[0]);
                 }
                 false
             })
@@ -1481,18 +1325,16 @@ impl GameState {
             .collect()
     }
 
-    /// Is this creature eligible to deal damage in the given pass?
-    fn should_deal_damage_this_pass(&self, id: ObjectId, pass: DamagePass) -> bool {
-        let has_fs = self.has_keyword(id, &KeywordAbility::FirstStrike);
-        let has_ds = self.has_keyword(id, &KeywordAbility::DoubleStrike);
-        match pass {
-            DamagePass::FirstStrike => has_fs || has_ds,
-            DamagePass::Regular { first_strike_already_ran } => {
-                if !first_strike_already_ran { return true; }
-                // FS pass already ran: FS-only creatures skip this pass.
-                // DoubleStrike hits both passes.
-                has_ds || !has_fs
-            }
+    /// Does this creature deal damage in the given combat damage step
+    /// (CR 510.4)?
+    fn should_deal_damage_this_pass(&self, id: ObjectId, pass: PendingDamagePass) -> bool {
+        let first = self.combat.as_ref().and_then(|c| c.first_strikers.as_ref());
+        match (pass, first) {
+            (PendingDamagePass::FirstStrike, Some(ids)) => ids.contains(&id),
+            (PendingDamagePass::FirstStrike, None) => self.strikes_first(id),
+            (PendingDamagePass::Regular, Some(ids)) => !ids.contains(&id)
+                || self.has_keyword(id, &KeywordAbility::DoubleStrike),
+            (PendingDamagePass::Regular, None) => true,
         }
     }
 
@@ -1500,11 +1342,13 @@ impl GameState {
     /// combatants that died during the first-strike pass so they don't
     /// strike in the regular pass. Mirrors CR 704.5g (lethal damage)
     /// and CR 702.2b (deathtouch lethality) without involving the SBA
-    /// loop.
+    /// loop. Damage destroys, so it never makes an indestructible creature
+    /// dead (CR 702.12b).
     pub(crate) fn is_dead_in_combat(&self, id: ObjectId) -> bool {
         let Some(obj) = self.objects.get(id) else { return true; };
         let Some(t) = self.computed_toughness(id) else { return false; };
         if t <= 0 { return true; }
+        if self.has_keyword(id, &KeywordAbility::Indestructible) { return false; }
         if (obj.damage_marked as i32) >= t { return true; }
         if obj.damage_marked > 0 && obj.has_deathtouch_damage { return true; }
         false
@@ -1573,108 +1417,47 @@ impl GameState {
 // Default damage distribution (CR 510.1c)
 // =============================================================================
 
-/// Distribute `amount` across `blockers` in their declared order,
-/// assigning at least lethal to each before moving on.
+/// What `attacker` must assign `blocker` for it to be assigned lethal damage:
+/// its computed toughness less the damage already marked on it, or 1 if the
+/// attacker has deathtouch (CR 702.2c, 702.19b). 0 if what is marked is
+/// already lethal.
+pub fn lethal_assignment(state: &GameState, attacker: ObjectId, blocker: ObjectId) -> u32 {
+    let Some(obj) = state.objects.get(blocker) else { return 0; };
+    let toughness = state.computed_toughness(blocker).unwrap_or(0).max(0) as u32;
+    let left = toughness.saturating_sub(obj.damage_marked);
+    if state.has_keyword(attacker, &KeywordAbility::Deathtouch) { left.min(1) } else { left }
+}
+
+/// The division of `amount` that kills the most of `blockers`, and what is
+/// left for the player or permanent attacked. The cheapest to kill are
+/// assigned lethal damage first, an indestructible one after the rest. With
+/// trample, what exceeds lethal damage to them all goes past (CR 702.19b);
+/// otherwise it goes to the last one assigned.
 ///
-/// "Lethal" means enough to bring the blocker from its current marked
-/// damage to its toughness — so a 2/2 blocker that already has 1
-/// damage requires only 1 more to die.
-///
-/// If the attacker can't meet the lethal threshold for the next
-/// blocker in order, remaining damage piles on the last blocker it
-/// could damage — which matches CR 510.1c's "assigns the rest of its
-/// damage to the next blocker" wording in edge cases.
-///
-/// Returns a list of `(blocker_id, amount)` entries. Blockers that
-/// receive 0 damage are omitted.
+/// Returns `(blocker_id, amount)` entries in `blockers`' order. Blockers
+/// that receive 0 damage are omitted.
 pub fn default_damage_distribution(
     state: &GameState,
-    _attacker: ObjectId,
+    attacker: ObjectId,
     blockers: &[ObjectId],
     amount: u32,
-) -> Vec<(ObjectId, u32)> {
-    if amount == 0 || blockers.is_empty() { return Vec::new(); }
-    if blockers.len() == 1 {
-        return vec![(blockers[0], amount)];
-    }
-
-    let mut out: Vec<(ObjectId, u32)> = Vec::new();
-    let mut remaining = amount;
-    for (i, &blk) in blockers.iter().enumerate() {
-        let last = i == blockers.len() - 1;
-        let lethal = remaining_lethal(state, blk);
-        let assign = if last {
-            remaining
-        } else {
-            // Assign min(remaining, lethal) to this blocker, then
-            // move on. If we can't meet lethal, the blocker takes
-            // whatever's left — but we *must* meet lethal before
-            // moving to the next; the "can't meet" case collapses
-            // to assigning the full remainder here.
-            if remaining < lethal { remaining } else { lethal }
-        };
-        if assign > 0 { out.push((blk, assign)); }
-        remaining -= assign;
-        if remaining == 0 { break; }
-    }
-    out
-}
-
-fn remaining_lethal(state: &GameState, id: ObjectId) -> u32 {
-    let Some(obj) = state.objects.get(id) else { return 0; };
-    let Some(toughness) = obj.raw_toughness_with_counters(None) else { return 0; };
-    if toughness <= 0 { return 0; }
-    (toughness as u32).saturating_sub(obj.damage_marked)
-}
-
-/// CR 702.19b — Trample damage distribution. Assigns the per-blocker
-/// lethal threshold to each blocker in declared order and spills the
-/// remainder to the defender (returned as the second component).
-///
-/// With Deathtouch (CR 702.2c) the lethal threshold drops to 1 per
-/// blocker — a tramping deathtouch creature pushes nearly all its
-/// damage through.
-///
-/// If the attacker doesn't have enough damage to meet the sum of
-/// lethal thresholds, CR 702.19b forbids spilling to the defender;
-/// the available damage is distributed as [`default_damage_distribution`]
-/// would.
-pub fn trample_damage_distribution(
-    state: &GameState,
-    blockers: &[ObjectId],
-    amount: u32,
-    has_deathtouch: bool,
 ) -> (Vec<(ObjectId, u32)>, u32) {
-    if blockers.is_empty() || amount == 0 {
-        return (Vec::new(), amount);
+    let mut cheapest: Vec<(bool, u32, usize)> = blockers.iter().enumerate().map(|(i, &b)| (
+        state.has_keyword(b, &KeywordAbility::Indestructible),
+        lethal_assignment(state, attacker, b), i)).collect();
+    cheapest.sort_unstable();
+    let mut to = vec![0; blockers.len()];
+    let (mut left, mut last) = (amount, None);
+    for &(_, lethal, i) in &cheapest {
+        if left == 0 { break; }
+        to[i] = lethal.min(left);
+        left -= to[i];
+        last = Some(i);
     }
-
-    let per_blocker_lethal = |id: ObjectId| -> u32 {
-        if has_deathtouch { 1 } else { remaining_lethal(state, id) }
-    };
-    let total_lethal: u32 = blockers.iter()
-        .map(|&id| per_blocker_lethal(id))
-        .sum();
-
-    if amount < total_lethal {
-        // Not enough to trample — fall back to the default per-order
-        // distribution. No overflow.
-        return (
-            default_damage_distribution(state, 0, blockers, amount),
-            0,
-        );
+    if !state.has_keyword(attacker, &KeywordAbility::Trample) {
+        if let Some(i) = last { to[i] += std::mem::take(&mut left); }
     }
-
-    // Enough damage for at-least-lethal to every blocker; remainder
-    // overflows to the defender.
-    let mut out: Vec<(ObjectId, u32)> = Vec::new();
-    let mut remaining = amount;
-    for &blk in blockers {
-        let lethal = per_blocker_lethal(blk);
-        if lethal > 0 { out.push((blk, lethal)); }
-        remaining -= lethal;
-    }
-    (out, remaining)
+    (blockers.iter().copied().zip(to).filter(|&(_, n)| n > 0).collect(), left)
 }
 
 // =============================================================================
@@ -2357,7 +2140,7 @@ mod tests {
         s.apply_declared_blockers(vec![BlockerDeclaration {
             blocker: blk, blocking: atk,
         }]);
-        assert!(s.combat.as_ref().unwrap().has_first_strike);
+        assert!(s.begin_first_strike_step());
 
         s.deal_first_strike_damage();
         // Blocker took 2 (lethal). Attacker has no damage yet.
@@ -2441,7 +2224,7 @@ mod tests {
         s.apply_declared_blockers(vec![BlockerDeclaration {
             blocker: blk, blocking: atk,
         }]);
-        assert!(!s.combat.as_ref().unwrap().has_first_strike);
+        assert!(!s.begin_first_strike_step());
 
         s.deal_first_strike_damage();
         // No FS or DS present → no damage.
@@ -2748,9 +2531,7 @@ mod tests {
         ]);
 
         // Attacker's controller chooses: 3 to blk1, 1 to blk2. Legal
-        // per CR 510.1c — blk1's lethal is 2, and 3 ≥ 2, so assigning
-        // more than lethal to an earlier blocker and spilling the
-        // remainder to the next is a valid choice.
+        // per CR 510.1c, as any division of its 4 is.
         let accepted = s.set_damage_assignment(DamageAssignment {
             attacker: atk,
             distribution: vec![(blk1, 3), (blk2, 1)],
@@ -2760,8 +2541,6 @@ mod tests {
         assert_eq!(s.objects.get(blk1).unwrap().damage_marked, 3);
         assert_eq!(s.objects.get(blk2).unwrap().damage_marked, 1);
     }
-
-    // --- CR 509.2 blocker ordering -----------------------------------------
 
     fn put_multi_block_scenario(s: &mut GameState)
         -> (ObjectId, ObjectId, ObjectId)
@@ -2785,133 +2564,37 @@ mod tests {
     }
 
     #[test]
-    fn apply_declared_blockers_multi_block_enters_order_phase() {
+    fn blocks_are_followed_by_priority_however_many_block() {
         let mut s = GameState::new(2, 0);
         let _ = put_multi_block_scenario(&mut s);
         assert_eq!(s.combat.as_ref().unwrap().phase,
-            CombatPhase::OrderBlockers,
-            "multi-block must pause in OrderBlockers for CR 509.2");
-    }
-
-    #[test]
-    fn apply_declared_blockers_single_block_skips_order_phase() {
-        let mut s = GameState::new(2, 0);
-        s.begin_combat();
-        let atk = put_creature(&mut s, 0, 3, 3);
-        ready(atk, &mut s);
-        s.apply_declared_attackers(vec![AttackerDeclaration {
-            attacker: atk, defending: DefendingEntity::Player(1),
-        }]);
-        s.enter_declare_blockers();
-        let blk = put_creature(&mut s, 1, 2, 2);
-        ready(blk, &mut s);
-        s.apply_declared_blockers(vec![
-            BlockerDeclaration { blocker: blk, blocking: atk },
-        ]);
-        assert_eq!(s.combat.as_ref().unwrap().phase,
             CombatPhase::PostDeclareBlockers,
-            "single-blocker combat skips the ordering substep");
-    }
-
-    #[test]
-    fn apply_blocker_ordering_reorders_blocked_by() {
-        let mut s = GameState::new(2, 0);
-        let (atk, b1, b2) = put_multi_block_scenario(&mut s);
-        // Declared order was (b1, b2); active player reorders to (b2, b1).
-        let applied = s.apply_blocker_ordering(vec![(atk, vec![b2, b1])]);
-        assert!(applied, "valid permutation must be accepted");
-        assert_eq!(s.combat.as_ref().unwrap()
-            .attacker(atk).unwrap().blocked_by, vec![b2, b1]);
-        assert_eq!(s.combat.as_ref().unwrap().phase,
-            CombatPhase::PostDeclareBlockers);
-    }
-
-    #[test]
-    fn apply_blocker_ordering_rejects_non_permutation() {
-        let mut s = GameState::new(2, 0);
-        let (atk, b1, _b2) = put_multi_block_scenario(&mut s);
-        // Missing b2 — not a permutation.
-        let applied = s.apply_blocker_ordering(vec![(atk, vec![b1])]);
-        assert!(!applied, "non-permutation must be rejected");
-        assert_eq!(s.combat.as_ref().unwrap().phase,
-            CombatPhase::OrderBlockers, "phase stays for re-prompt");
-    }
-
-    #[test]
-    fn apply_blocker_ordering_affects_default_damage_distribution() {
-        // Declared order (b1=2/2, b2=1/4) would default to 2 damage
-        // to b1 (lethal) and 3 to b2 (not lethal). After reordering to
-        // (b2 first, b1 second), b2's lethal is 4, so 4 go to b2 and
-        // 1 to b1.
-        let mut s = GameState::new(2, 0);
-        let (atk, b1, b2) = put_multi_block_scenario(&mut s);
-        assert!(s.apply_blocker_ordering(vec![(atk, vec![b2, b1])]));
-        s.deal_combat_damage();
-        assert_eq!(s.objects.get(b2).unwrap().damage_marked, 4,
-            "reordered first blocker takes its lethal first");
-        assert_eq!(s.objects.get(b1).unwrap().damage_marked, 1,
-            "remaining damage piles on the second blocker");
+            "CR 509.2: there is no damage order to choose");
     }
 
     // --- CR 510.1c legality -----------------------------------------------
 
-    /// Set up a 5/5 attacker with two blockers in declared order
-    /// (b1=2/2, b2=1/4). Returns `(atk, b1, b2)`.
-    fn legality_scenario(s: &mut GameState) -> (ObjectId, ObjectId, ObjectId) {
-        let (atk, b1, b2) = put_multi_block_scenario(s);
-        // Put the ordering into PostDeclareBlockers so the validator's
-        // `combat.attackers[].blocked_by` reflects the declared order.
-        s.apply_blocker_ordering(vec![(atk, vec![b1, b2])]);
-        (atk, b1, b2)
-    }
-
     #[test]
-    fn legality_accepts_exactly_lethal_in_order() {
+    fn legality_accepts_any_division_among_the_blockers() {
+        // CR 510.1c: a 5/5 blocked by a 2/2 and a 1/4 divides its 5 damage
+        // as its controller chooses, in any order, lethal or not.
         let mut s = GameState::new(2, 0);
-        let (atk, b1, b2) = legality_scenario(&mut s);
-        // atk power = 5. Lethal to b1 (t=2) is 2; rest = 3 to b2.
-        assert!(s.is_legal_damage_assignment(
-            atk, &[(b1, 2), (b2, 3)]));
-    }
-
-    #[test]
-    fn legality_accepts_overkill_to_earlier_blocker() {
-        let mut s = GameState::new(2, 0);
-        let (atk, b1, b2) = legality_scenario(&mut s);
-        assert!(s.is_legal_damage_assignment(
-            atk, &[(b1, 3), (b2, 2)]));
-    }
-
-    #[test]
-    fn legality_accepts_all_damage_to_first_blocker() {
-        let mut s = GameState::new(2, 0);
-        let (atk, b1, _b2) = legality_scenario(&mut s);
-        // Prefix distribution — b2 implicitly gets 0.
+        let (atk, b1, b2) = put_multi_block_scenario(&mut s);
+        for n in 0..=5 {
+            assert!(s.is_legal_damage_assignment(atk, &[(b1, n), (b2, 5 - n)]), "{n} to the 2/2");
+            assert!(s.is_legal_damage_assignment(atk, &[(b2, 5 - n), (b1, n)]), "{n}, reversed");
+        }
         assert!(s.is_legal_damage_assignment(atk, &[(b1, 5)]));
-    }
-
-    #[test]
-    fn legality_rejects_sub_lethal_to_earlier_blocker() {
-        let mut s = GameState::new(2, 0);
-        let (atk, b1, b2) = legality_scenario(&mut s);
-        // b1 gets 1 (< lethal 2), b2 gets 4. Illegal.
-        assert!(!s.is_legal_damage_assignment(
-            atk, &[(b1, 1), (b2, 4)]));
-    }
-
-    #[test]
-    fn legality_rejects_order_mismatch() {
-        let mut s = GameState::new(2, 0);
-        let (atk, b1, b2) = legality_scenario(&mut s);
-        // Distribution swaps b1/b2; blocked_by order is [b1, b2].
-        assert!(!s.is_legal_damage_assignment(
-            atk, &[(b2, 4), (b1, 1)]));
+        assert!(s.is_legal_damage_assignment(atk, &[(b2, 5)]));
+        // But not twice to one, nor to something that isn't blocking it.
+        assert!(!s.is_legal_damage_assignment(atk, &[(b1, 2), (b1, 3)]));
+        assert!(!s.is_legal_damage_assignment(atk, &[(b1, 2), (atk, 3)]));
     }
 
     #[test]
     fn legality_rejects_sum_mismatch() {
         let mut s = GameState::new(2, 0);
-        let (atk, b1, b2) = legality_scenario(&mut s);
+        let (atk, b1, b2) = put_multi_block_scenario(&mut s);
         // Sum 4 ≠ atk_power 5.
         assert!(!s.is_legal_damage_assignment(
             atk, &[(b1, 2), (b2, 2)]));
@@ -2920,14 +2603,11 @@ mod tests {
     #[test]
     fn legality_trample_allows_overflow_when_all_lethal() {
         let mut s = GameState::new(2, 0);
-        let (atk, b1, b2) = legality_scenario(&mut s);
+        let (atk, b1, b2) = put_multi_block_scenario(&mut s);
         s.objects.get_mut(atk).unwrap().characteristics.keywords
             .push(KeywordAbility::Trample);
-        // b1 lethal=2, b2 lethal=4. Assign [2, 4] = 6, but atk_power=5,
-        // so sum > power → reject. Use [2, 3]: sum 5, b2 needs 4 lethal
-        // but got 3. It's the last entry, so legal for non-trample.
-        // For trample with sum == power, no overflow, same legality
-        // check as non-trample (last entry free).
+        // b1 lethal=2, b2 lethal=4: 5 power can't kill both, so all of it
+        // must stay on the blockers, divided in any way.
         assert!(s.is_legal_damage_assignment(
             atk, &[(b1, 2), (b2, 3)]));
     }
@@ -2935,7 +2615,7 @@ mod tests {
     #[test]
     fn legality_trample_rejects_overflow_without_lethal_to_all() {
         let mut s = GameState::new(2, 0);
-        let (atk, b1, b2) = legality_scenario(&mut s);
+        let (atk, b1, b2) = put_multi_block_scenario(&mut s);
         s.objects.get_mut(atk).unwrap().characteristics.keywords
             .push(KeywordAbility::Trample);
         // Set atk_power higher to make overflow possible.
@@ -2953,12 +2633,12 @@ mod tests {
     #[test]
     fn set_damage_assignment_rejects_illegal() {
         let mut s = GameState::new(2, 0);
-        let (atk, b1, b2) = legality_scenario(&mut s);
+        let (atk, b1, b2) = put_multi_block_scenario(&mut s);
         let accepted = s.set_damage_assignment(DamageAssignment {
             attacker: atk,
-            distribution: vec![(b1, 0), (b2, 5)],
+            distribution: vec![(b1, 1), (b2, 3)],
         });
-        assert!(!accepted, "sub-lethal to earlier blocker must be rejected");
+        assert!(!accepted, "an attacker assigns all its damage");
         assert!(s.combat.as_ref().unwrap().damage_assignments.is_empty(),
             "rejected assignment must not be stored");
     }
@@ -2969,27 +2649,36 @@ mod tests {
     fn default_distribution_single_blocker_gets_all() {
         let mut s = GameState::new(2, 0);
         let b = put_creature(&mut s, 1, 2, 2);
-        let dist = default_damage_distribution(&s, 1, &[b], 5);
+        let (dist, past) = default_damage_distribution(&s, 1, &[b], 5);
+        assert_eq!(past, 0);
         assert_eq!(dist, vec![(b, 5)]);
     }
 
     #[test]
-    fn default_distribution_assigns_lethal_in_order() {
+    fn default_distribution_assigns_lethal_then_the_rest() {
         let mut s = GameState::new(2, 0);
         let b1 = put_creature(&mut s, 1, 1, 2);
         let b2 = put_creature(&mut s, 1, 1, 3);
-        let dist = default_damage_distribution(&s, 1, &[b1, b2], 4);
+        let (dist, past) = default_damage_distribution(&s, 1, &[b1, b2], 4);
+        assert_eq!(past, 0);
         assert_eq!(dist, vec![(b1, 2), (b2, 2)]);
     }
 
     #[test]
-    fn default_distribution_insufficient_damage_piles_on_first() {
+    fn default_distribution_kills_the_most_blockers() {
         let mut s = GameState::new(2, 0);
-        let b1 = put_creature(&mut s, 1, 1, 5); // needs 5 for lethal
+        let b1 = put_creature(&mut s, 1, 1, 5);
         let b2 = put_creature(&mut s, 1, 1, 3);
-        // Only 3 damage, can't meet lethal on b1 — pile on b1 anyway.
-        let dist = default_damage_distribution(&s, 1, &[b1, b2], 3);
-        assert_eq!(dist, vec![(b1, 3)]);
+        let b3 = put_creature(&mut s, 1, 1, 1);
+        s.objects.get_mut(b3).unwrap().characteristics.keywords
+            .push(KeywordAbility::Indestructible);
+        for (power, want) in [
+            (3, vec![(b2, 3)]),
+            (5, vec![(b1, 2), (b2, 3)]),
+            (9, vec![(b1, 5), (b2, 3), (b3, 1)]),
+        ] {
+            assert_eq!(default_damage_distribution(&s, 1, &[b1, b2, b3], power), (want, 0));
+        }
     }
 
     #[test]
@@ -2998,7 +2687,8 @@ mod tests {
         let b1 = put_creature(&mut s, 1, 1, 2);
         s.objects.get_mut(b1).unwrap().mark_damage(1); // lethal now 1
         let b2 = put_creature(&mut s, 1, 1, 3);
-        let dist = default_damage_distribution(&s, 1, &[b1, b2], 4);
+        let (dist, past) = default_damage_distribution(&s, 1, &[b1, b2], 4);
+        assert_eq!(past, 0);
         assert_eq!(dist, vec![(b1, 1), (b2, 3)]);
     }
 
@@ -3406,7 +3096,6 @@ mod tests {
             BlockerDeclaration { blocker: b2, blocking: atk },
             BlockerDeclaration { blocker: b3, blocking: atk },
         ]);
-        s.apply_blocker_ordering(vec![(atk, vec![b1, b2, b3])]);
 
         assert_eq!(s.live_blockers_of(atk), vec![b1, b2, b3],
             "all three alive before any damage marks");
@@ -3421,10 +3110,8 @@ mod tests {
 
     #[test]
     fn is_legal_damage_assignment_rejects_distribution_over_dead_blocker() {
-        // Distributions must start at the first LIVE blocker and run
-        // forward from there. A distribution that assigns damage to a
-        // lethally-damaged blocker (or skips a live one in favor of a
-        // dead one) is illegal under CR 510.1c.
+        // A distribution that assigns damage to a blocker that is already
+        // dead is illegal.
         let mut s = GameState::new(2, 0);
         s.begin_combat();
         let atk = put_creature(&mut s, 0, 4, 4);
@@ -3442,7 +3129,6 @@ mod tests {
             BlockerDeclaration { blocker: b2, blocking: atk },
             BlockerDeclaration { blocker: b3, blocking: atk },
         ]);
-        s.apply_blocker_ordering(vec![(atk, vec![b1, b2, b3])]);
         // Kill B1 and B2.
         s.objects.get_mut(b1).unwrap().damage_marked = 1;
         s.objects.get_mut(b2).unwrap().damage_marked = 2;
@@ -3450,9 +3136,9 @@ mod tests {
         // Illegal: dumps all damage onto the dead B1.
         assert!(!s.is_legal_damage_assignment(atk, &[(b1, 4)]),
             "distribution that targets a dead blocker is illegal");
-        // Illegal: references a dead blocker as prefix.
+        // Illegal: some of it does.
         assert!(!s.is_legal_damage_assignment(atk, &[(b1, 1), (b3, 3)]),
-            "prefix that starts with a dead blocker is illegal");
+            "a distribution naming a dead blocker is illegal");
         // Legal: all damage to the sole live blocker.
         assert!(s.is_legal_damage_assignment(atk, &[(b3, 4)]),
             "distribution over the live blocker is legal");
@@ -3481,7 +3167,6 @@ mod tests {
             BlockerDeclaration { blocker: b1, blocking: atk },
             BlockerDeclaration { blocker: b2, blocking: atk },
         ]);
-        s.apply_blocker_ordering(vec![(atk, vec![b1, b2])]);
         // Kill B1 before the regular pass.
         s.objects.get_mut(b1).unwrap().damage_marked = 1;
 
@@ -3654,39 +3339,22 @@ mod tests {
     }
 
     #[test]
-    fn ordering_targets_and_match() {
-        // Attacker 1 blocked by [10, 11]; legal orderings are the two perms.
-        let legal = vec![
-            Action::OrderBlockers { orderings: vec![(1, vec![10, 11])] },
-            Action::OrderBlockers { orderings: vec![(1, vec![11, 10])] },
-        ];
-        let targets = ordering_targets(&legal);
-        assert_eq!(targets.len(), 1);
-        assert_eq!(targets[0].0, 1);
-        assert_eq!(targets[0].1.len(), 2);
-        // Order within the attacker's list matters (it's the damage order).
-        assert!(match_ordering(&legal, &[(1, vec![11, 10])]).is_some());
-        assert!(match_ordering(&legal, &[(1, vec![10, 11])]).is_some());
-        // A non-permutation / un-offered order → None.
-        assert!(match_ordering(&legal, &[(1, vec![10, 99])]).is_none());
-    }
-
-    #[test]
     fn damage_targets_and_match() {
         let da = |atk, dist: Vec<(ObjectId, u32)>| DamageAssignment { attacker: atk, distribution: dist };
-        // Attacker 1 (power 3) over blockers [10 (2 tough), 11]: lethal-first or all-on-first.
+        // Attacker 1 (power 3) over blockers 10 and 11.
         let legal = vec![
             Action::AssignCombatDamage { distributions: vec![da(1, vec![(10, 2), (11, 1)])] },
-            Action::AssignCombatDamage { distributions: vec![da(1, vec![(10, 3)])] },
+            Action::AssignCombatDamage { distributions: vec![da(1, vec![(10, 3), (11, 0)])] },
         ];
         let targets = damage_targets(&legal);
         assert_eq!(targets.len(), 1);
         assert_eq!(targets[0].0, 1);
-        // Longest distribution's order = [10, 11].
         assert_eq!(targets[0].1, vec![10, 11]);
         assert!(match_damage(&legal, &[da(1, vec![(10, 2), (11, 1)])]).is_some());
         assert!(match_damage(&legal, &[da(1, vec![(10, 3)])]).is_some());
-        // Amounts that weren't enumerated (illegal split) → None.
+        // In any order of entries.
+        assert!(match_damage(&legal, &[da(1, vec![(11, 1), (10, 2)])]).is_some());
+        // Amounts that weren't enumerated → None.
         assert!(match_damage(&legal, &[da(1, vec![(10, 1), (11, 2)])]).is_none());
     }
 }

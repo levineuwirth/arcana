@@ -3808,6 +3808,7 @@ pub(crate) fn enter_tapped_attacking(state: &mut GameState, id: ObjectId, contro
         (0..state.num_players()).find(|p| *p != controller).unwrap_or(0)
     });
     if let Some(combat) = state.combat.as_mut() {
+        combat.any_attacked = true;
         combat.attackers.push(crate::combat::AttackerInfo {
             object_id: id,
             defending_player,

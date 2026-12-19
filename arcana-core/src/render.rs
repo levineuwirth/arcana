@@ -413,7 +413,7 @@ pub fn render_action(action: &Action, state: &GameState, registry: &CardRegistry
             format!("Block: {}", pairs.join("; "))
         }
         Action::BottomCards(ids) => format!("Bottom {} card(s)", ids.len()),
-        // OrderBlockers / AssignCombatDamage / MakeChoice / SubmitResolutionChoice
+        // AssignCombatDamage / MakeChoice / SubmitResolutionChoice
         // get a debug fallback for now; friendlier phrasing is a polish pass.
         other => format!("{other:?}"),
     }

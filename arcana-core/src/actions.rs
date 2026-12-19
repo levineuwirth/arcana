@@ -316,13 +316,6 @@ pub enum Action {
     /// legal (no blocks).
     DeclareBlockers { blockers: Vec<BlockerDeclaration> },
 
-    /// CR 509.2 — per-attacker damage-assignment **ordering** (not
-    /// amounts). One entry per multi-blocked attacker; each entry
-    /// must be a permutation of that attacker's `blocked_by`.
-    /// Damage *amounts* are chosen later via
-    /// [`Action::AssignCombatDamage`] in the combat-damage step.
-    OrderBlockers { orderings: Vec<(ObjectId, Vec<ObjectId>)> },
-
     /// CR 510.1c — per-attacker damage **distribution** in the combat-
     /// damage sub-step. One [`DamageAssignment`] per multi-blocked
     /// attacker dealing damage this pass. The engine validates each via
@@ -377,7 +370,7 @@ impl Action {
             ActivateAbility { .. } => ActionKind::Activate,
             PlayLand { .. } => ActionKind::PlayLand,
             DeclareAttackers { .. } | DeclareBlockers { .. }
-            | OrderBlockers { .. } | AssignCombatDamage { .. } => {
+            | AssignCombatDamage { .. } => {
                 ActionKind::Combat
             }
             MakeChoice(_) | SubmitResolutionChoice { .. } => ActionKind::ResolutionChoice,
@@ -1069,17 +1062,8 @@ pub enum DecisionContext {
     },
     DeclareAttackers,
     DeclareBlockers,
-    /// CR 509.2 — active player must choose the damage-assignment
-    /// order for each multi-blocked attacker. Answered with
-    /// [`Action::OrderBlockers`]. The `attackers` field lists every
-    /// attacker currently needing an ordering (i.e. blocked by ≥2
-    /// creatures).
-    OrderBlockers {
-        attackers: Vec<ObjectId>,
-    },
     /// CR 510.1c — active player must distribute each multi-blocked
-    /// attacker's combat damage among its blockers in the established
-    /// damage-assignment order. `attackers` lists every attacker
+    /// attacker's combat damage among its blockers. `attackers` lists every attacker
     /// needing a distribution in the current damage sub-step; the
     /// answering [`Action::AssignCombatDamage`] provides one
     /// [`crate::combat::DamageAssignment`] per listed attacker.
@@ -1207,16 +1191,14 @@ mod tests {
     }
 
     #[test]
-    fn is_combat_matches_declaration_and_ordering() {
+    fn is_combat_matches_declaration_and_assignment() {
         let attackers = Action::DeclareAttackers { attackers: vec![] };
         let blockers = Action::DeclareBlockers { blockers: vec![] };
-        let order = Action::OrderBlockers {
-            orderings: vec![],
-        };
+        let assign = Action::AssignCombatDamage { distributions: vec![] };
 
         assert!(attackers.is_combat());
         assert!(blockers.is_combat());
-        assert!(order.is_combat());
+        assert!(assign.is_combat());
         assert!(!cast(1).is_combat());
     }
 

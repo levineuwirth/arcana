@@ -33,8 +33,8 @@ use arcana_core::catalog::{card_info, CardInfo};
 use arcana_core::deck::parse_deck_text;
 use arcana_core::combat::{
     attacker_options, blocker_options, damage_targets, legal_block_declaration,
-    match_attack, match_damage,
-    match_ordering, ordering_targets, AttackerDeclaration, BlockerDeclaration, DamageAssignment,
+    lethal_assignment, match_attack, match_damage,
+    AttackerDeclaration, BlockerDeclaration, DamageAssignment,
     DefendingEntity,
 };
 use arcana_core::effects::KeywordAbility;
@@ -98,30 +98,24 @@ pub struct RecentAction {
 pub enum CombatKind {
     Attackers,
     Blockers,
-    /// Order the blockers of each multi-blocked attacker (damage-assignment order).
-    OrderBlockers,
-    /// Distribute each attacker's combat damage across its ordered blockers.
+    /// Distribute each attacker's combat damage across its blockers.
     AssignDamage,
 }
 
-/// An attacker blocked by ≥2 creatures whose blockers must be put in
-/// damage-assignment order.
-#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
-pub struct OrderingGroup {
-    pub attacker: ObjectId,
-    pub blockers: Vec<ObjectId>,
-}
-
 /// An attacker that must distribute its combat damage. `power` is the total to
-/// assign; `targets` are its blockers already in damage-assignment order;
-/// `trample` allows the sum to be less than `power` (the remainder tramples over
-/// to the defending player).
+/// assign among `targets`, its blockers, in any division; `trample` allows the
+/// sum to be less than `power` (the remainder tramples over to the defending
+/// player) once each target has its `lethal` amount. `auto` is the engine's
+/// suggestion, the division that kills the most. `lethal` and `auto` run
+/// parallel to `targets`.
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 pub struct DamageGroup {
     pub attacker: ObjectId,
     pub power: u32,
     pub trample: bool,
     pub targets: Vec<ObjectId>,
+    pub lethal: Vec<u32>,
+    pub auto: Vec<u32>,
 }
 
 /// One of the human's creatures that may attack, plus the entities it could
@@ -155,8 +149,6 @@ pub struct CombatPrompt {
     /// The attacking creatures the human is defending against (for display /
     /// highlight). Populated when `kind == Blockers`.
     pub incoming: Vec<ObjectId>,
-    /// Populated when `kind == OrderBlockers`.
-    pub orderings: Vec<OrderingGroup>,
     /// Populated when `kind == AssignDamage`.
     pub damage: Vec<DamageGroup>,
 }
@@ -169,8 +161,6 @@ pub struct CombatPrompt {
 pub enum CombatSubmission {
     Attackers { attackers: Vec<AttackerDeclaration> },
     Blockers { blockers: Vec<BlockerDeclaration> },
-    /// Per attacker: its blockers in the chosen damage-assignment order.
-    Order { orderings: Vec<(ObjectId, Vec<ObjectId>)> },
     /// Per attacker: its (blocker, amount) distribution.
     Damage { distributions: Vec<DamageAssignment> },
 }
@@ -328,7 +318,6 @@ fn combat_prompt(state: &GameState, legal: &[Action]) -> Option<CombatPrompt> {
         attackers: Vec::new(),
         blockers: Vec::new(),
         incoming: Vec::new(),
-        orderings: Vec::new(),
         damage: Vec::new(),
     };
 
@@ -354,23 +343,23 @@ fn combat_prompt(state: &GameState, legal: &[Action]) -> Option<CombatPrompt> {
             ..empty()
         });
     }
-    let ord = ordering_targets(legal);
-    if !ord.is_empty() {
-        return Some(CombatPrompt {
-            kind: CombatKind::OrderBlockers,
-            orderings: ord.into_iter()
-                .map(|(attacker, blockers)| OrderingGroup { attacker, blockers }).collect(),
-            ..empty()
-        });
-    }
     let dmg = damage_targets(legal);
     if !dmg.is_empty() {
+        // The engine lists the division that kills the most blockers first.
+        let best: Vec<DamageAssignment> = legal.iter().find_map(|a| match a {
+            Action::AssignCombatDamage { distributions } => Some(distributions.clone()),
+            _ => None,
+        }).unwrap_or_default();
+        let amount = |attacker, t| best.iter().filter(|d| d.attacker == attacker)
+            .flat_map(|d| &d.distribution).find(|(b, _)| *b == t).map_or(0, |(_, n)| *n);
         return Some(CombatPrompt {
             kind: CombatKind::AssignDamage,
             damage: dmg.into_iter().map(|(attacker, targets)| DamageGroup {
                 attacker,
                 power: state.computed_power(attacker).unwrap_or(0).max(0) as u32,
                 trample: state.has_keyword(attacker, &KeywordAbility::Trample),
+                lethal: targets.iter().map(|&t| lethal_assignment(state, attacker, t)).collect(),
+                auto: targets.iter().map(|&t| amount(attacker, t)).collect(),
                 targets,
             }).collect(),
             ..empty()
@@ -1336,7 +1325,7 @@ impl GameCore {
 
     /// Apply an incremental combat declaration built by the frontend. The picked
     /// set is matched against the cached legal enumeration via the
-    /// [`arcana_core::combat`] matchers (so all combat rules — lethal ordering,
+    /// [`arcana_core::combat`] matchers (so all combat rules — menace,
     /// trample, the 1024-declaration cap — stay engine-side); an empty set is the
     /// always-legal "no attacks / no blocks". Returns [`ApplyError::IllegalCombat`]
     /// if the set isn't a legal declaration, so the frontend can re-prompt.
@@ -1357,7 +1346,6 @@ impl GameCore {
             ),
             CombatSubmission::Blockers { blockers } =>
                 (legal_block_declaration(self.session.state(), seat, &blockers), None),
-            CombatSubmission::Order { orderings } => (match_ordering(&self.legal, &orderings), None),
             CombatSubmission::Damage { distributions } => (match_damage(&self.legal, &distributions), None),
         };
         let action = action.ok_or(ApplyError::IllegalCombat { reason })?;
@@ -1571,6 +1559,48 @@ mod tests {
         assert!(match_attack(&legal, &[]).is_some());
     }
 
+    /// A damage prompt tells the client what each blocker is owed, pumps and
+    /// damage already marked included, and a division to start from; a
+    /// division made from it is matched whatever its order.
+    #[test]
+    fn a_damage_prompt_carries_lethal_amounts_and_a_suggestion() {
+        use arcana_core::combat::PendingDamagePass;
+        use arcana_core::objects::{Characteristics, GameObject};
+        use arcana_core::types::{PtValue, TypeLine};
+        use arcana_core::zones::Zone;
+        let reg = CardRegistry::new();
+        let mut s = GameState::new(2, 0);
+        let mut put = |s: &mut GameState, owner, power, toughness| {
+            let id = s.allocate_object_id();
+            let mut obj = GameObject::new(id, owner, Zone::Battlefield, 0, Characteristics {
+                types: TypeLine::CREATURE.into(),
+                power: Some(PtValue::Fixed(power)),
+                toughness: Some(PtValue::Fixed(toughness)),
+                ..Default::default()
+            });
+            obj.status.summoning_sick = false;
+            s.objects.insert(obj);
+            id
+        };
+        let (atk, a, b) = (put(&mut s, 0, 6, 6), put(&mut s, 1, 1, 5), put(&mut s, 1, 1, 3));
+        s.objects.get_mut(atk).unwrap().characteristics.keywords.push(KeywordAbility::Trample);
+        s.objects.get_mut(b).unwrap().damage_marked = 1;
+        s.begin_combat();
+        s.apply_declared_attackers(vec![AttackerDeclaration {
+            attacker: atk, defending: DefendingEntity::Player(1) }]);
+        s.apply_declared_blockers([a, b].map(|blocker| BlockerDeclaration { blocker, blocking: atk }).to_vec());
+        s.combat.as_mut().unwrap().pending_damage_assignment = Some(PendingDamagePass::Regular);
+        let legal = arcana_core::legal_actions::legal_actions(&s, &reg);
+        let prompt = combat_prompt(&s, &legal).expect("a prompt");
+        assert_eq!(prompt.damage, [DamageGroup {
+            attacker: atk, power: 6, trample: true,
+            targets: vec![a, b], lethal: vec![5, 2], auto: vec![4, 2],
+        }]);
+        let pick = |distribution| match_damage(&legal, &[DamageAssignment { attacker: atk, distribution }]);
+        assert!(pick(vec![(b, 6)]).is_some() && pick(vec![(b, 5), (a, 1)]).is_some());
+        assert!(pick(vec![(a, 1), (b, 2)]).is_none(), "nothing tramples past a blocker that lives");
+    }
+
     /// End-to-end combat: play a real game and, whenever a combat prompt is
     /// surfaced, push an actual legal declaration back through the
     /// builder→matcher→apply path. Confirms the server combat wiring drives a
@@ -1611,17 +1641,6 @@ mod tests {
                             })
                             .expect("a DeclareBlockers is enumerated for a blocker prompt");
                         CombatSubmission::Blockers { blockers }
-                    }
-                    CombatKind::OrderBlockers => {
-                        let orderings = core
-                            .legal
-                            .iter()
-                            .find_map(|a| match a {
-                                Action::OrderBlockers { orderings } => Some(orderings.clone()),
-                                _ => None,
-                            })
-                            .expect("an OrderBlockers is enumerated for an ordering prompt");
-                        CombatSubmission::Order { orderings }
                     }
                     CombatKind::AssignDamage => {
                         let distributions = core

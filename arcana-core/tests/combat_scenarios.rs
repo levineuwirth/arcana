@@ -33,11 +33,10 @@ fn creature(s: &mut GameState, owner: PlayerId, p: i32, t: i32) -> ObjectId {
     id
 }
 
-/// CR 509.2 end-to-end: after a multi-blocker declaration, the engine
-/// yields a `DecisionContext::OrderBlockers` to the active player and
-/// accepts an `Action::OrderBlockers` that rewrites `blocked_by`.
+/// CR 509.2: however many creatures block an attacker, the active player
+/// gets priority next; there is no damage order to choose.
 #[test]
-fn engine_yields_order_blockers_after_multi_block() {
+fn engine_gives_priority_after_multi_block() {
     let reg = CardRegistry::new();
     let mut s = GameState::new(2, 0);
     s.begin_combat();
@@ -52,26 +51,13 @@ fn engine_yields_order_blockers_after_multi_block() {
     s.priority.give_to(1);
 
     // Defender declares the multi-block via step().
-    let (s, _) = step(s, Action::DeclareBlockers {
+    let (s, yld) = step(s, Action::DeclareBlockers {
         blockers: vec![
             BlockerDeclaration { blocker: b1, blocking: atk },
             BlockerDeclaration { blocker: b2, blocking: atk },
         ],
     }, &reg);
 
-    // Next yield must be the OrderBlockers decision to the active player.
-    let phase = s.combat.as_ref().unwrap().phase;
-    assert_eq!(phase, CombatPhase::OrderBlockers);
-
-    // Drive the engine one more step (pass priority would normally
-    // advance; here we issue the OrderBlockers action directly, since
-    // the engine yielded that decision).
-    let (s, yld) = step(s, Action::OrderBlockers {
-        orderings: vec![(atk, vec![b2, b1])],
-    }, &reg);
-
-    // Phase advanced, and the next yield is a normal priority window
-    // to the active player (triggers + response window).
     assert_eq!(s.combat.as_ref().unwrap().phase,
         CombatPhase::PostDeclareBlockers);
     match yld {
@@ -80,16 +66,13 @@ fn engine_yields_order_blockers_after_multi_block() {
         }
         other => panic!("expected Priority yield, got {other:?}"),
     }
-    // Ordering was applied.
-    assert_eq!(s.combat.as_ref().unwrap()
-        .attacker(atk).unwrap().blocked_by, vec![b2, b1]);
 }
 
 /// CR 510.1c end-to-end: after `advance_phase` reaches the combat-
 /// damage step with a multi-blocked attacker, the engine yields a
 /// `DecisionContext::DistributeDamage` and waits for the active
 /// player's `Action::AssignCombatDamage`. Submitting a valid
-/// distribution deals the damage and advances the step.
+/// distribution deals the damage, and priority follows in the same step.
 #[test]
 fn engine_yields_distribute_damage_and_applies_assignment() {
     let reg = CardRegistry::new();
@@ -111,14 +94,8 @@ fn engine_yields_distribute_damage_and_applies_assignment() {
         BlockerDeclaration { blocker: b1, blocking: atk },
         BlockerDeclaration { blocker: b2, blocking: atk },
     ]);
-    // Skip through OrderBlockers using the declared order.
-    s.apply_blocker_ordering(vec![(atk, vec![b1, b2])]);
 
-    // advance_phase runs the (phase, step) state machine one
-    // transition at a time. DeclareBlockers → CombatDamageRegular is
-    // step (1); the flag-setting / deal-damage logic lives on the
-    // CombatDamageRegular arm which needs step (2).
-    advance_phase(&mut s, &reg);
+    // The damage step begins with its turn-based action (CR 510.1).
     advance_phase(&mut s, &reg);
     assert_eq!(s.turn.step, Step::CombatDamageRegular,
         "advanced into the regular damage step");
@@ -145,10 +122,10 @@ fn engine_yields_distribute_damage_and_applies_assignment() {
         "b2 took its share of damage per the submitted distribution");
     assert_eq!(s.combat.as_ref().unwrap().pending_damage_assignment, None,
         "pending flag cleared after assignment");
-    assert_eq!(s.turn.step, Step::EndCombat,
-        "step advanced past regular damage");
-    // Next yield is a normal priority window in the next step.
-    assert!(matches!(yld, EngineYield::PendingDecision { .. }));
+    assert_eq!(s.turn.step, Step::CombatDamageRegular);
+    // CR 510.3: the active player gets priority in the damage step.
+    assert!(matches!(yld, EngineYield::PendingDecision {
+        player: 0, context: DecisionContext::Priority, .. }));
 }
 
 /// Pass 4.2b — CR 702.22 end-to-end: when a multi-blocked attacker
@@ -176,8 +153,6 @@ fn banding_blocker_yields_distribute_damage_to_defender() {
         BlockerDeclaration { blocker: b1, blocking: atk },
         BlockerDeclaration { blocker: b2, blocking: atk },
     ]);
-    s.apply_blocker_ordering(vec![(atk, vec![b1, b2])]);
-    advance_phase(&mut s, &reg);
     advance_phase(&mut s, &reg);
     assert_eq!(s.combat.as_ref().unwrap().pending_damage_assignment,
         Some(PendingDamagePass::Regular));
@@ -224,15 +199,13 @@ fn assign_combat_damage_rejects_illegal_and_stays_pending() {
         BlockerDeclaration { blocker: b1, blocking: atk },
         BlockerDeclaration { blocker: b2, blocking: atk },
     ]);
-    s.apply_blocker_ordering(vec![(atk, vec![b1, b2])]);
-    advance_phase(&mut s, &reg);
     advance_phase(&mut s, &reg);
 
-    // Illegal: 1 damage to b1 (< lethal 2), 4 to b2.
+    // Illegal: 4 of the attacker's 5 damage.
     let (s, _) = step(s, Action::AssignCombatDamage {
         distributions: vec![DamageAssignment {
             attacker: atk,
-            distribution: vec![(b1, 1), (b2, 4)],
+            distribution: vec![(b1, 1), (b2, 3)],
         }],
     }, &reg);
 
@@ -269,7 +242,6 @@ fn trample_single_blocker_yields_distribute_damage_with_overflow() {
     ]);
 
     advance_phase(&mut s, &reg);
-    advance_phase(&mut s, &reg);
     assert_eq!(s.combat.as_ref().unwrap().pending_damage_assignment,
         Some(PendingDamagePass::Regular),
         "trample single-blocker with overflow capacity pends");
@@ -289,7 +261,7 @@ fn trample_single_blocker_yields_distribute_damage_with_overflow() {
     assert_eq!(s.player(1).life, 20 - 1,
         "1 point of overflow reached the defender");
     assert_eq!(s.combat.as_ref().unwrap().pending_damage_assignment, None);
-    assert_eq!(s.turn.step, Step::EndCombat);
+    assert_eq!(s.turn.step, Step::CombatDamageRegular);
 }
 
 /// When no attacker needs CR 510.1c assignment (unblocked + single-
@@ -312,9 +284,6 @@ fn single_blocker_combat_skips_distribute_damage_yield() {
         BlockerDeclaration { blocker: blk, blocking: atk },
     ]);
 
-    // Two calls: DeclareBlockers → CombatDamageRegular (step 1),
-    // CombatDamageRegular → deal-damage → EndCombat (step 2).
-    advance_phase(&mut s, &reg);
     advance_phase(&mut s, &reg);
     assert!(s.combat.as_ref().unwrap().pending_damage_assignment.is_none(),
         "no pending flag when no multi-blocker attackers");
