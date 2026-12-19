@@ -10,3 +10,4 @@ arcana-cards = { path = "../arcana-cards" }
 arcana-ai = { path = "../arcana-ai" }
 anyhow = { workspace = true }
 serde_json = { workspace = true }
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }

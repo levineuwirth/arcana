@@ -82,7 +82,11 @@ cargo run -p arcana-cli -- play
 Defaults to a human (you) vs. a bot (`snappy`, short-rollout value-MC).
 Flags: `--p0 KIND --p1 KIND --seed N`, where `KIND` is one of
 `human|snappy|pimc|mc|random`. Run `cargo run -p arcana-cli` with no
-arguments for the full command list (`selfplay`, `replay`, `eval`, `arena`).
+arguments for the full command list (`selfplay`, `replay`, `inspect`, `eval`,
+`arena`). `inspect` steps through recorded games and teacher-corpus shards in
+the terminal, with the teacher's scores beside the moves made; `--second`
+adds the same games' scores at another budget, and `--rank` then reports where
+the two agree that another line was better, over every game.
 
 ## Build & test
 
