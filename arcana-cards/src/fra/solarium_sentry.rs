@@ -1,0 +1,61 @@
+//! Solarium Sentry — `{G}{W}` 3/3 Cat Soldier.
+//! "Whenever an opponent casts a spell with mana value 2 or less, you gain
+//! 2 life."
+
+use arcana_core::effects::Effect;
+use arcana_core::mana::ManaCost;
+use arcana_core::objects::Characteristics;
+use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::triggers::{
+    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+};
+use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::zones::Zone;
+
+pub fn register(reg: &mut CardRegistry) -> CardId {
+    let name = reg.interner_mut().intern("Solarium Sentry");
+    let cat = reg.interner_mut().intern("Cat");
+    let soldier = reg.interner_mut().intern("Soldier");
+    let mut subtypes = SubtypeSet::default();
+    subtypes.0.insert(cat);
+    subtypes.0.insert(soldier);
+    let chars = Characteristics {
+        name,
+        mana_cost: Some(ManaCost::parse("{G}{W}").expect("valid cost")),
+        colors: ColorSet::green() | ColorSet::white(),
+        types: TypeLine::CREATURE.into(),
+        subtypes,
+        power: Some(PtValue::Fixed(3)),
+        toughness: Some(PtValue::Fixed(3)),
+        ..Default::default()
+    };
+    reg.register(
+        CardDefinition::new(name, chars).with_triggered_ability(
+            TriggeredAbilityDef {
+                id: 1,
+                trigger_condition: TriggerCondition::SpellCast {
+                    filter: Some(ObjectFilter::new().with_max_cmc(2)),
+                    caster: ControllerConstraint::Opponent,
+                },
+                intervening_if: None,
+                effect: gain_two_life,
+                trigger_zones: vec![Zone::Battlefield],
+                frequency: TriggerFrequency::EachTime,
+                target_requirements: Vec::new(),
+            },
+        ),
+    )
+}
+
+fn gain_two_life(
+    _state: &GameState,
+    trig: &PendingTrigger,
+    _reg: &CardRegistry,
+) -> Vec<Effect> {
+    vec![Effect::GainLife {
+        player: trig.controller,
+        amount: 2,
+    }]
+}
