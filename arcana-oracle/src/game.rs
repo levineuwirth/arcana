@@ -601,7 +601,7 @@ impl<'a> Game<'a> {
                 response: ChoiceResponse::PayOrDecline { pay: true }
                     | ChoiceResponse::OptionalCost { pay: true }, .. })
         }
-        let plan = |g: &Self| auto_tap_for(&g.state, g.registry, p as PlayerId, cost.as_ref(), pays);
+        let plan = |g: &Self| g.tap_plan(p as PlayerId, cost.as_ref(), &pays);
         if self.answers[p].refused_pay_cost() == Some(true) && plan(self).is_some() {
             return Err(Fail("accepted a cost that can't be paid".into()));
         }
@@ -1053,13 +1053,28 @@ impl<'a> Game<'a> {
                 None => Vec::new(),
             });
         }
-        let Some(taps) = auto_tap_for(&self.state, self.registry, p, cost, is_it)
-            else { return Ok(Vec::new()) };
+        let Some(taps) = self.tap_plan(p, cost, is_it) else { return Ok(Vec::new()) };
         for a in taps {
             if is_it(&a) { break; }
             self.act(a);
         }
         Ok(self.legal().into_iter().filter(|a| is_it(a)).collect())
+    }
+
+    /// The taps for a play whose payment the scenario leaves open, from lands
+    /// alone if they are enough (`docs/SCENARIOS.md`: "the adapter may use
+    /// available lands"). The planner itself would as soon tap a creature that
+    /// a later step needs.
+    fn tap_plan(&self, p: PlayerId, cost: Option<&ManaCost>, is_it: &dyn Fn(&Action) -> bool)
+        -> Option<Vec<Action>>
+    {
+        let mut lands_only = self.state.clone();
+        let others: Vec<ObjectId> = self.state.objects.iter()
+            .filter(|o| o.zone.is_battlefield() && !o.characteristics.types.is_land())
+            .map(|o| o.id).collect();
+        for id in others { lands_only.objects.tap(id); }
+        auto_tap_for(&lands_only, self.registry, p, cost, is_it)
+            .or_else(|| auto_tap_for(&self.state, self.registry, p, cost, is_it))
     }
 
     /// Taps each source in turn, trying every mana ability it has.
