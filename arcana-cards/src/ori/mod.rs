@@ -81,3 +81,5 @@ pub mod charging_griffin;
 pub mod avaricious_dragon;
 pub mod sigil_of_valor;
 pub mod hangarback_walker;
+pub mod dark_petition;
+pub mod fiery_impulse;

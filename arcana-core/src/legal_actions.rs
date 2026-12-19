@@ -2398,11 +2398,25 @@ fn legal_priority_actions(
             mandatory_additional_cost_variants(state, registry, id, &obj.characteristics, player);
         if mandatory_variants.is_empty() { continue; }
 
-        let reqs: Vec<TargetRequirement> = registry.get(obj.card_id)
-            .and_then(|def| def.spell_ability.as_ref())
-            .map(|sa| sa.target_requirements.clone())
-            .unwrap_or_default();
-        let target_selections = enumerate_target_selections(&reqs, state, id, player);
+        // Modes are chosen as for any cast (CR 601.2b, 700.2a), and each
+        // mode subset owns its targets. A modal spell offered without a
+        // mode would be rejected by `apply_cast_spell` and offered again.
+        let spell_ability = registry.get(obj.card_id)
+            .and_then(|def| def.spell_ability.as_ref());
+        let mode_combos: Vec<Vec<crate::stack::ModeChoice>> =
+            match spell_ability.and_then(|sa| sa.modal.as_ref()) {
+                None => vec![Vec::new()],
+                Some(modal) => enumerate_mode_combinations(modal)
+                    .into_iter().map(|c| vec![c]).collect(),
+            };
+        let mode_targets: Vec<(Vec<crate::stack::ModeChoice>, TargetSelection)> =
+            mode_combos.into_iter().flat_map(|modes| {
+                let reqs = spell_ability
+                    .map(|sa| crate::registry::effective_target_requirements(sa, &modes))
+                    .unwrap_or_default();
+                enumerate_target_selections(&reqs, state, id, player)
+                    .into_iter().map(move |targets| (modes.clone(), targets))
+            }).collect();
 
         for printed_fb_cost in flashback_costs {
             // TODO(delve-on-flashback): no card in current Standard has
@@ -2440,11 +2454,11 @@ fn legal_priority_actions(
                     let plans = enumerate_payment_plans(
                         cost, &state.player(player).mana_pool, None, &ctx);
                     for plan in plans {
-                        for targets in &target_selections {
+                        for (modes, targets) in &mode_targets {
                             actions.push(Action::CastSpell {
                                 object_id: id,
                                 targets: targets.clone(),
-                                modes: Vec::new(),
+                                modes: modes.clone(),
                                 mana_payment: plan.clone(),
                                 additional_costs: additional_costs.clone(),
                                 x_value,

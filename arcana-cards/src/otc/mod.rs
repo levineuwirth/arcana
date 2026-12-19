@@ -95,3 +95,5 @@ pub mod aetherborn_marauder;
 pub mod baleful_strix;
 pub mod propaganda;
 pub mod magmatic_insight;
+pub mod desert_of_the_indomitable;
+pub mod shefet_dunes;

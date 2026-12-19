@@ -74,3 +74,4 @@ pub mod thundermaw_hellkite;
 pub mod shriekgeist;
 pub mod kiki_jiki_mirror_breaker;
 pub mod azorius_charm;
+pub mod condescend;

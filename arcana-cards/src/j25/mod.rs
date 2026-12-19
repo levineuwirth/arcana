@@ -49,3 +49,7 @@ pub mod braulios_of_pheres_band;
 pub mod supreme_will;
 pub mod blink_of_an_eye;
 pub mod remand;
+pub mod defiant_strike;
+pub mod favored_hoplite;
+pub mod ipnu_rivulet;
+pub mod trail_of_crumbs;

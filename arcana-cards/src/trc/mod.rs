@@ -6,3 +6,6 @@ pub mod temple_of_enlightenment;
 pub mod temple_of_mystery;
 pub mod temple_of_plenty;
 pub mod cryptic_command;
+pub mod prairie_stream;
+pub mod temple_of_malice;
+pub mod thrill_of_possibility;

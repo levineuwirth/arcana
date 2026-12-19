@@ -71,3 +71,4 @@ pub mod ire_shaman;
 pub mod kor_firewalker;
 pub mod nicol_bolas;
 pub mod genju_of_the_spires;
+pub mod vessel_of_nascency;

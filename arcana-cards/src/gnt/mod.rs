@@ -14,3 +14,4 @@ pub mod soulblade_djinn;
 pub mod goblin_goliath;
 pub mod avatar_of_growth;
 pub mod rot_hulk;
+pub mod benalish_marshal;

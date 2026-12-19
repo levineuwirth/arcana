@@ -88,3 +88,4 @@ pub mod patron_of_the_kitsune;
 pub mod hokori_dust_drinker;
 pub mod threads_of_disloyalty;
 pub mod mark_of_the_oni;
+pub mod tendo_ice_bridge;

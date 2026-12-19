@@ -24,3 +24,4 @@ pub mod lazav_dimir_mastermind;
 pub mod invisible_stalker;
 pub mod embodiment_of_insight;
 pub mod obuun_mul_daya_ancestor;
+pub mod hour_of_revelation;

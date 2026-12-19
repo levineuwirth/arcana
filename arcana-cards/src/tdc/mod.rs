@@ -160,3 +160,4 @@ pub mod skarrgan_hellkite;
 pub mod haughty_djinn;
 pub mod grisly_salvage;
 pub mod narset_s_reversal;
+pub mod goblin_electromancer;

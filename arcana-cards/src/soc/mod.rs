@@ -225,3 +225,6 @@ pub mod gift_of_immortality;
 pub mod hardened_scales;
 pub mod temple_of_malady;
 pub mod lotus_field;
+pub mod faithless_looting;
+pub mod mystic_sanctuary;
+pub mod temple_of_epiphany;
