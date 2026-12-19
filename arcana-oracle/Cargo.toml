@@ -1,0 +1,17 @@
+[package]
+name = "arcana-oracle"
+version = "0.1.0"
+edition = "2021"
+rust-version.workspace = true
+license = "MIT"
+description = "Runs the PREME Oracle rules scenarios against Arcana, checked against a committed list of expected outcomes."
+publish = false
+
+[dependencies]
+arcana-core = { path = "../arcana-core" }
+arcana-cards = { path = "../arcana-cards" }
+serde = { workspace = true }
+# Read into its own ordered `Value`. Not `serde_json` with `preserve_order`:
+# features are unified across the workspace, so that would reorder the JSON
+# every other crate writes.
+serde_yaml_ng = "0.10"

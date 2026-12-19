@@ -1,0 +1,295 @@
+//! A step's `choices`: what each player answers when the engine asks.
+//!
+//! A scenario describes an answer by its meaning (`sacrifice: [cub]`) and
+//! says nothing of prompts. The engine asks in its own shapes, so
+//! [`crate::game`] takes from here whatever fits the prompt it is shown. An
+//! answer the engine never asks for is left over, and the step that gave it
+//! is then not fully checked.
+
+use std::collections::VecDeque;
+
+use serde_yaml_ng::{Mapping, Value};
+
+use crate::scenario::PLAYERS;
+
+/// Answers that name cards to pick, in the order they are tried.
+pub const PICKS: [&str; 5] = ["sacrifice", "discard", "return", "search", "choose"];
+
+const KNOWN: [&str; 17] = [
+    "trigger_targets", "trigger_order", "may", "pay_cost", "choose", "discard", "sacrifice",
+    "return", "search", "color", "scry", "surveil", "library_order", "damage", "new_targets",
+    "mode", "casts",
+];
+
+/// What one player will answer during one step.
+#[derive(Clone, Debug, Default)]
+pub struct Answers {
+    given: Vec<(String, Value)>,
+    /// Answers that must be refused, by key.
+    refused: Vec<(String, Value)>,
+}
+
+/// One entry of `trigger_targets`.
+#[derive(Clone, Debug)]
+pub struct TriggerTargets {
+    pub trigger: String,
+    /// 1-based, as printed.
+    pub mode: Option<usize>,
+    pub targets: Vec<String>,
+}
+
+/// Every answer must be of a kind and shape [`Answers`] can give.
+pub fn check(choices: &Mapping) -> Result<(), String> {
+    for (who, c) in choices {
+        if !who.as_str().is_some_and(|w| PLAYERS.contains(&w)) { return Err("choices".into()); }
+        let c = c.as_mapping().ok_or("choices")?;
+        for (k, v) in c {
+            match k.as_str().ok_or("choices")? {
+                "illegal" => for (k, v) in v.as_mapping().ok_or("choices.illegal")? {
+                    check_one(k.as_str().ok_or("choices.illegal")?, v)
+                        .map_err(|e| format!("choices.illegal.{e}"))?;
+                },
+                k => check_one(k, v).map_err(|e| format!("choices.{e}"))?,
+            }
+        }
+    }
+    Ok(())
+}
+
+fn check_one(k: &str, v: &Value) -> Result<(), String> {
+    if !KNOWN.contains(&k) { return Err(k.into()); }
+    let ok = match k {
+        "choose" | "discard" | "sacrifice" | "return" | "search" | "library_order"
+            | "new_targets" => labels(v).is_some(),
+        "may" => v.is_bool() || v.as_sequence().is_some_and(|a| a.iter().all(Value::is_bool)),
+        "pay_cost" => v.is_bool(),
+        "color" => v.is_string(),
+        "mode" => v.is_u64(),
+        "scry" | "surveil" => v.as_mapping()
+            .is_some_and(|m| m.values().all(|x| labels(x).is_some())),
+        "damage" => v.as_mapping().is_some_and(|m| m.iter().all(|(k, to)| k.is_string()
+            && to.as_mapping().is_some_and(|to| to.iter().all(|(k, n)| k.is_string() && n.is_u64())))),
+        "trigger_targets" => v.as_sequence().is_some_and(|a| a.iter().all(|e| trigger(e).is_some())),
+        // Only a plain cast, or none.
+        "casts" => v.as_sequence().is_some_and(|a| a.iter().all(|e| cast(e).is_some())),
+        // Arcana never asks, so the answer is never read.
+        "trigger_order" => true,
+        _ => unreachable!("KNOWN is matched above"),
+    };
+    if ok { Ok(()) } else { Err(format!("{k} of this shape")) }
+}
+
+/// A list of labels, or one label standing for a list of one.
+fn labels(v: &Value) -> Option<Vec<String>> {
+    match v {
+        Value::String(s) => Some(vec![s.clone()]),
+        Value::Sequence(a) => a.iter().map(|x| x.as_str().map(str::to_string)).collect(),
+        _ => None,
+    }
+}
+
+fn trigger(e: &Value) -> Option<TriggerTargets> {
+    let m = e.as_mapping()?;
+    // `line` tells a card's abilities apart. Arcana does not keep it, and
+    // entries for one source are taken in order.
+    if m.keys().any(|k| !matches!(k.as_str(), Some("trigger" | "line" | "mode" | "targets"))) {
+        return None;
+    }
+    Some(TriggerTargets {
+        trigger: m.get("trigger")?.as_str()?.to_string(),
+        mode: match m.get("mode") { None => None, Some(n) => Some(n.as_u64()? as usize) },
+        targets: match m.get("targets") { None => Vec::new(), Some(t) => labels(t)? },
+    })
+}
+
+fn cast(e: &Value) -> Option<(String, Option<Vec<String>>)> {
+    let m = e.as_mapping()?;
+    if m.keys().any(|k| !matches!(k.as_str(), Some("card" | "targets"))) { return None; }
+    let targets = match m.get("targets") { None => None, Some(t) => Some(labels(t)?) };
+    Some((m.get("card")?.as_str()?.to_string(), targets))
+}
+
+impl Answers {
+    /// The answers `player` gives in a step whose `choices` are `all`.
+    pub fn of(all: &Mapping, player: &str) -> Self {
+        let mut out = Self::default();
+        for (k, v) in all.get(player).and_then(Value::as_mapping).into_iter().flatten() {
+            let k = k.as_str().expect("checked when parsed");
+            if k == "illegal" {
+                for (k, v) in v.as_mapping().expect("checked when parsed") {
+                    out.refused.push((k.as_str().expect("checked when parsed").into(), v.clone()));
+                }
+            } else {
+                out.given.push((k.into(), v.clone()));
+            }
+        }
+        out
+    }
+
+    /// The keys of answers, given or refused, that were never asked for.
+    pub fn left(&self) -> impl Iterator<Item = &str> {
+        self.given.iter().chain(&self.refused).map(|(k, _)| k.as_str())
+    }
+
+    pub fn has(&self, k: &str) -> bool { self.given.iter().any(|(g, _)| g == k) }
+
+    fn get(&self, k: &str) -> Option<&Value> {
+        self.given.iter().find(|(g, _)| g == k).map(|(_, v)| v)
+    }
+
+    fn drop_given(&mut self, k: &str) { self.given.retain(|(g, _)| g != k); }
+
+    /// The answer that must be refused, once.
+    fn take_refused(&mut self, k: &str) -> Option<Value> {
+        let i = self.refused.iter().position(|(g, _)| g == k)?;
+        Some(self.refused.remove(i).1)
+    }
+
+    pub fn labels(&self, k: &str) -> Option<Vec<String>> { self.get(k).and_then(labels) }
+
+    pub fn refused_labels(&mut self, k: &str) -> Option<Vec<String>> {
+        self.take_refused(k).as_ref().and_then(labels)
+    }
+
+    /// `labels` have been used: what is left of the answer waits for the
+    /// next question, since the engine may ask for cards one at a time.
+    pub fn use_labels(&mut self, k: &str, used: &[String]) {
+        let Some(all) = self.labels(k) else { return };
+        let mut used: VecDeque<_> = used.iter().collect();
+        let rest: Vec<Value> = all.into_iter().filter(|l| {
+            if used.front() == Some(&l) { used.pop_front(); false } else { true }
+        }).map(Value::String).collect();
+        self.drop_given(k);
+        if !rest.is_empty() { self.given.push((k.into(), Value::Sequence(rest))); }
+    }
+
+    /// Yes or no, from `may` (or the next of a list of them).
+    pub fn may(&mut self) -> Option<bool> {
+        match self.get("may")?.clone() {
+            Value::Bool(b) => { self.drop_given("may"); Some(b) }
+            Value::Sequence(a) => {
+                self.drop_given("may");
+                let (first, rest) = a.split_first()?;
+                if !rest.is_empty() {
+                    self.given.push(("may".into(), Value::Sequence(rest.to_vec())));
+                }
+                first.as_bool()
+            }
+            _ => None,
+        }
+    }
+
+    /// Drops a lone `may: true`: the pick just made said as much.
+    pub fn use_plain_yes(&mut self) {
+        if self.get("may") == Some(&Value::Bool(true)) { self.drop_given("may"); }
+    }
+
+    pub fn pay_cost(&mut self) -> Option<bool> {
+        let b = self.get("pay_cost")?.as_bool();
+        self.drop_given("pay_cost");
+        b
+    }
+
+    pub fn refused_pay_cost(&mut self) -> Option<bool> { self.take_refused("pay_cost")?.as_bool() }
+
+    pub fn color(&mut self) -> Option<String> {
+        let c = self.get("color")?.as_str().map(str::to_string);
+        self.drop_given("color");
+        c
+    }
+
+    pub fn refused_color(&mut self) -> Option<String> {
+        self.take_refused("color")?.as_str().map(str::to_string)
+    }
+
+    pub fn mode(&mut self) -> Option<usize> {
+        let m = self.get("mode")?.as_u64().map(|n| n as usize);
+        self.drop_given("mode");
+        m
+    }
+
+    pub fn refused_mode(&mut self) -> Option<usize> {
+        self.take_refused("mode")?.as_u64().map(|n| n as usize)
+    }
+
+    /// The piles of a `scry` or `surveil`: the kind, the cards kept on top
+    /// and the cards put away.
+    pub fn piles(&mut self) -> Option<(&'static str, Vec<String>, Vec<String>)> {
+        for (k, away) in [("scry", "bottom"), ("surveil", "graveyard")] {
+            if let Some(v) = self.get(k) {
+                let pile = |p: &str| v.get(p).and_then(labels).unwrap_or_default();
+                let out = (k, pile("top"), pile(away));
+                self.drop_given(k);
+                return Some(out);
+            }
+        }
+        None
+    }
+
+    /// The division `k` names for each source, as labels and amounts.
+    pub fn damage(&self) -> Option<Vec<(String, Vec<(String, u32)>)>> {
+        self.get("damage").map(division)
+    }
+
+    pub fn refused_damage(&mut self) -> Option<Vec<(String, Vec<(String, u32)>)>> {
+        self.take_refused("damage").as_ref().map(division)
+    }
+
+    /// These sources have dealt their damage.
+    pub fn use_damage(&mut self, used: &[String]) {
+        let Some(Value::Mapping(m)) = self.get("damage").cloned() else { return };
+        let rest: Mapping = m.into_iter()
+            .filter(|(k, _)| !k.as_str().is_some_and(|k| used.iter().any(|u| u == k))).collect();
+        self.drop_given("damage");
+        if !rest.is_empty() { self.given.push(("damage".into(), Value::Mapping(rest))); }
+    }
+
+    pub fn trigger_targets(&self) -> Vec<TriggerTargets> {
+        self.get("trigger_targets").map(triggers).unwrap_or_default()
+    }
+
+    /// The entries that must be refused for a trigger `of` picks out, once.
+    pub fn refused_trigger_targets(&mut self, of: impl Fn(&str) -> bool) -> Vec<TriggerTargets> {
+        let Some(v) = self.take_refused("trigger_targets") else { return Vec::new() };
+        let (mine, rest): (Vec<_>, Vec<_>) = v.as_sequence().cloned().unwrap_or_default()
+            .into_iter().partition(|e| trigger(e).is_some_and(|t| of(&t.trigger)));
+        if !rest.is_empty() {
+            self.refused.push(("trigger_targets".into(), Value::Sequence(rest)));
+        }
+        mine.iter().filter_map(trigger).collect()
+    }
+
+    pub fn use_trigger_targets(&mut self, i: usize) {
+        let Some(Value::Sequence(mut a)) = self.get("trigger_targets").cloned() else { return };
+        a.remove(i);
+        self.drop_given("trigger_targets");
+        if !a.is_empty() { self.given.push(("trigger_targets".into(), Value::Sequence(a))); }
+    }
+
+    /// The next spell to cast during a resolution: `Some(None)` casts nothing.
+    #[allow(clippy::type_complexity)]
+    pub fn cast(&mut self) -> Option<Option<(String, Option<Vec<String>>)>> {
+        let a = self.get("casts")?.as_sequence()?.clone();
+        self.drop_given("casts");
+        let Some((first, rest)) = a.split_first() else { return Some(None) };
+        if !rest.is_empty() { self.given.push(("casts".into(), Value::Sequence(rest.to_vec()))); }
+        Some(cast(first))
+    }
+
+    pub fn refused_casts(&mut self) -> Vec<(String, Option<Vec<String>>)> {
+        self.take_refused("casts").as_ref().and_then(Value::as_sequence)
+            .into_iter().flatten().filter_map(cast).collect()
+    }
+}
+
+fn triggers(v: &Value) -> Vec<TriggerTargets> {
+    v.as_sequence().into_iter().flatten().filter_map(trigger).collect()
+}
+
+fn division(v: &Value) -> Vec<(String, Vec<(String, u32)>)> {
+    let text = |v: &Value| v.as_str().expect("checked when parsed").to_string();
+    v.as_mapping().into_iter().flatten().map(|(source, to)| {
+        (text(source), to.as_mapping().into_iter().flatten()
+            .map(|(t, n)| (text(t), n.as_u64().expect("checked when parsed") as u32)).collect())
+    }).collect()
+}

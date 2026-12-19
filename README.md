@@ -36,6 +36,10 @@ named below.
 - **`arcana-gen`** — the agentic card-generation pipeline: Scryfall
   ingestion, prompt rendering, subagent codegen, cargo-check + behavioral
   verify, and the bake-off/regen tooling used to grow the catalog.
+- **`arcana-oracle`** — tests only: runs the rules scenarios of
+  [PREME Oracle](https://github.com/PASDSALT/preme-oracle), written apart
+  from this engine, against a committed list of expected outcomes
+  ([its README](arcana-oracle/README.md)).
 
 | Crate            | Role                                                                 |
 | ---------------- | -------------------------------------------------------------------- |
@@ -47,6 +51,7 @@ named below.
 | `arcana-cli`     | Interactive play, self-play, replay, and bot-strength evaluation.    |
 | `arcana-session` | Session layer wrapping the pure step function for human-play flows.  |
 | `arcana-web`     | Browser client: solo-vs-bot and LAN 2-player over HTTP/WebSocket.    |
+| `arcana-oracle`  | Tests only: runs the PREME Oracle rules scenarios and compares them with a committed list. |
 
 ## Quickstart: web client
 

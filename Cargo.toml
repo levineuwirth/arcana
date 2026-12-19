@@ -8,6 +8,7 @@ members = [
     "arcana-cli",
     "arcana-session",
     "arcana-web",
+    "arcana-oracle",
 ]
 resolver = "2"
 
