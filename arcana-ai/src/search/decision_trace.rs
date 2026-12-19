@@ -97,7 +97,7 @@ impl Pol {
                 if let Some(a) = p.plan.next(s, d, l) { return ("kept", a, Vec::new()); }
                 if l.len() <= 1 { return ("only", l[0].clone(), Vec::new()); }
                 let pool = p.pool(s, r, d, l);
-                if pool.len() <= 1 { return ("single", take(&mut p.plan, &pool[0], s, d), Vec::new()); }
+                if let Some(only) = only_choice(&pool) { return ("single", take(&mut p.plan, only, s, d), Vec::new()); }
                 let scored = p.score_pool(s, r, d, l, pool);
                 let (mut best, mut best_avg) = (0usize, f32::NEG_INFINITY);
                 for (k, (_, avg)) in scored.iter().enumerate() {
@@ -110,7 +110,7 @@ impl Pol {
                 if let Some(a) = p.plan.next(s, d, l) { return ("kept", a, Vec::new()); }
                 if l.len() <= 1 { return ("only", l[0].clone(), Vec::new()); }
                 let pool = p.pool(s, r, d, l);
-                if pool.len() <= 1 { return ("single", take(&mut p.plan, &pool[0], s, d), Vec::new()); }
+                if let Some(only) = only_choice(&pool) { return ("single", take(&mut p.plan, only, s, d), Vec::new()); }
                 let scored = p.score_pool(s, r, d, pool);
                 let mut best = 0usize;
                 for i in 1..scored.len() {

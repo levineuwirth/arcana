@@ -73,6 +73,18 @@ pub fn every_action(legal: &[Action]) -> Vec<Candidate> {
         .collect()
 }
 
+/// The candidate a search need not search for: the only one there is, or the
+/// only one besides conceding (A1.5dd). Conceding is on offer at nearly every
+/// decision, so a forced move seldom comes as a pool of one.
+pub fn only_choice(pool: &[Candidate]) -> Option<&Candidate> {
+    let mut real = pool.iter().filter(|c| !c.plan[0].is_concede());
+    match (real.next(), real.next()) {
+        (Some(only), None) => Some(only),
+        (None, _) => pool.first(),
+        _ => None,
+    }
+}
+
 /// The candidates a search chooses among at `decider`'s decision (see the
 /// module doc): the legal actions that are not mana abilities, in legal
 /// order, then the plays. Every legal action, as before, where no mana
