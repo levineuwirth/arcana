@@ -6058,7 +6058,7 @@ scenarios/templates/upkeep-and-graveyard-keywords-1.yaml	static-gy-encore-stops-
 scenarios/templates/vintage-attack-keywords.yaml	mentor-smaller	partial	untriaged	never asked for trigger_targets
 scenarios/templates/vintage-attack-keywords.yaml	mobilize-single	fail	untriaged	step 2 expect: bob has 17 life, not 16
 scenarios/templates/vintage-attack-keywords.yaml	mobilize-three	fail	untriaged	step 3 expect: bob has 20 life, not 17
-scenarios/templates/vintage-combat-bonuses.yaml	rampage-live-count	fail	engine	no item yet: rampage counts the blockers declared, not those left as it resolves
+scenarios/templates/vintage-combat-bonuses.yaml	rampage-live-count	fail	engine	A1.5dw
 scenarios/templates/vintage-combat-bonuses.yaml	rampage-one-blocker	fail	untriaged	step 2 expect: 0 on the stack, not 1
 scenarios/templates/vintage-enlist.yaml	leave-helper-untapped	fail	untriaged	step 1 expect: 1 on the stack, not 0
 scenarios/templates/vintage-enlist.yaml	tap-now-read-later	fail	untriaged	step 1 expect: cub tapped is false, not true
