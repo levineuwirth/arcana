@@ -34,7 +34,7 @@ use rand::{Rng, SeedableRng};
 use rand_chacha::ChaCha8Rng;
 
 use crate::information_set::{determinize, project, sample_world, DeckList};
-use crate::plays::{top_candidates, Candidate, KeptPlan};
+use crate::plays::{every_action, only_choice, top_candidates, Candidate, KeptPlan};
 
 /// A policy that chooses an action given the live game state (so it can
 /// simulate). `decider` is the player to move — the policy maximizes that
@@ -547,7 +547,7 @@ impl ValueMcPolicy {
     /// Like [`StatePolicy::choose`], also returning the chosen candidate's
     /// mean rollout value `V_search` in `[-1, 1]` when a search actually ran
     /// (`Some(v)`), or `None` when no search ran (executing a kept play,
-    /// `legal.len() <= 1`, or `pool.len() <= 1`).
+    /// or a forced move: [`only_choice`]).
     ///
     /// [`StatePolicy::choose`] delegates directly to this method so action
     /// selection and RNG consumption are bit-identical.
@@ -565,8 +565,8 @@ impl ValueMcPolicy {
             return (legal[0].clone(), None);
         }
         let pool = self.pool(state, registry, decider, legal);
-        if pool.len() <= 1 {
-            return (take(&mut self.plan, &pool[0], state, decider), None);
+        if let Some(only) = only_choice(&pool) {
+            return (take(&mut self.plan, only, state, decider), None);
         }
         let scored = self.score_pool(state, registry, decider, legal, pool);
         let mut best = 0usize;
@@ -607,7 +607,6 @@ pub(crate) enum TopRule {
 impl TopRule {
     pub(crate) fn pool(self, state: &GameState, registry: &CardRegistry, decider: PlayerId,
                        legal: &[Action]) -> Vec<Candidate> {
-        use crate::plays::every_action;
         match self {
             TopRule::Plays => top_candidates(state, registry, decider, legal),
             TopRule::Every => every_action(legal),
@@ -912,7 +911,7 @@ impl StatePolicy for FlatMonteCarloPolicy {
         if let Some(a) = self.plan.next(state, decider, legal) { return a; }
         if legal.len() <= 1 { return legal[0].clone(); }
         let pool = self.pool(state, registry, decider, legal);
-        if pool.len() <= 1 { return take(&mut self.plan, &pool[0], state, decider); }
+        if let Some(only) = only_choice(&pool) { return take(&mut self.plan, only, state, decider); }
         let candidates = select_candidates(&pool, self.max_candidates, &mut self.rng);
         let mut best = candidates[0];
         let mut best_avg = f32::NEG_INFINITY;
@@ -1093,6 +1092,7 @@ impl StatePolicy for IsmctsPolicy {
     fn choose(&mut self, state: &GameState, registry: &CardRegistry,
               decider: PlayerId, legal: &[Action]) -> Action {
         if legal.len() <= 1 { return legal[0].clone(); }
+        if let Some(only) = only_choice(&every_action(legal)) { return only.plan[0].clone(); }
         let view = project(state, decider);
         let mut arena: Vec<IsNode> = vec![IsNode { player: decider, stats: HashMap::new() }];
         for _ in 0..self.iterations {
@@ -1281,8 +1281,10 @@ impl PimcPolicy {
     /// `decider` (averaged over the sampled determinizations) — the reusable core
     /// that [`StatePolicy::choose`] argmaxes over. `PassPriority` is always kept
     /// among candidates. For `legal.len() <= 1`, returns that lone action at
-    /// score 0. Consumes exactly the same RNG draws as `choose`, so a same-seed
-    /// `choose` returns `score_actions`'s top action (see the parity test).
+    /// score 0. Where `choose` searches, this consumes exactly the same RNG
+    /// draws, so a same-seed `choose` returns `score_actions`'s top action (see
+    /// the parity test). It also scores a forced move ([`only_choice`]), which
+    /// `choose` plays without searching.
     pub fn score_actions(
         &mut self,
         state: &GameState,
@@ -1333,7 +1335,7 @@ impl StatePolicy for PimcPolicy {
         if let Some(a) = self.plan.next(state, decider, legal) { return a; }
         if legal.len() <= 1 { return legal[0].clone(); }
         let pool = self.pool(state, registry, decider, legal);
-        if pool.len() <= 1 { return take(&mut self.plan, &pool[0], state, decider); }
+        if let Some(only) = only_choice(&pool) { return take(&mut self.plan, only, state, decider); }
         // argmax over the scored candidates — first-strict-max (ties → lowest
         // index), identical to the pre-refactor tie-break.
         let scored = self.score_pool(state, registry, decider, pool);
@@ -2814,6 +2816,11 @@ mod tests {
     /// The other agrees, on the same board, to decision 766, and the choice
     /// at 767 changed in its rollouts. They are re-recorded at 881 and 1100
     /// decisions.
+    /// A1.5dd plays a forced move without searching, which moves each stream at
+    /// the first one, so both games changed again with nothing scored
+    /// differently. The one with plays agrees to decision 124 and parts at 125,
+    /// in turn 6's main phase, where player 1, offered the same nine actions,
+    /// plays another of its lands. They are re-recorded at 524 and 484 decisions.
     /// The portable one covers every scored candidate's index, every action and
     /// how far the deciding policy's stream has advanced after it, so a change
     /// in true-state mode's draws fails at the first decision it touches. The
@@ -2834,15 +2841,15 @@ mod tests {
         assert_eq!(plays.2, PLAYS_FIXTURE.2, "portable fingerprint {:#018x}", plays.2);
         assert_eq!(plays.3, PLAYS_FIXTURE.3, "fingerprint {:#018x}", plays.3);
         let every = fixture_game(TopRule::Every);
-        assert_eq!((every.0, every.1), (1100, GameResult::Win(0)));
-        assert_eq!(every.2, 0xb9ec_dc7f_40a5_3f4b, "portable fingerprint {:#018x}", every.2);
-        assert_eq!(every.3, 0xcea9_1066_805a_ca15, "fingerprint {:#018x}", every.3);
+        assert_eq!((every.0, every.1), (484, GameResult::Win(0)));
+        assert_eq!(every.2, 0x4117_b980_4335_f1d5, "portable fingerprint {:#018x}", every.2);
+        assert_eq!(every.3, 0xadc2_1484_22b6_581b, "fingerprint {:#018x}", every.3);
     }
 
     /// The fixture game with plays as candidates: its decisions, result and
     /// two fingerprints.
     const PLAYS_FIXTURE: (u32, GameResult, u64, u64) =
-        (881, GameResult::Win(0), 0xf8e4_6de0_5020_4af3, 0x5d16_af17_acf2_3d4b);
+        (524, GameResult::Win(1), 0xdfef_d511_11a0_24a9, 0x3726_4bdf_a5dc_fd38);
 
     /// The fixture game's two decks, by name, in deck order: what
     /// `arcana_cards::sample_deck` drew at seeds 4 and 9 on the catalog the
@@ -2880,7 +2887,7 @@ mod tests {
     /// result, the portable fingerprint, the scores' fingerprint, and the
     /// actions in order. A decision that carries out a kept play is not
     /// scored (the policy does not search there); its action must be the
-    /// play's next one.
+    /// play's next one. Nor is a forced move ([`only_choice`]).
     fn fixture_game(top: TopRule) -> (u32, GameResult, u64, u64, Vec<Action>) {
         fn eat(h: &mut u64, b: &[u8]) { for &x in b { *h ^= x as u64; *h = h.wrapping_mul(0x0100_0000_01b3); } }
         const FNV: u64 = 0xcbf2_9ce4_8422_2325;
@@ -2913,7 +2920,7 @@ mod tests {
             let next = &mut following[player as usize];
             if !next.is_empty() {
                 assert_eq!(a, next.remove(0), "decision {decisions}: the kept play is carried out");
-            } else if legal.len() > 1 {
+            } else if only_choice(&players[player as usize].pool(&state, &reg, player, &legal)).is_none() {
                 let sc = scorers[player as usize].score_candidates(&state, &reg, player, &legal);
                 let (mut bi, mut bv) = (0, f32::NEG_INFINITY);
                 for (k, (cand, v)) in sc.iter().enumerate() {
@@ -3172,6 +3179,66 @@ mod tests {
         assert!(lens.contains(&2) && lens.contains(&6),
             "both an unkicked (one tap) and a kicked (five taps) play: {lens:?}");
         assert_eq!(exact::counts().planner_walks, 1, "one walk for the group");
+    }
+
+    /// A1.5dd: one option and conceding is a forced move; two options are not.
+    #[test]
+    fn conceding_is_not_a_choice() {
+        let only = |acts: &[Action]| only_choice(&every_action(acts)).map(|c| c.plan[0].clone());
+        let (pass, concede) = (Action::PassPriority, Action::Concede);
+        assert_eq!(only(&[pass.clone(), concede.clone()]), Some(pass.clone()));
+        assert_eq!(only(&[concede.clone(), pass.clone()]), Some(pass.clone()));
+        assert_eq!(only(&[pass.clone()]), Some(pass.clone()));
+        assert_eq!(only(&[concede.clone()]), Some(concede.clone()));
+        assert_eq!(only(&[Action::MulliganKeep, Action::MulliganAgain, concede]), None);
+        assert_eq!(only(&[Action::MulliganKeep, pass]), None);
+        assert_eq!(only(&[]), None);
+    }
+
+    /// A1.5dd: where conceding is the only alternative, every search plays the
+    /// other option without drawing a random number, and still searches where
+    /// there are two. Over two games played by the random policy.
+    #[test]
+    fn a_forced_move_is_played_without_a_search() {
+        let reg = arcana_cards::build_catalog();
+        let decks = vec![crate::deckeval::sample_deck(&reg, 5), crate::deckeval::sample_deck(&reg, 7)];
+        let (mut forced, mut searched) = ([0; 5], [0; 5]);
+        for seed in [42, 43] {
+            let mut pilot = RandomStatePolicy::new(seed);
+            let (mut s, mut y) = new_game(decks.clone(), &reg, seed);
+            for n in 0..150 {
+                let EngineYield::PendingDecision { player, legal_actions: legal, .. } = y else { break };
+                let pool = top_candidates(&s, &reg, player, &legal);
+                let every = every_action(&legal);
+                let mut vmc = ValueMcPolicy::with_budget(Box::new(MaterialValue), 1, 1, 12, 4);
+                let mut sampled = ValueMcPolicy::sampled_with_budget(Box::new(MaterialValue), 1, 1, 12, 4, decks.clone());
+                let mut flat = FlatMonteCarloPolicy::with_budget(1, 1, 12, 4);
+                let mut ismcts = IsmctsPolicy::with_budget(1, decks.clone(), 1, 12, 4);
+                let mut pimc = PimcPolicy::with_budget(1, decks.clone(), 1, 12, 4);
+                let worlds = |p: &ValueMcPolicy| p.sampled.as_ref().unwrap().rng.get_word_pos();
+                let runs = [
+                    (vmc.choose(&s, &reg, player, &legal), vmc.rng.get_word_pos(), &pool),
+                    (sampled.choose(&s, &reg, player, &legal), sampled.rng.get_word_pos() + worlds(&sampled), &pool),
+                    (flat.choose(&s, &reg, player, &legal), flat.rng.get_word_pos(), &pool),
+                    (pimc.choose(&s, &reg, player, &legal), pimc.rng.get_word_pos(), &pool),
+                    (ismcts.choose(&s, &reg, player, &legal), ismcts.rng.get_word_pos(), &every),
+                ];
+                for (k, (a, drawn, pool)) in runs.into_iter().enumerate() {
+                    let real: Vec<&Candidate> = pool.iter().filter(|c| !c.plan[0].is_concede()).collect();
+                    if real.len() == 1 {
+                        assert_eq!((&a, drawn), (&real[0].plan[0], 0), "seed {seed} decision {n} policy {k}");
+                        // A pool of one never searched; count those the concession hid.
+                        forced[k] += (pool.len() > 1) as u32;
+                    } else if drawn > 0 {
+                        searched[k] += 1;
+                    }
+                }
+                let a = pilot.choose(&s, &reg, player, &legal);
+                (s, y) = step(s, a, &reg);
+            }
+        }
+        println!("forced {forced:?} searched {searched:?}");
+        assert!(forced.iter().chain(&searched).all(|&n| n >= 20), "forced {forced:?}, searched {searched:?}");
     }
 
     /// A2.5b guard: `ValueMcPolicy::choose_with_score` returns finite scores in
