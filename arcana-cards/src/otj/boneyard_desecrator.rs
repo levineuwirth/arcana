@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             text: "{1}{B}, Sacrifice another creature: Put a +1/+1 counter on this creature.".into(),
             cost: ActivationCost {
                 mana_cost: ManaCost::parse("{1}{B}").expect("valid cost"),
-                sacrifice_other: Some(ObjectFilter::creature()),
+                sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                 ..ActivationCost::default()
             },
             target_requirements: Vec::new(),

@@ -7,7 +7,7 @@
 //!
 //! "Mold Harvest" is an ability word (flavor) and is ignored. The activated
 //! ability sacrifices a chosen another-creature-or-artifact you control as part
-//! of the cost (the engine excludes the source).
+//! of the cost.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -47,7 +47,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 mana_cost: ManaCost::parse("{1}").expect("valid cost"),
                 sacrifice_other: Some(
                     ObjectFilter::new()
-                        .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT)),
+                        .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT))
+                        .excluding_source()
                 ),
                 ..ActivationCost::default()
             },

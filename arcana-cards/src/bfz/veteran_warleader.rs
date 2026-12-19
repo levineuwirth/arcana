@@ -69,7 +69,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                    of turn."
                 .into(),
             cost: ActivationCost {
-                tap_other: Some(ally_filter),
+                tap_other: Some(ally_filter.excluding_source()),
                 ..ActivationCost::default()
             },
             target_requirements: Vec::new(),

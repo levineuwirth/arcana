@@ -49,7 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Tap another untapped Rogue you control: This creature can't be blocked this turn.".into(),
                 cost: ActivationCost {
-                    tap_other: Some(rogue_filter),
+                    tap_other: Some(rogue_filter.excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

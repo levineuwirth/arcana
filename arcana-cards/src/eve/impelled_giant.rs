@@ -51,7 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Tap an untapped red creature you control other than this creature: This creature gets +X/+0 until end of turn, where X is the power of the creature tapped this way.".into(),
                 cost: ActivationCost {
-                    tap_other: Some(red_creature),
+                    tap_other: Some(red_creature.excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

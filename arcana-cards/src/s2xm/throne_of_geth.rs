@@ -1,10 +1,8 @@
 //! Throne of Geth — `{2}` artifact (Scars of Mirrodin).
 //! "{T}, Sacrifice an artifact: Proliferate."
 //!
-//! The sacrificed artifact is a CHOSEN permanent (`sacrifice_other`);
-//! the engine's enumeration always excludes this card itself — a
-//! documented approximation for "Sacrifice an artifact" (which could
-//! legally be this card).
+//! The sacrificed artifact is a CHOSEN permanent (`sacrifice_other`),
+//! which can be this card.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;

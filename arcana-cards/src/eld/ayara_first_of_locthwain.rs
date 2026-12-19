@@ -9,8 +9,8 @@
 //! filtered to black creatures you control (no "another" exclusion). On
 //! resolution each opponent loses 1 life and you gain 1 (Sequence over
 //! opponents). The activated ability taps and sacrifices another black
-//! creature (`sacrifice_other` filtered to black creatures — the engine
-//! excludes Ayara herself) to draw a card.
+//! creature (`sacrifice_other` filtered to other black creatures) to
+//! draw a card.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -70,7 +70,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 cost: ActivationCost {
                     tap: true,
                     sacrifice_other: Some(
-                        ObjectFilter::creature().with_colors(ColorSet::black()),
+                        ObjectFilter::creature().with_colors(ColorSet::black()).excluding_source()
                     ),
                     ..ActivationCost::default()
                 },

@@ -25,7 +25,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(merfolk);
     subtypes.0.insert(wizard);
 
-    // "Sacrifice a Merfolk" — chosen Merfolk you control (source excluded).
+    // "Sacrifice a Merfolk" — chosen Merfolk you control, this one included.
     let merfolk_filter = script::subtype_filter(reg, "Merfolk");
 
     let chars = Characteristics {

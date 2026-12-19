@@ -46,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             text: "{3}, Sacrifice another nontoken creature: Create a 1/1 white and black Spirit creature token with flying.".into(),
             cost: ActivationCost {
                 mana_cost: ManaCost::parse("{3}").expect("valid cost"),
-                sacrifice_other: Some(sac_filter),
+                sacrifice_other: Some(sac_filter.excluding_source()),
                 ..ActivationCost::default()
             },
             target_requirements: Vec::new(),

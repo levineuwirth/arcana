@@ -43,6 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             text: "Sacrifice another creature: This creature gains your choice of vigilance, lifelink, or haste until end of turn.".into(),
             cost: ActivationCost {
                 sacrifice_other: Some(ObjectFilter {
+                    exclude_source: true,
                     types: Some(TypeLine::CREATURE.into()),
                     ..ObjectFilter::default()
                 }),

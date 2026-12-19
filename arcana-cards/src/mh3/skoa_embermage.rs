@@ -62,7 +62,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Grandeur — Discard another card named Skoa, Embermage, Sacrifice two Mountains: Skoa deals 4 damage to any target.".into(),
                 cost: ActivationCost {
                     discard_other: Some(discard_named),
-                    sacrifice_other: Some(sac_mountains),
+                    sacrifice_other: Some(sac_mountains.excluding_source()),
                     sacrifice_other_count: 2,
                     ..ActivationCost::default()
                 },

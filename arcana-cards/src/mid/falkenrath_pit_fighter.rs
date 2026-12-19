@@ -6,8 +6,6 @@
 //! "Sacrifice a Vampire" via `sacrifice_other` (Vampire filter), and
 //! "Activate only if an opponent lost life this turn" via
 //! `activation_condition` (conditions::an_opponent_lost_life_this_turn).
-//! GAP: sacrifice_other enumeration always excludes the source, but the real
-//! card's "Sacrifice a Vampire" may sacrifice Falkenrath Pit Fighter itself.
 
 use arcana_core::conditions;
 use arcana_core::effects::Effect;
@@ -46,9 +44,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     mana_cost: ManaCost::parse("{1}{R}").unwrap(),
                     // "Discard a card" — any card from hand.
                     discard_other: Some(ObjectFilter::default()),
-                    // "Sacrifice a Vampire" — chosen Vampire you control.
-                    // GAP: enumeration excludes the source; the real card may
-                    // sacrifice itself.
+                    // "Sacrifice a Vampire" — chosen Vampire you control, this
+                    // one included.
                     sacrifice_other: Some(ObjectFilter::new().with_subtype_sym(vampire)),
                     // "Activate only if an opponent lost life this turn."
                     activation_condition: Some(cond_opponent_lost_life),

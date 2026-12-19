@@ -47,7 +47,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     mana_cost: ManaCost::parse("{1}{B}").expect("valid cost"),
                     sacrifice_other: Some(
                         ObjectFilter::permanent()
-                            .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ENCHANTMENT)),
+                            .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ENCHANTMENT))
+                            .excluding_source()
                     ),
                     ..ActivationCost::default()
                 },

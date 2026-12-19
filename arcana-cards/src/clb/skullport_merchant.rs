@@ -54,7 +54,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     // matches creatures OR artifacts (the Treasure is an artifact),
                     // slightly broader than the printed cost.
                     sacrifice_other: Some(ObjectFilter::new()
-                        .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT))),
+                        .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT))
+                        .excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

@@ -66,7 +66,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Sacrifice another Serpent: Koma gains indestructible until end of turn.".into(),
                 cost: ActivationCost {
-                    sacrifice_other: Some(script::subtype_filter(reg, "Serpent")),
+                    sacrifice_other: Some(script::subtype_filter(reg, "Serpent").excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

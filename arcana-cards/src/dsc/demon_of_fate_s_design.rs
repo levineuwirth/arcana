@@ -49,7 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{2}{B}, Sacrifice another enchantment: This creature gets +X/+0 until end of turn, where X is the sacrificed enchantment's mana value.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{2}{B}").expect("valid cost"),
-                    sacrifice_other: Some(enchantment_filter),
+                    sacrifice_other: Some(enchantment_filter.excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

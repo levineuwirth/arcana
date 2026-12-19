@@ -70,7 +70,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{G/P}{G/P}, Sacrifice two other creatures: Put an indestructible counter on Zopandrel.".into(),
                 cost: ActivationCost {
                     mana_cost: ManaCost::parse("{G/P}{G/P}").expect("valid cost"),
-                    sacrifice_other: Some(creature_filter),
+                    sacrifice_other: Some(creature_filter.excluding_source()),
                     sacrifice_other_count: 2,
                     ..ActivationCost::default()
                 },

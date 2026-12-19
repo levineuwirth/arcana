@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Tap another untapped creature you control: Tyvar gains indestructible until end of turn."
                     .into(),
                 cost: ActivationCost {
-                    tap_other: Some(ObjectFilter::creature()),
+                    tap_other: Some(ObjectFilter::creature().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

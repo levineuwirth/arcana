@@ -3679,10 +3679,10 @@ fn enumerate_activation_actions(
 
             // Choice-bearing additional costs: "sacrifice a [filtered
             // permanent]" / "discard a [filtered card]". Each enumerates
-            // one payment per matching object the activator owns,
-            // excluding the source itself (matches the common
-            // "sacrifice/discard ANOTHER ~" wording). If a required
-            // choice has zero candidates the ability isn't activatable.
+            // one payment per matching object the activator controls or
+            // holds; a permanent cost takes the source too unless its
+            // filter says "another". If a required choice has zero
+            // candidates the ability isn't activatable.
             let sac_choices = enumerate_cost_sacrifices(
                 state, ability, player, id);
             if sac_choices.is_empty() { continue; }
@@ -3773,15 +3773,6 @@ fn enumerate_activation_actions(
     out
 }
 
-/// Candidate permanents the activator can sacrifice to pay a
-/// `sacrifice_other` cost. Each inner `Vec` is one complete payment (the
-/// permanents to sacrifice for that activation). Returns `vec![vec![]]`
-/// (one no-op payment) when the ability has no such cost, so the
-/// enumeration loop runs exactly once; an empty outer `Vec` means the
-/// cost exists but can't be satisfied (ability not activatable). The
-/// source object is always excluded. `sacrifice_other_count` (default 1)
-/// gives one payment per N-permanent combination — mirrors
-/// [`enumerate_cost_discards`].
 /// Candidate graveyard cards the activator can exile to pay an
 /// `exile_graveyard_other` cost (mirror of [`enumerate_cost_sacrifices`],
 /// but the activator's GRAVEYARD). `vec![vec![]]` = no such cost (loop runs
@@ -3804,6 +3795,17 @@ fn enumerate_cost_exile_graveyard(
     combinations(&candidates, n)
 }
 
+/// Candidate permanents the activator can sacrifice to pay a
+/// `sacrifice_other` cost. Each inner `Vec` is one complete payment (the
+/// permanents to sacrifice for that activation). Returns `vec![vec![]]`
+/// (one no-op payment) when the ability has no such cost, so the
+/// enumeration loop runs exactly once; an empty outer `Vec` means the
+/// cost exists but can't be satisfied (ability not activatable). The
+/// source is a candidate like any other permanent unless the filter says
+/// "another" ([`crate::targets::ObjectFilter::excluding_source`]) or the cost
+/// already sacrifices it. `sacrifice_other_count` (default 1) gives one
+/// payment per N-permanent combination — mirrors
+/// [`enumerate_cost_discards`].
 fn enumerate_cost_sacrifices(
     state: &GameState,
     ability: &crate::registry::ActivatedAbilityDef,
@@ -3814,8 +3816,8 @@ fn enumerate_cost_sacrifices(
         return vec![vec![]];
     };
     let candidates: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Battlefield)
-        .filter(|o| o.controller == player && o.id != source)
-        .filter(|o| filter.matches(o, state, player))
+        .filter(|o| o.controller == player && !(ability.cost.sacrifice && o.id == source))
+        .filter(|o| filter.matches_with_source(o, state, source, player))
         .map(|o| o.id)
         .collect();
     let n = ability.cost.sacrifice_other_count.max(1) as usize;
@@ -3826,7 +3828,9 @@ fn enumerate_cost_sacrifices(
 /// Untapped permanents the activator can tap to pay a `tap_other`
 /// cost. Same contract as [`enumerate_cost_sacrifices`]:
 /// `vec![vec![]]` = no such cost; empty outer Vec = cost exists but
-/// unpayable; the source is always excluded.
+/// unpayable. The source can be tapped for it, summoning sick or not (CR
+/// 302.6 is about {T}), unless the filter says "another" or the cost
+/// already taps or sacrifices it.
 fn enumerate_cost_taps(
     state: &GameState,
     ability: &crate::registry::ActivatedAbilityDef,
@@ -3864,8 +3868,9 @@ fn enumerate_cost_taps(
         return vec![vec![]];
     };
     let candidates: Vec<ObjectId> = state.objects.objects_in_zone(Zone::Battlefield)
-        .filter(|o| o.controller == player && o.id != source && !o.is_tapped())
-        .filter(|o| filter.matches(o, state, player))
+        .filter(|o| o.controller == player && !o.is_tapped()
+            && !((ability.cost.tap || ability.cost.sacrifice) && o.id == source))
+        .filter(|o| filter.matches_with_source(o, state, source, player))
         .map(|o| o.id)
         .collect();
     let n = ability.cost.tap_other_count.max(1) as usize;
@@ -4259,21 +4264,26 @@ fn unmet_cost_colors(
 }
 
 /// Pick the next mana source to tap toward affording `cost`: prefer one that
-/// supplies a still-unmet colored pip, and among those the least flexible (fewest
-/// colors), so dual/any-color sources are preserved for when they're needed.
+/// supplies a still-unmet colored pip, then one that does not sacrifice a chosen
+/// permanent (a Mountain before Skirk Prospector eats a Goblin), then the least
+/// flexible (fewest colors), so dual/any-color sources are preserved for when
+/// they're needed.
 fn choose_mana_source(
     state: &GameState, player: PlayerId, candidates: &[Action],
     cost: Option<&crate::mana::ManaCost>, registry: &CardRegistry,
 ) -> Action {
     let unmet = unmet_cost_colors(cost, &state.player(player).mana_pool);
     let mut best: Option<&Action> = None;
-    let mut best_key = (false, usize::MAX); // (supplies an unmet color, #colors)
+    // Smallest wins: (no unmet color supplied, sacrifices a choice, #colors).
+    let mut best_key = (true, true, usize::MAX);
     for c in candidates {
         let prod = mana_production_colors(state, player, c, registry);
-        let key = (prod.iter().any(|col| unmet.contains(col)), prod.len());
-        let better = best.is_none()
-            || (key.0 && !best_key.0)
-            || (key.0 == best_key.0 && key.1 < best_key.1);
+        let eats = matches!(c, Action::ActivateAbility { source, ability_index, .. }
+            if state.objects.get(*source)
+                .and_then(|o| lookup_activated_ability(o, registry, state, *ability_index))
+                .is_some_and(|ab| ab.cost.sacrifice_other.is_some()));
+        let key = (!prod.iter().any(|col| unmet.contains(col)), eats, prod.len());
+        let better = best.is_none() || key < best_key;
         if better { best = Some(c); best_key = key; }
     }
     best.cloned().unwrap_or_else(|| candidates[0].clone())
@@ -6572,10 +6582,7 @@ mod tests {
                 .with_activated_ability(ActivatedAbilityDef {
                     text: "Sacrifice another creature: +1/+1.".into(),
                     cost: ActivationCost {
-                        sacrifice_other: Some(ObjectFilter {
-                            types: Some(TypeLine::CREATURE.into()),
-                            ..ObjectFilter::default()
-                        }),
+                        sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                         ..ActivationCost::default()
                     },
                     target_requirements: vec![],
@@ -6746,7 +6753,7 @@ mod tests {
         }).collect();
         sacrificed.sort();
         let mut want = vec![other_a, other_b]; want.sort();
-        assert_eq!(sacrificed, want, "the source is never a sac candidate; opp creatures excluded");
+        assert_eq!(sacrificed, want, "\"another\" leaves the source out; opp creatures excluded");
     }
 
     #[test]
@@ -6888,7 +6895,7 @@ mod tests {
         set_main_phase(&mut s);
         let src = state_put_with_card(&mut s, 0, Zone::Battlefield, creature_chars(1,1), cid);
         s.objects.get_mut(src).unwrap().status.summoning_sick = false;
-        // Three OTHER creatures → C(3,2) = 3 two-permanent sacrifices.
+        // The source and three others → C(4,2) = 6 pairs, 3 with the source.
         put(&mut s, 0, Zone::Battlefield, creature_chars(2,2));
         put(&mut s, 0, Zone::Battlefield, creature_chars(3,3));
         put(&mut s, 0, Zone::Battlefield, creature_chars(4,4));
@@ -6896,7 +6903,10 @@ mod tests {
         let acts: Vec<_> = legal_actions(&s, &reg).into_iter()
             .filter(|a| matches!(a, Action::ActivateAbility { source, .. } if *source == src))
             .collect();
-        assert_eq!(acts.len(), 3, "one activation per 2-creature combination (source excluded)");
+        assert_eq!(acts.len(), 6, "one activation per 2-creature combination");
+        let with_source = acts.iter().filter(|a| matches!(a, Action::ActivateAbility { additional_costs, .. }
+            if additional_costs.contains(&crate::actions::AdditionalCostPayment::Sacrifice(src)))).count();
+        assert_eq!(with_source, 3, "the source is one of the creatures");
         for a in &acts {
             let Action::ActivateAbility { additional_costs, .. } = a else { unreachable!() };
             let n = additional_costs.iter().filter(|c|

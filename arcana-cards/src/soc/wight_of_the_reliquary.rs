@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             text: "{T}, Sacrifice another creature: Search your library for a land card, put it onto the battlefield tapped, then shuffle.".into(),
             cost: ActivationCost {
                 tap: true,
-                sacrifice_other: Some(creature_filter),
+                sacrifice_other: Some(creature_filter.excluding_source()),
                 ..ActivationCost::default()
             },
             target_requirements: Vec::new(),

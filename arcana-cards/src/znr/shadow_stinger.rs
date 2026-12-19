@@ -51,7 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "Tap another untapped Rogue you control: This creature gains deathtouch until end of turn."
                     .into(),
                 cost: ActivationCost {
-                    tap_other: Some(rogue_filter),
+                    tap_other: Some(rogue_filter.excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

@@ -8,7 +8,7 @@
 //!   indestructible counter on Mondrak." → an activated ability. The mana
 //!   cost ({1}{W/P}{W/P}) and the "sacrifice two other artifacts and/or
 //!   creatures" cost (sacrifice_other over an artifact-or-creature filter,
-//!   count 2 — the engine always excludes this source) are expressed; the
+//!   count 2, excluding this source) are expressed; the
 //!   effect adds a Named "indestructible" counter to this creature.
 
 use arcana_core::effects::Effect;
@@ -54,7 +54,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 mana_cost: ManaCost::parse("{1}{W/P}{W/P}").expect("valid cost"),
                 sacrifice_other: Some(
                     ObjectFilter::new()
-                        .with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE)),
+                        .with_types_any(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE))
+                        .excluding_source()
                 ),
                 sacrifice_other_count: 2,
                 ..ActivationCost::default()

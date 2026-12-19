@@ -3,10 +3,6 @@
 //! life."
 //! A colorless mana ability plus a sacrifice-an-artifact (chosen
 //! permanent, via `sacrifice_other`) life-gain activation.
-//! GAP fidelity: the engine's sacrifice_other always excludes this
-//! source itself — the printed cost would also allow sacrificing
-//! Phyrexia's Core's own artifacts including animated ones, but this
-//! land is not an artifact anyway.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::{ManaCost, ManaUnit};

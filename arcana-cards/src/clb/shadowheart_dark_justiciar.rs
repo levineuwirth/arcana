@@ -55,6 +55,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 mana_cost: ManaCost::parse("{1}{B}").expect("valid cost"),
                 tap: true,
                 sacrifice_other: Some(ObjectFilter {
+                    exclude_source: true,
                     types: Some(TypeLine::CREATURE.into()),
                     ..ObjectFilter::default()
                 }),

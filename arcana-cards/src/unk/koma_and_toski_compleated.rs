@@ -80,7 +80,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                        Compleated gains indestructible until end of turn."
                     .into(),
                 cost: ActivationCost {
-                    sacrifice_other: Some(sac_filter),
+                    sacrifice_other: Some(sac_filter.excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

@@ -73,7 +73,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_activated_ability(ActivatedAbilityDef {
                 text: "Tap two other untapped Halflings you control: Saradoc gets +2/+0 and gains lifelink until end of turn.".into(),
                 cost: ActivationCost {
-                    tap_other: Some(halfling_filter),
+                    tap_other: Some(halfling_filter.excluding_source()),
                     tap_other_count: 2,
                     ..ActivationCost::default()
                 },

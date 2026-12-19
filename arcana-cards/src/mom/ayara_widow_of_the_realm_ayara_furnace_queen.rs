@@ -101,7 +101,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     sacrifice_other: Some(
                         ObjectFilter::new()
                             .with_types_any(TypeLine(TypeLine::CREATURE | TypeLine::ARTIFACT))
-                            .controlled_by(ControllerConstraint::You),
+                            .controlled_by(ControllerConstraint::You)
+                            .excluding_source()
                     ),
                     ..ActivationCost::default()
                 },

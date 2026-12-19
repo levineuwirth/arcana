@@ -62,7 +62,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{T}, Sacrifice another creature: Proliferate. Activate only as a sorcery.".into(),
                 cost: ActivationCost {
                     tap: true,
-                    sacrifice_other: Some(sac_filter),
+                    sacrifice_other: Some(sac_filter.excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

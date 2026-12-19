@@ -62,7 +62,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     mana_cost: ManaCost::parse("{2}").expect("valid cost"),
                     // GAP: "or a Blood token" — sacrifice_other is one ObjectFilter;
                     // restricted to another creature you control.
-                    sacrifice_other: Some(ObjectFilter::creature()),
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),

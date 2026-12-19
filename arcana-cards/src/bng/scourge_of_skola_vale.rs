@@ -61,7 +61,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     .into(),
                 cost: ActivationCost {
                     tap: true,
-                    sacrifice_other: Some(ObjectFilter::creature()),
+                    sacrifice_other: Some(ObjectFilter::creature().excluding_source()),
                     ..ActivationCost::default()
                 },
                 target_requirements: Vec::new(),
