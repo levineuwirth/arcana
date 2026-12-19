@@ -7,11 +7,11 @@
 //! color" + "protection from the chosen color" grant is wired via
 //! `Effect::ChooseColor` on the ETB trigger: it posts a choose-a-color
 //! decision to the controller, and on the answer the engine installs
-//! `attached_keyword(Protection(Color(chosen)))` on the enchanted creature
-//! (`Duration::WhileSourceOnBattlefield`) via
+//! `attached_protection(Color(chosen), AlreadyAttachedControlled)` on the
+//! enchanted creature (`Duration::WhileSourceOnBattlefield`) via
 //! `ChoiceFollowUp::AttachProtectionFromChosenColor`.
 
-use arcana_core::actions::ChoiceFollowUp;
+use arcana_core::actions::{ChoiceFollowUp, ChosenColorProtectionExemption};
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -62,6 +62,7 @@ fn etb_install(
         chooser: trig.controller,
         follow_up: Box::new(ChoiceFollowUp::AttachProtectionFromChosenColor {
             source: trig.source,
+            exemption: ChosenColorProtectionExemption::AlreadyAttachedControlled,
         }),
     }]
 }

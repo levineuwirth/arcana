@@ -403,6 +403,13 @@ pub struct GameObject {
     /// - The CR 704.5d state-based action that removes tokens from
     ///   the arena when they aren't on the battlefield.
     pub is_token: bool,
+    /// CR 707.10a / CR 704.5e — is this object a copy of a spell on the
+    /// stack? Distinct from `is_token` so CR 704.5d does not delete the copy
+    /// while it lives on `Zone::Stack`. When a spell copy resolves to the
+    /// battlefield it becomes a token (`is_token = true`, `is_spell_copy = false`,
+    /// CR 707.10f); when it leaves the stack for any other zone (hand,
+    /// graveyard, exile, library) it ceases to exist immediately.
+    pub is_spell_copy: bool,
     /// For commodity tokens (Treasure / Clue / Food / …) minted by
     /// [`crate::effects::Effect::CreateCommodityToken`]: which kind. These tokens
     /// are built without an interned name (no interner at effect-resolution
@@ -514,6 +521,7 @@ impl GameObject {
             default_face_characteristics: None,
             back_face_characteristics: None,
             is_token: false,
+            is_spell_copy: false,
             commodity: None,
             colors_paid: ColorSet::new(),
             timestamp: 0,

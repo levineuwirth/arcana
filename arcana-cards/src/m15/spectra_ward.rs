@@ -1,15 +1,16 @@
-//! Spectra Ward — `{3}{W}{W}` enchantment — Aura (Onslaught).
+//! Spectra Ward — `{3}{W}{W}` enchantment — Aura (M15).
 //! "Enchant creature. Enchanted creature gets +2/+2 and has protection
-//!  from each color."
+//!  from each color. This effect doesn't remove Auras."
 //!
 //! Canonical buff + protection Aura. `with_enchant` carries the enchant
 //! target; the engine attaches on resolution (CR 303.4f). The ETB trigger
-//! installs an additive `attached_pt(+2/+2)` plus an `attached_keyword`
-//! Protection from all colors (`ProtectionQuality::AnyColor`), both
-//! following `source.attached_to` and expiring when the Aura leaves.
+//! installs an additive `attached_pt(+2/+2)` plus an `attached_protection`
+//! for all colors (`ProtectionQuality::AnyColor`) with
+//! `ProtectionExemption::AllAuras` ("This effect doesn't remove Auras"),
+//! both following `source.attached_to` and expiring when the Aura leaves.
 
-use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
-use arcana_core::layers::{ContinuousEffect, Duration};
+use arcana_core::effects::{Effect, ProtectionQuality};
+use arcana_core::layers::{ContinuousEffect, Duration, ProtectionExemption};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -64,9 +65,10 @@ fn etb_install(
             ),
         },
         Effect::InstallContinuousEffect {
-            effect: ContinuousEffect::attached_keyword(
+            effect: ContinuousEffect::attached_protection(
                 trig.source,
-                KeywordAbility::Protection(ProtectionQuality::AnyColor),
+                ProtectionQuality::AnyColor,
+                ProtectionExemption::AllAuras,
                 Duration::WhileSourceOnBattlefield,
             ),
         },

@@ -217,7 +217,8 @@ impl ContinuousEffect {
         let layer = match &modification {
             SelfModification::ModifyPt { .. } => Layer::L7cPTModifying,
             SelfModification::RemoveTypes { .. } => Layer::L4Type,
-            SelfModification::CantAttackOrBlock => Layer::L6Ability,
+            SelfModification::CantAttackOrBlock
+            | SelfModification::GrantKeyword(_) => Layer::L6Ability,
         };
         Self { source, layer, timestamp: 0, duration, dependency: None, printed: None,
             kind: ContinuousEffectKind::ConditionalSelf { condition, modification } }
@@ -382,6 +383,30 @@ impl ContinuousEffect {
             duration,
             dependency: None, printed: None,
             kind: ContinuousEffectKind::AttachedCreatureGainsKeyword { keyword },
+        }
+    }
+
+    /// Build an "equipped/enchanted creature has protection from [quality]"
+    /// effect with an explicit attachment [`ProtectionExemption`]
+    /// ("This effect doesn't remove this Aura" / "doesn't remove Auras" /
+    /// "doesn't remove Auras and Equipment you control that are already
+    /// attached to it"). Layer 6; follows `source.attached_to` dynamically.
+    pub fn attached_protection(
+        source: ObjectId,
+        quality: crate::effects::ProtectionQuality,
+        exemption: ProtectionExemption,
+        duration: Duration,
+    ) -> Self {
+        Self {
+            source,
+            layer: Layer::L6Ability,
+            timestamp: 0,
+            duration,
+            dependency: None, printed: None,
+            kind: ContinuousEffectKind::AttachedCreatureGainsProtection {
+                quality,
+                exemption,
+            },
         }
     }
 
@@ -1217,6 +1242,33 @@ impl ContinuousEffect {
 /// The concrete kind of continuous effect. Most cards fit one of the
 /// named variants; `Custom` is the escape hatch for exotic effects
 /// that don't fit the common shapes.
+/// Attachment exemption carried by a protection-granting continuous effect
+/// (CR 702.16c / "This effect doesn't remove …").
+#[derive(Clone, Debug, PartialEq, Eq, Default)]
+pub enum ProtectionExemption {
+    /// No attachment exemption — ordinary protection detaches any matching
+    /// Aura or Equipment.
+    #[default]
+    None,
+    /// "This effect doesn't remove this Aura." Exempts only the effect's own
+    /// `source` Aura (White/Blue/Black/Red/Green Ward, Cho-Manno's Blessing,
+    /// Ward of Lights, Floating Shield).
+    SourceAura,
+    /// "This effect doesn't remove Auras." Exempts every Aura permanent
+    /// (Spectra Ward), while still detaching matching non-Aura attachments
+    /// such as colored Equipment.
+    AllAuras,
+    /// "This effect doesn't remove Auras and Equipment you control that are
+    /// already attached to it." Exempts the specific `exempt_ids` that were
+    /// already attached and controlled by the Aura's controller when the grant
+    /// took effect (Benevolent Blessing), provided they remain controlled by
+    /// the Aura's controller.
+    AlreadyAttachedControlled {
+        controller: PlayerId,
+        exempt_ids: Vec<ObjectId>,
+    },
+}
+
 // TODO(serialize): `Custom` carries a bare fn pointer.
 #[derive(Clone, Debug)]
 pub enum ContinuousEffectKind {
@@ -1322,6 +1374,13 @@ pub enum ContinuousEffectKind {
     /// sibling of [`Self::AttachedCreatureGetsPt`]; follows
     /// `source.attached_to` dynamically, inert while unattached.
     AttachedCreatureGainsKeyword { keyword: KeywordAbility },
+    /// "Equipped/enchanted creature has protection from [quality]" with an
+    /// explicit CR 702.16c attachment [`ProtectionExemption`] ("This effect
+    /// doesn't remove …"). Layer 6; follows `source.attached_to` dynamically.
+    AttachedCreatureGainsProtection {
+        quality: crate::effects::ProtectionQuality,
+        exemption: ProtectionExemption,
+    },
     /// Layer 6 — "Target creature loses [keyword] [until end of
     /// turn]" (Radjan Spirit, Crash Landing prep, Cephalid Snitch's
     /// protection strip). REMOVAL: within-layer timestamp order (CR
@@ -1647,10 +1706,31 @@ pub enum SourceCondition {
     ControllerHandSizeAtLeast(u32),
     Attacking,
     ControllerDevotionBelow { colors: ColorSet, threshold: u32 },
+    /// True while `source`'s controller controls at least `min` battlefield
+    /// permanents matching `filter` (Metalcraft:
+    /// `ObjectFilter::permanent().with_types(TypeLine::ARTIFACT.into()), min: 3`;
+    /// threshold/type-presence statics). Always scoped to `source`'s
+    /// controller regardless of `filter.controller`.
+    ControllerControlsAtLeast {
+        filter: crate::targets::ObjectFilter,
+        min: u32,
+    },
 }
 
 impl SourceCondition {
     pub fn matches(&self, state: &GameState, source: ObjectId) -> bool {
+        self.matches_in_layer(state, source, Layer::L7cPTModifying)
+    }
+
+    /// Evaluate the condition while applying an effect in `effect_layer`.
+    /// For [`Self::ControllerControlsAtLeast`], the board count is capped
+    /// strictly below `effect_layer` so cross-layer cycles are impossible.
+    pub(crate) fn matches_in_layer(
+        &self,
+        state: &GameState,
+        source: ObjectId,
+        effect_layer: Layer,
+    ) -> bool {
         let Some(obj) = state.objects.get(source).filter(|o| o.zone.is_battlefield())
             else { return false; };
         match self {
@@ -1659,6 +1739,19 @@ impl SourceCondition {
             Self::Attacking => state.combat.as_ref().is_some_and(|c| c.is_attacker(source)),
             Self::ControllerDevotionBelow { colors, threshold } =>
                 crate::script::devotion(state, obj.controller, *colors) < *threshold,
+            Self::ControllerControlsAtLeast { filter, min } => {
+                let mut scoped = filter.clone();
+                scoped.controller = Some(crate::targets::ControllerConstraint::You);
+                let max_allowed = if effect_layer >= Layer::L7aPTCharacteristicDefining {
+                    Some(Layer::L6Ability)
+                } else if effect_layer >= Layer::L6Ability {
+                    Some(Layer::L5Color)
+                } else {
+                    None
+                };
+                state.count_matching_pre_pt_through(&scoped, source, obj.controller, max_allowed)
+                    >= *min as usize
+            }
         }
     }
 }
@@ -1669,6 +1762,9 @@ pub enum SelfModification {
     /// Remove the named card types and their associated subtype symbols.
     RemoveTypes { types: TypeLine, subtypes: SubtypeSet },
     CantAttackOrBlock,
+    /// Grant `keyword` to `source` in Layer 6 while the condition holds
+    /// (e.g. Etched Champion's Metalcraft protection from each color).
+    GrantKeyword(KeywordAbility),
 }
 
 /// How a [`ContinuousEffectKind::MaxHandSize`] effect changes its
@@ -1775,7 +1871,15 @@ impl ContinuousEffectKind {
         state: &GameState,
     ) -> bool {
         let Some(obj) = state.objects.get(object_id) else { return false; };
-        self.applies_to_in_layer(object_id, source, &obj.characteristics, state)
+        let layer = match self {
+            Self::ConditionalSelf { modification: SelfModification::RemoveTypes { .. }, .. } => Layer::L4Type,
+            Self::ConditionalSelf {
+                modification: SelfModification::CantAttackOrBlock | SelfModification::GrantKeyword(_),
+                ..
+            } => Layer::L6Ability,
+            _ => Layer::L7cPTModifying,
+        };
+        self.applies_to_in_layer(object_id, source, &obj.characteristics, state, layer)
     }
 
     /// Which objects [`Self::applies_to_in_layer`] can answer `true` for,
@@ -1805,6 +1909,7 @@ impl ContinuousEffectKind {
             | Self::SetColor { target, .. } => Reach::Only(*target),
             Self::AttachedCreatureGetsPt { .. }
             | Self::AttachedCreatureGainsKeyword { .. }
+            | Self::AttachedCreatureGainsProtection { .. }
             | Self::AttachedCreatureGetsPtDynamic { .. }
             | Self::AttachedCreatureGetsPtPerMatch { .. }
             | Self::AttachedCreatureAddSubtypes { .. }
@@ -1858,10 +1963,11 @@ impl ContinuousEffectKind {
     fn applies_to_in_layer(
         &self, object_id: ObjectId, source: ObjectId,
         chars: &Characteristics, state: &GameState,
+        effect_layer: Layer,
     ) -> bool {
         match self {
             Self::ConditionalSelf { condition, .. } =>
-                object_id == source && condition.matches(state, source),
+                object_id == source && condition.matches_in_layer(state, source, effect_layer),
             Self::PumpTarget { target, .. }
             | Self::SetPt { target, .. }
             | Self::GrantKeywordTarget { target, .. }
@@ -1885,6 +1991,7 @@ impl ContinuousEffectKind {
             }
             Self::AttachedCreatureGetsPt { .. }
             | Self::AttachedCreatureGainsKeyword { .. }
+            | Self::AttachedCreatureGainsProtection { .. }
             | Self::AttachedCreatureGetsPtDynamic { .. }
             | Self::AttachedCreatureGetsPtPerMatch { .. }
             | Self::AttachedCreatureAddSubtypes { .. }
@@ -1959,10 +2066,12 @@ impl ContinuousEffectKind {
             | Self::LoseAllAbilities { .. }
             | Self::FilteredLoseAllAbilities { .. }
             | Self::AttachedCreatureGainsKeyword { .. }
+            | Self::AttachedCreatureGainsProtection { .. }
             | Self::RemoveKeywordTarget { .. }
             | Self::AttachedCreatureLosesKeyword { .. }
             | Self::FilteredGrantKeyword { .. }
             | Self::FilteredRemoveKeyword { .. }
+            | Self::ConditionalSelf { modification: SelfModification::GrantKeyword(_), .. }
             | Self::Custom(_) => true,
             Self::ConditionalSelf { .. }
             | Self::PumpTarget { .. }
@@ -2045,6 +2154,7 @@ impl ContinuousEffectKind {
             | Self::AttachedCreatureDontUntap
             | Self::AttachedCreatureEveryCreatureType
             | Self::AttachedCreatureGainsKeyword { .. }
+            | Self::AttachedCreatureGainsProtection { .. }
             | Self::AttachedCreatureGetsPt { .. }
             | Self::AttachedCreatureGetsPtDynamic { .. }
             | Self::AttachedCreatureGetsPtPerMatch { .. }
@@ -2114,6 +2224,11 @@ impl ContinuousEffectKind {
                     chars.subtypes.0.retain(|subtype| !subtypes.contains(*subtype));
                 }
                 SelfModification::CantAttackOrBlock => {}
+                SelfModification::GrantKeyword(kw) => {
+                    if !chars.keywords.contains(kw) {
+                        chars.keywords.push(kw.clone());
+                    }
+                }
             },
             Self::PumpTarget { power, toughness, .. }
             | Self::AnthemForController { power, toughness, .. }
@@ -2235,6 +2350,12 @@ impl ContinuousEffectKind {
             | Self::AttachedCreatureGainsKeyword { keyword } => {
                 if !chars.keywords.contains(keyword) {
                     chars.keywords.push(keyword.clone());
+                }
+            }
+            Self::AttachedCreatureGainsProtection { quality, .. } => {
+                let kw = KeywordAbility::Protection(quality.clone());
+                if !chars.keywords.contains(&kw) {
+                    chars.keywords.push(kw);
                 }
             }
             Self::Goaded { .. }
@@ -2379,7 +2500,12 @@ impl CacheReads {
         if kind.is_marker() { return r; }
         match kind {
             K::ConditionalSelf { condition, .. } => {
-                r.combat = matches!(condition, SourceCondition::Attacking);
+                match condition {
+                    SourceCondition::Attacking => r.combat = true,
+                    SourceCondition::ControllerControlsAtLeast { filter, .. } => r.add_filter(filter),
+                    SourceCondition::ControllerHandSizeAtLeast(_)
+                    | SourceCondition::ControllerDevotionBelow { .. } => {}
+                }
             }
             K::AttachedCreatureGetsPtDynamic { .. } | K::SetBasePtFromCda { .. } | K::Custom(_) => {
                 r.opaque = true;
@@ -2413,7 +2539,9 @@ impl CacheReads {
             | K::CantAttack { .. } | K::MustAttack { .. } | K::CantBeBlocked { .. }
             | K::CantBlock { .. } | K::LoseAllAbilities { .. } | K::AddType { .. }
             | K::SetColor { .. } | K::AttachedCreatureGetsPt { .. }
-            | K::AttachedCreatureGainsKeyword { .. } | K::RemoveKeywordTarget { .. }
+            | K::AttachedCreatureGainsKeyword { .. }
+            | K::AttachedCreatureGainsProtection { .. }
+            | K::RemoveKeywordTarget { .. }
             | K::AttachedCreatureLosesKeyword { .. } | K::AttachedCreatureAddSubtypes { .. }
             | K::AddSubtypesTarget { .. } | K::AddSupertypesTarget { .. }
             | K::AttachedCreatureAddTypes { .. } | K::AttachedCreatureEveryCreatureType
@@ -2575,6 +2703,25 @@ thread_local! {
     /// preventing self/mutual stack overflows and `O(N!)` nested Layer-7
     /// blowups (A1.5cm).
     static IN_LAYER_7: std::cell::RefCell<Vec<ObjectId>> = const { std::cell::RefCell::new(Vec::new()) };
+    /// True while enumerating or rechecking targets for an activated or
+    /// triggered ABILITY (so `ProtectionQuality::ColoredSpells` does not
+    /// block abilities of colored cards even when their source is off the
+    /// battlefield, e.g. Channel/Cycling).
+    static TARGETING_IS_ABILITY: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Scope targeting protection checks as ability-sourced (`is_ability = true`)
+/// or spell-sourced (`is_ability = false`), unwind-safe.
+pub(crate) fn with_ability_targeting<R>(is_ability: bool, f: impl FnOnce() -> R) -> R {
+    struct Guard(bool);
+    impl Drop for Guard {
+        fn drop(&mut self) {
+            TARGETING_IS_ABILITY.with(|c| c.set(self.0));
+        }
+    }
+    let prev = TARGETING_IS_ABILITY.with(|c| c.replace(is_ability));
+    let _g = Guard(prev);
+    f()
 }
 
 struct Layer7Guard;
@@ -2985,6 +3132,20 @@ impl GameState {
         source: ObjectId,
         controller: PlayerId,
     ) -> usize {
+        self.count_matching_pre_pt_through(filter, source, controller, Some(Layer::L6Ability))
+    }
+
+    /// Like [`Self::count_matching_pre_pt`], capping evaluated layers at
+    /// `max_allowed` (`None` = base characteristics only). Used by
+    /// `SourceCondition::ControllerControlsAtLeast` so a Layer-N condition
+    /// only ever inspects layers `< N`.
+    pub(crate) fn count_matching_pre_pt_through(
+        &self,
+        filter: &crate::targets::ObjectFilter,
+        source: ObjectId,
+        controller: PlayerId,
+        max_allowed: Option<Layer>,
+    ) -> usize {
         let checks_types = filter.types.is_some()
             || filter.types_any.is_some()
             || filter.not_types.is_some()
@@ -2998,7 +3159,7 @@ impl GameState {
             || filter.keywords_any.is_some()
             || filter.not_keywords.is_some();
 
-        let max_needed: Option<Layer> = if checks_keywords && self.continuous_effects.may_write_keywords() {
+        let raw_needed: Option<Layer> = if checks_keywords && self.continuous_effects.may_write_keywords() {
             Some(Layer::L6Ability)
         } else if checks_colors && self.continuous_effects.may_change_colors() {
             Some(Layer::L5Color)
@@ -3008,6 +3169,10 @@ impl GameState {
             Some(Layer::L4Type)
         } else {
             None
+        };
+        let max_needed: Option<Layer> = match (raw_needed, max_allowed) {
+            (Some(n), Some(cap)) => Some(n.min(cap)),
+            _ => None,
         };
 
         self.objects
@@ -3027,7 +3192,9 @@ impl GameState {
                     && o.characteristics.keywords.contains(&KeywordAbility::Changeling);
                 let run_layer = match max_needed {
                     Some(max_l) if !self.printed_is_final_through(o.id, o, max_l) => Some(max_l),
-                    _ if unflagged_changeling => Some(Layer::L4Type),
+                    _ if unflagged_changeling
+                        && max_allowed.is_some_and(|cap| cap >= Layer::L4Type) =>
+                        Some(Layer::L4Type),
                     _ => None,
                 };
                 if let Some(max_l) = run_layer {
@@ -3116,13 +3283,13 @@ impl GameState {
                             Some((_, applied)) => *applied,
                             None => {
                                 let applied = e.kind.applies_to_in_layer(
-                                    object_id, e.source, &chars, self);
+                                    object_id, e.source, &chars, self, e.layer);
                                 group_applies.push((key, applied));
                                 applied
                             }
                         }
                     }
-                    _ => e.kind.applies_to_in_layer(object_id, e.source, &chars, self),
+                    _ => e.kind.applies_to_in_layer(object_id, e.source, &chars, self, e.layer),
                 };
                 if applies {
                     e.kind.apply(object_id, e.source, &mut chars, self);
@@ -3575,18 +3742,37 @@ impl GameState {
     }
 
     /// CR 702.16e — does `target` have Protection that matches a source
-    /// with `source_chars`?
+    /// with `source_chars` (treating the source as a non-spell)?
     pub fn is_protected_from(
         &self,
         target: ObjectId,
         source_chars: &Characteristics,
     ) -> bool {
-        self.protections_on(target).iter()
-            .any(|q| q.matches_source(source_chars))
+        self.is_protected_from_source(target, source_chars, false)
     }
 
-    /// CR 702.16e — would `target` reject being attached by `attacher`?
-    /// Reads `attacher`'s characteristics and runs the usual check.
+    /// CR 702.16 — does `target` have Protection that matches a source
+    /// with `source_chars`, given whether the source is a spell (`true` for
+    /// spells being cast or on the stack; `false` for permanents/abilities)?
+    pub fn is_protected_from_source(
+        &self,
+        target: ObjectId,
+        source_chars: &Characteristics,
+        source_is_spell: bool,
+    ) -> bool {
+        self.protections_on(target).iter()
+            .any(|q| q.matches_source_with_spell_flag(source_chars, source_is_spell))
+    }
+
+    /// CR 702.16c — would `target` reject being attached by `attacher`?
+    /// An attached Aura/Equipment on the battlefield is a permanent, never
+    /// a spell, so `ProtectionQuality::ColoredSpells` does not reject it.
+    ///
+    /// Respects per-grant [`ProtectionExemption`]s ("This effect doesn't
+    /// remove this Aura", "doesn't remove Auras", "doesn't remove Auras and
+    /// Equipment you control that are already attached to it"): returns `true`
+    /// iff at least one active protection on `target` matches `attacher` AND
+    /// does not exempt it.
     pub fn is_protected_from_attachment(
         &self,
         target: ObjectId,
@@ -3595,20 +3781,164 @@ impl GameState {
         let Some(src_chars) = self.compute_characteristics(attacher) else {
             return false;
         };
-        self.is_protected_from(target, &src_chars)
+        if !self.is_protected_from_source(target, &src_chars, false) {
+            return false;
+        }
+        let l6_idx = Layer::L6Ability as usize;
+        debug_assert_eq!(Layer::all_in_order()[l6_idx], Layer::L6Ability);
+        // Fast path: if no live Layer-6 effect carries an attachment exemption,
+        // the protection matched above has no exemption.
+        let has_exempting_grant = self.continuous_effects.layer(l6_idx).any(|e| {
+            matches!(
+                &e.kind,
+                ContinuousEffectKind::AttachedCreatureGainsProtection { exemption, .. }
+                    if !matches!(exemption, ProtectionExemption::None)
+            ) && e.duration_is_live(self)
+        });
+        if !has_exempting_grant {
+            return true;
+        }
+        // Slow path: replay `target`'s Layer-6 protection stack in timestamp
+        // order so each active grant keeps its own source & exemption.
+        let Some(mut chars) = self.compute_characteristics_through(target, Layer::L5Color) else {
+            return false;
+        };
+        let mut active: Vec<(crate::effects::ProtectionQuality, ObjectId, ProtectionExemption)> =
+            chars.keywords.iter().filter_map(|kw| match kw {
+                KeywordAbility::Protection(q) => Some((
+                    q.clone(),
+                    crate::objects::NULL_OBJECT_ID,
+                    ProtectionExemption::None,
+                )),
+                _ => None,
+            }).collect();
+        let mut lost_abilities: Option<Vec<ObjectId>> = None;
+        for e in self.continuous_effects.layer(l6_idx) {
+            if !e.duration_is_live(self) {
+                continue;
+            }
+            if let Some(tag) = e.printed {
+                if tag.first_layer >= Layer::L6Ability
+                    && lost_abilities
+                        .get_or_insert_with(|| self.sources_without_abilities())
+                        .contains(&e.source)
+                {
+                    continue;
+                }
+            }
+            if !e.kind.applies_to_in_layer(target, e.source, &chars, self, e.layer) {
+                continue;
+            }
+            match &e.kind {
+                ContinuousEffectKind::LoseAllAbilities { .. }
+                | ContinuousEffectKind::FilteredLoseAllAbilities { .. } => {
+                    active.clear();
+                }
+                ContinuousEffectKind::RemoveKeywordTarget {
+                    keyword: KeywordAbility::Protection(q), ..
+                }
+                | ContinuousEffectKind::FilteredRemoveKeyword {
+                    keyword: KeywordAbility::Protection(q), ..
+                }
+                | ContinuousEffectKind::AttachedCreatureLosesKeyword {
+                    keyword: KeywordAbility::Protection(q),
+                } => {
+                    active.retain(|(pq, _, _)| pq != q);
+                }
+                ContinuousEffectKind::GrantKeywordTarget {
+                    keyword: KeywordAbility::Protection(q), ..
+                }
+                | ContinuousEffectKind::GrantKeywordToController {
+                    keyword: KeywordAbility::Protection(q), ..
+                }
+                | ContinuousEffectKind::FilteredGrantKeyword {
+                    keyword: KeywordAbility::Protection(q), ..
+                }
+                | ContinuousEffectKind::AttachedCreatureGainsKeyword {
+                    keyword: KeywordAbility::Protection(q),
+                }
+                | ContinuousEffectKind::ConditionalSelf {
+                    modification: SelfModification::GrantKeyword(KeywordAbility::Protection(q)),
+                    ..
+                } => {
+                    active.push((q.clone(), e.source, ProtectionExemption::None));
+                }
+                ContinuousEffectKind::AttachedCreatureGainsProtection { quality, exemption } => {
+                    active.push((quality.clone(), e.source, exemption.clone()));
+                }
+                ContinuousEffectKind::Custom(_) => {
+                    let before: Vec<crate::effects::ProtectionQuality> = chars.keywords.iter()
+                        .filter_map(|kw| match kw {
+                            KeywordAbility::Protection(q) => Some(q.clone()),
+                            _ => None,
+                        })
+                        .collect();
+                    e.kind.apply(target, e.source, &mut chars, self);
+                    let after: Vec<crate::effects::ProtectionQuality> = chars.keywords.iter()
+                        .filter_map(|kw| match kw {
+                            KeywordAbility::Protection(q) => Some(q.clone()),
+                            _ => None,
+                        })
+                        .collect();
+                    active.retain(|(pq, _, _)| after.contains(pq));
+                    for q in after {
+                        if !before.contains(&q) {
+                            active.push((q, e.source, ProtectionExemption::None));
+                        }
+                    }
+                    continue;
+                }
+                _ => {}
+            }
+            e.kind.apply(target, e.source, &mut chars, self);
+        }
+        active.iter().any(|(q, eff_source, exemption)| {
+            q.matches_source_with_spell_flag(&src_chars, false)
+                && !self.protection_exempts(exemption, *eff_source, attacher, &src_chars)
+        })
     }
 
-    /// CR 702.16e — does Protection on `target` reject being targeted
-    /// by `source` object? Wrapper around [`Self::is_protected_from`].
+    fn protection_exempts(
+        &self,
+        exemption: &ProtectionExemption,
+        effect_source: ObjectId,
+        attacher: ObjectId,
+        attacher_chars: &Characteristics,
+    ) -> bool {
+        match exemption {
+            ProtectionExemption::None => false,
+            ProtectionExemption::SourceAura => attacher == effect_source,
+            ProtectionExemption::AllAuras => attacher_chars.is_aura,
+            ProtectionExemption::AlreadyAttachedControlled { controller, exempt_ids } => {
+                let effective_ctrl = self.objects.get(effect_source)
+                    .map(|o| o.controller)
+                    .unwrap_or(*controller);
+                exempt_ids.contains(&attacher)
+                    && self.objects.get(attacher).is_some_and(|o| o.controller == effective_ctrl)
+            }
+        }
+    }
+
+    /// CR 702.16b/e — does Protection on `target` reject being targeted
+    /// by `source` object? Distinguishes spells (on the stack or being cast)
+    /// from abilities (battlefield permanents or `with_ability_targeting(true)`).
     pub fn is_protected_target_of(
         &self,
         target: ObjectId,
         source: ObjectId,
     ) -> bool {
+        let Some(src_obj) = self.objects.get(source) else {
+            return false;
+        };
+        let is_ability = TARGETING_IS_ABILITY.with(|c| c.get());
+        let source_is_spell = !is_ability
+            && !src_obj.zone.is_battlefield()
+            && (src_obj.zone != crate::zones::Zone::Stack
+                || self.find_stack_entry(source).is_none_or(|e| e.is_spell()));
         let Some(src_chars) = self.compute_characteristics(source) else {
             return false;
         };
-        self.is_protected_from(target, &src_chars)
+        self.is_protected_from_source(target, &src_chars, source_is_spell)
     }
 }
 

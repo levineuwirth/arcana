@@ -834,6 +834,21 @@ pub struct PendingResolution {
     pub is_spell: bool,
 }
 
+/// Attachment exemption scope for
+/// [`ChoiceFollowUp::AttachProtectionFromChosenColor`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum ChosenColorProtectionExemption {
+    /// No attachment exemption.
+    #[default]
+    None,
+    /// "This effect doesn't remove this Aura." (Cho-Manno's Blessing,
+    /// Ward of Lights, Floating Shield).
+    SourceAura,
+    /// "This effect doesn't remove Auras and Equipment you control that are
+    /// already attached to it." (Benevolent Blessing).
+    AlreadyAttachedControlled,
+}
+
 /// Effect-supplied follow-up the dispatcher runs after an agent answers
 /// a [`ChoiceKind::PickCards`] or [`ChoiceKind::ChooseTargets`] prompt.
 /// The pushing effect stashes its semantics in
@@ -872,9 +887,13 @@ pub enum ChoiceFollowUp {
     MoveToBattlefieldAttacking { controller: PlayerId },
     /// Consume a [`ChoiceResponse::ChooseColor`]: install on `source` an
     /// attached "protection from the chosen color" (Cho-Manno's Blessing,
-    /// Floating Shield) — `attached_keyword(Protection(Color(chosen)))`,
+    /// Benevolent Blessing, Ward of Lights, Floating Shield) —
+    /// `attached_protection(ProtectionQuality::Color(chosen), exemption)`,
     /// `Duration::WhileSourceOnBattlefield`.
-    AttachProtectionFromChosenColor { source: ObjectId },
+    AttachProtectionFromChosenColor {
+        source: ObjectId,
+        exemption: ChosenColorProtectionExemption,
+    },
     /// Consume a [`ChoiceResponse::ChooseColor`]: install a layer-5
     /// `SetColor` on `target` to the CHOSEN color for `duration` — "target
     /// permanent becomes the color of your choice" (Alchor's Tomb, indefinite;
@@ -887,6 +906,19 @@ pub enum ChoiceFollowUp {
     /// Sacrifice each picked permanent (move to owner's graveyard,
     /// emit [`crate::events::GameEvent::Sacrifice`]).
     Sacrifice { player: PlayerId },
+    /// Sequential one-at-a-time sacrifice picker used when
+    /// `C(candidates, required) > 32` (e.g. Annihilator 6 with 9+ permanents)
+    /// so every permanent stays individually selectable instead of collapsing
+    /// to a single canonical subset. Collects `required` picks one by one and
+    /// sacrifices all chosen permanents simultaneously on the final pick
+    /// (CR 701.17).
+    SacrificeSequential {
+        player: PlayerId,
+        stack_entry: ObjectId,
+        remaining_candidates: Vec<ObjectId>,
+        accumulated: Vec<ObjectId>,
+        remaining: u32,
+    },
     /// Destroy each picked permanent via the normal destruction path
     /// ([`crate::effects::Effect::DestroyPermanent`] semantics) —
     /// pairs with [`crate::effects::PickAction::Destroy`].
@@ -894,14 +926,16 @@ pub enum ChoiceFollowUp {
     /// Discard each picked card from hand (move to graveyard, emit
     /// [`crate::events::GameEvent::Discarded`]).
     Discard { player: PlayerId },
-    /// Pair with the `{0,1}` [`ChoiceKind::PickCards`] pushed by
-    /// [`crate::effects::Effect::DigTopN`]: move the picked card (if
-    /// any) to `player`'s hand, then sweep the remaining `looked_at`
+    /// Pair with the [`ChoiceKind::PickCards`] pushed by
+    /// [`crate::effects::Effect::DigTopN`] / [`crate::effects::Effect::DigTopNTo`]:
+    /// move the picked cards to `dest` (`Hand`, `Battlefield`, or
+    /// `BattlefieldTapped`), then sweep the remaining `looked_at`
     /// cards to their `rest` destination. `looked_at` is the full
-    /// top-N set the player saw; the dispatcher subtracts the pick.
+    /// top-N set the player saw; the dispatcher subtracts the picks.
     DigTopFinish {
         player: PlayerId,
         looked_at: Vec<ObjectId>,
+        dest: crate::effects::DigDest,
         rest: crate::effects::DigRest,
     },
     /// Pair with a [`ChoiceKind::ChooseTargets`] response: overwrite

@@ -265,6 +265,12 @@ pub fn build_choice_view(
         return None;
     }
     let ChoiceKind::PickCards { candidates, min, max } = &pc.kind else { return None; };
+    // The visual card-grid modal maps each card to a single-card pick action;
+    // multi-pick choices (e.g. Collected Company, max > 1) fall back to the
+    // standard subset action list so 2+-card picks remain selectable.
+    if *max > 1 {
+        return None;
+    }
 
     // The searched zone is wherever the candidates live; only show the visual
     // picker for zones a player searches/browses through a grid.
@@ -422,8 +428,17 @@ fn build_decision_prompt(
             };
             Some(format!("{verb} {} — choose where each card goes", cards.len()))
         }
-        // PickCards is shown by the visual picker (its own prompt); others have
-        // self-explanatory buttons (Yes/No, order, optional cost).
+        ChoiceKind::PickCards { .. } => {
+            if let Some(crate::actions::ChoiceFollowUp::SacrificeSequential { remaining, .. }) =
+                state.pending_choice_follow_up.as_ref()
+            {
+                return Some(format!(
+                    "Choose a permanent to sacrifice ({remaining} remaining)"
+                ));
+            }
+            None
+        }
+        // Other choices have self-explanatory buttons (Yes/No, order, optional cost).
         _ => None,
     }
 }
@@ -732,7 +747,11 @@ mod tests {
         let lib = seed_library(&mut s, 6);
         let looked = vec![lib[0], lib[1]];
         s.pending_choice_follow_up = Some(ChoiceFollowUp::DigTopFinish {
-            player: 0, looked_at: looked.clone(), rest: DigRest::BottomRandom });
+            player: 0,
+            looked_at: looked.clone(),
+            dest: crate::effects::DigDest::Hand,
+            rest: DigRest::BottomRandom,
+        });
         s.push_pending_choice(
             0, ChoiceContext::ResolvingStack(crate::objects::NULL_OBJECT_ID),
             ChoiceKind::PickCards { candidates: looked.clone(), min: 0, max: 1 });

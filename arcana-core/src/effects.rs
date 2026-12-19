@@ -211,6 +211,21 @@ pub enum Effect {
         filter: Option<ObjectFilter>,
         rest: DigRest,
     },
+    /// Generalized "look at the top `count` cards of your library; put
+    /// between `min` and `max` matching cards into `dest` (`Hand`,
+    /// `Battlefield`, or `BattlefieldTapped`); put the rest in `rest`"
+    /// (Collected Company, Dig Through Time, Impulse, Chord-style digs).
+    /// When `dest` is battlefield, chosen cards enter simultaneously via
+    /// [`crate::state::GameState::enter_battlefield_batch`] (CR 613.7m).
+    DigTopNTo {
+        player: PlayerId,
+        count: u32,
+        filter: Option<ObjectFilter>,
+        min: u32,
+        max: u32,
+        dest: DigDest,
+        rest: DigRest,
+    },
     /// "Reveal cards from the top of your library until you reveal a
     /// [filter] card. Put it into your hand / onto the battlefield, and
     /// put the rest on the bottom (random) / into your graveyard."
@@ -398,6 +413,16 @@ pub enum Effect {
     // --- stack manipulation ------------------------------------------------
     /// Counter the spell or ability with the given stack-entry id.
     Counter { target: ObjectId },
+    /// Counter the spell or ability with the given stack-entry id; if a
+    /// spell is countered this way, put it into `destination` instead of
+    /// its owner's graveyard (Remand, Dissipate, Memory Lapse, Hinder).
+    /// Respects CR 701.5f ("can't be countered" leaves the spell on the
+    /// stack untouched) and CR 702.34a (Flashback's exile replacement
+    /// overrides the alternate destination).
+    CounterTo {
+        target: ObjectId,
+        destination: CounterDestination,
+    },
     /// Cast `target` from its controller's hand without paying mana
     /// costs (Cascade, Discover). No-op if `target` isn't in the
     /// expected hand. Phase 1: no targets/modes chosen
@@ -1229,6 +1254,7 @@ impl Effect {
             | Effect::CantBeBlocked { target, .. }
             | Effect::SetBasePT { target, .. }
             | Effect::Counter { target, .. }
+            | Effect::CounterTo { target, .. }
             | Effect::CastFromHandFree { target, .. }
             | Effect::CastFromGraveyard { target, .. }
             | Effect::CastFromExileFree { target, .. }
@@ -1297,6 +1323,7 @@ impl Effect {
             | Effect::Scry { .. }
             | Effect::Surveil { .. }
             | Effect::DigTopN { .. }
+            | Effect::DigTopNTo { .. }
             | Effect::RevealUntil { .. }
             | Effect::CreateToken { .. }
             | Effect::CreateTokenSacEot { .. }
@@ -1398,6 +1425,7 @@ impl Effect {
             | Effect::Manifest { player, .. }
             | Effect::Shuffle { player, .. }
             | Effect::DigTopN { player, .. }
+            | Effect::DigTopNTo { player, .. }
             | Effect::RevealUntil { player, .. }
             | Effect::CastFromHandFree { player, .. }
             | Effect::CastFromGraveyard { player, .. }
@@ -1483,6 +1511,7 @@ impl Effect {
             | Effect::GrantFlashbackToInstantOrSorceryInGraveyard { .. }
             | Effect::SetBasePT { .. }
             | Effect::Counter { .. }
+            | Effect::CounterTo { .. }
             | Effect::GrantFlashback { .. }
             | Effect::ChangeControl { .. }
             | Effect::ChangeControlEot { .. }
@@ -1871,7 +1900,16 @@ impl Effect {
                 );
             }
             Effect::DigTopN { player, count, filter, rest } => {
-                dig_top_n(state, *player, *count, filter.as_ref(), *rest);
+                dig_top_n_impl(
+                    state, *player, *count, filter.as_ref(),
+                    0, 1, DigDest::Hand, *rest,
+                );
+            }
+            Effect::DigTopNTo { player, count, filter, min, max, dest, rest } => {
+                dig_top_n_impl(
+                    state, *player, *count, filter.as_ref(),
+                    *min, *max, *dest, *rest,
+                );
             }
             Effect::RevealUntil { player, filter, found_dest, rest, max_reveal } => {
                 reveal_until(state, *player, filter, *found_dest, *rest, *max_reveal);
@@ -2035,7 +2073,10 @@ impl Effect {
 
             // --- stack ---------------------------------------------------
             Effect::Counter { target } => {
-                counter_stack_entry(state, *target);
+                counter_stack_entry_to(state, *target, CounterDestination::Graveyard);
+            }
+            Effect::CounterTo { target, destination } => {
+                counter_stack_entry_to(state, *target, *destination);
             }
             Effect::CastFromHandFree { player, target } => {
                 cast_from_zone_free(
@@ -3033,6 +3074,33 @@ pub enum PickAction {
     Destroy,
 }
 
+/// Where chosen cards of an [`Effect::DigTopNTo`] go.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+pub enum DigDest {
+    /// Put chosen cards into `player`'s hand.
+    Hand,
+    /// Put chosen cards onto the battlefield under `player`'s control
+    /// simultaneously (Collected Company).
+    Battlefield,
+    /// Put chosen cards onto the battlefield tapped under `player`'s control.
+    BattlefieldTapped,
+}
+
+/// Replacement destination for a spell countered by [`Effect::CounterTo`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
+pub enum CounterDestination {
+    /// Standard CR 701.5a destination: owner's graveyard.
+    Graveyard,
+    /// Owner's hand (Remand).
+    Hand,
+    /// Exile (Dissipate, Syncopate).
+    Exile,
+    /// Top of owner's library (Memory Lapse).
+    TopOfLibrary,
+    /// Bottom of owner's library (Hinder, Condescend-kin).
+    BottomOfLibrary,
+}
+
 /// Where the unchosen looked-at cards of an [`Effect::DigTopN`] go
 /// once the player has (optionally) taken one to hand.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -3416,6 +3484,10 @@ pub enum KeywordAbility {
     Provoke,
     // --- Attack / combat-damage triggered (Pass 3.3). Synthesized as
     //     keyword-born stack triggers in `engine`; honest L2-pass.
+    /// CR 702.86a — Annihilator N. "Whenever this creature attacks,
+    /// defending player sacrifices N permanents." Multiple instances
+    /// trigger separately (CR 702.86b).
+    Annihilator(u32),
     /// CR 702.83a — Exalted. "Whenever a creature you control attacks
     /// alone, that creature gets +1/+1 until end of turn." One
     /// trigger per permanent you control with exalted.
@@ -3520,17 +3592,35 @@ pub enum ProtectionQuality {
     /// "Protection from monocolored" — matches sources with exactly one
     /// color.
     Monocolored,
+    /// "Protection from spells that are one or more colors"
+    /// (Emrakul, the Aeons Torn). Matches only colored SPELLS (on the
+    /// stack or being cast), never permanents or abilities (CR 702.16b).
+    ColoredSpells,
     /// "Protection from everything" (Pristine Angel-style).
     Everything,
 }
 
 impl ProtectionQuality {
     /// Does a source matching these characteristics carry this quality?
+    /// Equivalent to [`Self::matches_source_with_spell_flag`] with
+    /// `is_spell = false` (permanents, abilities, combat blockers).
     pub fn matches_source(&self, source: &Characteristics) -> bool {
+        self.matches_source_with_spell_flag(source, false)
+    }
+
+    /// Does a source matching these characteristics carry this quality,
+    /// given whether the source is a spell (`is_spell = true` for spells
+    /// being cast or on the stack; `false` for permanents and abilities)?
+    pub fn matches_source_with_spell_flag(
+        &self,
+        source: &Characteristics,
+        is_spell: bool,
+    ) -> bool {
         match self {
             Self::Everything => true,
             Self::Color(c) => source.colors.contains(*c),
             Self::AnyColor => !source.colors.is_colorless(),
+            Self::ColoredSpells => is_spell && !source.colors.is_colorless(),
             Self::Multicolored => source.colors.0.count_ones() >= 2,
             Self::Monocolored => source.colors.0.count_ones() == 1,
             Self::CreatureType(name) => source.subtypes.contains(*name),
@@ -4237,15 +4327,17 @@ fn copy_spell_on_stack(
     if !valid_player(state, copy_controller) { return; }
     let new_id = state.allocate_object_id();
     // Mirror the original's GameObject in the arena under the new id so
-    // resolution/counter paths (which look up via state.objects) find
-    // the copy. Copies are tokens that cease to exist when leaving the
-    // stack (CR 112.7), but Phase 2 parks them in the graveyard-path
-    // just like any other spell — that path needs the arena entry.
+    // resolution/counter paths (which look up via state.objects) find the
+    // copy. Marked `is_spell_copy = true` (not `is_token`, so CR 704.5d
+    // leaves it alone on the stack): resolving permanent copies become
+    // tokens on the battlefield (CR 707.10f), while copies leaving the stack
+    // for any other zone cease to exist (CR 707.10a / CR 704.5e).
     let Some(src_obj) = state.objects.get(target).cloned() else { return; };
     let mut copy_obj = GameObject::new(
         new_id, copy_controller, Zone::Stack, src_obj.card_id,
         src_obj.characteristics.clone());
     copy_obj.owner = copy_controller;
+    copy_obj.is_spell_copy = true;
     state.objects.insert(copy_obj);
     let mut copy = entry;
     copy.id = new_id;
@@ -4443,16 +4535,21 @@ pub(crate) fn cascade_shuffle_to_bottom(
     }
 }
 
-/// [`Effect::DigTopN`] — look at the top `count` cards, push a
-/// `{0,1}` pick over the filter-matching subset (chosen → hand), and
-/// stash a [`crate::actions::ChoiceFollowUp::DigTopFinish`] to sweep
-/// the rest. If nothing matches, sweep all looked-at cards
-/// immediately (no choice).
-fn dig_top_n(
+/// Shared body for [`Effect::DigTopN`] and [`Effect::DigTopNTo`] — look at
+/// the top `count` cards, push a `{min..=max}` pick over the filter-matching
+/// subset (clamped to `candidates.len()`), and stash a
+/// [`crate::actions::ChoiceFollowUp::DigTopFinish`] that moves chosen cards
+/// to `dest` and sweeps the rest. If nothing matches (or `max == 0`), sweep
+/// all looked-at cards immediately (no choice).
+#[allow(clippy::too_many_arguments)]
+fn dig_top_n_impl(
     state: &mut GameState,
     player: PlayerId,
     count: u32,
     filter: Option<&ObjectFilter>,
+    min: u32,
+    max: u32,
+    dest: DigDest,
     rest: DigRest,
 ) {
     if !valid_player(state, player) || count == 0 { return; }
@@ -4468,22 +4565,24 @@ fn dig_top_n(
                 .is_some_and(|o| f.matches(o, state, player)))
             .collect(),
     };
-    if candidates.is_empty() {
+    let max_pick = (max as usize).min(candidates.len()) as u32;
+    let min_pick = (min as usize).min(max_pick as usize) as u32;
+    if candidates.is_empty() || max_pick == 0 {
         // Nothing takeable — the whole look-at set goes to `rest`.
         apply_dig_rest(state, player, &looked_at, rest);
         return;
     }
     let stack_entry = state.currently_resolving
-        .expect("Effect::DigTopN must execute inside a stack resolution");
+        .expect("Effect::DigTopN/DigTopNTo must execute inside a stack resolution");
     state.pending_choice_follow_up = Some(
         crate::actions::ChoiceFollowUp::DigTopFinish {
-            player, looked_at, rest,
+            player, looked_at, dest, rest,
         });
     state.push_pending_choice(
         player,
         crate::actions::ChoiceContext::ResolvingStack(stack_entry),
         crate::actions::ChoiceKind::PickCards {
-            candidates, min: 0, max: 1,
+            candidates, min: min_pick, max: max_pick,
         },
     );
 }
@@ -4914,7 +5013,11 @@ fn copy_permanent(state: &mut GameState, target: ObjectId) {
     });
 }
 
-fn counter_stack_entry(state: &mut GameState, target: ObjectId) {
+fn counter_stack_entry_to(
+    state: &mut GameState,
+    target: ObjectId,
+    destination: CounterDestination,
+) {
     // CR 701.5f — "this spell can't be countered": a counter effect does
     // nothing, leaving the spell on the stack to resolve. (The 608.2b
     // rules-counter for all-targets-illegal is a separate path and is
@@ -4926,7 +5029,7 @@ fn counter_stack_entry(state: &mut GameState, target: ObjectId) {
     }
     let Some(entry) = state.remove_stack_entry_by_id(target) else { return; };
     if entry.is_spell() {
-        state.counter_resolved_spell(entry);
+        state.counter_resolved_spell_to(entry, destination);
     } else {
         state.counter_resolved_ability(entry);
     }
@@ -5147,9 +5250,29 @@ fn push_reanimate_choice(
     );
 }
 
+/// Returns true iff the binomial coefficient C(n, k) exceeds `cap`.
+fn binom_exceeds(n: usize, k: usize, cap: usize) -> bool {
+    if k == 0 || k >= n {
+        return false;
+    }
+    let k = k.min(n - k);
+    let mut acc: u128 = 1;
+    for i in 0..k {
+        acc = acc * ((n - i) as u128) / ((i + 1) as u128);
+        if acc > cap as u128 {
+            return true;
+        }
+    }
+    false
+}
+
 /// Push a PickCards choice for a Sacrifice effect. `count` is the
 /// minimum number the player must sacrifice, clamped to however many
 /// permanents match (CR 701.16 — can't sacrifice more than you have).
+/// When `required > 1` and `C(candidates, required) > 32`, switches to
+/// [`crate::actions::ChoiceFollowUp::SacrificeSequential`] so the player
+/// picks permanents one at a time (still sacrificed simultaneously on the
+/// final pick) instead of hitting `enumerate_pick_subsets`'s 32-subset cap.
 fn push_sacrifice_choice(
     state: &mut GameState,
     player: PlayerId,
@@ -5167,6 +5290,25 @@ fn push_sacrifice_choice(
     if required == 0 { return; }
     let stack_entry = state.currently_resolving
         .expect("push_sacrifice_choice: no currently_resolving stack entry");
+    if required > 1 && binom_exceeds(candidates.len(), required as usize, 32) {
+        state.pending_choice_follow_up = Some(
+            crate::actions::ChoiceFollowUp::SacrificeSequential {
+                player,
+                stack_entry,
+                remaining_candidates: candidates.clone(),
+                accumulated: Vec::with_capacity(required as usize),
+                remaining: required,
+            },
+        );
+        state.push_pending_choice(
+            player,
+            crate::actions::ChoiceContext::ResolvingStack(stack_entry),
+            crate::actions::ChoiceKind::PickCards {
+                candidates, min: 1, max: 1,
+            },
+        );
+        return;
+    }
     state.pending_choice_follow_up = Some(
         crate::actions::ChoiceFollowUp::Sacrifice { player });
     state.push_pending_choice(

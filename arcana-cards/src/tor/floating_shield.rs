@@ -1,13 +1,14 @@
 //! Floating Shield — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. As this Aura enters, choose a color. Enchanted creature
-//!  has protection from the chosen color. Sacrifice this Aura: Target
-//!  creature gains protection from the chosen color until end of turn."
+//!  has protection from the chosen color. This effect doesn't remove this Aura.
+//!  Sacrifice this Aura: Target creature gains protection from the chosen
+//!  color until end of turn."
 //!
 //! Protection-grant Aura. The "as this Aura enters, choose a color" +
 //! "protection from the chosen color" grant is wired via `Effect::ChooseColor`
 //! on the ETB trigger: it posts a choose-a-color decision to the controller,
 //! and on the answer the engine installs
-//! `attached_keyword(Protection(Color(chosen)))` on the enchanted creature
+//! `attached_protection(Color(chosen), SourceAura)` on the enchanted creature
 //! (`Duration::WhileSourceOnBattlefield`) via
 //! `ChoiceFollowUp::AttachProtectionFromChosenColor`.
 //! GAP: the "Sacrifice this Aura: target creature gains protection from the
@@ -15,7 +16,7 @@
 //! runtime-chosen color and there is no temporary "protection from the chosen
 //! color" grant primitive, so that ability stays unmodeled.
 
-use arcana_core::actions::ChoiceFollowUp;
+use arcana_core::actions::{ChoiceFollowUp, ChosenColorProtectionExemption};
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -64,6 +65,7 @@ fn etb_grant(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> Vec
         chooser: trig.controller,
         follow_up: Box::new(ChoiceFollowUp::AttachProtectionFromChosenColor {
             source: trig.source,
+            exemption: ChosenColorProtectionExemption::SourceAura,
         }),
     }]
 }
