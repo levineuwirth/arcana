@@ -59,7 +59,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: legendary_enters,
+                    filter: legendary_enters.excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

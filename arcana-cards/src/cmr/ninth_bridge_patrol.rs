@@ -38,7 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 // "Another creature you control leaves the battlefield" —
                 // ZoneChange from Battlefield under your control
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You).excluding_source(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },

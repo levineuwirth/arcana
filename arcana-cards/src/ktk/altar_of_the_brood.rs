@@ -29,12 +29,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: "another permanent" — ObjectFilter cannot exclude the
-            // trigger's own source, so this also fires when Altar of the
-            // Brood itself enters (over-fires by that one event).
             trigger_condition: TriggerCondition::ZoneChange {
                 filter: ObjectFilter::permanent()
-                    .controlled_by(ControllerConstraint::You),
+                    .controlled_by(ControllerConstraint::You)
+                    .excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

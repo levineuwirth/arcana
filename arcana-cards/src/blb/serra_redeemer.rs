@@ -37,14 +37,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: filter can't exclude this card itself ("another"); Serra is
-            // power 2 so its own ETB would over-fire once.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature()
                         .controlled_by(ControllerConstraint::You)
-                        .with_max_power(2),
+                        .with_max_power(2)
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

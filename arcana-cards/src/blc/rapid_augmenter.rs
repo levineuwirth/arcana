@@ -53,7 +53,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: ObjectFilter::creature()
                         .controlled_by(ControllerConstraint::You)
                         .with_min_power(1)
-                        .with_max_power(1),
+                        .with_max_power(1)
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },
@@ -66,7 +67,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You).excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

@@ -10,9 +10,7 @@
 //! "Prince of Chaos" / "Lord of Torment" are ability-word labels, not
 //! keywords. The ETB self-trigger counts Demons you control for X. The
 //! Lord-of-Torment trigger fires on a Demon-you-control entering and deals
-//! that creature's power to a chosen any-target. "another" cannot be
-//! filtered out of a ZoneChange, so Be'lakor's own ETB also matches it
-//! (minor over-fire; documented).
+//! that creature's power to a chosen any-target.
 
 use arcana_core::effects::Effect;
 use arcana_core::effects::KeywordAbility;
@@ -71,7 +69,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: demon_enter,
+                    filter: demon_enter.excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

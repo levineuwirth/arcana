@@ -72,12 +72,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_transform_back(back)
             // Front face: whenever another creature you control dies, (you may) transform.
             // GAP: "you may transform" — optional not modeled; triggers unconditionally.
-            // GAP: "another creature" — does not filter out self; the creature is already dead when this fires.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },

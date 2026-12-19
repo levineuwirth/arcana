@@ -74,7 +74,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::Sacrificed {
-                    filter: script::subtype_filter(reg, "Eldrazi"),
+                    filter: script::subtype_filter(reg, "Eldrazi").excluding_source(),
                 },
                 intervening_if: None,
                 effect: sac_eldrazi_counter,

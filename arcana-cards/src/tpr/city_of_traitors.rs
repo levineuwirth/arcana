@@ -3,7 +3,7 @@
 //! "{T}: Add {C}{C}."
 //!
 //! The sacrifice trigger is approximated with a ZoneChange trigger on
-//! lands you control entering the battlefield; the sacrifice picks a
+//! other lands you control entering the battlefield; the sacrifice picks a
 //! permanent named City of Traitors you control (name-filtered
 //! `Effect::Sacrifice`).
 
@@ -38,12 +38,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 // GAP: 'when you PLAY another land' — the ZoneChange
                 // trigger fires on any land entering under your control
                 // (including ones put onto the battlefield without being
-                // played), and 'another' (self-exclusion) is not
-                // expressible in the filter.
+                // played).
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::new()
                         .with_types(TypeLine::LAND.into())
-                        .controlled_by(ControllerConstraint::You),
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

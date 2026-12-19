@@ -36,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::creature(),
+                filter: ObjectFilter::creature().excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },

@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 // GAP: "snow permanent" — snow supertype filter not in ObjectFilter;
                 // using any permanent you control entering
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::new().controlled_by(ControllerConstraint::You),
+                    filter: ObjectFilter::new().controlled_by(ControllerConstraint::You).excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

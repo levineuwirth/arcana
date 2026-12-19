@@ -62,7 +62,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: zombie_filter,
+                    filter: zombie_filter.excluding_source(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },

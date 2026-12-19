@@ -55,7 +55,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: one_one_creatures_you_control(),
+                    filter: one_one_creatures_you_control().excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

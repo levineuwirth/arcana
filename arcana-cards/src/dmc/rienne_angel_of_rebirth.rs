@@ -41,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You).excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },
@@ -59,9 +59,8 @@ fn schedule_return(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "another multicolored creature" — the "multicolored" restriction
-    // isn't an available filter, and "another" can't be applied to a dying
-    // object. Best-effort: schedule the dead creature's return to hand at the
+    // GAP: the "multicolored" restriction isn't an available filter.
+    // Best-effort: schedule the dead creature's return to hand at the
     // beginning of the next end step.
     let Some(dead) = trig.dying_object() else {
         return Vec::new();

@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // GAP: trigger breadth — "leaves the battlefield" to any zone
             // is modeled as a ZoneChange to graveyard only.
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::permanent().controlled_by(ControllerConstraint::You),
+                filter: ObjectFilter::permanent().controlled_by(ControllerConstraint::You).excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },

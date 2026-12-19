@@ -71,7 +71,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: creature_filter,
+                    filter: creature_filter.excluding_source(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },
@@ -91,10 +91,7 @@ fn transform_on_creature_death(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Only transform if the dying creature is NOT this creature itself
-    // (the trigger says "another creature you control dies").
-    // The engine's trigger condition will match any creature you control entering the graveyard;
-    // we must exclude self. Since we can't easily check if the dying creature == trig.source,
-    // we emit the transform — the face gate on the trigger (front-face) handles directionality.
+    // The trigger's filter leaves this creature out, and its face gate
+    // (front face) handles directionality.
     vec![Effect::Transform { target: trig.source }]
 }

@@ -57,7 +57,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::Sacrificed {
                     filter: ObjectFilter::permanent()
                         .controlled_by(ControllerConstraint::You)
-                        .nontoken(),
+                        .nontoken()
+                        .excluding_source(),
                 },
                 intervening_if: None,
                 effect: sacrifice_counters,

@@ -2,8 +2,6 @@
 //! with Lifelink.
 //! Whenever another artifact you control enters, this creature gets +1/+1
 //! until end of turn.
-//! GAP (fidelity): the "another" exclusion of this card's own ETB is not
-//! expressible on a ZoneChange filter.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -44,7 +42,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_condition: TriggerCondition::ZoneChange {
                 filter: ObjectFilter::new()
                     .with_types(TypeLine::ARTIFACT.into())
-                    .controlled_by(ControllerConstraint::You),
+                    .controlled_by(ControllerConstraint::You)
+                    .excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

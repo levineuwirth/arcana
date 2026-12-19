@@ -79,7 +79,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::CreatureAttacks {
-                    filter: cat_filter,
+                    filter: cat_filter.excluding_source(),
                 },
                 intervening_if: None,
                 effect: roar_pump,

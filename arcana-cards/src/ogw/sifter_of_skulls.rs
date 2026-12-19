@@ -4,10 +4,9 @@
 //! Eldrazi Scion creature token. It has "Sacrifice this token: Add {C}."
 //!
 //! Devoid makes the card colorless (handled by `colors: ColorSet::colorless()`).
-//! The dies-trigger mints a 1/1 colorless Eldrazi Scion. The "another"
-//! self-exclusion is a minor fidelity gap (ObjectFilter has no self-id
-//! predicate), and the token's intrinsic "Sacrifice this token: Add {C}"
-//! activated ability is not wired (token minted plainly) — both GAP'd.
+//! The dies-trigger mints a 1/1 colorless Eldrazi Scion. The token's
+//! intrinsic "Sacrifice this token: Add {C}" activated ability is not
+//! wired (token minted plainly) — GAP'd.
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -43,11 +42,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP (fidelity): "another" self-exclusion not expressible (no self-id predicate on ObjectFilter).
             trigger_condition: TriggerCondition::ZoneChange {
                 filter: ObjectFilter::creature()
                     .controlled_by(ControllerConstraint::You)
-                    .nontoken(),
+                    .nontoken()
+                    .excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },

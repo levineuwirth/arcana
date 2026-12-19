@@ -41,12 +41,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             // "Whenever another creature dies, put a +1/+1 counter on Orca."
             // The death-zone-change filter watches creatures dying; a counter-add
-            // can't re-cause a death, so no self-re-trigger guard is needed (the
-            // "another" exclusion of Orca itself is a harmless minor widening).
+            // can't re-cause a death, so no self-re-trigger guard is needed.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::creature(),
+                    filter: ObjectFilter::creature().excluding_source(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },

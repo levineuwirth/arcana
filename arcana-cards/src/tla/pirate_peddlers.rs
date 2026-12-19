@@ -38,10 +38,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: "another" (exclude this permanent) is not an ObjectFilter
-            // refinement; matches any permanent you sacrifice.
             trigger_condition: TriggerCondition::Sacrificed {
-                filter: ObjectFilter::permanent().controlled_by(ControllerConstraint::You),
+                filter: ObjectFilter::permanent().controlled_by(ControllerConstraint::You).excluding_source(),
             },
             intervening_if: None,
             effect: counter_on_self,

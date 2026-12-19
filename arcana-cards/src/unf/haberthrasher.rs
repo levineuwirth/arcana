@@ -49,7 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // GAP: "that has a hat" qualifier + the "hat sticker is put on a
             // creature" half are Un-set sticker mechanics, not modeled.
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You).excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

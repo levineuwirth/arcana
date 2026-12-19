@@ -6,8 +6,7 @@
 //! Flying is a base keyword. The ETB-watcher fires on a nontoken
 //! artifact creature you control entering and draws a card. The
 //! "or Vehicle" disjunction (Vehicle is a subtype, not co-expressible
-//! with the artifact-creature type predicate) and the "another"
-//! self-exclusion are GAPs.
+//! with the artifact-creature type predicate) is a GAP.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -43,13 +42,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP (filter): "or Vehicle" arm not co-expressible; "another"
-                // self-exclusion not available on a ZoneChange filter.
+                // GAP (filter): "or Vehicle" arm not co-expressible.
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::new()
                         .with_types(TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE))
                         .controlled_by(ControllerConstraint::You)
-                        .nontoken(),
+                        .nontoken()
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

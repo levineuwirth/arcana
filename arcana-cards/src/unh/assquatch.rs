@@ -50,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: donkey_filter,
+                filter: donkey_filter.excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

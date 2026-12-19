@@ -1,6 +1,5 @@
 //! Soul Warden — `{W}` 1/1 white Human Cleric.
 //! "Whenever another creature enters, you gain 1 life."
-//! GAP: trigger — "another" (exclude self) restriction not expressible on ZoneChange; triggering on any creature ETB.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -36,10 +35,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP: "another creature" — "another" (exclude self) restriction not expressible on
-                // ZoneChange filter; triggering on any creature entering the battlefield
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::creature(),
+                    filter: ObjectFilter::creature().excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

@@ -45,7 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // "Whenever a player sacrifices another permanent" — any
             // permanent, controlled by any player.
             trigger_condition: TriggerCondition::Sacrificed {
-                filter: ObjectFilter::permanent(),
+                filter: ObjectFilter::permanent().excluding_source(),
             },
             intervening_if: None,
             effect: counter_each_creature,

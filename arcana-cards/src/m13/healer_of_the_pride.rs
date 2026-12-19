@@ -37,7 +37,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },
@@ -55,6 +56,5 @@ fn creature_etb_gain_life(
     trig: &PendingTrigger,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "another creature" — self-exclusion not enforced; triggers on any creature you control
     vec![Effect::GainLife { player: trig.controller, amount: 2 }]
 }

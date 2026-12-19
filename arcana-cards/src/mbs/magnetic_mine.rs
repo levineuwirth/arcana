@@ -4,8 +4,7 @@
 //! controller." A ZoneChange trigger (battlefield → graveyard,
 //! artifact filter); the dead artifact is read via
 //! `trig.entering_object()` and its controller via
-//! `script::target_controller`. The "another" self-exclusion is a
-//! GAP (no exclude-source filter predicate).
+//! `script::target_controller`.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -34,11 +33,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(
             TriggeredAbilityDef {
                 id: 1,
-                // GAP: "another artifact" — the trigger filter cannot
-                // exclude this card itself; the mine's own death may
-                // also fire the trigger.
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter {
+                        exclude_source: true,
                         types: Some(TypeLine::ARTIFACT.into()),
                         ..ObjectFilter::default()
                     },

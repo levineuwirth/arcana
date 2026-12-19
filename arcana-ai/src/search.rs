@@ -2807,7 +2807,13 @@ mod tests {
     /// abilities lose mana at one step end, where the old game's 216 lost it
     /// at 76. The 1080-decision game is kept as the record of the test arm
     /// `TopRule::Every`, the selection before the repair, which must still
-    /// play it exactly.
+    /// play it exactly. Arrivals and casts closed to the ids a source has
+    /// left changed both games. The one with plays agrees to decision 683 of
+    /// turn 25, where player 0 casts Nettle Drone: it watches for colorless
+    /// spells, is one, and used to trigger on its own casting from the hand.
+    /// The other agrees, on the same board, to decision 766, and the choice
+    /// at 767 changed in its rollouts. They are re-recorded at 881 and 1100
+    /// decisions.
     /// The portable one covers every scored candidate's index, every action and
     /// how far the deciding policy's stream has advanced after it, so a change
     /// in true-state mode's draws fails at the first decision it touches. The
@@ -2828,15 +2834,15 @@ mod tests {
         assert_eq!(plays.2, PLAYS_FIXTURE.2, "portable fingerprint {:#018x}", plays.2);
         assert_eq!(plays.3, PLAYS_FIXTURE.3, "fingerprint {:#018x}", plays.3);
         let every = fixture_game(TopRule::Every);
-        assert_eq!((every.0, every.1), (1080, GameResult::Win(0)));
-        assert_eq!(every.2, 0xd1fd_1860_41db_d8c7, "portable fingerprint {:#018x}", every.2);
-        assert_eq!(every.3, 0x39a5_ebea_8c4d_b895, "fingerprint {:#018x}", every.3);
+        assert_eq!((every.0, every.1), (1100, GameResult::Win(0)));
+        assert_eq!(every.2, 0xb9ec_dc7f_40a5_3f4b, "portable fingerprint {:#018x}", every.2);
+        assert_eq!(every.3, 0xcea9_1066_805a_ca15, "fingerprint {:#018x}", every.3);
     }
 
     /// The fixture game with plays as candidates: its decisions, result and
     /// two fingerprints.
     const PLAYS_FIXTURE: (u32, GameResult, u64, u64) =
-        (1006, GameResult::Win(1), 0x9248_41f1_03cd_2b9e, 0x3c61_904d_3b60_7a13);
+        (881, GameResult::Win(0), 0xf8e4_6de0_5020_4af3, 0x5d16_af17_acf2_3d4b);
 
     /// The fixture game's two decks, by name, in deck order: what
     /// `arcana_cards::sample_deck` drew at seeds 4 and 9 on the catalog the

@@ -7,9 +7,7 @@
 //!
 //! Vigilance and Menace are base keywords. Ability 1 watches your
 //! creatures going to the graveyard (the "dies" branch); the "or is put
-//! into exile" branch has no second-event ZoneChange slot and is GAP'd,
-//! and the "another" self-exclusion cannot be expressed in the filter
-//! (over-fires on Syr Vondam's own death, a harmless documented partial).
+//! into exile" branch has no second-event ZoneChange slot and is GAP'd.
 //! Ability 2 fires on Syr Vondam's death gated by power >= 4 (the exile
 //! branch is again GAP'd) and destroys up to one nonland permanent.
 
@@ -56,11 +54,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // Whenever another creature you control dies, put a +1/+1 counter
             // on Syr Vondam and you gain 1 life.
             // GAP: the "or is put into exile" branch (no second ZoneChange
-            // slot) and the "another" self-exclusion are not expressible.
+            // slot) is not expressible.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You).excluding_source(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },

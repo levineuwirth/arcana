@@ -9,8 +9,7 @@
 //!
 //! The leaves-the-battlefield trigger is approximated with a `ZoneChange`
 //! from Battlefield → Graveyard over creatures you control (a fidelity gap:
-//! exile/bounce leaves aren't covered, and the "another" exclusion relies on
-//! the engine's self-source distinction). The "if it had one or more counters
+//! exile/bounce leaves aren't covered). The "if it had one or more counters
 //! on it" intervening clause has no matching condition helper, so it is GAP'd
 //! (the trigger fires unconditionally on the death). The effect (draw 1, lose
 //! 1 life) is expressible.
@@ -56,7 +55,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // Approximation of "leaves the battlefield" via dies (battlefield →
             // graveyard); covers the common case.
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You).excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },

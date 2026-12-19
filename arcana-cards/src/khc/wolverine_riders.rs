@@ -59,7 +59,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature()
                         .controlled_by(ControllerConstraint::You)
-                        .with_subtype_sym(elf),
+                        .with_subtype_sym(elf)
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

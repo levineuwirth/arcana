@@ -733,6 +733,27 @@ fn two_strikes_in_sequences(s: &GameState, entry: &StackEntry, r: &CardRegistry)
     two_strikes(s, entry, r).into_iter().map(|e| Effect::Sequence(vec![e])).collect()
 }
 
+/// The pump above is no witness to a trigger from the id the Wanderer had on
+/// the stack: it would land on nothing. The stack is.
+#[test]
+fn a_wanderer_s_own_entry_puts_no_trigger_on_the_stack() {
+    let r = registry();
+    for player in [0, 1] {
+        for (name, triggers) in [(WANDERER, 0), (WISP, 1)] {
+            let mut s = table(&r, player);
+            if name == WISP { enter(&mut s, &r, player, WANDERER); }
+            long_ago(&mut s);
+            let spell = add(&mut s, &r, player, name, Zone::Hand(player));
+            s.player_mut(player).mana_pool.add_mana(ManaColor::Blue, 1, 0);
+            let s = act(s, &r, |a| matches!(a, Action::CastSpell { object_id, .. } if *object_id == spell));
+            let s = pass(pass(s, &r), &r);
+            assert!(zone_of(&s, &r, name).is_battlefield(), "{name} resolved");
+            assert_eq!(s.stack.len() + s.pending_trigger_queue.len(), triggers,
+                "seat {player}: triggers on {name}'s entry");
+        }
+    }
+}
+
 #[test]
 fn a_later_instruction_reads_the_board_the_earlier_one_left() {
     // CR 608.2c: the second destruction happens after the first. A lord

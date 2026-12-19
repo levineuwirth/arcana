@@ -7,8 +7,6 @@
 //!
 //! GAP: "Creature spells with flying you cast cost {1} less" is a
 //! static cost-reduction ability — not a triggered/activated ability.
-//! GAP (fidelity): the ZoneChange filter has no "another" self-exclusion
-//! form, so the watcher's own ETB would also satisfy the filter.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -49,7 +47,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_condition: TriggerCondition::ZoneChange {
                 filter: ObjectFilter::creature()
                     .controlled_by(ControllerConstraint::You)
-                    .with_keyword(KeywordAbility::Flying),
+                    .with_keyword(KeywordAbility::Flying)
+                    .excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

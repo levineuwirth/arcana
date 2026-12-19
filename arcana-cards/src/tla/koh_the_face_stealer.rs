@@ -62,7 +62,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 2,
                 // "another nontoken creature dies"
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::creature().nontoken(),
+                    filter: ObjectFilter::creature().nontoken().excluding_source(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },

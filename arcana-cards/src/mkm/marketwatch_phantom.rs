@@ -40,7 +40,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature()
                         .controlled_by(ControllerConstraint::You)
-                        .with_max_power(2),
+                        .with_max_power(2)
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

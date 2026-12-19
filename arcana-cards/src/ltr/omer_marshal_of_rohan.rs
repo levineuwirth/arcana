@@ -47,15 +47,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP (trigger refinement): "other" (exclude self) and
-            // "attacking" cannot be expressed on the death filter; modeled
-            // as any legendary creature you control dying.
+            // GAP (trigger refinement): "attacking" cannot be expressed on the
+            // death filter; modeled as any other legendary creature you control
+            // dying.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature()
                         .controlled_by(ControllerConstraint::You)
-                        .with_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY)),
+                        .with_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY))
+                        .excluding_source(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },

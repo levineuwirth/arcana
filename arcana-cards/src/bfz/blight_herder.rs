@@ -3,16 +3,15 @@
 //! from exile into their owners' graveyards. If you do, create three
 //! 1/1 colorless Eldrazi Scion creature tokens. They have 'Sacrifice
 //! this token: Add {C}.'"
-//! GAP: "put cards from exile into graveyards" not in engine catalog;
-//! "when you cast this spell" trigger uses SpellCast on self.
+//! GAP: "put cards from exile into graveyards" not in engine catalog.
 //! Three Scion tokens created (Scion activated ability deferred engine work).
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -42,15 +41,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SpellCast {
-                    filter: Some(ObjectFilter::new()),
-                    caster: ControllerConstraint::You,
-                },
-                // GAP: trigger should fire only when THIS spell is cast;
-                // using SpellCast as closest approximation
+                trigger_condition: TriggerCondition::Custom(script::is_own_cast),
                 intervening_if: None,
                 effect: cast_create_scions,
-                trigger_zones: vec![Zone::Battlefield],
+                trigger_zones: vec![Zone::Stack],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),

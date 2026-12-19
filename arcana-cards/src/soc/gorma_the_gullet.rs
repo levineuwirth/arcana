@@ -4,8 +4,7 @@
 //! * Lifelink — a base keyword.
 //! * "Whenever another creature you control dies, put a +1/+1 counter
 //!   on Gorma." — wired as a ZoneChange (battlefield → graveyard)
-//!   trigger that adds a +1/+1 counter to the source. ("another" —
-//!   engine self-exclusion is a minor fidelity gap.)
+//!   trigger that adds a +1/+1 counter to the source.
 //! * "Nontoken creatures you control enter with an additional +1/+1
 //!   counter on them for each creature that died under your control
 //!   this turn." — a static enter-with-counters replacement, not
@@ -54,7 +53,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             id: 1,
             trigger_condition: TriggerCondition::ZoneChange {
                 filter: ObjectFilter::creature()
-                    .controlled_by(ControllerConstraint::You),
+                    .controlled_by(ControllerConstraint::You)
+                    .excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },

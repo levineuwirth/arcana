@@ -40,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::creature(),
+                    filter: ObjectFilter::creature().excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },
@@ -57,8 +57,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-// GAP: "another creature" — the ZoneChange filter cannot exclude this
-// creature itself; the "another" restriction is not expressible.
 // GAP: "sacrifice this creature" — no primitive for self-sacrifice on
 // resolution; only the 3-damage half is emitted.
 // GAP: "target player or planeswalker" — planeswalker targets are not

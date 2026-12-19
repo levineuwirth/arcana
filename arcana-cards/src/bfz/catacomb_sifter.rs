@@ -49,12 +49,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                // "Whenever another creature you control dies" — modeled as a
-                // creature you control moving to the graveyard (the "another"
-                // self-exclusion is a fidelity gap).
+                // "Whenever another creature you control dies, scry 1."
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },

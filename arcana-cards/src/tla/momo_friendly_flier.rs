@@ -12,8 +12,7 @@
 //! 2. Cost-reduction static — GAP: no cost-reduction Effect / static is
 //!    available to this card class.
 //! 3. ZoneChange trigger (a flying creature you control enters) → Momo gets
-//!    +1/+1 until end of turn. The "another" is naturally satisfied: when this
-//!    trigger resolves, Momo has already entered and isn't the entering object.
+//!    +1/+1 until end of turn.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -61,7 +60,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature()
                         .controlled_by(ControllerConstraint::You)
-                        .with_keyword(KeywordAbility::Flying),
+                        .with_keyword(KeywordAbility::Flying)
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

@@ -7,8 +7,8 @@
 //! Haste.
 //!
 //! Devoid makes the card colorless (it is not a usable KeywordAbility); Haste
-//! is a base keyword. The cast trigger is filtered by name so it fires only for
-//! this spell; on optional {1}{C} payment it takes control of the target
+//! is a base keyword. The cast trigger fires only on this spell's own casting;
+//! on optional {1}{C} payment it takes control of the target
 //! creature until end of turn, untaps it, and grants it haste.
 
 use arcana_core::actions::OptionalPaymentKind;
@@ -17,10 +17,9 @@ use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetRequirement,
-};
+use arcana_core::targets::{TargetChoice, TargetRequirement};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -32,12 +31,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let eldrazi = reg.interner_mut().intern("Eldrazi");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(eldrazi);
-
-    let self_name = reg.interner_mut().intern("Eldrazi Obligator");
-    let self_filter = ObjectFilter {
-        name: Some(self_name),
-        ..ObjectFilter::default()
-    };
 
     let chars = Characteristics {
         name,
@@ -54,13 +47,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::SpellCast {
-                filter: Some(self_filter),
-                caster: ControllerConstraint::You,
-            },
+            trigger_condition: TriggerCondition::Custom(script::is_own_cast),
             intervening_if: None,
             effect: cast_obligate,
-            trigger_zones: vec![Zone::Battlefield],
+            trigger_zones: vec![Zone::Stack],
             frequency: TriggerFrequency::EachTime,
             target_requirements: vec![TargetRequirement::target_creature()],
         }),

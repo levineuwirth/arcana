@@ -44,7 +44,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature()
                         .controlled_by(ControllerConstraint::You)
-                        .with_colors(ColorSet::black()),
+                        .with_colors(ColorSet::black())
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

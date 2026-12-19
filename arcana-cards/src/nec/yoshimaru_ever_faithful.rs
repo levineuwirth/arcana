@@ -44,7 +44,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_condition: TriggerCondition::ZoneChange {
                 filter: ObjectFilter::permanent()
                     .with_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY))
-                    .controlled_by(ControllerConstraint::You),
+                    .controlled_by(ControllerConstraint::You)
+                    .excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

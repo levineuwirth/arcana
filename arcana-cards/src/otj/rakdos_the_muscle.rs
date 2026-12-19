@@ -53,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::Sacrificed {
-                    filter: ObjectFilter::creature(),
+                    filter: ObjectFilter::creature().excluding_source(),
                 },
                 intervening_if: None,
                 effect: sac_exile_for_mv,

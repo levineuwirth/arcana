@@ -7,13 +7,13 @@ use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
-use arcana_core::targets::ControllerConstraint;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Vile Redeemer");
@@ -37,15 +37,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP (trigger fidelity): "when you cast THIS spell" has no dedicated
-            // self-cast variant; SpellCast{caster:You} is the closest but over-fires.
-            trigger_condition: TriggerCondition::SpellCast {
-                filter: None,
-                caster: ControllerConstraint::You,
-            },
+            trigger_condition: TriggerCondition::Custom(script::is_own_cast),
             intervening_if: None,
             effect: cast_redeem,
-            trigger_zones: vec![Zone::Battlefield],
+            trigger_zones: vec![Zone::Stack],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         }),

@@ -51,7 +51,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature()
                         .controlled_by(ControllerConstraint::You)
-                        .nontoken(),
+                        .nontoken()
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },
@@ -69,7 +70,6 @@ fn investigate(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "another" self-exclusion not a documented filter refinement.
     vec![Effect::CreateCommodityToken {
         controller: trig.controller,
         kind: CommodityToken::Clue,

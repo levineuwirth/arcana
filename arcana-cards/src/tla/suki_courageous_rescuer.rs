@@ -45,7 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // a concrete zone (no any-zone wildcard) and there is no "your turn"
             // condition helper, so this captures the dies-to-graveyard case only.
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::permanent().controlled_by(ControllerConstraint::You),
+                filter: ObjectFilter::permanent().controlled_by(ControllerConstraint::You).excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },

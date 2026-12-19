@@ -41,11 +41,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: "another Villain" — ObjectFilter cannot exclude the source,
-            // so this also matches the Octobot's own ETB. Mitigated in practice
-            // by OncePerTurn frequency.
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: villain_filter,
+                filter: villain_filter.excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

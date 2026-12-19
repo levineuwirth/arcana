@@ -53,7 +53,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 filter: ObjectFilter::new()
                     .with_subtype_sym(vampire)
                     .controlled_by(ControllerConstraint::You)
-                    .nontoken(),
+                    .nontoken()
+                    .excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },

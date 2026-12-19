@@ -7,9 +7,8 @@
 //! control entering and sets this creature's base power to the entering
 //! Dinosaur's power until end of turn. `SetBasePT` sets both P/T, so
 //! toughness is re-stated at its current value to leave it effectively
-//! unchanged. The "another" self-exclusion is a minor documented
-//! over-fire (its own ETB would also trigger), and the "you may" choice
-//! is applied unconditionally as a best-effort.
+//! unchanged. The "you may" choice is applied unconditionally as a
+//! best-effort.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -51,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: dino_filter,
+                    filter: dino_filter.excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

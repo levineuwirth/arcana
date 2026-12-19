@@ -6,8 +6,7 @@
 //!
 //! GAP (fidelity): the "you may draw a card. If you do, discard a card."
 //! optional is modeled as an unconditional draw-then-discard (the "may" is a
-//! resolution-time choice with no primitive). The "another creature"
-//! self-exclusion is also not expressible via ZoneChange's filter.
+//! resolution-time choice with no primitive).
 
 use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -43,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::creature(),
+                filter: ObjectFilter::creature().excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },

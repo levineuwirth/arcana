@@ -51,7 +51,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         .controlled_by(ControllerConstraint::You)
                         .with_supertypes(
                             SupertypeSet::new().with(SupertypeSet::LEGENDARY),
-                        ),
+                        )
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

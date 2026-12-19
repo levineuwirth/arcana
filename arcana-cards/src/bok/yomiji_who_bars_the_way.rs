@@ -34,12 +34,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::permanent(),
+                filter: ObjectFilter::permanent().excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },
-            // GAP: "other than Yomiji" exclusion filter not expressible on
-            // ZoneChange filter; using None.
             intervening_if: None,
             effect: on_legendary_dies,
             trigger_zones: vec![Zone::Battlefield],

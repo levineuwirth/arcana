@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 // GAP: "another Zombie you control" — Zombie subtype filter
                 // not available at build time; using any creature you control
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You).excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

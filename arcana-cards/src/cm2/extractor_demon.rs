@@ -6,9 +6,8 @@
 //! Unearth {2}{B}
 //!
 //! The leaves-the-battlefield trigger is modeled as a creature dying
-//! (battlefield → graveyard); other departures (exile/bounce/library) and the
-//! "another" self-exclusion are fidelity gaps. Unearth follows the catalog
-//! precedent of being GAP'd.
+//! (battlefield → graveyard); other departures (exile/bounce/library) are
+//! a fidelity gap. Unearth follows the catalog precedent of being GAP'd.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -45,10 +44,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: "another" self-exclusion and non-graveyard departures
-            // (exile/bounce/library) aren't captured by a single ZoneChange.
+            // GAP: non-graveyard departures (exile/bounce/library) aren't captured
+            // by a single ZoneChange.
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::creature(),
+                filter: ObjectFilter::creature().excluding_source(),
                 from: Some(Zone::Battlefield),
                 to: Zone::Graveyard(0),
             },

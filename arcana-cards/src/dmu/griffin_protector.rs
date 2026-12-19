@@ -3,9 +3,8 @@
 //! "Whenever another creature you control enters, this creature gets
 //!  +1/+1 until end of turn."
 //!
-//! The "another" self-exclusion isn't expressible in the trigger filter
-//! (a minor over-fire when Griffin Protector itself enters); modeled as
-//! "a creature you control enters → +1/+1 to this creature".
+//! Modeled as "another creature you control enters → +1/+1 to this
+//! creature".
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -42,7 +41,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

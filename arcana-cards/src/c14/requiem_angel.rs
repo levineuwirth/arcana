@@ -1,7 +1,6 @@
 //! Requiem Angel — `{5}{W}` 5/5 Angel with Flying.
 //! Whenever another non-Spirit creature you control dies, create a 1/1 white
-//! Spirit creature token with flying. (The "another" / "non-Spirit"
-//! restriction is not expressible in the allowed ObjectFilter surface.)
+//! Spirit creature token with flying. (GAP: the filter takes in Spirits.)
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -37,14 +36,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: filter cannot exclude Spirits or this creature itself
-            // ("another non-Spirit creature you control"); fires for any
-            // creature you control dying.
+            // GAP: "non-Spirit" is not applied; fires for any other creature you
+            // control dying.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                     from: Some(Zone::Battlefield),
                     to: Zone::Graveyard(0),
                 },

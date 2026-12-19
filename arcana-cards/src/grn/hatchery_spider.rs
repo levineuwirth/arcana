@@ -7,8 +7,8 @@
 //! among them onto the battlefield. Put the rest on the bottom of your
 //! library in a random order.
 //!
-//! Reach is expressible. The Undergrowth cast trigger is fired on
-//! `SpellCast` (filtered to this card by name), but its effect is GAP'd:
+//! Reach is expressible. The Undergrowth cast trigger fires on this
+//! spell's own casting, but its effect is GAP'd:
 //! both the reveal depth (X) and the mana-value ceiling (X) are
 //! resolution-time dynamic amounts, and `RevealUntil`/`DigTopN` take a
 //! static filter + static depth, so the "reveal X, put a green permanent
@@ -18,8 +18,8 @@ use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -31,12 +31,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let spider = reg.interner_mut().intern("Spider");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(spider);
-
-    let this_name = reg.interner_mut().intern("Hatchery Spider");
-    let cast_filter = ObjectFilter {
-        name: Some(this_name),
-        ..ObjectFilter::default()
-    };
 
     let chars = Characteristics {
         name,
@@ -53,13 +47,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::SpellCast {
-                filter: Some(cast_filter),
-                caster: ControllerConstraint::You,
-            },
+            trigger_condition: TriggerCondition::Custom(script::is_own_cast),
             intervening_if: None,
             effect: undergrowth_reveal,
-            trigger_zones: vec![Zone::Battlefield],
+            trigger_zones: vec![Zone::Stack],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         }),

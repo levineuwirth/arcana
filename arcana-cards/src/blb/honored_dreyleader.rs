@@ -54,13 +54,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             })
-            // Self-exclusion ("another"/"other") is not expressible on a
-            // ZoneChange filter; this creature's own entry may also satisfy
-            // the filter — a minor over-count / over-fire fidelity gap.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: enter_filter,
+                    filter: enter_filter.excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },
