@@ -42,14 +42,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     reg.register(
         CardDefinition::new(name, chars)
-            // GAP: filter can't exclude this card itself ("another"); its
-            // own ETB is a nontoken Dragon you control so it over-fires once.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: script::subtype_filter(reg, "Dragon")
                         .nontoken()
-                        .controlled_by(ControllerConstraint::You),
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

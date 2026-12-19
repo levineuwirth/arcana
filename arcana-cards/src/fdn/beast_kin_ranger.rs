@@ -5,10 +5,8 @@
 //! Whenever another creature you control enters, this creature gets +1/+0
 //!   until end of turn.
 //!
-//! The ETB trigger is a `ZoneChange` filtered to creatures you control
-//! entering the battlefield, pumping this creature +1/+0. ("another" self-
-//! exclusion is the usual accepted fidelity gap for this idiom — Beast-Kin
-//! Ranger entering would also fire it, harmlessly.)
+//! The ETB trigger is a `ZoneChange` filtered to other creatures you control
+//! entering the battlefield, pumping this creature +1/+0.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -47,7 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You).excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

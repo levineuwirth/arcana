@@ -36,11 +36,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             // "another artifact you control enters" — ZoneChange to battlefield.
-            // (Source-self exclusion is a fidelity gap.)
             trigger_condition: TriggerCondition::ZoneChange {
                 filter: ObjectFilter::new()
                     .with_types(TypeLine::ARTIFACT.into())
-                    .controlled_by(ControllerConstraint::You),
+                    .controlled_by(ControllerConstraint::You)
+                    .excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

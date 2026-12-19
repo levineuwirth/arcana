@@ -43,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You).excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },
@@ -61,8 +61,6 @@ fn creature_etb_add_counter(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "another creature" — self-exclusion not enforced; this fires
-    // on any creature you control entering, including this one.
     vec![Effect::AddCounters {
         target: trig.source,
         kind: CounterKind::PlusOnePlusOne,

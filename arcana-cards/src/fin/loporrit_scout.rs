@@ -34,9 +34,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     // "Whenever another creature you control enters" — ZoneChange for creatures
     // entering the battlefield under your control, excluding this creature itself.
-    // The closest available trigger is ZoneChange with controlled_by(You). The
-    // "another" restriction (not self) is not expressible as an intervening_if filter
-    // in the API, so we use the trigger and apply to self with Pump.
     reg.register(
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
@@ -44,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: arcana_core::targets::ObjectFilter::creature()
                         .controlled_by(ControllerConstraint::You)
-                        .nontoken(),
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

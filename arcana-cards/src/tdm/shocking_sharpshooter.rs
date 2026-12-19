@@ -3,9 +3,7 @@
 //! damage to target opponent."
 //!
 //! Reach is a base keyword. The ETB-of-others trigger deals 1 damage to a
-//! target opponent. "Another" is approximated via a creatures-you-control
-//! ZoneChange filter (the documented ZoneChange has no self-exclusion
-//! field; partial — may also see the source's own ETB).
+//! target opponent.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
@@ -47,7 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You).excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

@@ -42,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     // Trigger filter: a creature you control of one of the named subtypes.
     // ("one or more ... enter" is approximated by firing per matching
-    // creature; the "other" exclusion of Lita herself is not on the filter.)
+    // creature.)
     let kindred_filter = ObjectFilter::creature()
         .controlled_by(ControllerConstraint::You)
         .with_subtypes_any(vec![rabbit, bat, bird, mouse]);
@@ -52,7 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: kindred_filter,
+                    filter: kindred_filter.excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

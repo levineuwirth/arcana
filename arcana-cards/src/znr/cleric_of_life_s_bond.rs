@@ -44,7 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: cleric_filter,
+                    filter: cleric_filter.excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

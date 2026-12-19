@@ -44,7 +44,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                         .without_colors(ColorSet::black())
                         .without_colors(ColorSet::red())
                         .without_colors(ColorSet::green())
-                        .controlled_by(ControllerConstraint::You),
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

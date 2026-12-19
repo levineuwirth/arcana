@@ -4,10 +4,6 @@
 //! A ZoneChange trigger (nontoken artifact you control entering the
 //! battlefield) feeding an OptionalPayment-gated CopyPermanent of the
 //! entering object.
-//! GAP: 'another' — the trigger filter cannot exclude this source, so
-//! Mirrorworks' own ETB would also fire (it is already on the
-//! battlefield when others enter, so in practice this only matters at
-//! its own entry).
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::Effect;
@@ -38,7 +34,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 filter: ObjectFilter::new()
                     .with_types(TypeLine::ARTIFACT.into())
                     .controlled_by(ControllerConstraint::You)
-                    .nontoken(),
+                    .nontoken()
+                    .excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

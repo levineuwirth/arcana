@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::new().with_types(TypeLine::ARTIFACT.into()),
+                    filter: ObjectFilter::new().with_types(TypeLine::ARTIFACT.into()).excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

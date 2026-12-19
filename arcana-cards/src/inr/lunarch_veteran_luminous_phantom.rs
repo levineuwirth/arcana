@@ -80,7 +80,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature()
                         .controlled_by(ControllerConstraint::You)
-                        .nontoken(), // "another creature" — exclude self; use nontoken as proxy
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

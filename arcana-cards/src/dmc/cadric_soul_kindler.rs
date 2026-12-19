@@ -46,7 +46,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 filter: ObjectFilter::permanent()
                     .controlled_by(ControllerConstraint::You)
                     .nontoken()
-                    .with_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY)),
+                    .with_supertypes(SupertypeSet::new().with(SupertypeSet::LEGENDARY))
+                    .excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

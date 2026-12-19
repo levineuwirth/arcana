@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 // GAP: trigger — cannot filter ZoneChange to Hero subtype; using
                 // creature enters You as best-effort
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                    filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You).excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

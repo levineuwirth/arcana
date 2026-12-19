@@ -12,8 +12,6 @@
 //!
 //! GAP: Ephara's lifelink + indestructible conditional static — no conditional-keyword-grant
 //!      continuous-effect primitive (the grant is gated on "you control 3+ other enchantments").
-//! GAP: the draw trigger's "another" self-exclusion isn't expressible as a filter predicate;
-//!      it can also fire on Ephara's own enter (matches the binding_mummy precedent).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -86,13 +84,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             })
             // Back face: "Whenever another enchantment you control enters, draw a card."
-            // Face-gated to the back face (face 1). See header for the "another" GAP.
+            // Face-gated to the back face (face 1).
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::new()
                         .with_types(TypeLine::ENCHANTMENT.into())
-                        .controlled_by(ControllerConstraint::You),
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

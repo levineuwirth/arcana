@@ -1,12 +1,6 @@
 //! Glaze Fiend — `{1}{B}` 0/1 Artifact Creature — Illusion with Flying.
 //! "Whenever another artifact you control enters, this creature gets
 //! +2/+2 until end of turn."
-//!
-//! GAP (fidelity): the ZoneChange filter cannot exclude the source
-//! itself ("ANOTHER artifact"); ObjectFilter has no exclude-self field.
-//! Since the pump effect never re-causes an enters event, this only
-//! over-fires once when Glaze Fiend itself enters — same posture as
-//! the existing Pactdoll Terror precedent.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -45,7 +39,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             trigger_condition: TriggerCondition::ZoneChange {
                 filter: ObjectFilter::new()
                     .with_types(TypeLine::ARTIFACT.into())
-                    .controlled_by(ControllerConstraint::You),
+                    .controlled_by(ControllerConstraint::You)
+                    .excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

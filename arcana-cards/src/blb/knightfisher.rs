@@ -37,9 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // "another nontoken Bird you control" — self-exclusion isn't
-    // expressible on the filter, but the trigger is inert until this
-    // creature is itself on the battlefield, so its own ETB won't fire.
+    // "another nontoken Bird you control".
     let bird_you_control = script::subtype_filter(reg, "Bird")
         .controlled_by(ControllerConstraint::You)
         .nontoken();
@@ -48,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: bird_you_control,
+                filter: bird_you_control.excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

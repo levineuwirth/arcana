@@ -7,11 +7,6 @@
 //! Modeled as a `ZoneChange` (creature you control → battlefield) gaining
 //! 1 life. The gain-life resolution cannot re-cause an enter, so there is
 //! no infinite-loop risk.
-//!
-//! GAP: `ZoneChange.filter` is a plain ObjectFilter with no source-
-//! exclusion, so "another" is approximated as "a creature you control";
-//! this also fires when Virulent Emissary itself enters (a +1-life
-//! over-fire on its own ETB).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -49,7 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You).excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

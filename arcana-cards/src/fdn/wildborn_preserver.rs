@@ -45,7 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             id: 1,
             // "Whenever another non-Human creature you control enters."
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: non_human_creature,
+                filter: non_human_creature.excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },
@@ -67,7 +67,6 @@ fn pay_x_counters(
     // creature." OptionalPaymentKind supports only a FIXED Mana cost or a Life
     // amount — there is no variable-{X} mana payment, and X then feeds the
     // counter count. The pay-X / put-X reflexive coupling is not expressible,
-    // so the whole effect is GAP'd. (The "another" self-exclusion on the
-    // trigger filter is also approximate.)
+    // so the whole effect is GAP'd.
     Vec::new()
 }

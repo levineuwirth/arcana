@@ -46,13 +46,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP: oracle "ANOTHER" self-exclusion can't be encoded in the
-            // ZoneChange filter; otherwise faithful (nontoken creature you
-            // control entering).
             trigger_condition: TriggerCondition::ZoneChange {
                 filter: ObjectFilter::creature()
                     .controlled_by(ControllerConstraint::You)
-                    .nontoken(),
+                    .nontoken()
+                    .excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

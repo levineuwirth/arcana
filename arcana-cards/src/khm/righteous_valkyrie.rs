@@ -49,7 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: enters_filter,
+                filter: enters_filter.excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

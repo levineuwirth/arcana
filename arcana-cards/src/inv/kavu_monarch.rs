@@ -6,8 +6,7 @@
 //!
 //! The static "Kavu creatures have trample" is GAP'd (no type-filtered
 //! continuous keyword-grant via the demonstrated API). The Kavu-ETB
-//! counter trigger is wired (the "another" self-exclusion is a minor
-//! documented over-fire).
+//! counter trigger is wired.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -45,7 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: kavu_filter,
+                filter: kavu_filter.excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

@@ -8,8 +8,7 @@
 //! approximated by `CreatureAttacks { Goblin you control }` (fires per
 //! attacking Goblin — documented over-fire); the token is minted
 //! tapped and attacking. Second: a creature-ETB trigger pinging each
-//! opponent for 1; the "another" (exclude self) qualifier is a minor
-//! fidelity gap (the filter can't exclude the source's own entry).
+//! opponent for 1.
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::events::DamageTarget;
@@ -66,7 +65,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 id: 2,
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature()
-                        .controlled_by(ControllerConstraint::You),
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },
@@ -108,7 +108,6 @@ fn ping_each_opponent(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "another" creature — the ZoneChange filter can't exclude the source's own ETB (minor over-fire on General Kreat's entry).
     let out: Vec<Effect> = script::opponents(state, trig.controller)
         .into_iter()
         .map(|p| Effect::DealDamage {

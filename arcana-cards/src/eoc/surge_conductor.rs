@@ -37,7 +37,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     filter: ObjectFilter::new()
                         .with_types(TypeLine::ARTIFACT.into())
                         .controlled_by(ControllerConstraint::You)
-                        .nontoken(),
+                        .nontoken()
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

@@ -41,12 +41,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            // GAP (partial): "another" self-exclusion isn't expressible in the
-            // ZoneChange filter; the filter matches any artifact you control.
             trigger_condition: TriggerCondition::ZoneChange {
                 filter: ObjectFilter::new()
                     .with_types(TypeLine::ARTIFACT.into())
-                    .controlled_by(ControllerConstraint::You),
+                    .controlled_by(ControllerConstraint::You)
+                    .excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

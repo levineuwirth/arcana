@@ -54,7 +54,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // watcher is not the entering object (use AnotherMatching so the
             // source's own ETB does not re-fire on itself).
             trigger_condition: TriggerCondition::ZoneChange {
-                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+                filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You).excluding_source(),
                 from: None,
                 to: Zone::Battlefield,
             },

@@ -46,10 +46,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // NOTE: "another" Scarecrow exclusion is not expressible in the
-                // ZoneChange filter; self-entry is the only over-fire case.
                 trigger_condition: TriggerCondition::ZoneChange {
-                    filter: scarecrow_filter,
+                    filter: scarecrow_filter.excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },

@@ -8,8 +8,6 @@
 //! GAP (fidelity): the Eldrazi Spawn token's "Sacrifice this token: Add {C}"
 //! activated ability can't be wired — `TokenDefinition.abilities` holds only
 //! triggered abilities, not activated ones. The bare token is created.
-//! The "another" self-exclusion on the second trigger isn't expressible on the
-//! ZoneChange filter (documented fidelity gap).
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::events::DamageTarget;
@@ -64,7 +62,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 trigger_condition: TriggerCondition::ZoneChange {
                     filter: ObjectFilter::creature()
                         .with_colors(ColorSet::colorless())
-                        .controlled_by(ControllerConstraint::You),
+                        .controlled_by(ControllerConstraint::You)
+                        .excluding_source(),
                     from: None,
                     to: Zone::Battlefield,
                 },
