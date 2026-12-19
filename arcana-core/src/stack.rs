@@ -714,8 +714,10 @@ impl GameState {
         for (k, &n) in lengths.iter().enumerate() {
             for _ in 0..n {
                 let Some(choice) = chosen.get(i) else { break };
-                let legal = requirements.get(k).is_some_and(|req|
-                    req.matches_choice(choice, self, entry.source, entry.controller));
+                let legal = crate::layers::with_ability_targeting(entry.is_ability(), || {
+                    requirements.get(k).is_some_and(|req|
+                        req.matches_choice(choice, self, entry.source, entry.controller))
+                });
                 legality.push(if legal { TargetLegality::Legal } else { TargetLegality::Illegal });
                 i += 1;
             }
@@ -791,7 +793,16 @@ impl GameState {
             Zone::Graveyard(owner)
         };
 
+        let is_spell_copy = self.objects.get(id).is_some_and(|o| o.is_spell_copy);
         if destination == Zone::Battlefield {
+            if is_spell_copy {
+                // CR 707.10f — a copy of a permanent spell enters the
+                // battlefield as a token.
+                if let Some(obj) = self.objects.get_mut(id) {
+                    obj.is_spell_copy = false;
+                    obj.is_token = true;
+                }
+            }
             let mut request = crate::entry::BattlefieldEntry::new(id, controller, MoveCause::SpellResolution);
             request.clauses = Some(entry.enters_with.clone());
             request.x_value = x_value;
@@ -803,6 +814,13 @@ impl GameState {
                 request.attached_to = entry.targets.targets.first().and_then(|t| t.object_id());
             }
             self.enter_battlefield(request);
+            return;
+        }
+        if is_spell_copy {
+            // CR 707.10a / CR 704.5e — a resolved non-permanent spell copy
+            // ceases to exist rather than becoming a card in graveyard/exile.
+            self.cease_spell_copy(id);
+            self.emit(GameEvent::SpellResolved { object_id: id });
             return;
         }
         let (new_id, from) = self.swap_to_zone_reid(id, destination)
@@ -972,34 +990,59 @@ impl GameState {
     /// for the graveyard object, and the events carry ids accordingly
     /// (see [`Self::finalize_resolved_spell`] for the pattern).
     pub fn counter_resolved_spell(&mut self, entry: StackEntry) {
-        assert!(entry.is_spell(), "counter_resolved_spell requires a spell entry");
+        self.counter_resolved_spell_to(entry, crate::effects::CounterDestination::Graveyard);
+    }
+
+    /// Counter a spell entry and move it to `destination` instead of its
+    /// owner's graveyard (CR 701.5a + replacement destinations such as
+    /// Remand's hand, Dissipate's exile, or Memory Lapse's top of library).
+    /// CR 702.34a: Flashback's exile replacement overrides any alternate
+    /// destination ("exile it instead of putting it anywhere else").
+    pub fn counter_resolved_spell_to(
+        &mut self,
+        entry: StackEntry,
+        destination: crate::effects::CounterDestination,
+    ) {
+        use crate::effects::CounterDestination;
+        assert!(entry.is_spell(), "counter_resolved_spell_to requires a spell entry");
         let id = entry.id;
+        if self.objects.get(id).is_some_and(|o| o.is_spell_copy) {
+            // CR 707.10a / CR 704.5e — a countered copy of a spell ceases to
+            // exist regardless of replacement destination (Remand to hand,
+            // Memory Lapse to library, Dissipate to exile, or graveyard).
+            self.cease_spell_copy(id);
+            self.emit(GameEvent::SpellCountered { object_id: id });
+            return;
+        }
         let owner = self.objects.get(id)
             .unwrap_or_else(|| panic!(
-                "counter_resolved_spell: object {id} vanished from arena"))
+                "counter_resolved_spell_to: object {id} vanished from arena"))
             .owner;
-        // CR 702.33b — flashback spells go to exile on leaving the
-        // stack regardless of reason (counter, fizzle, ward-decline).
-        // Fizzle reaches this path via
-        // [`crate::engine::resolve_top_of_stack`]'s
-        // `CounteredIllegalTargets` branch.
-        //
-        // CR 715 — an Adventure spell leaving the stack also routes
-        // to exile with the `adventure_exile_pending` flag set and
-        // creature-face characteristics restored. Countered /
-        // fizzled Adventure spells stay castable as the creature
-        // half, matching the printed rules.
+        let is_flashback = matches!(entry.cast_modifier,
+            crate::actions::CastModifier::Flashback);
         let is_adventure = entry.cast_modifier.face() == crate::actions::CastFace::Adventure;
-        let destination = if matches!(entry.cast_modifier,
-            crate::actions::CastModifier::Flashback)
-            || is_adventure
-        {
-            Zone::Exile
+        let adventure_to_exile = is_adventure
+            && destination == CounterDestination::Graveyard;
+        let (zone, put_on_top) = if is_flashback || adventure_to_exile {
+            (Zone::Exile, false)
         } else {
-            Zone::Graveyard(owner)
+            match destination {
+                CounterDestination::Graveyard => (Zone::Graveyard(owner), false),
+                CounterDestination::Hand => (Zone::Hand(owner), false),
+                CounterDestination::Exile => (Zone::Exile, false),
+                CounterDestination::TopOfLibrary => (Zone::Library(owner), true),
+                CounterDestination::BottomOfLibrary => (Zone::Library(owner), false),
+            }
         };
-        let new_id = self.relocate_spell(&entry, destination);
-        if is_adventure {
+        let new_id = self.relocate_spell(&entry, zone);
+        if put_on_top {
+            let lib = &mut self.player_mut(owner).library_top_to_bottom;
+            if let Some(pos) = lib.iter().rposition(|&x| x == new_id) {
+                lib.remove(pos);
+            }
+            lib.insert(0, new_id);
+        }
+        if adventure_to_exile {
             if let Some(obj) = self.objects.get_mut(new_id) {
                 obj.adventure_exile_pending = true;
             }
@@ -1014,6 +1057,13 @@ impl GameState {
     /// flashback or Adventure routing.
     pub fn move_spell_off_stack(&mut self, entry: StackEntry, destination: Zone) -> ObjectId {
         assert!(entry.is_spell(), "move_spell_off_stack requires a spell entry");
+        if destination != Zone::Stack
+            && !destination.is_battlefield()
+            && self.objects.get(entry.id).is_some_and(|o| o.is_spell_copy)
+        {
+            self.cease_spell_copy(entry.id);
+            return entry.id;
+        }
         self.relocate_spell(&entry, destination)
     }
 
@@ -1101,8 +1151,10 @@ pub fn recheck_stack_entry_targets(
             None => return TargetLegality::Illegal,
         };
         let single = TargetSelection { targets: vec![choice.clone()], clause_lengths: Vec::new() };
-        let legalities = validate_targets_on_resolution(
-            req, &single, state, entry.source, entry.controller);
+        let legalities = crate::layers::with_ability_targeting(entry.is_ability(), || {
+            validate_targets_on_resolution(
+                req, &single, state, entry.source, entry.controller)
+        });
         legalities.into_iter().next().unwrap_or(TargetLegality::Illegal)
     }).collect()
 }

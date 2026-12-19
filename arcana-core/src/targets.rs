@@ -214,7 +214,12 @@ impl TargetRequirement {
         // [`engine::apply_cast_spell`] and
         // [`engine::apply_activate_ability`].
         if let Some(id) = choice.object_id() {
-            if let Some(obj) = state.objects.get(id) {
+            // CR 113.6 — static abilities like Hexproof and Protection function
+            // only while the object is a permanent on the battlefield (so e.g.
+            // a creature spell with Protection on the stack can still be
+            // targeted by Remand/Counterspell, and a graveyard creature with
+            // Hexproof/Protection can still be targeted by Reanimate).
+            if let Some(obj) = state.objects.get(id).filter(|o| o.zone.is_battlefield()) {
                 if obj.controller != source_controller
                     && state.has_keyword(id, &crate::effects::KeywordAbility::Hexproof)
                 {

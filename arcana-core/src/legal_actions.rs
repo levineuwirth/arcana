@@ -1204,9 +1204,10 @@ fn legal_resolution_choice_actions(state: &GameState, registry: &CardRegistry) -
                 // may also have left or changed controller since triggering.
                 let entry = state.find_stack_entry(*source)
                     .expect("ChooseTargets requires its stack entry");
-                for selection in
+                let selections = crate::layers::with_ability_targeting(entry.is_ability(), || {
                     enumerate_target_selections(reqs, state, entry.source, entry.controller)
-                {
+                });
+                for selection in selections {
                     out.push(Action::SubmitResolutionChoice {
                         id,
                         response: ChoiceResponse::ChooseTargets { selection },
@@ -3668,8 +3669,10 @@ fn enumerate_activation_actions(
             };
             if plans.is_empty() { continue; }
 
-            let target_selections = enumerate_target_selections(
-                &ability.target_requirements, state, id, player);
+            let target_selections = crate::layers::with_ability_targeting(true, || {
+                enumerate_target_selections(
+                    &ability.target_requirements, state, id, player)
+            });
             if target_selections.is_empty() { continue; }
 
             let additional = build_additional_costs(&ability.cost, id);

@@ -67,3 +67,4 @@ pub mod shrewd_hatchling;
 pub mod dismember;
 pub mod mutagenic_growth;
 pub mod eye_of_ugin;
+pub mod etched_champion;

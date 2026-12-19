@@ -50,6 +50,7 @@ pub fn keyword_glossary() -> Vec<(&'static str, &'static str)> {
         // Combat / counters
         ("Bushido", "When it blocks or becomes blocked, it gets +N/+N until end of turn."),
         ("Rampage", "When it becomes blocked, it gets +N/+N for each blocker beyond the first."),
+        ("Annihilator", "Whenever this creature attacks, defending player sacrifices N permanents."),
         ("Exalted", "Whenever a creature you control attacks alone, it gets +1/+1 until end of turn."),
         ("BattleCry", "When it attacks, each other attacking creature gets +1/+0 until end of turn."),
         ("Mentor", "When it attacks, put a +1/+1 counter on a target attacking creature with lesser power."),

@@ -168,7 +168,7 @@ fn board_is_quiet(state: &GameState) -> bool {
         // CR 704.5q.
         if is_equipment_style(obj) {
             if let Some(t) = obj.attached_to {
-                if !is_legal_equipment_target(state, t) { return false; }
+                if !is_legal_equipment_target(state, obj.id, t) { return false; }
             }
         }
         // CR 704.5r.
@@ -548,18 +548,28 @@ fn pending_pt_annihilation(state: &GameState) -> bool {
 /// triggers read the pre-cease state normally.
 fn check_token_ceases_to_exist(state: &mut GameState) -> bool {
     let to_remove: Vec<ObjectId> = state.objects.iter()
-        .filter(|o| o.is_token && !o.zone.is_battlefield())
+        .filter(|o| {
+            (o.is_token && !o.zone.is_battlefield())
+                || (o.is_spell_copy && o.zone != crate::zones::Zone::Stack && !o.zone.is_battlefield())
+        })
         .map(|o| o.id)
         .collect();
     if to_remove.is_empty() { return false; }
     for id in to_remove {
-        state.objects.remove(id);
+        if let Some(obj) = state.objects.remove(id) {
+            if let crate::zones::Zone::Library(p) = obj.zone {
+                state.player_mut(p).library_top_to_bottom.retain(|&o| o != id);
+            }
+        }
     }
     true
 }
 
 fn pending_token_cease(state: &GameState) -> bool {
-    state.objects.iter().any(|o| o.is_token && !o.zone.is_battlefield())
+    state.objects.iter().any(|o| {
+        (o.is_token && !o.zone.is_battlefield())
+            || (o.is_spell_copy && o.zone != crate::zones::Zone::Stack && !o.zone.is_battlefield())
+    })
 }
 
 // =============================================================================
@@ -579,7 +589,7 @@ fn check_attachment_illegal(state: &mut GameState) -> bool {
     let to_detach: Vec<(ObjectId, ObjectId)> = state.objects.iter()
         .filter(|o| is_equipment_style(o) && o.zone.is_battlefield())
         .filter_map(|o| o.attached_to.map(|t| (o.id, t)))
-        .filter(|(_, target)| !is_legal_equipment_target(state, *target))
+        .filter(|&(equip_id, target)| !is_legal_equipment_target(state, equip_id, target))
         .collect();
     if to_detach.is_empty() { return false; }
     for (equip_id, prior_target) in to_detach {
@@ -600,8 +610,8 @@ fn check_attachment_illegal(state: &mut GameState) -> bool {
 fn pending_attachment_illegal(state: &GameState) -> bool {
     state.objects.iter()
         .filter(|o| is_equipment_style(o) && o.zone.is_battlefield())
-        .filter_map(|o| o.attached_to)
-        .any(|target| !is_legal_equipment_target(state, target))
+        .filter_map(|o| o.attached_to.map(|t| (o.id, t)))
+        .any(|(equip_id, target)| !is_legal_equipment_target(state, equip_id, target))
 }
 
 fn is_equipment_style(obj: &crate::objects::GameObject) -> bool {
@@ -611,9 +621,10 @@ fn is_equipment_style(obj: &crate::objects::GameObject) -> bool {
         && obj.attached_to.is_some()
 }
 
-fn is_legal_equipment_target(state: &GameState, target: ObjectId) -> bool {
+fn is_legal_equipment_target(state: &GameState, equip_id: ObjectId, target: ObjectId) -> bool {
     state.objects.get(target).is_some_and(|t| t.zone.is_battlefield())
         && state.is_creature_now(target)
+        && !state.is_protected_from_attachment(target, equip_id)
 }
 
 // =============================================================================
@@ -708,6 +719,7 @@ fn is_legal_aura_state(
 ) -> bool {
     let Some(target) = aura.attached_to else { return false; };
     state.objects.get(target).is_some_and(|t| t.zone.is_battlefield())
+        && !state.is_protected_from_attachment(target, aura.id)
 }
 
 // =============================================================================

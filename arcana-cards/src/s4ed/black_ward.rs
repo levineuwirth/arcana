@@ -3,14 +3,14 @@
 //!  effect doesn't remove this Aura."
 //!
 //! Protection-granting Aura. The grant is an ETB-installed
-//! `attached_keyword` carrying
-//! `KeywordAbility::Protection(ProtectionQuality::Color(Color::Black))`,
+//! `attached_protection` carrying
+//! `ProtectionQuality::Color(Color::Black)` with
+//! `ProtectionExemption::SourceAura` ("This effect doesn't remove this Aura"),
 //! following `source.attached_to` and auto-expiring when the Aura leaves
-//! the battlefield. The "doesn't remove this Aura" rider is the engine's
-//! native protection behavior, so it needs no extra wiring.
+//! the battlefield.
 
-use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};
-use arcana_core::layers::{ContinuousEffect, Duration};
+use arcana_core::effects::{Effect, ProtectionQuality};
+use arcana_core::layers::{ContinuousEffect, Duration, ProtectionExemption};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -56,9 +56,10 @@ fn etb_install(
     _: &CardRegistry,
 ) -> Vec<Effect> {
     vec![Effect::InstallContinuousEffect {
-        effect: ContinuousEffect::attached_keyword(
+        effect: ContinuousEffect::attached_protection(
             trig.source,
-            KeywordAbility::Protection(ProtectionQuality::Color(Color::Black)),
+            ProtectionQuality::Color(Color::Black),
+            ProtectionExemption::SourceAura,
             Duration::WhileSourceOnBattlefield,
         ),
     }]

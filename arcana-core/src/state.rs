@@ -874,6 +874,17 @@ impl GameState {
             }
         }
 
+        // CR 707.10a / CR 704.5e — a copy of a spell ceases to exist if moved
+        // off the stack to any zone other than the battlefield (e.g. bounce or
+        // exile of a copied spell).
+        if destination != Zone::Stack
+            && !destination.is_battlefield()
+            && self.objects.get(id).is_some_and(|o| o.is_spell_copy)
+        {
+            self.cease_spell_copy(id);
+            return None;
+        }
+
         let was_creature = self.is_creature_now(id);
         let was_pw = self.is_planeswalker_now(id);
         let was_creature_or_pw = was_creature || was_pw;
@@ -1041,6 +1052,21 @@ impl GameState {
     /// hook are caller-specific (spell-cast was_cast, token creation,
     /// etc.). Returns `(new_id, from_zone)` or `None` if the object
     /// doesn't exist or already is in `destination`.
+    /// CR 707.10a / CR 704.5e — a copy of a spell ceases to exist when it
+    /// leaves the stack for any zone other than the battlefield. Snapshots
+    /// LKI under its stack id and removes it from the arena without placing
+    /// a card into any zone.
+    pub(crate) fn cease_spell_copy(&mut self, id: ObjectId) {
+        if let Some(obj) = self.objects.remove(id) {
+            if let Zone::Library(p) = obj.zone {
+                self.player_mut(p).library_top_to_bottom.retain(|&o| o != id);
+            }
+            self.store_lki(obj);
+        }
+    }
+
+    /// Low-level zone move with CR 400.7 re-id. Removes `id` from its
+    /// source zone, snapshots LKI, inserts at `destination` with a fresh id.
     pub(crate) fn swap_to_zone_reid(
         &mut self,
         id: ObjectId,

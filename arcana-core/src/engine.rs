@@ -1644,12 +1644,50 @@ pub(crate) fn apply_resolution_choice(
                          ResolvingStack context requires a \
                          pending_choice_follow_up");
             match follow_up {
-                crate::actions::ChoiceFollowUp::AttachProtectionFromChosenColor { source } => {
+                crate::actions::ChoiceFollowUp::AttachProtectionFromChosenColor {
+                    source,
+                    exemption,
+                } => {
+                    let prot_exemption = match exemption {
+                        crate::actions::ChosenColorProtectionExemption::None => {
+                            crate::layers::ProtectionExemption::None
+                        }
+                        crate::actions::ChosenColorProtectionExemption::SourceAura => {
+                            crate::layers::ProtectionExemption::SourceAura
+                        }
+                        crate::actions::ChosenColorProtectionExemption::AlreadyAttachedControlled => {
+                            let (controller, host) = state.objects.get(source)
+                                .map(|o| (o.controller, o.attached_to))
+                                .unwrap_or((pending.choosing_player, None));
+                            let mut exempt_ids: Vec<ObjectId> = match host {
+                                Some(host_id) => state.objects.iter()
+                                    .filter(|o| {
+                                        o.zone.is_battlefield()
+                                            && o.attached_to == Some(host_id)
+                                            && o.controller == controller
+                                            && (o.characteristics.is_aura
+                                                || (o.characteristics.types.is_artifact()
+                                                    && !o.characteristics.types.is_enchantment()
+                                                    && !o.characteristics.is_fortification))
+                                    })
+                                    .map(|o| o.id)
+                                    .collect(),
+                                None => Vec::new(),
+                            };
+                            if !exempt_ids.contains(&source) {
+                                exempt_ids.push(source);
+                            }
+                            crate::layers::ProtectionExemption::AlreadyAttachedControlled {
+                                controller,
+                                exempt_ids,
+                            }
+                        }
+                    };
                     state.add_continuous_effect(
-                        crate::layers::ContinuousEffect::attached_keyword(
+                        crate::layers::ContinuousEffect::attached_protection(
                             source,
-                            crate::effects::KeywordAbility::Protection(
-                                crate::effects::ProtectionQuality::Color(*color)),
+                            crate::effects::ProtectionQuality::Color(*color),
+                            prot_exemption,
                             crate::layers::Duration::WhileSourceOnBattlefield));
                 }
                 crate::actions::ChoiceFollowUp::SetColorOfChosen { target, duration } => {
@@ -2193,6 +2231,52 @@ fn apply_choice_follow_up(
     follow_up: crate::actions::ChoiceFollowUp,
     chosen: &[ObjectId],
 ) {
+    if let crate::actions::ChoiceFollowUp::SacrificeSequential {
+        player,
+        stack_entry,
+        mut remaining_candidates,
+        mut accumulated,
+        remaining,
+    } = follow_up
+    {
+        for &id in chosen {
+            accumulated.push(id);
+            remaining_candidates.retain(|&c| c != id);
+        }
+        let next_remaining = remaining.saturating_sub(chosen.len() as u32);
+        if next_remaining > 0 && !remaining_candidates.is_empty() {
+            state.pending_choice_follow_up = Some(
+                crate::actions::ChoiceFollowUp::SacrificeSequential {
+                    player,
+                    stack_entry,
+                    remaining_candidates: remaining_candidates.clone(),
+                    accumulated,
+                    remaining: next_remaining,
+                },
+            );
+            state.push_pending_choice(
+                player,
+                crate::actions::ChoiceContext::ResolvingStack(stack_entry),
+                crate::actions::ChoiceKind::PickCards {
+                    candidates: remaining_candidates,
+                    min: 1,
+                    max: 1,
+                },
+            );
+        } else {
+            state.departing_together(&accumulated, |state| {
+                for &id in &accumulated {
+                    state.emit(crate::events::GameEvent::Sacrifice { player, object_id: id });
+                    state.put_into_graveyard_dying(
+                        id,
+                        crate::replacement::DeathKind::Other,
+                        MoveCause::SpellResolution,
+                    );
+                }
+            });
+        }
+        return;
+    }
     // The picked permanents of one instruction (sacrifice these, destroy
     // these, return these) leave together, so their last-known
     // characteristics are taken before the first moves (A1.5bp). Picks
@@ -2279,6 +2363,9 @@ fn apply_choice_follow_up_to(
                     crate::replacement::DeathKind::Other, MoveCause::SpellResolution);
             }
         }
+        ChoiceFollowUp::SacrificeSequential { .. } => {
+            unreachable!("SacrificeSequential is handled in apply_choice_follow_up");
+        }
         ChoiceFollowUp::Provoke { provoker } => {
             if let Some(&target) = chosen.first() {
                 state.objects.untap(target);
@@ -2348,13 +2435,32 @@ fn apply_choice_follow_up_to(
                 let _ = state.discard_object(player, *id, MoveCause::Cost);
             }
         }
-        ChoiceFollowUp::DigTopFinish { player, looked_at, rest } => {
-            // The picked card (0 or 1) goes to hand; everything else
-            // the player looked at goes to `rest`. `chosen` is a
-            // subset of `looked_at`.
-            for id in chosen {
-                state.move_object_to_zone(
-                    *id, Zone::Hand(player), MoveCause::SpellResolution);
+        ChoiceFollowUp::DigTopFinish { player, looked_at, dest, rest } => {
+            // Move picked cards to `dest` (`Hand` or simultaneous battlefield
+            // batch); everything else looked at goes to `rest` (parked as an
+            // EntryContinuation if an entering permanent asks for a decision).
+            match dest {
+                crate::effects::DigDest::Hand => {
+                    for id in chosen {
+                        state.move_object_to_zone(
+                            *id, Zone::Hand(player), MoveCause::SpellResolution);
+                    }
+                }
+                crate::effects::DigDest::Battlefield
+                | crate::effects::DigDest::BattlefieldTapped => {
+                    if !chosen.is_empty() {
+                        let tapped = dest == crate::effects::DigDest::BattlefieldTapped;
+                        let requests: Vec<crate::entry::BattlefieldEntry> = chosen.iter()
+                            .map(|&id| {
+                                let mut req = crate::entry::BattlefieldEntry::new(
+                                    id, player, MoveCause::SpellResolution);
+                                req.tapped = tapped;
+                                req
+                            })
+                            .collect();
+                        state.enter_battlefield_batch(requests);
+                    }
+                }
             }
             let rest_ids: Vec<ObjectId> = looked_at.iter()
                 .copied()
@@ -2909,10 +3015,12 @@ fn drain_one_queued_trigger(
     // modal declaration which happens to share the same source and id.
     if pt.effect_override.is_none() {
         if let Some(modes) = triggered_ability_modes(state, registry, pt.source, pt.trigger_id) {
-            let available: Vec<_> = modes.iter().enumerate()
-                .filter(|(_, mode)| !crate::legal_actions::enumerate_target_selections(
-                    &mode.target_requirements, state, pt.source, pt.controller).is_empty())
-                .map(|(i, mode)| (i, mode.description.clone())).collect();
+            let available: Vec<_> = crate::layers::with_ability_targeting(true, || {
+                modes.iter().enumerate()
+                    .filter(|(_, mode)| !crate::legal_actions::enumerate_target_selections(
+                        &mode.target_requirements, state, pt.source, pt.controller).is_empty())
+                    .map(|(i, mode)| (i, mode.description.clone())).collect()
+            });
             if available.is_empty() { return false; }
             let controller = pt.controller;
             let entry_id = push_trigger_stack_entry(state, registry, pt, Vec::new());
@@ -2935,9 +3043,10 @@ fn drain_one_queued_trigger(
     }
     // CR 603.3d — if no legal target set exists, the ability simply
     // doesn't trigger: no stack entry, no ledger bump, no BecomesTarget.
-    if crate::legal_actions::enumerate_target_selections(
-        &requirements, state, pt.source, pt.controller).is_empty()
-    {
+    if crate::layers::with_ability_targeting(true, || {
+        crate::legal_actions::enumerate_target_selections(
+            &requirements, state, pt.source, pt.controller).is_empty()
+    }) {
         return false;
     }
     let entry_id = push_trigger_stack_entry(state, registry, pt.clone(), requirements.clone());
@@ -3283,6 +3392,17 @@ fn collect_pending_triggers(
                             for decl in attackers {
                                 let a = decl.attacker;
                                 let kws = state.effective_keywords(a);
+                                // Annihilator N (CR 702.86a/b): each instance triggers
+                                // separately whenever this creature attacks.
+                                for kw in &kws {
+                                    if let KA::Annihilator(n) = *kw {
+                                        if n > 0 {
+                                            let encoded = ANNIHILATOR_TRIGGER_ID_BASE
+                                                - n.min(ANNIHILATOR_MAX);
+                                            synth(a, encoded, &mut pending);
+                                        }
+                                    }
+                                }
                                 if kws.contains(&KA::BattleCry) {
                                     synth(a, BATTLE_CRY_TRIGGER_ID, &mut pending);
                                 }
@@ -4595,7 +4715,9 @@ pub(crate) fn is_attack_trigger(tid: crate::types::TriggerId) -> bool {
             || x == DETHRONE_TRIGGER_ID
             || x == RENOWN_TRIGGER_ID
             || x == ENLIST_TRIGGER_ID
-            || x == PROVOKE_TRIGGER_ID)
+            || x == PROVOKE_TRIGGER_ID
+            || (ANNIHILATOR_TRIGGER_ID_BASE - ANNIHILATOR_MAX..ANNIHILATOR_TRIGGER_ID_BASE)
+                .contains(&x))
 }
 
 /// Is `tid` one of the Pass 3.4 block-time combat-static sentinels?
@@ -4776,6 +4898,26 @@ fn attack_trigger_resolve(
         // CR 702.151a — post the optional "tap a creature, add its
         // power" choice. The effect's executor raises the prompt.
         return vec![Effect::EnlistTap { enlister: source }];
+    }
+    if (ANNIHILATOR_TRIGGER_ID_BASE - ANNIHILATOR_MAX..ANNIHILATOR_TRIGGER_ID_BASE)
+        .contains(&trigger_id)
+    {
+        let n = ANNIHILATOR_TRIGGER_ID_BASE - trigger_id;
+        let Some(decl) = attackers.iter().find(|d| d.attacker == source) else {
+            return Vec::new();
+        };
+        let def_player = match decl.defending {
+            crate::combat::DefendingEntity::Player(p) => Some(p),
+            crate::combat::DefendingEntity::Planeswalker(id)
+            | crate::combat::DefendingEntity::Battle(id) =>
+                state.object_or_lki(id).map(|o| o.controller),
+        };
+        let Some(def_player) = def_player else { return Vec::new(); };
+        return vec![Effect::Sacrifice {
+            player: def_player,
+            filter: crate::targets::ObjectFilter::permanent(),
+            count: n,
+        }];
     }
     if trigger_id == PROVOKE_TRIGGER_ID {
         // CR 702.39a — post the optional "target a creature defending
@@ -5134,6 +5276,10 @@ pub(crate) const AFTERLIFE_TRIGGER_ID_BASE: crate::types::TriggerId = u32::MAX -
 // the attack sentinels (~MAX-100) and the Afterlife band (~MAX-16).
 pub(crate) const SOULSHIFT_MAX: u32 = 64;
 pub(crate) const SOULSHIFT_TRIGGER_ID_BASE: crate::types::TriggerId = u32::MAX - 200;
+/// CR 702.86a — Annihilator N encoded band `[BASE - MAX, BASE)` (one trigger
+/// per instance, carrying `N = BASE - tid` even if the attacker leaves play).
+pub(crate) const ANNIHILATOR_MAX: u32 = 64;
+pub(crate) const ANNIHILATOR_TRIGGER_ID_BASE: crate::types::TriggerId = u32::MAX - 300;
 
 // Pass 3.3 — attack / combat-damage keyword triggers, synthesized on
 // `AttacksDeclared` (Exalted/BattleCry/Mentor/Dethrone) or
@@ -6611,7 +6757,10 @@ mod resolution_choice_framework_tests {
         // attach-protection follow-up the aura's ETB would have stored.
         s.currently_resolving = Some(aura);
         s.pending_choice_follow_up = Some(
-            ChoiceFollowUp::AttachProtectionFromChosenColor { source: aura });
+            ChoiceFollowUp::AttachProtectionFromChosenColor {
+                source: aura,
+                exemption: crate::actions::ChosenColorProtectionExemption::SourceAura,
+            });
         let pc_id = s.push_pending_choice(
             0, ChoiceContext::ResolvingStack(aura), ChoiceKind::ChooseColor);
         apply_resolution_choice(&mut s, &CardRegistry::new(), pc_id,
@@ -10823,6 +10972,7 @@ mod tests {
             ChoiceFollowUp::DigTopFinish {
                 player: 0,
                 looked_at: vec![a, b, c],
+                dest: crate::effects::DigDest::Hand,
                 rest: DigRest::BottomRandom,
             },
             &[b],
@@ -10853,7 +11003,10 @@ mod tests {
         apply_choice_follow_up(
             &mut s,
             ChoiceFollowUp::DigTopFinish {
-                player: 0, looked_at: ids.clone(), rest: DigRest::BottomRandom,
+                player: 0,
+                looked_at: ids.clone(),
+                dest: crate::effects::DigDest::Hand,
+                rest: DigRest::BottomRandom,
             },
             &[],
         );

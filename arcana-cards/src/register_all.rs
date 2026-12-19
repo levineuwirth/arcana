@@ -4715,6 +4715,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::dtk::illusory_gains::register(reg); n += 1;
     crate::dtk::berserkers_onslaught::register(reg); n += 1;
     crate::dtk::kolaghans_command::register(reg); n += 1;
+    crate::dtk::collected_company::register(reg); n += 1;
     // --- tdc ---
     crate::tdc::indomitable_ancients::register(reg); n += 1;
     crate::tdc::zetalpa_primal_dawn::register(reg); n += 1;
@@ -8710,6 +8711,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::j25::braulios_of_pheres_band::register(reg); n += 1;
     crate::j25::supreme_will::register(reg); n += 1;
     crate::j25::blink_of_an_eye::register(reg); n += 1;
+    crate::j25::remand::register(reg); n += 1;
     // --- mbs ---
     crate::mbs::ogre_resister::register(reg); n += 1;
     crate::mbs::quilled_slagwurm::register(reg); n += 1;
@@ -11497,6 +11499,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::mm2::dismember::register(reg); n += 1;
     crate::mm2::mutagenic_growth::register(reg); n += 1;
     crate::mm2::eye_of_ugin::register(reg); n += 1;
+    crate::mm2::etched_champion::register(reg); n += 1;
     // --- tdm ---
     crate::tdm::dragon_sniper::register(reg); n += 1;
     crate::tdm::narset_s_rebuke::register(reg); n += 1;
@@ -15960,6 +15963,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::s2x2::mayael_s_aria::register(reg); n += 1;
     crate::s2x2::thought_scour::register(reg); n += 1;
     crate::s2x2::atarka_s_command::register(reg); n += 1;
+    crate::s2x2::emrakul_the_aeons_torn::register(reg); n += 1;
     // --- anb ---
     crate::anb::nimble_pilferer::register(reg); n += 1;
     crate::anb::cruel_cut::register(reg); n += 1;

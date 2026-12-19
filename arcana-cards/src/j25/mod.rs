@@ -48,3 +48,4 @@ pub mod urdnan_dromoka_warrior;
 pub mod braulios_of_pheres_band;
 pub mod supreme_will;
 pub mod blink_of_an_eye;
+pub mod remand;
