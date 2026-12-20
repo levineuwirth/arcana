@@ -27,12 +27,8 @@
 //! illegal, the spell or ability doesn't resolve — it's countered by the
 //! rules. [`validate_targets_on_resolution`] performs this recheck.
 //!
-//! **Why P/T comes from `raw_*_with_counters` for now**: computed P/T is
-//! the layer system's job (Task #17). The current stub delegates to the
-//! object's base + counter math, which is correct in the absence of
-//! static P/T-modifying effects. The target validator itself won't need
-//! changes once layers land — it'll call `state.computed_power(id)` in
-//! place of the raw helper.
+//! Power and toughness are the computed ones, so a Bear Cub under Giant
+//! Growth is a creature with power 4 or greater (CR 613; A1.5cy).
 
 use serde::{Serialize, Deserialize};
 
@@ -936,7 +932,7 @@ impl ObjectFilter {
     }
 
     /// BASE-characteristics variant of [`Self::matches`]: subtype /
-    /// color / keyword predicates read the object's printed
+    /// color / keyword / P/T predicates read the object's printed
     /// characteristics instead of the layer-computed ones. Use this for
     /// legacy base-only counts. Applicability inside the layer pipeline
     /// uses `matches_in_layer` with the values already computed there.
@@ -1196,15 +1192,24 @@ impl ObjectFilter {
             }
         }
 
-        // In-flight P/T already includes exactly the layers applied so far.
-        // Do not add counters again here. Ordinary matches retain the legacy
-        // raw-with-counters behavior; only the layer pipeline passes a view.
+        // --- P/T: layer-aware (A1.5cy). Computed and in-flight values
+        // include their counters already; only the printed fallback, for a
+        // base match or an object the state does not know, adds them. ---
+        let checks_pt = self.power_condition.is_some() || self.toughness_condition.is_some()
+            || self.pt_compare.is_some();
+        let computed = if checks_pt && !base_only { state.pt_view(obj.id) } else { None };
         let fixed = |pt| match pt {
             Some(crate::types::PtValue::Fixed(n)) => Some(n),
             _ => None,
         };
-        let power = || in_flight.map_or_else(|| obj.raw_power_with_counters(None), |c| fixed(c.power));
-        let toughness = || in_flight.map_or_else(|| obj.raw_toughness_with_counters(None), |c| fixed(c.toughness));
+        let power = || match in_flight.or(computed.as_deref()) {
+            Some(c) => fixed(c.power),
+            None => obj.raw_power_with_counters(None),
+        };
+        let toughness = || match in_flight.or(computed.as_deref()) {
+            Some(c) => fixed(c.toughness),
+            None => obj.raw_toughness_with_counters(None),
+        };
         if let Some(cond) = &self.power_condition {
             match power() {
                 Some(p) if cond.matches(p) => {}
