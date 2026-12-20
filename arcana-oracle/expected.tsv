@@ -768,10 +768,10 @@ scenarios/cards/corsair-captain.yaml	damage-cleared-at-cleanup-survives-captain-
 scenarios/cards/corsair-captain.yaml	enters-creates-treasure-token	fail	untriaged	step 5 expect: alice's tokens are {"": 1}, not {"Treasure": 1}
 scenarios/cards/corsair-captain.yaml	nonlethal-damage-becomes-lethal-when-captain-leaves-same-turn	fail	untriaged	step 0 expect: goblin power is Some(2), not 3; goblin toughness is Some(2), not 3
 scenarios/cards/corsair-captain.yaml	two-captains-buff-each-other	fail	untriaged	step 0 expect: cap_a power is Some(2), not 3; cap_a toughness is Some(2), not 3; cap_b power is Some(2), not 3; cap_b toughness is Some(2), not 3; goblin power
-scenarios/cards/cosmogrand-zenith.yaml	counts-countered-first-spell-and-unresolved-spell-still-on-stack	fail	untriaged	step 6 expect: 1 on the stack, not 2
-scenarios/cards/cosmogrand-zenith.yaml	counts-zenith-itself-as-first-spell	fail	untriaged	step 4 expect: 1 on the stack, not 2
-scenarios/cards/cosmogrand-zenith.yaml	trigger-resolves-before-second-spell-creature-gets-no-counter	fail	untriaged	step 4 expect: 1 on the stack, not 2
-scenarios/cards/cosmogrand-zenith.yaml	trigger-resolves-even-if-second-spell-is-countered	fail	untriaged	step 3 expect: 1 on the stack, not 2
+scenarios/cards/cosmogrand-zenith.yaml	counts-countered-first-spell-and-unresolved-spell-still-on-stack	fail	untriaged	step 8 expect: zenith counters is {}, not +1/+1: 1; zenith power is Some(2), not 3; zenith toughness is Some(4), not 5
+scenarios/cards/cosmogrand-zenith.yaml	counts-zenith-itself-as-first-spell	fail	untriaged	step 6 expect: alice's tokens are {"Soldier": 2}, not {"Human Soldier": 2}
+scenarios/cards/cosmogrand-zenith.yaml	trigger-resolves-before-second-spell-creature-gets-no-counter	fail	untriaged	step 7 expect: zenith counters is {}, not +1/+1: 1; zenith power is Some(2), not 3; zenith toughness is Some(4), not 5
+scenarios/cards/cosmogrand-zenith.yaml	trigger-resolves-even-if-second-spell-is-countered	fail	untriaged	step 10 expect: alice's tokens are {"Soldier": 2}, not {"Human Soldier": 2}
 scenarios/cards/cosmos-charger.yaml	cost-reduction-applies-to-exiling-not-casting-from-exile	unsupported	adapter	special
 scenarios/cards/cosmos-charger.yaml	foretell-any-time-with-priority-on-opponents-turn	unsupported	adapter	start in upkeep
 scenarios/cards/cosmos-charger.yaml	third-ability-only-functions-on-battlefield	unsupported	adapter	special
@@ -1970,8 +1970,6 @@ scenarios/cards/involuntary-employment.yaml	steals-untaps-grants-haste-creates-t
 scenarios/cards/irascible-wolverine.yaml	exiled-land-follows-timing-and-land-play-rules	fail	untriaged	step 11 play_land: refused a legal move: PlayLand("exiled_forest")
 scenarios/cards/irascible-wolverine.yaml	exiled-spell-requires-mana-and-normal-timing	partial	adapter	object.visible_to
 scenarios/cards/iroass-blessing.yaml	illegal-enchant-target-fails-to-resolve-and-does-not-trigger	fail	untriaged	step 12 expect: cub_b power is Some(2), not 3; cub_b toughness is Some(2), not 3
-scenarios/cards/iron-fist-pulverizer.yaml	pulverizer-as-first-spell-triggers-on-second-spell-only	fail	untriaged	step 4 expect: 1 on the stack, not 2
-scenarios/cards/iron-fist-pulverizer.yaml	spell-cast-before-pulverizer-enters-counts-toward-second-spell	fail	untriaged	step 4 expect: 1 on the stack, not 2
 scenarios/cards/iron-shield-elf.yaml	activate-while-already-tapped-grants-indestructible	fail	untriaged	step 4 expect: card_a zone is hand, not graveyard; elf zone is graveyard, not battlefield; elf tapped is false, not true
 scenarios/cards/iron-shield-elf.yaml	activate-while-untapped-taps-on-resolution-not-as-cost	fail	untriaged	step 1 expect: card_a zone is hand, not graveyard; elf zone is graveyard, not battlefield
 scenarios/cards/ironclaw-buzzardiers.yaml	pumping-attacker-before-blockers-prevents-blocking	fail	untriaged	step 4 illegal: accepted an illegal move: Block([("buzzardiers", "elf")])
@@ -2013,8 +2011,6 @@ scenarios/cards/joraga-invocation.yaml	flying-and-ground-blockers-must-maximize-
 scenarios/cards/joraga-invocation.yaml	one-blocker-chooses-which-of-two-attackers-to-block	fail	untriaged	step 3 illegal: accepted an illegal move: Block([])
 scenarios/cards/joraga-invocation.yaml	pumps-and-forces-block-until-end-of-turn	fail	untriaged	step 4 illegal: accepted an illegal move: Block([])
 scenarios/cards/joraga-invocation.yaml	two-attackers-two-blockers-must-block-each	fail	untriaged	step 4 illegal: accepted an illegal move: Block([])
-scenarios/cards/jori-en-ruin-diver.yaml	counts-countered-first-spell-and-first-spell-still-on-stack	fail	untriaged	step 6 expect: 1 on the stack, not 2
-scenarios/cards/jori-en-ruin-diver.yaml	resolves-before-second-spell-and-triggers-only-once-per-turn	fail	untriaged	step 6 expect: 1 on the stack, not 2
 scenarios/cards/jorubai-murk-lurker.yaml	activating-twice-on-same-creature-grants-redundant-lifelink	fail	untriaged	step 0 expect: lurker power is Some(1), not 2; lurker toughness is Some(3), not 4
 scenarios/cards/judith-the-scourge-diva.yaml	simultaneous-death-triggers-for-judith-and-each-other-nontoken-creature	unsupported	adapter	setup.object.token_of
 scenarios/cards/juggernaut.yaml	cannot-be-blocked-by-walls-but-non-wall-can-block	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("barrier", "juggernaut")])
@@ -2320,8 +2316,8 @@ scenarios/cards/maja-bretagard-protector.yaml	nonlethal-damage-becomes-lethal-wh
 scenarios/cards/make-a-stand.yaml	noncreature-permanents-do-not-gain-indestructible	unsupported	adapter	cast.mode
 scenarios/cards/make-your-move.yaml	cannot-target-power-three-creature-or-other-permanents	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "move", targets: Some(["scourge"]), pay: None, x: None })
 scenarios/cards/make-your-move.yaml	fails-to-resolve-when-power-drops-below-four	fail	untriaged	step 4 expect: vampire zone is graveyard, not battlefield; vampire power is Some(4), not 2; vampire toughness is Some(3), not 1
-scenarios/cards/malcolm-the-eyes.yaml	malcolm-as-first-spell-triggers-on-next-spell	fail	untriaged	step 5 expect: 1 on the stack, not 2
-scenarios/cards/malcolm-the-eyes.yaml	spell-cast-before-malcolm-reanimated-counts-toward-second-spell	fail	untriaged	step 5 expect: 1 on the stack, not 2
+scenarios/cards/malcolm-the-eyes.yaml	malcolm-as-first-spell-triggers-on-next-spell	fail	untriaged	step 8 expect: alice's tokens are {"": 1}, not {"Clue": 1}
+scenarios/cards/malcolm-the-eyes.yaml	spell-cast-before-malcolm-reanimated-counts-toward-second-spell	fail	untriaged	step 7 expect: alice's tokens are {"": 1}, not {"Clue": 1}
 scenarios/cards/malleable-impostor.yaml	copying-a-token-copies-original-values-and-stays-nontoken	unsupported	adapter	setup.object.token_of
 scenarios/cards/malleable-impostor.yaml	declining-to-copy-dies-as-zero-zero-or-survives-with-anthem	partial	untriaged	never asked for choose, object.colors, object.name, object.subtypes
 scenarios/cards/malleable-impostor.yaml	simultaneous-entry-cannot-copy-simultaneously-entering-creature	fail	untriaged	step 6 pass_until: refused targets ["impostor"] for light_b
@@ -2862,8 +2858,6 @@ scenarios/cards/putrefy.yaml	nonmodal-destroys-target-that-changes-from-artifact
 scenarios/cards/pyretic-ritual.yaml	cannot-be-cast-while-casting-another-spell	unsupported	adapter	cast.pay by description
 scenarios/cards/pyroconvergence.yaml	hybrid-spell-paid-with-one-color-triggers	prompt	untriaged	step 0 cast: ChooseTargets asked of alice
 scenarios/cards/pyroconvergence.yaml	trigger-resolves-and-deals-damage-before-spell-resolves	unsupported	adapter	cast.mode
-scenarios/cards/pyromancers-assault.yaml	triggers-on-second-spell-resolves-before-it-and-not-on-third	fail	untriaged	step 5 expect: 1 on the stack, not 2
-scenarios/cards/pyromancers-assault.yaml	triggers-when-first-spell-was-countered	fail	untriaged	step 7 expect: 1 on the stack, not 2
 scenarios/cards/pyromancers-goggles.yaml	additional-discard-cost-not-paid-again-for-copy	fail	card	GAP in fdn/pyromancer_s_goggles.rs: no copy
 scenarios/cards/pyromancers-goggles.yaml	copies-multicolored-red-instant	unsupported	adapter	cast.mode
 scenarios/cards/pyromancers-goggles.yaml	copies-red-instant-changing-targets-and-refusing-illegal-target	fail	untriaged	step 3 expect: cub_b zone is battlefield, not graveyard
@@ -3552,9 +3546,8 @@ scenarios/cards/starnheim-courser.yaml	reduces-only-generic-mana-not-colored-req
 scenarios/cards/starry-eyed-skyrider.yaml	skyrider-leaves-before-blockers-attacking-token-loses-flying	unsupported	adapter	setup.object.token_of
 scenarios/cards/starry-eyed-skyrider.yaml	skyrider-stays-attacking-token-has-flying-and-cannot-be-blocked-by-ground	unsupported	adapter	setup.object.token_of
 scenarios/cards/stasis-snare.yaml	exiled-token-ceases-to-exist	unsupported	adapter	setup.object.token_of
-scenarios/cards/station-monitor.yaml	countered-first-spell-counts-toward-second-spell	fail	untriaged	step 4 expect: alice's tokens are {"Drone": 1}, not {}
 scenarios/cards/station-monitor.yaml	first-spell-still-on-stack-counts-toward-second-spell	fail	untriaged	step 1 expect: 2 on the stack, not 1
-scenarios/cards/station-monitor.yaml	monitor-as-first-spell-counts-and-next-spell-triggers-once	fail	untriaged	step 7 expect: alice's tokens are {}, not {"Drone": 1}
+scenarios/cards/station-monitor.yaml	monitor-as-first-spell-counts-and-next-spell-triggers-once	fail	untriaged	step 9 expect: 2 on the stack, not 1
 scenarios/cards/station-monitor.yaml	trigger-resolves-before-second-spell	fail	untriaged	step 1 expect: 2 on the stack, not 1
 scenarios/cards/steadfast-sentry.yaml	simultaneous-lethal-noncombat-damage-cannot-save-other-creature	unsupported	adapter	cast.mode
 scenarios/cards/steel-hellkite.yaml	can-activate-without-combat-damage-and-uses-once-per-turn-limit	unsupported	adapter	activate.x
@@ -3798,8 +3791,6 @@ scenarios/cards/thrull-retainer.yaml	sacrificing-regenerates-enchanted-creature-
 scenarios/cards/thumbscrews.yaml	dropping-to-four-cards-before-resolution-prevents-damage	prompt	untriaged	step 0 pass_until: ChooseTargets asked of alice
 scenarios/cards/thumbscrews.yaml	five-cards-triggers-and-deals-damage-when-still-five	prompt	untriaged	step 0 pass_until: ChooseTargets asked of alice
 scenarios/cards/thunder-drake.yaml	triggers-once-per-turn-and-resolves-before-second-spell	unsupported	adapter	cast.mode
-scenarios/cards/thunder-drake.yaml	triggers-when-cast-as-first-spell-and-second-spell-follows	fail	untriaged	step 5 expect: 1 on the stack, not 2
-scenarios/cards/thunder-drake.yaml	triggers-when-first-spell-was-countered	fail	untriaged	step 6 expect: 1 on the stack, not 2
 scenarios/cards/thundering-ceratok.yaml	later-entered-and-stolen-creatures-do-not-gain-trample	fail	untriaged	step 7 expect: bob_vampire controller is player 1, not alice
 scenarios/cards/tibor-and-lumia.yaml	blue-red-spell-triggers-both-damage-first-kills-before-flying	partial	untriaged	never asked for trigger_order
 scenarios/cards/tibor-and-lumia.yaml	blue-red-spell-triggers-both-flying-first-saves-creature	fail	untriaged	step 4 expect: alice_lions zone is graveyard, not battlefield; alice_lions lacks flying
@@ -4316,9 +4307,6 @@ scenarios/core/cascade.yaml	cascading-into-another-cascade-spell-chains-before-r
 scenarios/core/cascade.yaml	dark-apostle-grants-cascade-to-next-noncreature-spell-only	fail	card	GAP in s40k/dark_apostle.rs: the cascade grant is missing
 scenarios/core/cascade.yaml	granted-second-cascade-triggers-separately-and-mv-boundary	fail	untriaged	step 1 expect: 1 on the stack, not 3
 scenarios/core/cascade.yaml	multiple-printed-cascade-instances-trigger-and-resolve-separately	fail	untriaged	step 1 expect: 1 on the stack, not 3
-scenarios/core/cast-triggers.yaml	second-spell-counts-permanent-itself-and-spells-cast-before-it	fail	untriaged	step 5 expect: 1 on the stack, not 2
-scenarios/core/cast-triggers.yaml	second-spell-triggers-once-per-turn-and-resolves-before-second-spell	fail	untriaged	step 3 expect: 1 on the stack, not 2
-scenarios/core/cast-triggers.yaml	second-spell-triggers-when-first-spell-was-countered	fail	untriaged	step 6 expect: 1 on the stack, not 2
 scenarios/core/cast-triggers.yaml	spell-copy-and-opponents-spell-do-not-count-as-second-spell	fail	untriaged	step 6 expect: 1 on the stack, not 2
 scenarios/core/cast-triggers.yaml	two-color-spell-triggers-both-color-abilities-in-chosen-order	fail	untriaged	step 4 expect: duo power is Some(1), not 2; duo toughness is Some(1), not 2; duo has first strike
 scenarios/core/cast-triggers.yaml	two-color-spell-triggers-both-color-abilities-reverse-order	partial	untriaged	never asked for trigger_order

@@ -3550,7 +3550,7 @@ impl GameState {
                 };
                 player.matches(caster, src_ctrl)
                     && spell_filter.matches_base_with_source(spell, self, e.source, caster)
-                    && crate::script::spells_cast_this_turn_by_with_source(
+                    && crate::script::spells_cast_this_turn_with_source(
                         self, spell_filter, caster, e.source) >= *max
             }
             _ => false,

@@ -42,6 +42,15 @@ pub const FIRST_OBJECT_ID: ObjectId = 1;
 // GameState
 // =============================================================================
 
+/// A spell as it was cast ([`GameState::turn_casts`]). Shared, so cloning a
+/// state does not copy it.
+#[derive(Clone, Debug)]
+pub(crate) struct CastSpell {
+    pub(crate) spell: std::sync::Arc<GameObject>,
+    /// The value chosen for `{X}`, which the object does not carry.
+    pub(crate) x_value: Option<u32>,
+}
+
 // TODO(serialize): `GameState` transitively contains `ContinuousEffect`
 // (layers.rs) and `ReplacementEffect` (replacement.rs) which carry bare
 // `fn` pointers. Cannot derive Serialize/Deserialize until those migrate
@@ -262,6 +271,13 @@ pub struct GameState {
     /// helpers (`script::creatures_died_this_turn*`) filter out planeswalkers
     /// reliably even after the stack empties (A1.5cn).
     pub(crate) turn_deaths: HashMap<ObjectId, (PlayerId, bool)>,
+    /// Per-turn ledger of the spells cast this turn, keyed by the id each
+    /// had on the stack: the spell as it was cast, under its caster's
+    /// control. Persists across [`Self::release_held_lki`] until the next
+    /// `TurnBegins`, so the counts of spells cast this turn
+    /// (`script::spells_cast_this_turn`, Rule of Law) still see a spell that
+    /// has left the stack (A1.5dx).
+    pub(crate) turn_casts: HashMap<ObjectId, CastSpell>,
     /// The value [`Self::turn_event_log_start`] held during the
     /// PREVIOUS turn — i.e. the event-log index where last turn began.
     /// Lets `script::*_last_turn` helpers scan exactly last turn's
@@ -384,6 +400,7 @@ impl GameState {
             abilities_activated_this_turn: crate::collections::HashSet::default(),
             turn_event_log_start: 0,
             turn_deaths: HashMap::default(),
+            turn_casts: HashMap::default(),
             prev_turn_event_log_start: 0,
             day_night: crate::turn::DayNight::Neither,
             pending_discover: None,
@@ -1211,7 +1228,9 @@ impl GameState {
     pub fn mana_value_of(&self, obj: &crate::objects::GameObject) -> u32 {
         let Some(cost) = obj.characteristics.mana_cost.as_ref() else { return 0 };
         if obj.zone == Zone::Stack {
-            let x = self.stack.iter().find(|e| e.id == obj.id).and_then(|e| e.x_value);
+            // A spell that has left the stack keeps the X it was cast for.
+            let x = self.stack.iter().find(|e| e.id == obj.id).and_then(|e| e.x_value)
+                .or_else(|| self.turn_casts.get(&obj.id).and_then(|c| c.x_value));
             if let Some(x) = x {
                 return cost.mana_value_with_x(x);
             }

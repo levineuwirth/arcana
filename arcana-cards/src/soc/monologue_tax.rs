@@ -3,7 +3,7 @@
 //! create a Treasure token."
 //!
 //! Opponent `SpellCast` trigger gated by an intervening-if reading
-//! `script::spells_cast_this_turn` over an opponent-controlled filter — the
+//! `script::spells_cast_this_turn_by_any_player` over an opponent-controlled filter — the
 //! firing cast is already logged, so the gate is exact on the second spell
 //! (per-opponent counting in multiplayer is a documented approximation:
 //! the count aggregates ALL opponents' spells, exact in two-player games).
@@ -58,7 +58,7 @@ fn if_second_opponent_spell(
     you: PlayerId,
     _reg: &CardRegistry,
 ) -> bool {
-    script::spells_cast_this_turn(
+    script::spells_cast_this_turn_by_any_player(
         s,
         &ObjectFilter::new().controlled_by(ControllerConstraint::Opponent),
         you,

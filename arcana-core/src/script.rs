@@ -358,63 +358,57 @@ pub fn creatures_of_subtype_died_this_turn(
     n
 }
 
-/// Number of spells cast this turn matching `filter`. `you` resolves
-/// `ControllerConstraint::You` / `Opponent` inside the filter. For
+/// Number of spells matching `filter` that `player` has cast this turn:
+/// "each spell you've cast this turn", "your second spell each turn". For
 /// "instant or sorcery spells you've cast this turn" pass
-/// `ObjectFilter::new().with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY)).controlled_by(ControllerConstraint::You)`.
+/// `ObjectFilter::new().with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY))`.
+/// Another player's spells never count, whatever the filter; for "each
+/// spell cast this turn" use [`spells_cast_this_turn_by_any_player`].
 pub fn spells_cast_this_turn(
+    state: &GameState,
+    filter: &ObjectFilter,
+    player: PlayerId,
+) -> u32 {
+    spells_cast_this_turn_with_source(state, filter, player, crate::objects::NULL_OBJECT_ID)
+}
+
+/// [`spells_cast_this_turn`] for a static ability, whose filter may refer to
+/// its `source`.
+pub(crate) fn spells_cast_this_turn_with_source(
+    state: &GameState,
+    filter: &ObjectFilter,
+    player: PlayerId,
+    source: ObjectId,
+) -> u32 {
+    cast_this_turn(state)
+        .filter(|(caster, o)| *caster == player && filter.matches_with_source(o, state, source, player))
+        .count() as u32
+}
+
+/// Number of spells matching `filter` cast this turn by all players together
+/// ("for each other spell cast this turn"). `you` resolves the filter's
+/// `ControllerConstraint::You` / `Opponent`.
+pub fn spells_cast_this_turn_by_any_player(
     state: &GameState,
     filter: &ObjectFilter,
     you: PlayerId,
 ) -> u32 {
-    let mut n = 0u32;
-    for ev in this_turn_events(state) {
-        if let crate::events::GameEvent::SpellCast { object_id, .. } = ev {
-            // Look the spell up via arena or LKI to inspect chars.
-            let obj = state.objects.get(*object_id)
-                .or_else(|| state.lki(*object_id));
-            if let Some(o) = obj {
-                if filter.matches(o, state, you) { n += 1; }
-            }
-        }
-    }
-    n
+    cast_this_turn(state).filter(|(_, o)| filter.matches(o, state, you)).count() as u32
 }
 
-/// Number of spells matching `filter` that `caster` (specifically) has
-/// cast this turn — the per-CASTER sibling of [`spells_cast_this_turn`]
-/// (which counts across all players). For "each player can't cast more
-/// than one spell each turn" (Rule of Law / Arcane Laboratory) and its
-/// filtered kin (Deafening Silence's noncreature, Ethersworn Canonist's
-/// artifact). `caster` resolves the filter's controller constraint too.
-pub fn spells_cast_this_turn_by(
+/// Each spell cast this turn, with its caster, as it was when it was cast
+/// ([`GameState::turn_casts`]). A cast that only the event log knows of, as
+/// in a test that emits the event itself, is read from the arena or LKI.
+fn cast_this_turn(
     state: &GameState,
-    filter: &ObjectFilter,
-    caster: PlayerId,
-) -> u32 {
-    spells_cast_this_turn_by_with_source(state, filter, caster, crate::objects::NULL_OBJECT_ID)
-}
-
-/// Internal static-effect variant, retaining the granting source while
-/// matching both live and last-known spell objects.
-pub(crate) fn spells_cast_this_turn_by_with_source(
-    state: &GameState,
-    filter: &ObjectFilter,
-    caster: PlayerId,
-    source: ObjectId,
-) -> u32 {
-    let mut n = 0u32;
-    for ev in this_turn_events(state) {
-        if let crate::events::GameEvent::SpellCast { object_id, controller, .. } = ev {
-            if *controller != caster { continue; }
-            let obj = state.objects.get(*object_id)
-                .or_else(|| state.lki(*object_id));
-            if let Some(o) = obj {
-                if filter.matches_with_source(o, state, source, caster) { n += 1; }
-            }
-        }
-    }
-    n
+) -> impl Iterator<Item = (PlayerId, &crate::objects::GameObject)> {
+    this_turn_events(state).iter().filter_map(|ev| {
+        let crate::events::GameEvent::SpellCast { object_id, controller, .. } = ev
+            else { return None };
+        let spell = state.turn_casts.get(object_id).map(|c| &*c.spell)
+            .or_else(|| state.object_or_lki(*object_id))?;
+        Some((*controller, spell))
+    })
 }
 
 /// Number of cards `player` has drawn this turn. Counts

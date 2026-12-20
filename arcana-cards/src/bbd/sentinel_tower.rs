@@ -2,10 +2,8 @@
 //! "Whenever an instant or sorcery spell is cast during your turn,
 //! this artifact deals damage to any target equal to 1 plus the
 //! number of instant and sorcery spells cast before that spell this
-//! turn." The trigger and scaling damage are wired with two
-//! documented GAPs: the during-your-turn gate is not expressible on
-//! SpellCast, and the this-turn spell count helper is scoped to the
-//! controller rather than all players.
+//! turn." The trigger and scaling damage are wired with one documented
+//! GAP: the during-your-turn gate is not expressible on SpellCast.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -77,11 +75,9 @@ fn deal_scaling_damage(
     };
     // 1 + spells cast BEFORE the triggering spell this turn; the triggering
     // spell is already in the turn slice, so the total count IS that value.
-    // GAP: script::spells_cast_this_turn is scoped to the ability's
-    // controller; the oracle counts all players' instants/sorceries.
     let filter = ObjectFilter::new()
         .with_types_any(TypeLine(TypeLine::INSTANT | TypeLine::SORCERY));
     let amount =
-        script::spells_cast_this_turn(state, &filter, trig.controller).max(1);
+        script::spells_cast_this_turn_by_any_player(state, &filter, trig.controller).max(1);
     vec![Effect::DealDamage { target, amount, source: trig.source }]
 }
