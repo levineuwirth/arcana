@@ -16,7 +16,7 @@
 //! white, the brightest art there is. Text on the halls' and the champion
 //! panel's glows is held to [`GLOW_TEXT`]; the browser check holds the text
 //! it renders on a glow to those inks. Every such background or text-shadow in
-//! `theme.css` and the four pages must be listed there, so a new one fails
+//! `theme.css` and the pages must be listed there, so a new one fails
 //! the suite until it is modelled. Box-shadows are not modelled: they draw
 //! outside an element, around text the stylesheet cannot see; the browser
 //! check (`scripts/browser-check.mjs`) measures rendered text instead.
@@ -30,6 +30,7 @@ pub(crate) const FILES: &[(&str, &str)] = &[
     ("stage.html", include_str!("../static/stage.html")),
     ("deck.html", include_str!("../static/deck.html")),
     ("decks.html", include_str!("../static/decks.html")),
+    ("games.html", include_str!("../static/games.html")),
 ];
 
 /// Colors the client sets text in, on any of the page surfaces.

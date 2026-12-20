@@ -328,7 +328,7 @@ fn indefinite_article(word: &str) -> &'static str {
 /// can show "what am I answering?" above the action buttons. Returns `None` for
 /// PickCards (the visual picker carries its own prompt) and when there's no
 /// special pending decision.
-fn build_decision_prompt(
+pub fn decision_prompt(
     state: &GameState, registry: &CardRegistry, perspective: PlayerId,
 ) -> Option<String> {
     use crate::actions::ChoiceKind;
@@ -441,6 +441,12 @@ fn build_decision_prompt(
         // Other choices have self-explanatory buttons (Yes/No, order, optional cost).
         _ => None,
     }
+}
+
+/// One object as it looks now, whoever may see it: the caller decides what to
+/// show. A card exiled face down stays blank.
+pub fn object_view(state: &GameState, registry: &CardRegistry, id: ObjectId) -> CardView {
+    card_view(state, registry, id)
 }
 
 fn card_view(state: &GameState, registry: &CardRegistry, id: ObjectId) -> CardView {
@@ -577,7 +583,7 @@ pub fn view_state(
     // Build the visual-picker choice from the raw action slice (its indices
     // match the frontend's) BEFORE projecting `legal` into ActionViews.
     let choice = build_choice_view(state, registry, perspective, legal);
-    let prompt = build_decision_prompt(state, registry, perspective);
+    let prompt = decision_prompt(state, registry, perspective);
 
     let legal = legal.iter().enumerate()
         .map(|(index, a)| ActionView {

@@ -34,6 +34,10 @@
 //!   resolved `ImportedDeck` (main/sideboard CardInfos + unresolved names).
 //! * `POST /legality`→ body `{ main, sideboard, spec }` → `LegalityReport`.
 //! * `GET  /sample-deck` → the baseline sample deck as `[CardId]` (opponent picker).
+//! * `GET  /games` → the finished solo games, and a viewer for one.
+//! * `GET  /games/store` → their summaries, newest first; `GET` or `DELETE
+//!   /games/store/{id}` → one whole game, or its removal. Host only: a saved
+//!   game holds both hands ([`arcana_web::savedgame`]).
 //! * `POST /new`    → optional `{ seed, deck, opponent }`; human plays `deck`, bot
 //!   plays `opponent` (mirrors `deck` if absent). Invalid decks fall back to sample.
 //!
@@ -60,6 +64,7 @@ use arcana_core::registry::CardRegistry;
 use arcana_core::types::{CardId, PlayerId};
 use arcana_ai::session::{AutoPass, PassUntil};
 use arcana_web::matchmaking::Matches;
+use arcana_web::savedgame::GameStore;
 use arcana_web::{
     deck_identity_view, personalities, resolve_import, CombatSubmission, DeckIdentity,
     DeckIdentityView, GameCore, ImportedDeck, MatchConfig, Personality, PlayerProfile,
@@ -79,6 +84,8 @@ use tokio::sync::{broadcast, mpsc, oneshot};
 const INDEX_HTML: &str = include_str!("../static/index.html");
 const STAGE_HTML: &str = include_str!("../static/stage.html");
 const DECKS_HTML: &str = include_str!("../static/decks.html");
+/// The finished games, and a viewer that steps through one.
+const GAMES_HTML: &str = include_str!("../static/games.html");
 /// The deckbuilder page (browse the catalog, build a deck, play it).
 const DECK_HTML: &str = include_str!("../static/deck.html");
 /// Shared design-token stylesheet (themes, type, mana palette, card component).
@@ -154,6 +161,9 @@ struct AppState {
     /// Per-profile deck-store persistence (Phase 2.2) — plain fs reads/writes,
     /// no interior state, so it needs no lock.
     decks: Arc<arcana_web::deckstore::DeckStore>,
+    /// Finished solo games on disk. The solo worker writes them, the `/games`
+    /// routes read and delete them; every write is a whole-file rename.
+    games: Arc<GameStore>,
 }
 
 /// Card-art proxy with a persistent on-disk cache. The browser requests
@@ -608,8 +618,9 @@ fn time_seed() -> u64 {
 /// and serves its commands sequentially. Networked matches do NOT go through
 /// here — each runs on its own thread (see [`arcana_web::matchmaking`]) — so the
 /// solo bot's thinking can't block networked play and vice versa.
-fn run_worker(mut rx: mpsc::UnboundedReceiver<Command>, reg: &'static CardRegistry) {
+fn run_worker(mut rx: mpsc::UnboundedReceiver<Command>, reg: &'static CardRegistry, games: Arc<GameStore>) {
     let mut core = GameCore::new(reg, time_seed());
+    core.keep_in(games.clone());
     // Persists across `New` so the player's auto-pass choice survives a new game.
     let mut auto_pass = AutoPass::default();
     core.set_auto_pass(auto_pass);
@@ -730,6 +741,7 @@ fn run_worker(mut rx: mpsc::UnboundedReceiver<Command>, reg: &'static CardRegist
                 match built {
                     Ok(c) => {
                         core = c;
+                        core.keep_in(games.clone());
                         core.set_auto_pass(auto_pass); // preserve the player's choice
                         let _ = reply.send(Ok(core.snapshot()));
                     }
@@ -760,6 +772,53 @@ async fn index() -> Html<&'static str> {
 /// The deck collection / management page (lineage + version history).
 async fn decks() -> Html<&'static str> {
     Html(DECKS_HTML)
+}
+
+/// The finished games. The page itself is open like the others; the games it
+/// asks for are the host's alone.
+async fn games_page() -> Html<&'static str> {
+    Html(GAMES_HTML)
+}
+
+#[derive(Debug, Serialize)]
+struct GameList {
+    /// False when the server was told to keep no games.
+    keeping: bool,
+    games: Vec<arcana_web::savedgame::Summary>,
+    /// Files in the directory this build cannot read.
+    unreadable: usize,
+}
+
+/// Run a saved-game operation off the async threads: it reads or unlinks files.
+async fn with_games<T: Send + 'static>(
+    app: &AppState, f: impl FnOnce(&GameStore) -> Result<T, String> + Send + 'static,
+) -> Result<T, String> {
+    let games = app.games.clone();
+    tokio::task::spawn_blocking(move || f(&games)).await.unwrap_or_else(|e| Err(e.to_string()))
+}
+
+async fn list_games(State(app): State<AppState>) -> Response {
+    if !app.games.enabled() {
+        return Json(GameList { keeping: false, games: Vec::new(), unreadable: 0 }).into_response();
+    }
+    match with_games(&app, |g| g.list()).await {
+        Ok((games, unreadable)) => Json(GameList { keeping: true, games, unreadable }).into_response(),
+        Err(e) => (StatusCode::INTERNAL_SERVER_ERROR, err(e)).into_response(),
+    }
+}
+
+async fn get_game(State(app): State<AppState>, Path(id): Path<String>) -> Response {
+    match with_games(&app, move |g| g.load(&id)).await {
+        Ok(body) => ([(axum::http::header::CONTENT_TYPE, "application/json")], body).into_response(),
+        Err(e) => (StatusCode::NOT_FOUND, err(e)).into_response(),
+    }
+}
+
+async fn delete_game(State(app): State<AppState>, Path(id): Path<String>) -> Response {
+    match with_games(&app, move |g| g.delete(&id)).await {
+        Ok(()) => Json(serde_json::json!({ "deleted": true })).into_response(),
+        Err(e) => (StatusCode::NOT_FOUND, err(e)).into_response(),
+    }
 }
 
 async fn deckbuilder() -> Html<&'static str> {
@@ -1580,7 +1639,17 @@ async fn main() {
             Err(_) => Some(std::env::temp_dir().join("arcana-decks")),
         },
     };
-    let state = build_state(reg, art_dir, match_state_dir, deck_dir);
+    // Finished solo games, kept by default beside the decks. Set
+    // `ARCANA_GAME_STORE` to keep them elsewhere, or to an empty string to keep
+    // none.
+    let game_dir = match std::env::var("ARCANA_GAME_STORE") {
+        Ok(v) if v.is_empty() => None,
+        Ok(v) => Some(PathBuf::from(v)),
+        Err(_) => Some(std::env::var("HOME").map_or_else(
+            |_| std::env::temp_dir().join("arcana-games"),
+            |h| PathBuf::from(h).join(".local/share/arcana/games"))),
+    };
+    let state = build_state(reg, art_dir, match_state_dir, deck_dir, game_dir);
     // Warm the bulk name→CDN-URL map in the background so on-demand art resolves
     // from the (unthrottled) CDN instead of the rate-limited API. Instant once
     // the map is cached to disk; ~30–60s the very first time.
@@ -1644,7 +1713,9 @@ fn build_state(
     art_dir: PathBuf,
     match_state_dir: Option<PathBuf>,
     deck_dir: Option<PathBuf>,
+    game_dir: Option<PathBuf>,
 ) -> AppState {
+    let games = Arc::new(GameStore::new(game_dir));
     let (tx, rx) = mpsc::unbounded_channel::<Command>();
     // Server-push bus: a handler announces a changed match code, open /m/ws tasks
     // re-fetch + push. Capacity is generous; lagged receivers just resync.
@@ -1653,7 +1724,10 @@ fn build_state(
     // off the async runtime). Networked matches each get their own thread too.
     std::thread::Builder::new()
         .name("arcana-game".into())
-        .spawn(move || run_worker(rx, reg))
+        .spawn({
+            let games = games.clone();
+            move || run_worker(rx, reg, games)
+        })
         .expect("spawn game worker");
     let matches = Arc::new(std::sync::Mutex::new(Matches::new(reg, time_seed(), match_state_dir)));
     AppState {
@@ -1662,6 +1736,7 @@ fn build_state(
         changes,
         matches,
         decks: Arc::new(arcana_web::deckstore::DeckStore::new(deck_dir)),
+        games,
     }
 }
 
@@ -1683,12 +1758,15 @@ fn router(state: AppState) -> Router {
         .route("/pass-until", post(post_pass_until))
         .route("/bottom", post(post_bottom))
         .route("/new", post(post_new))
+        .route("/games/store", get(list_games))
+        .route("/games/store/{id}", get(get_game).delete(delete_game))
         .layer(middleware::from_fn(guard_local_only));
 
     Router::new()
         .route("/", get(stage))
         .route("/duel", get(index))
         .route("/decks", get(decks))
+        .route("/games", get(games_page))
         .route("/deck", get(deckbuilder))
         .route("/theme.css", get(theme_css))
         .route("/app.js", get(app_js))
@@ -1792,12 +1870,15 @@ mod http_tests {
         fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.dir); }
     }
 
-    fn server(tag: &str, deck_store: bool) -> Server {
+    fn server(tag: &str, deck_store: bool) -> Server { server_keeping(tag, deck_store, true) }
+
+    fn server_keeping(tag: &str, deck_store: bool, game_store: bool) -> Server {
         let dir = std::env::temp_dir()
             .join(format!("arcana-web-http-{tag}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let decks = deck_store.then(|| dir.join("decks"));
-        Server { app: router(build_state(catalog(), dir.join("art"), None, decks)), dir }
+        let games = game_store.then(|| dir.join("games"));
+        Server { app: router(build_state(catalog(), dir.join("art"), None, decks, games)), dir }
     }
 
     /// One request from `peer`: the status and the body as text.
@@ -2078,6 +2159,57 @@ mod http_tests {
         assert!(ranked > 0, "a seat had a choice to rank");
     }
 
+    /// Keep the hand, then concede as soon as the game offers it.
+    async fn concede(s: &Server) -> serde_json::Value {
+        let (_, body) = send(s, LOOPBACK, "POST", "/new", r#"{"seed":5}"#).await;
+        let mut state: serde_json::Value = serde_json::from_str(&body).unwrap();
+        for _ in 0..50 {
+            if !state["view"]["game_over"].is_null() { return state; }
+            let legal = state["view"]["legal"].as_array().unwrap();
+            let i = legal.iter().position(|a| a["label"] == "Concede").unwrap_or(0);
+            let (status, body) = send(s, LOOPBACK, "POST", "/action", format!(r#"{{"index":{i}}}"#)).await;
+            assert_eq!(status, StatusCode::OK, "{body}");
+            state = serde_json::from_str(&body).unwrap();
+        }
+        panic!("no game over");
+    }
+
+    /// The reply that ends a solo game names the saved game, which can then be
+    /// listed, opened and deleted.
+    #[tokio::test]
+    async fn a_finished_solo_game_can_be_opened_and_deleted() {
+        let s = server("games", true);
+        let end = concede(&s).await;
+        let id = end["saved"]["id"].as_str().expect("saved").to_string();
+        let (status, body) = send(&s, LOOPBACK, "GET", "/games/store", "").await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let list: serde_json::Value = serde_json::from_str(&body).unwrap();
+        assert_eq!(list["keeping"], true);
+        assert_eq!(list["games"][0]["id"], id.as_str());
+        assert_eq!(list["games"][0]["reason"], "conceded");
+        assert_eq!(list["games"][0]["winner"], 1);
+        let uri = format!("/games/store/{id}");
+        let (status, body) = send(&s, LOOPBACK, "GET", &uri, "").await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let game: serde_json::Value = serde_json::from_str(&body).unwrap();
+        assert_eq!(game["game"]["moves"].as_array().unwrap().last().unwrap()["kind"], "concede");
+        let (status, _) = send(&s, LOOPBACK, "DELETE", &uri, "").await;
+        assert_eq!(status, StatusCode::OK);
+        for method in ["GET", "DELETE"] {
+            let (status, body) = send(&s, LOOPBACK, method, &uri, "").await;
+            assert_eq!(status, StatusCode::NOT_FOUND, "{method}: {body}");
+        }
+    }
+
+    #[tokio::test]
+    async fn a_server_told_to_keep_no_games_keeps_none() {
+        let s = server_keeping("nogames", true, false);
+        let end = concede(&s).await;
+        assert!(end.get("saved").is_none(), "{}", end["saved"]);
+        let (status, body) = send(&s, LOOPBACK, "GET", "/games/store", "").await;
+        assert_eq!((status, body.as_str()), (StatusCode::OK, r#"{"keeping":false,"games":[],"unreadable":0}"#));
+    }
+
     #[tokio::test]
     async fn solo_routes_admit_loopback_and_refuse_a_lan_peer() {
         let s = server("guard", true);
@@ -2089,6 +2221,11 @@ mod http_tests {
         assert_eq!(status, StatusCode::FORBIDDEN, "{body}");
         let (status, body) = send(&s, LAN_PEER, "POST", "/art/warm-all", "").await;
         assert_eq!(status, StatusCode::FORBIDDEN, "{body}");
+        // A saved game holds both hands.
+        for (method, uri) in [("GET", "/games/store"), ("GET", "/games/store/1-1"), ("DELETE", "/games/store/1-1")] {
+            let (status, body) = send(&s, LAN_PEER, method, uri, "").await;
+            assert_eq!(status, StatusCode::FORBIDDEN, "{method} {uri}: {body}");
+        }
         // The networked routes stay open to the LAN peer.
         let (status, body) = send(&s, LAN_PEER, "GET", "/lobby/info?code=ZZZZ", "").await;
         assert_eq!(status, StatusCode::NOT_FOUND, "{body}");

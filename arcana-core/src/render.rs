@@ -207,6 +207,46 @@ pub fn render_object_brief(state: &GameState, registry: &CardRegistry,
     s
 }
 
+/// As [`render_object_brief`], but a nameless commodity token is called by its
+/// kind: the engine mints Clues, Treasures and the like without a name.
+pub fn object_label(state: &GameState, registry: &CardRegistry,
+                    id: crate::objects::ObjectId) -> String {
+    match state.objects.get(id).and_then(|o| o.commodity) {
+        Some(kind) => format!("{kind:?} token"),
+        None => render_object_brief(state, registry, id),
+    }
+}
+
+/// An action in words, for a reader who cannot see the menu it came from (the
+/// game viewers). As [`render_action`], which the play clients match on, except
+/// that combat damage and bottomed cards are spelled out, a nameless token's
+/// ability is put under the token's kind, and the modes of a cast are named by
+/// number.
+pub fn describe_action(action: &Action, state: &GameState, registry: &CardRegistry) -> String {
+    let mut s = match action {
+        Action::AssignCombatDamage { distributions } => distributions.iter().map(|d| {
+            let to: Vec<String> = d.distribution.iter().filter(|(_, n)| *n > 0)
+                .map(|(t, n)| format!("{n} to {}", object_label(state, registry, *t))).collect();
+            format!("{} deals {}", object_label(state, registry, d.attacker),
+                if to.is_empty() { "all to the player".into() } else { to.join(", ") })
+        }).collect::<Vec<_>>().join("; "),
+        Action::BottomCards(ids) if !ids.is_empty() => format!("Put {} on the bottom",
+            ids.iter().map(|id| card_name(state, registry, *id)).collect::<Vec<_>>().join(", ")),
+        _ => render_action(action, state, registry),
+    };
+    if let Action::ActivateAbility { source, .. } = action {
+        if let Some(rest) = s.strip_prefix("<hidden>") {
+            s = object_label(state, registry, *source) + rest;
+        }
+    }
+    if let Action::CastSpell { modes, .. } = action {
+        let picked: Vec<String> = modes.iter()
+            .flat_map(|m| m.mode_indices.iter().map(|i| (i + 1).to_string())).collect();
+        if !picked.is_empty() { let _ = write!(s, " (mode {})", picked.join(", ")); }
+    }
+    s
+}
+
 fn render_target(t: &TargetChoice, state: &GameState, registry: &CardRegistry) -> String {
     match t {
         TargetChoice::Object(id) | TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(id)) =>
