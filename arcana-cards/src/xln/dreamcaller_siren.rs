@@ -65,13 +65,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn if_control_another_pirate(
     s: &GameState,
-    _src: ObjectId,
+    src: ObjectId,
     you: PlayerId,
     reg: &CardRegistry,
 ) -> bool {
-    // "another Pirate" — the Siren itself is a Pirate, so require at least
-    // two Pirates total.
-    conditions::you_control_at_least(s, you, &script::subtype_filter(reg, "Pirate"), 2)
+    conditions::you_control_others_at_least(s, src, you, &script::subtype_filter(reg, "Pirate"), 1)
 }
 
 fn etb_tap_two(

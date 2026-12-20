@@ -229,6 +229,7 @@ impl<'a> Game<'a> {
                 },
                 targets: TargetSelection::new(),
                 effect_override: None,
+                intervening_if: None,
                 affected: None,
             }, self.registry))
             .filter(|e| match e {

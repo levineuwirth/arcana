@@ -7,25 +7,23 @@
 //!   colorless Spirit creature token with 'This token can't block or be
 //!   blocked by non-Spirit creatures.'"
 //!
-//! Lifelink is a base characteristic. The draw trigger watches your card
-//! draws and an intervening-if gates it to the SECOND draw of the turn;
-//! it mints a 1/1 colorless Spirit token. The token's printed self-static
+//! Lifelink is a base characteristic. The trigger
+//! mints a 1/1 colorless Spirit token. The token's printed self-static
 //! ("can't block or be blocked by non-Spirit creatures") is not
 //! expressible as a token-borne ability with the demonstrated API, so the
 //! token is minted as a vanilla 1/1 Spirit (rider GAP'd).
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
+    your_nth_draw,
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::types::{
-    CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine,
+    CardId, ColorSet, PtValue, SubtypeSet, TypeLine,
 };
 use arcana_core::zones::Zone;
 
@@ -57,25 +55,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CardDrawn {
-                    player: ControllerConstraint::You,
-                },
-                intervening_if: Some(if_second_draw),
+                trigger_condition: TriggerCondition::Custom(your_nth_draw::<2>),
+                intervening_if: None,
                 effect: make_spirit,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn if_second_draw(
-    s: &GameState,
-    _src: ObjectId,
-    you: PlayerId,
-    _reg: &CardRegistry,
-) -> bool {
-    script::cards_drawn_this_turn(s, you) == 2
 }
 
 fn make_spirit(

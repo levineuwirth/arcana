@@ -5,22 +5,20 @@
 //! * Flying, lifelink.
 //! * "Whenever you cast your second spell each turn, look at the top three
 //!   cards of your library. Put one of them into your hand and the rest
-//!   into your graveyard." — a SpellCast (caster: You) trigger gated by an
-//!   intervening-if (the cast is your SECOND spell this turn), resolving as
+//!   into your graveyard." — resolving as
 //!   `DigTopN` of three with the chosen card to hand and the rest to the
 //!   graveyard.
 
 use arcana_core::effects::{DigRest, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
+    your_nth_spell,
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -48,26 +46,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SpellCast {
-                    filter: None,
-                    caster: ControllerConstraint::You,
-                },
-                intervening_if: Some(if_second_spell),
+                trigger_condition: TriggerCondition::Custom(your_nth_spell::<2>),
+                intervening_if: None,
                 effect: dig_three,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn if_second_spell(
-    s: &GameState,
-    _src: ObjectId,
-    you: PlayerId,
-    _reg: &CardRegistry,
-) -> bool {
-    script::spells_cast_this_turn(s, &ObjectFilter::default(), you) == 2
 }
 
 fn dig_three(

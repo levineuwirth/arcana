@@ -97,6 +97,7 @@ mod tests {
             },
             targets,
             effect_override: None,
+            intervening_if: None,
             affected: None,
         }
     }

@@ -63,7 +63,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn iif_source_untapped(state: &GameState, source: ObjectId, _you: PlayerId, _reg: &CardRegistry) -> bool {
-    state.objects.get(source).is_some_and(|o| !o.is_tapped())
+    arcana_core::conditions::source_is_untapped(state, source)
 }
 
 fn untap_all_creatures(

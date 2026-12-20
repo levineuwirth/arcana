@@ -51,15 +51,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn if_control_another_pirate(
     s: &GameState,
-    _src: ObjectId,
+    src: ObjectId,
     you: PlayerId,
     reg: &CardRegistry,
 ) -> bool {
-    // Source is itself a nontoken Pirate; "another" means at least 2 total.
     let filter = script::subtype_filter(reg, "Pirate")
         .controlled_by(ControllerConstraint::You)
         .nontoken();
-    conditions::you_control_at_least(s, you, &filter, 2)
+    conditions::you_control_others_at_least(s, src, you, &filter, 1)
 }
 
 fn maybe_make_pirate(

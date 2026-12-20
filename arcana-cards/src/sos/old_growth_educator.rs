@@ -3,19 +3,18 @@
 //! Infusion (a keyword counter / ability label, not in the usable keyword
 //! surface) — GAP'd as a keyword; its actual ability is the ETB below.
 //! "Infusion — When this creature enters, put two +1/+1 counters on it if you
-//! gained life this turn." — wired as an ETB whose intervening-if is "you
-//! gained life this turn".
+//! gained life this turn." — an ETB that looks at the life gained as it resolves.
 
 use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::mana::ManaCost;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, PlayerId, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -43,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfEntersBattlefield,
-            intervening_if: Some(if_gained_life_this_turn),
+            intervening_if: None,
             effect: add_two_counters,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
@@ -52,16 +51,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn if_gained_life_this_turn(
-    s: &GameState,
-    _src: ObjectId,
-    you: PlayerId,
-    _reg: &CardRegistry,
-) -> bool {
-    conditions::you_gained_life_this_turn(s, you)
-}
-
-fn add_two_counters(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+fn add_two_counters(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
+    // An "if" at the end of the sentence is checked only here, on resolution.
+    if !conditions::you_gained_life_this_turn(state, trig.controller) {
+        return Vec::new();
+    }
     vec![Effect::AddCounters {
         target: trig.source,
         kind: CounterKind::PlusOnePlusOne,

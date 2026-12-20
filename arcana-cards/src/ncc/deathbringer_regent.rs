@@ -4,9 +4,7 @@
 //! * Flying
 //! * When this creature enters, if you cast it from your hand and there
 //!   are five or more other creatures on the battlefield, destroy all
-//!   other creatures. (The intervening-if gates on "five or more other
-//!   creatures" — wired as total battlefield creatures >= 6, i.e. five
-//!   besides this one. GAP: the "if you cast it from your hand" half has
+//!   other creatures. (GAP: the "if you cast it from your hand" half has
 //!   no accessor and is omitted from the gate — a documented fidelity
 //!   partial that may fire on non-hand casts.)
 
@@ -56,15 +54,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn if_five_or_more_other_creatures(
     s: &GameState,
-    _src: ObjectId,
+    src: ObjectId,
     you: PlayerId,
     _reg: &CardRegistry,
 ) -> bool {
-    // Five or more OTHER creatures = at least six creatures on the
-    // battlefield including this one.
     // GAP: "if you cast it from your hand" half of the gate is omitted —
     // no cast-source accessor is available.
-    script::count_matching(s, &ObjectFilter::creature(), you) >= 6
+    let creatures = script::ids_matching(s, &ObjectFilter::creature(), you);
+    creatures.into_iter().filter(|&id| id != src).count() >= 5
 }
 
 fn destroy_other_creatures(

@@ -54,6 +54,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             // "Whenever another creature you control enters while this creature
             //  has a -1/-1 counter on it, remove a -1/-1 counter from it."
+            .with_trigger_time_condition(2)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
                 trigger_condition: TriggerCondition::ZoneChange {

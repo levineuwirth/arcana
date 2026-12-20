@@ -83,6 +83,43 @@ pub fn you_control_at_most(
     count_you_control(state, you, filter) <= n
 }
 
+/// "if you control ANOTHER [filter]", "N or more OTHER [filter]": the
+/// ability's `source` does not count. Leave it out here and not by asking for
+/// one more, because an intervening "if" is checked again on resolution, when
+/// the source may be gone (CR 603.4).
+pub fn you_control_others_at_least(
+    state: &GameState,
+    source: ObjectId,
+    you: PlayerId,
+    filter: &ObjectFilter,
+    n: u32,
+) -> bool {
+    count_you_control_besides(state, source, you, filter) >= n
+}
+
+/// "if you control NO OTHER [filter]". See [`you_control_others_at_least`].
+pub fn you_control_no_other(
+    state: &GameState,
+    source: ObjectId,
+    you: PlayerId,
+    filter: &ObjectFilter,
+) -> bool {
+    count_you_control_besides(state, source, you, filter) == 0
+}
+
+fn count_you_control_besides(
+    state: &GameState,
+    source: ObjectId,
+    you: PlayerId,
+    filter: &ObjectFilter,
+) -> u32 {
+    state
+        .objects
+        .objects_in_zone(Zone::Battlefield)
+        .filter(|o| o.id != source && o.controller == you && filter.matches_with_source(o, state, source, you))
+        .count() as u32
+}
+
 /// "if you control a/an [filter]" (one or more).
 pub fn you_control_a(state: &GameState, you: PlayerId, filter: &ObjectFilter) -> bool {
     count_you_control(state, you, filter) >= 1
@@ -314,10 +351,10 @@ pub fn an_opponent_graveyard_at_least(state: &GameState, you: PlayerId, n: u32) 
 
 /// "if [this permanent]'s power is N or greater" — reads the source's
 /// current power after the layer system ("activate only if this
-/// creature's power is 4 or greater"). A missing/non-creature source
-/// reads as power 0.
+/// creature's power is 4 or greater"), or its power as it last existed on
+/// the battlefield. One with no power reads as 0.
 pub fn source_power_at_least(state: &GameState, source: ObjectId, n: i32) -> bool {
-    crate::script::power_of(state, source) >= n
+    crate::script::last_known_power(state, source).unwrap_or(0) >= n
 }
 
 /// "Activate only during your turn, before attackers are declared"
@@ -353,11 +390,11 @@ pub fn is_your_turn(state: &GameState, _source: ObjectId, you: PlayerId) -> bool
 }
 
 /// "if [this permanent] has a [kind] counter on it" (≥1). Uses the
-/// ability's `source`, which is why intervening-if fns receive it.
+/// ability's `source`, which is why intervening-if fns receive it. A source
+/// that has left is read as it last existed ("if it HAD a counter on it").
 pub fn source_has_counter(state: &GameState, source: ObjectId, kind: CounterKind) -> bool {
     state
-        .objects
-        .get(source)
+        .object_or_lki(source)
         .is_some_and(|o| o.count_counters(kind) > 0)
 }
 
@@ -369,9 +406,18 @@ pub fn source_counters_at_least(
     n: u32,
 ) -> bool {
     state
-        .objects
-        .get(source)
+        .object_or_lki(source)
         .is_some_and(|o| o.count_counters(kind) >= n)
+}
+
+/// "if [this permanent] is tapped", or was as it left.
+pub fn source_is_tapped(state: &GameState, source: ObjectId) -> bool {
+    state.object_or_lki(source).is_some_and(|o| o.is_tapped())
+}
+
+/// "if [this permanent] is untapped", or was as it left.
+pub fn source_is_untapped(state: &GameState, source: ObjectId) -> bool {
+    state.object_or_lki(source).is_some_and(|o| !o.is_tapped())
 }
 
 /// "if no spells were cast last turn" — the werewolf front→back

@@ -5,14 +5,12 @@
 //! * At the beginning of your upkeep, discard a card if you don't
 //!   control an Ogre.
 //!
-//! Trample is a base keyword. The upkeep trigger carries an
-//! intervening-if ("if you don't control an Ogre") gating the discard;
-//! the gate is implemented as a CR 603.4 condition that returns true
-//! only when the controller controls no Ogre.
+//! Trample is a base keyword. The upkeep trigger always goes on the stack;
+//! the Ogre is looked for as it resolves.
 
 use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::conditions;
@@ -22,7 +20,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -53,7 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::Upkeep,
                     whose: ControllerConstraint::You,
                 },
-                intervening_if: Some(if_you_dont_control_an_ogre),
+                intervening_if: None,
                 effect: upkeep_discard,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -62,20 +60,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn if_you_dont_control_an_ogre(
-    s: &GameState,
-    _src: ObjectId,
-    you: PlayerId,
-    reg: &CardRegistry,
-) -> bool {
-    !conditions::you_control_a(s, you, &script::subtype_filter(reg, "Ogre"))
-}
-
 fn upkeep_discard(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
+    // An "if" at the end of the sentence is checked only here, on resolution.
+    if conditions::you_control_a(state, trig.controller, &script::subtype_filter(reg, "Ogre")) {
+        return Vec::new();
+    }
     vec![Effect::Discard {
         player: trig.controller,
         count: 1,

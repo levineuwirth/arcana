@@ -1,15 +1,14 @@
 //! Gixian Puppeteer — `{3}{B}` 4/3 Creature — Phyrexian Warlock.
 //!
 //! * Whenever you draw your second card each turn, each opponent loses 2 life
-//!   and you gain 2 life. — `CardDrawn { player: You }` gated by an
-//!   intervening-if that fires exactly when the current turn's draw count is 2.
+//!   and you gain 2 life. — `your_nth_draw::<2>`.
 //! * When this creature dies, return another target creature card with mana
 //!   value 3 or less from your graveyard to the battlefield. — `SelfDies`
 //!   trigger targeting a creature card (mv ≤ 3) in your graveyard, returned
 //!   with `ReturnFromGraveyardToBattlefield`.
 
 use arcana_core::effects::Effect;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::mana::ManaCost;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
@@ -19,9 +18,10 @@ use arcana_core::targets::{
     TargetRequirement,
 };
 use arcana_core::triggers::{
+    your_nth_draw,
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -47,10 +47,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CardDrawn {
-                    player: ControllerConstraint::You,
-                },
-                intervening_if: Some(if_second_draw_this_turn),
+                trigger_condition: TriggerCondition::Custom(your_nth_draw::<2>),
+                intervening_if: None,
                 effect: drain_two,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -73,16 +71,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 }],
             }),
     )
-}
-
-/// Intervening-if: fire only on the exact draw that makes today's count two.
-fn if_second_draw_this_turn(
-    s: &GameState,
-    _src: ObjectId,
-    you: PlayerId,
-    _reg: &CardRegistry,
-) -> bool {
-    script::cards_drawn_this_turn(s, you) == 2
 }
 
 /// "each opponent loses 2 life and you gain 2 life."

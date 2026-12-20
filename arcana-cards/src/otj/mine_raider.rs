@@ -5,9 +5,6 @@
 //! * When this creature enters, if you control another outlaw, create a
 //!   Treasure token. (Assassins, Mercenaries, Pirates, Rogues, and Warlocks
 //!   are outlaws.)
-//!
-//! Intervening-if: since Mine Raider is itself an outlaw (Rogue), "another
-//! outlaw" is modeled as controlling at least two outlaws.
 
 use arcana_core::conditions;
 use arcana_core::effects::{CommodityToken, Effect};
@@ -73,12 +70,11 @@ fn outlaw_filter(reg: &CardRegistry) -> ObjectFilter {
 
 fn if_control_another_outlaw(
     s: &GameState,
-    _src: ObjectId,
+    src: ObjectId,
     you: PlayerId,
     reg: &CardRegistry,
 ) -> bool {
-    // Mine Raider counts as one outlaw; "another" → at least two.
-    conditions::you_control_at_least(s, you, &outlaw_filter(reg), 2)
+    conditions::you_control_others_at_least(s, src, you, &outlaw_filter(reg), 1)
 }
 
 fn etb_make_treasure(

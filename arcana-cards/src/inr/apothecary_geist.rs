@@ -48,12 +48,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn if_control_another_spirit(
     s: &GameState,
-    _src: ObjectId,
+    src: ObjectId,
     you: PlayerId,
     reg: &CardRegistry,
 ) -> bool {
-    // "another Spirit" — at least two Spirits controlled (this one + one more).
-    conditions::you_control_at_least(s, you, &script::subtype_filter(reg, "Spirit"), 2)
+    conditions::you_control_others_at_least(s, src, you, &script::subtype_filter(reg, "Spirit"), 1)
 }
 
 fn gain_three_life(

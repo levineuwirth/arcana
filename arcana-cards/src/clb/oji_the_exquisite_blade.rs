@@ -5,16 +5,15 @@
 //! control. (blink — GAP)
 
 use arcana_core::effects::Effect;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::mana::ManaCost;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
+    your_nth_spell,
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -51,11 +50,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::SpellCast {
-                    filter: None,
-                    caster: ControllerConstraint::You,
-                },
-                intervening_if: Some(if_second_spell),
+                trigger_condition: TriggerCondition::Custom(your_nth_spell::<2>),
+                intervening_if: None,
                 effect: second_spell_blink,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -73,15 +69,6 @@ fn etb_gain_scry(
         Effect::GainLife { player: trig.controller, amount: 2 },
         Effect::Scry { player: trig.controller, count: 2 },
     ]
-}
-
-fn if_second_spell(
-    s: &GameState,
-    _src: ObjectId,
-    you: PlayerId,
-    _reg: &CardRegistry,
-) -> bool {
-    script::spells_cast_this_turn(s, &ObjectFilter::default(), you) == 2
 }
 
 fn second_spell_blink(

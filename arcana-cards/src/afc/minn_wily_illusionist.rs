@@ -6,8 +6,7 @@
 //!  with mana value less than or equal to that creature's power from
 //!  your hand onto the battlefield."
 //!
-//! First trigger: a per-draw `CardDrawn{You}` gated by an intervening-if
-//! that fires only when this is the SECOND card drawn this turn. The
+//! First trigger: the second draw of the turn (`your_nth_draw`). The
 //! created token's internal static ("+1/+0 for each other Illusion you
 //! control") is a continuous static on a TOKEN — TokenDefinition.abilities
 //! only holds triggered abilities, so the static is GAP'd; a plain 1/1
@@ -17,16 +16,17 @@
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
+    your_nth_draw,
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{
-    CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+    CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
 use arcana_core::zones::Zone;
 
@@ -58,10 +58,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CardDrawn {
-                    player: ControllerConstraint::You,
-                },
-                intervening_if: Some(if_second_draw),
+                trigger_condition: TriggerCondition::Custom(your_nth_draw::<2>),
+                intervening_if: None,
                 effect: make_illusion_token,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -81,17 +79,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn if_second_draw(
-    s: &GameState,
-    _src: ObjectId,
-    you: PlayerId,
-    _reg: &CardRegistry,
-) -> bool {
-    // The trigger fires as the draw is logged, so "your second card
-    // this turn" is exactly when the running count equals 2.
-    script::cards_drawn_this_turn(s, you) == 2
 }
 
 fn make_illusion_token(

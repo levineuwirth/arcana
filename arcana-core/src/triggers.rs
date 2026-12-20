@@ -133,7 +133,14 @@ pub struct TriggeredAbilityDef {
     pub trigger_condition: TriggerCondition,
     /// Optional "intervening if" clause (CR 603.4) — checked both
     /// when the trigger is about to be put on the stack and when it
-    /// resolves.
+    /// resolves, so it must be the printed clause that follows the event:
+    /// "At the beginning of your upkeep, IF you control an artifact, …".
+    /// What the event itself says belongs elsewhere: for "your second card
+    /// each turn" use [`your_nth_draw`], and for "attacks WHILE you control
+    /// an artifact" see
+    /// [`crate::registry::CardDefinition::with_trigger_time_condition`].
+    /// By resolution the source may have left, so read it with
+    /// last-known information, as the [`crate::conditions`] helpers do.
     pub intervening_if: Option<InterveningIfFn>,
     /// The effect that goes on the stack when the trigger fires.
     pub effect: EffectFn,
@@ -275,6 +282,7 @@ impl TriggeredAbilityDef {
             trigger_event: event.clone(),
             targets: crate::targets::TargetSelection::new(),
             effect_override: None,
+            intervening_if: self.intervening_if,
             affected: None,
         })
     }
@@ -467,6 +475,22 @@ pub enum TriggerCondition {
 /// [`crate::registry::CardDefinition::with_exert_as_it_attacks`].
 pub fn self_exerted(event: &GameEvent, _state: &GameState, source: ObjectId) -> bool {
     matches!(event, GameEvent::Exerted { object_id, .. } if *object_id == source)
+}
+
+/// "Whenever you draw your second card each turn" is
+/// `TriggerCondition::Custom(your_nth_draw::<2>)`. It matches the Nth draw
+/// itself, so drawing three cards at once triggers it once, and a later draw
+/// does not undo it (A1.5ea).
+pub fn your_nth_draw<const N: u32>(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
+    crate::script::draw_ordinal(state, event).is_some_and(|(player, n)|
+        n == N && state.object_or_lki(source).is_some_and(|o| o.controller == player))
+}
+
+/// "Whenever you cast your second spell each turn" is
+/// `TriggerCondition::Custom(your_nth_spell::<2>)`. See [`your_nth_draw`].
+pub fn your_nth_spell<const N: u32>(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
+    crate::script::spell_ordinal(state, event, &ObjectFilter::default()).is_some_and(|(player, n)|
+        n == N && state.object_or_lki(source).is_some_and(|o| o.controller == player))
 }
 
 impl TriggerCondition {
@@ -831,6 +855,10 @@ pub struct PendingTrigger {
     /// turn" / control-revert / next-cast rider no-op'd at
     /// resolution. `None` for registry-backed triggers.
     pub effect_override: Option<EffectFn>,
+    /// The ability's intervening-if clause, carried to the stack entry to be
+    /// checked again as the ability resolves (CR 603.4; A1.5ea). It was true
+    /// when the ability triggered.
+    pub intervening_if: Option<InterveningIfFn>,
     /// For a DELAYED trigger scheduled by an ability that found a moved
     /// card (CR 400.7e): the object it acts on, carried apart from
     /// [`Self::source`], which stays the creating ability's source
@@ -1215,6 +1243,7 @@ impl GameState {
                 // Delayed triggers have no registry def to dispatch
                 // from at resolution — the fn rides the trigger.
                 effect_override: Some(t.effect),
+                intervening_if: t.intervening_if,
                 affected: t.affected,
             }
         }).collect();
@@ -1526,6 +1555,7 @@ mod tests {
             },
             targets: crate::targets::TargetSelection::new(),
             effect_override: None,
+            intervening_if: None,
             affected: None,
         };
         assert_eq!(trig.other_combatant(), Some(7));
@@ -1538,6 +1568,7 @@ mod tests {
             },
             targets: crate::targets::TargetSelection::new(),
             effect_override: None,
+            intervening_if: None,
             affected: None,
         };
         assert_eq!(trig.other_combatant(), Some(8));
@@ -1548,6 +1579,7 @@ mod tests {
             trigger_event: GameEvent::Dies { object_id: 1 },
             targets: crate::targets::TargetSelection::new(),
             effect_override: None,
+            intervening_if: None,
             affected: None,
         };
         assert_eq!(trig.other_combatant(), None);
@@ -1563,6 +1595,7 @@ mod tests {
             },
             targets: crate::targets::TargetSelection::new(),
             effect_override: None,
+            intervening_if: None,
             affected: None,
         };
         assert_eq!(trig.attacking_creature(), Some(7));
@@ -1573,6 +1606,7 @@ mod tests {
             trigger_event: GameEvent::Dies { object_id: 7 },
             targets: crate::targets::TargetSelection::new(),
             effect_override: None,
+            intervening_if: None,
             affected: None,
         };
         assert_eq!(trig.attacking_creature(), None);
@@ -1623,6 +1657,7 @@ mod tests {
             source: 99, trigger_id: 0, controller: 0,
             trigger_event: ev, targets: crate::targets::TargetSelection::new(),
             effect_override: None,
+            intervening_if: None,
             affected: None,
         };
         assert_eq!(trig.lone_attacker(), Some(mine));
@@ -1782,6 +1817,7 @@ mod tests {
             trigger_event: event,
             targets: Default::default(),
             effect_override: None,
+            intervening_if: None,
             affected: None,
         };
         assert_eq!(pending.entering_object(), Some(t));
@@ -2098,13 +2134,13 @@ mod tests {
         let mut triggers = vec![
             PendingTrigger { source: 1, trigger_id: 1, controller: 1,
                 trigger_event: GameEvent::TurnEnds { player: 0 }, targets: empty.clone(),
-                effect_override: None, affected: None },
+                effect_override: None, intervening_if: None, affected: None },
             PendingTrigger { source: 2, trigger_id: 2, controller: 0,
                 trigger_event: GameEvent::TurnEnds { player: 0 }, targets: empty.clone(),
-                effect_override: None, affected: None },
+                effect_override: None, intervening_if: None, affected: None },
             PendingTrigger { source: 3, trigger_id: 3, controller: 1,
                 trigger_event: GameEvent::TurnEnds { player: 0 }, targets: empty.clone(),
-                effect_override: None, affected: None },
+                effect_override: None, intervening_if: None, affected: None },
         ];
         sort_by_apnap(&mut triggers, /*active=*/ 0, /*N=*/ 2);
         let controllers: Vec<_> = triggers.iter().map(|t| t.controller).collect();
@@ -2120,13 +2156,13 @@ mod tests {
         let mut triggers = vec![
             PendingTrigger { source: 1, trigger_id: 1, controller: 0,
                 trigger_event: GameEvent::TurnEnds { player: 0 }, targets: empty.clone(),
-                effect_override: None, affected: None },
+                effect_override: None, intervening_if: None, affected: None },
             PendingTrigger { source: 2, trigger_id: 2, controller: 2,
                 trigger_event: GameEvent::TurnEnds { player: 0 }, targets: empty.clone(),
-                effect_override: None, affected: None },
+                effect_override: None, intervening_if: None, affected: None },
             PendingTrigger { source: 3, trigger_id: 3, controller: 1,
                 trigger_event: GameEvent::TurnEnds { player: 0 }, targets: empty.clone(),
-                effect_override: None, affected: None },
+                effect_override: None, intervening_if: None, affected: None },
         ];
         // Active = 1, so APNAP order is 1, 2, 0.
         sort_by_apnap(&mut triggers, 1, 3);
@@ -2272,6 +2308,7 @@ mod tests {
             trigger_event: event,
             targets: crate::targets::TargetSelection::new(),
             effect_override: None,
+            intervening_if: None,
             affected: None,
         }
     }
@@ -2414,6 +2451,7 @@ mod tests {
             trigger_event: ev,
             targets: Default::default(),
             effect_override: None,
+            intervening_if: None,
             affected: None,
         };
         assert_eq!(t.entering_object(), Some(new_id),

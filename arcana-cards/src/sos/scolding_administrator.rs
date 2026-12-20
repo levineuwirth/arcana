@@ -97,10 +97,8 @@ fn move_counters_on_death(
     let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else {
         return Vec::new();
     };
-    let src = trig.dying_object().unwrap_or(trig.source);
     let n = state
-        .objects
-        .get(src)
+        .object_or_lki(trig.source)
         .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
     if n == 0 {
         return Vec::new();

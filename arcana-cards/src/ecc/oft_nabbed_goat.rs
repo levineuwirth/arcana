@@ -96,16 +96,15 @@ fn dies_payoff(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let id = trig.dying_object().unwrap_or(trig.source);
-    let n = state
-        .objects
-        .get(id)
-        .map_or(0, |o| o.count_counters(CounterKind::MinusOneMinusOne));
+    let Some(goat) = state.object_or_lki(trig.source) else {
+        return Vec::new();
+    };
+    let n = goat.count_counters(CounterKind::MinusOneMinusOne);
     if n == 0 {
         return Vec::new();
     }
-    let mut effects = vec![Effect::DrawCards { player: trig.controller, count: n }];
-    for p in script::opponents(state, trig.controller) {
+    let mut effects = vec![Effect::DrawCards { player: goat.owner, count: n }];
+    for p in script::opponents(state, goat.owner) {
         effects.push(Effect::LoseLife { player: p, amount: n });
     }
     effects

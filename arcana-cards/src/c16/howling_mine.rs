@@ -4,9 +4,7 @@
 //! Modeled as TWO draw-step triggers (whose: You / whose: Opponent) so
 //! "that player" can be resolved without an event-player accessor —
 //! exact in two-player games; in multiplayer the first opponent stands
-//! in for "that player" on opposing draw steps. The intervening-if
-//! checks "this artifact is untapped" via an untapped-only name filter
-//! (approximate if you control multiple Howling Mines).
+//! in for "that player" on opposing draw steps.
 
 use arcana_core::conditions;
 use arcana_core::effects::Effect;
@@ -15,7 +13,7 @@ use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
+use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -61,22 +59,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// Intervening-if (CR 603.4): "if this artifact is untapped".
-/// Approximated via an untapped-only filter on this card's name (the
-/// sanctioned predicates have no per-source tapped accessor) — exact
-/// unless you control multiple Howling Mines in mixed tap states.
+/// "If this artifact is untapped" (CR 603.4).
 fn if_self_untapped(
     s: &GameState,
-    _src: ObjectId,
-    you: PlayerId,
-    reg: &CardRegistry,
+    src: ObjectId,
+    _you: PlayerId,
+    _reg: &CardRegistry,
 ) -> bool {
-    let filter = ObjectFilter {
-        name: reg.interner().lookup("Howling Mine"),
-        ..ObjectFilter::default()
-    }
-    .untapped_only();
-    conditions::you_control_a(s, you, &filter)
+    conditions::source_is_untapped(s, src)
 }
 
 fn controller_draws(

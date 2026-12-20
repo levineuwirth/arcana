@@ -3,8 +3,8 @@
 //!
 //! Approximation: `CreatureAttacks { creature().controlled_by(You) }` fires
 //! once per attacker. `OncePerTurn` limits resolution to the first firing.
-//! The intervening-if checks the total attacker count at resolution time
-//! (after all attackers are declared); if ≥ 3 the trigger resolves and draws.
+//! The condition counts the attackers once, as the ability triggers (after
+//! all of them are declared).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -29,7 +29,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_trigger_time_condition(1).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::CreatureAttacks {
                 filter: ObjectFilter::creature().controlled_by(ControllerConstraint::You),
@@ -43,8 +43,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// "if you are attacking with three or more creatures" — checked at resolution
-/// (after all attackers are declared), counting current attacking creatures.
+/// "With three or more creatures": part of the event, so it is counted as the
+/// ability triggers, after all attackers are declared, and not again.
 fn if_three_or_more_attackers(
     s: &GameState,
     _src: ObjectId,

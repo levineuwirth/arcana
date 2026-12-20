@@ -7,11 +7,7 @@
 //!   (GAP — a static rule-modifying replacement on others' triggered
 //!   abilities, with no triggered/activated wrapper to express it here.)
 //! * Whenever a player draws their second card each turn, put a +1/+1
-//!   counter on Krang. (Wired as a per-draw `CardDrawn` trigger gated by
-//!   an intervening-if; the "second card each turn" check is approximated
-//!   against the controller's draw count for this turn — the engine's iif
-//!   doesn't expose the specific drawing player, so the any-player branch
-//!   is a documented fidelity partial.)
+//!   counter on Krang.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -19,11 +15,10 @@ use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -49,10 +44,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::CardDrawn {
-                player: ControllerConstraint::Any,
-            },
-            intervening_if: Some(if_second_draw_this_turn),
+            trigger_condition: TriggerCondition::Custom(a_players_second_draw),
+            intervening_if: None,
             effect: counter_on_krang,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
@@ -61,15 +54,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn if_second_draw_this_turn(
-    s: &GameState,
-    _src: ObjectId,
-    you: PlayerId,
-    _reg: &CardRegistry,
-) -> bool {
-    // Approximation of "a player draws their second card each turn": gate
-    // on the controller having drawn at least two cards this turn.
-    script::cards_drawn_this_turn(s, you) >= 2
+/// "Whenever a player draws their second card each turn".
+fn a_players_second_draw(event: &arcana_core::events::GameEvent, s: &GameState, _source: ObjectId) -> bool {
+    script::draw_ordinal(s, event).is_some_and(|(_, n)| n == 2)
 }
 
 fn counter_on_krang(

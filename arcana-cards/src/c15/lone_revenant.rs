@@ -53,17 +53,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn if_no_other_creatures(
     s: &GameState,
-    _src: ObjectId,
+    src: ObjectId,
     you: PlayerId,
     _reg: &CardRegistry,
 ) -> bool {
-    // "you control no other creatures" — Lone Revenant itself is the only
-    // creature, so at most one creature you control.
-    conditions::you_control_at_most(
+    conditions::you_control_no_other(
         s,
+        src,
         you,
         &ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-        1,
     )
 }
 

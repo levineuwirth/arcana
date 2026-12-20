@@ -68,16 +68,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn if_no_other_colorless(
     s: &GameState,
-    _src: ObjectId,
+    src: ObjectId,
     you: PlayerId,
     _reg: &CardRegistry,
 ) -> bool {
-    // "no other colorless creatures" — approximate as at-most-one colorless
-    // creature you control (this creature itself).
     let filter = ObjectFilter::creature()
         .controlled_by(ControllerConstraint::You)
         .without_colors(all_colors());
-    conditions::you_control_at_most(s, you, &filter, 1)
+    conditions::you_control_no_other(s, src, you, &filter)
 }
 
 fn bounce_self(

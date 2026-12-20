@@ -450,6 +450,42 @@ pub fn cards_drawn_this_turn(
         .count() as u32
 }
 
+/// For a [`crate::events::GameEvent::DrawCard`] of this turn: who drew, and
+/// which of that player's draws this turn it was, counting from 1. `None` for
+/// any other event.
+pub fn draw_ordinal(state: &GameState, event: &crate::events::GameEvent) -> Option<(PlayerId, u32)> {
+    use crate::events::GameEvent::DrawCard;
+    let DrawCard { player, object_id } = event else { return None };
+    let mut n = 0;
+    for ev in this_turn_events(state) {
+        if let DrawCard { player: p, object_id: id } = ev {
+            if p != player { continue; }
+            n += 1;
+            if id == object_id { return Some((*player, n)); }
+        }
+    }
+    None
+}
+
+/// For a [`crate::events::GameEvent::SpellCast`] of this turn whose spell
+/// matches `filter`: who cast it, and which of that player's matching spells
+/// this turn it was, counting from 1. Each spell is matched as it was cast.
+/// `None` for any other event.
+pub fn spell_ordinal(
+    state: &GameState,
+    event: &crate::events::GameEvent,
+    filter: &ObjectFilter,
+) -> Option<(PlayerId, u32)> {
+    let crate::events::GameEvent::SpellCast { object_id, controller, .. } = event else { return None };
+    let mut n = 0;
+    for (caster, spell) in cast_this_turn(state) {
+        let counts = caster == *controller && filter.matches(spell, state, caster);
+        if counts { n += 1; }
+        if spell.id == *object_id { return counts.then_some((caster, n)); }
+    }
+    None
+}
+
 /// Number of `kind` counters on `source` (the ability's own source
 /// object) — the resolution-time amount for "for each [counter] on
 /// this" / "X is the number of [counter] counters on ~" payoffs

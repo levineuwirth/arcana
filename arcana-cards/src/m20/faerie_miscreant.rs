@@ -48,10 +48,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 /// Intervening-if: you control another creature named "Faerie Miscreant".
-/// "Another" → at least two total creatures with that name (this one + one more).
 fn if_control_another_miscreant(
     s: &GameState,
-    _src: ObjectId,
+    src: ObjectId,
     you: PlayerId,
     reg: &CardRegistry,
 ) -> bool {
@@ -60,7 +59,7 @@ fn if_control_another_miscreant(
         name: nm,
         ..ObjectFilter::creature()
     };
-    conditions::you_control_at_least(s, you, &filter, 2)
+    conditions::you_control_others_at_least(s, src, you, &filter, 1)
 }
 
 fn etb_draw(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

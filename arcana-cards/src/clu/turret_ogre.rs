@@ -2,11 +2,8 @@
 //! "When this creature enters, if you control another creature with power
 //! 4 or greater, this creature deals 2 damage to each opponent."
 //!
-//! Keyword line: Reach. One ETB trigger gated by an intervening-if. The
-//! "if you control ANOTHER creature with power 4+" is expressed as
-//! "at least two power-4 creatures you control" — Turret Ogre (a 4/3) is
-//! itself one of them, so requiring two captures the "another" exclusion
-//! faithfully at resolution. The payoff deals 2 damage to each opponent
+//! Keyword line: Reach. One ETB trigger with an intervening-if. The
+//! payoff deals 2 damage to each opponent
 //! (one DealDamage per opponent, wrapped in a Sequence).
 
 use arcana_core::effects::{Effect, KeywordAbility};
@@ -60,19 +57,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn if_control_another_power4(
     s: &GameState,
-    _src: ObjectId,
+    src: ObjectId,
     you: PlayerId,
     _reg: &CardRegistry,
 ) -> bool {
-    // "Another creature with power 4+": Turret Ogre (a 4/3) is itself a
-    // power-4 creature, so "another" means at least two such creatures.
-    conditions::you_control_at_least(
+    conditions::you_control_others_at_least(
         s,
+        src,
         you,
         &ObjectFilter::creature()
             .controlled_by(ControllerConstraint::You)
             .with_min_power(4),
-        2,
+        1,
     )
 }
 

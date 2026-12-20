@@ -49,9 +49,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                // Intervening-if: you control another colorless creature.
-                // GAP: "another" (excluding this Drone) is not expressible in
-                // the intervening-if filter; counts this creature too.
                 intervening_if: Some(if_control_colorless_creature),
                 effect: each_opponent_loses_two,
                 trigger_zones: vec![Zone::Battlefield],
@@ -63,16 +60,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn if_control_colorless_creature(
     s: &GameState,
-    _src: ObjectId,
+    src: ObjectId,
     you: PlayerId,
     _reg: &CardRegistry,
 ) -> bool {
-    conditions::you_control_at_least(
-        s,
-        you,
-        &ObjectFilter::creature().with_colors(ColorSet::colorless()),
-        1,
-    )
+    let colorless = ObjectFilter::creature().without_colors(
+        ColorSet::white() | ColorSet::blue() | ColorSet::black() | ColorSet::red() | ColorSet::green(),
+    );
+    conditions::you_control_others_at_least(s, src, you, &colorless, 1)
 }
 
 fn each_opponent_loses_two(
