@@ -76,3 +76,4 @@ pub mod mockery_of_nature;
 pub mod thalia_s_lancers;
 pub mod sanctifier_of_souls;
 pub mod cryptbreaker;
+pub mod oath_of_liliana;

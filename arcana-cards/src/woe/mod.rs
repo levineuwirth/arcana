@@ -180,3 +180,7 @@ pub mod merfolk_coralsmith;
 pub mod bitter_chill;
 pub mod a_tale_for_the_ages;
 pub mod sleight_of_hand;
+pub mod moment_of_valor;
+pub mod belligerent_of_the_ball;
+pub mod bespoke_battlegarb;
+pub mod pests_of_honor;

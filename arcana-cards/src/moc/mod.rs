@@ -112,3 +112,5 @@ pub mod angel_of_salvation;
 pub mod thopter_assembly;
 pub mod haakon_stromgald_scourge;
 pub mod seraph_of_the_masses;
+pub mod improbable_alliance;
+pub mod liliana_s_standard_bearer;

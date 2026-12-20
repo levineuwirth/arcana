@@ -9,3 +9,4 @@ pub mod cryptic_command;
 pub mod prairie_stream;
 pub mod temple_of_malice;
 pub mod thrill_of_possibility;
+pub mod valorous_stance;

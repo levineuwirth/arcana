@@ -93,3 +93,8 @@ pub mod stubborn_denial;
 pub mod treasure_cruise;
 pub mod dig_through_time;
 pub mod murderous_cut;
+pub mod bellowing_saddlebrute;
+pub mod mardu_heart_piercer;
+pub mod mardu_hordechief;
+pub mod mardu_warshrieker;
+pub mod timely_hordemate;
