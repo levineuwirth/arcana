@@ -260,6 +260,13 @@ impl GameEvent {
             | GameEvent::SpellCast { .. })
     }
 
+    /// Whether this event is a permanent leaving the battlefield, which
+    /// abilities look back on (CR 603.10a).
+    pub fn is_departure(&self) -> bool {
+        matches!(self, GameEvent::LeavesBattlefield { .. } | GameEvent::Dies { .. }
+            | GameEvent::ZoneChange { from: Zone::Battlefield, .. })
+    }
+
     /// Coarse category of this event. Useful as a fast prefilter in trigger
     /// dispatch before doing per-variant matching.
     pub fn kind(&self) -> EventKind {

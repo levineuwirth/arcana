@@ -618,6 +618,18 @@ impl GameState {
         self.objects.get(id).or_else(|| self.lki(id))
     }
 
+    /// What `attachment` is attached to, or was when either of the two left
+    /// the battlefield in this sweep (A1.5dp). A move clears the link on
+    /// whichever permanent stays behind, so it is read from the one that
+    /// left: its snapshot keeps the side it held. An Equipment that has moved
+    /// on from a departed host yields both.
+    pub(crate) fn hosts_of(&self, attachment: ObjectId) -> impl Iterator<Item = ObjectId> + '_ {
+        let host = self.object_or_lki(attachment).and_then(|o| o.attached_to);
+        host.into_iter().chain(self.lki.values()
+            .filter(move |h| h.attachments.contains(&attachment) && Some(h.id) != host)
+            .map(|h| h.id))
+    }
+
     /// End this sweep's LKI window: move [`Self::lki`] into
     /// [`Self::lki_held`]. Called by
     /// [`crate::engine::run_sba_and_triggers`] once the sweep's

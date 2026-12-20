@@ -228,10 +228,14 @@ impl TriggeredAbilityDef {
         // looked back on, its departure above all; an arrival or a cast is
         // not (CR 603.6a, 603.10), so there it answers for the zone it was
         // last in. A card in a hand watches nothing, its own casting included.
+        // Looking back is for a source that left the battlefield: one that
+        // left anywhere else answers for that zone, so a card discarded from a
+        // hand does not see its own discard from the battlefield (CR 113.6,
+        // A1.5dq).
         let gated = match state.objects.get(source) {
             Some(obj) => Some(obj.zone),
-            None if event.is_arrival_or_cast() => state.lki(source).map(|o| o.zone),
-            None => None,
+            None => state.lki(source).map(|o| o.zone)
+                .filter(|z| event.is_arrival_or_cast() || !z.is_battlefield()),
         };
         if let Some(zone) = gated {
             if !self.trigger_zones.iter().any(|z| z.same_kind(zone)) {
@@ -725,14 +729,14 @@ impl TriggerCondition {
                 // upkeep", StepBegins{whose: You}) key on the enchanted
                 // creature's controller (host-controller-upkeep triggers
                 // like Underworld Dreams-on-a-creature, Sky Swallower).
-                match state.objects.get(source).and_then(|o| o.attached_to) {
-                    Some(host) => {
-                        let host_ctrl = state.objects.get(host)
-                            .map(|o| o.controller).unwrap_or(source_controller);
-                        condition.matches(event, host, host_ctrl, state)
-                    }
-                    None => false,
-                }
+                //
+                // Whichever of the two has left, the link is read as it was
+                // (CR 603.10a): a move clears it on the permanent that stays.
+                state.hosts_of(source).any(|host| {
+                    let host_ctrl = state.object_or_lki(host)
+                        .map(|o| o.controller).unwrap_or(source_controller);
+                    condition.matches(event, host, host_ctrl, state)
+                })
             }
 
             Custom(f) => f(event, state, source),

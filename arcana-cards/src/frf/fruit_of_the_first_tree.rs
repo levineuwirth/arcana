@@ -3,7 +3,7 @@
 //!  draw X cards, where X is its toughness."
 //!
 //! A host-dies trigger (`AttachedCreatureDoes(SelfDies)`) reads the dying
-//! creature's last-known toughness via `script::toughness_of`, then the
+//! creature's last-known toughness via `script::last_known_toughness`, then the
 //! controller gains that much life and draws that many cards.
 
 use arcana_core::effects::Effect;
@@ -74,7 +74,7 @@ fn on_host_dies(
     let Some(host) = trig.dying_object() else {
         return Vec::new();
     };
-    let x = script::toughness_of(state, host).max(0) as u32;
+    let x = script::last_known_toughness(state, host).unwrap_or(0).max(0) as u32;
     vec![
         Effect::GainLife {
             player: trig.controller,
