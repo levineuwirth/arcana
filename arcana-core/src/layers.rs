@@ -3082,6 +3082,17 @@ impl GameState {
         self.computed_shared(object_id).map(CharsView::Computed)
     }
 
+    /// The characteristics a power or toughness filter reads for `object_id`:
+    /// what it has now, with every effect and counter (CR 613), or what it
+    /// had as it left the battlefield (CR 608.2h). `None` if neither is
+    /// known, and during Layer 7 evaluation, where asking for another
+    /// creature's power would start its Layer 7 inside this one.
+    pub(crate) fn pt_view(&self, object_id: ObjectId) -> Option<CharsView<'_>> {
+        if in_any_layer_7() { return None; }
+        self.characteristics_view(object_id)
+            .or_else(|| self.last_known_characteristics(object_id).map(CharsView::Printed))
+    }
+
     /// Run the CR 613 layer pipeline for `object_id` and return its
     /// current computed characteristics. Returns `None` if the object
     /// isn't in the arena.
@@ -3406,7 +3417,7 @@ impl GameState {
                         .map(|s| s.controller)
                         .zip(self.objects.get(object_id))
                         .is_some_and(|(ctrl, o)|
-                            filter.matches_base_with_source(o, self, e.source, ctrl))
+                            filter.matches_with_source(o, self, e.source, ctrl))
             }
             _ => false,
         })
@@ -3428,7 +3439,7 @@ impl GameState {
                         .map(|s| s.controller)
                         .zip(self.objects.get(object_id))
                         .is_some_and(|(ctrl, o)|
-                            filter.matches_base_with_source(o, self, e.source, ctrl))
+                            filter.matches_with_source(o, self, e.source, ctrl))
             }
             _ => false,
         })
@@ -3450,7 +3461,7 @@ impl GameState {
                         .map(|s| s.controller)
                         .zip(self.objects.get(object_id))
                         .is_some_and(|(ctrl, o)|
-                            filter.matches_base_with_source(o, self, e.source, ctrl))
+                            filter.matches_with_source(o, self, e.source, ctrl))
             }
             _ => None::<()>.is_some(),
         })
@@ -3721,7 +3732,7 @@ impl GameState {
                         .map(|s| s.controller)
                         .zip(self.objects.get(object_id))
                         .is_some_and(|(ctrl, o)|
-                            filter.matches_base_with_source(o, self, e.source, ctrl))
+                            filter.matches_with_source(o, self, e.source, ctrl))
             }
             _ => false,
         })
