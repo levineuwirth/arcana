@@ -87,7 +87,7 @@ fn sac_pump_host(
     ctx: &ActivationContext,
     _: &CardRegistry,
 ) -> Vec<Effect> {
-    let Some(host) = state.objects.get(ctx.source).and_then(|o| o.attached_to) else {
+    let Some(host) = state.object_or_lki(ctx.source).and_then(|o| o.attached_to) else {
         return Vec::new();
     };
     vec![Effect::Pump {

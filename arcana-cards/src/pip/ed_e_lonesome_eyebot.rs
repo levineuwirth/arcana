@@ -80,8 +80,7 @@ fn sac_draw(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let quest = state
-        .objects
-        .get(ctx.source)
+        .object_or_lki(ctx.source)
         .map_or(0, |o| o.count_counters(CounterKind::Quest));
     vec![Effect::DrawCards {
         player: ctx.controller,

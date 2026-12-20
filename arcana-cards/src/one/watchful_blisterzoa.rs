@@ -57,6 +57,6 @@ fn dies_draw_oil(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -
         Some(s) => CounterKind::Named(s),
         None => return Vec::new(),
     };
-    let n = state.objects.get(id).map_or(0, |o| o.count_counters(oil));
+    let n = state.object_or_lki(id).map_or(0, |o| o.count_counters(oil));
     vec![Effect::DrawCards { player: trig.controller, count: n }]
 }

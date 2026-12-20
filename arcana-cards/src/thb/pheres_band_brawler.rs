@@ -1,11 +1,9 @@
 //! Pheres-Band Brawler — `{4}{G}{G}` 4/4 green creature. "When this creature
 //! enters, it fights up to one target creature you don't control."
 //!
-//! NOTE: Scryfall keyword `Fight` is not in the supported keyword list; emitting
-//! `keywords: vec![]` and noting the gap.
+//! `Effect::Fight`, so nothing happens if either creature has left.
 
 use arcana_core::effects::Effect;
-use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
@@ -19,7 +17,6 @@ use arcana_core::triggers::{
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
-use arcana_core::script;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Pheres-Band Brawler");
@@ -59,7 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn etb_fight(
-    state: &GameState,
+    _state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
@@ -69,18 +66,5 @@ fn etb_fight(
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    let self_power = script::power_of(state, trig.source).max(0) as u32;
-    let target_power = script::power_of(state, *id).max(0) as u32;
-    vec![
-        Effect::DealDamage {
-            target: DamageTarget::Object(*id),
-            amount: self_power,
-            source: trig.source,
-        },
-        Effect::DealDamage {
-            target: DamageTarget::Object(trig.source),
-            amount: target_power,
-            source: *id,
-        },
-    ]
+    vec![Effect::Fight { a: trig.source, b: *id }]
 }

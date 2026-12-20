@@ -90,8 +90,7 @@ fn distribute_counters(
 ) -> Vec<Effect> {
     let src = trig.dying_object().unwrap_or(trig.source);
     let x = state
-        .objects
-        .get(src)
+        .object_or_lki(src)
         .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
     if x == 0 {
         return Vec::new();

@@ -90,8 +90,7 @@ fn add_mana_and_nest(
 
 fn make_spiders(state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
     let count = state
-        .objects
-        .get(ctx.source)
+        .object_or_lki(ctx.source)
         .map_or(0, |o| {
             let nest = reg.interner().lookup("nest").map_or(0, |n| o.count_counters(CounterKind::Named(n)));
             nest

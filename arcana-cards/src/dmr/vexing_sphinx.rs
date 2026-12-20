@@ -65,7 +65,7 @@ fn dies_draw_per_age(
     let Some(age) = reg.interner().lookup("age").map(CounterKind::Named) else {
         return Vec::new();
     };
-    let n = state.objects.get(id).map_or(0, |o| o.count_counters(age));
+    let n = state.object_or_lki(id).map_or(0, |o| o.count_counters(age));
     if n == 0 {
         return Vec::new();
     }

@@ -53,8 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn snakes_on_death(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
     let id = trig.dying_object().unwrap_or(trig.source);
     let n = state
-        .objects
-        .get(id)
+        .object_or_lki(id)
         .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
     let snake = reg.interner().lookup("Snake").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();

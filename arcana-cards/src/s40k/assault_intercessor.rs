@@ -62,7 +62,7 @@ fn opponent_loses_two(
     // "That player" = the controller of the creature that died.
     let Some(them) = trig
         .dying_object()
-        .and_then(|id| state.objects.get(id))
+        .and_then(|id| state.object_or_lki(id))
         .map(|o| o.controller)
     else {
         return Vec::new();

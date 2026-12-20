@@ -77,8 +77,7 @@ fn dies_distribute_counters(
     };
     let dying = trig.dying_object().unwrap_or(trig.source);
     let x = state
-        .objects
-        .get(dying)
+        .object_or_lki(dying)
         .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
     if x == 0 {
         return Vec::new();

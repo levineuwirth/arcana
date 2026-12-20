@@ -92,8 +92,7 @@ fn move_counters(
         return Vec::new();
     };
     let n = state
-        .objects
-        .get(trig.source)
+        .object_or_lki(trig.source)
         .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
     if n == 0 {
         return Vec::new();

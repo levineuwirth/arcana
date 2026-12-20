@@ -71,7 +71,7 @@ fn etb_install(_state: &GameState, trig: &PendingTrigger, _: &CardRegistry) -> V
 }
 
 fn regenerate_host(state: &GameState, ctx: &ActivationContext, _: &CardRegistry) -> Vec<Effect> {
-    let Some(host) = state.objects.get(ctx.source).and_then(|o| o.attached_to) else {
+    let Some(host) = state.object_or_lki(ctx.source).and_then(|o| o.attached_to) else {
         return Vec::new();
     };
     vec![Effect::Regenerate { target: host }]

@@ -79,7 +79,8 @@ fn grow_and_blast(
         },
     };
     // The damage uses the creature's power AFTER the +1/+1 counter is added.
-    let power = (script::power_of(state, ctx.source).max(0) as u32) + 1;
+    let power = (script::power_of(state, ctx.source)
+        + script::on_battlefield(state, ctx.source, 1) as i32).max(0) as u32;
     vec![
         Effect::AddCounters {
             target: ctx.source,

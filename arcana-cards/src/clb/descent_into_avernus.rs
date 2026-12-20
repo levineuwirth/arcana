@@ -78,7 +78,7 @@ fn upkeep_descent(
         state,
         trig.source,
         CounterKind::Named(descent),
-    ) + 2;
+    ) + script::on_battlefield(state, trig.source, 2);
 
     let mut effects = vec![Effect::AddCounters {
         target: trig.source,

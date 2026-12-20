@@ -54,7 +54,8 @@ fn charge_then_draw(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     // Charge counters AFTER adding one this activation.
-    let charges = script::source_counter_count(state, ctx.source, CounterKind::Charge) + 1;
+    let charges = script::source_counter_count(state, ctx.source, CounterKind::Charge)
+        + script::on_battlefield(state, ctx.source, 1);
     vec![Effect::Sequence(vec![
         Effect::AddCounters {
             target: ctx.source,

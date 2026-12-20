@@ -208,15 +208,18 @@ pub fn devotion(state: &GameState, you: PlayerId, colors: crate::types::ColorSet
         .sum()
 }
 
-/// `id`'s current power after the layer system, or `0` if `id` is
-/// gone / not a creature. Use for "deals damage equal to its power".
+/// `id`'s power after the layer system, or as it last existed on the
+/// battlefield if it has left ([`last_known_power`]; CR 608.2h), or `0` if it
+/// has none. Use for "deals damage equal to its power", "when this dies, draw
+/// cards equal to its power". Not for a fight, which a creature that has left
+/// does not take part in (CR 701.14b): use [`crate::effects::Effect::Fight`].
 pub fn power_of(state: &GameState, id: ObjectId) -> i32 {
-    state.computed_power(id).unwrap_or(0)
+    last_known_power(state, id).unwrap_or(0)
 }
 
-/// `id`'s current toughness after the layer system, or `0`.
+/// `id`'s toughness, read as [`power_of`] reads its power.
 pub fn toughness_of(state: &GameState, id: ObjectId) -> i32 {
-    state.computed_toughness(id).unwrap_or(0)
+    last_known_toughness(state, id).unwrap_or(0)
 }
 
 /// `id`'s power as it last existed on the battlefield (CR 113.7a,
@@ -226,8 +229,8 @@ pub fn toughness_of(state: &GameState, id: ObjectId) -> i32 {
 /// ability that sacrifices its source, and for "the sacrificed creature's
 /// power". `None` when `id` names nothing with a power: an object that was
 /// never a creature on the battlefield, a snapshot already released, or an
-/// illegal target's placeholder. Unlike [`power_of`], the caller decides
-/// what nothing means.
+/// illegal target's placeholder. [`power_of`] is the same with `0` for
+/// nothing.
 pub fn last_known_power(state: &GameState, id: ObjectId) -> Option<i32> {
     if state.objects.get(id).is_some() {
         return state.computed_power(id);
@@ -486,24 +489,33 @@ pub fn spell_ordinal(
     None
 }
 
+/// `n` if `id` is still on the battlefield, otherwise 0: what an ability adds
+/// to a permanent, and then counts, is not added to one that has left. See
+/// [`source_counter_count`].
+pub fn on_battlefield(state: &GameState, id: ObjectId, n: u32) -> u32 {
+    if state.objects.get(id).is_some_and(|o| o.zone.is_battlefield()) { n } else { 0 }
+}
+
 /// Number of `kind` counters on `source` (the ability's own source
 /// object) — the resolution-time amount for "for each [counter] on
 /// this" / "X is the number of [counter] counters on ~" payoffs
 /// (counter-accumulation enchantments: Assemble the Legion's muster →
 /// Soldiers, Descent into Avernus' descent → Treasures + damage, Mind
-/// Unbound's lore → draw). `0` for an invalid/absent source.
+/// Unbound's lore → draw). A source that has left is read as it last existed
+/// (CR 608.2h). `0` for an unknown one.
 ///
 /// IMPORTANT (same-resolution adds): when the SAME ability both ADDS a
 /// counter and reads "for each counter on this" (the count includes the
 /// just-added one per the card's wording), this accessor reads the count
 /// BEFORE the ability's own `Effect::AddCounters` applies — so add the
-/// printed increment: `source_counter_count(state, src, kind) + <added>`.
+/// printed increment, which a source that has left does not get:
+/// `source_counter_count(state, src, kind) + on_battlefield(state, src, <added>)`.
 pub fn source_counter_count(
     state: &GameState,
     source: ObjectId,
     kind: crate::types::CounterKind,
 ) -> u32 {
-    state.objects.get(source)
+    state.object_or_lki(source)
         .map(|o| o.count_counters(kind))
         .unwrap_or(0)
 }

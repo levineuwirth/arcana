@@ -302,7 +302,7 @@ fn a_wanderer_pumped_by_its_own_trigger_asks_for_its_pumped_power_in_either_seat
         // The raw snapshot stays the printed 1/1; the effective one is beside it.
         assert_eq!(s.lki(wanderer).unwrap().characteristics.power, Some(PtValue::Fixed(1)));
         assert_eq!(script::last_known_power(&s, wanderer), Some(2));
-        assert_eq!(script::power_of(&s, wanderer), 0, "power_of keeps its fallback");
+        assert_eq!(script::power_of(&s, wanderer), 2, "power_of reads the same");
         let (s, x) = until_asked(s, &r);
         assert_eq!(x, 2, "seat {owner}: X is the pumped power");
         assert_eq!(s.pending_choice.as_ref().unwrap().choosing_player, opp);

@@ -98,8 +98,7 @@ fn dies_distribute_counters(
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     let n = state
-        .objects
-        .get(trig.source)
+        .object_or_lki(trig.source)
         .map_or(0, |o| o.count_counters(CounterKind::MinusOneMinusOne));
     if n == 0 {
         return Vec::new();

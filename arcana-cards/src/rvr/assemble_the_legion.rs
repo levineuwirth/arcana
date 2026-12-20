@@ -73,7 +73,7 @@ fn muster_and_assemble(
         state,
         trig.source,
         CounterKind::Named(muster),
-    ) + 1;
+    ) + script::on_battlefield(state, trig.source, 1);
 
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(soldier);

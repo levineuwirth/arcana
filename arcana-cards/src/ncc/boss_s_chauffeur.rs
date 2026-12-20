@@ -115,8 +115,7 @@ fn alliance_add_counter(
 fn dies_make_citizens(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {
     let id = trig.dying_object().unwrap_or(trig.source);
     let n = state
-        .objects
-        .get(id)
+        .object_or_lki(id)
         .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
     if n == 0 {
         return Vec::new();

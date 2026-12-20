@@ -62,8 +62,7 @@ fn dies_move_counters(state: &GameState, trig: &PendingTrigger, _reg: &CardRegis
     };
     // Approximate "put its counters on": move this creature's +1/+1 counters.
     let n = state
-        .objects
-        .get(trig.source)
+        .object_or_lki(trig.source)
         .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
     if n == 0 {
         return Vec::new();

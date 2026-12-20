@@ -109,8 +109,7 @@ fn betrayal(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Ve
         return Vec::new();
     };
     let n = state
-        .objects
-        .get(id)
+        .object_or_lki(id)
         .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
     vec![
         Effect::DrawCards {

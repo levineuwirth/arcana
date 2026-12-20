@@ -80,8 +80,7 @@ fn dies_draw_lose_x(
 ) -> Vec<Effect> {
     let id = trig.dying_object().unwrap_or(trig.source);
     let x = state
-        .objects
-        .get(id)
+        .object_or_lki(id)
         .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
     if x == 0 {
         return Vec::new();

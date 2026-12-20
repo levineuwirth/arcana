@@ -107,8 +107,7 @@ fn pump_by_quest(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) 
         return Vec::new();
     };
     let x = state
-        .objects
-        .get(trig.source)
+        .object_or_lki(trig.source)
         .map_or(0, |o| o.count_counters(CounterKind::Quest)) as i32;
     vec![Effect::Pump {
         target: *id,
