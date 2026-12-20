@@ -146,3 +146,4 @@ pub mod atarka_s_command;
 pub mod emrakul_the_aeons_torn;
 pub mod tenth_district_legionnaire;
 pub mod unburial_rites;
+pub mod storm_fleet_pyromancer;

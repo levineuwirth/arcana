@@ -146,3 +146,4 @@ pub mod torbran_thane_of_red_fell;
 pub mod embercleave;
 pub mod wicked_wolf;
 pub mod deafening_silence;
+pub mod mantle_of_tides;

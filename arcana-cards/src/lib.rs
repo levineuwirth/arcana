@@ -685,6 +685,8 @@ pub mod frc;
 
 pub mod slc;
 
+pub mod trk;
+
 /// Staging area for arcana-gen card generations. See the module
 /// docs — this is intermediate storage, not a stable public API.
 pub mod generated;

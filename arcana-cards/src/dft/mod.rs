@@ -141,3 +141,6 @@ pub mod burnout_bashtronaut;
 pub mod hazard_of_the_dunes;
 pub mod fearless_swashbuckler;
 pub mod cloudspire_captain;
+pub mod apocalypse_runner;
+pub mod gallant_strike;
+pub mod thopter_fabricator;

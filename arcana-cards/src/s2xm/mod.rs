@@ -122,3 +122,5 @@ pub mod ancient_stirrings;
 pub mod metallic_rebuke;
 pub mod bone_picker;
 pub mod ethersworn_canonist;
+pub mod heartless_pillage;
+pub mod hidden_stockpile;

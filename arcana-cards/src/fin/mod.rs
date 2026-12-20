@@ -182,3 +182,4 @@ pub mod balthier_and_fran;
 pub mod malboro;
 pub mod sandworm;
 pub mod tidus_blitzball_star;
+pub mod battle_menu;

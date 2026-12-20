@@ -114,3 +114,4 @@ pub mod goblin_pyromancer;
 pub mod crowd_favorites;
 pub mod crown_of_awe;
 pub mod overwhelming_instinct;
+pub mod swat;
