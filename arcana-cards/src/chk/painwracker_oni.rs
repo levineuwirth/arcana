@@ -3,14 +3,13 @@
 //! At the beginning of your upkeep, sacrifice a creature if you don't
 //! control an Ogre.
 //!
-//! Fear is wired. The upkeep trigger is wired with an intervening-if gate
-//! ("if you don't control an Ogre"); when it holds, the controller
-//! sacrifices a creature.
+//! Fear is wired. The upkeep trigger always goes on the stack; the Ogre is
+//! looked for as it resolves.
 
 use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -19,7 +18,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -50,7 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     step: Step::Upkeep,
                     whose: ControllerConstraint::You,
                 },
-                intervening_if: Some(if_no_ogre),
+                intervening_if: None,
                 effect: sacrifice_a_creature,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -59,16 +58,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn if_no_ogre(s: &GameState, _src: ObjectId, you: PlayerId, reg: &CardRegistry) -> bool {
-    let ogre = script::subtype_filter(reg, "Ogre").controlled_by(ControllerConstraint::You);
-    !conditions::you_control_a(s, you, &ogre)
-}
-
 fn sacrifice_a_creature(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
-    _reg: &CardRegistry,
+    reg: &CardRegistry,
 ) -> Vec<Effect> {
+    // An "if" at the end of the sentence is checked only here, on resolution.
+    if conditions::you_control_a(state, trig.controller, &script::subtype_filter(reg, "Ogre")) {
+        return Vec::new();
+    }
     vec![Effect::Sacrifice {
         player: trig.controller,
         filter: arcana_core::targets::ObjectFilter::creature(),

@@ -76,17 +76,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn if_two_or_more_other_creatures(
     s: &GameState,
-    _src: ObjectId,
+    src: ObjectId,
     you: PlayerId,
     _reg: &CardRegistry,
 ) -> bool {
-    // Platoon Dispenser is itself a creature, so "two or more OTHER
-    // creatures" → at least three creatures controlled.
-    conditions::you_control_at_least(
+    conditions::you_control_others_at_least(
         s,
+        src,
         you,
         &ObjectFilter::creature().controlled_by(ControllerConstraint::You),
-        3,
+        2,
     )
 }
 

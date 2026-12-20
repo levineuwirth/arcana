@@ -211,6 +211,10 @@ pub struct CardDefinition {
     /// so card files don't need to thread a new field into every
     /// `TriggeredAbilityDef` literal (1,800+ files).
     pub dynamic_x: Vec<(crate::types::TriggerId, crate::triggers::DynamicXFn)>,
+    /// Ids of triggered abilities whose `intervening_if` is part of the
+    /// trigger event and is not checked again on resolution. Wire via
+    /// [`Self::with_trigger_time_condition`].
+    pub trigger_time_conditions: Vec<crate::types::TriggerId>,
     /// "Choose one" clauses for registered triggers, keyed by ability id.
     /// Modes are chosen at stack placement, before their own targets.
     pub trigger_modes: Vec<(crate::types::TriggerId, Vec<crate::triggers::TriggerMode>)>,
@@ -424,6 +428,7 @@ impl CardDefinition {
             alternate_face: None,
             combined_characteristics: None,
             dynamic_x: Vec::new(),
+            trigger_time_conditions: Vec::new(),
             trigger_modes: Vec::new(),
             mode_effects: None,
             trigger_face_gates: Vec::new(),
@@ -553,6 +558,18 @@ impl CardDefinition {
         resolver: crate::triggers::DynamicXFn,
     ) -> Self {
         self.dynamic_x.push((trigger_id, resolver));
+        self
+    }
+
+    /// Check the `intervening_if` of triggered ability `trigger_id` only as it
+    /// triggers. For a condition that says which event triggers the ability
+    /// and is not an intervening "if" clause: "whenever this attacks WHILE
+    /// you control an artifact", "whenever you attack WITH THREE OR MORE
+    /// creatures", a state trigger, or an ability the card has only "as long
+    /// as" something holds. Once triggered, such an ability resolves whatever
+    /// has changed since (CR 603.4 is about "if" alone).
+    pub fn with_trigger_time_condition(mut self, trigger_id: crate::types::TriggerId) -> Self {
+        self.trigger_time_conditions.push(trigger_id);
         self
     }
 
@@ -2347,6 +2364,7 @@ mod tests {
             },
             targets: crate::targets::TargetSelection::new(),
             effect_override: None,
+            intervening_if: None,
             affected: None,
         };
         assert_eq!(found.unwrap()(&pt), 5);

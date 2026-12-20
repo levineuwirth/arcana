@@ -6,7 +6,7 @@
 use arcana_core::conditions;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
@@ -14,7 +14,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -45,8 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 step: Step::End,
                 whose: ControllerConstraint::Any,
             },
-            // "if a player other than you lost life this turn" gates the trigger.
-            intervening_if: Some(if_other_player_lost_life),
+            intervening_if: None,
             effect: that_player_draws,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
@@ -55,20 +54,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn if_other_player_lost_life(
-    s: &GameState,
-    _src: ObjectId,
-    you: PlayerId,
-    _reg: &CardRegistry,
-) -> bool {
-    conditions::an_opponent_lost_life_this_turn(s, you)
-}
-
 fn that_player_draws(
     state: &GameState,
-    _trig: &PendingTrigger,
+    trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
+    // An "if" at the end of the sentence is checked only here, on resolution.
+    if !conditions::an_opponent_lost_life_this_turn(state, trig.controller) {
+        return Vec::new();
+    }
     // "that player may draw a card" — the end step belongs to the active player,
     // and the trigger resolves during that same end step. (The "may" is a
     // resolution-time choice.)

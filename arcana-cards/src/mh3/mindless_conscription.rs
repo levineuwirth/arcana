@@ -2,22 +2,19 @@
 //! "When this enchantment enters and whenever you draw your third card each
 //! turn, amass Zombies 3."
 //!
-//! Two triggers sharing one amass body: an ETB trigger, and a `CardDrawn`
-//! trigger gated by an intervening-if on `cards_drawn_this_turn == 3`
-//! (exact third-draw detection — the firing draw is already logged when
-//! the gate runs).
+//! Two triggers sharing one amass body: an ETB trigger and the third draw
+//! of the turn (`your_nth_draw`).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
+    your_nth_draw,
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PlayerId, TypeLine};
+use arcana_core::types::{CardId, ColorSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -44,27 +41,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::CardDrawn {
-                    player: ControllerConstraint::You,
-                },
-                intervening_if: Some(if_third_draw_this_turn),
+                trigger_condition: TriggerCondition::Custom(your_nth_draw::<3>),
+                intervening_if: None,
                 effect: amass_zombies_three,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-/// "…whenever you draw your third card each turn" — exact: the firing draw
-/// is already in the turn slice, so the count equals 3 only on the third.
-fn if_third_draw_this_turn(
-    s: &GameState,
-    _src: ObjectId,
-    you: PlayerId,
-    _reg: &CardRegistry,
-) -> bool {
-    script::cards_drawn_this_turn(s, you) == 3
 }
 
 /// "…amass Zombies 3."

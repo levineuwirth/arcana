@@ -1,7 +1,6 @@
 //! Jeskai Devotee — `{1}{R}` 2/2 Orc Monk.
 //! "Flurry — Whenever you cast your second spell each turn, this creature gets
-//!  +1/+1 until end of turn." — modeled as a SpellCast(You) trigger gated by an
-//!  intervening-if that the second spell this turn is being cast (count == 2).
+//!  +1/+1 until end of turn."
 //! "{1}: Add {U}, {R}, or {W}. Activate only once each turn." — the choose-a-color
 //!  mana production has no demonstrated AddMana-with-choice primitive; the
 //!  once-per-turn activation is kept but its effect is GAP'd.
@@ -9,18 +8,17 @@
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
-use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
+    your_nth_spell,
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -46,11 +44,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SpellCast {
-                    filter: None,
-                    caster: ControllerConstraint::You,
-                },
-                intervening_if: Some(if_second_spell),
+                trigger_condition: TriggerCondition::Custom(your_nth_spell::<2>),
+                intervening_if: None,
                 effect: pump_self,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -72,10 +67,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: add_chosen_mana,
             }),
     )
-}
-
-fn if_second_spell(s: &GameState, _src: ObjectId, you: PlayerId, _reg: &CardRegistry) -> bool {
-    script::spells_cast_this_turn(s, &ObjectFilter::new(), you) == 2
 }
 
 fn pump_self(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

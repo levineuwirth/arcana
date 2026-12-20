@@ -2985,6 +2985,7 @@ fn push_trigger_stack_entry(
             *resolved_effect = Some(f);
         }
     }
+    let mut recheck = pt.intervening_if;
     if let Some(obj) = state.object_or_lki(pt.source) {
         if let Some(def) = registry.get(obj.card_id) {
             if let Some(resolver) =
@@ -2993,7 +2994,17 @@ fn push_trigger_stack_entry(
             {
                 entry.x_value = Some(resolver(&pt));
             }
+            // The mark is on the printed ability, not on a delayed or granted
+            // one that happens to share its id.
+            if pt.effect_override.is_none()
+                && def.trigger_time_conditions.contains(&pt.trigger_id)
+            {
+                recheck = None;
+            }
         }
+    }
+    if let crate::stack::StackEntryKind::TriggeredAbility { intervening_if, .. } = &mut entry.kind {
+        *intervening_if = recheck;
     }
     state.push_stack_entry(entry);
     state.record_trigger_fired(pt.source, pt.trigger_id);
@@ -3287,6 +3298,7 @@ fn collect_pending_triggers(
                                             trigger_event: event.clone(),
                                             targets: crate::targets::TargetSelection::new(),
                                             effect_override: None,
+                                            intervening_if: None,
                                             affected: None,
                                         });
                                     }
@@ -3331,6 +3343,7 @@ fn collect_pending_triggers(
                                         trigger_event: zc.clone(),
                                         targets: crate::targets::TargetSelection::new(),
                                         effect_override: None,
+                                        intervening_if: None,
                                         affected: None,
                                     });
                                 };
@@ -3373,6 +3386,7 @@ fn collect_pending_triggers(
                                     trigger_event: event.clone(),
                                     targets: crate::targets::TargetSelection::new(),
                                     effect_override: None,
+                                    intervening_if: None,
                                     affected: None,
                                 });
                             };
@@ -3458,6 +3472,7 @@ fn collect_pending_triggers(
                                     trigger_event: event.clone(),
                                     targets: crate::targets::TargetSelection::new(),
                                     effect_override: None,
+                                    intervening_if: None,
                                     affected: None,
                                 });
                             }
@@ -3478,6 +3493,7 @@ fn collect_pending_triggers(
                                     trigger_event: event.clone(),
                                     targets: crate::targets::TargetSelection::new(),
                                     effect_override: None,
+                                    intervening_if: None,
                                     affected: None,
                                 });
                             };
@@ -3542,6 +3558,7 @@ fn collect_pending_triggers(
                                             controller: c, trigger_event: event.clone(),
                                             targets: crate::targets::TargetSelection::new(),
                                             effect_override: None,
+                                            intervening_if: None,
                                             affected: None,
                                         });
                                     }
@@ -3564,6 +3581,7 @@ fn collect_pending_triggers(
                                         controller: c, trigger_event: event.clone(),
                                         targets: crate::targets::TargetSelection::new(),
                                         effect_override: None,
+                                        intervening_if: None,
                                         affected: None,
                                     });
                                 };
@@ -3605,6 +3623,7 @@ fn collect_pending_triggers(
                                 controller: ap, trigger_event: event.clone(),
                                 targets: crate::targets::TargetSelection::new(),
                                 effect_override: None,
+                                intervening_if: None,
                                 affected: None,
                             });
                         }
@@ -4112,7 +4131,11 @@ fn resolve_top_of_stack(state: &mut GameState, registry: &CardRegistry) {
         }
         ResolutionOutcome::Resolve { target_legality } => {
             let masked = mask_illegal_targets(&entry, &target_legality);
-            let effects = resolution_effects(state, &masked, registry);
+            let effects = if intervening_if_holds(state, &entry, registry) {
+                resolution_effects(state, &masked, registry)
+            } else {
+                Vec::new()
+            };
             let effects = follow_moved_source(state, &entry, effects);
             let is_spell = entry.is_spell();
             execute_effects_or_park(state, entry, effects, is_spell);
@@ -4560,6 +4583,21 @@ fn resolution_target_requirements(
     }
 }
 
+/// CR 603.4: a triggered ability with an intervening "if" clause checks it
+/// again as it resolves, and does nothing if it is no longer true (A1.5ea).
+/// True for every other stack entry.
+fn intervening_if_holds(
+    state: &GameState,
+    entry: &crate::stack::StackEntry,
+    registry: &CardRegistry,
+) -> bool {
+    match entry.kind {
+        crate::stack::StackEntryKind::TriggeredAbility { intervening_if: Some(holds), .. } =>
+            holds(state, entry.source, entry.controller, registry),
+        _ => true,
+    }
+}
+
 /// Run the effect callback for a stack entry, returning the list
 /// of [`Effect`]s it produced. Unregistered cards produce an empty
 /// list (permanent spells rely on `finalize_resolved_spell` to put
@@ -4644,6 +4682,7 @@ fn resolution_effects(
                     trigger_event: trigger_event.clone(),
                     targets: entry.targets.clone(),
                     effect_override: None,
+                    intervening_if: None,
                     affected: entry.affected,
                 };
                 return (f)(state, &pt, registry);
@@ -4688,6 +4727,7 @@ fn resolution_effects(
                 trigger_event: trigger_event.clone(),
                 targets: entry.targets.clone(),
                 effect_override: None,
+                intervening_if: None,
                 affected: entry.affected,
             };
             // Granted abilities (id in the granted range) dispatch from
@@ -7590,6 +7630,7 @@ mod tests {
             trigger_event: GameEvent::TurnBegins { player: 0, turn_number: 1 },
             targets: Default::default(),
             effect_override: None,
+            intervening_if: None,
             affected: None,
         });
 

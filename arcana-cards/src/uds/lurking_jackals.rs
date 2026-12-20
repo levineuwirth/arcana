@@ -36,7 +36,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(
+        CardDefinition::new(name, chars).with_trigger_time_condition(1).with_triggered_ability(
             TriggeredAbilityDef {
                 id: 1,
                 // GAP: state trigger "when an opponent has 10 or less

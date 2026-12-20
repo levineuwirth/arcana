@@ -8290,6 +8290,7 @@ mod tests {
             trigger_event: GameEvent::StepBegins { step: crate::turn::Step::End },
             targets: crate::targets::TargetSelection::new(),
             effect_override: None,
+            intervening_if: None,
             affected: None,
         };
         let eff = (t.effect)(&s, &pt, &crate::registry::CardRegistry::new());
@@ -8339,6 +8340,7 @@ mod tests {
             trigger_event: GameEvent::StepBegins { step: crate::turn::Step::End },
             targets: crate::targets::TargetSelection::new(),
             effect_override: None,
+            intervening_if: None,
             affected: None,
         };
         let eff = (t.effect)(&s, &pt, &reg);

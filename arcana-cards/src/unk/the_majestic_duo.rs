@@ -71,16 +71,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn if_no_other_majestic_duo(
     s: &GameState,
-    _src: ObjectId,
+    src: ObjectId,
     you: PlayerId,
     reg: &CardRegistry,
 ) -> bool {
     let nm = reg.interner().lookup("The Majestic Duo");
     let filter = ObjectFilter { name: nm, ..ObjectFilter::default() }
         .controlled_by(ControllerConstraint::You);
-    // True (allow trigger) only if you control AT MOST one — i.e. no
-    // OTHER one beyond this entering copy.
-    conditions::you_control_at_most(s, you, &filter, 1)
+    conditions::you_control_no_other(s, src, you, &filter)
 }
 
 fn copy_self(

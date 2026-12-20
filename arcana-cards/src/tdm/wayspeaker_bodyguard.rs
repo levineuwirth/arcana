@@ -6,17 +6,17 @@
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
 use arcana_core::triggers::{
+    your_nth_spell,
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -28,7 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(monk);
 
     // Flurry is not in the usable keyword surface; expressed as a triggered
-    // ability gated by an intervening-if (second spell each turn).
+    // ability (second spell each turn).
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{3}{W}").expect("valid cost")),
@@ -63,11 +63,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::SpellCast {
-                    filter: None,
-                    caster: ControllerConstraint::You,
-                },
-                intervening_if: Some(if_second_spell),
+                trigger_condition: TriggerCondition::Custom(your_nth_spell::<2>),
+                intervening_if: None,
                 effect: tap_opponent_creature,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -80,10 +77,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 }],
             }),
     )
-}
-
-fn if_second_spell(state: &GameState, _src: ObjectId, you: PlayerId, _reg: &CardRegistry) -> bool {
-    script::spells_cast_this_turn(state, &ObjectFilter::default(), you) == 2
 }
 
 fn etb_return(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

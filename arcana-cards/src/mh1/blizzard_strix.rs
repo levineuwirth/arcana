@@ -60,16 +60,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn if_control_another_snow(
     s: &GameState,
-    _src: ObjectId,
+    src: ObjectId,
     you: PlayerId,
     _reg: &CardRegistry,
 ) -> bool {
-    // "another snow permanent" — Blizzard Strix is itself a snow permanent on
-    // the battlefield when the ETB trigger checks, so requiring two or more
-    // snow permanents you control captures "control ANOTHER snow permanent".
     let snow = ObjectFilter::permanent()
         .with_supertypes(SupertypeSet::new().with(SupertypeSet::SNOW));
-    conditions::you_control_at_least(s, you, &snow, 2)
+    conditions::you_control_others_at_least(s, src, you, &snow, 1)
 }
 
 fn exile_and_return(

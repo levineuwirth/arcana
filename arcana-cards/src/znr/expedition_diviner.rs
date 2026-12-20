@@ -3,10 +3,8 @@
 //! * Flying (keyword).
 //! * "As long as you control another Wizard, this creature has 'When this
 //!   creature dies, draw a card.'" — a conditional grant of a dies-trigger.
-//!   Modeled as a SelfDies → draw-a-card triggered ability gated by an
-//!   intervening-if requiring at least two Wizards you control (this creature
-//!   plus another), which mirrors "you control another Wizard" while this
-//!   creature is still on the battlefield as the dies trigger evaluates.
+//!   Modeled as a SelfDies → draw-a-card triggered ability whose condition,
+//!   another Wizard, is checked as it dies.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -40,6 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
     reg.register(
         CardDefinition::new(name, chars)
+            .with_trigger_time_condition(1)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfDies,
@@ -54,13 +53,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn if_control_another_wizard(
     s: &GameState,
-    _src: ObjectId,
+    src: ObjectId,
     you: PlayerId,
     reg: &CardRegistry,
 ) -> bool {
-    // "another Wizard" — at least 2 Wizards you control (this one + another).
     let filter = script::subtype_filter(reg, "Wizard");
-    script::count_matching(s, &filter, you) >= 2
+    arcana_core::conditions::you_control_others_at_least(s, src, you, &filter, 1)
 }
 
 fn dies_draw(

@@ -63,9 +63,7 @@ fn if_no_time_counters(
     _you: arcana_core::types::PlayerId,
     _reg: &CardRegistry,
 ) -> bool {
-    s.objects
-        .get(src)
-        .map_or(true, |o| o.count_counters(CounterKind::Time) == 0)
+    !arcana_core::conditions::source_has_counter(s, src, CounterKind::Time)
 }
 
 fn dies_make_token(

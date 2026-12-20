@@ -7,27 +7,27 @@
 //!
 //! Decomposition:
 //! * No keyword line.
-//! * Trigger 1 — `TriggerCondition::CardDrawn { player: You }` gated by an
-//!   intervening-if on "this is your second draw this turn"
-//!   (`script::cards_drawn_this_turn == 2`); creates a Drake token.
-//! * Trigger 2 — same `CardDrawn` trigger gated on the fifth draw
-//!   (`== 5`); pumps Alandra and each Drake you control by +X/+X where X is
+//! * Trigger 1 — the second draw of the turn (`your_nth_draw`); creates a
+//!   Drake token.
+//! * Trigger 2 — the fifth; pumps Alandra and each Drake you control by
+//!   +X/+X where X is
 //!   your hand size. `Effect::ForEach` does NOT substitute per-id, so the
 //!   pump is built as an `Effect::Sequence` over the matching object ids.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
+    your_nth_draw,
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{
-    CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+    CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
 use arcana_core::effects::{KeywordAbility, TokenDefinition};
 use arcana_core::zones::Zone;
@@ -58,10 +58,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CardDrawn {
-                    player: ControllerConstraint::You,
-                },
-                intervening_if: Some(if_second_draw),
+                trigger_condition: TriggerCondition::Custom(your_nth_draw::<2>),
+                intervening_if: None,
                 effect: create_drake,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -69,26 +67,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 2,
-                trigger_condition: TriggerCondition::CardDrawn {
-                    player: ControllerConstraint::You,
-                },
-                intervening_if: Some(if_fifth_draw),
+                trigger_condition: TriggerCondition::Custom(your_nth_draw::<5>),
+                intervening_if: None,
                 effect: pump_alandra_and_drakes,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-/// "your second card each turn"
-fn if_second_draw(s: &GameState, _src: ObjectId, you: PlayerId, _reg: &CardRegistry) -> bool {
-    script::cards_drawn_this_turn(s, you) == 2
-}
-
-/// "your fifth card each turn"
-fn if_fifth_draw(s: &GameState, _src: ObjectId, you: PlayerId, _reg: &CardRegistry) -> bool {
-    script::cards_drawn_this_turn(s, you) == 5
 }
 
 /// "create a 2/2 blue Drake creature token with flying."

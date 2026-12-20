@@ -73,7 +73,7 @@ fn if_source_tapped(
     _you: PlayerId,
     _reg: &CardRegistry,
 ) -> bool {
-    state.objects.get(source).map_or(false, |o| o.is_tapped())
+    arcana_core::conditions::source_is_tapped(state, source)
 }
 
 fn survival_animate_land(

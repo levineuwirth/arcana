@@ -11,24 +11,22 @@
 //! is supported), so the keyword is omitted. The Scryfall "Mill" tag is
 //! reminder for the trigger's mill, not a standalone keyword.
 //!
-//! The "second spell each turn" trigger is wired as a SpellCast(you) trigger
-//! gated by an intervening-if that the count of spells you've cast this turn
-//! equals two. Its first sentence — each opponent mills two — is expressed.
+//! The trigger's first sentence — each opponent mills two — is expressed.
 //! The reflexive "when cards are milled this way, exile target ... copy ...
 //! cast the copy" rider is a linked secondary trigger with a graveyard-target
 //! exile and free-cast-of-copy; that chain is GAP'd.
 
 use arcana_core::effects::Effect;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::mana::ManaCost;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
+    your_nth_spell,
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -56,23 +54,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::SpellCast {
-                filter: None,
-                caster: ControllerConstraint::You,
-            },
-            intervening_if: Some(if_second_spell),
+            trigger_condition: TriggerCondition::Custom(your_nth_spell::<2>),
+            intervening_if: None,
             effect: each_opponent_mills_two,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         }),
     )
-}
-
-fn if_second_spell(s: &GameState, _src: ObjectId, you: PlayerId, _reg: &CardRegistry) -> bool {
-    // "your second spell each turn" — fires exactly when the spell just cast
-    // is the second you've cast this turn.
-    script::spells_cast_this_turn(s, &ObjectFilter::new(), you) == 2
 }
 
 fn each_opponent_mills_two(

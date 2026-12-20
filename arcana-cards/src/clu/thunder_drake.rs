@@ -1,22 +1,18 @@
 //! Thunder Drake — `{3}{U}` 2/3 blue Elemental Drake with Flying.
 //! "Whenever you cast your second spell each turn, put a +1/+1 counter
-//! on this creature." — modeled as a SpellCast(You) trigger gated by an
-//! intervening-if that the second spell this turn is being cast (the
-//! triggering cast is already in the event log when intervening_if runs,
-//! so the count equals exactly 2 on the second spell).
+//! on this creature."
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
+    your_nth_spell,
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{
-    CardId, ColorSet, CounterKind, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
 use arcana_core::zones::Zone;
 
@@ -42,21 +38,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::SpellCast {
-                filter: None,
-                caster: ControllerConstraint::You,
-            },
-            intervening_if: Some(iif_second_spell),
+            trigger_condition: TriggerCondition::Custom(your_nth_spell::<2>),
+            intervening_if: None,
             effect: add_counter,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         }),
     )
-}
-
-fn iif_second_spell(s: &GameState, _src: ObjectId, you: PlayerId, _reg: &CardRegistry) -> bool {
-    script::spells_cast_this_turn(s, &ObjectFilter::new(), you) == 2
 }
 
 fn add_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

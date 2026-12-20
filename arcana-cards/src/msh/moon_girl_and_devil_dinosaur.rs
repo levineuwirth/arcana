@@ -3,23 +3,21 @@
 //!
 //! * Whenever you draw your second card each turn, until end of turn, this
 //!   creature's base power and toughness become 6/6 and it gains trample.
-//!   (Modeled as a `CardDrawn` trigger gated by an intervening-if that the
-//!   draw is the second of the turn.)
 //! * Whenever an artifact you control enters, draw a card. This ability
 //!   triggers only once each turn (`OncePerTurn`).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
+    your_nth_draw,
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -48,10 +46,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CardDrawn {
-                    player: ControllerConstraint::You,
-                },
-                intervening_if: Some(if_second_draw),
+                trigger_condition: TriggerCondition::Custom(your_nth_draw::<2>),
+                intervening_if: None,
                 effect: become_six_six_trample,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -73,16 +69,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-/// Intervening-if: the draw that just fired is the SECOND card drawn this turn.
-fn if_second_draw(
-    s: &GameState,
-    _src: ObjectId,
-    you: PlayerId,
-    _reg: &CardRegistry,
-) -> bool {
-    script::cards_drawn_this_turn(s, you) == 2
 }
 
 fn become_six_six_trample(

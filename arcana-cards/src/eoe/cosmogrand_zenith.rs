@@ -5,10 +5,6 @@
 //!   • Create two 1/1 white Human Soldier creature tokens.
 //!   • Put a +1/+1 counter on each creature you control.
 //!
-//! "Second spell each turn" is modeled with `SpellCast { caster: You }`
-//! gated by a CR 603.4 intervening-if that fires only when this is the
-//! second spell cast this turn (`spells_cast_this_turn == 2`).
-//!
 //! GAP: the modal "choose one" machinery (dispatch_modal_effect /
 //! with_mode_effects) is only available for SPELL abilities, not for a
 //! triggered ability. This trigger is modeled as the first mode (create
@@ -17,15 +13,14 @@
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
+    your_nth_spell,
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -50,29 +45,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::SpellCast {
-                filter: None,
-                caster: ControllerConstraint::You,
-            },
-            intervening_if: Some(if_second_spell),
+            trigger_condition: TriggerCondition::Custom(your_nth_spell::<2>),
+            intervening_if: None,
             effect: make_two_soldiers,
             trigger_zones: vec![Zone::Battlefield],
             frequency: TriggerFrequency::EachTime,
             target_requirements: Vec::new(),
         }),
     )
-}
-
-/// "your second spell each turn" — fires only when exactly two spells
-/// have been cast this turn (this cast being the second).
-fn if_second_spell(
-    s: &GameState,
-    _src: ObjectId,
-    you: PlayerId,
-    _reg: &CardRegistry,
-) -> bool {
-    let all = arcana_core::targets::ObjectFilter::new();
-    script::spells_cast_this_turn(s, &all, you) == 2
 }
 
 /// Mode 1: create two 1/1 white Human Soldier creature tokens.

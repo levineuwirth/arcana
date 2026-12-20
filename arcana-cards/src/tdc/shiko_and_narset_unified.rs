@@ -7,24 +7,22 @@
 //!   copy. If you don't copy a spell this way, draw a card.
 //!
 //! Flurry is an ability word (not a usable KeywordAbility). The trigger is
-//! emitted, gated to the second spell each turn via an intervening-if on the
-//! turn's spell count. Its payload is GAP'd: there is no PendingTrigger accessor
+//! emitted, but its payload is GAP'd: there is no PendingTrigger accessor
 //! for the triggering spell's stack object, so "copy THAT spell" cannot target,
 //! and emitting only the "otherwise draw a card" fallback would be a materially
 //! wrong card (it would always draw).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
-use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
+    your_nth_spell,
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{
-    CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+    CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
 use arcana_core::zones::Zone;
 
@@ -55,28 +53,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SpellCast {
-                    filter: None,
-                    caster: ControllerConstraint::You,
-                },
-                intervening_if: Some(if_second_spell),
+                trigger_condition: TriggerCondition::Custom(your_nth_spell::<2>),
+                intervening_if: None,
                 effect: flurry,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: Vec::new(),
             }),
     )
-}
-
-fn if_second_spell(
-    s: &GameState,
-    _src: ObjectId,
-    you: PlayerId,
-    _reg: &CardRegistry,
-) -> bool {
-    // "your second spell each turn" — the just-cast spell is already counted
-    // when the trigger goes on the stack, so the second spell is count == 2.
-    script::spells_cast_this_turn(s, &ObjectFilter::new(), you) == 2
 }
 
 fn flurry(

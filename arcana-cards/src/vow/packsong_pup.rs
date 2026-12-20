@@ -64,7 +64,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn if_control_another_wolf_or_werewolf(
     s: &GameState,
-    _src: ObjectId,
+    src: ObjectId,
     you: PlayerId,
     reg: &CardRegistry,
 ) -> bool {
@@ -78,8 +78,7 @@ fn if_control_another_wolf_or_werewolf(
     let filter = ObjectFilter::creature()
         .controlled_by(ControllerConstraint::You)
         .with_subtypes_any(syms);
-    // "another" — Packsong Pup itself is a Wolf, so require at least two.
-    conditions::you_control_at_least(s, you, &filter, 2)
+    conditions::you_control_others_at_least(s, src, you, &filter, 1)
 }
 
 fn grow_self(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

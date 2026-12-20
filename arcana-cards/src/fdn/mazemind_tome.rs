@@ -68,6 +68,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 face_gate: None,
                 effect: draw_one,
             })
+            .with_trigger_time_condition(1)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::CounterAdded {

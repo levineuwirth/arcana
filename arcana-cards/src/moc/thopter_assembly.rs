@@ -6,9 +6,7 @@
 //!   this creature, return this creature to its owner's hand and create
 //!   five 1/1 colorless Thopter artifact creature tokens with flying.
 //!
-//! Flying is a base keyword. The upkeep trigger is gated by an
-//! intervening-if (CR 603.4): "you control no Thopters other than this" =
-//! you control at most one Thopter (counting itself). Effect bounces this
+//! Flying is a base keyword. The upkeep effect bounces this
 //! creature and mints five flying Thopter tokens.
 
 use arcana_core::conditions;
@@ -61,16 +59,15 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-/// "You control no Thopters other than this creature": at most one Thopter
-/// total under your control (it counts itself).
+/// "You control no Thopters other than this creature".
 fn if_no_other_thopters(
     s: &GameState,
-    _src: ObjectId,
+    src: ObjectId,
     you: PlayerId,
     reg: &CardRegistry,
 ) -> bool {
     let filter = script::subtype_filter(reg, "Thopter");
-    conditions::you_control_at_most(s, you, &filter, 1)
+    conditions::you_control_no_other(s, src, you, &filter)
 }
 
 fn bounce_and_make_thopters(

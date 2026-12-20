@@ -360,6 +360,7 @@ impl StackEntry {
                 trigger_event,
                 text,
                 resolved_effect: None,
+                intervening_if: None,
             },
             targets,
             modes,
@@ -464,6 +465,11 @@ pub enum StackEntryKind {
         /// TODO(serialize) plan as the rest of the fn-pointer sites).
         #[serde(skip)]
         resolved_effect: Option<crate::triggers::EffectFn>,
+        /// The intervening-if clause to check again on resolution (CR
+        /// 603.4), from [`crate::triggers::PendingTrigger::intervening_if`].
+        /// Serde-skipped like the effect.
+        #[serde(skip)]
+        intervening_if: Option<crate::triggers::InterveningIfFn>,
     },
 }
 

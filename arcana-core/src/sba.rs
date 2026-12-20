@@ -1703,6 +1703,7 @@ mod tests {
             },
             targets: crate::targets::TargetSelection::default(),
             effect_override: None,
+            intervening_if: None,
             affected: None,
         });
         assert!(!pending_saga_sacrifice(&s));

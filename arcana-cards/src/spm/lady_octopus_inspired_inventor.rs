@@ -12,11 +12,10 @@ use arcana_core::registry::{
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, PlayerId, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -45,11 +44,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::CardDrawn {
-                    player: ControllerConstraint::You,
-                },
-                // "first or second card each turn" — allow only while <= 2 cards drawn this turn.
-                intervening_if: Some(if_first_or_second_draw),
+                trigger_condition: TriggerCondition::Custom(first_or_second_draw),
+                intervening_if: None,
                 effect: add_ingenuity,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -75,15 +71,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     )
 }
 
-fn if_first_or_second_draw(
-    s: &GameState,
-    _src: ObjectId,
-    you: PlayerId,
-    _reg: &CardRegistry,
-) -> bool {
-    // The drawing event has already been logged when the trigger goes on the stack, so the
-    // count is 1 for the first draw and 2 for the second.
-    script::cards_drawn_this_turn(s, you) <= 2
+/// "Whenever you draw your first or second card each turn".
+fn first_or_second_draw(event: &arcana_core::events::GameEvent, s: &GameState, source: ObjectId) -> bool {
+    script::draw_ordinal(s, event).is_some_and(|(player, n)|
+        n <= 2 && s.object_or_lki(source).is_some_and(|o| o.controller == player))
 }
 
 fn add_ingenuity(_state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> Vec<Effect> {

@@ -106,6 +106,7 @@ mod tests {
             },
             targets: Default::default(),
             effect_override: None,
+            intervening_if: None,
             affected: None,
         }
     }

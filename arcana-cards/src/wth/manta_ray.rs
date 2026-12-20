@@ -39,6 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             // no conditional attack-restriction Effect for an opponent-controls predicate.
             // GAP: static "can't be blocked except by blue creatures" —
             // CantBeBlocked has no by-color exception parameter.
+            .with_trigger_time_condition(1)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 // "When you control no Islands, sacrifice this creature." Modeled as a
