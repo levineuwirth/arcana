@@ -120,3 +120,5 @@ pub mod cranial_plating;
 pub mod galvanic_blast;
 pub mod ancient_stirrings;
 pub mod metallic_rebuke;
+pub mod bone_picker;
+pub mod ethersworn_canonist;

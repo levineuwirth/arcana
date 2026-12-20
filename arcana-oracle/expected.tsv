@@ -2,7 +2,7 @@
 # file, id, outcome, class (engine, card, adapter, oracle, untriaged), reason.
 # Regenerate with PREME_ORACLE_UPDATE=1, then read the diff.
 scenarios	15800
-selected	10196
+selected	10198
 scenarios/cards/abattoir-ghoul.yaml	gains-life-equal-to-increased-last-known-toughness	fail	untriaged	step 5 expect: alice has 20 life, not 23
 scenarios/cards/abattoir-ghoul.yaml	gains-life-equal-to-reduced-last-known-toughness	fail	untriaged	step 9 expect: alice has 20 life, not 22
 scenarios/cards/abnormal-endurance.yaml	returns-once-as-new-creature-and-second-death-does-not-return	fail	untriaged	step 7 expect: 0 on the stack, not 1
@@ -2363,7 +2363,7 @@ scenarios/cards/mazemind-tome.yaml	cannot-activate-while-tapped	unsupported	adap
 scenarios/cards/mazemind-tome.yaml	first-ability-scries-and-adds-page-counter-as-cost	unsupported	adapter	step 2 activate: which ability
 scenarios/cards/mazemind-tome.yaml	fourth-page-counter-exiles-tome-gains-life-and-draw-still-resolves	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/mazemind-tome.yaml	leaves-battlefield-before-trigger-resolves-no-exile-no-life	unsupported	adapter	cast.mode
-scenarios/cards/mazemind-tome.yaml	more-than-four-page-counters-triggers-exile	fail	untriaged	step 3 expect: tome counters is {Named(2303): 3}, not page: 6; 0 on the stack, not 1
+scenarios/cards/mazemind-tome.yaml	more-than-four-page-counters-triggers-exile	fail	untriaged	step 3 expect: tome counters is {Named(2305): 3}, not page: 6; 0 on the stack, not 1
 scenarios/cards/mazemind-tome.yaml	second-ability-draws-and-needs-two-mana	unsupported	adapter	step 0 illegal: which ability
 scenarios/cards/mazemind-tome.yaml	state-trigger-does-not-retrigger-while-on-stack	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/mazemind-tome.yaml	three-page-counters-does-not-trigger-exile	unsupported	adapter	step 0 activate: which ability
@@ -4073,8 +4073,8 @@ scenarios/cards/volley-veteran.yaml	counts-goblins-you-control-including-itself	
 scenarios/cards/vona-butcher-of-magan.yaml	activate-in-upkeep-and-refused-on-opponents-turn	fail	untriaged	step 5 activate: refused a legal move: Activate(Play { card: "vona", targets: Some(["cub"]), pay: None, x: None })
 scenarios/cards/vona-butcher-of-magan.yaml	attack-then-activate-before-blockers-stays-in-combat	fail	untriaged	step 2 activate: refused a legal move: Activate(Play { card: "vona", targets: Some(["cub"]), pay: None, x: None })
 scenarios/cards/voracious-greatshark.yaml	uncounterable-creature-spell-still-resolves	fail	untriaged	step 4 expect: koma zone is graveyard, not battlefield
-scenarios/cards/vorel-of-the-hull-clade.yaml	doubles-each-kind-of-counter-on-creature	fail	untriaged	step 3 expect: cub power is Some(5), not 8; cub toughness is Some(5), not 8; cub counters is {Named(2193): 1, PlusOnePlusOne: 3}, not +1/+1: 6, divinity: 2
-scenarios/cards/vorel-of-the-hull-clade.yaml	doubling-puts-counters-so-doubling-season-and-triggers-apply	fail	untriaged	step 3 expect: exemplar counters is {Named(2193): 1, PlusOnePlusOne: 3}, not +1/+1: 9, divinity: 3; exemplar power is Some(6), not 12; exemplar toughness is Som
+scenarios/cards/vorel-of-the-hull-clade.yaml	doubles-each-kind-of-counter-on-creature	fail	untriaged	step 3 expect: cub power is Some(5), not 8; cub toughness is Some(5), not 8; cub counters is {Named(2195): 1, PlusOnePlusOne: 3}, not +1/+1: 6, divinity: 2
+scenarios/cards/vorel-of-the-hull-clade.yaml	doubling-puts-counters-so-doubling-season-and-triggers-apply	fail	untriaged	step 3 expect: exemplar counters is {Named(2195): 1, PlusOnePlusOne: 3}, not +1/+1: 9, divinity: 3; exemplar power is Some(6), not 12; exemplar toughness is Som
 scenarios/cards/vryn-wingmare.yaml	cost-increase-applied-before-cost-reduction-on-colored-mana-cost	partial	adapter	object.mana_value
 scenarios/cards/vryn-wingmare.yaml	taxes-both-players-noncreature-spells-not-creature-or-artifact-creature-spells	fail	untriaged	step 4 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["bob"]), pay: None, x: None })
 scenarios/cards/wake-of-vultures.yaml	sacrifice-itself-as-only-creature-has-no-effect	unsupported	adapter	activate.sacrifice
@@ -5056,7 +5056,7 @@ scenarios/interactions/simultaneous-triggers-and-apnap.yaml	raise-the-past-simul
 scenarios/interactions/target-legality-and-partial-resolution.yaml	drakuseth-multi-target-trigger-ward-counters-all-vs-hexproof-resolves-partially	fail	untriaged	step 0 attack: refused targets ["cub", "terror", "turtle"] for drakuseth
 scenarios/interactions/target-legality-and-partial-resolution.yaml	felling-blow-partial-resolution-when-flash-confiscate-changes-target-controller	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "bob_confiscate", targets: Some(["elemental"]), pay: None, x: None })
 scenarios/interactions/token-and-counter-mechanics.yaml	doubling-season-chandra-copies-mossborn-hydra-with-landfall	unsupported	adapter	step 0 activate: which ability
-scenarios/interactions/token-and-counter-mechanics.yaml	zimone-doubling-season-mazemind-tome-effect-vs-cost-and-state-trigger	fail	untriaged	step 3 expect: tome counters is {Named(2303): 1}, not page: 3
+scenarios/interactions/token-and-counter-mechanics.yaml	zimone-doubling-season-mazemind-tome-effect-vs-cost-and-state-trigger	fail	untriaged	step 3 expect: tome counters is {Named(2305): 1}, not page: 3
 scenarios/interactions/triggered-ability-timing-and-stack-interactions.yaml	wildborn-preserver-reflexive-trigger-resolves-after-abilities-removed	unsupported	adapter	choices.pay_cost of this shape
 scenarios/interactions/zone-changes-and-lki.yaml	aurelia-reanimated-mid-combat-triggers-for-third-combat-phase	fail	untriaged	step 8 expect: 1 on the stack, not 2
 scenarios/interactions/zone-changes-and-lki.yaml	ayli-sacrificing-buffed-fiendish-panda-uses-lki-even-after-anthem-destroyed	unsupported	adapter	activate.sacrifice

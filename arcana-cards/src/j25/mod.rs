@@ -53,3 +53,4 @@ pub mod defiant_strike;
 pub mod favored_hoplite;
 pub mod ipnu_rivulet;
 pub mod trail_of_crumbs;
+pub mod delightful_discovery;

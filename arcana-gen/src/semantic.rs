@@ -183,7 +183,8 @@ fn oracle_is_non_effect_only(oracle: &str, clean: &str) -> bool {
     const KEYWORD_WORDS: &[&str] = &[
         "deathtouch", "defender", "double", "first", "flash", "flying",
         "haste", "hexproof", "indestructible", "lifelink", "menace",
-        "reach", "shroud", "strike", "trample", "vigilance", "and", "or",
+        "prowess", "reach", "shroud", "strike", "trample", "vigilance",
+        "and", "or",
     ];
     let stripped = crate::classifier::strip_reminder_text(oracle);
     let lines: Vec<String> = stripped
@@ -729,6 +730,17 @@ mod tests {
                 cost_src,
             )
             .is_some()
+        );
+        // Cost-reduction + keywords (including Prowess with reminder text) passes.
+        assert!(
+            stub_reason_with_oracle(
+                Some("MultiAbilityCreature"),
+                "This spell costs {2} less to cast if you've cast a noncreature spell this turn.\n\
+                 Flying, vigilance\n\
+                 Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+                cost_src,
+            )
+            .is_none()
         );
         // Empty oracle fails closed.
         assert!(stub_reason(Some("MultiAbilityCreature"), cost_src).is_some());
