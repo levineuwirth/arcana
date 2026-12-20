@@ -95,10 +95,10 @@ fn incubate_x(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -
 fn if_phyrexian_died(
     state: &GameState,
     _src: ObjectId,
-    _you: PlayerId,
+    you: PlayerId,
     reg: &CardRegistry,
 ) -> bool {
-    script::creatures_of_subtype_died_this_turn(state, reg, "Phyrexian") > 0
+    script::creatures_of_subtype_died_this_turn_controlled_by(state, reg, "Phyrexian", you) > 0
 }
 
 fn proliferate(_state: &GameState, _trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {

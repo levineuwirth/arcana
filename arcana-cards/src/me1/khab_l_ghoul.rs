@@ -51,12 +51,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn end_step_counter_for_deaths(
     state: &GameState,
     trig: &PendingTrigger,
-    reg: &CardRegistry,
+    _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Count all creatures that died this turn using subtype-agnostic filter
-    let count = script::creatures_of_subtype_died_this_turn(state, reg, "");
-    // GAP: creatures_of_subtype_died_this_turn with "" may not count all creatures;
-    // this is an approximation.
+    let count = script::creatures_died_this_turn(state);
     if count == 0 { return Vec::new(); }
     vec![Effect::AddCounters { target: trig.source, kind: CounterKind::PlusOnePlusOne, count }]
 }

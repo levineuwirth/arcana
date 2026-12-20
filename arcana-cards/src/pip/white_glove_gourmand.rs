@@ -3,8 +3,7 @@
 //! "When this creature enters, create two 1/1 white Human Soldier creature
 //!   tokens."
 //! "At the beginning of your end step, if another Human died under your
-//!   control this turn, create a Food token." (the "under your control"
-//!   restriction is approximated by a board-wide Human-died-this-turn count).
+//!   control this turn, create a Food token."
 
 use arcana_core::effects::{CommodityToken, Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -69,12 +68,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 fn if_human_died(
     s: &GameState,
     _src: ObjectId,
-    _you: PlayerId,
+    you: PlayerId,
     reg: &CardRegistry,
 ) -> bool {
-    // GAP: the "under your control" restriction is not expressible; this
-    // counts any Human that died this turn.
-    script::creatures_of_subtype_died_this_turn(s, reg, "Human") >= 1
+    script::creatures_of_subtype_died_this_turn_controlled_by(s, reg, "Human", you) >= 1
 }
 
 fn etb_make_soldiers(
