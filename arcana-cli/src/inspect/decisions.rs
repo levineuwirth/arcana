@@ -12,7 +12,7 @@ use arcana_ai::search::pimc_candidate_subset;
 use arcana_core::actions::Action;
 use arcana_core::objects::ObjectId;
 use arcana_core::registry::CardRegistry;
-use arcana_core::render::{render_action, render_object_brief};
+use arcana_core::render::{describe_action, object_label};
 use arcana_core::state::GameState;
 use arcana_core::turn::Phase;
 use arcana_core::types::PlayerId;
@@ -86,34 +86,15 @@ pub fn taps_attackers(state: &GameState, player: PlayerId, legal: &[Action], reg
     })
 }
 
-/// An object's name and P/T. The engine mints Clues, Treasures and the like
-/// without a name, so those are called by their kind.
+/// An object's name and P/T.
 pub fn brief(state: &GameState, reg: &CardRegistry, id: ObjectId) -> String {
-    match state.objects.get(id).and_then(|o| o.commodity) {
-        Some(kind) => format!("{kind:?} token"),
-        None => render_object_brief(state, reg, id),
-    }
+    object_label(state, reg, id)
 }
 
 /// A candidate in words: a play is called by what it casts or activates.
 pub fn describe(plan: &[Action], state: &GameState, reg: &CardRegistry) -> String {
     let Some(last) = plan.last() else { return String::new() };
-    let mut s = match last {
-        // The engine's own labels fall back to debug text for these.
-        Action::AssignCombatDamage { distributions } => distributions.iter().map(|d| {
-            let to: Vec<String> = d.distribution.iter().filter(|(_, n)| *n > 0).map(|(t, n)| format!("{n} to {}", brief(state, reg, *t))).collect();
-            format!("{} deals {}", brief(state, reg, d.attacker), if to.is_empty() { "all to the player".into() } else { to.join(", ") })
-        }).collect::<Vec<_>>().join("; "),
-        _ => render_action(last, state, reg),
-    };
-    if let Action::ActivateAbility { source, .. } = last {
-        // A nameless token's ability reads better under the token's kind.
-        if let Some(rest) = s.strip_prefix("<hidden>") { s = brief(state, reg, *source) + rest; }
-    }
-    if let Action::CastSpell { modes, .. } = last {
-        let picked: Vec<String> = modes.iter().flat_map(|m| m.mode_indices.iter().map(|i| (i + 1).to_string())).collect();
-        if !picked.is_empty() { s += &format!(" (mode {})", picked.join(", ")); }
-    }
+    let mut s = describe_action(last, state, reg);
     if plan.len() > 1 {
         s += &format!(" [taps {}]", plan.len() - 1);
     }

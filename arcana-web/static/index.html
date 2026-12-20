@@ -2113,6 +2113,15 @@ function renderAll() {
     banner.style.display = "block";
     const won = view.game_over.indexOf("P" + me) >= 0;
     banner.textContent = (view.game_over.startsWith("Win") && won ? "You win — " : "Game over — ") + view.game_over;
+    // A solo game is saved as it ends; say where it went, or that it didn't.
+    if (resp.saved && resp.saved.id) {
+      const look = document.createElement("a");
+      look.href = "/games?game=" + encodeURIComponent(resp.saved.id);
+      look.textContent = "Look back at this game";
+      banner.append(" ", look);
+    } else if (resp.saved && resp.saved.error) {
+      banner.append(" This game wasn't saved: " + resp.saved.error + ".");
+    }
   } else {
     banner.style.display = "none";
   }

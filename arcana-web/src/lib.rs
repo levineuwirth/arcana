@@ -16,10 +16,12 @@
 //! log), which serde-serializes to JSON and is what the browser renders.
 
 use std::fmt;
+use std::sync::Arc;
 
 pub mod assets;
 pub mod deckstore;
 pub mod matchmaking;
+pub mod savedgame;
 #[cfg(test)]
 mod theme_contrast;
 #[cfg(test)]
@@ -45,6 +47,8 @@ use arcana_core::state::GameResult;
 use arcana_core::types::{CardId, ColorSet, PlayerId};
 use arcana_core::view::{build_choice_view, view_state, ViewState};
 use serde::{Deserialize, Serialize};
+
+use savedgame::{GameStore, SavedSeat};
 
 /// The human always sits in seat 0; the bot in seat 1.
 pub const HUMAN: PlayerId = 0;
@@ -296,6 +300,21 @@ pub struct StateResponse {
     /// to Grizzly Bears", "Grizzly Bears dies") — enriches the play log with
     /// effect outcomes, not just actions.
     pub events: Vec<String>,
+    /// Once a solo game is over, what became of it ([`GameCore::keep_in`]).
+    /// Absent before that, in a networked match, and on a server that keeps no
+    /// games.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub saved: Option<SaveNote>,
+}
+
+/// Whether a finished game was saved.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+#[serde(rename_all = "snake_case")]
+pub enum SaveNote {
+    /// Saved under this id.
+    Id(String),
+    /// Not saved, and why.
+    Error(String),
 }
 
 /// The number of cards a London-mulligan bottoming asks for, or `None` if no
@@ -908,6 +927,25 @@ fn illegal_attack_reason(
     }
 }
 
+/// A seat as a saved game names it. A deck with no name of its own gets the one
+/// the Stage would give it ("Boros Aggro").
+fn saved_seat(
+    reg: &CardRegistry, name: &str, identity: Option<&DeckIdentity>, deck: &[CardId],
+    bot: Option<Difficulty>,
+) -> SavedSeat {
+    let derived = derive_deck_identity(reg, deck, None);
+    let named = identity.map(|i| i.name.trim())
+        .filter(|n| !n.is_empty() && *n != DeckIdentity::default().name);
+    SavedSeat {
+        name: name.to_string(),
+        human: bot.is_none(),
+        difficulty: bot.map(|d| format!("{d:?}")),
+        deck: named.map_or(derived.name, str::to_string),
+        colors: color_letters(derived.colors),
+        life: 0,
+    }
+}
+
 /// One in-progress game: a human (P0) vs a snappy Monte-Carlo bot (P1) on
 /// mirrored sample decks. Holds the legal actions from the most recent human
 /// decision so `/action` can resolve an index the browser sent back.
@@ -927,6 +965,18 @@ pub struct GameCore {
     /// advances it. Seeded to the post-setup length so opening draws aren't
     /// replayed; per-seat so two networked clients each get their own stream.
     events_seen: Vec<usize>,
+    /// Who sits where and who went first, for the saved game. `None` in a
+    /// networked match, which is not saved.
+    origin: Option<Origin>,
+    /// Where the game goes when it ends.
+    keep: Option<Arc<GameStore>>,
+    /// What became of it, once it has ended.
+    saved: Option<SaveNote>,
+}
+
+struct Origin {
+    seats: Vec<SavedSeat>,
+    first: PlayerId,
 }
 
 impl GameCore {
@@ -987,12 +1037,13 @@ impl GameCore {
             return Err(format!(
                 "a duel needs exactly two seats; got {}", cfg.seats.len()));
         }
-        let human_deck = match &cfg.seats[0] {
-            SeatSpec::Local { deck, .. } => deck.clone(),
+        let (human_deck, human) = match &cfg.seats[0] {
+            SeatSpec::Local { deck, profile, identity } => (deck.clone(), (profile, identity)),
             _ => return Err("seat 0 must be the local human".to_string()),
         };
-        let (opp_deck, difficulty) = match &cfg.seats[1] {
-            SeatSpec::Bot { deck, difficulty, .. } => (deck.clone(), *difficulty),
+        let (opp_deck, difficulty, bot) = match &cfg.seats[1] {
+            SeatSpec::Bot { deck, difficulty, profile, identity, .. } =>
+                (deck.clone(), *difficulty, (profile, identity)),
             SeatSpec::Network { .. } =>
                 return Err("network opponents aren't supported yet".to_string()),
             SeatSpec::Local { .. } =>
@@ -1013,10 +1064,18 @@ impl GameCore {
         // The rival plays a style suited to its deck (race / stabilize / grind),
         // derived server-side so no config/frontend change is needed.
         let style = derive_playstyle(reg, &opp_deck);
+        let origin = Origin {
+            seats: vec![
+                saved_seat(reg, &human.0.name, Some(human.1), &human_deck, None),
+                saved_seat(reg, &bot.0.name, Some(bot.1), &opp_deck, Some(difficulty)),
+            ],
+            first,
+        };
         let decks = vec![human_deck, opp_deck];
         let seats = vec![Seat::Human, Self::make_bot_styled(seed, difficulty, style, decks.clone())];
         let session = Session::new_first_player(decks, reg, seats, seed, first);
-        Ok(Self { reg, events_seen: Self::fresh_event_cursor(&session), session, legal: Vec::new(), awaiting: None })
+        Ok(Self { reg, events_seen: Self::fresh_event_cursor(&session), session, legal: Vec::new(), awaiting: None,
+                  origin: Some(origin), keep: None, saved: None })
     }
 
     /// Start a fresh game. `seed` controls the shuffle/RNG (the deck list itself
@@ -1036,10 +1095,16 @@ impl GameCore {
     pub fn new_with_decks(
         reg: &'static CardRegistry, seed: u64, human: Vec<CardId>, opponent: Vec<CardId>,
     ) -> Self {
+        let origin = Origin {
+            seats: vec![saved_seat(reg, &PlayerProfile::default().name, None, &human, None),
+                        saved_seat(reg, "The bot", None, &opponent, Some(Difficulty::Normal))],
+            first: 0,
+        };
         let decks = vec![human, opponent];
         let seats = vec![Seat::Human, Self::make_bot(seed, decks.clone())];
         let session = Session::new(decks, reg, seats, seed);
-        Self { reg, events_seen: Self::fresh_event_cursor(&session), session, legal: Vec::new(), awaiting: None }
+        Self { reg, events_seen: Self::fresh_event_cursor(&session), session, legal: Vec::new(), awaiting: None,
+               origin: Some(origin), keep: None, saved: None }
     }
 
     /// Start a networked duel: BOTH seats are human (no bot). Seat 0 plays
@@ -1050,7 +1115,8 @@ impl GameCore {
     ) -> Self {
         let seats = vec![Seat::Human, Seat::Human];
         let session = Session::new(vec![deck0, deck1], reg, seats, seed);
-        Self { reg, events_seen: Self::fresh_event_cursor(&session), session, legal: Vec::new(), awaiting: None }
+        Self { reg, events_seen: Self::fresh_event_cursor(&session), session, legal: Vec::new(), awaiting: None,
+               origin: None, keep: None, saved: None }
     }
 
     /// Resume a two-human game from a persisted action transcript: build a fresh
@@ -1071,6 +1137,35 @@ impl GameCore {
     /// what the networked-match persistence writes to disk after each action.
     pub fn record(&self) -> &arcana_core::record::GameRecord {
         self.session.record()
+    }
+
+    /// Keep this game in `store` once it is over. The save happens before the
+    /// reply that carries the result, which says what became of it
+    /// ([`StateResponse::saved`]). Only a solo game is kept: a saved game shows
+    /// both hands, and a networked one would need a rule for who may open it.
+    pub fn keep_in(&mut self, store: Arc<GameStore>) {
+        self.keep = store.enabled().then_some(store);
+    }
+
+    /// Save the finished game, the first time it is asked to. Nothing that goes
+    /// wrong here reaches the reply: the player still gets the result.
+    fn save_once(&mut self) {
+        let (None, Some(store), Some(origin)) = (&self.saved, &self.keep, &self.origin) else { return };
+        let done = contain("saving the game", || {
+            let (summary, game) = savedgame::capture(
+                self.session.record(), self.reg, origin.first, origin.seats.clone());
+            if let Some(why) = &summary.incomplete {
+                eprintln!("[arcana-web] game {}: {why}", summary.id);
+            }
+            store.save(&summary, &game).map(|()| summary.id)
+        });
+        self.saved = Some(match done {
+            Ok(id) => SaveNote::Id(id),
+            Err(e) => {
+                eprintln!("[arcana-web] {e}");
+                SaveNote::Error(e)
+            }
+        });
     }
 
     /// Read-only access to the registry (for callers that build a replacement
@@ -1160,6 +1255,7 @@ impl GameCore {
                 if vs.game_over.is_none() {
                     vs.game_over = Some(format_result(&result));
                 }
+                self.save_once();
                 vs
             }
         };
@@ -1178,7 +1274,7 @@ impl GameCore {
         let library = library_stats(self.session.state(), self.reg, seat);
         let card_power = card_power_for(self.session.state(), seat);
         let events = self.drain_events(seat);
-        StateResponse { view, recent, eval, library, combat, bottom, card_power, events }
+        StateResponse { view, recent, eval, library, combat, bottom, card_power, events, saved: self.saved.clone() }
     }
 
     /// Notable resolved events since `seat` last saw the state, as log lines from
@@ -2039,7 +2135,8 @@ mod tests {
         let deck = arcana_ai::deckeval::sample_deck(reg, DECK_SEED);
         let seats = vec![Seat::Human, Seat::Human];
         let session = Session::new(vec![deck.clone(), deck], reg, seats, seed);
-        GameCore { reg, events_seen: GameCore::fresh_event_cursor(&session), session, legal: Vec::new(), awaiting: None }
+        GameCore { reg, events_seen: GameCore::fresh_event_cursor(&session), session, legal: Vec::new(), awaiting: None,
+                   origin: None, keep: None, saved: None }
     }
 
     /// With two human seats sharing one game, each seat's snapshot is from ITS

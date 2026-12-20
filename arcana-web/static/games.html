@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Arcana — Games</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("arcana.theme")||"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
+<link rel="stylesheet" href="/theme.css" />
+<link rel="stylesheet" href="/assets/mana.css" />
+<style>
+  /* Games is a working page (D15): a flat list, and a table to step through.
+     It shows what each saved game holds and adds no analysis. */
+  body { min-height: 100dvh; display: flex; flex-direction: column; }
+  main { flex: 1; width: min(1280px, 94vw); margin: 0 auto; padding: 22px 0 48px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0; }
+  .lead { color: var(--text-muted); font-size: 14px; line-height: 1.5; margin: 6px 0 0; max-width: 62ch; }
+  .headline { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  /* ---- the list ---- */
+  .games { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .games li { display: flex; align-items: center; border-bottom: 1px solid var(--border-muted); }
+  .games li:hover { background: var(--bg-offset); }
+  .row { flex: 1; min-width: 0; display: grid; gap: 2px 18px; align-items: baseline; padding: 12px 8px;
+         grid-template-columns: 52px minmax(0, 1.3fr) minmax(0, 1fr) 150px 130px; }
+  a.row, a.row:visited { color: var(--text); text-decoration: none; }
+  .res { font-family: var(--font-serif); font-weight: 600; font-size: 16px; }
+  .res.lost { color: var(--danger); }
+  .who { font-size: 15px; overflow-wrap: anywhere; }
+  .row .sub { color: var(--text-muted); font-size: 13px; overflow-wrap: anywhere; }
+
+  /* ---- one game ---- */
+  .viewer { display: grid; grid-template: "table now" auto "table options" auto "table moves" 1fr / minmax(0, 1fr) 340px;
+            gap: 0 22px; align-items: start; }
+  .left { grid-area: table; }
+  .table { border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--bg-offset); }
+  .strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 10px 14px; }
+  .life { font-family: var(--font-serif); font-size: 24px; line-height: 1; min-width: 1.4em; }
+  .strip .name { font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+  .strip .counts { color: var(--text-muted); font-size: 13px; }
+  .pile { border: 0; background: none; padding: 2px 0; font: inherit; color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; }
+  button.pile:hover:not(:disabled) { color: var(--link-hover); background: none; }
+  .zone { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding: 6px 14px; }
+  .zone:empty { display: none; }
+  .side { min-height: 118px; display: flex; flex-direction: column; justify-content: flex-start; padding: 4px 0; }
+  .side.them { justify-content: flex-end; }
+  .middle { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; padding: 8px 14px; min-height: 38px;
+            border-block: 1px solid var(--border-muted); font-size: 13px; color: var(--text-muted); background: var(--bg); }
+  .middle b { color: var(--text); font-weight: 600; }
+
+  .tile { display: block; width: 112px; padding: 0; text-align: left; overflow: hidden; background: var(--bg); color: var(--text);
+          border: 1px solid var(--border); border-radius: var(--radius-control); }
+  .tile .pic { display: block; height: 52px; background: var(--border-muted); overflow: hidden; }
+  .tile .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tile .cap { display: block; padding: 4px 7px 5px; font-size: 12px; line-height: 1.3; }
+  .tile .nm { display: block; overflow-wrap: anywhere; }
+  .tile .bits { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 12px; color: var(--text-muted); }
+  .tile .bits b { color: var(--text); font-weight: 600; }
+  .tile.tapped { border-style: dashed; }
+  .tile.tapped .pic { opacity: .45; }
+  .tile.attacking { border-color: var(--danger); }
+  .tile.land { width: auto; max-width: 100%; }
+  .tile.land .cap { padding: 4px 9px; }
+  .back { width: 30px; height: 42px; border: 1px solid var(--border); border-radius: 3px; background: var(--bg); }
+
+  .steps { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; margin-top: 12px; }
+  .steps label { display: inline-flex; gap: 7px; align-items: center; font-size: 13px; color: var(--text-muted); cursor: pointer; }
+  .hint { color: var(--text-muted); font-size: 13px; margin: 10px 0 0; }
+
+  .now { grid-area: now; }
+  .now .when { color: var(--text-muted); font-size: 13px; }
+  .now h2 { font-size: 18px; line-height: 1.3; margin: 4px 0 0; overflow-wrap: anywhere; }
+  .options { grid-area: options; }
+  .options p { color: var(--text-muted); font-size: 13px; line-height: 1.5; margin: 8px 0 0; }
+  .ms.ac-sym { font-size: .78em; margin: 0 1px; }
+  .choices { list-style: none; margin: 10px 0 0; padding: 0; max-height: 210px; overflow: auto; font-size: 13px; }
+  .choices li { padding: 5px 0; border-top: 1px solid var(--border-muted); color: var(--text-muted); overflow-wrap: anywhere; }
+  .choices li.made { color: var(--text); font-weight: 600; }
+
+  .moves { grid-area: moves; margin: 16px 0 0; padding: 0; max-height: 460px; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-panel); position: relative; }
+  .moves h3 { position: sticky; top: 0; z-index: 1; margin: 0; padding: 8px 14px 6px; font-size: 14px; background: var(--bg); border-bottom: 1px solid var(--border-muted); }
+  .moves button { display: block; width: 100%; text-align: left; padding: 6px 14px; font-size: 13px; line-height: 1.4;
+                  border: 0; border-radius: 0; background: none; color: var(--text); overflow-wrap: anywhere; }
+  .moves button.theirs { color: var(--text-muted); }
+  .moves button:hover:not(:disabled) { background: var(--bg-offset); }
+  .moves button[aria-current="true"] { background: var(--text); color: var(--bg); }
+
+  #pile .modal-card { width: min(720px, 94vw); }
+  #pile .zone { padding: 0; }
+
+  @media (max-width: 900px) {
+    .viewer { grid-template: "now" auto "table" auto "options" auto "moves" auto / minmax(0, 1fr); }
+    .now { min-height: 72px; margin-bottom: 10px; }
+    .row { grid-template-columns: 52px minmax(0, 1fr); }
+    .row .sub { grid-column: 2; }
+    .steps { position: sticky; bottom: 0; padding: 10px 0; background: var(--bg); }
+    .moves { max-height: 320px; }
+    .tile { width: 96px; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar" data-label="games"><span class="spacer"></span></header>
+  <main id="main"><p class="lead">Loading…</p></main>
+
+  <div class="modal" id="pile" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pile-title">
+      <div class="modal-head"><b id="pile-title"></b><span class="spacer"></span>
+        <button class="ghost sm" id="pile-close">Close</button></div>
+      <div class="modal-body"><div class="zone" id="pile-cards"></div></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+  <script>
+  const A = window.Arcana;
+  const main = document.getElementById("main");
+  const STORE = "/games/store";
+
+  /** An element with a class, text and children. All text goes in as text: the
+      names in a saved game are whatever their players typed. */
+  function h(tag, cls, text, ...kids) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    e.append(...kids);
+    return e;
+  }
+  const plural = (n, one, many) => n + " " + (n === 1 ? one : many || one + "s");
+
+  async function ask(method, url) {
+    const r = await fetch(url, { method });
+    let body = null;
+    try { body = await r.json(); } catch (e) { /* no body */ }
+    if (r.ok) return body;
+    const err = new Error((body && body.error) || "the server answered " + r.status);
+    err.status = r.status;
+    throw err;
+  }
+  function message(title, text, back) {
+    main.replaceChildren(h("h1", "", title), h("p", "lead", text));
+    if (back) { const a = h("a", "btn", "All games"); a.href = "/games"; main.append(h("p", "", null, a)); }
+  }
+  function refused(e, back) {
+    if (e.status === 403) message("Games", "Saved games can only be opened on the computer that runs the server.");
+    else message("Games", "Something went wrong: " + e.message + ".", back);
+  }
+
+  /* ---- What a game is called --------------------------------------------- */
+  const me = (s) => Math.max(0, s.seats.findIndex((x) => x.human));
+  function outcome(s) {
+    if (s.winner == null) return "drew";
+    return s.winner === me(s) ? "won" : "lost";
+  }
+  const RESULT = { won: "Won", lost: "Lost", drew: "Draw" };
+  function ending(s) {
+    const i = me(s), won = s.winner === i, foe = s.seats[1 - i].name;
+    if (s.winner == null) return "The game was a draw.";
+    switch (s.reason) {
+      case "conceded": return won ? foe + " conceded." : "You conceded.";
+      case "life": return won ? foe + " ran out of life." : "You ran out of life.";
+      case "poison": return won ? foe + " had ten poison counters." : "You had ten poison counters.";
+      case "library": return won ? foe + " had no cards left to draw." : "You had no cards left to draw.";
+      default: return won ? "You won." : "You lost.";
+    }
+  }
+  function when(ms) {
+    const d = new Date(ms), o = { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" };
+    if (d.getFullYear() !== new Date().getFullYear()) o.year = "numeric";
+    return d.toLocaleString(undefined, o);
+  }
+
+  /* ---- The list ---------------------------------------------------------- */
+  let filter = "all";
+  async function showList() {
+    document.title = "Arcana — Games";
+    let got;
+    try { got = await ask("GET", STORE); } catch (e) { return refused(e); }
+    if (!got.keeping) return message("Games", "This server was started with game saving turned off.");
+    const draw = () => {
+      const tools = h("div", "tools");
+      for (const [key, label] of [["all", "All"], ["won", "Won"], ["lost", "Lost"]]) {
+        const b = h("button", "chip" + (filter === key ? " active" : ""), label);
+        b.setAttribute("aria-pressed", filter === key);
+        b.onclick = () => { filter = key; draw(); };
+        tools.append(b);
+      }
+      const list = h("ul", "games");
+      const shown = got.games.filter((s) => filter === "all" || outcome(s) === filter);
+      for (const s of shown) list.append(listRow(s, () => { got.games = got.games.filter((g) => g !== s); draw(); }));
+      const lead = h("p", "lead", "Every game you finish against the bot is kept here until you delete it.");
+      const head = h("div", "headline", null, h("div", "", null, h("h1", "", "Games"), lead));
+      if (got.games.length) head.append(tools);
+      main.replaceChildren(head);
+      if (shown.length) main.append(list);
+      else main.append(h("p", "empty block", got.games.length ? "No games like that." : "No games yet. Finish one and it will be here."));
+      if (got.unreadable) {
+        main.append(h("p", "hint", plural(got.unreadable, "saved game") + " can't be read by this version, and " +
+          (got.unreadable === 1 ? "is" : "are") + " left untouched on disk."));
+      }
+    };
+    draw();
+  }
+  function listRow(s, gone) {
+    const i = me(s), you = s.seats[i], foe = s.seats[1 - i], o = outcome(s);
+    const a = h("a", "row", null,
+      h("span", "res " + o, RESULT[o]),
+      h("span", "who", foe.name),
+      h("span", "sub", you.deck + " against " + foe.deck),
+      h("span", "sub tnum", plural(s.turns, "turn") + (s.reason === "conceded" ? ", conceded" : "")),
+      h("span", "sub tnum", when(s.ended_at)));
+    a.href = "/games?game=" + encodeURIComponent(s.id);
+    const del = h("button", "ghost sm", "Delete");
+    del.setAttribute("aria-label", "Delete the game against " + foe.name + ", " + when(s.ended_at));
+    del.onclick = () => remove(s, gone);
+    return h("li", "", null, a, del);
+  }
+  async function remove(s, gone) {
+    const foe = s.seats[1 - me(s)].name;
+    const ok = await A.Dialog.confirm("Delete the game against " + foe + " from " + when(s.ended_at) + "? This can't be undone.",
+      { title: "Delete game", ok: "Delete", danger: true });
+    if (!ok) return;
+    try { await ask("DELETE", STORE + "/" + encodeURIComponent(s.id)); gone(); }
+    catch (e) { await A.Dialog.alert("The game wasn't deleted: " + e.message + "."); }
+  }
+
+  /* ---- One game ---------------------------------------------------------- */
+  const PHASE = { Upkeep: "upkeep", Draw: "draw step", BeginCombat: "start of combat", DeclareAttackers: "choosing attackers",
+    DeclareBlockers: "choosing blockers", CombatDamage: "combat damage", CombatDamageRegular: "combat damage",
+    EndCombat: "end of combat", End: "end step", Cleanup: "cleanup", Untap: "untap step" };
+  const phase = (p) => p.step === "Main" ? (p.phase === "PreCombatMain" ? "first main phase" : "second main phase") : PHASE[p.step] || p.step;
+
+  const V = { s: null, g: null, all: false, hand: false, at: 0, entries: [] };
+
+  /** The moves shown as steps. Taps for mana, passes and moves with no
+      alternative are left out unless every step is asked for. */
+  function entriesOf(g, all) {
+    const out = [];
+    g.moves.forEach((m, n) => {
+      if (all || m.kind === "concede" || (m.legal > 1 && m.kind !== "mana" && m.kind !== "pass")) out.push(n);
+    });
+    out.push(g.moves.length); // the end
+    return out;
+  }
+  const positionOf = (n) => V.g.positions[n < V.g.moves.length ? V.g.moves[n].at : V.g.end];
+  /** "Cast Shock → P1" with the players named. */
+  function words(text) {
+    const i = me(V.s);
+    return text.replace(/\bP([01])\b/g, (_, p) => Number(p) === i ? "you" : V.s.seats[p].name);
+  }
+  /** The same as an element, with its mana costs drawn as symbols. */
+  function say(tag, cls, text) {
+    const e = h(tag, cls);
+    for (const part of words(text).split(/((?:\{[^}]+\})+)/)) e.append(part[0] === "{" ? A.renderMana(part) : part);
+    return e;
+  }
+
+  async function showGame(id, at) {
+    let got;
+    try { got = await ask("GET", STORE + "/" + encodeURIComponent(id)); } catch (e) { return refused(e, true); }
+    V.s = got.summary; V.g = got.game;
+    V.entries = entriesOf(V.g, V.all);
+    V.at = Math.max(0, at == null ? 0 : nearest(at));
+    const s = V.s, i = me(s), foe = s.seats[1 - i], you = s.seats[i], o = outcome(s);
+    const title = (o === "won" ? "Beat " : o === "lost" ? "Lost to " : "Drew with ") + foe.name + " on turn " + s.turns;
+    document.title = "Arcana — " + title;
+
+    const back = h("a", "btn", "All games"); back.href = "/games";
+    const del = h("button", "danger", "Delete");
+    del.onclick = () => remove(s, () => { location.href = "/games"; });
+    const bot = foe.difficulty ? " (" + foe.difficulty.toLowerCase() + " bot)" : "";
+    const lead = h("p", "lead", ending(s) + " You played " + you.deck + " and went " + (s.first === i ? "first" : "second") +
+      ". " + foe.name + bot + " played " + foe.deck + ". " + when(s.ended_at) + ".");
+    const head = h("div", "headline", null, h("div", "", null, h("h1", "", title), lead), h("div", "tools", null, back, del));
+    const left = h("section", "left");
+    left.setAttribute("aria-label", "The table");
+
+    V.table = h("div", "table");
+    V.prev = h("button", "", "Back"); V.next = h("button", "primary", "Forward");
+    V.prev.onclick = () => go(V.at - 1); V.next.onclick = () => go(V.at + 1);
+    const tick = (label, key, changed) => {
+      const box = h("input"); box.type = "checkbox"; box.checked = V[key];
+      box.onchange = () => { V[key] = box.checked; changed(); };
+      return h("label", "", null, box, label);
+    };
+    const ticks = h("div", "tools", null,
+      tick("Show their hand", "hand", paint),
+      tick("Every step", "all", () => {
+        const here = V.entries[V.at];
+        V.entries = entriesOf(V.g, V.all); V.at = nearest(here); listMoves(); paint();
+      }));
+    left.append(V.table, h("div", "steps", null, ticks, h("div", "tools", null, V.prev, V.next)),
+      h("p", "hint", "The left and right arrow keys step through the game. Select a card to enlarge it."));
+    if (s.incomplete) left.append(h("p", "hint", "The table may stop short or be wrong near the end: " + s.incomplete + "."));
+
+    V.now = h("div", "now"); V.now.setAttribute("aria-live", "polite");
+    V.options = h("div", "options");
+    V.list = h("div", "moves"); V.list.setAttribute("role", "group"); V.list.setAttribute("aria-label", "Moves");
+    main.replaceChildren(head, h("div", "viewer", null, V.now, left, V.options, V.list));
+    listMoves(); paint();
+  }
+  /** The first shown step at or after move `n`. */
+  function nearest(n) {
+    const k = V.entries.findIndex((e) => e >= n);
+    return k < 0 ? V.entries.length - 1 : k;
+  }
+  function go(k) {
+    k = Math.min(V.entries.length - 1, Math.max(0, k));
+    if (k === V.at) return;
+    V.at = k; paint();
+  }
+
+  function listMoves() {
+    V.list.replaceChildren(); V.buttons = [];
+    const i = me(V.s);
+    let turn = null;
+    V.entries.forEach((n, k) => {
+      const p = positionOf(n), end = n === V.g.moves.length, m = V.g.moves[n];
+      if (p.turn !== turn) {
+        turn = p.turn;
+        V.list.append(h("h3", "", turn === 0 ? "Before the game" : "Turn " + turn + (p.active === i ? ", yours" : ", theirs")));
+      }
+      const b = say("button", !end && m.by !== i ? "theirs" : "",
+        end ? "The end" : (m.by === i ? "" : "They: ") + m.text);
+      b.onclick = () => go(k);
+      V.buttons.push(b); V.list.append(b);
+    });
+  }
+
+  function paint() {
+    const n = V.entries[V.at], g = V.g, i = me(V.s), p = positionOf(n), end = n === g.moves.length;
+    V.prev.disabled = V.at === 0; V.next.disabled = V.at === V.entries.length - 1;
+
+    // What was done here, and what else there was to do.
+    const m = g.moves[n], who = end ? "" : m.by === i ? "You" : V.s.seats[m.by].name;
+    V.now.replaceChildren(
+      h("div", "when", "Turn " + p.turn + ", " + (p.active === i ? "your" : "their") + " " + phase(p)),
+      end ? h("h2", "", ending(V.s)) : say("h2", "", who + ": " + m.text));
+    V.options.replaceChildren();
+    if (!end && m.prompt) V.options.append(say("p", "", "The question was: " + m.prompt));
+    if (end) V.options.append(h("p", "", "This is the table as the game ended."));
+    else if (m.choices && m.choices.length) {
+      V.options.append(h("p", "", "The table shows the moment before this move. The choices were:"));
+      const list = h("ul", "choices");
+      for (const c of m.choices) {
+        const li = say("li", c === m.text ? "made" : "", c);
+        if (c === m.text) li.append(" (chosen)");
+        list.append(li);
+      }
+      V.options.append(list);
+      if (m.legal > 60) V.options.append(h("p", "", "There were " + m.legal + " choices in all; the rest aren't listed."));
+    } else V.options.append(h("p", "", "There was no other choice."));
+
+    const names = new Map();
+    for (const s of p.seats) for (const c of s.battlefield) names.set(c.id, g.cards[c.card].name);
+    const them = side(p, 1 - i, names), you = side(p, i, names);
+    const middle = h("div", "middle", null, h("b", "", "Turn " + p.turn), h("span", "", (p.active === i ? "Your " : "Their ") + phase(p)));
+    if (p.stack.length) {
+      middle.append(h("span", "", "On the stack: " + p.stack.map((e) =>
+        (e.by === i ? "your " : "their ") + e.name + (e.spell ? "" : "'s ability") +
+        (e.targets ? " → " + e.targets.map(words).join(", ") : "")).join("; ")));
+    }
+    V.table.replaceChildren(them.strip, them.hand, them.field, middle, you.field, you.strip, you.hand);
+
+    V.buttons.forEach((b, k) => b.setAttribute("aria-current", k === V.at));
+    const b = V.buttons[V.at], box = V.list;
+    if (b.offsetTop < box.scrollTop + 40) box.scrollTop = b.offsetTop - 40;
+    else if (b.offsetTop + b.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = b.offsetTop + b.offsetHeight - box.clientHeight;
+    const q = new URLSearchParams({ game: V.s.id, move: n });
+    history.replaceState(null, "", "/games?" + q);
+  }
+
+  function side(p, seat, names) {
+    const s = p.seats[seat], mine = seat === me(V.s), g = V.g;
+    const strip = h("div", "strip", null, h("span", "life tnum", s.life), h("span", "name", mine ? "You" : V.s.seats[seat].name));
+    const counts = h("span", "counts", s.hand.length + " in hand, " + s.library + " in library");
+    const pile = (label, cards) => {
+      if (!cards.length) return;
+      const b = h("button", "pile tnum", cards.length + " " + label);
+      b.onclick = () => openPile((mine ? "Your cards " : V.s.seats[seat].name + "'s cards ") + label, cards);
+      counts.append(", ", b);
+    };
+    pile("in graveyard", s.graveyard); pile("in exile", s.exile);
+    if (s.mana) counts.append(", " + s.mana + " mana unspent");
+    if (s.poison) counts.append(", " + plural(s.poison, "poison counter"));
+    if (s.energy) counts.append(", " + s.energy + " energy");
+    strip.append(counts);
+
+    const hand = h("div", "zone");
+    if (mine || V.hand) for (const c of s.hand) hand.append(tile(g.cards[c], {}));
+    else for (let k = 0; k < s.hand.length; k++) { const b = h("span", "back"); hand.append(b); }
+
+    // Lands that look the same are one chip with a count.
+    const lands = new Map(), others = h("div", "zone"), landRow = h("div", "zone");
+    for (const c of s.battlefield) {
+      const card = g.cards[c.card];
+      const bare = card.is_land && card.power == null && !c.counters && c.attached_to == null;
+      if (!bare) { others.append(tile(card, c, names)); continue; }
+      const key = c.card + (c.tapped ? "t" : "");
+      const e = lands.get(key) || { card, c, n: 0 };
+      e.n++; lands.set(key, e);
+    }
+    for (const { card, c, n } of lands.values()) {
+      const t = h("button", "tile land" + (c.tapped ? " tapped" : ""), null,
+        h("span", "cap", card.name + (n > 1 ? " ×" + n : "") + (c.tapped ? " (tapped)" : "")));
+      t.onclick = () => A.Zoom.show(card);
+      landRow.append(t);
+    }
+    const field = h("div", "side" + (mine ? "" : " them"), null, ...(mine ? [others, landRow] : [landRow, others]));
+    return { strip, hand, field };
+  }
+
+  /** One card: its art, its name, and what is true of it now, in words. */
+  function tile(card, c, names) {
+    const t = h("button", "tile" + (c.tapped ? " tapped" : "") + (c.attacking ? " attacking" : ""));
+    const pic = h("span", "pic");
+    if (card.name && !card.face_down && !/ token$/.test(card.name)) {
+      const img = h("img"); img.alt = ""; img.loading = "lazy"; img.src = A.artCrop(card.name);
+      img.onerror = () => img.remove();
+      pic.append(img);
+    }
+    const bits = h("span", "bits");
+    if (card.power != null) bits.append(h("b", "tnum", card.power + "/" + card.toughness));
+    if (c.attacking) bits.append(h("span", "", "attacking"));
+    if (c.blocking != null) bits.append(h("span", "", "blocking " + (names.get(c.blocking) || "")));
+    if (c.tapped && !c.attacking) bits.append(h("span", "", "tapped"));
+    if (c.damage) bits.append(h("span", "", c.damage + " damage"));
+    for (const [kind, n] of c.counters || []) bits.append(h("span", "", n + " " + kind));
+    if (c.attached_to != null) bits.append(h("span", "", "on " + (names.get(c.attached_to) || "a player")));
+    t.append(pic, h("span", "cap", null, h("span", "nm", card.face_down ? "Face-down card" : card.name || "Unknown card"), bits));
+    if (card.name) t.onclick = () => A.Zoom.show(card);
+    return t;
+  }
+
+  /* ---- Graveyard and exile ----------------------------------------------- */
+  const pileBox = document.getElementById("pile");
+  let pileFrom = null;
+  function openPile(title, cards) {
+    pileFrom = document.activeElement;
+    document.getElementById("pile-title").textContent = title;
+    document.getElementById("pile-cards").replaceChildren(...cards.map((c) => tile(V.g.cards[c], {})));
+    pileBox.hidden = false;
+    document.getElementById("pile-close").focus();
+  }
+  function closePile() { pileBox.hidden = true; if (pileFrom) pileFrom.focus(); }
+  document.getElementById("pile-close").onclick = closePile;
+  pileBox.onclick = (e) => { if (e.target === pileBox) closePile(); };
+
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!pileBox.hidden) { if (e.key === "Escape") closePile(); return; }
+    if (!V.g) return;
+    const to = { ArrowLeft: V.at - 1, ArrowRight: V.at + 1, Home: 0, End: V.entries.length - 1 }[e.key];
+    if (to != null) { e.preventDefault(); go(to); }
+  });
+
+  A.loadGlossary();
+  const q = new URLSearchParams(location.search);
+  if (q.get("game")) showGame(q.get("game"), /^\d+$/.test(q.get("move") || "") ? Number(q.get("move")) : null);
+  else showList();
+  </script>
+</body>
+</html>

@@ -675,7 +675,7 @@
   // (`data-label` on its <header class="topbar">), the one link set, then the
   // page's own tools (whatever the header held, in order), then the theme
   // switcher. A page writes only its tools.
-  const NAV = [["/", "Stage"], ["/decks", "My Decks"], ["/deck", "Deckbuilder"]];
+  const NAV = [["/", "Stage"], ["/games", "Games"], ["/decks", "My Decks"], ["/deck", "Deckbuilder"]];
   Arcana.NAV = NAV.map((link) => link.slice());
 
   Arcana.mountTopbar = function (header) {

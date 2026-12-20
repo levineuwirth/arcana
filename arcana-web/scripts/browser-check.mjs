@@ -7,15 +7,17 @@
 //   node arcana-web/scripts/browser-check.mjs --base http://127.0.0.1:8080 [...]
 //
 // With --server it starts that binary on a spare loopback port with scratch
-// deck-store and art-cache directories and Scryfall unreachable (the proxy
+// deck-store, game-store and art-cache directories and Scryfall unreachable (the proxy
 // variables point at a closed port), so the check is offline and leaves
 // nothing behind, and seeds three decks (a list, its variation and a fork)
-// so My Decks and the Stage have something to lay out; with --base it checks
+// so My Decks and the Stage have something to lay out, and plays a short game
+// so Games has one to list and to open; with --base it checks
 // a server already running and seeds nothing. Chrome is
 // --chrome, $CHROME, or the Playwright cache's Chrome for Testing; it is
 // driven over the DevTools protocol with Node's own WebSocket, no package.
 //
-// For each of /, /duel, /deck and /decks, in dark, light and cappuccino, at
+// For each of /, /duel, /deck, /decks, /games and the seeded game's own page,
+// in dark, light and cappuccino, at
 // 390x844, 1000x800 and 1440x900, it requires:
 //   - no uncaught exception;
 //   - no failed request for /assets/, /theme.css or /app.js, and no
@@ -36,7 +38,7 @@
 //   - in the cockpit, lethal poison drawn opaque through its whole pulse,
 //     with the pulse on its ring;
 //   - one top bar built by app.js (A5.2): one wordmark, one theme switcher,
-//     and the one link set (Stage, My Decks, Deckbuilder, in that order) with
+//     and the one link set (Stage, Games, My Decks, Deckbuilder, in that order) with
 //     aria-current on the page's own link and on no other;
 //   - on each page, once (dark, 1000 px), Arcana.Dialog: a confirm opens as an
 //     alertdialog with focus on its accept button, Tab keeps focus inside,
@@ -52,6 +54,9 @@
 //   - in the deckbuilder, once (dark, 1000 px), with a seeded deck open: every
 //     stat meter's fill is drawn, with a height and a width in proportion to
 //     the share it was given;
+//   - on the saved game, once (dark, 1000 px): the arrow keys and the move
+//     list step it, the opponent's hand stays face down until asked for,
+//     "Every step" adds the passes, and Delete, once confirmed, empties Games;
 //   - no sideways scroll at 1000 px and wider. At 390 px it reports the
 //     overflow and fails only with --require-narrow (A5.3 makes it a
 //     requirement).
@@ -68,7 +73,7 @@ import { inflateSync } from "node:zlib";
 import { tmpdir, homedir } from "node:os";
 import { join } from "node:path";
 
-const PAGES = [["stage", "/"], ["cockpit", "/duel"], ["deckbuilder", "/deck"], ["decks", "/decks"]];
+const PAGES = [["stage", "/"], ["cockpit", "/duel"], ["deckbuilder", "/deck"], ["decks", "/decks"], ["games", "/games"]];
 const THEMES = ["dark", "light", "cappuccino"];
 const WIDTHS = [[390, 844], [1000, 800], [1440, 900]];
 // A served face may be reported by its CSS family or by the name in the font
@@ -111,7 +116,8 @@ async function waitFor(url, ms) {
 async function startServer(bin, scratch) {
   const port = await freePort();
   const env = { ...process.env, HOST: "127.0.0.1", PORT: String(port),
-    ARCANA_DECK_STORE: join(scratch, "decks"), ARCANA_ART_CACHE: opt("--art-cache") || join(scratch, "art") };
+    ARCANA_DECK_STORE: join(scratch, "decks"), ARCANA_GAME_STORE: join(scratch, "games"),
+    ARCANA_ART_CACHE: opt("--art-cache") || join(scratch, "art") };
   if (!flag("--online")) {
     for (const k of ["HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"]) env[k] = "http://127.0.0.1:9";
   }
@@ -411,7 +417,7 @@ const SEED_DECKS = `(async () => {
   return Arcana.Decks.list().length;
 })()`;
 
-const LINKS = [["Stage", "/"], ["My Decks", "/decks"], ["Deckbuilder", "/deck"]];
+const LINKS = [["Stage", "/"], ["Games", "/games"], ["My Decks", "/decks"], ["Deckbuilder", "/deck"]];
 
 // The shared top bar, as the page renders it.
 async function topBar(cdp, path, fail) {
@@ -427,7 +433,7 @@ async function topBar(cdp, path, fail) {
   if (b.bars !== 1) fail(`${b.bars} top bars`);
   if (b.marks !== 1) fail(`${b.marks} wordmarks in the top bar`);
   if (b.switches !== 1) fail(`${b.switches} theme switchers in the top bar`);
-  const want = LINKS.map(([text, href]) => [text, href, href === path ? "page" : null]);
+  const want = LINKS.map(([text, href]) => [text, href, href === path.split("?")[0] ? "page" : null]);
   if (JSON.stringify(b.links) !== JSON.stringify(want)) {
     fail(`top bar links ${JSON.stringify(b.links)}, want ${JSON.stringify(want)}`);
   }
@@ -575,12 +581,75 @@ async function deckMeters(cdp, base, fail) {
   }
 }
 
+// A short solo game: lands, creatures and attacks for a while, then Concede.
+// The id it was saved under.
+const SEED_GAME = `(async () => {
+  const post = async (url, body) => (await fetch(url, { method: "POST",
+    headers: { "content-type": "application/json" }, body: JSON.stringify(body) })).json();
+  let st = await post("/new", { seed: 5 });
+  for (let n = 0; n < 400 && !st.view.game_over; n++) {
+    const legal = st.view.legal, starts = (s) => legal.find((a) => a.label.startsWith(s));
+    const card = st.view.players[0].hand.find((c) => c.playable && !c.is_land);
+    if (card && starts("Pass") && !starts("Play ") && !starts("Cast ")) {
+      const next = await post("/autotap", { object_id: card.id });
+      if (next.view) { st = next; continue; }
+    }
+    const a = (st.view.turn > 8 && starts("Concede")) || starts("Keep") || starts("Play ") ||
+      legal.find((a) => a.label.startsWith("Attack with") && a.label !== "Attack with nothing") ||
+      starts("Cast ") || starts("Pass") || legal.find((a) => a.label !== "Concede");
+    st = await post("/action", { index: a.index });
+  }
+  const id = st.saved && st.saved.id;
+  await post("/new", { seed: 5 });  // the cockpit is checked on a game under way
+  return id;
+})()`;
+
+// The saved game's page. It deletes the game, so it runs after the others.
+async function gameViewer(cdp, fail) {
+  const look = () => cdp.eval(`({ at: V.at, n: V.entries.length, now: V.now.textContent,
+    current: [...document.querySelectorAll('.moves button')].findIndex((b) => b.getAttribute("aria-current") === "true"),
+    backs: document.querySelectorAll(".table .back").length,
+    theirs: positionOf(V.entries[V.at]).seats[1].hand.length })`);
+  const key = async (k) => {
+    await cdp.send("Input.dispatchKeyEvent", { type: "keyDown", key: k, code: k });
+    await cdp.send("Input.dispatchKeyEvent", { type: "keyUp", key: k, code: k });
+    await sleep(50);
+  };
+  const start = await look();
+  if (start.n < 10) fail(`only ${start.n} steps in the saved game`);
+  if (start.at !== 0 || start.current !== 0) fail(`opened at step ${start.at}, the list at ${start.current}`);
+  if (!start.theirs || start.backs !== start.theirs) fail(`${start.backs} card backs for a hand of ${start.theirs}`);
+  await key("ArrowRight"); await key("ArrowRight"); await key("ArrowLeft");
+  const moved = await look();
+  if (moved.at !== 1 || moved.current !== 1 || moved.now === start.now) fail(`right, right, left went to step ${moved.at}`);
+  await key("End");
+  const end = await look();
+  if (end.at !== end.n - 1 || !end.now.includes("conceded")) fail(`End went to step ${end.at} of ${end.n}: ${end.now}`);
+  await cdp.eval(`document.querySelectorAll(".moves button")[0].click()`);
+  if ((await look()).at !== 0) fail("selecting the first move did not go to it");
+  await cdp.eval(`[...document.querySelectorAll(".steps label")].forEach((l) => l.querySelector("input").click())`);
+  const open = await look();
+  if (open.backs !== 0) fail(`their hand still shows ${open.backs} backs when asked for`);
+  if (open.n <= start.n) fail(`"Every step" shows ${open.n} steps, no more than ${start.n}`);
+  await cdp.eval(`(() => { document.querySelector(".headline button.danger").click(); })()`);
+  await sleep(50);
+  const loaded = cdp.once("Page.loadEventFired", 60000);
+  await press(cdp, "Enter");
+  await loaded;
+  await sleep(500);
+  const left = await cdp.eval(`({ path: location.pathname + location.search, rows: document.querySelectorAll(".games li").length })`);
+  if (left.path !== "/games" || left.rows !== 0) fail(`after Delete: ${left.path} with ${left.rows} game(s)`);
+}
+
 async function seed(cdp, base) {
   const loaded = cdp.once("Page.loadEventFired", 60000);
   await cdp.send("Page.navigate", { url: base + "/decks" });
   await loaded;
   const n = await cdp.eval(SEED_DECKS);
   if (n !== 3) throw new Error("seeding left " + n + " decks");
+  const game = await cdp.eval(SEED_GAME);
+  if (!game) throw new Error("the seeded game was not saved");
+  return game;
 }
 
 async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, notes, tally) {
@@ -685,12 +754,22 @@ async function main() {
     chrome = await startChrome(chromePath(), scratch);
     const cdp = await Cdp.open(chrome.wsUrl);
     for (const domain of ["Page", "Runtime", "Network", "DOM", "CSS"]) await cdp.send(domain + ".enable");
-    if (server) await seed(cdp, base);
+    const pages = PAGES.slice();
+    if (server) pages.push(["game", "/games?game=" + await seed(cdp, base)]);
     const failures = [], notes = [], tally = { boxes: 0 };
     let cases = 0;
-    for (const page of PAGES) for (const theme of THEMES) for (const size of WIDTHS) {
+    for (const page of pages) for (const theme of THEMES) for (const size of WIDTHS) {
       await checkCase(cdp, base, page, theme, size, failures, notes, tally);
       cases++;
+    }
+    if (server) {
+      const fail = (what) => failures.push("saved game: " + what);
+      await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1000, height: 800, deviceScaleFactor: 1, mobile: false });
+      const loaded = cdp.once("Page.loadEventFired", 60000);
+      await cdp.send("Page.navigate", { url: base + pages[pages.length - 1][1] });
+      await loaded;
+      await sleep(800);
+      try { await gameViewer(cdp, fail); } catch (e) { fail(e.message.split("\n")[0]); }
     }
     for (const n of notes) console.log("note: " + n);
     if (failures.length) {

@@ -107,6 +107,7 @@ mod tests {
             ("stage.html", include_str!("../static/stage.html")),
             ("deck.html", include_str!("../static/deck.html")),
             ("decks.html", include_str!("../static/decks.html")),
+            ("games.html", include_str!("../static/games.html")),
             ("app.js", include_str!("../static/app.js")),
             ("assets/mana.css", include_str!("../static/assets/mana.css")),
         ];
