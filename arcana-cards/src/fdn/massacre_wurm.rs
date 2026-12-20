@@ -88,7 +88,7 @@ fn etb_weaken_opponents(state: &GameState, trig: &PendingTrigger, _reg: &CardReg
 fn opponent_dies_drain(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     let Some(them) = trig
         .dying_object()
-        .and_then(|id| state.objects.get(id))
+        .and_then(|id| state.object_or_lki(id))
         .map(|o| o.controller)
     else {
         return Vec::new();

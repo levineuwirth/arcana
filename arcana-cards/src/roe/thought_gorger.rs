@@ -85,8 +85,7 @@ fn leaves_draw_per_counter(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let n = state
-        .objects
-        .get(trig.source)
+        .object_or_lki(trig.source)
         .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
     vec![Effect::DrawCards {
         player: trig.controller,

@@ -107,7 +107,7 @@ fn move_counters(
     };
     let n = trig
         .dying_object()
-        .and_then(|d| state.objects.get(d))
+        .and_then(|d| state.object_or_lki(d))
         .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
     if n == 0 {
         return Vec::new();

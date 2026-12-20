@@ -63,7 +63,7 @@ fn upkeep_lore_draw(
         state,
         trig.source,
         CounterKind::Lore,
-    ) + 1;
+    ) + script::on_battlefield(state, trig.source, 1);
     vec![
         Effect::AddCounters {
             target: trig.source,

@@ -97,7 +97,7 @@ fn on_opp_artifact_dies(
     // "that player" — the controller of the artifact that left the battlefield.
     let Some(them) = trig
         .dying_object()
-        .and_then(|id| state.objects.get(id))
+        .and_then(|id| state.object_or_lki(id))
         .map(|o| o.controller)
     else {
         return Vec::new();

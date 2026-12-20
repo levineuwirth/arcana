@@ -61,8 +61,7 @@ fn minus_per_counter(
     let TargetChoice::Object(id) = target else { return Vec::new(); };
     let src = trig.dying_object().unwrap_or(trig.source);
     let n = state
-        .objects
-        .get(src)
+        .object_or_lki(src)
         .map_or(0, |o| o.count_counters(CounterKind::MinusOneMinusOne));
     if n == 0 {
         return Vec::new();

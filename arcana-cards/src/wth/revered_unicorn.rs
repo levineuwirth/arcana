@@ -55,8 +55,7 @@ fn gain_per_age(
         return Vec::new();
     };
     let n = state
-        .objects
-        .get(trig.source)
+        .object_or_lki(trig.source)
         .map_or(0, |o| o.count_counters(age));
     vec![Effect::GainLife {
         player: trig.controller,

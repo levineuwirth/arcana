@@ -59,8 +59,7 @@ fn make_birds(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry) -> V
         None => return Vec::new(),
     };
     let n = state
-        .objects
-        .get(trig.source)
+        .object_or_lki(trig.source)
         .map_or(0, |o| o.count_counters(age));
     let bird = match reg.interner().lookup("Bird") {
         Some(s) => s,

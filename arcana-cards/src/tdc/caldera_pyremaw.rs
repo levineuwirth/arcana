@@ -61,8 +61,9 @@ fn grow_and_burn(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // Power after the just-added +1/+1 counter (current power + 1).
-    let amount = (script::power_of(state, trig.source) + 1).max(0) as u32;
+    // Power after the +1/+1 counter, which goes nowhere if this has left.
+    let amount = (script::power_of(state, trig.source)
+        + script::on_battlefield(state, trig.source, 1) as i32).max(0) as u32;
     let mut out = vec![Effect::AddCounters {
         target: trig.source,
         kind: CounterKind::PlusOnePlusOne,

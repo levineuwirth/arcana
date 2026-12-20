@@ -96,7 +96,7 @@ fn dies_make_spirit(state: &GameState, trig: &PendingTrigger, reg: &CardRegistry
         .interner()
         .lookup("possession")
         .map(CounterKind::Named)
-        .and_then(|kind| state.objects.get(trig.source).map(|o| o.count_counters(kind)))
+        .and_then(|kind| state.object_or_lki(trig.source).map(|o| o.count_counters(kind)))
         .unwrap_or(0);
     let spirit = reg.interner().lookup("Spirit").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();

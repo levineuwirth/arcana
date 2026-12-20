@@ -96,7 +96,7 @@ fn damage_artifact_owner(
     // "that player" = the controller of the artifact that went to the graveyard.
     let Some(player) = trig
         .dying_object()
-        .and_then(|id| state.objects.get(id))
+        .and_then(|id| state.object_or_lki(id))
         .map(|o| o.controller)
     else {
         return Vec::new();

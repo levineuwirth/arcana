@@ -63,7 +63,7 @@ fn ping_dead_controller(
     // "that creature's controller" — the controller of the dying creature.
     let Some(controller) = trig
         .dying_object()
-        .and_then(|id| state.objects.get(id))
+        .and_then(|id| state.object_or_lki(id))
         .map(|o| o.controller)
     else {
         return Vec::new();

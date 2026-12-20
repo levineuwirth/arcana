@@ -57,7 +57,7 @@ fn gain_life_per_age(
     let id = trig.dying_object().unwrap_or(trig.source);
     let age_kind = reg.interner().lookup("age").map(CounterKind::Named);
     let ages = match age_kind {
-        Some(kind) => state.objects.get(id).map_or(0, |o| o.count_counters(kind)),
+        Some(kind) => state.object_or_lki(id).map_or(0, |o| o.count_counters(kind)),
         None => 0,
     };
     vec![Effect::GainLife {

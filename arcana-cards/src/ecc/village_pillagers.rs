@@ -104,7 +104,7 @@ fn counter_creature_dies_treasure(
     // Gate on "with a counter on it" — checked against the well-known +1/+1 and
     // -1/-1 counter kinds (Wither's -1/-1 is the relevant interaction).
     let Some(id) = trig.dying_object() else { return Vec::new(); };
-    let had_counter = state.objects.get(id).map_or(false, |o| {
+    let had_counter = state.object_or_lki(id).map_or(false, |o| {
         o.count_counters(CounterKind::PlusOnePlusOne) > 0
             || o.count_counters(CounterKind::MinusOneMinusOne) > 0
     });

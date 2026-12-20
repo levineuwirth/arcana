@@ -76,8 +76,7 @@ fn add_counter(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry)
 
 fn leaves_draw(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     let n = state
-        .objects
-        .get(trig.source)
+        .object_or_lki(trig.source)
         .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
     if n == 0 {
         return Vec::new();

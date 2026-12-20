@@ -81,7 +81,8 @@ fn pumpkin_bombs_effect(
         .map(CounterKind::Named)
         .unwrap_or(CounterKind::Charge);
     // Fuse counters AFTER this activation adds one.
-    let fuses = script::source_counter_count(state, ctx.source, fuse) + 1;
+    let fuses = script::source_counter_count(state, ctx.source, fuse)
+        + script::on_battlefield(state, ctx.source, 1);
     vec![Effect::Sequence(vec![
         Effect::DrawCards {
             player: ctx.controller,

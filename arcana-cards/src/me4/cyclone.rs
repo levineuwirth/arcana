@@ -88,7 +88,7 @@ fn upkeep_wind(
         state,
         trig.source,
         CounterKind::Named(wind),
-    ) + 1;
+    ) + script::on_battlefield(state, trig.source, 1);
 
     // "deals N damage to each creature and each player" — one DealDamage
     // per creature id (ForEach does not substitute per-id), then one per
