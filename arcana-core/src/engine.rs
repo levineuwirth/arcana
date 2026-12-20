@@ -4061,8 +4061,7 @@ fn next_turn(state: &mut GameState) {
     // turn that just ended: `event_log[prev..turn_event_log_start]`.
     state.prev_turn_event_log_start = state.turn_event_log_start;
     state.turn_event_log_start = state.event_log.len();
-    state.turn_deaths.clear();
-    state.turn_casts.clear();
+    state.turn_history = Default::default();
     // CR 726.4 — day/night flips at the start of a turn based on last
     // turn's spell activity (no-op while Neither). Done after the log
     // markers are set so it reads the just-ended turn's slice.

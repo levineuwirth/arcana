@@ -674,7 +674,6 @@ scenarios/cards/charmbreaker-devils.yaml	non-targeting-trigger-returns-spell-put
 scenarios/cards/charmbreaker-devils.yaml	random-return-from-public-graveyard-shows-which-card-left	unsupported	adapter	start in end
 scenarios/cards/charming-prince.yaml	mode-three-cannot-target-creature-opponent-owns	fail	untriaged	step 2 expect: bob_cub controller is player 1, not alice
 scenarios/cards/charming-prince.yaml	mode-three-exiling-a-token-does-not-return-it	unsupported	adapter	setup.object.token_of
-scenarios/cards/chart-a-course.yaml	attacking-planeswalker-with-dead-attacker-still-skips-discard	prompt	untriaged	step 5 pass_until: PickCards asked of alice
 scenarios/cards/chart-a-course.yaml	opponents-attack-does-not-satisfy-you-attacked	fail	untriaged	step 3 cast: refused a legal move: Cast(Play { card: "chart", targets: None, pay: None, x: None })
 scenarios/cards/chartooth-cougar.yaml	mountaincycling-finds-nonbasic-mountain-and-may-fail-to-find	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/chartooth-cougar.yaml	mountaincycling-searches-and-reveals-without-drawing	unsupported	adapter	step 0 activate: which ability
@@ -2619,7 +2618,7 @@ scenarios/cards/nightmare.yaml	cda-works-in-all-zones	fail	untriaged	step 0 expe
 scenarios/cards/nightmare.yaml	pt-changes-as-swamp-count-changes	unsupported	adapter	step 4 activate: which ability
 scenarios/cards/nightmares-thirst.yaml	counts-total-life-gained-including-itself-ignoring-life-lost	unsupported	adapter	cast.kicked
 scenarios/cards/nightmarish-end.yaml	x-calculated-at-resolution-and-unchanged-when-hand-size-changes-later	unsupported	adapter	cast.using
-scenarios/cards/nightsquad-commando.yaml	two-attackers-dealing-no-damage-triggers-once	fail	untriaged	step 10 expect: 0 on the stack, not 1
+scenarios/cards/nightsquad-commando.yaml	two-attackers-dealing-no-damage-triggers-once	fail	untriaged	step 12 expect: alice's tokens are {"Soldier": 1}, not {"Human Soldier": 1}
 scenarios/cards/nine-ringed-bo.yaml	exiles-spirit-after-bo-leaves-battlefield	unsupported	adapter	cast.mode
 scenarios/cards/nine-ringed-bo.yaml	exiles-spirit-when-bo-destroyed-with-ability-on-stack	unsupported	adapter	cast.mode
 scenarios/cards/ninja-of-the-deep-hours.yaml	ninjutsu-enters-attacking-same-planeswalker-no-player-draw	fail	untriaged	step 2 activate: refused a legal move: Activate(Play { card: "ninja", targets: None, pay: Some(["i1", "i2"]), x: None })
@@ -4803,7 +4802,6 @@ scenarios/core/prowess.yaml	prowess-resolves-before-the-triggering-spell	fail	un
 scenarios/core/prowess.yaml	prowess-resolves-even-if-spell-is-countered	fail	untriaged	step 1 expect: 1 on the stack, not 2
 scenarios/core/prowess.yaml	prowess-resolves-independently-if-triggering-spell-is-countered	fail	card	GAP in fdn/heartfire_immolator.rs: no prowess; see also A1.5dv
 scenarios/core/prowess.yaml	prowess-stacks-above-and-resolves-before-triggering-spell	fail	untriaged	step 1 expect: 1 on the stack, not 2
-scenarios/core/raid.yaml	raid-attacker-died-in-combat	fail	untriaged	step 3 expect: 0 on the stack, not 1
 scenarios/core/rally.yaml	ally-ability-affects-only-allies-controlled-at-resolution	fail	untriaged	step 4 cast: refused a legal move: Cast(Play { card: "envoy_resp", targets: None, pay: Some(["p1"]), x: None })
 scenarios/core/rally.yaml	ally-enters-with-unmodified-pt-before-counter-trigger-resolves	partial	untriaged	never asked for may
 scenarios/core/random-card-selection.yaml	exalted-flamer-random-graveyard-return-filters-type-single-and-empty-noop	unsupported	adapter	start in end

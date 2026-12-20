@@ -42,8 +42,27 @@ pub const FIRST_OBJECT_ID: ObjectId = 1;
 // GameState
 // =============================================================================
 
-/// A spell as it was cast ([`GameState::turn_casts`]). Shared, so cloning a
-/// state does not copy it.
+/// What this turn's events were about, for the `script::*_this_turn` helpers.
+/// The event log gives only ids, and the last-known snapshots behind them go
+/// at [`GameState::release_held_lki`], so each object is kept here until the
+/// next turn begins. Every map is keyed by the id the event carries. An object
+/// is as it was at the event, with its computed characteristics, and shared,
+/// so cloning a state does not copy it.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct TurnHistory {
+    /// Spells, by the id each had on the stack, under their casters' control
+    /// (A1.5dx).
+    pub(crate) casts: HashMap<ObjectId, CastSpell>,
+    /// Creatures declared as attackers, and who attacked with each (A1.5ee).
+    pub(crate) attackers: HashMap<ObjectId, PlayerId>,
+    /// Permanents as they entered the battlefield (A1.5ee).
+    pub(crate) entries: HashMap<ObjectId, std::sync::Arc<GameObject>>,
+    /// Permanents as they last existed on the battlefield, those that died
+    /// among them (A1.5cn, A1.5ee).
+    pub(crate) departures: HashMap<ObjectId, std::sync::Arc<GameObject>>,
+}
+
+/// A spell as it was cast ([`TurnHistory::casts`]).
 #[derive(Clone, Debug)]
 pub(crate) struct CastSpell {
     pub(crate) spell: std::sync::Arc<GameObject>,
@@ -265,19 +284,8 @@ pub struct GameState {
     /// slice instead of the full game log. Resilient to mid-game
     /// snapshot resets (defaults to 0 = scan-all).
     pub turn_event_log_start: usize,
-    /// Per-turn ledger of permanents that emitted [`crate::events::GameEvent::Dies`]
-    /// this turn: `object_id -> (controller_at_death, was_creature)`. Persists
-    /// across [`Self::release_held_lki`] until the next `TurnBegins` so morbid
-    /// helpers (`script::creatures_died_this_turn*`) filter out planeswalkers
-    /// reliably even after the stack empties (A1.5cn).
-    pub(crate) turn_deaths: HashMap<ObjectId, (PlayerId, bool)>,
-    /// Per-turn ledger of the spells cast this turn, keyed by the id each
-    /// had on the stack: the spell as it was cast, under its caster's
-    /// control. Persists across [`Self::release_held_lki`] until the next
-    /// `TurnBegins`, so the counts of spells cast this turn
-    /// (`script::spells_cast_this_turn`, Rule of Law) still see a spell that
-    /// has left the stack (A1.5dx).
-    pub(crate) turn_casts: HashMap<ObjectId, CastSpell>,
+    /// The objects behind this turn's events, cleared as the next turn begins.
+    pub(crate) turn_history: TurnHistory,
     /// The value [`Self::turn_event_log_start`] held during the
     /// PREVIOUS turn — i.e. the event-log index where last turn began.
     /// Lets `script::*_last_turn` helpers scan exactly last turn's
@@ -399,8 +407,7 @@ impl GameState {
             loyalty_activated_this_turn: crate::collections::HashSet::default(),
             abilities_activated_this_turn: crate::collections::HashSet::default(),
             turn_event_log_start: 0,
-            turn_deaths: HashMap::default(),
-            turn_casts: HashMap::default(),
+            turn_history: TurnHistory::default(),
             prev_turn_event_log_start: 0,
             day_night: crate::turn::DayNight::Neither,
             pending_discover: None,
@@ -914,10 +921,7 @@ impl GameState {
             return None;
         }
 
-        let was_creature = self.is_creature_now(id);
-        let was_pw = self.is_planeswalker_now(id);
-        let was_creature_or_pw = was_creature || was_pw;
-        let departing_controller = self.objects.get(id).map(|o| o.controller).unwrap_or(0);
+        let mut was_creature_or_pw = false;
         let from_battlefield = from.is_battlefield();
         let to_graveyard = matches!(destination, Zone::Graveyard(_));
         let to_exile = destination.is_exile();
@@ -926,6 +930,10 @@ impl GameState {
             // A1.5bp: the effective characteristics are taken first, while
             // every effect that shaped them is still in force.
             self.capture_departure(id);
+            // Read from the capture: what made it a creature may have left
+            // just before, in the same simultaneous departure (CR 704.3).
+            was_creature_or_pw = self.last_known_characteristics(id)
+                .is_some_and(|c| c.types.is_creature() || c.types.is_planeswalker());
             self.emit(GameEvent::LeavesBattlefield {
                 object_id: id, destination,
             });
@@ -950,7 +958,6 @@ impl GameState {
             object_id: id, from, to: destination, new_id, cause,
         });
         if from_battlefield && to_graveyard && was_creature_or_pw {
-            self.turn_deaths.insert(id, (departing_controller, was_creature));
             self.emit(GameEvent::Dies { object_id: id });
         }
         if to_graveyard {
@@ -1230,7 +1237,7 @@ impl GameState {
         if obj.zone == Zone::Stack {
             // A spell that has left the stack keeps the X it was cast for.
             let x = self.stack.iter().find(|e| e.id == obj.id).and_then(|e| e.x_value)
-                .or_else(|| self.turn_casts.get(&obj.id).and_then(|c| c.x_value));
+                .or_else(|| self.turn_history.casts.get(&obj.id).and_then(|c| c.x_value));
             if let Some(x) = x {
                 return cost.mana_value_with_x(x);
             }
@@ -1342,7 +1349,46 @@ impl GameState {
     /// here; replay reconstructs the game from the same sequence.
     pub fn emit(&mut self, event: GameEvent) {
         self.event_log.push(event);
+        self.record_turn_history();
         self.capture_attachment_triggers();
+    }
+
+    /// Keep what the event just logged is about in [`Self::turn_history`]. The
+    /// object is still in the arena at each of these events: a permanent
+    /// leaves after its `LeavesBattlefield`. The event is in the log first,
+    /// because computing characteristics may read it and caches what it finds
+    /// ([`crate::char_cache`]). A spell is recorded by
+    /// [`Self::emit_spell_cast`], which knows its `{X}`.
+    fn record_turn_history(&mut self) {
+        match self.event_log.last() {
+            Some(&GameEvent::CreatureAttacks { attacker, .. }) => {
+                if let Some(o) = self.objects.get(attacker) {
+                    self.turn_history.attackers.insert(attacker, o.controller);
+                }
+            }
+            Some(&GameEvent::EntersBattlefield { object_id, .. }) => {
+                if let Some(o) = self.computed_object(object_id) {
+                    self.turn_history.entries.insert(object_id, o);
+                }
+            }
+            Some(&GameEvent::LeavesBattlefield { object_id, .. }) => {
+                if let Some(o) = self.computed_object(object_id) {
+                    self.turn_history.departures.insert(object_id, o);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    /// `id` as it stands now, carrying its computed characteristics: a
+    /// Changeling is every creature type. One that is leaving the battlefield
+    /// has the characteristics captured for its departure.
+    pub(crate) fn computed_object(&self, id: ObjectId) -> Option<std::sync::Arc<GameObject>> {
+        let mut object = self.objects.get(id)?.clone();
+        let chars = self.last_known_characteristics(id).cloned()
+            .or_else(|| self.compute_characteristics(id));
+        if let Some(chars) = chars { object.characteristics = chars; }
+        Some(std::sync::Arc::new(object))
     }
 
     /// Append several events atomically.

@@ -331,31 +331,56 @@ fn this_turn_events(state: &GameState) -> &[crate::events::GameEvent] {
     &state.event_log[start..]
 }
 
+/// Each permanent that died this turn, as it last existed on the battlefield
+/// ([`crate::state::TurnHistory::departures`]). A death that only the event
+/// log knows of, as in a test that emits the event itself, is read from the
+/// arena or LKI; `None` if neither has it.
+fn died_this_turn(
+    state: &GameState,
+) -> impl Iterator<Item = Option<&crate::objects::GameObject>> {
+    this_turn_events(state).iter().filter_map(|ev| {
+        let crate::events::GameEvent::Dies { object_id } = ev else { return None };
+        Some(state.turn_history.departures.get(object_id).map(|o| &**o)
+            .or_else(|| state.object_or_lki(*object_id)))
+    })
+}
+
 /// Number of creatures with `subtype` (interned via `reg`) that died
-/// this turn — used for Silent-Chant Zubera class ("you gain 2 life
-/// for each Zubera that died this turn"). Reads
-/// [`crate::events::GameEvent::Dies`] for objects whose LKI carries
-/// `subtype`. If `subtype` was never interned the count is 0.
+/// this turn, whoever controlled them — used for Silent-Chant Zubera class
+/// ("you gain 2 life for each Zubera that died this turn"). For "died under
+/// your control" use [`creatures_of_subtype_died_this_turn_controlled_by`].
+/// If `subtype` was never interned the count is 0.
 pub fn creatures_of_subtype_died_this_turn(
     state: &GameState,
     reg: &CardRegistry,
     subtype: &str,
 ) -> u32 {
-    let Some(sym) = reg.interner().lookup(subtype) else { return 0; };
-    let mut n = 0u32;
-    for ev in this_turn_events(state) {
-        if let crate::events::GameEvent::Dies { object_id } = ev {
-            // Live arena first, then LKI (the typical case — the
-            // creature just left the battlefield).
-            let chars = state.objects.get(*object_id)
-                .map(|o| &o.characteristics)
-                .or_else(|| state.lki(*object_id).map(|o| &o.characteristics));
-            if let Some(c) = chars {
-                if c.subtypes.contains(sym) { n += 1; }
-            }
-        }
-    }
-    n
+    dead_of_subtype(state, reg, subtype).count() as u32
+}
+
+/// [`creatures_of_subtype_died_this_turn`], counting only those `player`
+/// controlled as they died: "if a Phyrexian died under your control this
+/// turn".
+pub fn creatures_of_subtype_died_this_turn_controlled_by(
+    state: &GameState,
+    reg: &CardRegistry,
+    subtype: &str,
+    player: PlayerId,
+) -> u32 {
+    dead_of_subtype(state, reg, subtype).filter(|o| o.controller == player).count() as u32
+}
+
+fn dead_of_subtype<'a>(
+    state: &'a GameState,
+    reg: &CardRegistry,
+    subtype: &str,
+) -> impl Iterator<Item = &'a crate::objects::GameObject> {
+    let sym = reg.interner().lookup(subtype);
+    died_this_turn(state).flatten().filter(move |o| sym.is_some_and(|sym| {
+        // CR 702.73a: a Changeling is every creature type.
+        o.is_creature()
+            && (o.characteristics.every_creature_type || o.characteristics.subtypes.contains(sym))
+    }))
 }
 
 /// Number of spells matching `filter` that `player` has cast this turn:
@@ -397,7 +422,7 @@ pub fn spells_cast_this_turn_by_any_player(
 }
 
 /// Each spell cast this turn, with its caster, as it was when it was cast
-/// ([`GameState::turn_casts`]). A cast that only the event log knows of, as
+/// ([`crate::state::TurnHistory::casts`]). A cast that only the event log knows of, as
 /// in a test that emits the event itself, is read from the arena or LKI.
 fn cast_this_turn(
     state: &GameState,
@@ -405,7 +430,7 @@ fn cast_this_turn(
     this_turn_events(state).iter().filter_map(|ev| {
         let crate::events::GameEvent::SpellCast { object_id, controller, .. } = ev
             else { return None };
-        let spell = state.turn_casts.get(object_id).map(|c| &*c.spell)
+        let spell = state.turn_history.casts.get(object_id).map(|c| &*c.spell)
             .or_else(|| state.object_or_lki(*object_id))?;
         Some((*controller, spell))
     })
@@ -491,35 +516,26 @@ pub fn creature_attacked_this_turn(state: &GameState, id: ObjectId) -> bool {
         crate::events::GameEvent::CreatureAttacks { attacker, .. } if *attacker == id))
 }
 
-/// Did `player` attack with any creature this turn? The attacker's
-/// controller is read from the live arena or LKI (controller at attack
-/// time ≈ controller now; a mid-combat control change after declaring
-/// is not tracked — documented approximation).
+/// Did `player` attack with any creature this turn? (Raid.) The creature may
+/// have left since, or be another player's now
+/// ([`crate::state::TurnHistory::attackers`]).
 pub fn player_attacked_this_turn(state: &GameState, player: PlayerId) -> bool {
     this_turn_events(state).iter().any(|ev| {
-        if let crate::events::GameEvent::CreatureAttacks { attacker, .. } = ev {
-            state.objects.get(*attacker)
-                .or_else(|| state.lki(*attacker))
-                .is_some_and(|o| o.controller == player)
-        } else {
-            false
-        }
+        let crate::events::GameEvent::CreatureAttacks { attacker, .. } = ev else { return false };
+        state.turn_history.attackers.get(attacker).copied()
+            .or_else(|| state.object_or_lki(*attacker).map(|o| o.controller)) == Some(player)
     })
 }
 
 /// Did a permanent under `player`'s control leave the battlefield this turn?
-/// (Revolt — CR 702.116.) The controller is read from the live arena or LKI,
-/// since a left permanent is gone; a control change before it left is not
-/// tracked (documented approximation, as with [`player_attacked_this_turn`]).
+/// (Revolt — CR 702.116.) It counts for the player who controlled it as it
+/// left ([`crate::state::TurnHistory::departures`]).
 pub fn permanent_left_battlefield_this_turn(state: &GameState, player: PlayerId) -> bool {
     this_turn_events(state).iter().any(|ev| {
-        if let crate::events::GameEvent::LeavesBattlefield { object_id, .. } = ev {
-            state.objects.get(*object_id)
-                .or_else(|| state.lki(*object_id))
-                .is_some_and(|o| o.controller == player)
-        } else {
-            false
-        }
+        let crate::events::GameEvent::LeavesBattlefield { object_id, .. } = ev else { return false };
+        state.turn_history.departures.get(object_id).map(|o| &**o)
+            .or_else(|| state.object_or_lki(*object_id))
+            .is_some_and(|o| o.controller == player)
     })
 }
 
@@ -527,17 +543,7 @@ pub fn permanent_left_battlefield_this_turn(state: &GameState, player: PlayerId)
 /// though they also emit `Dies` — A1.5cn). Morbid ("if a creature died this
 /// turn") and "for each creature that died this turn" scaling.
 pub fn creatures_died_this_turn(state: &GameState) -> u32 {
-    this_turn_events(state).iter().filter(|ev| match ev {
-        crate::events::GameEvent::Dies { object_id } => {
-            if let Some(&(_, was_creature)) = state.turn_deaths.get(object_id) {
-                was_creature
-            } else {
-                state.object_or_lki(*object_id)
-                    .map_or(true, |o| o.is_creature())
-            }
-        }
-        _ => false,
-    }).count() as u32
+    died_this_turn(state).filter(|o| o.is_none_or(|o| o.is_creature())).count() as u32
 }
 
 /// Total life `player` has lost this turn. Sums
@@ -578,24 +584,24 @@ pub fn entered_battlefield_this_turn(state: &GameState, id: ObjectId) -> bool {
 /// `you` resolves the filter's controller constraints — "a creature
 /// entered the battlefield under your control this turn" =
 /// `ObjectFilter::creature().controlled_by(ControllerConstraint::You)`.
-/// Entrants are looked up via arena-then-LKI (an entrant that already
-/// left still counts — it did enter).
+/// Each is matched as it entered ([`crate::state::TurnHistory::entries`]):
+/// one that has since died or changed controller still counts, and a land
+/// that has since become a creature is not a creature that entered.
 pub fn entered_this_turn_matching(
     state: &GameState,
     filter: &ObjectFilter,
     you: PlayerId,
 ) -> u32 {
-    let mut n = 0u32;
-    for ev in this_turn_events(state) {
-        if let crate::events::GameEvent::EntersBattlefield { object_id, .. } = ev {
-            let obj = state.objects.get(*object_id)
-                .or_else(|| state.lki(*object_id));
-            if let Some(o) = obj {
-                if filter.matches(o, state, you) { n += 1; }
-            }
+    this_turn_events(state).iter().filter(|ev| {
+        let crate::events::GameEvent::EntersBattlefield { object_id, .. } = ev else { return false };
+        match state.turn_history.entries.get(object_id) {
+            // The recorded characteristics: `matches` would look the object
+            // up again and read what it is now.
+            Some(o) => filter.matches_in_layer(
+                o, &o.characteristics, state, crate::objects::NULL_OBJECT_ID, you),
+            None => state.object_or_lki(*object_id).is_some_and(|o| filter.matches(o, state, you)),
         }
-    }
-    n
+    }).count() as u32
 }
 
 /// Events of the turn that JUST ended — the slice between last turn's
@@ -713,17 +719,9 @@ pub fn distinct_mana_values_in_graveyard(
 /// this turn" (Fresh Meat-class), which the all-player count over-states.
 pub fn creatures_died_this_turn_controlled_by(state: &GameState, player: PlayerId) -> u32 {
     if !valid(state, player) { return 0; }
-    this_turn_events(state).iter().filter(|ev| match ev {
-        crate::events::GameEvent::Dies { object_id } => {
-            if let Some(&(ctrl, was_creature)) = state.turn_deaths.get(object_id) {
-                was_creature && ctrl == player
-            } else {
-                state.object_or_lki(*object_id)
-                    .is_some_and(|o| o.controller == player && o.is_creature())
-            }
-        }
-        _ => false,
-    }).count() as u32
+    died_this_turn(state).flatten()
+        .filter(|o| o.controller == player && o.is_creature())
+        .count() as u32
 }
 
 /// The IDs (not just the count) of cards in `player`'s graveyard matching
