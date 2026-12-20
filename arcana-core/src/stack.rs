@@ -657,6 +657,7 @@ impl GameState {
                 panic!("emit_spell_cast: stack entry {stack_entry_id} is not a spell"));
             (card_id, entry.controller, entry.targets.clone(), entry.mana_spent)
         };
+        self.record_cast(stack_entry_id);
         let player = self.player_mut(controller);
         player.spells_cast_this_game = player.spells_cast_this_game.saturating_add(1);
         self.emit(GameEvent::SpellCast {
@@ -665,6 +666,19 @@ impl GameState {
             controller,
             targets,
             mana_spent,
+        });
+    }
+
+    /// Enter the spell in [`Self::turn_casts`] as it stands now, with its
+    /// computed characteristics: a Changeling spell is every creature type.
+    fn record_cast(&mut self, stack_entry_id: ObjectId) {
+        let x_value = self.find_stack_entry(stack_entry_id).and_then(|e| e.x_value);
+        let Some(mut spell) = self.objects.get(stack_entry_id).cloned() else { return };
+        if let Some(chars) = self.compute_characteristics(stack_entry_id) {
+            spell.characteristics = chars;
+        }
+        self.turn_casts.insert(stack_entry_id, crate::state::CastSpell {
+            spell: std::sync::Arc::new(spell), x_value,
         });
     }
 

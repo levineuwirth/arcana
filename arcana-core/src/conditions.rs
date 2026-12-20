@@ -145,18 +145,14 @@ pub fn you_gained_life_this_turn(state: &GameState, you: PlayerId) -> bool {
 
 /// "if you've cast a/an [filter] spell this turn" — e.g. noncreature:
 /// `ObjectFilter::new().without_types(TypeLine::CREATURE.into())`.
-/// The filter is matched against the cast spell's stack object (arena
-/// or LKI); controller is hard-scoped to `you`.
+/// The filter is matched against the spell as it was cast; only `you`
+/// count as its caster.
 pub fn you_cast_matching_this_turn(
     state: &GameState,
     you: PlayerId,
     filter: &ObjectFilter,
 ) -> bool {
-    let scoped = ObjectFilter {
-        controller: Some(crate::targets::ControllerConstraint::You),
-        ..filter.clone()
-    };
-    crate::script::spells_cast_this_turn(state, &scoped, you) >= 1
+    crate::script::spells_cast_this_turn(state, filter, you) >= 1
 }
 
 /// "if a [filter] entered the battlefield this turn" — e.g. "a

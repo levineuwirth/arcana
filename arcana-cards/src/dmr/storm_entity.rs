@@ -56,7 +56,7 @@ fn enter_with_counters(
 ) -> Vec<Effect> {
     // "for each OTHER spell cast this turn" — the spell that became this
     // creature is itself counted, so subtract one.
-    let total = script::spells_cast_this_turn(state, &ObjectFilter::new(), trig.controller);
+    let total = script::spells_cast_this_turn_by_any_player(state, &ObjectFilter::new(), trig.controller);
     let others = total.saturating_sub(1);
     if others == 0 {
         return Vec::new();
