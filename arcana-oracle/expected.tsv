@@ -2,7 +2,7 @@
 # file, id, outcome, class (engine, card, adapter, oracle, untriaged), reason.
 # Regenerate with PREME_ORACLE_UPDATE=1, then read the diff.
 scenarios	15800
-selected	10178
+selected	10196
 scenarios/cards/abattoir-ghoul.yaml	gains-life-equal-to-increased-last-known-toughness	fail	untriaged	step 5 expect: alice has 20 life, not 23
 scenarios/cards/abattoir-ghoul.yaml	gains-life-equal-to-reduced-last-known-toughness	fail	untriaged	step 9 expect: alice has 20 life, not 22
 scenarios/cards/abnormal-endurance.yaml	returns-once-as-new-creature-and-second-death-does-not-return	fail	untriaged	step 7 expect: 0 on the stack, not 1
@@ -325,6 +325,9 @@ scenarios/cards/banishing-light.yaml	exiled-aura-returns-bypassing-hexproof	unsu
 scenarios/cards/banishing-light.yaml	exiled-aura-with-no-legal-object-stays-in-exile	fail	untriaged	step 10 expect: pacifism zone is graveyard, not exile
 scenarios/cards/banishing-light.yaml	exiled-token-ceases-to-exist	unsupported	adapter	setup.object.token_of
 scenarios/cards/barbed-field.yaml	enchanted-land-damage-not-prevented-by-red-source-prevention	unsupported	adapter	activate.from
+scenarios/cards/bard-the-bowman.yaml	absent-for-second-draw-cannot-trigger-until-next-turn	unsupported	adapter	start in upkeep
+scenarios/cards/bard-the-bowman.yaml	enters-after-first-draw-triggers-on-second-not-third-or-fourth	unsupported	adapter	start in upkeep
+scenarios/cards/bard-the-bowman.yaml	token-created-during-second-draw-resolution-can-be-targeted	prompt	engine	A1.5ac (Shroud not enforced in targets.rs, so shrouded Bard stays targetable alongside the Glimmer token)
 scenarios/cards/barls-cage.yaml	can-target-untapped-creature	fail	untriaged	step 7 expect: elves tapped is false, not true
 scenarios/cards/barls-cage.yaml	controller-change-applies-to-new-controllers-next-untap-step	fail	untriaged	step 6 expect: cub tapped is false, not true
 scenarios/cards/barls-cage.yaml	does-not-prevent-untapping-from-other-effects	fail	untriaged	step 11 expect: elves tapped is false, not true
@@ -2164,6 +2167,8 @@ scenarios/cards/labyrinth-adversary.yaml	opponent-responds-to-reflexive-trigger-
 scenarios/cards/labyrinth-adversary.yaml	reflexive-trigger-targets-creature-entered-after-attack-trigger	fail	untriaged	step 9 expect: 0 on the stack, not 1
 scenarios/cards/labyrinth-minotaur.yaml	control-change-applies-to-new-controllers-next-untap-step	fail	untriaged	step 11 expect: cub tapped is false, not true
 scenarios/cards/labyrinth-minotaur.yaml	untapped-at-next-untap-step-expires-effect	partial	untriaged	never asked for trigger_targets
+scenarios/cards/lakeshore-apothecary.yaml	absent-on-second-draw-never-triggers-that-turn-resets-next-turn	unsupported	adapter	start in upkeep
+scenarios/cards/lakeshore-apothecary.yaml	enters-after-first-draw-triggers-on-second-not-third-or-fourth	unsupported	adapter	start in upkeep
 scenarios/cards/lambholt-harrier.yaml	activated-before-blockers-prevents-blocking	fail	untriaged	step 3 illegal: accepted an illegal move: Block([("cub", "vampire")])
 scenarios/cards/lampad-of-deaths-vigil.yaml	can-sacrifice-itself-to-pay-own-ability	unsupported	adapter	activate.sacrifice
 scenarios/cards/lantern-spirit.yaml	only-controller-may-activate-returns-to-owners-hand	fail	untriaged	step 3 expect: spirit controller is player 0, not bob
@@ -2470,6 +2475,8 @@ scenarios/cards/mirage-mesa.yaml	enters-tapped-chooses-color-and-produces-only-c
 scenarios/cards/mirage-mesa.yaml	reentering-resets-linked-color-choice	fail	untriaged	step 9 illegal: accepted an illegal move: Cast(Play { card: "growth", targets: Some(["pup"]), pay: None, x: None })
 scenarios/cards/mirage-mesa.yaml	two-mirage-mesas-track-chosen-colors-independently	unsupported	adapter	step 6 activate: which ability
 scenarios/cards/mirkwood-channeler.yaml	counts-forests-on-resolution-not-trigger-and-stays-fixed	fail	untriaged	step 8 expect: elves power is Some(5), not 4; elves toughness is Some(5), not 4
+scenarios/cards/mirkwood-pathmaker.yaml	cda-works-in-hand-graveyard-exile-library-and-stack	fail	engine	A1.5ef (PtValue::Star CDAs only evaluate on the battlefield, not off-battlefield zones, CR 604.3)
+scenarios/cards/mirkwood-pathmaker.yaml	squad-rallier-reads-library-power-from-cda	fail	engine	A1.5ef (PtValue::Star CDAs do not evaluate in the library, CR 604.3)
 scenarios/cards/mirri-the-cursed.yaml	attacking-mirri-gets-counter-before-regular-combat-damage-and-survives	fail	untriaged	step 7 expect: 1 on the stack, not 0
 scenarios/cards/mirri-the-cursed.yaml	blocking-mirri-gets-counter-before-regular-combat-damage-and-survives	fail	untriaged	step 7 expect: 1 on the stack, not 0
 scenarios/cards/mirri-the-cursed.yaml	mirri-kills-blocker-in-first-strike-and-takes-no-damage	fail	untriaged	step 3 expect: 0 on the stack, not 1

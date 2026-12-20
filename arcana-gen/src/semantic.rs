@@ -152,12 +152,15 @@ pub fn stub_reason_with_oracle(
     if shape == Some("Equipment") && clean.contains(".with_equip(") {
         return None;
     }
-    // Permanents whose ONLY printed non-keyword rules text is an enters-with
-    // replacement (e.g. Diregraf Ghoul's "This creature enters tapped.") are
-    // functional through `.with_enters_with(...)` alone — no `Effect::` is
-    // required. Cards with any other rules text (e.g. enters with counters
-    // plus a trigger/activation) must still construct an `Effect::`.
-    if clean.contains(".with_enters_with(") && oracle_is_enters_with_only(oracle) {
+    // Permanents whose ONLY printed non-keyword rules text is covered by
+    // non-`Effect::` CardDefinition builders — enters-with replacements (e.g.
+    // Diregraf Ghoul), self spell-cost reduction (e.g. Dreaded Bat-Cloud, The
+    // Lord of the Eagles), or uncounterability (e.g. Gigantic Big Bear) — are
+    // functional without constructing an `Effect::`. Each non-keyword clause
+    // in the stripped oracle text must be matched by its corresponding
+    // builder/field in `clean`, so cards with any additional unimplemented
+    // ability stay quarantined as stubs.
+    if oracle_is_non_effect_only(oracle, &clean) {
         return None;
     }
     Some(format!(
@@ -169,11 +172,14 @@ pub fn stub_reason_with_oracle(
 }
 
 /// True when `oracle` (after stripping reminder text) consists exclusively of
-/// one or more single-sentence enters-with replacement lines ("… enters tapped."
-/// / "… enters with …") plus optional evergreen keyword lines (no `:`, no
-/// trigger words, no other sentences). Returns `false` for empty oracle text so
-/// callers without oracle text fail closed.
-fn oracle_is_enters_with_only(oracle: &str) -> bool {
+/// single-sentence non-`Effect::` clauses that are each implemented in `clean`
+/// (`enters tapped` / `enters with` → `.with_enters_with(`,
+/// `this spell costs … less to cast` → `.with_spell_cost_reduction(`,
+/// `this spell can't be countered.` → `cant_be_countered: true`), plus
+/// optional evergreen keyword lines (no `:`, no trigger words, no other
+/// sentences). Returns `false` for empty oracle text so callers without oracle
+/// text fail closed.
+fn oracle_is_non_effect_only(oracle: &str, clean: &str) -> bool {
     const KEYWORD_WORDS: &[&str] = &[
         "deathtouch", "defender", "double", "first", "flash", "flying",
         "haste", "hexproof", "indestructible", "lifelink", "menace",
@@ -188,26 +194,41 @@ fn oracle_is_enters_with_only(oracle: &str) -> bool {
     if lines.is_empty() {
         return false;
     }
-    let mut saw_enters_with = false;
+    let mut saw_clause = false;
     for line in &lines {
         if line.contains(':') {
             return false;
         }
+        let is_single_sentence = |s: &str| -> bool {
+            !s.starts_with("when ")
+                && !s.starts_with("whenever ")
+                && !s.trim_end_matches('.').contains('.')
+        };
         let is_enters = line.contains("enters tapped")
             || line.contains("enters the battlefield tapped")
             || line.contains("enters with ")
             || line.contains("enters the battlefield with ");
         if is_enters {
-            // Must be a single replacement sentence — reject extra sentences
-            // tacked onto the same paragraph and reject triggered lines.
-            if line.starts_with("when ") || line.starts_with("whenever ") {
+            if !is_single_sentence(line) || !clean.contains(".with_enters_with(") {
                 return false;
             }
-            let body = line.trim_end_matches('.');
-            if body.contains('.') {
+            saw_clause = true;
+            continue;
+        }
+        let is_cost_reduction =
+            line.starts_with("this spell costs ") && line.contains(" less to cast");
+        if is_cost_reduction {
+            if !is_single_sentence(line) || !clean.contains(".with_spell_cost_reduction(") {
                 return false;
             }
-            saw_enters_with = true;
+            saw_clause = true;
+            continue;
+        }
+        if line == "this spell can't be countered." {
+            if !clean.contains("cant_be_countered: true") {
+                return false;
+            }
+            saw_clause = true;
             continue;
         }
         // Otherwise the line must be pure evergreen keywords (e.g. "Flying").
@@ -222,7 +243,7 @@ fn oracle_is_enters_with_only(oracle: &str) -> bool {
             return false;
         }
     }
-    saw_enters_with
+    saw_clause
 }
 
 /// Oracle phrases that denote a *resolution-time computed magnitude*
@@ -661,6 +682,57 @@ mod tests {
         );
         // Empty oracle fails closed (no exemption without verifying oracle).
         assert!(stub_reason(Some("MultiAbilityCreature"), src).is_some());
+    }
+
+    #[test]
+    fn cost_reduction_and_uncounterable_only_exemptions_fail_closed() {
+        let cost_src = r#"
+            reg.register(CardDefinition::new(name, chars)
+                .with_spell_cost_reduction(morbid_reduction))
+        "#;
+        let uncounterable_src = r#"
+            let chars = Characteristics { cant_be_countered: true, ..Default::default() };
+            reg.register(CardDefinition::new(name, chars))
+        "#;
+        // Cost-reduction + keywords passes when `.with_spell_cost_reduction(` is present.
+        assert!(
+            stub_reason_with_oracle(
+                Some("MultiAbilityCreature"),
+                "This spell costs {3} less to cast if a creature died this turn.\nFlying, deathtouch",
+                cost_src,
+            )
+            .is_none()
+        );
+        // Same oracle WITHOUT `.with_spell_cost_reduction(` stays quarantined.
+        assert!(
+            stub_reason_with_oracle(
+                Some("MultiAbilityCreature"),
+                "This spell costs {3} less to cast if a creature died this turn.\nFlying, deathtouch",
+                uncounterable_src,
+            )
+            .is_some()
+        );
+        // Uncounterable + keywords passes when `cant_be_countered: true` is present.
+        assert!(
+            stub_reason_with_oracle(
+                Some("MultiAbilityCreature"),
+                "This spell can't be countered.\nHexproof, haste",
+                uncounterable_src,
+            )
+            .is_none()
+        );
+        // Extra trigger stays quarantined even if cost reduction is implemented.
+        assert!(
+            stub_reason_with_oracle(
+                Some("MultiAbilityCreature"),
+                "This spell costs {3} less to cast if a creature died this turn.\nWhen this creature enters, draw a card.",
+                cost_src,
+            )
+            .is_some()
+        );
+        // Empty oracle fails closed.
+        assert!(stub_reason(Some("MultiAbilityCreature"), cost_src).is_some());
+        assert!(stub_reason(Some("MultiAbilityCreature"), uncounterable_src).is_some());
     }
 
     #[test]
