@@ -9,3 +9,4 @@ pub mod captain_america_super_soldier;
 pub mod quicksilver_brash_blur;
 pub mod moon_girl_and_devil_dinosaur;
 pub mod namor_the_sub_mariner;
+pub mod captain_mar_vell_space_born;

@@ -169,3 +169,8 @@ pub mod magmatic_hellkite;
 pub mod thornwood_falls;
 pub mod tranquil_cove;
 pub mod blossoming_sands;
+pub mod cori_mountain_stalwart;
+pub mod focus_the_mind;
+pub mod poised_practitioner;
+pub mod rally_the_monastery;
+pub mod reverberating_summons;

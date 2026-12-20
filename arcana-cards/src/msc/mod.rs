@@ -12,3 +12,6 @@ pub mod black_widow_natasha_romanoff;
 pub mod power_boost;
 pub mod think_twice;
 pub mod cinder_glade;
+pub mod alicia_masters_skilled_sculptor;
+pub mod first_family;
+pub mod h_e_r_b_i_e_lovable_robot;

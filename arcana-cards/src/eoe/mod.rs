@@ -124,3 +124,5 @@ pub mod illvoi_infiltrator;
 pub mod haliya_ascendant_cadet;
 pub mod zookeeper_mechan;
 pub mod syr_vondam_the_lucent;
+pub mod gigastorm_titan;
+pub mod uthros_psionicist;

@@ -128,3 +128,4 @@ pub mod deluge_virtuoso;
 pub mod garrison_excavator;
 pub mod flashback;
 pub mod seize_the_spoils;
+pub mod potioner_s_trove;

@@ -445,6 +445,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::mh2::raving_visionary::register(reg); n += 1;
     crate::mh2::lucid_dreams::register(reg); n += 1;
     crate::mh2::unmarked_grave::register(reg); n += 1;
+    crate::mh2::moderation::register(reg); n += 1;
     // --- rav ---
     crate::rav::chord_of_calling::register(reg); n += 1;
     crate::rav::glass_golem::register(reg); n += 1;
@@ -1109,6 +1110,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::eld::torbran_thane_of_red_fell::register(reg); n += 1;
     crate::eld::embercleave::register(reg); n += 1;
     crate::eld::wicked_wolf::register(reg); n += 1;
+    crate::eld::deafening_silence::register(reg); n += 1;
     // --- znr ---
     crate::znr::tangled_florahedron::register(reg); n += 1;
     crate::znr::highborn_vampire::register(reg); n += 1;
@@ -4886,6 +4888,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::tdc::grisly_salvage::register(reg); n += 1;
     crate::tdc::narset_s_reversal::register(reg); n += 1;
     crate::tdc::goblin_electromancer::register(reg); n += 1;
+    crate::tdc::aligned_heart::register(reg); n += 1;
     // --- nph ---
     crate::nph::flameborn_viron::register(reg); n += 1;
     crate::nph::rotted_hystrix::register(reg); n += 1;
@@ -7503,6 +7506,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::stx::star_pupil::register(reg); n += 1;
     crate::stx::symmetry_sage::register(reg); n += 1;
     crate::stx::frost_trickster::register(reg); n += 1;
+    crate::stx::mage_duel::register(reg); n += 1;
     // --- ori ---
     crate::ori::cobblebrute::register(reg); n += 1;
     crate::ori::vastwood_gorger::register(reg); n += 1;
@@ -8263,6 +8267,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::jou::master_of_the_feast::register(reg); n += 1;
     crate::jou::riptide_chimera::register(reg); n += 1;
     crate::jou::prophetic_flamespeaker::register(reg); n += 1;
+    crate::jou::eidolon_of_rhetoric::register(reg); n += 1;
     // --- wwk ---
     crate::wwk::leatherback_baloth::register(reg); n += 1;
     crate::wwk::marsh_threader::register(reg); n += 1;
@@ -8739,6 +8744,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::j25::favored_hoplite::register(reg); n += 1;
     crate::j25::ipnu_rivulet::register(reg); n += 1;
     crate::j25::trail_of_crumbs::register(reg); n += 1;
+    crate::j25::delightful_discovery::register(reg); n += 1;
     // --- mbs ---
     crate::mbs::ogre_resister::register(reg); n += 1;
     crate::mbs::quilled_slagwurm::register(reg); n += 1;
@@ -10170,6 +10176,8 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::s2xm::galvanic_blast::register(reg); n += 1;
     crate::s2xm::ancient_stirrings::register(reg); n += 1;
     crate::s2xm::metallic_rebuke::register(reg); n += 1;
+    crate::s2xm::bone_picker::register(reg); n += 1;
+    crate::s2xm::ethersworn_canonist::register(reg); n += 1;
     // --- pcy ---
     crate::pcy::marsh_boa::register(reg); n += 1;
     crate::pcy::rib_cage_spider::register(reg); n += 1;
@@ -10428,6 +10436,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::tmt::mona_lisa_science_geek::register(reg); n += 1;
     crate::tmt::genghis_frog::register(reg); n += 1;
     crate::tmt::baxter_stockman::register(reg); n += 1;
+    crate::tmt::april_o_neil_hacktivist::register(reg); n += 1;
     // --- clb ---
     crate::clb::chardalyn_dragon::register(reg); n += 1;
     crate::clb::wyrm_s_crossing_patrol::register(reg); n += 1;
@@ -11400,6 +11409,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::afr::nadaar_selfless_paladin::register(reg); n += 1;
     crate::afr::owlbear::register(reg); n += 1;
     crate::afr::sudden_insight::register(reg); n += 1;
+    crate::afr::monk_of_the_open_hand::register(reg); n += 1;
     // --- s5dn ---
     crate::s5dn::arachnoid::register(reg); n += 1;
     crate::s5dn::lose_hope::register(reg); n += 1;
@@ -11700,6 +11710,11 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::tdm::thornwood_falls::register(reg); n += 1;
     crate::tdm::tranquil_cove::register(reg); n += 1;
     crate::tdm::blossoming_sands::register(reg); n += 1;
+    crate::tdm::cori_mountain_stalwart::register(reg); n += 1;
+    crate::tdm::focus_the_mind::register(reg); n += 1;
+    crate::tdm::poised_practitioner::register(reg); n += 1;
+    crate::tdm::rally_the_monastery::register(reg); n += 1;
+    crate::tdm::reverberating_summons::register(reg); n += 1;
     // --- blb ---
     crate::blb::brightblade_stoat::register(reg); n += 1;
     crate::blb::shrike_force::register(reg); n += 1;
@@ -13278,6 +13293,8 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::eoe::haliya_ascendant_cadet::register(reg); n += 1;
     crate::eoe::zookeeper_mechan::register(reg); n += 1;
     crate::eoe::syr_vondam_the_lucent::register(reg); n += 1;
+    crate::eoe::gigastorm_titan::register(reg); n += 1;
+    crate::eoe::uthros_psionicist::register(reg); n += 1;
     // --- nem ---
     crate::nem::skyshroud_ridgeback::register(reg); n += 1;
     crate::nem::flowstone_strike::register(reg); n += 1;
@@ -13709,6 +13726,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::sos::garrison_excavator::register(reg); n += 1;
     crate::sos::flashback::register(reg); n += 1;
     crate::sos::seize_the_spoils::register(reg); n += 1;
+    crate::sos::potioner_s_trove::register(reg); n += 1;
     // --- ddq ---
     crate::ddq::chapel_geist::register(reg); n += 1;
     crate::ddq::human_frailty::register(reg); n += 1;
@@ -14185,6 +14203,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::s40k::tyranid_harridan::register(reg); n += 1;
     crate::s40k::belisarius_cawl::register(reg); n += 1;
     crate::s40k::ultramarines_honour_guard::register(reg); n += 1;
+    crate::s40k::shadow_in_the_warp::register(reg); n += 1;
     // --- c20 ---
     crate::c20::aerial_responder::register(reg); n += 1;
     crate::c20::natural_connection::register(reg); n += 1;
@@ -15748,6 +15767,8 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::otj::holy_cow::register(reg); n += 1;
     crate::otj::gisa_the_hellraiser::register(reg); n += 1;
     crate::otj::duelist_of_the_mind::register(reg); n += 1;
+    crate::otj::high_noon::register(reg); n += 1;
+    crate::otj::thunder_salvo::register(reg); n += 1;
     // --- pls ---
     crate::pls::ancient_spider::register(reg); n += 1;
     crate::pls::strafe::register(reg); n += 1;
@@ -17258,6 +17279,8 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::soc::faithless_looting::register(reg); n += 1;
     crate::soc::mystic_sanctuary::register(reg); n += 1;
     crate::soc::temple_of_epiphany::register(reg); n += 1;
+    crate::soc::hall_of_oracles::register(reg); n += 1;
+    crate::soc::mortality_spear::register(reg); n += 1;
     // --- woe ---
     crate::woe::taken_by_nightmares::register(reg); n += 1;
     crate::woe::plunge_into_winter::register(reg); n += 1;
@@ -19462,6 +19485,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::mb2::sigardian_evangel::register(reg); n += 1;
     crate::mb2::vuzzle_spaceship::register(reg); n += 1;
     crate::mb2::anax_and_cymede_kynaios_and_tiro::register(reg); n += 1;
+    crate::mb2::stone_drake::register(reg); n += 1;
     // --- ddm ---
     crate::ddm::ray_of_command::register(reg); n += 1;
     crate::ddm::consume_strength::register(reg); n += 1;
@@ -20659,6 +20683,9 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::msc::power_boost::register(reg); n += 1;
     crate::msc::think_twice::register(reg); n += 1;
     crate::msc::cinder_glade::register(reg); n += 1;
+    crate::msc::alicia_masters_skilled_sculptor::register(reg); n += 1;
+    crate::msc::first_family::register(reg); n += 1;
+    crate::msc::h_e_r_b_i_e_lovable_robot::register(reg); n += 1;
     // --- hob ---
     crate::hob::wood_elves::register(reg); n += 1;
     crate::hob::bilbo_luckwearer_burglar_s_plot::register(reg); n += 1;
@@ -20744,6 +20771,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::hob::wargling::register(reg); n += 1;
     crate::hob::well_worn_spatula::register(reg); n += 1;
     crate::hob::wilderland_scrounger::register(reg); n += 1;
+    crate::hob::radagast_of_rhosgobel::register(reg); n += 1;
     // --- znc ---
     crate::znc::sygg_river_cutthroat::register(reg); n += 1;
     crate::znc::master_thief::register(reg); n += 1;
@@ -20944,6 +20972,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::msh::quicksilver_brash_blur::register(reg); n += 1;
     crate::msh::moon_girl_and_devil_dinosaur::register(reg); n += 1;
     crate::msh::namor_the_sub_mariner::register(reg); n += 1;
+    crate::msh::captain_mar_vell_space_born::register(reg); n += 1;
     // --- blc ---
     crate::blc::gourmand_s_talent::register(reg); n += 1;
     crate::blc::fisher_s_talent::register(reg); n += 1;
@@ -21263,6 +21292,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::fra::yoshimaru_scrappy_stray::register(reg); n += 1;
     crate::fra::your_fate_ends_here::register(reg); n += 1;
     crate::fra::yuriko_hope_from_the_shadows::register(reg); n += 1;
+    crate::fra::traxos_academy_guardian::register(reg); n += 1;
     // --- pcel ---
     crate::pcel::deb_thomas::register(reg); n += 1;
     crate::pcel::robot_chicken::register(reg); n += 1;
@@ -21312,5 +21342,7 @@ pub fn register_all(reg: &mut CardRegistry) -> usize {
     crate::hoc::elvish_archdruid::register(reg); n += 1;
     // --- frc ---
     crate::frc::lingering_souls::register(reg); n += 1;
+    // --- slc ---
+    crate::slc::doctor_strange_master_of_magic::register(reg); n += 1;
     n
 }

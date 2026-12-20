@@ -130,3 +130,4 @@ pub mod yargle_goliath_of_otaria;
 pub mod yoshimaru_scrappy_stray;
 pub mod your_fate_ends_here;
 pub mod yuriko_hope_from_the_shadows;
+pub mod traxos_academy_guardian;

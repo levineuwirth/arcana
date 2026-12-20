@@ -181,3 +181,4 @@ pub mod flumph;
 pub mod nadaar_selfless_paladin;
 pub mod owlbear;
 pub mod sudden_insight;
+pub mod monk_of_the_open_hand;

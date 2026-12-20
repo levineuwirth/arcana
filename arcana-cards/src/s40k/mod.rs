@@ -120,3 +120,4 @@ pub mod sicarian_infiltrator;
 pub mod tyranid_harridan;
 pub mod belisarius_cawl;
 pub mod ultramarines_honour_guard;
+pub mod shadow_in_the_warp;

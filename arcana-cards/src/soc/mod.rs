@@ -228,3 +228,5 @@ pub mod lotus_field;
 pub mod faithless_looting;
 pub mod mystic_sanctuary;
 pub mod temple_of_epiphany;
+pub mod hall_of_oracles;
+pub mod mortality_spear;

@@ -164,3 +164,5 @@ pub mod bounding_felidar;
 pub mod holy_cow;
 pub mod gisa_the_hellraiser;
 pub mod duelist_of_the_mind;
+pub mod high_noon;
+pub mod thunder_salvo;

@@ -129,3 +129,4 @@ pub mod a_dueling_coach;
 pub mod star_pupil;
 pub mod symmetry_sage;
 pub mod frost_trickster;
+pub mod mage_duel;
