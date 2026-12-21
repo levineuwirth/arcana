@@ -477,6 +477,23 @@ pub fn self_exerted(event: &GameEvent, _state: &GameState, source: ObjectId) -> 
     matches!(event, GameEvent::Exerted { object_id, .. } if *object_id == source)
 }
 
+/// "When this creature enters, if you cast it": matches the source's own entry
+/// as a spell that was cast. A token, a copy of a spell, or a card put onto the
+/// battlefield was not cast, and does not trigger (CR 603.4). For
+/// [`TriggerCondition::Custom`].
+pub fn self_entered_by_cast(event: &GameEvent, _state: &GameState, source: ObjectId) -> bool {
+    matches!(event, GameEvent::EntersBattlefield { object_id, was_cast: true, .. }
+        if *object_id == source)
+}
+
+/// "When this creature enters from your hand": matches the source's own entry
+/// straight from its controller's hand; a spell that was cast enters from the
+/// stack. For [`TriggerCondition::Custom`].
+pub fn self_entered_from_your_hand(event: &GameEvent, state: &GameState, source: ObjectId) -> bool {
+    matches!(event, GameEvent::EntersBattlefield { object_id, from_zone: Zone::Hand(p), .. }
+        if *object_id == source && state.object_or_lki(source).is_some_and(|o| o.controller == *p))
+}
+
 /// "Whenever you draw your second card each turn" is
 /// `TriggerCondition::Custom(your_nth_draw::<2>)`. It matches the Nth draw
 /// itself, so drawing three cards at once triggers it once, and a later draw

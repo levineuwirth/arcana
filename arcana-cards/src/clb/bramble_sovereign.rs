@@ -1,13 +1,13 @@
 //! Bramble Sovereign — `{2}{G}{G}` 4/4 green Dryad.
 //! "Whenever another nontoken creature enters, you may pay {1}{G}. If you do,
 //! that creature's controller creates a token that's a copy of that creature."
-//! GAP: "you may pay {1}{G}" optional cost not in engine effect catalog;
-//! entering_object's controller (not trig.controller) not directly accessible.
+//! GAP: the optional {1}{G} is not asked for; the copy is made unconditionally.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter};
 use arcana_core::triggers::{
@@ -51,13 +51,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn on_creature_enters(
-    _state: &GameState,
+    state: &GameState,
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let id = trig.entering_object().unwrap_or(trig.source);
-    // GAP: "you may pay {1}{G}" optional cost not expressible; creating copy
-    // unconditionally as best-effort. Entering creature's controller (not
-    // trig.controller) should be used but is not accessible via accessors.
-    vec![Effect::CopyPermanent { target: id }]
+    // GAP: "you may pay {1}{G}" is not asked for; the copy is made
+    // unconditionally as best-effort.
+    let controller = script::target_controller(state, id, trig.controller);
+    vec![Effect::CopyPermanentFor { target: id, controller }]
 }
