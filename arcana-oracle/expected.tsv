@@ -1135,8 +1135,6 @@ scenarios/cards/elder-gargaroth.yaml	attack-beast-token-cannot-attack-same-comba
 scenarios/cards/elder-gargaroth.yaml	block-beast-token-cannot-block-same-combat-even-with-haste	fail	untriaged	step 2 expect: 0 on the stack, not 1
 scenarios/cards/elder-gargaroth.yaml	players-can-cast-spells-after-attack-trigger-before-blockers	fail	untriaged	step 2 expect: unsummon zone is library, not hand
 scenarios/cards/elder-gargaroth.yaml	players-can-cast-spells-after-block-trigger-before-combat-damage	fail	untriaged	step 3 expect: alice_growth zone is library, not hand
-scenarios/cards/electropotence.yaml	lifelink-and-deathtouch-apply-even-after-creature-leaves	fail	engine	A1.5ep
-scenarios/cards/electropotence.yaml	wither-applies-even-after-creature-leaves	fail	engine	A1.5ep
 scenarios/cards/electrostatic-field.yaml	trigger-resolves-before-triggering-spell	unsupported	adapter	cast.mode
 scenarios/cards/elementalist-adept.yaml	flash-cast-on-opponents-turn-to-block	partial	adapter	object.colors, object.has, object.subtypes
 scenarios/cards/elementalist-adept.yaml	prowess-triggers-on-noncreature-spell	fail	untriaged	step 1 expect: 1 on the stack, not 2

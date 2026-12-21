@@ -481,7 +481,7 @@ impl GameState {
         if let DamageTarget::Object(target_id) = target {
             let source_is_spell = self.object_or_lki(source)
                 .is_some_and(|o| o.zone == crate::zones::Zone::Stack);
-            if let Some(src_chars) = self.characteristics_view(source) {
+            if let Some(src_chars) = self.damage_source_view(source) {
                 if self.is_protected_from_source(target_id, &src_chars, source_is_spell) {
                     return;
                 }
@@ -498,24 +498,31 @@ impl GameState {
         if amount == 0 { return; }
         // CR 702.90/702.91/702.180 — wither / infect / toxic reshape
         // how this source's damage lands. Read from the source's
-        // post-layer keywords so granted wither/infect counts too.
-        let (deals_minus_counters, player_poison_not_life, toxic_n) = {
+        // post-layer keywords so granted wither/infect counts too, and
+        // from its last known ones if it has left (A1.5ep), as are
+        // deathtouch and lifelink (CR 702.2b, 702.15b).
+        let (deals_minus_counters, player_poison_not_life, toxic_n, source_has_dt, lifelink) = {
             let (mut wither_like, mut infect, mut toxic) = (false, false, 0u32);
-            for k in self.effective_keywords(source) {
+            let (mut deathtouch, mut lifelink) = (false, false);
+            let keywords = if self.objects.get(source).is_some() {
+                self.effective_keywords(source)
+            } else {
+                self.damage_source_view(source).map_or_else(Vec::new, |c| c.keywords.clone())
+            };
+            for k in keywords {
                 match k {
+                    KeywordAbility::Deathtouch => deathtouch = true,
+                    KeywordAbility::Lifelink => lifelink = true,
                     KeywordAbility::Wither => wither_like = true,
                     KeywordAbility::Infect => { wither_like = true; infect = true; }
                     KeywordAbility::Toxic(n) => toxic += n as u32,
                     _ => {}
                 }
             }
-            (wither_like, infect, toxic)
+            (wither_like, infect, toxic, deathtouch, lifelink)
         };
         match target {
             DamageTarget::Object(id) => {
-                // CR 702.2b — Deathtouch damage flags the target for
-                // the SBA regardless of how much damage is marked.
-                let source_has_dt = self.has_keyword(source, &KeywordAbility::Deathtouch);
                 // The recipient's current types, through the layers: a
                 // permanent that has become, or stopped being, a
                 // planeswalker, battle or creature takes damage as what it
@@ -564,6 +571,8 @@ impl GameState {
                     } else {
                         obj.mark_damage(amount);
                     }
+                    // CR 702.2b — Deathtouch damage flags the target for
+                    // the SBA regardless of how much damage is marked.
                     if source_has_dt {
                         obj.has_deathtouch_damage = true;
                     }
@@ -611,11 +620,10 @@ impl GameState {
 
         // CR 702.15b — Lifelink: damage dealt by a source with
         // lifelink also causes its controller to gain that much life.
-        // Reads the current controller of the source; if the source
-        // has left the battlefield, its controller is still recorded
-        // on the departed object (arena survives past the zone).
-        if self.has_keyword(source, &KeywordAbility::Lifelink) {
-            if let Some(controller) = self.objects.get(source).map(|o| o.controller) {
+        // Reads the current controller of the source, or its last one
+        // if it has left.
+        if lifelink {
+            if let Some(controller) = self.object_or_lki(source).map(|o| o.controller) {
                 // Routed through the life-gain choke point so
                 // doubling replacements apply to lifelink too.
                 self.gain_life(controller, amount);

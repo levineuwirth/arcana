@@ -1,10 +1,11 @@
 //! What an ability asks about a permanent that has left is answered as it last
 //! existed (CR 608.2h; A1.5el): its counters, its power and toughness, and who
-//! controlled it.
+//! controlled it. So is what it was when it deals damage afterwards (A1.5ep).
 
 use arcana_core::actions::Action;
 use arcana_core::engine;
-use arcana_core::events::MoveCause;
+use arcana_core::effects::{KeywordAbility, ProtectionQuality};
+use arcana_core::events::{DamageTarget, GameEvent, MoveCause};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::legal_actions::legal_actions;
 use arcana_core::mana::ManaCost;
@@ -12,9 +13,10 @@ use arcana_core::objects::{Characteristics, GameObject, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::TargetChoice;
+use arcana_core::targets::{ObjectFilter, TargetChoice, TargetFilter};
+use arcana_core::triggers::TriggerCondition;
 use arcana_core::turn::{Phase, Step};
-use arcana_core::types::{CounterKind, ManaColor, PlayerId, PtValue, SupertypeSet, TypeLine};
+use arcana_core::types::{Color, ColorSet, CounterKind, ManaColor, PlayerId, PtValue, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 const INSTANT: &str = "Test Instant";
@@ -306,4 +308,98 @@ fn a_counter_not_placed_is_not_counted() {
         let s = resolve_all(s, &reg);
         assert_eq!(s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.is_token).count(), soldiers, "leaves: {leaves}");
     }
+}
+
+/// `source` is red and has `keywords`, by effects that end as it leaves.
+fn grant(s: &mut GameState, source: ObjectId, keywords: &[KeywordAbility]) {
+    for k in keywords {
+        s.add_continuous_effect(ContinuousEffect::grant_keyword(source, source, k.clone(), Duration::EndOfTurn));
+    }
+    s.add_continuous_effect(ContinuousEffect::set_color(source, source, ColorSet::red(), Duration::EndOfTurn));
+}
+
+/// Damage from a source that has left has the keywords it had, and lifelink
+/// is for whoever controlled it (CR 702.2b, 702.15b, 702.80a, 702.90b).
+#[test]
+fn damage_from_the_dead_keeps_its_keywords() {
+    let reg = registry();
+    for leaves in [false, true] {
+        let hit = |keywords: &[KeywordAbility], player: bool| {
+            let mut s = table(&reg);
+            let foe = put(&mut s, &reg, 1, Zone::Battlefield, GIANT);
+            let source = put(&mut s, &reg, 0, Zone::Battlefield, BEAR);
+            grant(&mut s, source, keywords);
+            s.objects.get_mut(source).unwrap().controller = 1;
+            if leaves { dies(&mut s, source); }
+            let target = if player { DamageTarget::Player(0) } else { DamageTarget::Object(foe) };
+            s.deal_damage(source, target, 2, false);
+            let foe = s.objects.get(foe).unwrap();
+            (foe.damage_marked, foe.count_counters(CounterKind::MinusOneMinusOne), foe.has_deathtouch_damage,
+                s.player(0).life, s.player(1).life, s.player(0).poison_counters)
+        };
+        use KeywordAbility::{Deathtouch, Infect, Lifelink, Wither};
+        assert_eq!(hit(&[], false), (2, 0, false, 20, 20, 0), "leaves: {leaves}");
+        assert_eq!(hit(&[Deathtouch], false), (2, 0, true, 20, 20, 0), "leaves: {leaves}");
+        assert_eq!(hit(&[Wither], false), (0, 2, false, 20, 20, 0), "leaves: {leaves}");
+        assert_eq!(hit(&[Lifelink], false), (2, 0, false, 20, 22, 0), "its controller, leaves: {leaves}");
+        assert_eq!(hit(&[Infect], true), (0, 0, false, 20, 20, 2), "leaves: {leaves}");
+    }
+}
+
+/// Protection, prevention, doubling and "whenever a red source deals damage"
+/// ask what a source that has left was.
+#[test]
+fn damage_from_the_dead_is_from_a_red_creature() {
+    let reg = registry();
+    for leaves in [false, true] {
+        // `other` is a permanent of player 0 that watches the source.
+        let hit = |other: Option<&str>, shield: bool| {
+            let mut s = table(&reg);
+            if let Some(other) = other {
+                enters(&mut s, &reg, 0, other);
+                s = cast(s, &reg, 0, INSTANT);
+            }
+            let foe = put(&mut s, &reg, 1, Zone::Battlefield, GIANT);
+            if shield {
+                s.objects.get_mut(foe).unwrap().characteristics.keywords
+                    .push(KeywordAbility::Protection(ProtectionQuality::Color(Color::Red)));
+            }
+            let source = put(&mut s, &reg, 0, Zone::Battlefield, BEAR);
+            grant(&mut s, source, &[]);
+            if leaves { dies(&mut s, source); }
+            s.deal_damage(source, DamageTarget::Object(foe), 1, false);
+            s.deal_damage(source, DamageTarget::Player(0), 3, false);
+            let red = TriggerCondition::DamageDealt {
+                source_filter: ObjectFilter::creature().with_colors(ColorSet::red()),
+                target_filter: TargetFilter::Player, combat_only: false,
+            };
+            let event = GameEvent::DamageDealt {
+                source, target: DamageTarget::Player(0), amount: 3, is_combat: false,
+            };
+            assert!(red.matches(&event, foe, 1, &s), "leaves: {leaves}");
+            (s.objects.get(foe).unwrap().damage_marked, s.player(0).life)
+        };
+        assert_eq!(hit(None, false), (1, 17), "leaves: {leaves}");
+        assert_eq!(hit(None, true), (0, 17), "protection from red, leaves: {leaves}");
+        assert_eq!(hit(Some("Sphere of Law"), false), (1, 19), "leaves: {leaves}");
+        assert_eq!(hit(Some("Gratuitous Violence"), false), (2, 14), "leaves: {leaves}");
+    }
+}
+
+/// The same through a card: "Sacrifice this creature: it deals damage equal to
+/// its power to any target".
+#[test]
+fn a_sacrificed_lifelinker_gains_life() {
+    let reg = registry();
+    let mut s = table(&reg);
+    let id = put(&mut s, &reg, 0, Zone::Battlefield, "Ghitu Fire-Eater");
+    s.objects.get_mut(id).unwrap().status.summoning_sick = false;
+    grant(&mut s, id, &[KeywordAbility::Lifelink]);
+    let act = legal_actions(&s, &reg).into_iter().find(|a| matches!(a,
+        Action::ActivateAbility { source, targets, .. } if *source == id
+            && format!("{targets:?}").contains("Player(1)"))).expect("its ability");
+    let (s, _) = engine::step(s, act, &reg);
+    assert!(s.objects.get(id).is_none(), "sacrificed");
+    let s = resolve_all(s, &reg);
+    assert_eq!((s.player(0).life, s.player(1).life), (22, 18));
 }

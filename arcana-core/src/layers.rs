@@ -3093,6 +3093,18 @@ impl GameState {
             .or_else(|| self.last_known_characteristics(object_id).map(CharsView::Printed))
     }
 
+    /// The characteristics of `source` as it deals damage: its current ones,
+    /// or, if it has left, those it last had (CR 608.2h, 113.7a). A card that
+    /// left another zone than the battlefield has its printed ones. `None` for
+    /// an id nothing is known of.
+    pub(crate) fn damage_source_view(&self, source: ObjectId) -> Option<CharsView<'_>> {
+        self.characteristics_view(source).or_else(|| {
+            self.last_known_characteristics(source)
+                .or_else(|| self.lki(source).map(|o| &o.characteristics))
+                .map(CharsView::Printed)
+        })
+    }
+
     /// Run the CR 613 layer pipeline for `object_id` and return its
     /// current computed characteristics. Returns `None` if the object
     /// isn't in the arena.

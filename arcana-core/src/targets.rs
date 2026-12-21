@@ -963,6 +963,20 @@ impl ObjectFilter {
         self.matches_inner(obj, state, source_controller, true, None, source)
     }
 
+    /// Match `id` as it is, or, if it has left, as it last existed with every
+    /// effect then on it (CR 608.2h). `None` if nothing is known of it.
+    pub(crate) fn matches_or_last_known(
+        &self, id: ObjectId, state: &GameState,
+        source: ObjectId, source_controller: PlayerId,
+    ) -> Option<bool> {
+        if let Some(o) = state.objects.get(id) {
+            return Some(self.matches_with_source(o, state, source, source_controller));
+        }
+        let o = state.lki(id)?;
+        let chars = state.last_known_characteristics(id).unwrap_or(&o.characteristics);
+        Some(self.matches_in_layer(o, chars, state, source, source_controller))
+    }
+
     /// Match the characteristics already computed at this point in a layer.
     /// Built-in predicates never re-enter the layer pipeline. The legacy
     /// `custom` callback retains its existing base/state-only contract.

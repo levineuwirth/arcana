@@ -665,7 +665,9 @@ impl TriggerCondition {
                 let GameEvent::DamageDealt { source: dmg_src, target, is_combat, .. } = event
                     else { return false; };
                 if *combat_only && !is_combat { return false; }
-                if !match_filter_from(state, *dmg_src, source_filter, source, source_controller) {
+                if !source_filter.matches_or_last_known(
+                    *dmg_src, state, source, source_controller).unwrap_or(false)
+                {
                     return false;
                 }
                 let choice = crate::targets::TargetChoice::Object(match target {
