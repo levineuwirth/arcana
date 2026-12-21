@@ -99,3 +99,5 @@ pub mod censor;
 pub mod syncopate;
 pub mod soul_scar_mage;
 pub mod haze_of_pollen;
+pub mod cartouche_of_strength;
+pub mod sixth_sense;

@@ -114,3 +114,5 @@ pub mod witherscale_wurm;
 pub mod biting_tether;
 pub mod raking_canopy;
 pub mod dream_salvage;
+pub mod kinscaer_harpoonist;
+pub mod dire_undercurrents;

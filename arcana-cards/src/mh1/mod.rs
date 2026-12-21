@@ -94,3 +94,4 @@ pub mod munitions_expert;
 pub mod headless_specter;
 pub mod rhox_veteran;
 pub mod enduring_sliver;
+pub mod cunning_evasion;

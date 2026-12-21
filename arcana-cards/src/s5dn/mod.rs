@@ -57,3 +57,7 @@ pub mod bringer_of_the_green_dawn;
 pub mod advanced_hoverguard;
 pub mod loxodon_stalwart;
 pub mod bringer_of_the_blue_dawn;
+pub mod grinding_station;
+pub mod blasting_station;
+pub mod summoning_station;
+pub mod salvaging_station;

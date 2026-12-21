@@ -95,3 +95,5 @@ pub mod relentless_dead;
 pub mod angel_of_deliverance;
 pub mod nearheath_chaplain;
 pub mod emissary_of_the_sleepless;
+pub mod shard_of_broken_glass;
+pub mod skeleton_key;

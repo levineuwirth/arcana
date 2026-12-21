@@ -157,3 +157,4 @@ pub mod watery_grasp;
 pub mod toph_the_blind_bandit;
 pub mod dragonfly_swarm;
 pub mod fire_nation_raider;
+pub mod buzzard_wasp_colony;

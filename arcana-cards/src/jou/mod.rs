@@ -60,3 +60,5 @@ pub mod master_of_the_feast;
 pub mod riptide_chimera;
 pub mod prophetic_flamespeaker;
 pub mod eidolon_of_rhetoric;
+pub mod thassa_s_ire;
+pub mod triton_cavalry;

@@ -136,3 +136,4 @@ pub mod aeon_chronicler;
 pub mod chromatic_star;
 pub mod tolaria_west;
 pub mod piracy_charm;
+pub mod keen_sense;

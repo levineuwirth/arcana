@@ -55,3 +55,4 @@ pub mod viashino_bladescout;
 pub mod liege_of_the_pit;
 pub mod stonebrow_krosan_hero;
 pub mod ironclaw_buzzardiers;
+pub mod ophidian_eye;

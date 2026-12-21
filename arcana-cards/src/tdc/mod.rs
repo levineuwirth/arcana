@@ -162,3 +162,5 @@ pub mod grisly_salvage;
 pub mod narset_s_reversal;
 pub mod goblin_electromancer;
 pub mod aligned_heart;
+pub mod temur_ascendancy;
+pub mod ob_nixilis_the_fallen;

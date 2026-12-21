@@ -147,3 +147,4 @@ pub mod canopy_stalker;
 pub mod mistral_singer;
 pub mod enthralling_hold;
 pub mod liliana_s_scrounger;
+pub mod riddleform;

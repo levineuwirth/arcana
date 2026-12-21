@@ -10,3 +10,4 @@ pub mod prairie_stream;
 pub mod temple_of_malice;
 pub mod thrill_of_possibility;
 pub mod valorous_stance;
+pub mod sword_of_light_and_shadow;

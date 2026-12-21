@@ -64,3 +64,4 @@ pub mod dusk_charger;
 pub mod famished_paladin;
 pub mod voracious_vampire;
 pub mod swift_warden;
+pub mod deadeye_rig_hauler;

@@ -97,3 +97,4 @@ pub mod cult_guildmage;
 pub mod aeromunculus;
 pub mod skatewing_spy;
 pub mod final_payment;
+pub mod dovin_s_acuity;

@@ -374,3 +374,4 @@ pub mod temple_of_deceit;
 pub mod tragic_banshee;
 pub mod vampire_nighthawk;
 pub mod vampiric_rites;
+pub mod incinerating_blast;
