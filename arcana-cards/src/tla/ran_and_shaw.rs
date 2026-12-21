@@ -2,35 +2,34 @@
 //! "Flying, firebending 2" (Firebending is not a supported keyword — GAP)
 //! "When Ran and Shaw enter, if you cast them and there are three or more
 //! Dragon and/or Lesson cards in your graveyard, create a token that's a copy
-//! of Ran and Shaw, except it's not legendary." (intervening-if on a
-//! subtype-filtered graveyard count + cast-this — not expressible as an
-//! intervening_if predicate; fired unconditionally with the copy as the
-//! best-effort body; the "not legendary" exception is unmodeled.)
+//! of Ran and Shaw, except it's not legendary." (the "not legendary"
+//! exception is unmodeled.)
 //! "{3}{R}: Dragons you control get +2/+0 until end of turn."
 
 use arcana_core::effects::Effect;
 use arcana_core::effects::KeywordAbility;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
 use arcana_core::script;
 use arcana_core::state::GameState;
-use arcana_core::targets::ControllerConstraint;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    self_entered_by_cast, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{
-    CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine,
+    CardId, ColorSet, PlayerId, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Ran and Shaw");
     let dragon = reg.interner_mut().intern("Dragon");
+    let _lesson = reg.interner_mut().intern("Lesson");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(dragon);
 
@@ -52,11 +51,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                // GAP: intervening-if "if you cast them and there are 3+ Dragon
-                // and/or Lesson cards in your graveyard" — no condition predicate
-                // for a subtype-filtered graveyard count combined with cast-this.
-                intervening_if: None,
+                trigger_condition: TriggerCondition::Custom(self_entered_by_cast),
+                intervening_if: Some(three_dragons_or_lessons),
                 effect: etb_copy_self,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
@@ -77,6 +73,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 effect: pump_dragons,
             }),
     )
+}
+
+/// "There are three or more Dragon and/or Lesson cards in your graveyard".
+/// "If you cast them" is the trigger's own condition.
+fn three_dragons_or_lessons(
+    state: &GameState,
+    _source: ObjectId,
+    you: PlayerId,
+    reg: &CardRegistry,
+) -> bool {
+    let kinds = ["Dragon", "Lesson"].iter().filter_map(|s| reg.interner().lookup(s)).collect();
+    script::graveyard_matching(state, &ObjectFilter::new().with_subtypes_any(kinds), you, you) >= 3
 }
 
 fn etb_copy_self(

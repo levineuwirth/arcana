@@ -822,7 +822,8 @@ impl GameState {
             request.x_value = x_value;
             request.delve_count = entry.delve_count;
             request.colors_spent = Some(colors_spent);
-            request.was_cast = true;
+            // CR 707.10 — a copy of a spell was not cast.
+            request.was_cast = !is_spell_copy;
             request.resolved_spell = Some(id);
             if self.objects.get(id).is_some_and(|o| o.characteristics.is_aura) {
                 request.attached_to = entry.targets.targets.first().and_then(|t| t.object_id());

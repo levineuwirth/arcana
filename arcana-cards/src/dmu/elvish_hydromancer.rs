@@ -7,8 +7,8 @@
 //!   a copy of target creature you control. — SelfEntersBattlefield
 //!   trigger targeting a creature you control; the token copy is
 //!   `Effect::CopyPermanent`. The "if it was kicked" intervening-if has
-//!   no expressible predicate and is GAP'd (trigger fires
-//!   unconditionally).
+//!   no expressible predicate; a creature that was not cast was not
+//!   kicked, so only one that was cast triggers.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -20,7 +20,7 @@ use arcana_core::targets::{
     TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    self_entered_by_cast, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     reg.register(
         CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
-            trigger_condition: TriggerCondition::SelfEntersBattlefield,
+            trigger_condition: TriggerCondition::Custom(self_entered_by_cast),
             // GAP: "if it was kicked" intervening-if has no expressible predicate.
             intervening_if: None,
             effect: copy_target_creature,

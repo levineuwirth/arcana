@@ -312,7 +312,14 @@ pub enum Effect {
     /// creates, controls, and owns the copy ("The controller of target
     /// spell copies it", e.g. Meletis Charlatan).
     CopySpellFor { target: ObjectId, copier: PlayerId },
+    /// "Create a token that's a copy of [permanent]": the player whose spell or
+    /// ability is resolving creates the token, and so owns and controls it
+    /// (CR 111.2), whoever controls the permanent copied.
     CopyPermanent { target: ObjectId },
+    /// Like [`Self::CopyPermanent`], except `controller` creates the token
+    /// ("that creature's controller creates a token that's a copy of that
+    /// creature", e.g. Bramble Sovereign).
+    CopyPermanentFor { target: ObjectId, controller: PlayerId },
 
     // --- cascade (CR 702.85) -----------------------------------------------
     /// Exile cards off the top of `controller`'s library until a
@@ -1266,6 +1273,7 @@ impl Effect {
             | Effect::CopySpell { target, .. }
             | Effect::CopySpellFor { target, .. }
             | Effect::CopyPermanent { target, .. }
+            | Effect::CopyPermanentFor { target, .. }
             | Effect::AddCounters { target, .. }
             | Effect::RemoveCounters { target, .. }
             | Effect::BecomeRenowned { target }
@@ -1490,6 +1498,9 @@ impl Effect {
             }
             Effect::CopySpellFor { copier, .. } => {
                 *copier = p;
+            }
+            Effect::CopyPermanentFor { controller, .. } => {
+                *controller = p;
             }
             Effect::Conditional { then, otherwise, .. } => {
                 *then = Box::new(then.for_player(p));
@@ -2008,7 +2019,10 @@ impl Effect {
                 // TODO(decision): copies may choose to enter tapped,
                 // token/nontoken, etc. For Phase 1 we produce a token
                 // copy with the same characteristics.
-                copy_permanent(state, *target);
+                copy_permanent(state, *target, None);
+            }
+            Effect::CopyPermanentFor { target, controller } => {
+                copy_permanent(state, *target, Some(*controller));
             }
             Effect::Cascade { source, controller } => {
                 cascade_resolve(state, *source, *controller);
@@ -5053,14 +5067,22 @@ fn venture(state: &mut GameState, player: PlayerId) {
     }
 }
 
-fn copy_permanent(state: &mut GameState, target: ObjectId) {
+/// Create a token that's a copy of `target` under `explicit_controller` (when
+/// given, e.g. `CopyPermanentFor`) or the resolving spell or ability's
+/// controller (CR 111.2). A direct call outside a resolution falls back to the
+/// controller of the permanent copied.
+fn copy_permanent(state: &mut GameState, target: ObjectId, explicit_controller: Option<PlayerId>) {
     let Some(src) = state.objects.get(target).cloned() else { return; };
+    let controller = explicit_controller
+        .or(state.currently_resolving_controller)
+        .unwrap_or(src.controller);
+    if !can_receive_control(state, controller) { return; }
     let id = state.allocate_object_id();
     // Preserve `card_id`, face state, and intrinsic token abilities so the
     // token copy retains the copied permanent's triggered and activated
     // abilities (CR 707.2, A1.5co).
     let mut token = GameObject::new(
-        id, src.controller, Zone::Battlefield, src.card_id,
+        id, controller, Zone::Battlefield, src.card_id,
         src.characteristics.clone(),
     );
     token.is_token = true;
@@ -5077,7 +5099,7 @@ fn copy_permanent(state: &mut GameState, target: ObjectId) {
             .collect();
     }
     state.objects.insert(token);
-    state.emit(GameEvent::TokenCreated { object_id: id, controller: src.controller });
+    state.emit(GameEvent::TokenCreated { object_id: id, controller });
     state.emit(GameEvent::CopyCreated { object_id: id, copying: target });
     state.after_enter_battlefield(id);
     state.emit(GameEvent::EntersBattlefield {

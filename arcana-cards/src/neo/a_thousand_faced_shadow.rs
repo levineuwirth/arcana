@@ -6,17 +6,17 @@
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
-    ControllerConstraint, ObjectFilter, TargetChoice, TargetCount, TargetFilter,
+    ObjectFilter, TargetChoice, TargetCount, TargetFilter,
     TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    self_entered_from_your_hand, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, PlayerId, PtValue, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -44,23 +44,26 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
-                // GAP (intervening-if): "enters from your hand" + "if it's
-                // attacking" are not expressible gates; fires on any ETB.
-                trigger_condition: TriggerCondition::SelfEntersBattlefield,
-                intervening_if: None,
+                trigger_condition: TriggerCondition::Custom(self_entered_from_your_hand),
+                intervening_if: Some(is_attacking),
                 effect: copy_attacking_creature,
                 trigger_zones: vec![Zone::Battlefield],
                 frequency: TriggerFrequency::EachTime,
                 target_requirements: vec![TargetRequirement {
                     filter: TargetFilter::Permanent(
-                        ObjectFilter::creature()
-                            .controlled_by(ControllerConstraint::Any),
+                        ObjectFilter::creature().attacking_only().excluding_source(),
                     ),
                     count: TargetCount::Exactly(1),
                     controller: None,
                 }],
             }),
     )
+}
+
+/// "If it's attacking". The copy it makes does not enter attacking, so it does
+/// not trigger in turn.
+fn is_attacking(state: &GameState, source: ObjectId, _you: PlayerId, _reg: &CardRegistry) -> bool {
+    state.combat.as_ref().is_some_and(|c| c.is_attacker(source))
 }
 
 fn copy_attacking_creature(
@@ -70,8 +73,7 @@ fn copy_attacking_creature(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // Mints a token copy of the target. FIDELITY GAP: "another target
-    // ATTACKING creature" restriction and "token enters tapped and attacking"
-    // are not expressible via CopyPermanent.
+    // Mints a token copy of the target. FIDELITY GAP: "token enters
+    // tapped and attacking" is not expressible via CopyPermanent.
     vec![Effect::CopyPermanent { target: *id }]
 }
