@@ -222,12 +222,11 @@ impl ReplacementCondition {
                 if combat.is_some_and(|want| want != *is_combat) {
                     return false;
                 }
-                let src_obj = state.objects.get(*source);
-                let src_ok = match src_obj {
-                    Some(o) => source_filter.matches(o, state, source_controller),
-                    // If the source is gone, pass no filter by default.
-                    None => source_filter_matches_by_default(source_filter),
-                };
+                // A source that has left is matched as it last existed
+                // (A1.5ep); one nothing is known of, only by no filter.
+                let src_ok = source_filter.matches_or_last_known(
+                    *source, state, crate::objects::NULL_OBJECT_ID, source_controller)
+                    .unwrap_or_else(|| source_filter_matches_by_default(source_filter));
                 if !src_ok { return false; }
                 let target_choice = match target {
                     DamageTarget::Object(id) => TargetChoice::Object(*id),
