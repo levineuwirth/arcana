@@ -1799,6 +1799,27 @@ pub(crate) fn apply_resolution_choice(
             }
         }
 
+        // --- YesNo mid-resolution: Effect::May (CR 608.2d) ----------
+        // On `yes`, prepend `then` onto the parked resolution (so
+        // multi-step / choice-posting branches park between steps); on
+        // `no`, run `otherwise` if present.
+        (
+            ChoiceKind::YesNo { .. },
+            _,
+            ChoiceResponse::YesNo { answer },
+        ) if matches!(state.pending_choice_follow_up,
+            Some(crate::actions::ChoiceFollowUp::MayBranch { .. })) =>
+        {
+            let follow_up = state.pending_choice_follow_up.take().unwrap();
+            let crate::actions::ChoiceFollowUp::MayBranch { then, otherwise } =
+                follow_up else { unreachable!() };
+            if *answer {
+                execute_optional_branch(state, then);
+            } else if let Some(alt) = otherwise {
+                execute_optional_branch(state, alt);
+            }
+        }
+
         // --- YesNo mid-resolution: Explore's may-mill decision ------
         // The Effect::Explore push stashed an `ExploreMayMill` follow-
         // up. On `yes` the revealed top card moves to graveyard; on
@@ -2492,6 +2513,11 @@ fn apply_choice_follow_up_to(
                 "apply_choice_follow_up: IfNotCast should be consumed at \
                  the ChoiceKind::CastDuringResolution dispatch arm, not \
                  from PickCards");
+        }
+        ChoiceFollowUp::MayBranch { .. } => {
+            unreachable!(
+                "apply_choice_follow_up: MayBranch should be consumed \
+                 at the ChoiceKind::YesNo dispatch arm");
         }
         ChoiceFollowUp::ExploreMayMill { .. } => {
             // Paired with ChoiceKind::YesNo for Explore's mill
@@ -4300,6 +4326,8 @@ fn relink_moved_card(
             E::Conditional { condition, then: deep(then), otherwise: otherwise.map(deep) },
         E::OptionalPayment { chooser, cost, then, else_effect } =>
             E::OptionalPayment { chooser, cost, then: deep(then), else_effect: else_effect.map(deep) },
+        E::May { player, then, otherwise } =>
+            E::May { player, then: deep(then), otherwise: otherwise.map(deep) },
         E::ChoosePlayerThen { chooser, opponents_only, then } =>
             E::ChoosePlayerThen { chooser, opponents_only, then: deep(then) },
         E::FlipCoin { player, win, lose } =>

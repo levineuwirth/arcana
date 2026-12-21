@@ -45,8 +45,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn draw_two(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::DrawCards {
+    vec![Effect::May {
         player: trig.controller,
-        count: 2,
+        then: Box::new(Effect::DrawCards {
+            player: trig.controller,
+            count: 2,
+        }),
+        otherwise: None,
     }]
 }

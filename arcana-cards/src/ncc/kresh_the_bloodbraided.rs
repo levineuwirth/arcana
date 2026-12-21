@@ -56,5 +56,9 @@ fn kresh_the_bloodbraided_trigger(
 ) -> Vec<Effect> {
     let n = script::power_of(state, trig.dying_object().unwrap_or(trig.source)).max(0) as u32;
     if n == 0 { return Vec::new(); }
-    vec![Effect::AddCounters { target: trig.source, kind: CounterKind::PlusOnePlusOne, count: n }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::AddCounters { target: trig.source, kind: CounterKind::PlusOnePlusOne, count: n }),
+        otherwise: None,
+    }]
 }

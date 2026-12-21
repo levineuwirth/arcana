@@ -1,7 +1,5 @@
 //! Golem's Heart — `{2}` artifact (Scars of Mirrodin, 2010).
 //! "Whenever a player casts an artifact spell, you may gain 1 life."
-//! The 'may' is a beneficial no-cost choice modeled as always gaining
-//! (deterministic upside).
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -50,7 +48,9 @@ fn gain_one(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // 'You may gain 1 life' — no-cost beneficial choice; modeled as
-    // always gaining.
-    vec![Effect::GainLife { player: trig.controller, amount: 1 }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::GainLife { player: trig.controller, amount: 1 }),
+        otherwise: None,
+    }]
 }

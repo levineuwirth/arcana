@@ -1,8 +1,5 @@
 //! Dragon's Claw — `{2}` artifact (Mirrodin).
 //! "Whenever a player casts a red spell, you may gain 1 life."
-//!
-//! GAP: the "you may" choice is a resolution-time option with no engine
-//! model — modeled as mandatory life gain.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -46,7 +43,9 @@ fn gain_one_life(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may gain 1 life" — the optional choice is not expressible;
-    // modeled as mandatory.
-    vec![Effect::GainLife { player: trig.controller, amount: 1 }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::GainLife { player: trig.controller, amount: 1 }),
+        otherwise: None,
+    }]
 }

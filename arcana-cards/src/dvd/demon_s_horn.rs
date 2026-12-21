@@ -49,7 +49,9 @@ fn gain_one_life(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you may gain 1 life" — the optional choice is not expressible;
-    // the gain is mandatory here.
-    vec![Effect::GainLife { player: trig.controller, amount: 1 }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::GainLife { player: trig.controller, amount: 1 }),
+        otherwise: None,
+    }]
 }

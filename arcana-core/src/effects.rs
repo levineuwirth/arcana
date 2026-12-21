@@ -575,6 +575,24 @@ pub enum Effect {
         else_effect: Option<Box<Effect>>,
     },
 
+    /// CR 608.2d — "`player` may `then`." (With optional "If they don't,
+    /// `otherwise`.")
+    ///
+    /// Pushes a [`crate::actions::ChoiceKind::YesNo`] to `player` and stashes
+    /// the branch(es) in [`crate::state::GameState::pending_choice_follow_up`]
+    /// via [`crate::actions::ChoiceFollowUp::MayBranch`]. On `Yes`, `then` is
+    /// prepended onto the parked resolution (preserving park-between-choices
+    /// for multi-step or choice-posting branches such as "you may draw a card.
+    /// If you do, discard a card"); on `No`, `otherwise` runs if present
+    /// (no-op when `None`).
+    ///
+    /// Defensive: invalid or eliminated `player` no-ops cleanly.
+    May {
+        player: PlayerId,
+        then: Box<Effect>,
+        otherwise: Option<Box<Effect>>,
+    },
+
     /// CR 700.4 — "choose a color". Posts a [`crate::actions::ChoiceKind::ChooseColor`]
     /// to `chooser` mid-resolution; the chosen color is consumed by
     /// `follow_up` (e.g. install protection from the chosen color). Must
@@ -1305,6 +1323,12 @@ impl Effect {
                     *o = Box::new(o.retargeted(id));
                 }
             }
+            Effect::May { then, otherwise, .. } => {
+                *then = Box::new(then.retargeted(id));
+                if let Some(o) = otherwise {
+                    *o = Box::new(o.retargeted(id));
+                }
+            }
             // Explicit passthrough: no per-object target — ForEach's
             // run-once-per-id IS the semantics ("draw a card for each …").
             // NameCardAndExile's `target` is a PLAYER; nested ForEach owns its
@@ -1468,6 +1492,13 @@ impl Effect {
                 *copier = p;
             }
             Effect::Conditional { then, otherwise, .. } => {
+                *then = Box::new(then.for_player(p));
+                if let Some(o) = otherwise {
+                    *o = Box::new(o.for_player(p));
+                }
+            }
+            Effect::May { player, then, otherwise } => {
+                *player = p;
                 *then = Box::new(then.for_player(p));
                 if let Some(o) = otherwise {
                     *o = Box::new(o.for_player(p));
@@ -2308,6 +2339,44 @@ impl Effect {
                     crate::actions::ChoiceKind::OptionalCost {
                         cost: cost.clone(),
                     },
+                );
+            }
+            Effect::May { player, then, otherwise } => {
+                if !valid_player(state, *player) || !state.player(*player).is_alive() {
+                    return;
+                }
+                // CR 701.17b: a player cannot choose to mill N cards if their
+                // library has fewer than N cards; only declining is legal.
+                let first_eff = match &**then {
+                    Effect::Sequence(v) => v.first(),
+                    other => Some(other),
+                };
+                let mill_impossible = matches!(
+                    first_eff,
+                    Some(Effect::Mill { player: mp, count })
+                        if valid_player(state, *mp)
+                            && state.player(*mp).library_top_to_bottom.len() < *count as usize
+                );
+                if mill_impossible {
+                    if let Some(alt) = otherwise {
+                        alt.execute(state);
+                    }
+                    return;
+                }
+                let context = match state.currently_resolving {
+                    Some(resolving) => crate::actions::ChoiceContext::ResolvingStack(resolving),
+                    None => crate::actions::ChoiceContext::Other,
+                };
+                state.pending_choice_follow_up = Some(
+                    crate::actions::ChoiceFollowUp::MayBranch {
+                        then: (**then).clone(),
+                        otherwise: otherwise.as_deref().cloned(),
+                    },
+                );
+                state.push_pending_choice(
+                    *player,
+                    context,
+                    crate::actions::ChoiceKind::YesNo { prompt: 0 },
                 );
             }
             Effect::ChooseColor { chooser, follow_up } => {

@@ -823,6 +823,7 @@ Composites (wrap the above):
 - `Effect::ScheduleFloatingTrigger { source: {BINDING}.source, controller: {BINDING}.controller, condition: <TriggerCondition>, effect: my_fn, until: FloatingUntil::YourNextTurn }`  — repeating floating window ("until end of turn / until your next turn, whenever [condition], [effect]"; `until` ∈ `FloatingUntil::EndOfTurn` / `FloatingUntil::YourNextTurn`; import `FloatingUntil` from `arcana_core::effects`).
 - `Effect::NextCastThisTurn { controller: p, kind: NextCastKind::Creature, rider: NextCastRider::GainsHaste }` ("when you next cast a [kind] spell this turn, [rider]"; `NextCastKind` ∈ `Creature`/`InstantOrSorcery`/`InstantOrSorceryMaxCmc(n)`/`Noncreature`/`Any`/`AnyMinCmc(n)`; `NextCastRider` ∈ `GainsHaste`/`EntersWithPlusOneCounter`/`Copy`/`CopyTwice`) and `Effect::EachCastThisTurn { controller: p, kind: NextCastKind::Any, rider: EachCastRider::PlusOneCounterOnYourCreature }` (repeating sibling; `EachCastRider` ∈ `PlusOneCounterOnYourCreature`/`DrawTwoDiscardOne`/`CopyANonSagaTokenYouControl`). Import `NextCastKind`, `NextCastRider`, `EachCastRider` from `arcana_core::effects`.
 - `Effect::OptionalPayment { chooser: {BINDING}.controller, cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}").expect("valid cost")), then: Box::new(Effect::DrawCards { player: {BINDING}.controller, count: 1 }), else_effect: None }` — "You may pay X. If you do, Y. (Otherwise, Z.)" Use this for ANY "you may pay N" / "unless you pay N" / "unless they pay N life" gate. Import: `use arcana_core::actions::OptionalPaymentKind;`. `cost` ∈ `OptionalPaymentKind::Mana(ManaCost::parse("{B}")…)` for mana payments, or `OptionalPaymentKind::Life(2)` for life payments. The "you may pay X. If you do, Y" shape uses `then: Box::new(<the Y effect>)`, `else_effect: None`. The "Z unless you pay X" shape (Sangrophage, Plague Fiend) inverts the polarity — the engine still prompts on `chooser`, but the punishment goes in `else_effect` and `then` is `Box::new(Effect::Sequence(vec![]))` (no-op on pay). `chooser` is whoever is paying — typically `{BINDING}.controller` ('you'), but for 'unless its controller pays' / 'unless that player pays' read it off the relevant target/event (e.g. `script::target_controller(state, id, {BINDING}.controller)`).
+- `Effect::May { player: {BINDING}.controller, then: Box::new(Effect::DrawCards { player: {BINDING}.controller, count: 1 }), otherwise: None }` — CR 608.2d costless optional action: "you may draw a card", "you may destroy target artifact or enchantment", "you may draw a card. If you do, discard a card" (`then: Box::new(Effect::Sequence(vec![Effect::DrawCards { .. }, Effect::Discard { .. }]))`), "you may [X]. If you don't, [Y]" (`otherwise: Some(Box::new(<Y>))`). Pushes a `YesNo` resolution choice to `player` and parks multi-step / choice-posting branches cleanly between steps. Use `Effect::May` for costless "you may …" clauses (never silently force a "you may draw" / "you may destroy" / "you may return" / "you may loot"); use `Effect::OptionalPayment` when the optional clause asks to pay mana or life; use `TargetCount::UpTo(1)` only when the card literally says "up to one target".
 
 CARD SCRIPTING — when an amount or a board-wide set is computed at resolution ('equal to its power', 'for each creature you control', 'destroy all Goblins'), the handler's FIRST parameter is the live `&GameState` (name it `state`, not `_state`) and you may call ONLY these total, panic-free helpers from `arcana_core::script` (add `use arcana_core::script;`). Each returns a plain value — bind it to a `let`, then put it in an ordinary literal-amount `Effect`:
 - `script::count_matching(state, &filter, {BINDING}.controller) -> u32`  — battlefield permanents matching an `ObjectFilter`.
@@ -3377,6 +3378,13 @@ mod tests {
         ] {
             assert!(ap.user.contains(sym), "Aura prompt missing {sym}");
         }
+
+        // Shared ENGINE_EFFECT_CATALOG teaches Effect::May for costless "you may …" clauses.
+        let cat = effect_catalog("trig");
+        assert!(
+            cat.contains("Effect::May { player: trig.controller"),
+            "shared effect catalog missing Effect::May guidance"
+        );
     }
 
 }

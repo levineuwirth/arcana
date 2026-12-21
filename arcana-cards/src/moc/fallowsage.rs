@@ -48,8 +48,12 @@ fn on_tapped_draw(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::DrawCards {
+    vec![Effect::May {
         player: trig.controller,
-        count: 1,
+        then: Box::new(Effect::DrawCards {
+            player: trig.controller,
+            count: 1,
+        }),
+        otherwise: None,
     }]
 }

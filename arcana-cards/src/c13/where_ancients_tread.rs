@@ -70,9 +70,13 @@ fn ancient_bolt(
         }
         _ => return Vec::new(),
     };
-    vec![Effect::DealDamage {
-        target,
-        amount: 5,
-        source: trig.source,
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::DealDamage {
+            target,
+            amount: 5,
+            source: trig.source,
+        }),
+        otherwise: None,
     }]
 }

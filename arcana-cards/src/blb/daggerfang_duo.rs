@@ -52,8 +52,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn etb_mill_two(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::Mill {
+    vec![Effect::May {
         player: trig.controller,
-        count: 2,
+        then: Box::new(Effect::Mill {
+            player: trig.controller,
+            count: 2,
+        }),
+        otherwise: None,
     }]
 }

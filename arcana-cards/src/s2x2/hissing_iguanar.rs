@@ -56,9 +56,13 @@ fn on_creature_dies(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Player(p) = target else { return Vec::new(); };
-    vec![Effect::DealDamage {
-        target: DamageTarget::Player(*p),
-        amount: 1,
-        source: trig.source,
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::DealDamage {
+            target: DamageTarget::Player(*p),
+            amount: 1,
+            source: trig.source,
+        }),
+        otherwise: None,
     }]
 }

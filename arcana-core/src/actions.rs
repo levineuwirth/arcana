@@ -989,6 +989,13 @@ pub enum ChoiceFollowUp {
         then: crate::effects::Effect,
         else_effect: Option<crate::effects::Effect>,
     },
+    /// Pair with a [`ChoiceKind::YesNo`] response from [`crate::effects::Effect::May`]:
+    /// on `Yes`, execute `then`; on `No`, execute `otherwise` if present (no-op
+    /// when `None`).
+    MayBranch {
+        then: crate::effects::Effect,
+        otherwise: Option<crate::effects::Effect>,
+    },
     /// Pair with a [`ChoiceKind::YesNo`] response from an Explore
     /// (CR 701.40) on the "may put the revealed nonland card into
     /// the graveyard" decision. `yes` → move `card` to

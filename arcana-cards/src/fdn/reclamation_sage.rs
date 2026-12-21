@@ -59,5 +59,9 @@ fn on_etb(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::DestroyPermanent { target: *id }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::DestroyPermanent { target: *id }),
+        otherwise: None,
+    }]
 }

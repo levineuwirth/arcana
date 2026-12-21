@@ -56,9 +56,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn add_counter(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: 1,
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::AddCounters {
+            target: trig.source,
+            kind: CounterKind::PlusOnePlusOne,
+            count: 1,
+        }),
+        otherwise: None,
     }]
 }
