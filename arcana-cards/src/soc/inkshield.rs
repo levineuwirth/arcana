@@ -18,7 +18,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::replacement::ReplacementDuration;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetFilter};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -51,7 +51,7 @@ fn resolve(
     // prevention of all (combat) damage dealt to you this turn.
     vec![Effect::PreventDamageFrom {
         source_filter: ObjectFilter::permanent(),
-        target_filter: TargetFilter::Player,
+        target_filter: TargetFilter::PlayerIs(ControllerConstraint::You),
         amount: None,
         duration: ReplacementDuration::EndOfTurn,
     }]

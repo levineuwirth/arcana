@@ -16,7 +16,7 @@ use arcana_core::registry::{
 };
 use arcana_core::replacement::ReplacementDuration;
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetFilter};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::types::{CardId, ColorSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -57,7 +57,7 @@ fn prevent_creature_damage(
     // all creature sources.
     vec![Effect::PreventDamageFrom {
         source_filter: ObjectFilter::creature(),
-        target_filter: TargetFilter::Player,
+        target_filter: TargetFilter::PlayerIs(ControllerConstraint::You),
         amount: None,
         duration: ReplacementDuration::EndOfTurn,
     }]

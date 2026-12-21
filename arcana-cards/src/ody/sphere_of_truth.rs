@@ -6,11 +6,6 @@
 //! sources with `ReplacementKind::PreventDamageUpTo(2)` (applies per
 //! damage event, non-depleting), lasting while the enchantment is on
 //! the battlefield.
-//!
-//! Approximation: "to you" — `TargetFilter::Player` matches damage
-//! dealt to ANY player (there is no controller-scoped player target
-//! filter on `WouldDealDamage`), so the prevention is over-broad on
-//! the player dimension.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -20,7 +15,7 @@ use arcana_core::replacement::{
     ReplacementCondition, ReplacementDuration, ReplacementEffect, ReplacementKind,
 };
 use arcana_core::state::GameState;
-use arcana_core::targets::{ObjectFilter, TargetFilter};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter, TargetFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -63,7 +58,7 @@ fn etb_install_prevention(
             id: 0,
             condition: ReplacementCondition::WouldDealDamage {
                 source_filter: ObjectFilter::default().with_colors(ColorSet::white()),
-                target_filter: TargetFilter::Player,
+                target_filter: TargetFilter::PlayerIs(ControllerConstraint::You),
                 combat: None,
             },
             kind: ReplacementKind::PreventDamageUpTo(2),

@@ -516,7 +516,9 @@ impl GameState {
     /// enters trigger that resolves after its source has left would
     /// otherwise start an effect that nothing ever ends. The source's
     /// controller (or its last-known controller) is recorded as the
-    /// effect's installer for [`source_controller_of`].
+    /// effect's installer for [`source_controller_of`]. An effect with no
+    /// source to read, such as the shield a resolving spell sets up, is
+    /// the resolving spell's or ability's controller's (A1.5et).
     pub fn add_replacement_effect(&mut self, mut effect: ReplacementEffect) {
         if matches!(effect.duration, ReplacementDuration::WhileSourceOnBattlefield)
             && !self.objects.get(effect.source).is_some_and(|o| o.zone.is_battlefield())
@@ -524,7 +526,9 @@ impl GameState {
             return;
         }
         effect.id = self.next_timestamp();
-        if let Some(installer) = self.object_or_lki(effect.source).map(|o| o.controller) {
+        if let Some(installer) = self.object_or_lki(effect.source).map(|o| o.controller)
+            .or(self.currently_resolving_controller)
+        {
             self.replacement_controllers.insert(effect.id, installer);
         }
         self.replacement_effects.push(effect);
@@ -1101,7 +1105,8 @@ fn apply_kind_to_event(
 /// filters (e.g. "creature **you** control" on Hardened Scales). Once
 /// the source has gone from the arena (a resolved spell, say), it is
 /// the player who installed the effect (A1.5ab). Player 0 only for an
-/// effect installed with no source to read, which tests do.
+/// effect installed with no source to read outside resolution, which
+/// tests do.
 pub(crate) fn source_controller_of(effect: &ReplacementEffect, state: &GameState) -> PlayerId {
     state.objects.get(effect.source).map(|o| o.controller)
         .or_else(|| state.replacement_controllers.get(&effect.id).copied())
@@ -1341,6 +1346,31 @@ mod tests {
         ));
         let out = s.replace_damage(99, DamageTarget::Player(1), 3, false);
         assert!(out.is_none());
+    }
+
+    /// A shield a resolving spell or ability sets up has no source object;
+    /// "you" in it is that spell's or ability's controller, here player 1,
+    /// as in Summon: Alexander's "creatures you control" (A1.5et).
+    #[test]
+    fn a_resolving_shield_is_its_controllers() {
+        use crate::effects::Effect;
+        use crate::targets::ObjectFilter;
+        let mut s = GameState::new(2, 0);
+        let mine = put_creature(&mut s, 1, 2, 2);
+        let theirs = put_creature(&mut s, 0, 2, 2);
+        let source = put_creature(&mut s, 0, 2, 2);
+        s.currently_resolving_controller = Some(1);
+        Effect::PreventDamageFrom {
+            source_filter: ObjectFilter::default(),
+            target_filter: TargetFilter::Permanent(
+                ObjectFilter::creature().controlled_by(ControllerConstraint::You)),
+            amount: None,
+            duration: ReplacementDuration::EndOfTurn,
+        }.execute(&mut s);
+        s.currently_resolving_controller = None;
+        assert_eq!(s.replace_damage(source, DamageTarget::Object(mine), 2, false), None);
+        assert_eq!(s.replace_damage(source, DamageTarget::Object(theirs), 2, false),
+            Some((source, DamageTarget::Object(theirs), 2)));
     }
 
     // --- Damage: double ---------------------------------------------------

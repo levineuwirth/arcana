@@ -279,7 +279,12 @@ impl TargetCount {
 #[derive(Clone, Debug)]
 pub enum TargetFilter {
     Creature,
+    /// Any living player.
     Player,
+    /// A living player the constraint admits, read against the
+    /// controller of whatever uses the filter: "you" in "damage that
+    /// would be dealt to you" is `PlayerIs(ControllerConstraint::You)`.
+    PlayerIs(ControllerConstraint),
     CreatureOrPlayer,
     /// CR 115.4 "any target" — creature, player, or planeswalker.
     AnyTarget,
@@ -371,6 +376,11 @@ impl TargetFilter {
             (TargetFilter::Player, TargetChoice::Player(p)) => {
                 (*p as usize) < state.players.len()
                     && state.player(*p).is_alive()
+            }
+            (TargetFilter::PlayerIs(who), TargetChoice::Player(p)) => {
+                (*p as usize) < state.players.len()
+                    && state.player(*p).is_alive()
+                    && who.matches(*p, source_controller)
             }
 
             // --- Creature-or-player: bare Object/Player choices are
@@ -496,6 +506,13 @@ impl TargetFilter {
             TargetFilter::Player => {
                 for p in 0..state.num_players() {
                     if state.player(p).is_alive() {
+                        out.push(TargetChoice::Player(p));
+                    }
+                }
+            }
+            TargetFilter::PlayerIs(who) => {
+                for p in 0..state.num_players() {
+                    if state.player(p).is_alive() && who.matches(p, source_controller) {
                         out.push(TargetChoice::Player(p));
                     }
                 }
@@ -2263,6 +2280,27 @@ mod tests {
         assert!(!TargetFilter::Player.matches(&TargetChoice::Player(1), &s, crate::objects::NULL_OBJECT_ID, 0));
         // Out-of-range
         assert!(!TargetFilter::Player.matches(&TargetChoice::Player(9), &s, crate::objects::NULL_OBJECT_ID, 0));
+    }
+
+    /// "You" and "an opponent" are read against the controller passed in;
+    /// a player who has lost is neither.
+    #[test]
+    fn target_filter_player_is_reads_the_controller() {
+        use crate::objects::NULL_OBJECT_ID as NONE;
+        let mut s = GameState::new(3, 0);
+        let you = TargetFilter::PlayerIs(ControllerConstraint::You);
+        let foe = TargetFilter::PlayerIs(ControllerConstraint::Opponent);
+        let players = |f: &TargetFilter, s: &GameState, c| (0..3)
+            .filter(|p| f.matches(&TargetChoice::Player(*p), s, NONE, c)).collect::<Vec<_>>();
+        let listed = |f: &TargetFilter, s: &GameState, c| f.enumerate_legal(s, NONE, c);
+        assert_eq!(players(&you, &s, 1), vec![1]);
+        assert_eq!(players(&foe, &s, 1), vec![0, 2]);
+        assert_eq!(listed(&foe, &s, 1), vec![TargetChoice::Player(0), TargetChoice::Player(2)]);
+        s.player_mut(2).has_lost = true;
+        assert_eq!(players(&foe, &s, 1), vec![0]);
+        assert_eq!(listed(&foe, &s, 1), vec![TargetChoice::Player(0)]);
+        assert!(players(&you, &s, 2).is_empty());
+        assert!(!you.matches(&TargetChoice::Object(1), &s, NONE, 1));
     }
 
     #[test]
