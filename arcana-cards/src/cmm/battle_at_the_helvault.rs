@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battle at the Helvault — {4}{W}{W} Enchantment — Saga
 //! I, II — For each player, exile up to one target non-Saga, nonland permanent
 //!          that player controls until this Saga leaves the battlefield.

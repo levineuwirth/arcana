@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rotwidow Pack — `{2}{B}{G}` 2/4 Spider with Reach.
 //! Reach.
 //! {3}{B}{G}, Exile a creature card from your graveyard: Create a 1/2 green

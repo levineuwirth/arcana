@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blossoming Sands — nonbasic land (Khans of Tarkir, 2014).
 //! "This land enters tapped."
 //! "When this land enters, you gain 1 life."

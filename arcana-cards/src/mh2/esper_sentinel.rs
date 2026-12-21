@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Esper Sentinel — `{W}` 1/1 white Artifact Creature — Human Soldier.
 //! "Whenever an opponent casts their first noncreature spell each turn,
 //! draw a card unless that player pays {X}, where X is Esper Sentinel's

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diplomatic Immunity — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Shroud. Enchanted creature has shroud."
 //!

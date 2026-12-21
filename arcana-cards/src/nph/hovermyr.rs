@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hovermyr — `{2}` 1/2 Artifact Creature — Myr with Flying and Vigilance.
 //! Scars of Mirrodin common. A colorless Myr that can attack without tapping
 //! and evades ground blockers.

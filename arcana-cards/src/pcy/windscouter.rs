@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Windscouter — `{3}{U}` 3/3 Human Scout with Flying.
 //! "When this creature attacks or blocks, return it to its owner's hand at end
 //! of combat."

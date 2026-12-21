@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirit of the Aldergard — `{3}{G}` 0/4 Snow Creature — Bear Spirit.
 //! "When this creature enters, search your library for a snow land card,
 //! reveal it, put it into your hand, then shuffle. This creature gets +1/+0

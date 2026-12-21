@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Living Hive — `{6}{G}{G}` 6/6 Elemental Insect.
 //! "Trample
 //!  Whenever this creature deals combat damage to a player, create that

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Esperzoa — `{2}{U}` 4/3 Artifact Creature — Jellyfish.
 //! Flying.
 //! At the beginning of your upkeep, return an artifact you control to

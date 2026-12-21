@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karplusan Forest — nonbasic land (Ice Age painland).
 //! "{T}: Add {C}." and "{T}: Add {R} or {G}. This land deals 1 damage
 //! to you." The colored half is two mana abilities (one per color),

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serra Ascendant — `{W}` 1/1 Human Monk with Lifelink.
 //! "As long as you have 30 or more life, this creature gets +5/+5 and has
 //!  flying."

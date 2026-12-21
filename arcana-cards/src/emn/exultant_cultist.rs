@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exultant Cultist — `{2}{U}` 2/2 blue Creature — Human Wizard.
 //! "When this creature dies, draw a card."
 

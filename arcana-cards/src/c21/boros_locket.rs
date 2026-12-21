@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boros Locket — `{3}` artifact.
 //! "{T}: Add {R} or {W}." and "{R/W}{R/W}{R/W}{R/W}, {T}, Sacrifice
 //! this artifact: Draw two cards."

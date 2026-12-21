@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctuary Wall — `{1}{W}` 0/4 white Artifact Creature — Wall with Defender.
 //!
 //! Oracle:

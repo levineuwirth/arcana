@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vigor Mortis — `{2}{B}{B}` sorcery. "Return target creature card from
 //! your graveyard to the battlefield. If {G} was spent to cast this
 //! spell, that creature enters with an additional +1/+1 counter on it."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forsaken Sanctuary — Land.
 //! "This land enters tapped." and "{T}: Add {W} or {B}."
 //! Tapland: `EntersWithSpec::Tapped` plus two mana abilities (one per

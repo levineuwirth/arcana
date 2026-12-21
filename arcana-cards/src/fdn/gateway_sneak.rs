@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gateway Sneak — `{2}{U}` 1/3 Vedalken Rogue.
 //! Whenever a Gate you control enters, this creature can't be blocked
 //! this turn.

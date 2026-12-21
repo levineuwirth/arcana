@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desolate Lighthouse — nonbasic land (Avacyn Restored, 2012).
 //! "{T}: Add {C}." and "{1}{U}{R}, {T}: Draw a card, then discard a
 //! card." The Rogue's Passage shape: a colorless mana ability plus

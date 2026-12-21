@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akawalli, the Seething Tower — `{1}{B}{G}` 3/3 Legendary Fungus.
 //! Descend 4 — static: while 4+ permanent cards in your graveyard, gets
 //! +2/+2 and has trample.

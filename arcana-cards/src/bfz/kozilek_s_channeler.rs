@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kozilek's Channeler — `{5}` 4/4 colorless Eldrazi.
 //! "{T}: Add {C}{C}."
 

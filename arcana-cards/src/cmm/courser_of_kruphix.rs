@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Courser of Kruphix — `{1}{G}{G}` 2/4 Enchantment Creature — Centaur.
 //!
 //! Oracle:

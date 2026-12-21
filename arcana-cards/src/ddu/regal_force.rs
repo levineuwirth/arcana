@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Regal Force — `{4}{G}{G}{G}` 5/5 green Creature — Elemental.
 //! "When this creature enters, draw a card for each green creature you control."
 

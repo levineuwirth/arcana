@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anger of the Gods — `{1}{R}{R}` sorcery. Deals 3 damage to each
 //! creature; if a creature dealt damage this way would die this turn,
 //! exile it instead. The replacement clause is not expressible; we

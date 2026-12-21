@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nashi, Searcher in the Dark — `{U}{B}` 2/2 Legendary Rat Ninja
 //! Wizard with Menace.
 //!

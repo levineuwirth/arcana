@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pavel Maliki — `{4}{B}{R}` 5/3 Legendary Creature — Human.
 //! `{B}{R}: Pavel Maliki gets +1/+0 until end of turn.`
 

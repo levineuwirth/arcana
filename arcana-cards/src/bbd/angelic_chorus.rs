@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Chorus — `{3}{W}{W}` enchantment.
 //! "Whenever a creature you control enters, you gain life equal to its
 //! toughness."

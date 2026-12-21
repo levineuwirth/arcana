@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wayward Servant — `{W}{B}` 2/2 white-black Zombie creature.
 //! "Whenever another Zombie you control enters, each opponent loses 1 life and you gain 1 life."
 

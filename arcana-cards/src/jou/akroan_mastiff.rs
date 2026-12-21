@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akroan Mastiff — `{3}{W}` 2/2 Dog.
 //! `{W}, {T}: Tap target creature.`
 

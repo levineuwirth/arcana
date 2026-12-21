@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steadfast Cathar — `{1}{W}` 2/1 white Creature — Human Soldier.
 //! "Whenever this creature attacks, it gets +0/+2 until end of turn."
 

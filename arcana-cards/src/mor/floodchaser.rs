@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Floodchaser — `{5}{U}` 0/0 Elemental.
 //!
 //! This creature enters with six +1/+1 counters on it. (Modeled as an

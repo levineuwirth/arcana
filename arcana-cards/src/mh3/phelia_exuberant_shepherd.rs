@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phelia, Exuberant Shepherd — `{1}{W}` Legendary 2/2 Dog with Flash.
 //!
 //! Oracle:

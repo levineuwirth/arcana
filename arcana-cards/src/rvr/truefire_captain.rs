@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Truefire Captain — `{R}{R}{W}{W}` 4/3 Human Knight with Mentor.
 //!
 //! Oracle:

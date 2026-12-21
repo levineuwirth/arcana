@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Ravager — `{2}` 0/0 Artifact Creature — Beast.
 //! Modular 1 (enters with a +1/+1 counter; the dies→move-counters half
 //! is handled by the engine's Modular keyword wiring).

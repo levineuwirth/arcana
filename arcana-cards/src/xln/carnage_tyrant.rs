@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carnage Tyrant — `{4}{G}{G}` 7/6 Dinosaur with Trample and Hexproof.
 //!
 //! * "This spell can't be countered." GAP: uncounterable static is not expressible.

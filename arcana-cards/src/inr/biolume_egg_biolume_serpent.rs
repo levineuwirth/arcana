@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Biolume Egg // Biolume Serpent — `{2}{U}` Serpent Egg creature 0/4 (front) with Defender.
 //! Front: Defender. When this creature enters, scry 2.
 //! When you sacrifice this creature, return it to the battlefield transformed under its

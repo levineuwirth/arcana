@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Largepox — `{B}{B}{B}{B}` sorcery. Each player discards, loses 1,
 //! sacrifices an artifact / creature / enchantment / land /
 //! planeswalker / tribal, exiles from graveyard, mills, removes a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Griffin Sentinel — `{2}{W}` 1/3 Griffin with Flying and Vigilance.
 
 use arcana_core::effects::KeywordAbility;

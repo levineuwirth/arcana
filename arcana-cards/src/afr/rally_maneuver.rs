@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rally Maneuver — `{2}{W}` instant. "Target creature gets +2/+0
 //! and gains first strike until end of turn. Up to one other target
 //! creature gets +0/+2 and gains lifelink until end of turn."

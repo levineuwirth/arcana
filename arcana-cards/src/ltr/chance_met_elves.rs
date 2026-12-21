@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chance-Met Elves — `{2}{G}` 3/2 green creature. "Whenever you scry, put a
 //! +1/+1 counter on this creature. This ability triggers only once each turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ursine Champion — `{1}{G}` 2/2 green Human Berserker.
 //! "{5}{G}: This creature gets +3/+3 and becomes a Bear Berserker until end
 //! of turn. Activate only once each turn."

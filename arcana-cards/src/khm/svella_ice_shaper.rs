@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Svella, Ice Shaper — `{1}{R}{G}` 2/4 Legendary Snow Troll Warrior.
 //! {3}, {T}: Create a colorless snow artifact token named Icy Manalith with
 //!   "{T}: Add one mana of any color."

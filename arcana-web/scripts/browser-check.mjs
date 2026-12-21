@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 // browser-check.mjs — the web client in headless Chrome: every page, in every
 // theme, at three widths.
 //

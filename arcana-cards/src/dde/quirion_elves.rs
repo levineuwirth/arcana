@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quirion Elves — `{1}{G}` 1/1 Elf Druid.
 //! As this creature enters, choose a color.
 //! {T}: Add {G}.

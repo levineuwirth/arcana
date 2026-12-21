@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hired Poisoner — `{B}` 1/1 Human Assassin with Deathtouch.
 //!
 //! # Rules references

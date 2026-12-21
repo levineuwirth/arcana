@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodsky Berserker — `{1}{B}` 1/1 Human Berserker. "Whenever you
 //! cast your second spell each turn, put two +1/+1 counters on this
 //! creature. It gains menace until end of turn."

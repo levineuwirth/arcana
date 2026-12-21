@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos Ragemutt — `{3}{B}{R}` 3/3 Elemental Dog with Lifelink and Haste.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Druid of the Sacred Beaker — `{2}{G}` 2/2 green Creature — Deer Bird Ape Druid.
 //! {T}: Add {G} for each Crossbreed Labs watermark among permanents you control.
 //! GAP: "Crossbreed Labs watermark" — watermark detection not in ObjectFilter or script API.

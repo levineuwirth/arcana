@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desecration Elemental — `{3}{B}` 8/8 Elemental.
 //!
 //! "Fear.

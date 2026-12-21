@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furnace Celebration — `{1}{R}{R}` enchantment (Scars of Mirrodin).
 //! "Whenever you sacrifice another permanent, you may pay {2}. If you
 //! do, this enchantment deals 2 damage to any target."

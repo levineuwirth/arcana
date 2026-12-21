@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shard of the Void Dragon — `{4}{B}{B}{B}` 7/7 C'tan with Flying.
 //!
 //! * Flying.

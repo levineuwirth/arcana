@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iron Lance — `{2}` artifact.
 //! "{3}, {T}: Target creature gains first strike until end of turn."
 

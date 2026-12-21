@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bad Deal — `{4}{B}{B}` sorcery. "You draw two cards and each
 //! opponent discards two cards. Each player loses 2 life."
 

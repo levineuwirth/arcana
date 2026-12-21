@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bedhead Beastie — `{4}{R}{R}` 5/6 Beast with Menace and Cycling.
 //!
 //! Oracle text:

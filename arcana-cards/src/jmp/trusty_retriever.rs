@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trusty Retriever — `{3}{W}` 2/3 Dog.
 //! "When this creature enters, choose one —
 //!  • Put a +1/+1 counter on this creature.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armory Paladin — `{1}{R}{W}` 3/3 Human Knight with Trample.
 //! "Whenever you cast an Aura or Equipment spell, exile the top card of
 //! your library. You may play that card until the end of your next

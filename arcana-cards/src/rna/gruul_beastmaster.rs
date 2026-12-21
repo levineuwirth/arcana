@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gruul Beastmaster — `{3}{G}` 2/2 Human Shaman with Riot.
 //! Whenever this creature attacks, another target creature you control
 //! gets +X/+0 until end of turn, where X is this creature's power.

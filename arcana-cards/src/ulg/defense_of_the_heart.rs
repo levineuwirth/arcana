@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defense of the Heart — `{3}{G}` enchantment.
 //! "At the beginning of your upkeep, if an opponent controls three or
 //! more creatures, sacrifice this enchantment, search your library for

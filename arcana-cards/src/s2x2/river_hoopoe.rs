@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! River Hoopoe — `{G}{U}` 1/3 Bird.
 //!
 //! Flying.

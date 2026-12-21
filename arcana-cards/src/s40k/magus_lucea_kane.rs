@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus Lucea Kane — `{1}{G}{U}{R}` 1/1 Legendary Human Tyranid Wizard.
 //! Spiritual Leader — At the beginning of combat on your turn, put a +1/+1
 //!   counter on target creature.

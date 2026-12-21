@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wolfir Avenger — `{1}{G}{G}` 3/3 Wolf Warrior with Flash.
 //! {1}{G}: Regenerate this creature.
 

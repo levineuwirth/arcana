@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flurry of Wings — `{G}{W}{U}` instant. "Create X 1/1 white Bird Soldier
 //! creature tokens with flying, where X is the number of attacking creatures."
 

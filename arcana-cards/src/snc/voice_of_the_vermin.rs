@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voice of the Vermin — `{3}{G}` 2/2 Creature — Human Citizen.
 //! This creature enters with a shield counter on it.
 //! Whenever this creature attacks, target creature you control has

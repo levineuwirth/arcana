@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jackalope Herd — `{3}{G}` 4/5 green Creature — Rabbit Beast.
 //! "When you cast a spell, return this creature to its owner's hand."
 

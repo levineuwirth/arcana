@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demolish — `{3}{R}` sorcery. "Destroy target artifact or land."
 
 use arcana_core::effects::Effect;

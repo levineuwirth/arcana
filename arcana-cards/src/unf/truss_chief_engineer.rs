@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Truss, Chief Engineer — `{U}{B}` 1/3 Legendary Vedalken Rogue
 //! Employee.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patron of the Moon — `{5}{U}{U}` 5/4 Legendary Creature — Spirit with
 //! Flying. "{1}: Put up to two land cards from your hand onto the battlefield
 //! tapped."

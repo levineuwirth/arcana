@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cruel Celebrant — `{W}{B}` 1/2 white-black Creature — Vampire.
 //! "Whenever this creature or another creature or planeswalker you control dies,
 //! each opponent loses 1 life and you gain 1 life."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Command Mine — nonbasic land.
 //! "{T}: Add one mana of any color in your commander's color identity.
 //! If you control a Command Tower and a Command Power Plant, add two

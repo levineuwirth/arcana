@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crush — `{R}` instant. "Destroy target noncreature artifact."
 
 use arcana_core::effects::Effect;

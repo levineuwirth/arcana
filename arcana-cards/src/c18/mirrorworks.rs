@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirrorworks — `{5}` artifact.
 //! "Whenever another nontoken artifact you control enters, you may pay
 //! {2}. If you do, create a token that's a copy of that artifact."

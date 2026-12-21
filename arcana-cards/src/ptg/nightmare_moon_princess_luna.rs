@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightmare Moon // Princess Luna
 //!
 //! Front face: `{4}{B}{B}` Legendary Creature — Alicorn 6/6.

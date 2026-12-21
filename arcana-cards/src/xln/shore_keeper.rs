@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shore Keeper — `{U}` 0/3 blue Trilobite.
 //! `{7}{U}, {T}, Sacrifice this creature: Draw three cards.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brass Squire — `{3}` 1/3 Artifact Creature — Myr. Colorless.
 //! `{T}: Attach target Equipment you control to target creature you control.`
 //! GAP: "Attach target Equipment to target creature" — Effect::Attach takes the

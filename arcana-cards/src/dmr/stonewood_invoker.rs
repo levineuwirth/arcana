@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonewood Invoker — `{1}{G}` 2/2 Creature — Elf Mutant.
 //! `{7}{G}: This creature gets +5/+5 until end of turn.`
 

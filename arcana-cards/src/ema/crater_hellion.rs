@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crater Hellion — `{4}{R}{R}` 6/6 red Hellion Beast.
 //! "Echo {4}{R}{R}. When this creature enters, it deals 4 damage to
 //! each other creature."

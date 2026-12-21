@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! War Priest of Thune — `{1}{W}` 2/2 white creature. "When this creature
 //! enters, you may destroy target enchantment."
 

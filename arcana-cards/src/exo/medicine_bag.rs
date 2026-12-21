@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Medicine Bag — `{3}` artifact (Exodus, 1998).
 //! "{1}, {T}, Discard a card: Regenerate target creature." The
 //! discard-a-card cost is a chosen hand card (`discard_other`), not

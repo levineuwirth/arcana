@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ranger Squadron — `{4}{W}{W}` 3/4 Cat Ranger with Flying.
 //! Flying, double team (when this creature attacks, conjure a duplicate
 //! into your hand, then both permanently lose double team). Double team

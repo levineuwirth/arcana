@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bristlebud Farmer — `{2}{G}{G}` 5/5 Plant Druid.
 //!
 //! * Trample.

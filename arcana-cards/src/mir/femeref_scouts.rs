@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Femeref Scouts — vanilla 1/4 white creature for `{2}{W}`.
 //! Human Scout; no abilities, pure stats.
 

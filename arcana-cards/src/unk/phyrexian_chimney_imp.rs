@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Chimney Imp — `{4}{B/P}` 2/3 black Phyrexian Imp with
 //! Flying.
 //! "When Phyrexian Chimney Imp dies, target opponent puts two cards

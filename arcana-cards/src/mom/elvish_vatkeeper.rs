@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Vatkeeper — `{1}{B}{G}` 3/3 Phyrexian Elf.
 //! "When this creature enters, incubate 2."
 //! "{5}: Transform target Incubator token you control. Double the

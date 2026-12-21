@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Djinn Illuminatus — `{5}{U/R}{U/R}` 3/5 Djinn with Flying.
 //!
 //! Oracle:

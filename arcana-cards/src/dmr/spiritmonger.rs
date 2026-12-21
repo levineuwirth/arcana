@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiritmonger — `{3}{B}{G}` 6/6 Beast.
 //!
 //! "Whenever this creature deals damage to a creature, put a +1/+1 counter

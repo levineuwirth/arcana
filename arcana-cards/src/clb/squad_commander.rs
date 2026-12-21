@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squad Commander — `{3}{W}` 3/3 Kor Warrior.
 //!
 //! Oracle:

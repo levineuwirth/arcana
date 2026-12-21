@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tainted Monkey — `{1}{B}` 1/1 black Monkey. "{T}: Choose a word. Target
 //! player mills a card. If a card with the chosen word in its text box was
 //! milled this way, they lose 3 life."

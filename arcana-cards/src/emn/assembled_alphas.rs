@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Assembled Alphas — `{5}{R}` 5/5 red Wolf.
 //! "Whenever this creature blocks or becomes blocked by a creature, this creature deals 3 damage
 //! to that creature and 3 damage to that creature's controller."

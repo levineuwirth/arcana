@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diligent Excavator — `{1}{U}` 1/3 blue Human Artificer creature.
 //! "Whenever you cast a historic spell, target player mills two cards."
 //! GAP: no "historic" filter in ObjectFilter; using SpellCast You with no filter.

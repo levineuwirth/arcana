@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Esika, God of the Tree // The Prismatic Bridge
 //!
 //! Front: Legendary Creature — God {1}{G}{G} 1/4 (green)

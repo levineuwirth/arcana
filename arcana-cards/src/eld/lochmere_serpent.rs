@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lochmere Serpent — `{4}{U}{B}` 7/7 Serpent with Flash.
 //! "{U}, Sacrifice an Island: This creature can't be blocked this turn."
 //! "{B}, Sacrifice a Swamp: You gain 1 life and draw a card."

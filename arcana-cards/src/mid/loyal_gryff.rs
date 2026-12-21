@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loyal Gryff — `{2}{W}` 2/2 Hippogriff with Flash and Flying.
 //! "When this creature enters, you may return another creature you control to
 //! its owner's hand."

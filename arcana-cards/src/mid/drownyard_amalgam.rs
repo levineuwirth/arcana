@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drownyard Amalgam — `{4}{U}` 3/6 Zombie Horror.
 //! "When this creature enters, target player mills three cards.
 //!  {2}{U}: This creature can't be blocked this turn."

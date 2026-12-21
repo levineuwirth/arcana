@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lost Auramancers — `{2}{W}{W}` 3/3 Human Wizard.
 //! Vanishing 3.
 //! When this creature dies, if it had no time counters on it, you may

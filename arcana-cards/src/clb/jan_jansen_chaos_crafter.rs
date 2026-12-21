@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jan Jansen, Chaos Crafter — `{R}{W}{B}` 3/3 Legendary Gnome
 //! Artificer with Haste.
 //!

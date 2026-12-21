@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duergar Assailant — `{R/W}` 1/1 red/white Dwarf Soldier.
 //! "Sacrifice this creature: It deals 1 damage to target attacking or
 //! blocking creature."

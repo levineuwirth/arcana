@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heartstabber Mosquito — `{3}{B}` 2/2 black Insect.
 //! Kicker {2}{B}. Flying. "When this creature enters, if it was kicked, destroy
 //! target creature."

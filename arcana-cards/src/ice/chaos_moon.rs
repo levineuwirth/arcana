@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chaos Moon — `{3}{R}` enchantment.
 //! "At the beginning of each upkeep, count the number of permanents. If
 //! the number is odd, until end of turn, red creatures get +1/+1 and

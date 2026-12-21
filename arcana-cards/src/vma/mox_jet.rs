@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mox Jet — `{0}` artifact.
 //! "{T}: Add {B}." The classic zero-cost mana rock.
 

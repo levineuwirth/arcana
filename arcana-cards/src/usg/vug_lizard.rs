@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vug Lizard — `{1}{R}{R}` 3/4 Creature — Lizard.
 //! Mountainwalk.
 //! Echo {1}{R}{R}.

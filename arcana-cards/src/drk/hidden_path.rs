@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hidden Path — `{2}{G}{G}{G}{G}` enchantment. "Green creatures have
 //! forestwalk."
 //!

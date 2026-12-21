@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadowy Backstreet — nonbasic land — Plains Swamp (Murders at
 //! Karlov Manor surveil land).
 //! "({T}: Add {W} or {B}.) This land enters tapped. When this land

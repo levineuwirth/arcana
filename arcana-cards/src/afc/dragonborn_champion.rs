@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragonborn Champion — `{2}{R}{G}` 5/3 Dragon Warrior.
 //! "Trample
 //!  Whenever a source you control deals 5 or more damage to a player,

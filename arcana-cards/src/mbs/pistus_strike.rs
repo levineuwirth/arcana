@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pistus Strike — `{2}{G}` instant. "Destroy target creature with
 //! flying. Its controller gets a poison counter." The with-flying
 //! target restriction is enforced via

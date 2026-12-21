@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emergence Zone — nonbasic land (War of the Spark, 2019).
 //! "{T}: Add {C}." and "{1}, {T}, Sacrifice this land: You may cast spells
 //! this turn as though they had flash."

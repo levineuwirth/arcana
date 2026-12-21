@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eladamri's Call — `{G}{W}` instant. "Search your library for a
 //! creature card, reveal that card, put it into your hand, then
 //! shuffle." Standard TutorToHand with the creature filter.

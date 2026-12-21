@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Festival Crasher — `{1}{R}` 1/3 Devil.
 //! "Whenever you cast an instant or sorcery spell, this creature gets
 //! +2/+0 until end of turn."

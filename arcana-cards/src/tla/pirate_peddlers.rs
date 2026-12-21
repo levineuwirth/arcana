@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pirate Peddlers — `{2}{B}` 2/2 Human Pirate.
 //! Deathtouch.
 //! Whenever you sacrifice another permanent, put a +1/+1 counter on this

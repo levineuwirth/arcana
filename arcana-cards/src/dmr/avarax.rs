@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avarax — `{3}{R}{R}` 3/3 Beast with Haste.
 //! When it enters, you may search your library for a card named
 //! Avarax, reveal it, put it into your hand, then shuffle.

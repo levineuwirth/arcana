@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Joven's Tools — `{6}` artifact (Homelands, 1995).
 //! "{4}, {T}: Target creature can't be blocked this turn except by Walls."
 //!

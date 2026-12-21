@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Welding Jar — `{0}` artifact.
 //! "Sacrifice this artifact: Regenerate target artifact."
 //!

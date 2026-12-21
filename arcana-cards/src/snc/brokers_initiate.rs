@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brokers Initiate — `{W}` 0/4 white Cat Citizen.
 //! "{4}{G/U}: This creature has base power and toughness 5/5 until end of turn."
 

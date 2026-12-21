@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plunge into Winter — `{1}{W}` instant. "Tap up to one target
 //! creature. Scry 1, then draw a card."
 

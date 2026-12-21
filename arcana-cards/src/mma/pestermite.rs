@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pestermite — `{2}{U}` 2/1 blue Faerie Rogue with Flash and Flying.
 //!
 //! "Flash

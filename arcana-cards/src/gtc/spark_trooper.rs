@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spark Trooper — `{1}{R}{R}{W}` 6/1 Elemental Soldier with Trample,
 //! Lifelink, and Haste.
 //! "At the beginning of the end step, sacrifice this creature."

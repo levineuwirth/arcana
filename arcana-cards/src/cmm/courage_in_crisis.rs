@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Courage in Crisis — `{2}{G}` sorcery. "Put a +1/+1 counter on target
 //! creature, then proliferate." Only the +1/+1 counter is expressible; the
 //! proliferate step has no catalog Effect.

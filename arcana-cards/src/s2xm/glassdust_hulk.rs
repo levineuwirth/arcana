@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glassdust Hulk — `{3}{W}{U}` 3/4 Artifact Creature — Golem.
 //! "Whenever another artifact you control enters, this creature gets
 //! +1/+1 until end of turn and can't be blocked this turn."; Cycling

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akroan Sergeant — `{2}{R}` 2/2 Human Soldier with First strike and Renown 1.
 //! Both abilities are keywords (First strike + Renown 1); the Renown reminder
 //! text is the keyword's built-in behavior.

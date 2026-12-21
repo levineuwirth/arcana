@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stingerquill Annex — nonbasic land.
 //! "This land enters tapped unless you control a planeswalker."
 //! "{T}: Add {B} or {R}."

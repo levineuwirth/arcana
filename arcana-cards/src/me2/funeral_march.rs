@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Funeral March — `{1}{B}{B}` enchantment — Aura.
 //! "Enchant creature. When enchanted creature leaves the battlefield, its
 //!  controller sacrifices a creature of their choice."

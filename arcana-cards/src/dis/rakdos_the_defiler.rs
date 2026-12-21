@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos the Defiler — `{2}{B}{B}{R}{R}` 7/6 Legendary Demon with Flying
 //! and Trample.
 //! Whenever Rakdos attacks, sacrifice half the non-Demon permanents you

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage of Lat-Nam — `{1}{U}` 1/2 blue Human Artificer.
 //! "{T}, Sacrifice an artifact: Draw a card."
 //! GAP: "Sacrifice an artifact (not self)" not in ActivationCost.

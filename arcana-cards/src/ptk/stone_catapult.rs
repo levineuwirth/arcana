@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stone Catapult — `{4}{B}` 1/2 black Human Soldier.
 //! "{T}: Destroy target tapped nonblack creature. Activate only during your turn,
 //! before attackers are declared."

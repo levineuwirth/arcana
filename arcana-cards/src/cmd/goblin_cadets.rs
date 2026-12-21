@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Cadets — `{R}` 2/1 red Goblin. "Whenever this creature blocks or
 //! becomes blocked, target opponent gains control of it." Triggered on blocks
 //! or becomes-blocked; change control to target opponent.

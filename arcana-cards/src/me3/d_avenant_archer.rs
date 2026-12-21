@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! D'Avenant Archer — `{2}{W}` 1/2 white Human Soldier Archer.
 //! `{T}: This creature deals 1 damage to target attacking or blocking
 //! creature.`

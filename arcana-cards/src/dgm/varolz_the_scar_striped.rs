@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Varolz, the Scar-Striped — `{1}{B}{G}` 2/2 Legendary Troll Warrior.
 //! "Each creature card in your graveyard has scavenge. ..." — GAP'd
 //! (static ability granting scavenge to other cards in the graveyard).

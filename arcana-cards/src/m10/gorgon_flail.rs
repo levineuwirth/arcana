@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gorgon Flail — {2} artifact — Equipment. "Equipped creature gets
 //! +1/+1 and has deathtouch. Equip {2}"
 //!

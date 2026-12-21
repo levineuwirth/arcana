@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urbis Protector — `{4}{W}{W}` 1/1 Human Cleric. "When this creature
 //! enters, create a 4/4 white Angel creature token with flying."
 

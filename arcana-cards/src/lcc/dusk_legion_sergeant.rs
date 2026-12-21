@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dusk Legion Sergeant — `{1}{B}` 2/2 Vampire Soldier with Menace.
 //! {1}{B}, Sacrifice this creature: Each nontoken Vampire creature you control
 //! gains persist until end of turn.

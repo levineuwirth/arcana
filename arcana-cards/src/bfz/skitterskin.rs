@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skitterskin — `{3}{B}` 4/3 Eldrazi Drone with Devoid (it has no color).
 //! "This creature can't block" (a static) is GAP'd.
 //! "{1}{B}: Regenerate this creature. Activate only if you control another

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pharika, God of Affliction — `{1}{B}{G}` 5/5 Legendary Enchantment
 //! Creature — God.
 //! Indestructible.

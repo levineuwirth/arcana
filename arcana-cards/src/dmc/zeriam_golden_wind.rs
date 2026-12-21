@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zeriam, Golden Wind — `{3}{W}` 3/4 Legendary Creature — Griffin.
 //!
 //! * Flying (keyword).

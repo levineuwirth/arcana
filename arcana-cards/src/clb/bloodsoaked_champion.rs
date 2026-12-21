@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodsoaked Champion — `{B}` 2/1 Human Warrior.
 //! "This creature can't block." — static (GAP: no can't-block static here).
 //! "Raid — {1}{B}: Return this card from your graveyard to the battlefield.

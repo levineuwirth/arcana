@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Acolyte of the Inferno — `{2}{R}` 3/1 Human Monk with Renown 1.
 //! "Whenever this creature becomes blocked by a creature, it deals 2
 //! damage to that creature."

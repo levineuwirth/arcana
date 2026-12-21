@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sign in Blood — `{B}{B}` sorcery. "Target player draws two cards and
 //! loses 2 life."
 

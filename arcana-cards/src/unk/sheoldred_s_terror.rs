@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sheoldred's Terror — `{B}` instant. "Destroy target creature not
 //! originally printed in an Argentum expansion." The expansion-origin
 //! restriction is not modelable, so this targets any creature.

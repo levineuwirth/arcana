@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glimmerburst — `{3}{U}` instant. "Draw two cards. Create a 1/1
 //! white Glimmer enchantment creature token."
 

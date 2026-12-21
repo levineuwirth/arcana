@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azorius Guildmage — `{W/U}{W/U}` 2/2 Creature — Vedalken Wizard.
 //!
 //! Oracle:

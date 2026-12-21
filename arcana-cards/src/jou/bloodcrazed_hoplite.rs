@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodcrazed Hoplite — `{1}{B}` 2/1 Human Soldier.
 //! "Heroic — Whenever you cast a spell that targets this creature, put a +1/+1
 //!  counter on it.

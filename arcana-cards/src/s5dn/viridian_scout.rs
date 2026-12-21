@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viridian Scout — `{3}{G}` 1/2 Elf Warrior Scout.
 //! `{2}{G}, Sacrifice this creature: It deals 2 damage to target creature with flying.`
 //! The flying restriction is enforced via

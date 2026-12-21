@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raffine's Silencer — `{2}{B}` 1/1 Human Assassin.
 //!
 //! Rules text:

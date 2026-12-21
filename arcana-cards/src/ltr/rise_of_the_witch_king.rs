@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rise of the Witch-king — `{2}{B}{G}` sorcery. "Each player
 //! sacrifices a creature of their choice. If you sacrificed a
 //! creature this way, you may return another permanent card from

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! One With the Wind — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2 and has flying."
 //!

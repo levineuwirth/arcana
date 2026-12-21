@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunhome Stalwart — `{1}{W}` 2/2 Human Soldier with First strike and Mentor.
 //! Both are keyword abilities; nothing beyond listing them is required.
 

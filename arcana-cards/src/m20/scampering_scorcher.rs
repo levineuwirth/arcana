@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scampering Scorcher — `{3}{R}` 1/1 red Elemental.
 //! "When this creature enters, create two 1/1 red Elemental creature tokens.
 //! Elementals you control gain haste until end of turn."

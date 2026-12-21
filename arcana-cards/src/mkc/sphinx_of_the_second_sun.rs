@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphinx of the Second Sun — `{6}{U}{U}` 6/6 Sphinx with Flying.
 //! "At the beginning of each of your postcombat main phases, there is an
 //! additional beginning phase after this phase."

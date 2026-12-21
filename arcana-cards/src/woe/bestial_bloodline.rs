@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bestial Bloodline — `{1}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2. {4}{G}: Return this
 //!  card from your graveyard to your hand."

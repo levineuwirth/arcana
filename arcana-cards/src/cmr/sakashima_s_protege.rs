@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sakashima's Protege — `{4}{U}{U}` 3/1 Creature — Shapeshifter.
 //! Flash.
 //! Cascade (GAP — not in the usable keyword surface).

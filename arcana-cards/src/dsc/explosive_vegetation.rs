@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Explosive Vegetation — `{3}{G}` sorcery. "Search your library for
 //! up to two basic land cards, put them onto the battlefield tapped,
 //! then shuffle." Two tutors entering tapped.

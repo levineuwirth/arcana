@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Domri, Anarch of Bolas — `{1}{R}{G}` Legendary Planeswalker — Domri.
 //! Printed starting loyalty 3 (CR 113.3c). Colors R/G.
 //!

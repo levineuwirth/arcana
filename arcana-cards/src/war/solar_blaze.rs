@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Solar Blaze — `{2}{R}{W}` sorcery. "Each creature deals damage to
 //! itself equal to its power."
 

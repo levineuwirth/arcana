@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kolaghan's Command — `{1}{B}{R}` modal instant. "Choose two — Kolaghan's
 //! Command deals 2 damage to any target; or return target creature card from a
 //! graveyard to its owner's hand; or destroy target artifact; or target player

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mossdog — `{G}` 1/1 green Plant Dog.
 //! "Whenever this creature becomes the target of a spell or ability an opponent controls,
 //! put a +1/+1 counter on this creature."

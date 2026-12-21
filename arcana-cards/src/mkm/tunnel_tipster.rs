@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tunnel Tipster — `{1}{G}` 1/1 Creature — Mole Scout.
 //! "At the beginning of your end step, if a face-down creature entered
 //!  the battlefield under your control this turn, put a +1/+1 counter

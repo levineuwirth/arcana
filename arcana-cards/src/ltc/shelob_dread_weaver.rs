@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shelob, Dread Weaver — `{3}{B}` 3/3 Legendary Spider Demon.
 //!
 //! * Whenever a nontoken creature an opponent controls dies, exile it.

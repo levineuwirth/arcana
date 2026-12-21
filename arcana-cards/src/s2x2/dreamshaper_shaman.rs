@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreamshaper Shaman — `{5}{R}` 5/4 red Enchantment Creature — Minotaur Shaman.
 //! "At the beginning of your end step, you may pay {2}{R} and sacrifice a nonland
 //! permanent. If you do, reveal cards from the top of your library until you reveal

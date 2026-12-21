@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stone-Seeder Hierophant — `{2}{G}{G}` 1/1 Human Druid.
 //! Landfall: whenever a land you control enters, untap this creature.
 //! {T}: Untap target land.

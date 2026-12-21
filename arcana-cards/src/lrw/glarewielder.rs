@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glarewielder — `{4}{R}` 3/1 Elemental Shaman with Haste.
 //! "When this creature enters, up to two target creatures can't block this
 //! turn."

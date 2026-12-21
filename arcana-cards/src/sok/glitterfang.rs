@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glitterfang — `{R}` 1/1 Spirit with Haste.
 //! "At the beginning of the end step, return this creature to its owner's hand."
 

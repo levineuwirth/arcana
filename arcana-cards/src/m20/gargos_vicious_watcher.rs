@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gargos, Vicious Watcher — `{3}{G}{G}{G}` 8/7 Legendary Creature — Hydra.
 //!
 //! * Vigilance (keyword).

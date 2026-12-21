@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Medics — `{2}{R}` 1/1 Goblin Shaman. "Whenever this creature
 //! becomes tapped, it deals 1 damage to any target." A
 //! SelfBecomesTapped trigger with an any-target ping payload.

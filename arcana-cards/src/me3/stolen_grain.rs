@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stolen Grain — `{4}{B}{B}` sorcery. "Stolen Grain deals 5 damage
 //! to target opponent or planeswalker. You gain 5 life."
 

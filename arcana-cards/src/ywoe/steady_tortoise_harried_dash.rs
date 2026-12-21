@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steady Tortoise // Harried Dash
 //!
 //! Creature face: {4}{G} Turtle 3/3, Ward {2}.

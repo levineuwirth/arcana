@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thornwind Faeries — `{1}{U}{U}` 1/1 Faerie with Flying.
 //! "{T}: This creature deals 1 damage to any target."
 

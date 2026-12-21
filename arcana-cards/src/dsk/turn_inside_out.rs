@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Turn Inside Out — `{R}` instant. "Target creature gets +3/+0 until
 //! end of turn. When it dies this turn, manifest dread."
 

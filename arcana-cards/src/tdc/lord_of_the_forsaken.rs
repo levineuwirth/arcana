@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lord of the Forsaken — `{4}{B}{B}` 6/6 Demon with Flying and Trample.
 //! {B}, Sacrifice another creature: Target player mills three cards.
 //! Pay 1 life: Add {C}. Spend this mana only to cast a spell from your

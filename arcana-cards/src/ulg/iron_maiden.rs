@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iron Maiden — `{3}` artifact (Urza's Legacy).
 //! "At the beginning of each opponent's upkeep, this artifact deals X
 //! damage to that player, where X is the number of cards in their

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ranger en-Vec — `{1}{G}{W}` 2/2 Human Soldier Archer Ranger.
 //! First strike.
 //! "{G}: Regenerate this creature."

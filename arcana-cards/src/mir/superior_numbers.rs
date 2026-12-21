@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Superior Numbers — `{G}{G}` sorcery. "Deals damage to target
 //! creature equal to (creatures you control) minus (creatures target
 //! opponent controls)." Two targets: a creature (damage recipient) and

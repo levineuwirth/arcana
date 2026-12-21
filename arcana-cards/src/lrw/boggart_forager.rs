@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boggart Forager — `{R}` 1/1 red Goblin Rogue.
 //! "{R}, Sacrifice this creature: Target player shuffles their library."
 //!

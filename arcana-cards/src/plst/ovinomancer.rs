@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ovinomancer — `{2}{U}` 0/1 Human Wizard.
 //! When this creature enters, sacrifice it unless you return three basic lands
 //! you control to their owner's hand.

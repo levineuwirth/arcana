@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dogmeat, Ever Loyal — `{R}{G}{W}` 3/3 Legendary Dog.
 //! ETB: mill five cards, then return an Aura or Equipment card from your
 //! graveyard to your hand (the return is GAP'd — see below).

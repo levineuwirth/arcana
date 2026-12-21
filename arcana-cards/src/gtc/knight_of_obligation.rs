@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of Obligation — `{3}{W}` 2/4 white Human Knight.
 //! Vigilance.
 //! Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each

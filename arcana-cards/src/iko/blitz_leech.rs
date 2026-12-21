@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blitz Leech — `{5}{B}` 5/2 Leech.
 //! Flash.
 //! When this creature enters, target creature an opponent controls gets -2/-2

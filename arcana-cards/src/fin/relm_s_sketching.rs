@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Relm's Sketching — `{2}{U}{U}` sorcery. "Create a token that's a
 //! copy of target artifact, creature, or land." A single targeted
 //! token-copy via [`Effect::CopyPermanent`].

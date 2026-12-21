@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radha, Heart of Keld — `{1}{R}{G}` 3/3 Legendary Elf Warrior.
 //!
 //! * During your turn, Radha has first strike. — a turn-conditional static

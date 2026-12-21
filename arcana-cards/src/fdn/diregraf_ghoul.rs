@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diregraf Ghoul — `{B}` 2/2 Creature — Zombie.
 //! This creature enters tapped.
 

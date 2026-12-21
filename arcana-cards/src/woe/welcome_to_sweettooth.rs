@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Welcome to Sweettooth — `{1}{G}` Enchantment — Saga
 //!
 //! I — Create a 1/1 white Human creature token.

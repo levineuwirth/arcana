@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Galadriel, Light of Valinor — `{2}{G}{W}{U}` 3/3 Legendary Elf Noble.
 //! Alliance — Whenever another creature you control enters, choose one
 //! that hasn't been chosen this turn —

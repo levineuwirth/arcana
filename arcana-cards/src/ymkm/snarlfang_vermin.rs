@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snarlfang Vermin — `{B}` 2/1 Rat.
 //! "Whenever Snarlfang Vermin deals combat damage to a creature, if that
 //! creature is still on the battlefield, suspect that creature. It perpetually

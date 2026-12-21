@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hurkyl's Recall — `{1}{U}` instant. "Return all artifacts target
 //! player owns to their hand."
 //!

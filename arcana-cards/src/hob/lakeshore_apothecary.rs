@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lakeshore Apothecary — `{1}{U}` 1/2 Human Cleric.
 //! Vigilance.
 //! "Whenever you draw your second card each turn, put a +1/+1 counter on this

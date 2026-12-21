@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riftstone Portal — nonbasic land (Judgment, 2002). "{T}: Add {C}."
 //! and "As long as this card is in your graveyard, lands you control
 //! have '{T}: Add {G} or {W}.'"

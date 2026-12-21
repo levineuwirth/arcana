@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Esper Origins // Summon: Esper Maduin — `{1}{G}` Sorcery (front).
 //!
 //! Front face (Esper Origins — Sorcery):

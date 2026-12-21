@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Epochrasite — `{2}` 1/1 Artifact Creature — Construct (colorless).
 //!
 //! "This creature enters with three +1/+1 counters on it if you didn't cast

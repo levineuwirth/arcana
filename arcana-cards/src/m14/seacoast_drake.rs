@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seacoast Drake — `{1}{U}` 1/3 Drake with Flying.
 //! A defensive blue flier with above-average toughness.
 //!

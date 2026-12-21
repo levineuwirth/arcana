@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyre Zombie — `{1}{B}{R}` 2/1 Zombie.
 //! At the beginning of your upkeep, if this card is in your graveyard, you may
 //! pay {1}{B}{B}. If you do, return it to your hand.

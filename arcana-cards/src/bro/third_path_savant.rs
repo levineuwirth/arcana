@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Third Path Savant — `{2}{U}` 2/3 blue Human Wizard.
 //! "{7}: Draw two cards."
 

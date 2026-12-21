@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Koma, Cosmos Serpent — `{3}{G}{G}{U}{U}` 6/6 Legendary Serpent (G/U).
 //! This spell can't be countered. (static — GAP)
 //! At the beginning of each upkeep, create a 3/3 blue Serpent creature

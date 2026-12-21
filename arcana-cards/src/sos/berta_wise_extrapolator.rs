@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Berta, Wise Extrapolator — `{2}{G}{U}` 1/4 Legendary Creature — Frog Druid.
 //!
 //! * Increment — GAP: not a `KeywordAbility` variant; its triggered counter

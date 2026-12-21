@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terravore — `{1}{G}{G}` */* Lhurgoyf with Trample.
 //!
 //! Oracle:

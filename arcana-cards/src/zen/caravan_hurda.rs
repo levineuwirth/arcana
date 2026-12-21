@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caravan Hurda — `{4}{W}` 1/5 Giant with Lifelink.
 //! Damage this creature deals causes its controller to gain that much life.
 //!

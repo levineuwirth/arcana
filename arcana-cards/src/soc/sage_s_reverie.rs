@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage's Reverie — `{3}{W}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw a card for each Aura you
 //!  control that's attached to a creature. Enchanted creature gets +1/+1

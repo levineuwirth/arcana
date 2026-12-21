@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carrion Feeder — `{B}` 1/1 black Zombie.
 //! * "This creature can't block." — a static block restriction; no expressible
 //!   self-static "can't block" primitive (ForbidBlocking is a one-shot effect),

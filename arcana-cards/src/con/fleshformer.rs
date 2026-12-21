@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fleshformer — `{2}{B}` 2/2 Human Wizard.
 //! `{W}{U}{B}{R}{G}: This creature gets +2/+2 and gains fear until end of turn.
 //! Target creature gets -2/-2 until end of turn. Activate only during your turn.`

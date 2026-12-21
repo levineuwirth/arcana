@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tel-Jilad Exile — `{3}{G}` 2/3 Troll Warrior.
 //! `{1}{G}: Regenerate this creature.`
 

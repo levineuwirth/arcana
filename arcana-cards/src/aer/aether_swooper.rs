@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Swooper — `{1}{U}` 1/2 Vedalken Artificer with Flying.
 //!
 //! "When this creature enters, you get {E}{E} (two energy counters).

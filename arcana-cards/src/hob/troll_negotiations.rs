@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Troll Negotiations — `{2}{G}{G}` sorcery.
 //! "Put two +1/+1 counters on target creature you control. Then it fights
 //! target creature an opponent controls."

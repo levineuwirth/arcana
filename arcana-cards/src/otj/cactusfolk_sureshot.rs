@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cactusfolk Sureshot — `{2}{R}{G}` 4/4 Plant Mercenary.
 //! Reach; Ward {2}.
 //! At the beginning of combat on your turn, other creatures you control with

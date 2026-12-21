@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nelly Borca, Impulsive Accuser — `{2}{R}{W}` 2/4 legendary Human
 //! Detective with Vigilance.
 //! "Whenever Nelly Borca attacks, suspect target creature. Then goad

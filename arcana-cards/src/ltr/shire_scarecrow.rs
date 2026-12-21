@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shire Scarecrow — `{2}` 0/3 Artifact Creature — Scarecrow with
 //! Defender.
 //! "{1}: Add one mana of any color. Activate only once each turn."

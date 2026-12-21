@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Restoration Gearsmith — `{2}{W}{B}` 3/3 white/black Human Artificer. "When
 //! this creature enters, return target artifact or creature card from your
 //! graveyard to your hand."

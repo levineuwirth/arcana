@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aerial Volley — `{G}` instant. "Aerial Volley deals 3 damage
 //! divided as you choose among one, two, or three target creatures
 //! with flying."

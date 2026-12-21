@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Null Group Biological Assets — `{2}{R}` 3/1 Mutant Mercenary.
 //! "During your turn, this creature has first strike. Whenever this
 //! creature attacks, you may discard a card. If you do, draw a card."

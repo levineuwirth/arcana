@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nivix, Aerie of the Firemind — nonbasic land. "{T}: Add {C}." and
 //! "{2}{U}{R}, {T}: Exile the top card of your library. Until your next
 //! turn, you may cast it if it's an instant or sorcery spell."

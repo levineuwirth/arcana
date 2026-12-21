@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Yojimbo — `{3}{W}` white Enchantment Creature — Saga Samurai.
 //! Vigilance. 5/5. 4 chapters.
 //! I — Exile target artifact, enchantment, or tapped creature an opponent controls.

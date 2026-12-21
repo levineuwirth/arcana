@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Top-Secret Tunnel — Artifact — Contraption (Unstable).
 //! "Whenever you crank this Contraption, target creature can't be
 //! blocked this turn."

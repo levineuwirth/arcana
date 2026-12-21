@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Badlands Revival — `{3}{B}{G}` sorcery. "Return up to one target
 //! creature card from your graveyard to the battlefield. Return up to
 //! one target permanent card from your graveyard to your hand."

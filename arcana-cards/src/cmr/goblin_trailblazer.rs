@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Trailblazer — `{1}{R}` 2/1 Goblin Pirate with Menace.
 //! Can only be blocked by two or more creatures.
 //!

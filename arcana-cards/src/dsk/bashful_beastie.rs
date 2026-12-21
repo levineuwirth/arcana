@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bashful Beastie — `{4}{G}` 5/4 green Creature — Beast.
 //! "When this creature dies, manifest dread."
 //! GAP: effect — Manifest Dread (look at top two, put one face-down as 2/2,

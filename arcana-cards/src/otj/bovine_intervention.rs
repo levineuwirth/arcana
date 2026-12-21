@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bovine Intervention — `{1}{W}` instant. "Destroy target artifact
 //! or creature. Its controller creates a 2/2 white Ox creature token."
 

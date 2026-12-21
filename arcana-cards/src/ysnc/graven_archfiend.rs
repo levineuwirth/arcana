@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Graven Archfiend — `{3}{B}{B}` 4/5 Artifact Creature — Gargoyle Demon
 //! with Flying.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambergris, Agent of Law — `{2}{R}{W}` 4/3 Legendary Dwarf Cleric.
 //!
 //! * Haste.

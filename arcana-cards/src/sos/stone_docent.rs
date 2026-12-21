@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stone Docent — `{1}{W}` 3/1 Creature — Spirit Chimera.
 //! `{W}, Exile this card from your graveyard: You gain 2 life. Surveil 1. Activate only as a sorcery.`
 //! GAP: ActivationZone has no Graveyard variant; using Battlefield as placeholder.

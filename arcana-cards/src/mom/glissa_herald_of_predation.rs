@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glissa, Herald of Predation — `{3}{B}{G}` 3/5 Legendary Phyrexian Zombie Elf.
 //!
 //! Oracle text:

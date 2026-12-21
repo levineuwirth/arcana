@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Binding Negotiation — `{1}{B}` sorcery. "Target opponent reveals
 //! their hand. You may choose a nonland card from it. If you do, they
 //! discard it. Otherwise, you may put a face-up exiled card they own

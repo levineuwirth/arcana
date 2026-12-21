@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Racketeer — `{2}{R}` 2/1 red Lizard Rogue.
 //! "When this creature enters, you may discard a card. If you do, draw a card."
 //!

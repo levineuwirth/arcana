@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thantis, the Warweaver — `{3}{B}{R}{G}` Legendary 5/5 Creature — Spider.
 //! "Vigilance, reach"
 //! "All creatures attack each combat if able."

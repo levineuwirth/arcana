@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brotherhood Spy — `{1}{U}` 1/3 blue Human Assassin.
 //! "At the beginning of combat on your turn, if you control a legendary Assassin, this
 //! creature gets +1/+0 until end of turn. It can't be blocked this turn."

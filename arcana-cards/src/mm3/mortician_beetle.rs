@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mortician Beetle — `{B}` 1/1 black Insect. "Whenever a player sacrifices a creature,
 //! you may put a +1/+1 counter on this creature."
 //! Sacrificed trigger (any player).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5bq witnesses, using the registered client definitions.
 use arcana_core::actions::Action;
 use arcana_core::combat::{AttackerDeclaration, CombatState, DefendingEntity};

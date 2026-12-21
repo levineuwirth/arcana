@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Audacious Reshapers — `{2}{R}` 3/3 Human Artificer.
 //! `{T}, Sacrifice an artifact: Reveal cards until you reveal an artifact. Put it onto
 //! battlefield, rest on bottom. Deal damage to you equal to number revealed.`

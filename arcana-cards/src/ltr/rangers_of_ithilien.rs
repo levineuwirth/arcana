@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rangers of Ithilien — `{2}{U}{U}` 3/3 Creature — Human Ranger.
 //!
 //! Oracle:

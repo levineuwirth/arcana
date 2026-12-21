@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Impact Tremors — `{1}{R}` enchantment (Dragons of Tarkir, 2015).
 //! "Whenever a creature you control enters, this enchantment deals 1 damage
 //! to each opponent."

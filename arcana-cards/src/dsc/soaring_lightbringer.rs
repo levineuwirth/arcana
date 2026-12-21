@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soaring Lightbringer — `{4}{W}` 4/5 Enchantment Creature — Bird Glimmer.
 //! Flying.
 //! "Other enchantment creatures you control have flying." (static — GAP)

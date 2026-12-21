@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhox Pummeler — `{5}{G}` 6/3 Creature — Rhino Soldier.
 //! "This creature enters with a shield counter on it."
 //! "This creature has trample as long as it has a shield counter on it."

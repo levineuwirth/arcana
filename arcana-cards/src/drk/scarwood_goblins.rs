@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scarwood Goblins — vanilla 2/2 red-green creature for `{R}{G}`.
 //! A Goblin with no abilities; pure stats.
 

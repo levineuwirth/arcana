@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sea Troll — `{2}{U}` 2/1 blue Troll.
 //! "{U}: Regenerate this creature. Activate only if this creature blocked or
 //! was blocked by a blue creature this turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lagorin, Soul of Alacria — `{G}{W}` 1/1 Legendary Beast Mount with Flying.
 //! "Whenever Lagorin attacks while saddled, put a +1/+1 counter on each of up to
 //!  two target Mounts and/or Vehicles.

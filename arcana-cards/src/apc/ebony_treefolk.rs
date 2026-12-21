@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ebony Treefolk — `{1}{B}{G}` 3/3 Treefolk.
 //! `{B}{G}: This creature gets +1/+1 until end of turn.`
 

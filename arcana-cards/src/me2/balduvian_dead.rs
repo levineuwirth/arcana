@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balduvian Dead — `{3}{B}` 2/3 black Zombie.
 //! `{2}{R}, Exile a creature card from your graveyard: Create a 3/1 black and red Graveborn creature token with haste. Sacrifice it at the beginning of the next end step.`
 //! GAP: ActivationCost has no "exile a card from graveyard" cost field.

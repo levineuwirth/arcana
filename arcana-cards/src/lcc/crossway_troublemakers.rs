@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crossway Troublemakers — `{5}{B}` 5/5 Vampire.
 //! Attacking Vampires you control have deathtouch and lifelink. (static — GAP)
 //! Whenever a Vampire you control dies, you may pay 2 life. If you do,

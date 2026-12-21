@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chancellor of the Mulligan — `{7}` 7/7 Artifact Creature — Phyrexian Construct.
 //! You may reveal this card from your opening hand; if you do, at the
 //!   beginning of the first upkeep, shuffle it into your library and draw a

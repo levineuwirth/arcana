@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karmic Justice — `{2}{W}` enchantment.
 //! "Whenever a spell or ability an opponent controls destroys a
 //! noncreature permanent you control, you may destroy target

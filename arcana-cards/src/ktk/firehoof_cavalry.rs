@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firehoof Cavalry — `{W}` 1/1 Creature — Human Berserker.
 //! `{3}{R}: This creature gets +2/+0 and gains trample until end of turn.`
 

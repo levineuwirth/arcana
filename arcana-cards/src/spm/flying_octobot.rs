@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flying Octobot — `{1}{U}` 1/1 Artifact Creature — Robot Villain with Flying.
 //! "Whenever another Villain you control enters, put a +1/+1 counter on this
 //! creature. This ability triggers only once each turn."

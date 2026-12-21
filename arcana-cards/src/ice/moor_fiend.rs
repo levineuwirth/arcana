@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moor Fiend — `{3}{B}` 3/3 Horror with Swampwalk.
 //!
 //! # Rules references

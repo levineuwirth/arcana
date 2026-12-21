@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Occupation of Llanowar — `{1}{G}` Battle — Control Point
 //!
 //! At the beginning of your combat step, put a +1/+1 counter on target creature you control.

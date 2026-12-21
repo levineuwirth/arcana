@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emerald Dragon // Dissonant Wave — `{4}{G}{G}` // `{2}{G}` green Adventure creature.
 //! Creature: 4/4 Dragon. Flying, trample.
 //! Adventure (Dissonant Wave — Instant): Counter target activated or triggered ability from a noncreature source.

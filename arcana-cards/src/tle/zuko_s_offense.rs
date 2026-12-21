@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zuko's Offense — `{R}` sorcery. "Zuko's Offense deals 2 damage to
 //! any target."
 

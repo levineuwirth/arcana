@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geothermal Kami — `{3}{G}` 4/3 green Creature — Spirit.
 //! "When this creature enters, you may return an enchantment you control to
 //! its owner's hand. If you do, you gain 3 life."

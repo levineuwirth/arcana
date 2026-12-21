@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monastery Mentor — `{2}{W}` 2/2 Human Monk.
 //! Prowess (whenever you cast a noncreature spell, this creature gets
 //!   +1/+1 until end of turn).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reach for the Sky — `{3}{G}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets +3/+2 and has reach.
 //!  When this Aura is put into a graveyard from the battlefield, draw a

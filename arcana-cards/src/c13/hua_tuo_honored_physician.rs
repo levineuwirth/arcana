@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hua Tuo, Honored Physician — `{1}{G}{G}` 1/2 green Legendary Human.
 //! "{T}: Put target creature card from your graveyard on top of your library.
 //! Activate only during your turn, before attackers are declared."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peerless Samurai — `{2}{R}` 2/3 Human Samurai with Menace.
 //!
 //! * Menace (keyword).

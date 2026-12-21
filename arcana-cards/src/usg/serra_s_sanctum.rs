@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serra's Sanctum — Legendary Land (Urza's Saga, 1998).
 //! "{T}: Add {W} for each enchantment you control." A dynamic-amount mana
 //! ability: the pip count is computed at resolution from the battlefield.

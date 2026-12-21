@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Branchrider — `{R}` 1/1 Creature — Lizard Warrior.
 //! Kicker {2}{G}. Haste.
 //! If this creature was kicked, it enters with two +1/+1 counters on it.

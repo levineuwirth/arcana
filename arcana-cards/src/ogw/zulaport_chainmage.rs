@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zulaport Chainmage — `{3}{B}` 4/2 black Human Shaman Ally.
 //! "Cohort — {T}, Tap an untapped Ally you control: Target opponent loses 2 life."
 //! GAP: Cohort cost requires tapping another Ally you control; ActivationCost

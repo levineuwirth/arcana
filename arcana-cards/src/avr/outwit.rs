@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Outwit — `{U}` instant. "Counter target spell that targets a player."
 //!
 //! The 'targets a player' filter is a stack-introspection filter not in

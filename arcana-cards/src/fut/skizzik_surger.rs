@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skizzik Surger — `{4}{R}{R}` 6/4 red Elemental.
 //! Haste.
 //! Echo—Sacrifice two lands. (At the beginning of your upkeep, if this came

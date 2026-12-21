@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steadfast Sentry — `{2}{W}` 3/2 Human Soldier with Vigilance.
 //! "When this creature dies, put a +1/+1 counter on target creature you
 //! control."

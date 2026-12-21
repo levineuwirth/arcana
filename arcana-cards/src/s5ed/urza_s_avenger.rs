@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza's Avenger — `{6}` 4/4 Artifact Creature — Shapeshifter.
 //! `{0}: This creature gets -1/-1 and gains your choice of banding, flying,
 //! first strike, or trample until end of turn.`

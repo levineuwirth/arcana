@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Second Doctor — `{2}{W}{U}` 2/4 Legendary Time Lord Doctor.
 //! "Players have no maximum hand size." (static — GAP)
 //! "How Civil of You — At the beginning of your end step, each player may draw a card.

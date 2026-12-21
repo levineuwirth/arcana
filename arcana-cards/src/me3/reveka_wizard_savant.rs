@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reveka, Wizard Savant — `{2}{U}{U}` 0/1 Legendary blue Dwarf Wizard.
 //! `{T}: Reveka deals 2 damage to any target and doesn't untap during
 //! your next untap step.`

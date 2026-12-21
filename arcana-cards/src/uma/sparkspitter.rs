@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sparkspitter — `{2}{R}` 1/3 Elemental Spellshaper.
 //! `{R}, {T}, Discard a card: Create a 3/1 red Elemental with trample, haste, and "At the
 //! beginning of the end step, sacrifice this token."`

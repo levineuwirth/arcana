@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rimekin Recluse — `{2}{U}` 3/2 blue Elemental Wizard creature.
 //! "When this creature enters, return up to one other target creature to its owner's hand."
 

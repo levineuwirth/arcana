@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Staggering Size — `{1}{G}` instant. "Target creature gets +3/+3 and
 //! gains trample until end of turn."
 

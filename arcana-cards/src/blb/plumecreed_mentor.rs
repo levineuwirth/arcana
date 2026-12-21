@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plumecreed Mentor — `{1}{W}{U}` 2/3 Bird Scout with Flying.
 //! "Whenever this creature or another creature you control with flying
 //!  enters, put a +1/+1 counter on target creature you control without

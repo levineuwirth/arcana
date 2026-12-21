@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mycosynth Wellspring — `{2}` artifact (New Phyrexia).
 //! "When this artifact enters or is put into a graveyard from the
 //! battlefield, you may search your library for a basic land card, reveal

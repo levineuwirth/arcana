@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragonlord Atarka — `{5}{R}{G}` 8/8 Legendary Elder Dragon.
 //! Flying, trample.
 //! When Dragonlord Atarka enters, it deals 5 damage divided as you choose among

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yeva's Forcemage — `{2}{G}` 2/2 green Elf Shaman.
 //! "When this creature enters, target creature gets +2/+2 until end of turn."
 

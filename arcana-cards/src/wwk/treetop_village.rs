@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treetop Village — Worldwake-style creature-land. "This land enters tapped." Taps for
 //! its colors, and "{1}{G}: until end of turn this land becomes a 3/3
 //! creature with trample. It's still a land." Animation reuses the

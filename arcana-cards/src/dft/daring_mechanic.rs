@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daring Mechanic — `{2}{W}` 3/3 white Human Artificer.
 //! `{3}{W}: Put a +1/+1 counter on target Mount or Vehicle.`
 //! GAP: ObjectFilter has no "Mount or Vehicle" subtype-OR filter expressible inline without interner.

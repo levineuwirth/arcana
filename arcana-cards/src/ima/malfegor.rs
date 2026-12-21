@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malfegor — `{2}{B}{B}{R}{R}` 6/6 Legendary Demon Dragon with Flying.
 //! When Malfegor enters, discard your hand. Each opponent sacrifices a
 //! creature of their choice for each card discarded this way.

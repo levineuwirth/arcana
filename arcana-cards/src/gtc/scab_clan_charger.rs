@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scab-Clan Charger — `{3}{G}` 2/4 Centaur Warrior.
 //! Bloodrush — `{1}{G}, Discard this card:` Target attacking creature gets
 //! +2/+4 until end of turn.

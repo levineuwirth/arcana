@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crenellated Wall — `{4}` 0/4 Artifact Creature — Wall with Defender.
 //! `{T}: Target creature gets +0/+4 until end of turn.`
 

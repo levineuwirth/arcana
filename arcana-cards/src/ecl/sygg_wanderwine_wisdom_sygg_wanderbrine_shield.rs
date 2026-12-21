@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sygg, Wanderwine Wisdom // Sygg, Wanderbrine Shield —
 //! `{1}{U}` Legendary Merfolk Wizard 2/2 (front) / Merfolk Rogue 2/2 (back).
 //! Transform card.

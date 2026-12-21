@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fear of Sleep Paralysis — `{5}{U}` 6/6 Enchantment Creature — Nightmare.
 //! Flying. Eerie — whenever this or another enchantment you control enters
 //! (and whenever you fully unlock a Room → GAP, no trigger variant), tap up

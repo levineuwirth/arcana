@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alisaie Leveilleur — `{2}{W}` 3/2 Legendary Elf Wizard with First strike.
 //! "Partner with Alphinaud Leveilleur (When this creature enters, target player
 //! may put Alphinaud Leveilleur into their hand from their library, then

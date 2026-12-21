@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whispergear Sneak — `{1}` 1/1 Artifact Creature — Construct.
 //!
 //! Oracle:

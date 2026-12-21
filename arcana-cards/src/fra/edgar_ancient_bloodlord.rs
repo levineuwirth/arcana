@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Edgar, Ancient Bloodlord — `{W}{B}` 2/3 Legendary Creature — Vampire Noble.
 //! Whenever another creature or planeswalker you control dies, you gain 1 life.
 //! `{2}`, Sacrifice another creature or planeswalker: Put a +1/+1 counter on

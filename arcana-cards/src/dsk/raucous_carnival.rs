@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raucous Carnival — nonbasic land. "This land enters tapped unless a
 //! player has 13 or less life. {T}: Add {R} or {W}."
 //!

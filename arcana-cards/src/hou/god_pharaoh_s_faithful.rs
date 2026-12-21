@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! God-Pharaoh's Faithful — `{W}` 0/4 white Human Wizard.
 //! "Whenever you cast a blue, black, or red spell, you gain 1 life."
 //! GAP: ObjectFilter has no colors_any (OR-mask); using three separate

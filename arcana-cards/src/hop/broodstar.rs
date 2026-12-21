@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Broodstar — `{8}{U}{U}` */* blue Beast with Flying and Affinity for artifacts.
 //!
 //! "Affinity for artifacts (This spell costs {1} less to cast for each artifact

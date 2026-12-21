@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightclub Bouncer — `{2}{U}{U}` 2/3 Creature — Human Rogue.
 //! Flash.
 //! When this creature enters, return target nonland permanent an opponent

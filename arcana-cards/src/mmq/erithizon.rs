@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Erithizon — `{2}{G}{G}` 4/4 green Beast. "Whenever this creature attacks,
 //! put a +1/+1 counter on target creature of defending player's choice."
 //! Attack trigger; defending player chooses a target creature to get +1/+1.

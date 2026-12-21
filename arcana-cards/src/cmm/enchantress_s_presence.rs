@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enchantress's Presence — `{2}{G}` enchantment (Onslaught, 2002).
 //! "Whenever you cast an enchantment spell, draw a card."
 //!

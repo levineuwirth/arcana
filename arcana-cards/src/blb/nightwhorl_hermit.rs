@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightwhorl Hermit — `{2}{U}` 1/4 Rat Rogue with Vigilance.
 //! "Threshold — As long as there are seven or more cards in your
 //! graveyard, this creature gets +1/+0 and can't be blocked."

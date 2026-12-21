@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timely Hordemate — `{3}{W}` 3/2 Human Warrior.
 //! "Raid — When this creature enters, if you attacked this turn, return target
 //! creature card with mana value 2 or less from your graveyard to the

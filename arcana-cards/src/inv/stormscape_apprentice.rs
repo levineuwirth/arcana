@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormscape Apprentice — `{U}` 1/1 Human Wizard.
 //! "{W}, {T}: Tap target creature."
 //! "{B}, {T}: Target player loses 1 life."

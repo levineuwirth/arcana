@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Souls — `{1}{B}` 0/4 Wall with Defender.
 //! Defender.
 //! Whenever this creature is dealt combat damage, it deals that much

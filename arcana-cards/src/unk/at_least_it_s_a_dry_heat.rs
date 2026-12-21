@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! At Least It's a Dry Heat — `{3}{R}` instant. "Deals 1,000,000 damage to
 //! target creature." The 'can't be prevented/redirected/etc.' rider isn't a
 //! separate primitive; emit the literal damage.

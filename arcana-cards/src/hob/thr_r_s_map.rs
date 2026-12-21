@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrór's Map — `{2}` legendary artifact.
 //! "When Thrór's Map enters, search your library for a basic land card, reveal it,
 //! put it into your hand, then shuffle.

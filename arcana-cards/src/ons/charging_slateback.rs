@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charging Slateback — `{4}{R}` 4/3 Beast.
 //! "This creature can't block. Morph {4}{R}."
 

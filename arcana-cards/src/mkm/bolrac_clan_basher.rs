@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bolrac-Clan Basher — `{4}{R}{R}` 3/2 Cyclops Warrior with Double
 //! strike and Trample.
 //!

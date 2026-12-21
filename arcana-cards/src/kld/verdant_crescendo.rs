@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Verdant Crescendo — `{3}{G}` sorcery. "Search your library for a
 //! basic land card and put it onto the battlefield tapped. Search
 //! your library and graveyard for a card named Nissa, Nature's

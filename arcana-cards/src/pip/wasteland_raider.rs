@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wasteland Raider — `{2}{B}{B}` 4/3 Human Mercenary.
 //!
 //! Squad {2} (additional-cost token-copy mechanic — no KeywordAbility

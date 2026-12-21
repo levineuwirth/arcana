@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Salvaging Station — `{6}` artifact.
 //! "{T}: Return target noncreature artifact card with mana value 1 or less from your graveyard to the battlefield."
 //! "Whenever a creature dies, you may untap this artifact."

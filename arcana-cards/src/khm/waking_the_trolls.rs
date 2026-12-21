@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Waking the Trolls — `{4}{R}{G}` Enchantment — Saga (red, green)
 //!
 //! I — Destroy target land.

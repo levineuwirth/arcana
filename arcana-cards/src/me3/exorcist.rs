@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exorcist — `{W}{W}` 1/1 white Human Cleric.
 //! "{1}{W}, {T}: Destroy target black creature."
 

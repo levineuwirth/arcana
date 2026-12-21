@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Renegade Silent — `{3}{U}` 3/3 blue Alien Horror.
 //! "At the beginning of your end step, goad up to one target creature you
 //! don't control and put a +1/+1 counter on this creature. This creature

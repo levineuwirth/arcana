@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fragment Reality — `{W}` instant. "Exile target nontoken
 //! artifact, creature, or enchantment an opponent controls. Its
 //! controller puts a random creature card with lesser mana value from

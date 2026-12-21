@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Claws Out — `{3}{W}{W}` instant.
 //! "Affinity for Cats (This spell costs {1} less to cast for each Cat you control.)
 //! Creatures you control get +2/+2 until end of turn."

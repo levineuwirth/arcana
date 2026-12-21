@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uril, the Miststalker — `{2}{R}{G}{W}` 5/5 Legendary Beast with Hexproof.
 //! "Uril gets +2/+2 for each Aura attached to it" is a static continuous
 //! self-buff scaling with attached Auras — not expressible as a triggered or

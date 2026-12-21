@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merciless Eternal — `{2}{B}` 2/2 Zombie Cleric with Afflict 2.
 //! {2}{B}, Discard a card: this creature gets +2/+2 until end of turn.
 

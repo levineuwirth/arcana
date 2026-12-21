@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pass the Torch — `{1}{R}` instant. "Pass the Torch deals 2 damage to
 //! any target. Choose a creature card in your hand. It perpetually gains
 //! [a recursion ability]." Only the burn is expressible; the perpetual

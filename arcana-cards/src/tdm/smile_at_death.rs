@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smile at Death — `{3}{W}{W}` enchantment.
 //! "At the beginning of your upkeep, return up to two target creature
 //! cards with power 2 or less from your graveyard to the battlefield.

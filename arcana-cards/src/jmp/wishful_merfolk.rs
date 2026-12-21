@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wishful Merfolk — `{1}{U}` 3/2 blue Merfolk with Defender.
 //! "{1}{U}: This creature loses defender and becomes a Human until end of
 //! turn."

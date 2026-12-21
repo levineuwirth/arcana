@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kresh the Bloodbraided — `{2}{B}{R}{G}` 3/3 Legendary Creature — Human Warrior.
 //! "Whenever another creature dies, you may put X +1/+1 counters on Kresh, where X is that creature's power."
 

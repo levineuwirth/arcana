@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nurgle's Conscription — `{4}{B}` instant. "Put target creature card
 //! from an opponent's graveyard onto the battlefield tapped under your
 //! control, then exile that player's graveyard." Only the reanimation

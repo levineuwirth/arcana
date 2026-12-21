@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wayspeaker Bodyguard — `{3}{W}` 3/4 Orc Monk.
 //! When it enters, return target nonland permanent card with mana value 2
 //! or less from your graveyard to your hand.

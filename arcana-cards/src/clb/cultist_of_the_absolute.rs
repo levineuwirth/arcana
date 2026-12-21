@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cultist of the Absolute — `{B}` Legendary Enchantment — Background.
 //! "Commander creatures you own get +3/+3 and have flying, deathtouch,
 //! 'Ward—Pay 3 life,' and 'At the beginning of your upkeep, sacrifice

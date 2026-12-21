@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadow the Hedgehog — `{B}{B}{R}{R}` 4/2 Legendary Hedgehog Mercenary with Haste.
 //! "Whenever Shadow the Hedgehog or another creature you control with flash or
 //!  haste dies, draw a card."

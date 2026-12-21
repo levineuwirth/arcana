@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oxidda Daredevil — `{1}{R}` 2/1 Creature — Goblin Artificer.
 //! `Sacrifice an artifact: This creature gains haste until end of turn.`
 //! NOTE: "Sacrifice an artifact" — ActivationCost.sacrifice = true sacrifices SELF.

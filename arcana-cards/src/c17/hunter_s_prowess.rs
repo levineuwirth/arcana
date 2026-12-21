@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hunter's Prowess — `{4}{G}` sorcery. "Until end of turn, target
 //! creature gets +3/+3 and gains trample and 'Whenever this creature
 //! deals combat damage to a player, draw that many cards.'"

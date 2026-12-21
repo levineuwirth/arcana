@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blazing Salvo — `{R}` instant. "Blazing Salvo deals 3 damage to
 //! target creature unless that creature's controller has Blazing
 //! Salvo deal 5 damage to them."

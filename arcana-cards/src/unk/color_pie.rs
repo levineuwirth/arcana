@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Color Pie — `{1}` artifact — Food (Unfinity, 2022).
 //! "{2}, {T}, Sacrifice this artifact: You gain 3 life. Draw a card.
 //! Exile up to one target card from a graveyard. This artifact deals 1

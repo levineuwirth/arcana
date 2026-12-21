@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grim Backwoods — nonbasic land (Dark Ascension).
 //! "{T}: Add {C}." and "{2}{B}{G}, {T}, Sacrifice a creature: Draw a
 //! card." The sacrifice activation pays mana + tap + a chosen

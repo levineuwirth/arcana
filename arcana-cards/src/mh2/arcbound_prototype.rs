@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Prototype — `{1}{W}` 0/0 Artifact Creature — Assembly-Worker
 //! with Modular 2.
 //!

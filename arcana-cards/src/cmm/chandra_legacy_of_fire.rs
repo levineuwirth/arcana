@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra, Legacy of Fire — `{4}{R}` legendary planeswalker, starting loyalty 4.
 //!
 //! End-step trigger: At the beginning of your end step, Chandra deals X

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celestial Kirin — `{2}{W}{W}` 3/3 Legendary Kirin Spirit with Flying.
 //! "Whenever you cast a Spirit or Arcane spell, destroy all permanents
 //! with that spell's mana value."

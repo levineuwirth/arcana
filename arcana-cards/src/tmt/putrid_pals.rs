@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Putrid Pals — `{2}{B/G}{B/G}` 3/3 Human Ooze Mutant.
 //! Deathtouch.
 //! Disappear — "This creature enters with two +1/+1 counters on it if a

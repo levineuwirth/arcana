@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Parnesse, the Subtle Brush — `{2}{U}{B}{R}` 4/4 Legendary Vampire Wizard.
 //!
 //! Oracle:

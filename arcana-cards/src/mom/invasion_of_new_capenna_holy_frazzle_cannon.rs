@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of New Capenna // Holy Frazzle-Cannon — `{W}{B}` Battle — Siege
 //! with 3 defense counters.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancestral Vengeance — `{B}{B}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, put a +1/+1 counter on target
 //!  creature you control. Enchanted creature gets -1/-1."

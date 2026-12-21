@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Planar Incision — `{1}{U}` instant.
 //! "Exile target artifact or creature, then return it to the
 //! battlefield under its owner's control with a +1/+1 counter on it."

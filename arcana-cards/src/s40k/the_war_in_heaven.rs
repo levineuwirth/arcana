@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The War in Heaven — `{3}{B}{B}{B}` black Enchantment — Saga.
 //! I — You draw three cards and you lose 3 life.
 //! II — Mill three cards.

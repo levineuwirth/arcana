@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Glare — `{1}{W}` 0/5 white Wall.
 //!
 //! Oracle:

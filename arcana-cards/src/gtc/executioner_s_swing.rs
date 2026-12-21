@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Executioner's Swing — `{W}{B}` instant. "Target creature that dealt
 //! damage this turn gets -5/-5 until end of turn." The 'dealt damage
 //! this turn' filter isn't expressible — we approximate with target

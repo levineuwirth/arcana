@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blossoming Tortoise — `{2}{G}{G}` 3/3 Turtle.
 //! "Whenever this creature enters or attacks, mill three cards, then
 //! return a land card from your graveyard to the battlefield tapped."

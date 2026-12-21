@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crusher Zendikon — `{2}{R}` enchantment — Aura.
 //! "Enchant land. Enchanted land is a 4/2 red Beast creature with trample.
 //!  It's still a land. When enchanted land dies, return that card to its

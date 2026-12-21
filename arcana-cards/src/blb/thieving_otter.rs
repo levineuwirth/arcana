@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thieving Otter — `{2}{U}` 2/2 blue Otter creature.
 //! "Whenever this creature deals damage to an opponent, draw a card."
 

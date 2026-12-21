@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghoulcaller's Accomplice — `{1}{B}` 2/2 black Human Rogue.
 //! `{3}{B}, Exile this card from your graveyard: Create a 2/2 black Zombie creature token. Activate only as a sorcery.`
 //! GAP: the "activate only as a sorcery" timing restriction is not modeled.

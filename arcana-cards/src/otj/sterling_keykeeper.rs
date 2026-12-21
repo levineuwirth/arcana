@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sterling Keykeeper — `{1}{W}` 2/2 white Human Mercenary. "{2}, {T}: Tap
 //! target non-Mount creature."
 

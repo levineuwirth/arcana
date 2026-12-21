@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jolrael, Empress of Beasts — `{3}{G}{G}` 3/3 green Legendary Human Spellshaper.
 //! "{2}{G}, {T}, Discard two cards: All lands target player controls become
 //! 3/3 creatures until end of turn. They're still lands."

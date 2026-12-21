@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devoted Sultai — `{2}{G}` 3/3 green Snake Druid.
 //! "When this creature enters, you may return target card from your graveyard
 //! with mana value X or less to your hand where X is your devotion to Sultai

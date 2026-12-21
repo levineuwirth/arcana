@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Wandering Rescuer — `{3}{W}{W}` 3/4 Legendary Human Samurai Noble.
 //! Flash, Double strike. (Convoke is an alternative-cost casting keyword not in
 //! the usable KeywordAbility surface — GAP'd.)

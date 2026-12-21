@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alaundo the Seer — `{2}{G}{U}` 3/5 Legendary Human Shaman.
 //! `{T}: Draw a card, then exile a card from your hand and put time counters on it equal to
 //! its mana value, with special cast-from-exile trigger when counters are removed.`

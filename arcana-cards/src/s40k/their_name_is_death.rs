@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Their Name Is Death — `{3}{B}{B}{B}` sorcery. "Destroy all
 //! nonartifact creatures."
 

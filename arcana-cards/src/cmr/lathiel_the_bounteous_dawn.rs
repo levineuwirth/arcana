@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lathiel, the Bounteous Dawn — `{2}{G}{W}` 2/2 Legendary Unicorn with Lifelink.
 //! "At the beginning of each end step, if you gained life this turn, distribute up
 //! to that many +1/+1 counters among any number of other target creatures."

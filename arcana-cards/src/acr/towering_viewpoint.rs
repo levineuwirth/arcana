@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Towering Viewpoint — `{2}` 0/4 Artifact Creature — Wall with Defender and Reach.
 //! "Leap of Faith — {3}: Target creature gains flying until end of turn."
 

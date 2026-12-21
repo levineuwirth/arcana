@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jalira, Master Polymorphist — `{3}{U}` 2/2 blue Legendary Human Wizard.
 //! "{2}{U}, {T}, Sacrifice another creature: Reveal cards from the top of
 //! your library until you reveal a nonlegendary creature card. Put that card

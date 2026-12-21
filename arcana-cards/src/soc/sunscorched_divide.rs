@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunscorched Divide — nonbasic land.
 //! "{1}, {T}: Add {R}{W}." One mana ability whose cost combines mana
 //! and tap, producing one red and one white mana.

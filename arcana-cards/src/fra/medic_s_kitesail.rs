@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Medic's Kitesail — `{2}` artifact — Equipment.
 //! "Equipped creature gets +1/+0 and has flying and \"Whenever this creature
 //! attacks, you gain 1 life.\"

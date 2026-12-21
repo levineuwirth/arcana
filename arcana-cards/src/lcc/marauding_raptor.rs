@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marauding Raptor — `{1}{R}` 2/3 red Dinosaur.
 //! Creature spells you cast cost {1} less to cast.
 //! Whenever another creature you control enters, this creature deals 2 damage

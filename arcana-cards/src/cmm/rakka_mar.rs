@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakka Mar — `{2}{R}{R}` Legendary 2/2 Human Shaman with Haste.
 //! "{R}, {T}: Create a 3/1 red Elemental creature token with haste."
 

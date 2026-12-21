@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vault 101: Birthday Party — `{3}{W}` white Enchantment — Saga.
 //! I — Create a 1/1 white Human Soldier creature token and a Food token.
 //! II, III — You may put an Aura or Equipment card from your hand or graveyard onto the battlefield.

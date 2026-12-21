@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surgical Precision — `{1}{W}` sorcery.
 //! "Choose one —
 //! • Destroy target creature with toughness 4 or greater. You gain 1 life.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Tyrant — `{8}{R}{R}` 6/6 Dragon with Flying, Trample, Double strike.
 //!
 //! Oracle:

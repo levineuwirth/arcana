@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Halam Djinn — `{5}{R}` 6/5 Djinn with Haste.
 //! "This creature gets -2/-2 as long as red is the most common color among all
 //! permanents or is tied for most common." (GAP — board-state-conditional

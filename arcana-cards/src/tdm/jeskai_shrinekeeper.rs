@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeskai Shrinekeeper — `{2}{U}{R}{W}` 3/3 Creature — Dragon with Flying and Haste.
 //! "Whenever this creature deals combat damage to a player, you gain 1 life and draw a
 //!  card."

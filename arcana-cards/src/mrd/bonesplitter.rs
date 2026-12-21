@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bonesplitter — Mirrodin common. `{1}` artifact — Equipment.
 //! "Equipped creature gets +2/+0. Equip `{1}`." The seed's touchstone
 //! for CR 702.6 (Equip) and CR 704.5q (illegal-attachment SBA).

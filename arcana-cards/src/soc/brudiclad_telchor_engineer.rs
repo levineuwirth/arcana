@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brudiclad, Telchor Engineer — `{4}{U}{R}` 4/4 Legendary Artifact Creature
 //! — Phyrexian Artificer.
 //! Creature tokens you control have haste.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abbey Griffin — `{3}{W}` 2/2 Griffin with Flying and Vigilance.
 //! Innistrad common; a straightforward aerial beatstick that
 //! can attack without tapping, providing both evasion and defensive

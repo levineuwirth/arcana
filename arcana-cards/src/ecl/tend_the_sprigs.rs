@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tend the Sprigs — `{2}{G}` sorcery. "Search your library for a basic
 //! land card, put it onto the battlefield tapped, then shuffle. Then if
 //! you control seven or more lands and/or Treefolk, create a 3/4 green

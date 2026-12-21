@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sludge Titan — `{4}{B/G}{B/G}` 6/6 Zombie Giant.
 //!
 //! Oracle:

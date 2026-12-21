@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodtracker — `{3}{B}` 2/2 Vampire Wizard with Flying.
 //! "{B}, Pay 2 life: Put a +1/+1 counter on this creature."
 //! "When this creature leaves the battlefield, draw a card for each

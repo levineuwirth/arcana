@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Miss Demeanor — `{3}{W}` 3/1 white Lady of Proper Etiquette with
 //! Flying and First strike.
 //! "At the beginning of each other player's upkeep, you may compliment

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ultros, Obnoxious Octopus — `{1}{U}` 2/1 Legendary Octopus.
 //!
 //! * Whenever you cast a noncreature spell, if at least four mana was

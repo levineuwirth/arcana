@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ceremonial Guard — `{2}{R}` 3/4 red Creature — Human Soldier.
 //! "When this creature attacks or blocks, destroy it at end of combat."
 //!

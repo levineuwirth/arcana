@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Groffskithur — `{5}{G}` 3/3 green Beast creature.
 //! "Whenever this creature becomes blocked, you may return target card named Groffskithur
 //! from your graveyard to your hand."

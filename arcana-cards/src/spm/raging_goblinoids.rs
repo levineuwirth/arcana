@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raging Goblinoids — `{4}{R}` 5/4 Goblin Berserker Villain with Haste.
 //! "Mayhem {2}{R}" — cast from graveyard if discarded this turn.
 //! GAP: Mayhem is an alternative-cost graveyard-cast permission, not a

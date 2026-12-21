@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witch's Oven — {1} artifact (Throne of Eldraine, 2019).
 //! "{T}, Sacrifice a creature: Create a Food token. If the sacrificed
 //! creature's toughness was 4 or greater, create two Food tokens

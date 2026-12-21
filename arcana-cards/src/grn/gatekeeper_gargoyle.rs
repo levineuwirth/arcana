@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gatekeeper Gargoyle — `{6}` 3/3 Artifact Gargoyle with Flying.
 //!
 //! * Flying — keyword line.

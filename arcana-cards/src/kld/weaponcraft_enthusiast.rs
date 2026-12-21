@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weaponcraft Enthusiast — `{2}{B}` 0/1 Aetherborn Artificer.
 //! Has Fabricate 2 (keyword not yet in engine API; best-effort stub).
 //!

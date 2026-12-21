@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Chupacabra — `{2}{B}{B}` 2/2 black Beast Horror.
 //! "When this creature enters, destroy target creature an opponent controls."
 

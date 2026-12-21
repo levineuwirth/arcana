@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Tempest — `{5}{R}{R}` sorcery. "Fire Tempest deals 6 damage
 //! to each creature and each player."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overlord of the Mistmoors — `{5}{W}{W}` 6/6 Enchantment Creature — Avatar Horror.
 //! Impending 4—{2}{W}{W} (not in the usable keyword surface — GAP'd).
 //! "Whenever this permanent enters or attacks, create two 2/1 white

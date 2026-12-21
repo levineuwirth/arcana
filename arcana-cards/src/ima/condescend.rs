@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Condescend — `{X}{U}` instant.
 //! "Counter target spell unless its controller pays {X}. Scry 2."
 

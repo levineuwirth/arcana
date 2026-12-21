@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Basalt Golem — `{5}` 2/4 Golem (artifact creature).
 //! "This creature can't be blocked by artifact creatures." — a
 //! restricted-blocker static with no representable primitive → GAP'd.

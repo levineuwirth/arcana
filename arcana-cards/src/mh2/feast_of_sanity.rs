@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feast of Sanity — `{3}{B}` enchantment.
 //! "Whenever you discard a card, this enchantment deals 1 damage to any
 //! target and you gain 1 life."

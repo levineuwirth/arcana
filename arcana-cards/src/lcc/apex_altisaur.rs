@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Apex Altisaur — `{7}{G}{G}` 10/10 Dinosaur.
 //! When it enters, it fights up to one target creature you don't control.
 //! Enrage — Whenever it is dealt damage, it fights up to one target

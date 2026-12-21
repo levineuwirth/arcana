@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lyra, Tolarian Archangel — `{1}{U}{U}` 3/3 legendary blue Angel Wizard.
 //! Flying
 //! At the beginning of each end step, if you've drawn three or more cards this

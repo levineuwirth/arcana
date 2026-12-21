@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sacred Wolf — `{2}{G}` 3/1 Wolf with Hexproof.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duskmourn's Domination — `{4}{U}{U}` enchantment — Aura.
 //! "Enchant creature. You control enchanted creature. Enchanted creature
 //! gets -3/-0 and loses all abilities."

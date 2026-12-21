@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foundry Assembler — `{5}` 3/3 colorless Artifact Creature — Assembly-Worker.
 //! Has Improvise (keyword not yet in engine API; best-effort stub).
 //!

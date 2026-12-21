@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ostrich-Horse — `{2}{G}` 3/1 green Bird Horse. "When this creature enters, mill
 //! three cards. You may put a land card from among them into your hand. If you don't,
 //! put a +1/+1 counter on this creature." Keywords: Mill.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gala Greeters — `{1}{G}` 1/1 Elf Druid.
 //! "Alliance — Whenever another creature you control enters, choose one that
 //!  hasn't been chosen this turn —

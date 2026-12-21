@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voltaic Brawler — `{R}{G}` 3/2 Human Warrior.
 //! When this creature enters, you get {E}{E} (two energy counters).
 //! Whenever this creature attacks, you may pay {E}. If you do, it gets +1/+1 and

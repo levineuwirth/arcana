@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempered Steel — `{1}{W}{W}` enchantment. "Artifact creatures you
 //! control get +2/+2."
 //!

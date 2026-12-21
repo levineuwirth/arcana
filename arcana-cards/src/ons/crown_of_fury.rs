@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crown of Fury — `{1}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+0 and has first strike.
 //! Sacrifice this Aura: Enchanted creature and other creatures that share

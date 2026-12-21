@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taxi Driver — `{1}{R}` 3/1 red Human Pilot.
 //! "{1}, {T}: Target creature gains haste until end of turn."
 

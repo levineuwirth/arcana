@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greenwarden of Murasa — `{4}{G}{G}` 5/4 Creature — Elemental.
 //!
 //! * "When this creature enters, you may return target card from your graveyard

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deviant Glee — `{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+1 and has '{R}: This
 //!  creature gains trample until end of turn.'"

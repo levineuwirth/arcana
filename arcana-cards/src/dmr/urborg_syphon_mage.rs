@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urborg Syphon-Mage — `{2}{B}` 2/2 black Creature — Human Spellshaper.
 //! {2}{B}, {T}, Discard a card: Each other player loses 2 life. You gain life equal to the life lost this way.
 //! GAP: "you gain life equal to life lost this way" — GainLife with dynamic amount (opponents × 2) computed via script.

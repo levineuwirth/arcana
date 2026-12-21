@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grek the Ogre — `{3}{G}{G}` 4/4 Legendary Ogre.
 //! Grek gets +1/+1 for each differently named token among permanents you
 //! control. (GAP: dynamic static P/T with no matching helper.)

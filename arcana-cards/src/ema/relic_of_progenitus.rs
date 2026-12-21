@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Relic of Progenitus — `{1}` artifact.
 //! "{T}: Target player exiles a card from their graveyard.
 //! {1}, Exile this artifact: Exile all graveyards. Draw a card."

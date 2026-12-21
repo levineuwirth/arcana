@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squirrel Nest — `{1}{G}{G}` enchantment — Aura.
 //! "Enchant land. Enchanted land has \"{T}: Create a 1/1 green Squirrel
 //! creature token.\""

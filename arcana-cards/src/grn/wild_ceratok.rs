@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Ceratok — vanilla 4/3 green creature for `{3}{G}`.
 //! Rhino; no abilities, pure stats.
 

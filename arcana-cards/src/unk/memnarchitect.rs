@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Memnarchitect — `{1}{U}` 1/4 Vedalken Artificer.
 //!
 //! "Spells you cast have affinity for artifact creatures that weren't

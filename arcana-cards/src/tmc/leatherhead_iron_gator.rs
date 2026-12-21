@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leatherhead, Iron Gator — `{5}{G}{G}` 5/5 Legendary Crocodile Mutant Rogue.
 //! "Trample, haste. Whenever Leatherhead attacks, put two +1/+1 counters on
 //! each creature you control."

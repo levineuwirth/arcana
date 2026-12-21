@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadowblood Egg — `{1}` artifact.
 //! "{2}, {T}, Sacrifice this artifact: Add {B}{R}. Draw a card."
 //!

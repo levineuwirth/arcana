@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Farbog Revenant — `{2}{B}` 1/3 Spirit with Lifelink and Skulk.
 //! Both abilities are evergreen/parametrized keywords carried as base
 //! characteristics; nothing beyond listing them is required.

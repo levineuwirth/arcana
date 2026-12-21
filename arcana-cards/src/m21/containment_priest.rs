@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Containment Priest — `{1}{W}` 2/2 Human Cleric with Flash.
 //! "If a nontoken creature would enter and it wasn't cast, exile it instead."
 //!

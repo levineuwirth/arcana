@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shifting Shadow — `{2}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has haste and 'At the beginning of
 //!  your upkeep, destroy this creature. Reveal cards from the top of your

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viseling — `{4}` 2/2 colorless Artifact Creature — Phyrexian Construct.
 //! "At the beginning of each opponent's upkeep, this creature deals X damage
 //! to that player, where X is the number of cards in their hand minus 4."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Turn to Dust — `{G}` instant. Destroy target Equipment. Add {G}.
 
 use arcana_core::effects::Effect;

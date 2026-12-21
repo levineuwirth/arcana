@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mage-Ring Responder — `{7}` 7/7 Artifact Creature — Golem.
 //! "This creature doesn't untap during your untap step. {7}: Untap this
 //! creature. Whenever this creature attacks, it deals 7 damage to target

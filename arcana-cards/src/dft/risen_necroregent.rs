@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Risen Necroregent — `{4}{B}` 5/4 Zombie Cat Knight.
 //!
 //! * "Start your engines! / Max speed" — the speed mechanic is not modeled,

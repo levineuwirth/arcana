@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rimebound Dead — `{B}` 1/1 Snow Creature — Skeleton.
 //! `{S}: Regenerate this creature. ({S} can be paid with one mana from a snow source.)`
 //! GAP: Snow mana symbol {S} not representable via ManaCost::parse; using {B} as placeholder.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Howling Abomination — `{3}{R}{G}` 5/5 Legendary Human Beast Warrior
 //! with Haste.
 //! "Whenever this becomes the target of a spell, it gets +2/+2 until end of

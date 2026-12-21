@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thriss, Nantuko Primus — `{5}{G}{G}` 5/5 green Legendary Insect Druid.
 //! "{G}, {T}: Target creature gets +5/+5 until end of turn."
 

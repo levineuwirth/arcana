@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inspired Insurgent — `{1}{W}` 2/2 white Human Peasant Ally.
 //! "{1}, Sacrifice this creature: Destroy target artifact or enchantment."
 

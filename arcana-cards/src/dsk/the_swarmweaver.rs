@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Swarmweaver — `{2}{B}{G}` 2/3 Legendary Artifact Creature — Scarecrow.
 //! When The Swarmweaver enters, create two 1/1 black and green Insect tokens with flying.
 //! Delirium static (Insects/Spiders get +1/+1 and deathtouch while 4+ card types in

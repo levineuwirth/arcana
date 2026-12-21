@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Basri, Devoted Paladin — `{4}{W}{W}` Legendary Planeswalker — Basri,
 //! starting loyalty 5.
 //!

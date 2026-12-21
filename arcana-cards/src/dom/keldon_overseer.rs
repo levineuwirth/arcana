@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keldon Overseer — `{2}{R}` 3/1 Human Warrior with Haste and Kicker {3}{R}.
 //! "When this creature enters, if it was kicked, gain control of target creature
 //! until end of turn. Untap that creature. It gains haste until end of turn."

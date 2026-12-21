@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Immolating Souleater — `{2}` 1/1 Artifact Creature — Phyrexian Dog.
 //! `{R/P}: This creature gets +1/+0 until end of turn. ({R/P} can be paid with either {R} or 2 life.)`
 //! Note: Phyrexian mana {R/P} maps to mana_cost "{R/P}" OR life: 2 payment. Using OptionalPayment-style: encoding as mana cost with life alt. Best effort: use {R} mana cost; the 2-life alternative is not separately modeled.

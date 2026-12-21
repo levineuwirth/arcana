@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hour of Promise — `{4}{G}` sorcery. "Search your library for up to two
 //! land cards, put them onto the battlefield tapped, then shuffle. Then if
 //! you control three or more Deserts, create two 2/2 black Zombie creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rishadan Brigand — `{4}{U}` 3/2 Human Pirate.
 //! Flying.
 //! When this creature enters, each opponent sacrifices a permanent of their

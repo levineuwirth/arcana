@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tolarian Winds — `{1}{U}` instant. "Discard all the cards in your
 //! hand, then draw that many cards." Variable-count discard
 //! (entire hand) and follow-on draw equal to count is dynamic via

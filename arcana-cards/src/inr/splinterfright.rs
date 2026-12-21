@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Splinterfright — `{2}{G}` */* green Elemental.
 //!
 //! Oracle:

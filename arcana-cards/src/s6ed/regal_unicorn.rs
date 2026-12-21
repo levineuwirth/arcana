@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Regal Unicorn — vanilla 2/3 white creature for `{2}{W}`.
 //! Unicorn with no abilities; a slightly above-average-toughness three-drop
 //! used as a basic white creature test-case in the seed set.

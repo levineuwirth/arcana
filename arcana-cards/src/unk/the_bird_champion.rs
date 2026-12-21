@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Bird Champion — `{2}{G}{G}{U}{U}` 9/9 Legendary Bird Wizard
 //! with Defender and Flying.
 //! "At the beginning of your upkeep, create a 1/1 green and blue Bird

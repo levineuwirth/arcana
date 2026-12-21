@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boulderborn Dragon — `{5}` 3/3 Artifact Creature — Dragon.
 //! "Flying, vigilance. Whenever this creature attacks, surveil 1."
 

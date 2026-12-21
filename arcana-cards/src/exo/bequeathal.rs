@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bequeathal — `{G}` enchantment — Aura.
 //! "Enchant creature. When enchanted creature dies, you draw two cards."
 //!

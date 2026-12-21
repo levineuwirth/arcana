@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Recruitment Officer — `{W}` 2/1 white Human Soldier.
 //! "{3}{W}: Look at the top four cards of your library. You may reveal a creature card with
 //! mana value 3 or less from among them and put it into your hand. Put the rest on the

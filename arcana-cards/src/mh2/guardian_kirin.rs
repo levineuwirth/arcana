@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian Kirin — `{3}{W}` 2/3 Kirin with Flying.
 //! "Whenever another creature you control dies, put a +1/+1 counter on
 //! this creature."

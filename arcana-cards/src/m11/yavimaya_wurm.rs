@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yavimaya Wurm — `{4}{G}{G}` 6/4 Wurm with Trample.
 //!
 //! # Rules references

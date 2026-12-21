@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Searing Light — `{W}` instant. "Destroy target attacking or blocking
 //! creature with power 2 or less." Both restrictions are expressed:
 //! ObjectFilter::attacking_or_blocking_only + with_max_power(2).

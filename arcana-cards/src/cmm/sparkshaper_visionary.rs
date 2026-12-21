@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sparkshaper Visionary — `{2}{U}` 0/5 blue Human Wizard. "At the
 //! beginning of combat on your turn, choose any number of target
 //! planeswalkers you control. Until end of turn, they become 3/3 blue

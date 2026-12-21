@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serum-Core Chimera — `{2}{U}{R}` 2/4 Creature — Phyrexian Chimera.
 //! Flying.
 //! Whenever you cast a noncreature spell, put an oil counter on this creature.

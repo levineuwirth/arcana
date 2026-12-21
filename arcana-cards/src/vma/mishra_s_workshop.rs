@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mishra's Workshop — nonbasic land.
 //! "{T}: Add {C}{C}{C}. Spend this mana only to cast artifact spells."
 //! One mana ability adding three colorless.

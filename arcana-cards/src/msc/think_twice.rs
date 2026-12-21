@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Think Twice — `{1}{U}` instant.
 //! "Draw a card.
 //!  Flashback {2}{U} (You may cast this card from your graveyard for its

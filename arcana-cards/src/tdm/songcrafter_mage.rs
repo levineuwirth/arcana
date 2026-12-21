@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Songcrafter Mage — `{G}{U}{R}` 3/2 Human Bard.
 //!
 //! Flash.

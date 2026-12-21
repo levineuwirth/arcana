@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gorma, the Gullet — `{1}{B}{G}` 1/1 Legendary Pest Frog with Lifelink.
 //!
 //! Oracle text:

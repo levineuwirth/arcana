@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Crafter — `{3}{R}` 3/4 Legendary Artifact Creature — Human.
 //! Affinity for artifacts.
 //! "When The Crafter enters the battlefield, create two colorless scrap

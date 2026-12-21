@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silvergill Douser — `{1}{U}` 1/1 blue Merfolk Wizard.
 //! "{T}: Target creature gets -X/-0 until end of turn, where X is the number of
 //! Merfolk and/or Faeries you control."

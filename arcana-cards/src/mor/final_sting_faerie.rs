@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Final-Sting Faerie — `{3}{B}` 2/2 Faerie Assassin.
 //!
 //! Flying.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marsh Flats — nonbasic land (Zendikar, 2009). "{T}, Pay 1 life,
 //! Sacrifice this land: Search your library for a Plains or Swamp
 //! card, put it onto the battlefield, then shuffle."

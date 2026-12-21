@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nix — `{U}` instant. "Counter target spell if no mana was spent to
 //! cast it." The mana-spent condition is not observable, so this
 //! counters unconditionally (best-effort).

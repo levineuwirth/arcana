@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Lion-Turtle — `{1}{G}{U}` 3/6 Legendary Elder Cat Turtle with
 //! Vigilance and Reach.
 //! "When The Lion-Turtle enters, you gain 3 life."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nylea, Keen-Eyed — `{3}{G}` 5/6 Legendary Enchantment Creature — God
 //! (green) with Indestructible.
 //!

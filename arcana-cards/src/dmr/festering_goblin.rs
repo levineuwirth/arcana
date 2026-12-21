@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Festering Goblin — `{B}` 1/1 black Creature — Zombie Goblin.
 //! "When this creature dies, target creature gets -1/-1 until end of turn."
 

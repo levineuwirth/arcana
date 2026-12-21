@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kotose, the Silent Spider — `{3}{U}{B}` 4/4 legendary blue/black Human
 //! Ninja creature. "When Kotose enters, exile target card other than a basic
 //! land card from an opponent's graveyard. Search that player's graveyard,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uncharted Haven — nonbasic land. "This land enters tapped. As it
 //! enters, choose a color. {T}: Add one mana of the chosen color."
 //!

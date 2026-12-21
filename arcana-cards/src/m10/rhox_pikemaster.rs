@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhox Pikemaster — `{2}{W}{W}` 3/3 Rhino Soldier.
 //!
 //! "First strike.

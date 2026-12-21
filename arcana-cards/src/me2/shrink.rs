@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shrink — `{G}` instant. "Target creature gets -5/-0 until end of
 //! turn."
 

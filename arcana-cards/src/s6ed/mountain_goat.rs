@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mountain Goat — `{R}` 1/1 Goat with Mountainwalk.
 //! Ice Age common; a nimble goat that traverses mountainous terrain
 //! with ease.

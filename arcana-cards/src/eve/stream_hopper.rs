@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stream Hopper — `{U/R}` 1/1 Goblin.
 //! `{U/R}:` This creature gains flying until end of turn.
 

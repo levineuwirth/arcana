@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goldmane Griffin — `{3}{W}{W}` 3/2 Griffin with Flying, Vigilance.
 //!
 //! Oracle:

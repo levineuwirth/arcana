@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spire Mangler — `{2}{B}` 2/1 Insect with Flash and Flying.
 //! "When this creature enters, target creature you control with flying
 //! gets +2/+0 until end of turn."

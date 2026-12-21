@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devilish Valet — `{2}{R}` 1/3 Creature — Devil Warrior. Red.
 //!
 //! Oracle text:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scarland Thrinax — `{B}{R}{G}` 2/2 Creature — Lizard.
 //! Sacrifice a creature: Put a +1/+1 counter on this creature.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coral Colony — `{1}{U}` 1/4 Creature — Wall.
 //!
 //! * Defender.

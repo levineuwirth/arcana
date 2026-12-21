@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teleportation Circle — `{3}{W}` enchantment.
 //! "At the beginning of your end step, exile up to one target
 //! artifact or creature you control, then return that card to the

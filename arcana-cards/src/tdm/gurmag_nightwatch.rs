@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gurmag Nightwatch — `{2/B}{2/G}{2/U}` 3/3 black-green-blue Human Ranger.
 //! "When this creature enters, look at the top three cards of your library.
 //! You may put one of those cards back on top of your library. Put the rest

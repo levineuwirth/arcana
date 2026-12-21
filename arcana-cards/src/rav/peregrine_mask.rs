@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peregrine Mask — `{1}` artifact — Equipment.
 //! "Equipped creature has defender, flying, and first strike. Equip `{2}`."
 //! The Equip half is wired via `with_equip`; the keyword-only static is a

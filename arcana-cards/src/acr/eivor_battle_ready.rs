@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eivor, Battle-Ready — `{3}{R}{W}` 5/5 Legendary Human Assassin Warrior with
 //! Vigilance and Haste.
 //! "Whenever Eivor attacks, it deals damage equal to the number of Equipment you

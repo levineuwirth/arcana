@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulhunter Rakshasa — `{3}{B}{B}` 5/5 Demon.
 //! "This creature can't block." (GAP: no permanent can't-block static
 //! primitive for self — ForbidBlocking is a targeted until-end-of-turn

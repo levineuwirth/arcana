@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lignify — `{1}{G}` Kindred Enchantment — Aura.
 //! "Enchant creature. Enchanted creature is a Treefolk with base power
 //!  and toughness 0/4 and loses all abilities."

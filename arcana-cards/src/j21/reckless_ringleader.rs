@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Ringleader — {R} 1/1 Goblin Rogue.
 //! Haste. When it enters, choose a creature card in your hand; it perpetually
 //! gains haste.

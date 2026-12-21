@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Large Bear — `{3}{B/G}{B/G}` 5/5 Bear with Reach, Trample, and Haste.
 
 use arcana_core::effects::KeywordAbility;

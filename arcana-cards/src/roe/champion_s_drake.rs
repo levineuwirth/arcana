@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Champion's Drake — `{1}{U}` 1/1 Creature — Drake.
 //! "Flying
 //!  This creature gets +3/+3 as long as you control a creature with three or

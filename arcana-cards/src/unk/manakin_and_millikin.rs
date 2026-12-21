@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manakin and Millikin — `{3}` 1/2 colorless Artifact Creature — Construct.
 //! "{T}, Mill a card: Add {C}{C}."
 //! GAP: "Mill a card" as activation cost — no mill-as-cost field in ActivationCost.

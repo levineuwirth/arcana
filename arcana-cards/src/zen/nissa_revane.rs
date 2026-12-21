@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nissa Revane — `{2}{G}{G}` Legendary Planeswalker — Nissa, starting
 //! loyalty 3.
 //!

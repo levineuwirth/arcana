@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seat of the Synod — Artifact Land (Mirrodin).
 //! "{T}: Add {U}." An artifact land: no mana cost, colorless, both
 //! ARTIFACT and LAND types, one blue mana ability.

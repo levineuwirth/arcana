@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Molten Monstrosity — `{7}{R}` 5/5 Hellion with Trample.
 //! "This spell costs {X} less to cast, where X is the greatest power among
 //! creatures you control." (a cost-reduction static — GAP'd)

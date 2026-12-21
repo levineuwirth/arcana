@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raiders' Wake — `{3}{B}` enchantment.
 //! "Whenever an opponent discards a card, that player loses 2 life."
 //! "Raid — At the beginning of your end step, if you attacked this turn,

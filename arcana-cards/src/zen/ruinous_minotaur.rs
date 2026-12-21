@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruinous Minotaur — `{1}{R}{R}` 5/2 red Minotaur Warrior.
 //! "Whenever this creature deals damage to an opponent, sacrifice a land."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slick Imitator — `{1}{U}` 1/3 blue Ooze.
 //!
 //! * Changeling (keyword). Convoke and the "Start your engines!" / speed

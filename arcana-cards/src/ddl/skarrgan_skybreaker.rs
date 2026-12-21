@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skarrgan Skybreaker — `{4}{R}{R}{G}` 3/3 Giant Shaman with Bloodthirst 3.
 //! "{1}, Sacrifice this creature: It deals damage equal to its power to
 //! any target."

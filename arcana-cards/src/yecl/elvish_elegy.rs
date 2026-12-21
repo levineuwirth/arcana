@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Elegy — `{B/G}` Kindred Sorcery — Elf. "Mill three cards,
 //! then each creature card in your graveyard perpetually gets +1/+1.
 //! You may put an Elf or land card from among the milled cards into

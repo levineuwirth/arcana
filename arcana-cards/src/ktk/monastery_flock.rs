@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monastery Flock — `{2}{U}` 0/5 Bird with Defender and Flying.
 //! Morph {U} (face-down 2/2 cast mechanic — not modeled).
 

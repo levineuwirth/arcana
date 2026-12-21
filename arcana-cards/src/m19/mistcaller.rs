@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistcaller — `{U}` 1/1 blue Merfolk Wizard.
 //! "Sacrifice this creature: Until end of turn, if a nontoken creature
 //! would enter and it wasn't cast, exile it instead."

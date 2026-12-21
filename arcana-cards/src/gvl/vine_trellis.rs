@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vine Trellis — `{1}{G}` 0/4 Plant Wall.
 //!
 //! * Defender — base keyword.

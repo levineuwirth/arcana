@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Water Servant — `{2}{U}{U}` 3/4 Elemental.
 //! "{U}: This creature gets +1/-1 until end of turn.
 //! {U}: This creature gets -1/+1 until end of turn."

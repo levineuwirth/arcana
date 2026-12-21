@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gruesome Scourger — `{3}{B}{B}` 3/3 black Orc Warrior. "When this creature enters,
 //! it deals damage to target opponent or planeswalker equal to the number of creatures
 //! you control."

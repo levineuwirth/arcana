@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flameblast Dragon — `{4}{R}{R}` 5/5 Dragon with Flying.
 //! "Whenever this creature attacks, you may pay {X}{R}. If you do, it
 //! deals X damage to any target."

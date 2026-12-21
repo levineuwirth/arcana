@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azimaet Drake — `{2}{U}` 1/3 Creature — Drake.
 //! Flying.
 //! `{U}: This creature gets +1/+0 until end of turn. Activate only

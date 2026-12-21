@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Telekinetic Sliver — `{2}{U}{U}` 2/2 blue Sliver. "All Slivers have
 //! '{T}: Tap target permanent.'"
 //!

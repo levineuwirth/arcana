@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyromantic Pilgrim — `{2}{R}` 3/1 Human Wizard with Haste.
 //!
 //! # Rules references

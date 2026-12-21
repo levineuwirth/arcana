@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! MH3 — set module. Auto-created by land_cards.py; add a proper set summary when curating.
 pub mod gift_of_the_viper;
 pub mod strix_serenade;

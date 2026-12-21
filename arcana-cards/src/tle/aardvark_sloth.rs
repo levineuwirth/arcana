@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aardvark Sloth — `{3}{W}` 3/3 Sloth Beast with Lifelink.
 //! A custom/invented creature; every point of combat damage it deals
 //! also causes its controller to gain that much life.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gatta and Luzzu — `{2}{W}` 1/1 legendary Human Soldier with Flash.
 //! "When Gatta and Luzzu enters, choose target creature you control. If
 //!  damage would be dealt to that creature this turn, prevent that damage

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rubble Reading — `{3}{R}` sorcery. "Destroy target land. Scry 2."
 
 use arcana_core::effects::Effect;

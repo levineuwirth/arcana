@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gix, Yawgmoth Praetor — `{1}{B}{B}` Legendary 3/3 Phyrexian Praetor.
 //!
 //! Oracle:

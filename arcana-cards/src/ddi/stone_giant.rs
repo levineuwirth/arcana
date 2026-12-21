@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stone Giant — `{2}{R}{R}` 3/4 red Giant.
 //! "{T}: Target creature you control with toughness less than this creature's power gains
 //! flying until end of turn. Destroy that creature at the beginning of the next end step."

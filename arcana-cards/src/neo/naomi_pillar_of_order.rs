@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Naomi, Pillar of Order — `{3}{W}{B}` 4/4 legendary white-black Human Advisor.
 //! "Whenever Naomi enters or attacks, if you control an artifact and
 //! an enchantment, create a 2/2 white Samurai creature token with

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surveyor's Scope — `{2}` artifact.
 //! "{T}, Exile this artifact: Search your library for up to X basic
 //! land cards, where X is the number of players who control at least

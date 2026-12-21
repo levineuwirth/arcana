@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sulfurous Springs — nonbasic land (the classic pain land).
 //! "{T}: Add {C}." and "{T}: Add {B} or {R}. This land deals 1 damage
 //! to you."

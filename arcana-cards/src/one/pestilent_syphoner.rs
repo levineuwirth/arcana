@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pestilent Syphoner — `{1}{B}` 1/1 Creature — Phyrexian Insect.
 //! Flying. Toxic 1.
 

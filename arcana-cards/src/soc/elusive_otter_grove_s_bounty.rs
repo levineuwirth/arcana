@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elusive Otter // Grove's Bounty — `{U}` / `{X}{G}` Adventure
 //!
 //! Creature: `{U}` Creature — Otter (1/1)

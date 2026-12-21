@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demonic Hordes — `{3}{B}{B}{B}` 5/5 Demon.
 //! {T}: Destroy target land.
 //! At the beginning of your upkeep, unless you pay {B}{B}{B}, tap this

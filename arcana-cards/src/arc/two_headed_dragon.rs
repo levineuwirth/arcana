@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Two-Headed Dragon — `{4}{R}{R}` 4/4 Dragon with Flying and Menace.
 //! "This creature can block an additional creature each combat."
 //! "{1}{R}: This creature gets +2/+0 until end of turn."

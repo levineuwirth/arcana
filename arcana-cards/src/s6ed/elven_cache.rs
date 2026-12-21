@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elven Cache — `{2}{G}{G}` sorcery. "Return target card from your
 //! graveyard to your hand."
 

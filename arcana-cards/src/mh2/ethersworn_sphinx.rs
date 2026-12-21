@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ethersworn Sphinx — `{7}{W}{U}` 4/4 white-blue Artifact Creature — Sphinx.
 //!
 //! Affinity for artifacts (this spell costs {1} less to cast for each artifact

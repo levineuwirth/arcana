@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archangel — `{5}{W}{W}` 5/5 Angel with Flying and Vigilance.
 //!
 //! # Rules references

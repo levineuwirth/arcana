@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boggart Cursecrafter — `{B}{R}` 2/3 Creature — Goblin Warlock.
 //! Deathtouch.
 //! Whenever another Goblin you control dies, this creature deals 1 damage to each opponent.

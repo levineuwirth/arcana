@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! String of Disappearances — `{U}` instant. "Return target creature
 //! to its owner's hand. Then that creature's controller may pay
 //! {U}{U}. If the player does, they may copy this spell and may

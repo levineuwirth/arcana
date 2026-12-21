@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilt-Leaf Winnower — `{3}{B}{B}` 4/3 Elf Warrior with Menace. "When
 //! this creature enters, you may destroy target non-Elf creature whose
 //! power and toughness aren't equal."

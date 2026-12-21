@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kinsbaile Borderguard — `{1}{W}{W}` 1/1 Kithkin Soldier.
 //! Enters with a +1/+1 counter for each other Kithkin you control.
 //! When it dies, create a 1/1 white Kithkin Soldier token for each counter on it.

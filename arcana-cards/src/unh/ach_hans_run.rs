@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! "Ach! Hans, Run!" — `{2}{R}{R}{G}{G}` enchantment (Unhinged).
 //! "At the beginning of your upkeep, you may say "Ach! Hans, run! It's
 //! the . . ." and the name of a creature card. If you do, search your

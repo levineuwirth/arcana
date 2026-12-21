@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Annul — `{U}` instant. "Counter target artifact or enchantment
 //! spell."
 

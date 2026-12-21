@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elite Headhunter — `{B/R}{B/R}{B/R}{B/R}` 2/3 Human Knight with Menace.
 //!
 //! `{B/R}{B/R}{B/R}, Sacrifice another creature or an artifact:` This

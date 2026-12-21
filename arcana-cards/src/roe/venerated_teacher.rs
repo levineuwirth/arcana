@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venerated Teacher — `{2}{U}` 2/2 blue Human Wizard.
 //! "When this creature enters, put two level counters on each creature you control with
 //! level up."

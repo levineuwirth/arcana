@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sami, Ship's Engineer — `{2}{R}{W}` 2/4 legendary red/white Human Artificer.
 //! "At the beginning of your end step, if you control two or more tapped creatures,
 //! create a tapped 2/2 colorless Robot artifact creature token."

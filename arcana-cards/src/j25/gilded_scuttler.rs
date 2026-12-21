@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilded Scuttler — `{2}{U}` 1/3 blue Artifact Creature — Crab.
 //! This creature can't be blocked.
 //! When this creature enters, tap target creature an opponent controls

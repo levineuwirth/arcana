@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Katara, Water Tribe's Hope — `{2}{W}{U}{U}` 3/3 Legendary Human
 //! Warrior Ally with Vigilance.
 //! "When Katara enters, create a 1/1 white Ally creature token.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krosan Warchief — `{2}{G}` 2/2 Creature — Beast.
 //! Beast spells you cast cost {1} less to cast.
 //! {1}{G}: Regenerate target Beast.

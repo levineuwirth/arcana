@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Satyr Hedonist — `{1}{G}` 2/1 Satyr.
 //! `{R}, Sacrifice this creature: Add {R}{R}{R}.`
 

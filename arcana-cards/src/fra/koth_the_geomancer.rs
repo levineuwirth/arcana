@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Koth, the Geomancer — `{2}{R}` 3/2 legendary red Human Warrior.
 //! Reach
 //! Landfall — Whenever a land you control enters, Koth deals 1 damage to each

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! High Fae Trickster — `{3}{U}` 4/2 Faerie Wizard.
 //! Flash, Flying. The static "You may cast spells as though they had flash" is a
 //! global permission-altering static with no triggered/activated expression — GAP'd.

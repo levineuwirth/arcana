@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voltaic Key — `{1}` artifact (Urza's Saga, 1998).
 //! "{1}, {T}: Untap target artifact."
 

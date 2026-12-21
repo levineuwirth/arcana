@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nivmagus Elemental — `{U/R}` 1/2 red/blue Elemental.
 //! "Exile an instant or sorcery spell you control: Put two +1/+1 counters
 //! on this creature. (That spell won't resolve.)"

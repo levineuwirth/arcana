@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elspeth, Undaunted Hero — `{2}{W}{W}{W}` Legendary Planeswalker — Elspeth.
 //! Starting loyalty 5.
 //!

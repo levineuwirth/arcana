@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistform Mutant — `{4}{U}{U}` 3/4 Illusion Mutant.
 //! `{1}{U}: Choose a creature type other than Wall. Target creature becomes that type until end of turn.`
 //! GAP: "choose a creature type ... target creature becomes that type" — no Effect for changing creature subtype; emitting Vec::new().

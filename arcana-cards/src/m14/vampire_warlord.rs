@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Warlord — `{4}{B}` 4/2 Vampire Warrior.
 //! `Sacrifice another creature: Regenerate this creature.`
 //! "Sacrifice another creature" cost modeled via `sacrifice_other` (creature

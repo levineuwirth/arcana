@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadeye Quartermaster — `{3}{U}` 2/2 blue Human Pirate.
 //! "When this creature enters, you may search your library for an
 //! Equipment or Vehicle card, reveal it, put it into your hand,

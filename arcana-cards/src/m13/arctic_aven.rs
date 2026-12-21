@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arctic Aven — `{2}{U}` 2/1 Bird Wizard with Flying.
 //! It gets +1/+1 as long as you control a Plains (GAP — conditional static
 //! P/T). {W}: This creature gains lifelink until end of turn.

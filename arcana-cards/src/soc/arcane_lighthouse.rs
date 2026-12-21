@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcane Lighthouse — nonbasic land (Commander 2014). "{T}: Add {C}."
 //! and "{1}, {T}: Until end of turn, creatures your opponents control
 //! lose hexproof and shroud and can't have hexproof or shroud."

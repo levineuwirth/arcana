@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Flame of Keld — `{1}{R}` Enchantment — Saga
 //!
 //! I — Discard your hand.

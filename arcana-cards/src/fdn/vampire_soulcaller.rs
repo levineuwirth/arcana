@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Soulcaller — `{4}{B}` 3/2 Vampire Warlock with Flying.
 //! "This creature can't block" is a static restriction (GAP'd). When it
 //! enters, return target creature card from your graveyard to your hand.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battle Mammoth — `{3}{G}{G}` 6/5 Elephant.
 //!
 //! Trample.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surge Mare — `{U}{U}` 0/5 Horse Fish.
 //!
 //! "This creature can't be blocked by green creatures.

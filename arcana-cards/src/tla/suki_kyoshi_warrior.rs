@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suki, Kyoshi Warrior — `{2}{G/W}{G/W}` */4 Legendary Creature — Human Warrior Ally.
 //! Suki's power is equal to the number of creatures you control.
 //! Whenever Suki attacks, create a 1/1 white Ally creature token that's tapped

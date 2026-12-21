@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Locthwain Lancer — `{4}{B}` 5/5 Human Knight with Menace. "Whenever a
 //! nontoken Knight you control dies, each opponent loses 1 life and you draw
 //! a card."

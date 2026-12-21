@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veteran Cathar — `{1}{G}` 2/2 Human Soldier.
 //! `{3}{W}:` Target Human gains double strike until end of turn.
 //! GAP: "target Human" — subtype-filtered target not in TargetRequirement

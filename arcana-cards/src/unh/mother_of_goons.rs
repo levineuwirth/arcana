@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mother of Goons — `{2}{B}` 3/2 black Human Cleric.
 //! "Whenever a creature an opponent controls dies, sacrifice this creature unless you insult
 //! that creature."

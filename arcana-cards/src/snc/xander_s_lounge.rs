@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xander's Lounge — nonbasic land — Island Swamp Mountain.
 //! "({T}: Add {U}, {B}, or {R}.)" "This land enters tapped." and
 //! "Cycling {3}."

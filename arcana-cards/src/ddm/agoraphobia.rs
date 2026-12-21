@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agoraphobia — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -5/-0.
 //!  {2}{U}: Return this Aura to its owner's hand."

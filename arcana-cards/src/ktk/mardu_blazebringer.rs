@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mardu Blazebringer — `{2}{R}` 4/4 red creature. "When this creature attacks
 //! or blocks, sacrifice it at end of combat."
 //!

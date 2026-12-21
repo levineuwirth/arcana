@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Pseudodragon Familiar — `{2}{U}` 2/2 Dragon with Flying.
 //! "{2}{U}: Target creature gains flying until end of turn."
 

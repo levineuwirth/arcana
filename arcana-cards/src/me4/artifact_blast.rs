@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Artifact Blast — `{R}` instant. "Counter target artifact spell."
 
 use arcana_core::effects::Effect;

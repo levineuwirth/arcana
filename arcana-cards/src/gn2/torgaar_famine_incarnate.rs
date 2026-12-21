@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torgaar, Famine Incarnate — `{6}{B}{B}` 7/6 Legendary Avatar.
 //!
 //! * "As an additional cost to cast this spell, you may sacrifice any

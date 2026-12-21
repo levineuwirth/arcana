@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heroes in a Half Shell — `{W}{U}{B}{R}{G}` Legendary 5/5 Creature —
 //! Mutant Ninja Turtle.
 //! "Vigilance, menace, trample, haste"

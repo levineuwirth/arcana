@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadshot Minotaur — `{3}{R}{G}` 3/4 Minotaur.
 //! When this creature enters, it deals 3 damage to target creature with flying.
 //! Cycling {R/G}.

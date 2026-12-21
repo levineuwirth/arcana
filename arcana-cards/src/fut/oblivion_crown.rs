@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oblivion Crown — `{1}{B}` Enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature has 'Discard a card: This creature
 //! gets +1/+1 until end of turn.'"

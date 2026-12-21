@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raugrin Triome — nonbasic land — Island Mountain Plains.
 //! "({T}: Add {U}, {R}, or {W}.) This land enters tapped.
 //! Cycling {3}"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrapheap — `{3}` artifact (Urza's Destiny, 1999).
 //! "Whenever an artifact or enchantment is put into your graveyard
 //! from the battlefield, you gain 1 life."

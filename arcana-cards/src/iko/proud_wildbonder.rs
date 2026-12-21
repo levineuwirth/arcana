@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Proud Wildbonder — `{2}{R/G}{R/G}` 4/3 Human Warrior with Trample.
 //! "Creatures you control with trample have 'You may have this creature
 //! assign its combat damage as though it weren't blocked.'"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lethal Protection — `{3}{B}` sorcery. "Destroy target creature.
 //! Return up to one target creature card from your graveyard to your
 //! hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flux Channeler — `{2}{U}` 2/2 blue Human Wizard.
 //! "Whenever you cast a noncreature spell, proliferate."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jhovall Rider — `{4}{W}` 3/3 Human Rebel with Trample.
 //!
 //! # Rules references

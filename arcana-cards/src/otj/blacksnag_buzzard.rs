@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blacksnag Buzzard — `{2}{B}` 2/1 Bird with Flying.
 //! "This creature enters with a +1/+1 counter on it if a creature died
 //! this turn." Plot {1}{B}.

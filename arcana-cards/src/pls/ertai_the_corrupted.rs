@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ertai, the Corrupted — `{2}{W}{U}{B}` 3/4 Legendary Phyrexian Human Wizard.
 //! `{U}, {T}, Sacrifice a creature or enchantment: Counter target spell.`
 

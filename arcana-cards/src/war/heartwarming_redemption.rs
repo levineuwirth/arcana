@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heartwarming Redemption — `{2}{R}{W}` instant. "Discard all the cards in
 //! your hand, then draw that many cards plus one. You gain life equal to the
 //! number of cards in your hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tideforce Elemental — `{2}{U}` 2/1 Elemental.
 //! "{U}, {T}: You may tap or untap another target creature.
 //!  Landfall — Whenever a land you control enters, you may untap this

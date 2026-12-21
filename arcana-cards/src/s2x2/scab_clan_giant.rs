@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scab-Clan Giant — `{4}{R}{G}` 4/5 red-green Creature — Giant Warrior.
 //! "When this creature enters, it fights target creature an opponent controls
 //! chosen at random."

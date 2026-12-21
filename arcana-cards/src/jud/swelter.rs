@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swelter — `{3}{R}` sorcery. "Swelter deals 2 damage to each of two target
 //! creatures."
 

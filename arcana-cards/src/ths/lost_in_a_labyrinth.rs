@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lost in a Labyrinth — `{U}` instant. "Target creature gets -3/-0
 //! until end of turn. Scry 1."
 

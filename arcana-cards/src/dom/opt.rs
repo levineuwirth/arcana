@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Opt — `{U}` instant. "Scry 1. Draw a card." A targetless cantrip.
 
 use arcana_core::effects::Effect;

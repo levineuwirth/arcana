@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Centaur of Attention — `{3}{G}{G}` 3/3 green Centaur Performer.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shower of Sparks — `{R}` instant. Deals 1 damage to target creature
 //! and 1 damage to target player or planeswalker.
 

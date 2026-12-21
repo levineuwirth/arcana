@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glyph of Delusion — `{U}` instant. "Put X glyph counters on target
 //! creature that target Wall blocked this turn, where X is the power of
 //! that blocked creature. The creature gains \"This creature doesn't

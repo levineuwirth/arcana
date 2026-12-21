@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Winged Boots — `{1}{U}` artifact — Equipment.
 //! "Equipped creature has flying and ward {4}. Equip `{1}`."
 //! The Equip half is wired via `with_equip`; the flying and ward {4}

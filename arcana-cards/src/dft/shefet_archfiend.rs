@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shefet Archfiend — `{5}{B}{B}` 5/5 Creature — Demon with Flying and
 //! Cycling {2}.
 //!

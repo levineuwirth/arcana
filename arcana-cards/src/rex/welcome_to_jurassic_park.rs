@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Welcome to . . . // Jurassic Park (Saga // transforming Legendary Land).
 //!
 //! Front (Enchantment — Saga, {1}{G}{G}, green):

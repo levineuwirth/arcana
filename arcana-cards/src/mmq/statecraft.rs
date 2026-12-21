@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Statecraft — `{3}{U}` enchantment. "Prevent all combat damage that
 //! would be dealt to and dealt by creatures you control."
 //!

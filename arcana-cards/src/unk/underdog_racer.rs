@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Underdog Racer — `{4}{G}` 5/5 Dog Pilot.
 //! This spell costs {1} less to cast if your team is currently behind. (GAP:
 //! conditional cost reduction is not expressible.)

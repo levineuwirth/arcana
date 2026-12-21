@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quicksilver, Brash Blur — `{R}` 1/1 Legendary Mutant Hero.
 //! If in your opening hand, you may begin the game with him on the battlefield.
 //! Haste.

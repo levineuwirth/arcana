@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Fall of Lord Konda // Fragment of Konda — `{2}{W}` white transforming Saga (CR 716/712).
 //!
 //! Front face (The Fall of Lord Konda): Enchantment — Saga.

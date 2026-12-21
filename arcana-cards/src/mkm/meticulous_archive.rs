@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meticulous Archive — Land — Plains Island (Murders at Karlov Manor,
 //! 2024). "({T}: Add {W} or {U}.)", "This land enters tapped.", and
 //! "When this land enters, surveil 1." A dual-typed tapland with an ETB

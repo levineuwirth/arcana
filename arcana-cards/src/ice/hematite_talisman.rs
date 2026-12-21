@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hematite Talisman — `{2}` artifact.
 //! "Whenever a player casts a red spell, you may pay {3}. If you do,
 //! untap target permanent." A SpellCast trigger (red filter, any

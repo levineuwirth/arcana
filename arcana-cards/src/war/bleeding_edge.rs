@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bleeding Edge — `{1}{B}{B}` sorcery. Up to one target creature gets
 //! -2/-2 until end of turn. Amass Zombies 2 is a gap.
 

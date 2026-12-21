@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Spike Cactus — `{1}{G}{G}` 0/0 Legendary Spike.
 //!
 //! Oracle:

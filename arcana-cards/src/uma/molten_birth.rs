@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Molten Birth — `{1}{R}{R}` sorcery. "Create two 1/1 red Elemental
 //! creature tokens, then flip a coin. If you win the flip, return
 //! Molten Birth to its owner's hand." Coin-flip and 'return this spell

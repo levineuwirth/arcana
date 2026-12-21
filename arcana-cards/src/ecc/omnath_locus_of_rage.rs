@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Omnath, Locus of Rage — `{3}{R}{R}{G}{G}` 5/5 Legendary Elemental.
 //! Landfall — Whenever a land you control enters, create a 5/5 red and green
 //! Elemental creature token.

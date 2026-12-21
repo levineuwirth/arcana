@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarevok the Usurper — `{3}{B}` 3/3 Legendary Creature — Human Knight.
 //! Specialize {3} (GAP: Specialize is a mechanic, not a KeywordAbility variant;
 //! the colored-back transform/cost is not expressible here).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bolg's Company — `{B}{R}` 2/2 Goblin Soldier.
 //! "This creature has haste as long as you control another Goblin.
 //! {T}, Sacrifice another Goblin: Add {B}{R}."

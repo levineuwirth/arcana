@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Manticore — `{3}{B}` 3/1 Manticore (B) with Flash and Flying.
 //! Tail Spikes — ETB: destroy target creature an opponent controls (that was dealt
 //! damage this turn). The "dealt damage this turn" target restriction has no

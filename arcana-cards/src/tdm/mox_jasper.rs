@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mox Jasper — `{0}` Legendary Artifact.
 //! "{T}: Add one mana of any color. Activate only if you control a
 //! Dragon." The any-color choice is modeled as five mana abilities,

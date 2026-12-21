@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atarka Beastbreaker — `{1}{G}` 2/2 Human Warrior.
 //! Formidable — `{4}{G}:` This creature gets +4/+4 until end of turn.
 //! Activate only if creatures you control have total power 8 or greater.

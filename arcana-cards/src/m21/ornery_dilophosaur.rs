@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ornery Dilophosaur — `{3}{G}` 2/2 Dinosaur with Deathtouch.
 //! Whenever this creature attacks, if you control a creature with power 4 or
 //! greater, this creature gets +2/+2 until end of turn.

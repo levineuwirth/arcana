@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grappling Kraken — `{4}{U}{U}` 5/6 Creature — Kraken.
 //! Landfall — Whenever a land you control enters, tap target creature an opponent controls and put a stun counter on it.
 

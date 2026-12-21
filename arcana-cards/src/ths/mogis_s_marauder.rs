@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mogis's Marauder — `{2}{B}` 2/2 black Human Berserker.
 //! "When this creature enters, up to X target creatures each gain
 //! intimidate and haste until end of turn, where X is your devotion

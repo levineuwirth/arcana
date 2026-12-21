@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peel from Reality — `{1}{U}` instant. "Return target creature you
 //! control and target creature you don't control to their owners'
 //! hands."

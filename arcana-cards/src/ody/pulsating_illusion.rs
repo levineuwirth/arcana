@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pulsating Illusion — `{4}{U}` 0/1 Illusion with Flying.
 //!
 //! Oracle:

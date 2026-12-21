@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scurry of Squirrels — `{2}{G}` 2/2 Squirrel Scout.
 //! Myriad (GAP: not an expressible keyword/mechanic).
 //! "Whenever this creature deals combat damage to a player, put a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Possessed Skaab — `{3}{U}{B}` 3/2 Zombie.
 //!
 //! * When this creature enters, return target instant, sorcery, or creature card

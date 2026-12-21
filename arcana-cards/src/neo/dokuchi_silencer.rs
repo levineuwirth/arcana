@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dokuchi Silencer — `{1}{B}` 2/1 Creature — Human Ninja.
 //!
 //! * Ninjutsu {1}{B} — GAP: Ninjutsu is not a modeled `KeywordAbility`

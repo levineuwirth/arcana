@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cavern-Hoard Dragon — `{7}{R}{R}` 6/6 Dragon with Flying, Trample,
 //! and Haste.
 //! "This spell costs {X} less to cast, where X is the greatest number

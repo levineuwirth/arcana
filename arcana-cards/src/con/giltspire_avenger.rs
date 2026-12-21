@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giltspire Avenger — `{G}{W}{U}` 2/2 Human Soldier with Exalted.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Honden of Seeing Winds — `{4}{U}` Legendary Enchantment — Shrine.
 //! "At the beginning of your upkeep, draw a card for each Shrine you
 //! control."

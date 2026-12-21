@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sudden Insight — `{4}{U}{U}` instant. "Draw a card for each different
 //! mana value among nonland cards in your graveyard."
 

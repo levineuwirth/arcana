@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Broodlings — `{1}{B}{B}` 2/2 black Phyrexian Minion.
 //! `{1}, Sacrifice a creature: Put a +1/+1 counter on this creature.`
 //! GAP: ActivationCost has no "sacrifice any creature" cost field (only sacrifice self).

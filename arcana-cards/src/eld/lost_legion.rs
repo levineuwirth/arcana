@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lost Legion — `{1}{B}{B}` 2/3 black Spirit Knight creature. "When this
 //! creature enters, scry 2."
 

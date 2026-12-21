@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zirilan of the Claw — `{3}{R}{R}` 3/4 Legendary Lizard Shaman.
 //! `{1}{R}{R}, {T}:` Search your library for a Dragon permanent card, put it
 //! onto the battlefield, it gains haste until EOT, exile it at EOT.

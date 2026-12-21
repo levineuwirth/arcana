@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azure Mage — `{1}{U}` 2/1 blue Human Wizard.
 //! "{3}{U}: Draw a card."
 

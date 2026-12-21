@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dismember — `{1}{B/P}{B/P}` instant, "Target creature gets -5/-5 until end
 //! of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thief of Existence — `{1}{C}{G}` 3/4 Eldrazi with Devoid (colorless).
 //! "When you cast this spell, exile up to one target noncreature, nonland
 //!  permanent an opponent controls with mana value 4 or less. If you do,

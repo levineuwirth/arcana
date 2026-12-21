@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seeker of Insight — `{1}{U}` 1/3 Human Wizard.
 //! `{T}: Draw a card, then discard a card. Activate only if you've cast a noncreature spell
 //! this turn.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geier Reach Bandit // Vildin-Pack Alpha — `{2}{R}` Human Rogue Werewolf 3/2.
 //! Front face: Haste. At the beginning of each upkeep, if no spells were cast
 //! last turn, transform this creature.

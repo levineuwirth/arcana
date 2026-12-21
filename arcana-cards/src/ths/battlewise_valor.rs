@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battlewise Valor — `{1}{W}` instant. "Target creature gets +2/+2
 //! until end of turn. Scry 1."
 

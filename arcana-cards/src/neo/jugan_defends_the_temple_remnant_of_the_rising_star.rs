@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jugan Defends the Temple // Remnant of the Rising Star — {2}{G} green transforming
 //! Saga (CR 716 / 712).
 //!

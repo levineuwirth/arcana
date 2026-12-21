@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Converter Beast — `{3}{G}` 0/1 green Phyrexian Beast.
 //! "When this creature enters, incubate 5."
 

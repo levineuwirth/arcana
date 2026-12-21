@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strangling Spores — `{3}{B}` instant. "Target creature gets -3/-3
 //! until end of turn."
 

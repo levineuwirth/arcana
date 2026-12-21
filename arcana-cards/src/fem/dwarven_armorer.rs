@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Armorer — `{R}` 0/2 Dwarf.
 //! `{R}, {T}, Discard a card: Put a +0/+1 counter or a +1/+0 counter on target creature.`
 //! GAP: "choice of +0/+1 or +1/+0" — player choice not modeled; emitting +1/+1 as combined best effort.

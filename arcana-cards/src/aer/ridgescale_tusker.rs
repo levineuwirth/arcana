@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ridgescale Tusker — `{3}{G}{G}` 5/5 green Creature — Pangolin Beast.
 //! "When this creature enters, put a +1/+1 counter on each other creature you
 //! control."

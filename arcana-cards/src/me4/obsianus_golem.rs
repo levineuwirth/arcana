@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obsianus Golem — vanilla colorless 4/6 artifact creature for `{6}`. A
 //! Golem with no abilities, pure stats.
 

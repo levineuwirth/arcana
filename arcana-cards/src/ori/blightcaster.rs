@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blightcaster — `{3}{B}` 2/3 black Human Wizard.
 //! "Whenever you cast an enchantment spell, you may have target creature get -2/-2 until end of turn."
 

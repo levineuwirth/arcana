@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Efficient Construction — `{3}{U}` enchantment.
 //! "Whenever you cast an artifact spell, create a 1/1 colorless Thopter
 //! artifact creature token with flying."

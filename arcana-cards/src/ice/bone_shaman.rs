@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bone Shaman — `{2}{R}{R}` 3/3 Creature — Giant Shaman.
 //! `{B}: Until end of turn, this creature gains "Creatures dealt damage by this creature this
 //!  turn can't be regenerated this turn."`

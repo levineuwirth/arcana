@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Harald Unites the Elves — `{2}{B}{G}` black/green Enchantment — Saga.
 //! I — Mill five cards. You may put an Elf or Tyvar card from your graveyard onto the battlefield.
 //! II — Put a +1/+1 counter on each Elf you control.

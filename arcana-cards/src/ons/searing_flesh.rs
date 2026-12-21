@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Searing Flesh — `{6}{R}` sorcery. "Searing Flesh deals 7 damage to
 //! target opponent or planeswalker."
 

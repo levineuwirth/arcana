@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aberrant Return — `{4}{B}{B}` sorcery. "Put one, two, or three
 //! target creature cards from graveyards onto the battlefield under
 //! your control. Each of them enters with an additional -1/-1 counter

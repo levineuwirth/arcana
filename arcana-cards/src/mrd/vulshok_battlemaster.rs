@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vulshok Battlemaster — `{4}{R}` 2/2 Human Warrior with Haste.
 //! "When this creature enters, attach all Equipment on the battlefield
 //! to it. (Control of the Equipment doesn't change.)"

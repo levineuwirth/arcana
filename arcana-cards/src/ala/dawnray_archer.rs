@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawnray Archer — `{2}{U}` 1/1 Human Archer with Exalted.
 //! "{W}, {T}: This creature deals 1 damage to target attacking or
 //! blocking creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cateran Overlord — `{4}{B}{B}{B}` 7/5 Horror Mercenary.
 //! "Sacrifice a creature: Regenerate this creature."
 //! "{6}, {T}: Search your library for a Mercenary permanent card with mana value

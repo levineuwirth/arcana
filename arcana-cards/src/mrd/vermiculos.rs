@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vermiculos — `{4}{B}` 1/1 black Horror.
 //! "Whenever an artifact enters, this creature gets +4/+4 until end of
 //! turn."

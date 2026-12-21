@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grasslands — Land.
 //! "This land enters tapped." and "{T}, Sacrifice this land: Search
 //! your library for a Forest or Plains card, put it onto the

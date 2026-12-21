@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fearless Liberator — `{1}{R}` 2/1 red Dwarf Berserker.
 //! "Boast — {2}{R}: Create a 2/1 red Dwarf Berserker creature token.
 //! (Activate only if this creature attacked this turn and only once each turn.)"

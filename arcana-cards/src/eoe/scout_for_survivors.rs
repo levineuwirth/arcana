@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scout for Survivors — `{2}{W}` sorcery. "Return up to three target
 //! creature cards with total mana value 3 or less from your graveyard
 //! to the battlefield. Put a +1/+1 counter on each of them."

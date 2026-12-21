@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rescue — `{U}` instant. "Return target permanent you control to its
 //! owner's hand."
 

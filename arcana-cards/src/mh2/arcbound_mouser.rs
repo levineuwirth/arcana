@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Mouser — `{W}` 0/0 Artifact Creature — Cat.
 //! Lifelink.
 //! Modular 1 (enters with a +1/+1 counter; when it dies, you may move its

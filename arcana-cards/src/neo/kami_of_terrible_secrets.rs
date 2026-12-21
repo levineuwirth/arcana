@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of Terrible Secrets — `{3}{B}` 3/4 black Spirit creature.
 //! "When this creature enters, if you control an artifact and an
 //! enchantment, you draw a card and you gain 1 life."

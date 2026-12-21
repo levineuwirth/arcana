@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noise Marine — `{4}{R}` 3/2 Astartes Warrior.
 //! "Cascade" — not a usable keyword and there is no self-cast trigger to
 //! attach Effect::Cascade to; GAP'd.

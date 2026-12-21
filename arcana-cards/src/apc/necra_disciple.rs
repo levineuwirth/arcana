@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necra Disciple — `{B}` 1/1 Human Wizard.
 //! {G}, {T}: Add one mana of any color. — modeled as five mana abilities, one
 //! per WUBRG color, each costing {G} + {T}; the shared {T} cost means only one

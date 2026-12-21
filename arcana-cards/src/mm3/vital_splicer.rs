@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vital Splicer — `{3}{G}` 1/1 green Phyrexian Human Artificer.
 //! "When this creature enters, create a 3/3 colorless Phyrexian Golem
 //! artifact creature token."

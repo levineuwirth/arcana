@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cavern Stomper — {4}{G}{G} 7/7 Creature — Dinosaur.
 //! When this enters, scry 2.
 //! {3}{G}: This creature can't be blocked by creatures with power 2 or less

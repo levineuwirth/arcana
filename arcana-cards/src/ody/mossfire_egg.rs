@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mossfire Egg — `{1}` artifact (Scourge, 2003).
 //! "{2}, {T}, Sacrifice this artifact: Add {R}{G}. Draw a card."
 //! Adds mana AND draws, so it is not a pure mana ability

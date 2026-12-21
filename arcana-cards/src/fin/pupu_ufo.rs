@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! PuPu UFO — `{2}` 0/4 Artifact Creature — Construct Alien with Flying.
 //! {T}: You may put a land card from your hand onto the battlefield.
 //! {3}: Until end of turn, this creature's base power becomes equal to the

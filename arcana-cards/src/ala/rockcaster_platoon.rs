@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rockcaster Platoon — `{5}{W}{W}` 5/7 Rhino Soldier.
 //! `{4}{G}: This creature deals 2 damage to each creature with flying and each player.`
 

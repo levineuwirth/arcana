@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lazav, Wearer of Faces — `{U}{B}` 2/3 Legendary Shapeshifter
 //! Detective.
 //! "Whenever Lazav attacks, exile target card from a graveyard, then

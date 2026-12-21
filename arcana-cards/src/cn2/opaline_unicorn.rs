@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Opaline Unicorn — `{3}` 1/2 colorless Artifact Creature — Unicorn.
 //! "{T}: Add one mana of any color."
 //!

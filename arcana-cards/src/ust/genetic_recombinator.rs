@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Genetic Recombinator — artifact — Contraption (Unstable).
 //! "Whenever you crank this Contraption, up to two target creatures
 //! each get +2/+2 until end of turn."

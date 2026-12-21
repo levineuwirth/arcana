@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Triumphant Adventurer — `{W}{B}` 1/1 Human Knight (B/W) with Deathtouch.
 //!
 //! * Deathtouch → base keyword.

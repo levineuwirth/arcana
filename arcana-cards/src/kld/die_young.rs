@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Die Young — `{1}{B}` sorcery. "Choose target creature. You get
 //! {E}{E} (two energy counters), then you may pay any amount of {E}.
 //! The creature gets -1/-1 until end of turn for each {E} paid this

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benalish Infantry — `{2}{W}` 1/3 Human Soldier with Banding.
 //! A stalwart infantry soldier from Benalia who fights best in formation.
 //!

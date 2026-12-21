@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arashi, the Sky Asunder — `{3}{G}{G}` 5/5 Legendary Spirit.
 //! "{X}{G}, {T}: Arashi deals X damage to target creature with flying."
 //! "Channel — {X}{G}{G}, Discard this card: It deals X damage to each

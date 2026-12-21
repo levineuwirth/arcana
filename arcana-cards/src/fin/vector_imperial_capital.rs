@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vector, Imperial Capital — nonbasic land, subtype Town.
 //! "This land enters tapped." and "{T}: Add {B} or {R}." The tapland
 //! shape: `EntersWithSpec::Tapped` plus a two-color mana choice

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Naya Panorama — nonbasic land (panorama fetch).
 //! "{T}: Add {C}." and "{1}, {T}, Sacrifice this land: Search your
 //! library for a basic Mountain, Forest, or Plains card, put it onto

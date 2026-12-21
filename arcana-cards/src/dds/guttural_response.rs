@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guttural Response — `{R/G}` instant. "Counter target blue instant
 //! spell."
 

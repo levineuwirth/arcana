@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauthi Marauder — `{2}{B}` 3/1 Dauthi Minion with Shadow.
 //! Tempest common; a fast aggressive shadow creature that can only
 //! interact with other shadow creatures in combat.

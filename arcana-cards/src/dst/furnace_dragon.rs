@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furnace Dragon — `{6}{R}{R}{R}` 5/5 Dragon with Flying.
 //! "Affinity for artifacts" (GAP — cost reduction not modeled; Affinity is
 //! not a usable keyword).

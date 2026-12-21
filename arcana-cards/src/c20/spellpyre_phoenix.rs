@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spellpyre Phoenix — `{3}{R}{R}` 4/2 Phoenix with Flying.
 //! ETB: may return target instant/sorcery card with a cycling ability from
 //! your graveyard to your hand.

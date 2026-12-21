@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ageless Guardian — vanilla 1/4 white creature for `{1}{W}`.
 //! No abilities; a Spirit Soldier with high toughness for its cost.
 

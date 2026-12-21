@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lord of the Nazgûl — `{3}{U}{B}` 4/3 Legendary Wraith Noble.
 //! "Flying
 //!  Wraiths you control have protection from Ring-bearers.

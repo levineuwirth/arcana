@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coral Merfolk — vanilla 2/1 blue creature for `{1}{U}`.
 //! No abilities; pure stats.
 

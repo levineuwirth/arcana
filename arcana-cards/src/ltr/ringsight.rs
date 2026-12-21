@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ringsight — `{1}{U}{B}` sorcery. "The Ring tempts you. Search your
 //! library for a card that shares a color with a legendary creature
 //! you control, reveal it, put it into your hand, then shuffle."

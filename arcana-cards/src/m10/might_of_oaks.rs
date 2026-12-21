@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Might of Oaks — `{3}{G}` instant. "Target creature gets +7/+7
 //! until end of turn."
 

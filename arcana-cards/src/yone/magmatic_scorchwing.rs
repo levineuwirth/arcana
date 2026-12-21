@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magmatic Scorchwing — `{3}{R}{R}` 4/4 Dragon with Flying.
 //!
 //! "When Magmatic Scorchwing enters, if there are no nonbasic land

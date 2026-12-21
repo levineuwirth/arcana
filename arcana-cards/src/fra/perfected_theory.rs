@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Perfected Theory — `{U}` Instant.
 //! "Choose one —
 //! • Target creature has base power and toughness 1/1 until end of turn.

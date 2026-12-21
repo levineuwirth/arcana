@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quiet Purity — `{W}` instant — Arcane. "Destroy target enchantment."
 
 use arcana_core::effects::Effect;

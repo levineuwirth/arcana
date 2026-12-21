@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Astral Slide — `{2}{W}` enchantment.
 //! "Whenever a player cycles a card, you may exile target creature.
 //! If you do, return that card to the battlefield under its owner's

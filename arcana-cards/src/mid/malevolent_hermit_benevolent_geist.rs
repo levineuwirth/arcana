@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malevolent Hermit // Benevolent Geist — `{1}{U}` Human Wizard 2/1 (front).
 //!
 //! Front face:

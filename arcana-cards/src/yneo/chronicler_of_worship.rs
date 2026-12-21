@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chronicler of Worship — `{1}{G}` 1/1 green Human Monk.
 //!
 //! Oracle:

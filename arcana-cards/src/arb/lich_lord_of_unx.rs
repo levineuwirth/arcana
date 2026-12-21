@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lich Lord of Unx — `{1}{U}{B}` 2/2 Zombie Wizard.
 //! "{U}{B}, {T}: Create a 1/1 blue and black Zombie Wizard creature token." /
 //! "{U}{U}{B}{B}: Target player loses X life and mills X cards, where X is the

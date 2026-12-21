@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Playful Winners — `{3}{U}` 2/2 Legendary Human Gamer.
 //! Enters as a copy of a random tournament-legal card with partner (copy-on-
 //!   enter: GAP). If you win a game, put a tally mark on it (game-win trigger:

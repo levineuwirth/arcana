@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keruga, the Macrosage — `{3}{G/U}{G/U}` 5/4 Legendary Dinosaur Hippo.
 //! Companion (deck-building keyword — GAP).
 //! When Keruga enters, draw a card for each other permanent you control with

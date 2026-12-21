@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brash Taunter — `{4}{R}` 1/1 Creature — Goblin.
 //! Indestructible.
 //! Whenever this creature is dealt damage, it deals that much damage to

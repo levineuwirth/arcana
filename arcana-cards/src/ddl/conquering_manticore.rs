@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conquering Manticore — `{4}{R}{R}` 5/5 Manticore with Flying.
 //! When this creature enters, gain control of target creature an
 //! opponent controls until end of turn. Untap that creature. It gains

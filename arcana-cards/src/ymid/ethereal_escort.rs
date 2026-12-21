@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ethereal Escort — `{2}{W}` 3/3 Spirit with Lifelink.
 //! "Lifelink
 //!  Whenever this creature enters or attacks, choose a card in your

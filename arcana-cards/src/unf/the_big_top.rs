@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Big Top — nonbasic land (Unsanctioned, 2020).
 //! "{T}: Add one mana of any color that appears on your top."
 //! Modeled as five mana abilities (one per WUBRG color); the Un-set

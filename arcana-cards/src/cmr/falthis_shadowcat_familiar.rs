@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Falthis, Shadowcat Familiar — `{2}{B}` 2/2 Legendary Nightmare Cat.
 //! "Commanders you control have menace and deathtouch." Partner.
 

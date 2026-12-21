@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fuel Tank Feaster — `{1}{G}` 1/3 green Ooze Druid.
 //! "At the beginning of your first main phase, a random creature card with
 //! the greatest mana value among creature cards in your hand perpetually

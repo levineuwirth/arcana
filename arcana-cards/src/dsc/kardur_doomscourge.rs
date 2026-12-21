@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kardur, Doomscourge — `{2}{B}{R}` 4/3 Legendary Demon Berserker.
 //! "When Kardur enters, until your next turn, creatures your opponents
 //! control attack each combat if able and attack a player other than you

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ferrafor, Young Yew — `{6}{G}` 4/7 legendary Treefolk Druid.
 //! "When Ferrafor enters, create a number of 1/1 green Saproling creature
 //!  tokens equal to the number of counters among creatures target player

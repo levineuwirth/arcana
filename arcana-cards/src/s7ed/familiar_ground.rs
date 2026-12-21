@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Familiar Ground — `{2}{G}` enchantment. "Each creature you control
 //! can't be blocked by more than one creature." Block cap: an ETB
 //! trigger installs a `filtered_max_blockers` continuous effect

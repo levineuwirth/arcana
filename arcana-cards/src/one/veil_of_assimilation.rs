@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veil of Assimilation — {1}{W} artifact. "Whenever this artifact or
 //! another artifact you control enters, target creature you control
 //! gets +1/+1 and gains vigilance until end of turn."

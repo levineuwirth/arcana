@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smoldering Efreet — `{1}{R}` 2/2 red Efreet Monk.
 //! "When this creature dies, it deals 2 damage to you."
 

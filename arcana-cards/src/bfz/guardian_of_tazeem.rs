@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian of Tazeem — `{3}{U}{U}` 4/5 Creature — Sphinx.
 //! Flying.
 //! Landfall — Whenever a land you control enters, tap target creature an

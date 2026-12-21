@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demon of Loathing — `{5}{B}{B}` 7/7 Demon with Flying and Trample.
 //! Whenever this creature deals combat damage to a player, that player
 //! sacrifices a creature of their choice.

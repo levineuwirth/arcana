@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Endless Cockroaches — `{1}{B}{B}` 1/1 black Insect. "When this
 //! creature dies, return it to its owner's hand." Self-dies trigger;
 //! resolve the return from graveyard to hand using the dying

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jackal, Genius Geneticist — `{G}{U}` 1/1 Legendary Human Scientist Villain
 //! with Trample.
 //! "Whenever you cast a creature spell with mana value equal to Jackal's power,

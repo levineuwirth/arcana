@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Royal Trooper — `{2}{W}` 2/2 white Human Soldier. "Whenever this creature
 //! blocks, it gets +2/+2 until end of turn."
 

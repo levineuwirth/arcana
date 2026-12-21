@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patron of the Kitsune — `{4}{W}{W}` 5/6 Legendary Creature — Spirit.
 //!
 //! * GAP (keyword): `Fox offering` — Offering is an alternative-casting

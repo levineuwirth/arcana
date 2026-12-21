@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hardened Scales — `{G}` enchantment.
 //! "If one or more +1/+1 counters would be put on a creature you control,
 //! that many plus one +1/+1 counters are put on it instead."

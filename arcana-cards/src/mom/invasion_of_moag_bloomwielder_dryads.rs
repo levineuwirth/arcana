@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Moag // Bloomwielder Dryads
 //!
 //! Front face: {2}{G}{W} Battle — Siege (G, W)

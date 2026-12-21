@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manic Scribe — `{1}{U}` 0/3 Human Wizard.
 //! "When this creature enters, each opponent mills three cards."
 //! Delirium — At the beginning of each opponent's upkeep, if there are four

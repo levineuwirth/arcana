@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geist of Saint Thalia — `{1}{U}` 1/2 Legendary Creature — Spirit Cleric.
 //! Flying. Noncreature spells you cast cost `{1}` less to cast.
 

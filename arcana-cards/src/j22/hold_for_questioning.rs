@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hold for Questioning — `{3}{U}` enchantment — Aura.
 //! "Enchant creature or planeswalker. When this Aura enters, tap enchanted
 //!  permanent and investigate. Enchanted permanent doesn't untap during

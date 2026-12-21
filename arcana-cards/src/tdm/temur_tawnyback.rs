@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temur Tawnyback — `{2/G}{2/U}{2/R}` 4/3 Beast. "When this creature
 //! enters, draw a card, then discard a card."
 

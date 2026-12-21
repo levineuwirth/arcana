@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Call to the Feast — `{2}{W}{B}` sorcery. "Create three 1/1 white
 //! Vampire creature tokens with lifelink."
 

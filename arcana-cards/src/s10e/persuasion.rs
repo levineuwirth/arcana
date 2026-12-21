@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Persuasion — `{3}{U}{U}` enchantment — Aura.
 //! "Enchant creature. You control enchanted creature."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakish Revelers — `{2}{R}{G}{W}` 5/3 Elf Druid Rogue.
 //! "When this creature enters, create a 1/1 green and white Citizen
 //!  creature token."

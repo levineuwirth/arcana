@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lavakin Brawler — `{3}{R}` 2/4 red Elemental Warrior creature. "Whenever
 //! this creature attacks, it gets +1/+0 until end of turn for each Elemental
 //! you control."

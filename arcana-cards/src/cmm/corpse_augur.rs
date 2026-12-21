@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corpse Augur — `{3}{B}` 4/2 black Zombie Wizard. "When this creature dies,
 //! you draw X cards and you lose X life, where X is the number of creature
 //! cards in target player's graveyard."

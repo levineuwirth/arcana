@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roxxon Brutes — `{4}{B}` 4/4 Human Berserker Villain with Menace,
 //! "Whenever you draw your second card each turn, put a +1/+1 counter on target
 //! creature.", and Basic landcycling `{2}` (implemented directly as a Hand-zone

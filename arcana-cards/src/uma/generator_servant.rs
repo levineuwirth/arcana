@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Generator Servant — `{1}{R}` 2/1 red Elemental.
 //! "{T}, Sacrifice this creature: Add {C}{C}. If that mana is spent on a creature spell,
 //! it gains haste until end of turn."

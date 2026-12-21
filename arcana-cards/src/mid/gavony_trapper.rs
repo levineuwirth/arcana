@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gavony Trapper — `{W}` 0/2 white Human Soldier. "{2}, {T}: Tap target
 //! creature."
 

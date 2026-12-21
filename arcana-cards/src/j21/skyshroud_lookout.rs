@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyshroud Lookout — `{1}{G}` 1/1 Elf Archer with Reach.
 //! "When this creature enters, seek an Elf card."
 //!

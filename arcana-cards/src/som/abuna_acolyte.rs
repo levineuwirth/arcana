@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abuna Acolyte — `{1}{W}` 1/1 Cat Cleric.
 //! "{T}: Prevent the next 1 damage that would be dealt to any target this
 //! turn. {T}: Prevent the next 2 damage that would be dealt to target artifact

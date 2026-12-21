@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Finishing Move — `{2}{G}` sorcery. "You get {TK}{TK}, then you may put
 //! a sticker on a nonland permanent you own. Target creature you control
 //! deals damage equal to its power to target creature you don't control."

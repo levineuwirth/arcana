@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crush Underfoot — `{1}{R}` Kindred Instant — Giant. "Choose a Giant
 //! creature you control. It deals damage equal to its power to target
 //! creature."

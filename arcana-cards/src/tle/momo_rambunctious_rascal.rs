@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Momo, Rambunctious Rascal — `{2}{W}` 1/1 legendary white Lemur Bat Ally
 //! with Flying.
 //!

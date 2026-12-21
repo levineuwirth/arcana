@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jace, the Perfected Mind — `{2}{U}{U/P}` Legendary Planeswalker — Jace,
 //! printed loyalty 5. Colors U.
 //!

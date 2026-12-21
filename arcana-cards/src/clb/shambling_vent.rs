@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shambling Vent — nonbasic land (Battle for Zendikar, 2015).
 //! "This land enters tapped."
 //! "{T}: Add {W} or {B}."

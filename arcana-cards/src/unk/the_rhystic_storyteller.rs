@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Rhystic Storyteller — `{2}{U}` 2/3 Legendary Human Wizard.
 //! "Whenever you cast a spell with ten or more words of flavor text,
 //! draw a card unless an opponent pays {1}."

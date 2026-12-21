@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quickbeam, Upstart Ent — `{4}{G}{G}` 5/6 green Legendary Creature — Treefolk.
 //! "Whenever Quickbeam or another Treefolk you control enters, up to two target creatures
 //! each get +2/+2 and gain trample until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zask, Skittering Swarmlord — `{3}{G}{G}` 5/5 Legendary Creature — Insect.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Char-Rumbler — `{2}{R}{R}` -1/3 Elemental with Double strike.
 //!
 //! Double strike.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frodo, Sauron's Bane — `{W}` 1/2 Legendary Halfling Citizen.
 //! {W/B}{W/B}: If Frodo is a Citizen, it becomes a Halfling Scout with base
 //! power and toughness 2/3 and lifelink.

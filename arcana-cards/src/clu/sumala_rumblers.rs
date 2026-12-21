@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sumala Rumblers — `{2}{G/W}{G/W}` */4 Wurm.
 //! "Sumala Rumblers's power is equal to the number of creatures you
 //!   control." — a characteristic-defining ability; power is the `*`

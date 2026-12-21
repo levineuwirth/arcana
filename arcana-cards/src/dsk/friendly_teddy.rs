@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Friendly Teddy — `{2}` 2/2 colorless Artifact Creature — Bear Toy.
 //! "When this creature dies, each player draws a card."
 

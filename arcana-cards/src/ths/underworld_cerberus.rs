@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Underworld Cerberus — `{3}{B}{R}` 6/6 Dog.
 //! Can't be blocked except by three or more creatures. (static)
 //! Cards in graveyards can't be the targets of spells or abilities. (static)

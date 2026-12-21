@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Runebound Wolf — `{1}{R}` 2/2 red Wolf.
 //! "{3}{R}, {T}: This creature deals damage equal to the number of Wolves and Werewolves
 //! you control to target opponent."

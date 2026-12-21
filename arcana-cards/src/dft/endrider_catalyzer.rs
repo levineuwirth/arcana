@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Endrider Catalyzer — `{1}{R}` 3/1 Human Warrior.
 //! Start your engines!
 //! Max speed — {T}: Add {R}{R}.

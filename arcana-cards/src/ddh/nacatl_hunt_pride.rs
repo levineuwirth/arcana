@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nacatl Hunt-Pride — `{5}{W}` 5/4 white Cat Warrior with Vigilance.
 //! "{R}, {T}: Target creature can't block this turn."
 //! "{G}, {T}: Target creature blocks this turn if able." (effect GAP'd)

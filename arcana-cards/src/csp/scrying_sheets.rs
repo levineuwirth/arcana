@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrying Sheets — Snow Land.
 //! "{T}: Add {C}." and "{1}{S}, {T}: Look at the top card of your
 //! library. If that card is snow, you may reveal it and put it into

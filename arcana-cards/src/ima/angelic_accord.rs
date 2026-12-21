@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Accord — `{3}{W}` enchantment (Magic 2014).
 //! "At the beginning of each end step, if you gained 4 or more life this
 //! turn, create a 4/4 white Angel creature token with flying."

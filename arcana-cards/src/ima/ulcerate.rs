@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ulcerate — `{B}` instant. "Target creature gets -3/-3 until end of turn.
 //! You lose 3 life."
 

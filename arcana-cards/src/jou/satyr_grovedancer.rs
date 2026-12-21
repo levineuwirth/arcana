@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Satyr Grovedancer — `{1}{G}` 1/1 green Satyr Shaman.
 //! "When this creature enters the battlefield, put a +1/+1 counter on target creature."
 

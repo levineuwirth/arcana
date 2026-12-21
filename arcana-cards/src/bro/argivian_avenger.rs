@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Argivian Avenger — `{6}` 5/5 colorless Artifact Creature — Shapeshifter.
 //! "{1}: Until end of turn, this creature gets -1/-1 and gains your choice of
 //! flying, vigilance, deathtouch, or haste."

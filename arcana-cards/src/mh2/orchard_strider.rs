@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orchard Strider — `{4}{G}{G}` 6/4 Treefolk.
 //!
 //! "When this creature enters, create two Food tokens."

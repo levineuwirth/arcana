@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Renegade Bull — `{4}{R}` 0/5 red Ox with Trample.
 //! "Whenever you cast an instant or sorcery spell, this creature gets
 //! +X/+0 until end of turn, where X is that spell's mana value." — GAP:

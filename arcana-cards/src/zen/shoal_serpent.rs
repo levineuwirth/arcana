@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shoal Serpent — `{5}{U}` 5/5 Serpent with Defender.
 //! Landfall — "Whenever a land you control enters, this creature loses defender
 //! until end of turn."

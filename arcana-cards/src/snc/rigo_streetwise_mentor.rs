@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rigo, Streetwise Mentor — `{G/W}{W}{W/U}` 2/2 Legendary Cat Citizen (G/U/W).
 //!
 //! * "Rigo enters with a shield counter on it." → an ETB trigger that

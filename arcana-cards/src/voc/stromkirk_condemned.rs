@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stromkirk Condemned — `{B}{B}` 2/2 Vampire Horror.
 //! `Discard a card: Vampires you control get +1/+1 until end of turn. Activate only once
 //! each turn.`

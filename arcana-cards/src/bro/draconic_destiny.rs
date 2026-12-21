@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Draconic Destiny — `{1}{R}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 and has flying, haste, and
 //!  '{1}: This creature gets +1/+0 until end of turn.' It's a Dragon in

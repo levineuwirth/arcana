@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Vast Scrier — `{1}{R}{W}{B}` 2/2 Legendary Human Cleric.
 //!
 //! Oracle:

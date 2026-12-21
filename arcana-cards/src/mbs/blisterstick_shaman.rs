@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blisterstick Shaman — `{2}{R}` 2/1 red Goblin Shaman.
 //! "When this creature enters, it deals 1 damage to any target."
 

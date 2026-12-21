@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avid Reclaimer — `{2}{G}` 2/2 green Human Druid.
 //! "{T}: Add {G} or {U}. If you control a Nissa planeswalker, you gain 2 life."
 //! GAP: "Add {G} or {U}" — player choice of mana color not in Effect::AddMana.

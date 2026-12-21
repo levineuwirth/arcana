@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reverent Hoplite — `{4}{W}` 1/2 white Human Soldier.
 //! "When this creature enters, create a number of 1/1 white Human Soldier creature tokens
 //! equal to your devotion to white."

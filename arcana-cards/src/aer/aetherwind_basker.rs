@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aetherwind Basker — `{4}{G}{G}{G}` 7/7 green Lizard.
 //! Trample.
 //! Whenever this creature enters or attacks, you get {E} (an energy

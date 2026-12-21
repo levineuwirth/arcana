@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Case the Joint — `{3}{U}` instant. "Draw two cards, then look at the
 //! top card of each player's library." Only the draw is expressible; the
 //! reveal/look-at rider is informational and not modeled.

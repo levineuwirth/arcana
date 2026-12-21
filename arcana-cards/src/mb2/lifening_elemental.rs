@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lifening Elemental — `{5}{B}` 4/6 black Vampire Elemental.
 //!
 //! Oracle:

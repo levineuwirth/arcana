@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Otarian Juggernaut — `{4}` 2/3 Artifact Creature — Juggernaut.
 //!
 //! * This creature can't be blocked by Walls. (Static blocking

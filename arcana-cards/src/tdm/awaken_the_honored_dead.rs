@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Awaken the Honored Dead — `{B}{G}{U}` black/green/blue Enchantment — Saga.
 //! I — Destroy target nonland permanent.
 //! II — Mill three cards.

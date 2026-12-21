@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sapphire Leech — `{1}{U}` 2/2 Leech with Flying.
 //! "Flying
 //!  Blue spells you cast cost {U} more to cast."

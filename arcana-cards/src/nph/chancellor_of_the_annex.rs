@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chancellor of the Annex — `{4}{W}{W}{W}` 5/6 white Phyrexian Angel
 //! with Flying.
 //! "You may reveal this card from your opening hand. If you do, when

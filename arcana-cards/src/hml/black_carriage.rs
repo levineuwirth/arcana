@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Black Carriage — `{3}{B}{B}` 4/4 black Horse with Trample.
 //! This creature doesn't untap during your untap step.
 //! Sacrifice a creature: Untap this creature. Activate only during your upkeep.

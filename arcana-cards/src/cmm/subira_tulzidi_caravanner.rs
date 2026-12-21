@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Subira, Tulzidi Caravanner — `{2}{R}` 2/3 Legendary Human Shaman with
 //! Haste. "{1}: Another target creature with power 2 or less can't be
 //! blocked this turn." plus "{1}{R}, {T}, Discard your hand: Until end of

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Injector Crocodile — `{4}{B}{B}` 5/5 Phyrexian Crocodile.
 //! When it dies, incubate 3. Swampcycling {2} (modeled as generic Cycling {2}
 //! per the typecycling convention).

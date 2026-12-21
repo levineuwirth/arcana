@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloudsteel Kirin — `{2}{W}` 3/2 Artifact Creature — Equipment Kirin.
 //! Flying.
 //! GAP: "Equipped creature has flying and 'You can't lose the game and your

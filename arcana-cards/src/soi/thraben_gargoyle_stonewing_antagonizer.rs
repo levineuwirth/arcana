@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thraben Gargoyle // Stonewing Antagonizer (transforming DFC, layout "transform").
 //! Front (Thraben Gargoyle — {1} Artifact Creature — Gargoyle, 2/2):
 //!   Defender.

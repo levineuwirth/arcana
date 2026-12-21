@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Fireleaper — `{1}{R}` 1/1 Goblin Warrior.
 //! "{1}{R}: This creature gets +1/+0 until end of turn."
 //! "When this creature dies, it deals damage equal to its power to target

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trap Runner — `{2}{W}{W}` 2/3 white Human Soldier. "{T}: Target unblocked
 //! attacking creature becomes blocked. Activate only during combat after
 //! blockers are declared."

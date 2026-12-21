@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Godsire — `{4}{R}{G}{G}{W}` 8/8 Beast with Vigilance.
 //!
 //! Vigilance.

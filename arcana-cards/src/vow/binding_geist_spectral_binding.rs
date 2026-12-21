@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Binding Geist // Spectral Binding — `{2}{U}` transforming DFC.
 //! Front (Binding Geist — Creature — Spirit, 3/1):
 //!   Whenever this creature attacks, target creature an opponent controls

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cyclone Summoner — `{5}{U}{U}` 7/7 blue creature. "When this creature
 //! enters, if you cast it from your hand, return all permanents to their
 //! owners' hands except for Giants, Wizards, and lands."

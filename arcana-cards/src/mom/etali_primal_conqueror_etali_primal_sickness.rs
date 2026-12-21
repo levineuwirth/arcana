@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Etali, Primal Conqueror // Etali, Primal Sickness — `{5}{R}{R}` Legendary Elder Dinosaur 7/7.
 //!
 //! Front face (Etali, Primal Conqueror):

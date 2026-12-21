@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rite of the Dragoncaller — `{4}{R}{R}` enchantment.
 //! "Whenever you cast an instant or sorcery spell, create a 5/5 red
 //! Dragon creature token with flying."

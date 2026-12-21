@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Primal Odin — `{4}{B}{B}` Enchantment Creature — Saga Knight (5/3)
 //!
 //! As this Saga enters and after your draw step, add a lore counter.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Llanowar Mentor — `{G}` 1/1 green Elf Spellshaper.
 //! "{G}, {T}, Discard a card: Create a 1/1 green Elf Druid creature token named Llanowar Elves.
 //! It has '{T}: Add {G}.'"

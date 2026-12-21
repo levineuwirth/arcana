@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teeka's Dragon — `{9}` 5/5 colorless Artifact Creature — Dragon
 //! with Flying, Trample, and Rampage 4.
 //! Mirage rare; a colorless artifact dragon that grows larger for

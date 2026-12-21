@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teach by Example — `{U/R}{U/R}` instant, "When you next cast an instant or
 //! sorcery spell this turn, copy that spell. You may choose new targets for the
 //! copy."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vine Gecko — `{1}{G}` 2/2 Elemental Lizard.
 //!
 //! Oracle:

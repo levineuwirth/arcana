@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guul Draz Overseer — `{4}{B}{B}` 3/4 Vampire with Flying.
 //! Landfall — Whenever a land you control enters, other creatures you control
 //! get +1/+0 until end of turn. If that land is a Swamp, those creatures get

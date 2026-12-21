@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mysterio, Master of Illusion — `{3}{U}` 3/3 blue Legendary Human Villain.
 //! "When Mysterio enters, create a 3/3 blue Illusion Villain creature token for each
 //! nontoken Villain you control. Exile those tokens when Mysterio leaves the battlefield."

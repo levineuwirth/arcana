@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sedge Scorpion — `{G}` 1/1 Scorpion with Deathtouch.
 //! Any amount of damage this creature deals to another creature is
 //! sufficient to destroy it.

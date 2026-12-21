@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Despotic Scepter — `{1}` artifact (Ice Age).
 //! "{T}: Destroy target permanent you own. It can't be regenerated."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orgg — `{3}{R}{R}` 6/6 red Orgg with Trample.
 //! "This creature can't attack if defending player controls an untapped
 //! creature with power 3 or greater." (GAP — static attack restriction.)

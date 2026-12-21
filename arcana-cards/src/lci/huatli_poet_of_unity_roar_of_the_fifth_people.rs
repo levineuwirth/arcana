@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Huatli, Poet of Unity // Roar of the Fifth People
 //! — `{2}{G}` Legendary Human Warrior Bard creature 2/3.
 //! Front: When Huatli enters, search your library for a basic land card, reveal

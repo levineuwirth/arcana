@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aeronaut Admiral — `{3}{W}` 3/1 Human Pilot with Flying.
 //! "Vehicles you control have flying." (static keyword-grant — GAP.)
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stern Judge — `{2}{W}` 2/2 white Human Cleric.
 //! "{T}: Each player loses 1 life for each Swamp they control."
 //!

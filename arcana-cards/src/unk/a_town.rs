@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Town — nonbasic land — Town (Alchemy). "{T}: Add {C}. If you're in
 //! a city that starts with an A, instead add one mana of any color."
 //!

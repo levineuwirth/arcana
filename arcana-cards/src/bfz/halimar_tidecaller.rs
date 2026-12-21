@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Halimar Tidecaller — `{2}{U}` 2/3 blue Human Wizard Ally.
 //! "When this creature enters, you may return target card with awaken from
 //! your graveyard to your hand. Land creatures you control have flying."

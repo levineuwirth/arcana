@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bess, Soul Nourisher — `{1}{G}{W}` 1/1 Legendary Human Citizen.
 //! Whenever one or more other creatures you control with base power
 //! and toughness 1/1 enter, put a +1/+1 counter on Bess.

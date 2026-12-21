@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elven Warhounds — `{3}{G}` 2/2 green Dog creature.
 //! "Whenever this creature becomes blocked by a creature, put that creature on top of
 //! its owner's library."

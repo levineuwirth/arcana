@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leeching Sliver — `{1}{B}` 1/1 black Creature — Sliver.
 //! "Whenever a Sliver you control attacks, defending player loses 1 life."
 //! GAP: Sliver subtype filter not available at TriggerCondition build time;

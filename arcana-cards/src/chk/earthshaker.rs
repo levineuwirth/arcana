@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earthshaker — `{4}{R}{R}` 4/5 red Spirit creature.
 //! "Whenever you cast a Spirit or Arcane spell, this creature deals 2 damage to each
 //! creature without flying."

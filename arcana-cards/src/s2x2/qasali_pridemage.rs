@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Qasali Pridemage — `{G}{W}` 2/2 Cat Wizard.
 //! Exalted. "{1}, Sacrifice this creature: Destroy target artifact or
 //! enchantment."

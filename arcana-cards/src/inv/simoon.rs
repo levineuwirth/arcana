@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Simoon — `{R}{G}` instant. "Simoon deals 1 damage to each creature
 //! target opponent controls."
 

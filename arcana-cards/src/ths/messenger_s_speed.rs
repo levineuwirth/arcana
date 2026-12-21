@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Messenger's Speed — `{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has trample and haste."
 //!

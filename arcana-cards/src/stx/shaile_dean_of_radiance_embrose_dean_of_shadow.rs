@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shaile, Dean of Radiance // Embrose, Dean of Shadow
 //!
 //! Front: Legendary Creature — Bird Cleric {1}{W} 1/1 (white)

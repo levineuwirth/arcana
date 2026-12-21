@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thundering Rebuke — `{1}{R}` sorcery. "Thundering Rebuke deals 4
 //! damage to target creature or planeswalker."
 

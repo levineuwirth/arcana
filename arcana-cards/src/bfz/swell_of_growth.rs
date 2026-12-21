@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swell of Growth — `{1}{G}` instant. "Target creature gets +2/+2
 //! until end of turn. You may put a land card from your hand onto the
 //! battlefield."

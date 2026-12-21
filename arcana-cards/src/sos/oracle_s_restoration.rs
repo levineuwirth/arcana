@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oracle's Restoration — `{G}` sorcery. "Target creature you control
 //! gets +1/+1 until end of turn. You draw a card and gain 1 life."
 

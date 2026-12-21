@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Billowing Shriekmass — `{3}{B}` 2/3 Spirit with Flying.
 //! When this creature enters, mill three cards.
 //! Threshold — gets +2/+1 as long as there are seven or more cards in your

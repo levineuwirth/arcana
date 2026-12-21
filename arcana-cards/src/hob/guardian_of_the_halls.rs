@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian of the Halls — `{1}{G}` 2/2 Elf Soldier.
 //! Trample.
 //! `{5}{G}{G}: Put three +1/+1 counters on this creature.`

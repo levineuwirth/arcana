@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spire Barrage — `{4}{R}` sorcery. "Spire Barrage deals damage to
 //! any target equal to the number of Mountains you control."
 

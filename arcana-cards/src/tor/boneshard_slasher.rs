@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boneshard Slasher — `{1}{B}` 1/1 Horror with Flying.
 //! "Threshold — As long as there are seven or more cards in your graveyard, this
 //! creature gets +2/+2 and has 'When this creature becomes the target of a spell

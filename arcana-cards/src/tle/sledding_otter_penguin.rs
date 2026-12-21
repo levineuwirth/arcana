@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sledding Otter-Penguin — `{2}{W}` 2/3 white Otter Bird.
 //! "{3}: Put a +1/+1 counter on this creature."
 

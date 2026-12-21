@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirrorhall Mimic // Ghastly Mimicry — {3}{U} Creature — Spirit // Enchantment — Aura
 //!
 //! Front (Mirrorhall Mimic) 0/0:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spawn of Mayhem — `{2}{B}{B}` 4/4 Creature — Demon. Black.
 //! Flying, trample. (Spectacle {1}{B}{B} is GAP — alternate-cost casting is
 //! not expressible here.)

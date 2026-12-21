@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anikthea, Hand of Erebos — `{2}{W}{B}{G}` 4/4 Legendary Enchantment Creature — Demigod.
 //! Menace; "Other enchantment creatures you control have menace."; "Whenever
 //! Anikthea enters or attacks, exile up to one target non-Aura enchantment card

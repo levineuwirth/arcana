@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Study the Classics — `{2}{G}` sorcery. "Put a +1/+1 counter on
 //! target creature, then double the number of +1/+1 counters on it.
 //! You gain life equal to the number of +1/+1 counters on that

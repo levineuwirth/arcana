@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Justice Strike — `{R}{W}` instant. "Target creature deals damage
 //! to itself equal to its power."
 

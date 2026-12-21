@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Greaves — `{2}` artifact — Equipment.
 //! "Equipped creature has haste and shroud." and "Equip {0}". The Equip half
 //! is wired via `with_equip`; the keyword-only static is not expressible

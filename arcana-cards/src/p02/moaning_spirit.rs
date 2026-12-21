@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moaning Spirit — `{2}{B}` 2/1 Spirit with Flying.
 //!
 //! # Rules references

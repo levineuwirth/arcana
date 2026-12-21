@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Refute Destiny — `{1}{W}` sorcery, "Exile target creature or planeswalker
 //! that's green or blue. Surveil 1."
 

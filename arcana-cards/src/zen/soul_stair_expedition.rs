@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Stair Expedition — `{B}` enchantment.
 //! "Landfall — Whenever a land you control enters, you may put a quest counter
 //! on this enchantment."

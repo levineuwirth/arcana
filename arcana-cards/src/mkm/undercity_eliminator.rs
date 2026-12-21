@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undercity Eliminator — `{3}{B}{B}` 3/3 black Gorgon Assassin.
 //! "When this creature enters, you may sacrifice an artifact or
 //! creature. When you do, exile target creature an opponent controls."

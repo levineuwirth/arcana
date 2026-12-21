@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Electrostatic Infantry — `{1}{R}` 1/2 Dwarf Wizard with Trample.
 //! "Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this
 //! creature."

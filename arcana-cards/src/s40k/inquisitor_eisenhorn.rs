@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inquisitor Eisenhorn — `{2}{U}{B}` 2/3 Legendary Human Inquisitor.
 //! Reveal-the-first-card-drawn payoff (creates Cherubael on instant/sorcery).
 //! When it deals combat damage to a player, investigate that many times.

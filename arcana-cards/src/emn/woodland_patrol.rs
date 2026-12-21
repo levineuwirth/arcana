@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodland Patrol — `{2}{G}` 3/2 Human Scout with Vigilance.
 //!
 //! # Rules references

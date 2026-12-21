@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grub, Storied Matriarch // Grub, Notorious Auntie — `{2}{B}` Legendary
 //! Creature — Goblin Warlock 2/1 (front), transforms to Legendary Creature —
 //! Goblin Warrior (back).

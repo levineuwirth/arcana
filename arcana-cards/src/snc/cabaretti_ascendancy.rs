@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabaretti Ascendancy — `{R}{G}{W}` enchantment (Streets of New
 //! Capenna, 2022). "At the beginning of your upkeep, look at the top
 //! card of your library. If it's a creature or planeswalker card, you

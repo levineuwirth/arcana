@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bala Ged Thief — `{3}{B}` 2/2 black Human Rogue Ally.
 //!
 //! * Whenever this creature or another Ally you control enters, target player

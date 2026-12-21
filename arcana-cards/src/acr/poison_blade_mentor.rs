@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Poison-Blade Mentor — `{1}{B}` 2/1 Human Assassin with Deathtouch.
 //!
 //! "Whenever this creature attacks, another target Assassin you control

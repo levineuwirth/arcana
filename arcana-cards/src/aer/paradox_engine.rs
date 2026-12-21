@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paradox Engine — `{5}` Legendary Artifact.
 //! "Whenever you cast a spell, untap all nonland permanents you
 //! control."

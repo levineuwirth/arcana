@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Erstwhile Trooper — `{1}{B}{G}` 2/2 Zombie Soldier.
 //! `Discard a creature card: This creature gets +2/+2 and gains trample until end of turn. Activate only once each turn.`
 //! "Discard a creature card" cost modeled via `discard_other` (creature-card

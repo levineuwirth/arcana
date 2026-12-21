@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thundercloud Elemental — `{5}{U}{U}` 3/4 Elemental with Flying.
 //! "{3}{U}: Tap all creatures with toughness 2 or less."
 //! "{3}{U}: All other creatures lose flying until end of turn."

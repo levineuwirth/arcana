@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skittering Skirge — `{B}{B}` 3/2 Phyrexian Imp with Flying.
 //! "When you cast a creature spell, sacrifice this creature." Modeled as a
 //! cast-a-creature-spell trigger that sacrifices a creature named Skittering

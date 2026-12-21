@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keyword glossary — the single source of truth for human-readable reminder
 //! text, shared by the in-game card zoom and (later) the deckbuilder + any
 //! RL feature naming. Keyed by a keyword's stable base name (parameter-free), so

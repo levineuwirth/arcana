@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Champion of Lambholt — `{1}{G}{G}` 1/1 Human Warrior.
 //! Creatures with power less than this creature's power can't block
 //! creatures you control.

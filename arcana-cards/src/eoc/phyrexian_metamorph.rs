@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Metamorph — `{3}{U/P}` 0/0 Artifact Creature — Phyrexian
 //! Shapeshifter (blue). "You may have this creature enter as a copy of any
 //! artifact or creature on the battlefield, except it's an artifact in

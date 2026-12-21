@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woebearer — `{4}{B}` 2/3 Zombie with Fear.
 //! "Whenever this creature deals combat damage to a player, you may return
 //! target creature card from your graveyard to your hand."

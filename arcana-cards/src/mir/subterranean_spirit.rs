@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Subterranean Spirit — `{3}{R}{R}` 3/3 Elemental Spirit.
 //! "Protection from red."
 //! "{T}: This creature deals 1 damage to each creature without flying."

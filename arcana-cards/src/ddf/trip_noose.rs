@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trip Noose — `{2}` artifact (Shadowmoor, 2008).
 //! "{2}, {T}: Tap target creature."
 //! A simple tapper: mana + tap activation, one creature target,

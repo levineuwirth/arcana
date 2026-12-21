@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armor of Shadows — `{B}` instant. "Until end of turn, target
 //! creature gets +1/+0 and gains indestructible."
 

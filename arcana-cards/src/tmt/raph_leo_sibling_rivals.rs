@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raph & Leo, Sibling Rivals — `{1}{R/W}{R/W}` 2/4 red-white legendary
 //! creature (Mutant Ninja Turtle). "Whenever Raph & Leo attack, if it's
 //! the first combat phase of the turn, untap one or two target attacking

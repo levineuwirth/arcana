@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Brothers' War — `{3}{R}` red Enchantment — Saga.
 //! I — Create two tapped Powerstone tokens.
 //! II — Choose two target players. Until your next turn, each creature they control attacks the other chosen player each combat if able.

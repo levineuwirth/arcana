@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warehouse Tabby — `{B}` 1/1 Creature — Cat.
 //! "Whenever an enchantment you control is put into a graveyard from the battlefield,
 //!  create a 1/1 black Rat creature token with 'This token can't block.'

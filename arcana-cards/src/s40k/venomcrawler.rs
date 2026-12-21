@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venomcrawler — `{3}{B}` 2/2 Artifact Creature — Demon.
 //! Lifelink.
 //! Devourer of Souls — Whenever another creature dies, put a +1/+1

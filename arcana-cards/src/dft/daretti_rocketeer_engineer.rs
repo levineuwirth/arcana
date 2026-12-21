@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daretti, Rocketeer Engineer — `{4}{R}` */5 Legendary Goblin Artificer.
 //!
 //! "Daretti's power is equal to the greatest mana value among artifacts you

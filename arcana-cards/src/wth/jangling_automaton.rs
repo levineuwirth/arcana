@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jangling Automaton — `{3}` 3/2 Artifact Creature — Construct.
 //! "Whenever this creature attacks, untap all creatures defending player controls."
 

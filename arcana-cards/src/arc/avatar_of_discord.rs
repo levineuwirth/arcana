@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avatar of Discord — `{B/R}{B/R}{B/R}` 5/3 Avatar with Flying.
 //! "When this creature enters, sacrifice it unless you discard two cards."
 

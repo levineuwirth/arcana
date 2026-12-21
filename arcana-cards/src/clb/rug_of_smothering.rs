@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rug of Smothering — `{3}` 1/3 Artifact Creature — Construct with Flying.
 //!
 //! Flying

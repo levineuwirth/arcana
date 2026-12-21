@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fear of Immobility — `{4}{W}` 4/4 white Enchantment Creature Nightmare.
 //! "When this creature enters, tap up to one target creature. If an opponent
 //! controls that creature, put a stun counter on it."

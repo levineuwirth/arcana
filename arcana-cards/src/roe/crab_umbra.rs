@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crab Umbra — `{U}` enchantment — Aura.
 //! "Enchant creature. {2}{U}: Untap enchanted creature. Umbra armor (If
 //!  enchanted creature would be destroyed, instead remove all damage from it

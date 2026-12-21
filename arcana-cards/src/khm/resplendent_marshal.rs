@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Resplendent Marshal — `{1}{W}{W}` 3/3 Angel Warrior with Flying.
 //! When this creature enters or dies, you may exile another creature card from
 //! your graveyard. When you do, put a +1/+1 counter on each creature you control

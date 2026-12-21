@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 # 5-minute shakedown for the Oscar pipeline.
 #
 # Pre-flight check before committing array jobs. Runs one tiny shard

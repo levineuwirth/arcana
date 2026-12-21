@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gristle Glutton — `{1}{R}` 1/3 red Goblin Scout.
 //! "{T}, Blight 1: Discard a card. If you do, draw a card."
 //! GAP: "Blight 1" cost (put a -1/-1 counter on a creature you control) not

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Curie, Emergent Intelligence — `{1}{U}` 1/3 Legendary Artifact Creature — Robot.
 //! Whenever Curie deals combat damage to a player, draw cards equal to its base power.
 //! {1}{U}, Exile another nontoken artifact creature you control: Curie becomes

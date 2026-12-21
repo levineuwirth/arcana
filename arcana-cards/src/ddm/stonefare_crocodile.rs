@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonefare Crocodile — `{2}{G}` 3/2 Crocodile.
 //! `{2}{B}: This creature gains lifelink until end of turn.`
 

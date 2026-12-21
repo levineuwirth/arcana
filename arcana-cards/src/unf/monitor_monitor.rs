@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monitor Monitor — `{2}{U}{U}` 2/5 blue Human Employee.
 //!
 //! "When this creature enters, open an Attraction.

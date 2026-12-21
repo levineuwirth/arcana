@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Divebomber Griffin — `{3}{W}{W}` 3/2 Griffin with Flying.
 //! "{T}, Sacrifice this creature: It deals 3 damage to target attacking
 //! or blocking creature."

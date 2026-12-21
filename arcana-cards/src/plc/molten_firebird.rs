@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Molten Firebird — `{4}{R}` Creature — Phoenix, 2/2.
 //!
 //! Oracle:

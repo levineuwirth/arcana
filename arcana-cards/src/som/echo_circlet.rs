@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Echo Circlet — `{2}` artifact — Equipment.
 //! "Equipped creature can block an additional creature each combat.
 //! Equip {1}"

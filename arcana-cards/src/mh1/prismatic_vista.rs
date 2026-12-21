@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prismatic Vista — nonbasic land (Modern Horizons).
 //! "{T}, Pay 1 life, Sacrifice this land: Search your library for a
 //! basic land card, put it onto the battlefield, then shuffle."

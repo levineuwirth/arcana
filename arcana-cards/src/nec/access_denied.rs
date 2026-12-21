@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Access Denied — `{3}{U}{U}` instant. "Counter target spell. Create
 //! X 1/1 colorless Thopter artifact creature tokens with flying, where
 //! X is that spell's mana value."

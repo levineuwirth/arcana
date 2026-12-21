@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ritual of Steel — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw a card at the beginning
 //!  of the next turn's upkeep. Enchanted creature gets +0/+2."

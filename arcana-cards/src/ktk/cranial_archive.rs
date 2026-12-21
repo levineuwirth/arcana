@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cranial Archive — `{2}` artifact (Khans of Tarkir).
 //! "{2}, Exile this artifact: Target player shuffles their graveyard
 //! into their library. Draw a card." The exile-self cost and the draw

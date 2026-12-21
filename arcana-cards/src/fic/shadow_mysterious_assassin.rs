@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadow, Mysterious Assassin — `{2}{B}` 3/3 Legendary Human Assassin.
 //! "Deathtouch. Throw — Whenever Shadow deals combat damage to a player, you
 //! may sacrifice another nonland permanent. If you do, draw two cards and each

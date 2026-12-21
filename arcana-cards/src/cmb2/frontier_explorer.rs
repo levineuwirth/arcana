@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frontier Explorer — `{W}` 2/1 white Cat Scout.
 //! "{3}, {T}: Until end of turn, you may play one basic Plains card from outside the game."
 //!

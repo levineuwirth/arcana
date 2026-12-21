@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inversion Behemoth — `{2}{C}{C}` 2/9 colorless Creature — Eldrazi.
 //! "At the beginning of combat on your turn, switch the power and toughness
 //! of each of any number of target creatures until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightfoot Rogue — `{1}{B}` 2/1 Halfling Rogue.
 //! Sneak Attack — Whenever this creature attacks, roll a d20 and gain a
 //! mix of deathtouch / +X/+0 / first strike based on the result.

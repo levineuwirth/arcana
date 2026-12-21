@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barbarian Lunatic — `{2}{R}` 2/1 Human Barbarian.
 //! `{2}{R}, Sacrifice this creature: It deals 2 damage to target creature.`
 

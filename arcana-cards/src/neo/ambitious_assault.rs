@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambitious Assault — `{2}{R}` instant. Creatures you control get
 //! +2/+0 until end of turn; draw if you control a modified creature.
 

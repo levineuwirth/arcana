@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gray Harbor Merfolk — `{1}{U}` 0/3 Merfolk Rogue.
 //!
 //! This creature can't be blocked.

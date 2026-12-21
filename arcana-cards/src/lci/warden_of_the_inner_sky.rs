@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warden of the Inner Sky — `{W}` 1/2 Human Soldier.
 //! "As long as this creature has three or more counters on it, it has
 //! flying and vigilance." (GAP — counter-gated static keyword grant.)

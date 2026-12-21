@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marble Gargoyle — `{2}{W}` 2/2 Artifact Creature — Gargoyle with Flying.
 //! `{W}: This creature gets +0/+1 until end of turn.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormscale Wurm — `{4}{G}{G}` 6/6 Wurm with Trample.
 //! "Other Wurms you control get +1/+1. Storm."
 

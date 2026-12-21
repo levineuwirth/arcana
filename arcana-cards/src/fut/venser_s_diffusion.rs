@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venser's Diffusion — `{2}{U}` instant. "Return target nonland
 //! permanent or suspended card to its owner's hand."
 

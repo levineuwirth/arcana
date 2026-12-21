@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herald of Anguish — `{5}{B}{B}` 5/5 Demon with Flying.
 //!
 //! * Improvise — not an expressible KeywordAbility variant; GAP.

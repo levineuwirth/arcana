@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urborg Phantom — `{2}{B}` 3/1 Creature — Spirit Minion.
 //! "This creature can't block."
 //! "{U}: Prevent all combat damage that would be dealt to and dealt by

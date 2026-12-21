@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Settle the Score — `{2}{B}{B}` sorcery. "Exile target creature. Put
 //! two loyalty counters on a planeswalker you control." The loyalty-
 //! counter rider is not in the engine catalog (only +1/+1 counters are

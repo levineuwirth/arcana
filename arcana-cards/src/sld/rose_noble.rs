@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rose Noble — `{3}{U}` 2/3 Legendary Human (blue) with Ward {2}.
 //! "Ward {2}
 //!  Whenever you cast a Doctor spell or creature spell with doctor's

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Release to Memory — `{3}{W}` instant, "Exile target opponent's graveyard.
 //! For each creature card exiled this way, create a 1/1 colorless Spirit
 //! creature token."

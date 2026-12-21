@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flowstone Mauler — `{4}{R}{R}` 4/5 Creature — Beast with Trample.
 //!
 //! Oracle:

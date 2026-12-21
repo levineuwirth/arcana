@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invert Polarity — `{U}{U}{R}` instant. "Choose target spell, then
 //! flip a coin. If you win the flip, gain control of that spell and
 //! you may choose new targets for it. If you lose the flip, counter

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Death's-Head Buzzard — `{1}{B}{B}` 2/1 Creature — Bird.
 //! Flying.
 //! "When this creature dies, all creatures get -1/-1 until end of turn."

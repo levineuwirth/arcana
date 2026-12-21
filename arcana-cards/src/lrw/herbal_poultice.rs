@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herbal Poultice — `{0}` artifact (Mercadian Masques, 1999).
 //! "{3}, Sacrifice this artifact: Regenerate target creature."
 //! Mana + sacrifice-self activation, one creature target,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karador, Ghost Chieftain — `{5}{W}{B}{G}` 3/4 Legendary Centaur Spirit.
 //! "This spell costs {1} less to cast for each creature card in your
 //!  graveyard. Once during each of your turns, you may cast a creature

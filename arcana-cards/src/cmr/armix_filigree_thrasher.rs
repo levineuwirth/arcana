@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armix, Filigree Thrasher — `{2}{B}` 3/2 Legendary Artifact Creature —
 //! Golem (black).
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunderscape Familiar — `{1}{R}` 1/1 Kavu with First strike.
 //! First strike.
 //! Black spells and green spells you cast cost {1} less to cast.

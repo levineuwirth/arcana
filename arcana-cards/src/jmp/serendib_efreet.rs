@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serendib Efreet — `{2}{U}` 3/4 Efreet with Flying.
 //! "At the beginning of your upkeep, this creature deals 1 damage to you."
 

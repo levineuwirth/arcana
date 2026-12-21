@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Blue Spirit — `{3}{U}` 2/4 Legendary Creature — Human Rogue Ally.
 //!
 //! Oracle:

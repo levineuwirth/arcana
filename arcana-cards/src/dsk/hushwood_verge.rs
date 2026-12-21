@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hushwood Verge — nonbasic land. "{T}: Add {G}." and "{T}: Add
 //! {W}. Activate only if you control a Forest or a Plains."
 //!

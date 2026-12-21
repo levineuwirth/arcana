@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daemogoth Woe-Eater — `{1}{B}{B/G}{G}` 7/6 Demon.
 //! At the beginning of your upkeep, sacrifice a creature.
 //! When you sacrifice this creature, each opponent discards a card,

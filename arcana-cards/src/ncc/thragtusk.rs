@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thragtusk — `{4}{G}` 5/3 green Beast.
 //! "When this creature enters, you gain 5 life."
 //! "When this creature leaves the battlefield, create a 3/3 green Beast

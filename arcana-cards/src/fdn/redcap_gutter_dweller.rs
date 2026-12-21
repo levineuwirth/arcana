@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Redcap Gutter-Dweller — `{2}{R}{R}` 3/3 Goblin Warrior with Menace.
 //! ETB: create two 1/1 black Rat tokens. Upkeep sacrifice-payoff (GAP).
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earnest Fellowship — `{1}{W}` enchantment.
 //! "Each creature has protection from its colors."
 //!

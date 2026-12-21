@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Admiral Beckett Brass — `{1}{U}{B}{R}` 3/3 Legendary Human Pirate.
 //! Other Pirates you control get +1/+1.
 //! At the beginning of your end step, gain control of target nonland

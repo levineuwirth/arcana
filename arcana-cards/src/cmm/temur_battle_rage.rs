@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temur Battle Rage — `{1}{R}` instant.
 //! "Target creature gains double strike until end of turn.
 //! Ferocious — That creature also gains trample until end of turn if you

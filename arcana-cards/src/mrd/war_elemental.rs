@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! War Elemental — `{R}{R}{R}` 1/1 Creature — Elemental (red).
 //!
 //! * "When this creature enters, sacrifice it unless an opponent was dealt

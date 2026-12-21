@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stoic Farmer — `{3}{W}` 3/3 Dwarf Peasant. Foretell.
 //! "When this creature enters, search your library for a basic Plains card
 //! and reveal it. If an opponent controls more lands than you, put it onto

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Starfield Mystic — `{1}{W}` 2/2 Human Cleric.
 //! Enchantment spells you cast cost {1} less.
 //! Whenever an enchantment you control is put into a graveyard from the battlefield,

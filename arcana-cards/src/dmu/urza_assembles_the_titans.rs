@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza Assembles the Titans — `{3}{W}{W}` white Enchantment — Saga.
 //! Read ahead (not modeled).
 //! I — Scry 4, then reveal top card. If planeswalker, put it to hand.

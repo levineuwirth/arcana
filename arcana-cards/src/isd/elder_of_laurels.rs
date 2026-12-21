@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elder of Laurels — `{2}{G}` 2/3 green Human Advisor.
 //! "{3}{G}: Target creature gets +X/+X until end of turn, where X is the
 //! number of creatures you control."

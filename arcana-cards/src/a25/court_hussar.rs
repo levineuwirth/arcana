@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Court Hussar — `{2}{U}` 1/3 Vedalken Knight (U) with Vigilance.
 //!
 //! * Vigilance

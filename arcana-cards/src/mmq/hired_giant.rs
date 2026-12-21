@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hired Giant — `{3}{R}` 4/4 red Giant.
 //! "When this creature enters, each other player may search their
 //! library for a land card and put that card onto the battlefield.

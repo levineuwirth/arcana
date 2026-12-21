@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! It That Gets Left Hanging — `{5}{R}` 5/4 red Creature — Elemental Horror.
 //! "When this creature enters, ask a person outside the game to
 //! high-five you. If they won't, this creature gains haste until

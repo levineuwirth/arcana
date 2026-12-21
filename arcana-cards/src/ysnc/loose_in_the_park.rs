@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loose in the Park — `{1}{G}` enchantment — Aura.
 //! "Enchant land. When this enchantment enters, draw a card, then draft a card
 //!  from this enchantment's spellbook and exile it. {3}: Enchanted land becomes

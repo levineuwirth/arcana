@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peregrination — `{3}{G}` sorcery. Search your library for up to two
 //! basic land cards, reveal them, and put one onto the battlefield
 //! tapped and the other into your hand. Shuffle, then scry 1. (Up-to-2

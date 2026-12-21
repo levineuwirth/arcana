@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jill, Shiva's Dominant // Shiva, Warden of Ice
 //!
 //! Front: `{2}{U}` Legendary Creature — Human Noble Warrior 2/2.

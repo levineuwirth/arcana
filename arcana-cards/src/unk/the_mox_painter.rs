@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Mox Painter — `{1}{G}{U}` 1/4 Legendary Creature — Human Artist.
 //!
 //! `{1}, {T}:` Choose a tournament-legal Mox you don't control at random.

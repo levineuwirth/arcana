@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodtithe Collector — `{4}{B}` 3/4 Creature — Vampire Noble.
 //!
 //! Oracle:

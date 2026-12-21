@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thundering Giant — `{3}{R}{R}` 4/3 Giant with Haste.
 //!
 //! # Rules references

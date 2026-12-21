@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charmed Clothier — `{4}{W}` 3/3 Faerie Advisor with Flying.
 //! "When this creature enters, create a Royal Role token attached to another
 //! target creature you control." (Role/Aura token creation not expressible — GAP'd)

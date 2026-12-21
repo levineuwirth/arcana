@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphinx's Herald — `{U}` 1/1 Artifact Creature — Vedalken Wizard.
 //! `{2}{U}, {T}, Sacrifice a white creature, a blue creature, and a black creature: Search
 //! your library for a card named Sphinx Sovereign, put it onto the battlefield, then shuffle.`

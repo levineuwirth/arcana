@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scion of Glaciers — `{2}{U}{U}` 2/5 Elemental.
 //! `{U}: This creature gets +1/-1 until end of turn.`
 

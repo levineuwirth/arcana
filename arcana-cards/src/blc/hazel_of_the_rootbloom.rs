@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hazel of the Rootbloom — `{2}{B}{G}` 3/5 legendary Squirrel Druid.
 //! "{T}, Pay 2 life, Tap X untapped tokens you control: Add X mana in
 //!  any combination of colors." (variable-X any-color mana is not

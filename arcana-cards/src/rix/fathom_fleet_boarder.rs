@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fathom Fleet Boarder — `{2}{B}` 3/3 Orc Pirate. "When this creature
 //! enters, you lose 2 life unless you control another Pirate."
 //!

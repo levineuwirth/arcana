@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feed the Flames — `{3}{R}` instant. "Feed the Flames deals 5
 //! damage to target creature. If that creature would die this turn,
 //! exile it instead."

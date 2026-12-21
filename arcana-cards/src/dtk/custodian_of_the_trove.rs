@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Custodian of the Trove — `{3}` 2/5 Artifact Creature — Golem with Defender.
 //! This creature enters tapped (modeled as an ETB self-tap, since
 //! Characteristics carries no enters-tapped flag).

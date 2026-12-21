@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Refurbished Familiar — `{3}{B}` 2/1 Artifact Creature — Zombie Rat.
 //! Affinity for artifacts — GAP (cost-reduction static, not an available keyword).
 //! Flying.

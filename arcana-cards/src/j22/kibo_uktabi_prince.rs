@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kibo, Uktabi Prince — `{2}{G}` 2/2 Legendary Monkey Noble.
 //!
 //! {T}: Each player creates a colorless artifact token named Banana with a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skaab Goliath — `{5}{U}` 6/9 Creature — Zombie Giant with Trample.
 //! "As an additional cost to cast this spell, exile two creature cards
 //!  from your graveyard.

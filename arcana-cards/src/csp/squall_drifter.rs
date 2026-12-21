@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squall Drifter — `{1}{W}` 1/1 Snow Creature — Elemental with Flying.
 //! "Flying"
 //! "{W}, {T}: Tap target creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tamiyo, Compleated Sage — `{2}{G}{G/U/P}{U}` legendary planeswalker,
 //! starting loyalty 3 (printed). Colors G, U. Subtype Tamiyo.
 //!

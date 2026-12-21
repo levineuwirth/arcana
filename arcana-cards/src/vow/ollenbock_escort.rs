@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ollenbock Escort — `{W}` 1/1 Human Cleric with Vigilance.
 //! "Sacrifice this creature: Target creature you control with a +1/+1
 //! counter on it gains lifelink and indestructible until end of turn."

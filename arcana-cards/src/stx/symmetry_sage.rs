@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Symmetry Sage — `{U}` 0/2 Creature — Human Wizard.
 //! Flying.
 //! Magecraft — Whenever you cast or copy an instant or sorcery spell,

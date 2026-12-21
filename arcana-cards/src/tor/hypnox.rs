@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hypnox — `{8}{B}{B}{B}` 8/8 Nightmare Horror with Flying.
 //! "When this creature enters, if you cast it from your hand, exile all
 //! cards from target opponent's hand. When this creature leaves the

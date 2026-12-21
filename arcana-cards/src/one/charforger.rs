@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charforger — `{1}{B}{R}` 2/3 Phyrexian Beast.
 //! ETB: create a 1/1 red Phyrexian Goblin token.
 //! Whenever another creature or artifact you control is put into a

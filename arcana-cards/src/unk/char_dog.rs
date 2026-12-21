@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Char-Dog — `{2}{R}` 1/1 Artifact Creature — Dog Food (red).
 //! "Protection from red
 //!  When this creature enters, it deals 4 damage to any target and 2 damage

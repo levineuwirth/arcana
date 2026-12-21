@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sakura-Tribe Scout — `{G}` 1/1 green Snake Shaman Scout.
 //! "{T}: You may put a land card from your hand onto the battlefield."
 

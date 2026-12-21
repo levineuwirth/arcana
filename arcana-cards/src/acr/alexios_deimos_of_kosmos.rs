@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alexios, Deimos of Kosmos — `{3}{R}` 4/4 legendary Human Berserker
 //! (R) with Trample.
 //!

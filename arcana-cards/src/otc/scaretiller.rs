@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scaretiller — `{4}` Artifact Creature — Scarecrow, 1/4.
 //! "Whenever this creature becomes tapped, choose one —
 //!   • You may put a land card from your hand onto the battlefield tapped.

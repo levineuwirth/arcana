@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kamahl's Desire — `{1}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has first strike. Threshold —
 //!  Enchanted creature gets +3/+0 as long as there are seven or more

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brotherhood Patriarch — `{3}{B}` 4/1 black creature. "When this
 //! creature dies, each opponent loses 2 life and you gain 2 life."
 

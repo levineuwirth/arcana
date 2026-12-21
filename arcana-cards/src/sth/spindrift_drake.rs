@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spindrift Drake — `{U}` 2/1 Creature — Drake (blue).
 //!
 //! * Flying.

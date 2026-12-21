@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rehearsed Debater — `{2}{W}` 3/3 Djinn Bard with Vigilance.
 //!
 //! Repartee — "Whenever you cast an instant or sorcery spell that targets

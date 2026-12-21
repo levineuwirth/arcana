@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Protection of the Hekma — `{4}{W}` enchantment. "If a source an
 //! opponent controls would deal damage to you, prevent 1 of that
 //! damage."

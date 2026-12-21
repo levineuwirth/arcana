@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shackle Slinger — `{2}{U}` 3/2 blue creature (Human Soldier).
 //! "Whenever you cast your second spell each turn, choose target creature an
 //! opponent controls. If it's tapped, put a stun counter on it. Otherwise,

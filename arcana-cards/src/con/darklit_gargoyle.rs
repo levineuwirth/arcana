@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darklit Gargoyle — `{1}{W}` 1/2 Artifact Creature — Gargoyle.
 //!
 //! Flying.

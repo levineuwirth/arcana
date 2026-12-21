@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ronin Cliffrider — `{3}{R}{R}` 2/2 Human Samurai with Bushido 1.
 //! Whenever this creature attacks, you may have it deal 1 damage to each
 //! creature defending player controls.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marchesa's Emissary — `{3}{U}` 2/2 Human Rogue with Hexproof and Dethrone.
 
 use arcana_core::effects::KeywordAbility;

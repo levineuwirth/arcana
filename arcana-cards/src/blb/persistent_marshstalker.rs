@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Persistent Marshstalker — `{1}{B}` 3/1 black Rat Berserker.
 //!
 //! Oracle:

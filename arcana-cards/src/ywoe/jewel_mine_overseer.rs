@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jewel Mine Overseer — `{1}{R}{W}` 3/3 Human Noble.
 //! "When Jewel Mine Overseer enters, conjure seven cards named Seven Dwarves
 //! on top of your library. They perpetually gain '...'. Then shuffle. At the

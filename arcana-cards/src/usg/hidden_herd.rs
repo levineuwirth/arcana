@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hidden Herd — `{G}` enchantment (Urza's Saga, 1998).
 //! "When an opponent plays a nonbasic land, if this permanent is an
 //! enchantment, it becomes a 3/3 Beast creature."

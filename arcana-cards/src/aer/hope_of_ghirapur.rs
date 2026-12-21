@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hope of Ghirapur — `{1}` 1/1 Legendary Artifact Creature — Thopter, Flying.
 //! "Sacrifice Hope of Ghirapur: Until your next turn, target player who was
 //! dealt combat damage by Hope of Ghirapur this turn can't cast noncreature

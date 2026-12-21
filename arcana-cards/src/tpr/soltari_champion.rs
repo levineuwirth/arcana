@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soltari Champion — `{2}{W}` 2/2 Soltari Soldier with Shadow.
 //! Whenever this creature attacks, other creatures you control get +1/+1
 //! until end of turn.

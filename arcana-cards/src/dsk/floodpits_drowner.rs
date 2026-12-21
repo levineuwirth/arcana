@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Floodpits Drowner — `{1}{U}` 2/1 Creature — Merfolk.
 //! Flash, Vigilance.
 //! When this creature enters, tap target creature an opponent controls and

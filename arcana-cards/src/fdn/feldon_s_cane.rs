@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feldon's Cane — `{1}` artifact (Foundations).
 //! "{T}, Exile this artifact: Shuffle your graveyard into your library."
 

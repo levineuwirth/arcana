@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rune-Scarred Demon — `{5}{B}{B}` 6/6 Demon.
 //! Flying.
 //! "When this creature enters, search your library for a card, put it into

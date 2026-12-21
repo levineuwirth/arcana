@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nissa, Vastwood Seer // Nissa, Sage Animist — `{2}{G}` Legendary Creature — Elf Scout // Legendary Planeswalker — Nissa.
 //! Front: 2/2.
 //!   When Nissa enters, you may search your library for a basic Forest card,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deserted Beach — nonbasic land (Innistrad: Midnight Hunt, 2021).
 //! "This land enters tapped unless you control two or more other
 //! lands." and "{T}: Add {W} or {U}." The slow-land condition is wired

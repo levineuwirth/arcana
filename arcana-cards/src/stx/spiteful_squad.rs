@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiteful Squad — `{2}{W}{B}` 0/0 Human Warlock with Deathtouch.
 //! "This creature enters with two +1/+1 counters on it. When this creature dies,
 //! put its counters on target creature you control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uphill Battle — `{2}{R}` enchantment. "Creatures played by your
 //! opponents enter tapped."
 //!

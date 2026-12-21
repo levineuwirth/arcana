@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarkhan the Mad — `{3}{B}{R}` Legendary Planeswalker — Sarkhan,
 //! starting loyalty 7.
 //!

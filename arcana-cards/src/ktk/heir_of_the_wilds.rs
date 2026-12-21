@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heir of the Wilds — `{1}{G}` 2/2 Human Warrior with Deathtouch.
 //! "Ferocious — Whenever this creature attacks, if you control a
 //! creature with power 4 or greater, this creature gets +1/+1 until

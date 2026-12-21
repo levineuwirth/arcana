@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atarka Monument — `{3}` artifact (Dragons of Tarkir).
 //! "{T}: Add {R} or {G}." and "{4}{R}{G}: This artifact becomes a 4/4
 //! red and green Dragon artifact creature with flying until end of

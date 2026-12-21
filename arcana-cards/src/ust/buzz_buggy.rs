@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Buzz Buggy — artifact — Contraption (Unstable, 2017).
 //! "Whenever you crank this Contraption, target creature gets +2/+0
 //! and gains trample until end of turn."

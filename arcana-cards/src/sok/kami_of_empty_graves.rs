@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of Empty Graves — `{3}{B}` 4/1 Spirit with Soulshift 3.
 //! A hollow spirit that passes its essence to fallen comrades.
 //!

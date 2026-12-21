@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tattered Haunter — `{1}{U}` 2/1 Spirit. Flying.
 //! "This creature can block only creatures with flying" is a static
 //! blocking restriction with no primitive in the demonstrated API — GAP'd.

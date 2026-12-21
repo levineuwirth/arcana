@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alpine Grizzly — vanilla 4/2 green creature for `{2}{G}`.
 //! No abilities; a Bear with power-skewed stats for three mana.
 

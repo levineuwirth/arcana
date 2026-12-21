@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Runic Armasaur — `{1}{G}{G}` 2/5 green Dinosaur. "Whenever an opponent activates
 //! an ability of a creature or land that isn't a mana ability, you may draw a card."
 //!

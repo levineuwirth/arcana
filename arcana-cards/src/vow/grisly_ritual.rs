@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grisly Ritual — `{5}{B}` sorcery. "Destroy target creature or
 //! planeswalker. Create two Blood tokens."
 

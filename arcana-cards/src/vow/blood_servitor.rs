@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood Servitor — `{3}` 2/2 colorless Artifact Creature — Construct.
 //! "When this creature enters, create a Blood token."
 

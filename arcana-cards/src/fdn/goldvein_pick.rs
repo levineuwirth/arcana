@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goldvein Pick — `{2}` artifact — Equipment (Foundations).
 //! "Equipped creature gets +1/+1.
 //! Whenever equipped creature deals combat damage to a player, create a

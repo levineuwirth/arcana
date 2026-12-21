@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tragic Lesson — `{2}{U}` instant. "Draw two cards. Then discard a
 //! card unless you return a land you control to its owner's hand."
 //! "Discard unless you bounce a land" choice not in catalog.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azorius Justiciar — `{2}{W}{W}` 2/2 Human Wizard.
 //! When this creature enters, detain up to two target creatures your opponents control.
 //! GAP: Detain mechanic not in catalog; using ForbidAttacking as partial approximation

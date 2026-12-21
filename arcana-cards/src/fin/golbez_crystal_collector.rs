@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golbez, Crystal Collector — `{U}{B}` 1/4 Legendary Creature — Human Wizard.
 //!
 //! * Whenever an artifact you control enters, surveil 1.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dispatch Dispensary — artifact — Contraption (no mana cost).
 //! "Whenever you crank this Contraption, create a 2/2 black Rogue
 //! creature token with menace."

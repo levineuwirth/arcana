@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trench Behemoth — `{5}{U}{U}` 7/7 Kraken.
 //! "Return a land you control to its owner's hand: Untap this creature.
 //!  It gains hexproof until end of turn." — GAP (no return-a-land-to-hand

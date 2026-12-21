@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voracious Cobra — `{2}{R}{G}` 2/2 Snake with First strike.
 //! "Whenever this creature deals combat damage to a creature, destroy that
 //! creature."

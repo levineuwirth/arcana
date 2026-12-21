@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glamorous Outlaw — `{3}{U}{B}{R}` 4/5 Vampire Rogue.
 //! "When this creature enters, it deals 2 damage to each opponent and you scry 2."
 //! "{2}, Exile this card from your hand: Target land gains '{T}: Add {U},{B},or{R}'

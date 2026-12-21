@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Márton Stromgald — `{2}{R}{R}` 1/1 Legendary Human Knight.
 //! "Whenever Márton attacks, other attacking creatures get +1/+1
 //! until end of turn for each attacking creature other than Márton."

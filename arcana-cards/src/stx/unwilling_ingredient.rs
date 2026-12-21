@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unwilling Ingredient — `{B}` 1/1 Creature — Frog.
 //! Menace.
 //! "{2}{B}, Exile this card from your graveyard: You draw a card and you

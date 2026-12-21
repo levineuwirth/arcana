@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ebonblade Reaper — `{2}{B}` 1/1 Human Cleric.
 //! "Whenever this creature attacks, you lose half your life, rounded up."
 //! "Whenever this creature deals combat damage to a player, that player

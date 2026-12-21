@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plague Spitter — `{2}{B}` 2/2 Phyrexian Horror.
 //! "At the beginning of your upkeep, this creature deals 1 damage to
 //! each creature and each player."; "When this creature dies, it deals

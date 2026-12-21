@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stitchwing Skaab — `{3}{U}` 3/1 Zombie Horror with Flying.
 //! "{1}{U}, Discard two cards: Return this card from your graveyard to the
 //! battlefield tapped." (The "tapped" rider is a fidelity gap —

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earth Elemental — vanilla 4/5 red creature for `{3}{R}{R}`. Creature — Elemental.
 //! No abilities; pure stats.
 

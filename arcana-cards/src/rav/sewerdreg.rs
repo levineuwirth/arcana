@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sewerdreg — `{3}{B}{B}` 3/3 Spirit (black) with Swampwalk.
 //! "Sacrifice this creature: Exile target card from a graveyard."
 //!

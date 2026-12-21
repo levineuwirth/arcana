@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Basri Ket — `{1}{W}{W}` Legendary Planeswalker — Basri, starting loyalty 3.
 //!
 //! +1: Put a +1/+1 counter on up to one target creature. It gains indestructible

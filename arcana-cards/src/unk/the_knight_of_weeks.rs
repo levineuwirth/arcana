@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Knight of Weeks — `{W}` 1/1 Legendary Human Knight.
 //! Lifelink, vigilance, first strike.
 //! At the beginning of your combat step and whenever another Knight enters the

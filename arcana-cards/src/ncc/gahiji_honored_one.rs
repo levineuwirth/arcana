@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gahiji, Honored One — `{2}{R}{G}{W}` 4/4 red/green/white Legendary Beast.
 //! "Whenever a creature attacks one of your opponents or a planeswalker
 //! an opponent controls, that creature gets +2/+0 until end of turn."

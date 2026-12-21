@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Devoted Grafkeeper // A-Departed Soulkeeper — `{W}{U}` Human Peasant 2/2.
 //! Front:
 //!   When Devoted Grafkeeper enters, mill four cards.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mukotai Ambusher — `{3}{B}` 3/2 Artifact Creature — Rat Ninja.
 //! Ninjutsu {1}{B}. (GAP — Ninjutsu is not an expressible KeywordAbility
 //! variant, and its alternate-cost "return an unblocked attacker, put

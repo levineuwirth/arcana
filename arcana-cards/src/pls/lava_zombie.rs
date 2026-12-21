@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lava Zombie — `{1}{B}{R}` 4/3 Zombie.
 //! "When this creature enters, return a black or red creature you control to its
 //!  owner's hand."

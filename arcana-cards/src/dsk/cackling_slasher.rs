@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cackling Slasher — `{3}{B}` 3/3 black Human Assassin.
 //! Deathtouch.
 //! "This creature enters with a +1/+1 counter on it if a creature died this

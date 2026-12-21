@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hag of Ceaseless Torment — `{2}{B}` 2/2 black Hag Warlock. "At the beginning
 //! of your upkeep, each opponent loses 3 life unless that player sacrifices a
 //! nonland permanent or discards a card." Upkeep trigger; each opponent loses

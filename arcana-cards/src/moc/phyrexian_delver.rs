@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Delver — `{3}{B}{B}` 3/2 black creature. "When this creature
 //! enters, return target creature card from your graveyard to the battlefield.
 //! You lose life equal to that card's mana value."

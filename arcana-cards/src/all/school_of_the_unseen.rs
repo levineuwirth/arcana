@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! School of the Unseen — nonbasic land (Fallen Empires, 1994).
 //! "{T}: Add {C}." and "{2}, {T}: Add one mana of any color."
 //! The any-color choice is modeled as five separate mana abilities.

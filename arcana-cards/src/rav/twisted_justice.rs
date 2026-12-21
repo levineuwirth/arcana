@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twisted Justice — `{4}{U}{B}` sorcery. "Target player sacrifices a
 //! creature of their choice. You draw cards equal to that creature's
 //! power."

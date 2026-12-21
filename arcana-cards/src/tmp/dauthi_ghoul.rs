@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauthi Ghoul — `{1}{B}` 1/1 Dauthi Zombie with Shadow.
 //! "Whenever a creature with shadow dies, put a +1/+1 counter on this
 //! creature."

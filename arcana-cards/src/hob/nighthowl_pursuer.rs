@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nighthowl Pursuer — `{B}` 1/1 Wolf.
 //! Menace.
 //! "Ferocious — Whenever this creature attacks while you control a creature

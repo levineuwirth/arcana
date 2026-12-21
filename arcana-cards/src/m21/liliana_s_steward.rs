@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana's Steward — `{B}` 1/2 black Zombie.
 //! "{T}, Sacrifice this creature: Target opponent discards a card. Activate only as a sorcery."
 

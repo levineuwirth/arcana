@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Counsel of the Soratami — `{2}{U}` sorcery. "Draw two cards."
 
 use arcana_core::effects::Effect;

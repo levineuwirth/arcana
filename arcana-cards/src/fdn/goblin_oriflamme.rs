@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Oriflamme — `{1}{R}` enchantment. "Attacking creatures you
 //! control get +1/+0."
 //!

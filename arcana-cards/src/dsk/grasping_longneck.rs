@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grasping Longneck — `{2}{G}` 4/2 Enchantment Creature — Horror with
 //! Reach. When it dies, you gain 2 life.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brotherhood Headquarters — nonbasic land (Assassin's Creed, 2024).
 //! "{T}: Add {C}." and "{T}: Add one mana of any color. Spend this
 //! mana only to cast an Assassin spell or a spell that has

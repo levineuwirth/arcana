@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Briarbridge Patrol — `{3}{G}` 3/3 green Human Warrior.
 //!
 //! * Whenever this creature deals damage to one or more creatures, investigate

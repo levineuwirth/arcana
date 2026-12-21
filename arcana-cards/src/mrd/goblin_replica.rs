@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Replica — `{3}` 2/2 colorless Artifact Creature — Goblin.
 //! `{3}{R}, Sacrifice this creature: Destroy target artifact.`
 

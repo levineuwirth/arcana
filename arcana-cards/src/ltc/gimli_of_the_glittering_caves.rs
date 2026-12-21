@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gimli of the Glittering Caves — `{2}{R}` 1/1 Legendary Dwarf Warrior with
 //! Double strike.
 //!

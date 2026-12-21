@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clot Sliver — `{1}{B}` 1/1 black Sliver.
 //! "All Slivers have `{2}: Regenerate this permanent.`"
 //!

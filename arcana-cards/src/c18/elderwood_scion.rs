@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elderwood Scion — `{3}{G}{W}` 4/4 Creature — Elemental with Trample and
 //! Lifelink.
 //!

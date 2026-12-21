@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ascending Aven — `{2}{U}{U}` 3/2 Bird Soldier.
 //! Flying. The static "This creature can block only creatures with flying" is a
 //! filtered block restriction with no expressible primitive — GAP'd. Morph {2}{U}

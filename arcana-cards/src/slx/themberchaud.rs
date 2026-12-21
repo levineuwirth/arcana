@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Themberchaud — `{4}{R}{R}{R}` 5/5 Legendary Dragon with Trample.
 //!
 //! * Trample — keyword line (Exert is not a usable `KeywordAbility`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imperial Subduer — `{2}{W}` 3/2 white Creature — Human Samurai.
 //! "Whenever a Samurai or Warrior you control attacks alone, tap target
 //! creature you don't control."

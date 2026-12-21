@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abrade — `{1}{R}` modal instant. "Choose one — Abrade deals 3
 //! damage to target creature; or destroy target artifact." The
 //! canonical seed proof of the CR 700.2 modal pipeline:

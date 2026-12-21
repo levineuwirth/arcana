@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slash, Reptile Rampager — `{3}{R}{R}` 7/5 Legendary Mutant Berserker Turtle.
 //! Alliance — Whenever another creature you control enters, Slash deals 2 damage
 //! to each opponent. Whenever Slash attacks, create a 2/2 red Mutant token.

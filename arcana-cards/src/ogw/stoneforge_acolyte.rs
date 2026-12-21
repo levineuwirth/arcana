@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stoneforge Acolyte — `{W}` 1/2 white Kor Artificer Ally. "Cohort — {T}, Tap an
 //! untapped Ally you control: Look at the top four cards of your library. You may
 //! reveal an Equipment card from among them and put it into your hand. Put the rest

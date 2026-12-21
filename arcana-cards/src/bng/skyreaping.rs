@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyreaping — `{1}{G}` sorcery. "Skyreaping deals damage to each creature
 //! with flying equal to your devotion to green."
 

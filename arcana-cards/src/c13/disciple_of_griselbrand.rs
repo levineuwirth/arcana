@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disciple of Griselbrand — `{1}{B}` 1/1 Human Cleric.
 //! `{1}, Sacrifice a creature:` You gain life equal to the sacrificed
 //! creature's toughness.

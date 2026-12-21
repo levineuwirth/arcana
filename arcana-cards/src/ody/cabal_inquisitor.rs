@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabal Inquisitor — `{1}{B}` 1/1 Human Minion.
 //! Threshold — `{1}{B}, {T}, Exile two cards from your graveyard: Target player discards a card.
 //! Activate only as a sorcery and only if there are seven or more cards in your graveyard.`

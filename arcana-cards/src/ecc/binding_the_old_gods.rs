@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Binding the Old Gods — `{2}{B}{G}` Enchantment — Saga
 //!
 //! I — Destroy target nonland permanent an opponent controls.

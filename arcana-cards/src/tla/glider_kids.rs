@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glider Kids — `{2}{W}` 2/3 Human Pilot Ally with Flying.
 //! "When this creature enters, scry 1."
 

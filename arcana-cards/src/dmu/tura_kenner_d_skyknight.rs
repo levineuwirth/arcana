@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tura Kennerüd, Skyknight — `{2}{W}{U}{U}` 3/3 Legendary Creature — Human
 //! Knight with Flying. "Whenever you cast an instant or sorcery spell, create
 //! a 1/1 white Soldier creature token."

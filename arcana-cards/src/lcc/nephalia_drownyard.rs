@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nephalia Drownyard — nonbasic land (Innistrad, 2011).
 //! "{T}: Add {C}." and "{1}{U}{B}, {T}: Target player mills three cards."
 

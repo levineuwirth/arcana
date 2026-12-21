@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani Goldmane — `{2}{W}{W}` Legendary Planeswalker — Ajani,
 //! starting loyalty 4.
 //!

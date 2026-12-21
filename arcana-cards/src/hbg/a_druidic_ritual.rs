@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Druidic Ritual — `{2}{G}` sorcery. "You may mill three cards.
 //! Then return up to two creature and/or land cards from your
 //! graveyard to your hand."

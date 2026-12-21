@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! [`Effect`] — the primitive operations cards are built from — and
 //! their execution on [`GameState`].
 //!

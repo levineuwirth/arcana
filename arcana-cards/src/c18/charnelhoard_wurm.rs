@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charnelhoard Wurm — `{4}{B}{R}{G}` 6/6 B/R/G Wurm.
 //! Trample.
 //! Whenever this creature deals damage to an opponent, you may return target

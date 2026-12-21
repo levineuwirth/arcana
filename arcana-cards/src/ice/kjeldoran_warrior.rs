@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kjeldoran Warrior — `{W}` 1/1 Human Warrior with Banding.
 //! A disciplined Kjeldoran fighter who excels at coordinated combat.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Shrieker — `{4}{R}` 5/5 Dragon with Flying, Trample, Haste.
 //! "At the beginning of the end step, this creature's owner shuffles it
 //! into their library."

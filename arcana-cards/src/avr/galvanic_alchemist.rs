@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Galvanic Alchemist — `{2}{U}` 1/4 Creature — Human Wizard.
 //!
 //! * Soulbond (pair with another unpaired creature when either enters).

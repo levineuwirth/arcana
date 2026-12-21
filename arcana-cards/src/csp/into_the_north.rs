@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Into the North — `{1}{G}` sorcery. Search your library for a snow
 //! land card, put it onto the battlefield tapped, then shuffle. (Snow
 //! predicate not modeled — approximate with LAND.)

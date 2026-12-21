@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stalwart Valkyrie — `{3}{W}` 3/2 Angel Warrior. Flying.
 //! You may pay {1}{W} and exile a creature card from your graveyard rather than
 //! pay this spell's mana cost.

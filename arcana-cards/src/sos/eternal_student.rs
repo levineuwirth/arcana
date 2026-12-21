@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eternal Student — `{3}{B}` 4/2 Creature — Zombie Warlock.
 //! `{1}{B}, Exile this card from your graveyard: Create two 1/1 white and black Inkling creature tokens with flying.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flame Burst — `{1}{R}` instant. "Flame Burst deals X damage to any
 //! target, where X is 2 plus the number of cards named Flame Burst in
 //! all graveyards."

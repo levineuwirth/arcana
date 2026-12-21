@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demonic Bargain — `{2}{B}` sorcery. "Exile the top thirteen cards
 //! of your library, then search your library for a card. Put that
 //! card into your hand, then shuffle."

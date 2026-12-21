@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Questionable Cuisine — `{3}{B}` sorcery. "Return up to two target
 //! creature cards from your graveyard to your hand. Create a Food token
 //! for each trash can you can see from your seat."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sea God's Revenge — `{5}{U}` sorcery. Return up to three target
 //! creatures your opponents control to their owners' hands. Scry 1.
 

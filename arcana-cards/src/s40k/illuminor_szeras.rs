@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illuminor Szeras — `{2}{B}` 3/3 Legendary Artifact Creature — Necron.
 //! Secrets of the Soul — `{T}, Sacrifice another creature: Add {B} equal to the sacrificed creature's mana value.`
 //! GAP: ActivationCost::sacrifice is self-only; "sacrifice another creature" not expressible.

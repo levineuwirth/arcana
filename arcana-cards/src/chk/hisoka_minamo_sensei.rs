@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hisoka, Minamo Sensei — `{2}{U}{U}` 1/3 legendary blue Human Wizard.
 //! "{2}{U}, Discard a card: Counter target spell if it has the same mana
 //! value as the discarded card."

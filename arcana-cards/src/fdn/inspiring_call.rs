@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inspiring Call — `{2}{G}` instant. "Draw a card for each creature you control with a +1/+1 counter on it. Those creatures gain indestructible until end of turn."
 
 use arcana_core::effects::{Effect, KeywordAbility};

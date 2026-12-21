@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mesa Pegasus — `{1}{W}` 1/1 Pegasus with Flying, Banding.
 //! A graceful winged horse of the mesa that flies into battle with allies.
 //!

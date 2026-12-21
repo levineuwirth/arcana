@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hippo-Cows — `{4}{G}` 5/4 Hippo Ox with Trample.
 //!
 //! # Rules references

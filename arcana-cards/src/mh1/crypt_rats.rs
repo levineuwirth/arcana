@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crypt Rats — `{2}{B}` 1/1 Creature — Rat.
 //! `{X}: This creature deals X damage to each creature and each player. Spend only black mana on X.`
 

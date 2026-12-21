@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mister Fantastic — `{2}{U}` Legendary 2/4 Human Scientist Hero with
 //! Vigilance and Reach. "At the beginning of combat on your turn, if you've
 //! cast a noncreature spell this turn, draw a card." Plus an activated ability

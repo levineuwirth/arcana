@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barkhide Mauler — `{4}{G}` 4/4 Beast with Cycling `{2}`.
 //! A tough-skinned beast that can be cycled away when not needed.
 //!

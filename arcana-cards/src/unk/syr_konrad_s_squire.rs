@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syr Konrad's Squire — `{1}{B}` 2/2 black Creature — Human Knight.
 //! "Whenever Syr Konrad's Squire dies, or is put into a graveyard from
 //! anywhere other than the battlefield, or leaves your graveyard, or is put

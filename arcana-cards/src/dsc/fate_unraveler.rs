@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fate Unraveler — `{3}{B}` 3/4 black Enchantment Creature — Hag.
 //! "Whenever an opponent draws a card, this creature deals 1 damage to that player."
 

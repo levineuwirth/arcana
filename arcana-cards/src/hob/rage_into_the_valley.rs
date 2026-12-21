@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rage into the Valley — `{2}{B}` sorcery.
 //! "You draw a card and lose 1 life.
 //! Amass Goblins 2."

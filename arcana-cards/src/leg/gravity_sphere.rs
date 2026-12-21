@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gravity Sphere — `{2}{R}` World Enchantment. "All creatures lose
 //! flying." Global keyword removal: an ETB trigger installs a
 //! `filtered_remove_keyword` continuous effect (all creatures, Flying)

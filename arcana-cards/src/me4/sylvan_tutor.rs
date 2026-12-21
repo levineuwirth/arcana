@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sylvan Tutor — `{G}` sorcery. "Search your library for a creature
 //! card, reveal it, then shuffle and put that card on top."
 //!

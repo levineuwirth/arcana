@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iron Hills Stalwart — `{4}{R}` 4/5 Dwarf Warrior.
 //! Reach, trample.
 //! "When this creature enters, attach target Equipment you control to up to one

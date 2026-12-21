@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sling-Gang Lieutenant — `{3}{B}` 1/1 Goblin.
 //! "When this creature enters, create two 1/1 red Goblin creature tokens."
 //! "Sacrifice a Goblin: Target player loses 1 life and you gain 1 life."

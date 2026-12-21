@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yotian Medic — `{2}{W}` 1/4 Human Cleric Soldier with Lifelink.
 //!
 //! # Rules references

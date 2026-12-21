@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nimble Birdsticker — `{2}{R}` 2/3 Goblin with Reach.
 //!
 //! # Rules references

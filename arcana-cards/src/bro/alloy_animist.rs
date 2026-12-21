@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alloy Animist — `{G}` 1/1 green Human Druid.
 //! "{2}{G}: Until end of turn, target noncreature artifact you control becomes a 4/4 artifact creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Lost and the Damned — `{1}{U}{R}` enchantment.
 //! "Whenever a land you control enters from anywhere other than your
 //! hand or you cast a spell from anywhere other than your hand, create a

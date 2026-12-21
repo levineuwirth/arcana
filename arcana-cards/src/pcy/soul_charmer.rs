@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Charmer — `{2}{W}` 2/2 white creature. "Whenever this creature deals
 //! combat damage to a creature, you gain 2 life unless that creature's
 //! controller pays {2}."

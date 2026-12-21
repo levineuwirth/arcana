@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Three Blind Mice — {2}{W} Enchantment — Saga.
 //!
 //! (As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)

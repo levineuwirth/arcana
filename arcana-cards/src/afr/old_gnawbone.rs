@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Old Gnawbone — `{5}{G}{G}` 7/7 Legendary Dragon with Flying.
 //! "Whenever a creature you control deals combat damage to a player,
 //! create that many Treasure tokens."

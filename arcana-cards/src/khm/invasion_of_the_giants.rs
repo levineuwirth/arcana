@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of the Giants — `{U}{R}` blue/red Enchantment — Saga.
 //! I — Scry 2.
 //! II — Draw a card. Then you may reveal a Giant card from your hand. When you

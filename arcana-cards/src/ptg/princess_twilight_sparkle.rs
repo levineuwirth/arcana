@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Princess Twilight Sparkle — `{W}{U}` 2/2 Legendary Creature — Alicorn
 //! with Flying.
 //!

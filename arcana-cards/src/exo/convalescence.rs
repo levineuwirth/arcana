@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Convalescence — `{1}{W}` enchantment.
 //! "At the beginning of your upkeep, if you have 10 or less life, you
 //! gain 1 life."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Field Creeper — vanilla 2/1 colorless artifact creature for `{2}`.
 //! No abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necroduality — `{3}{U}` enchantment (Innistrad: Crimson Vow).
 //! "Whenever a nontoken Zombie you control enters, create a token
 //! that's a copy of that creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invoke Justice — `{1}{W}{W}{W}{W}` sorcery. Return target permanent
 //! card from your graveyard to the battlefield, then distribute four
 //! +1/+1 counters among any number of creatures and/or Vehicles target

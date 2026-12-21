@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vengeful Possession — `{2}{R}` sorcery. "Gain control of target
 //! creature until end of turn. Untap it. It gains haste until end of
 //! turn. You may discard a card. If you do, draw a card." The

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gigantiform — `{3}{G}{G}` enchantment — Aura.
 //! "Kicker {4}. Enchant creature. Enchanted creature has base power and
 //!  toughness 8/8 and has trample. When this Aura enters, if it was kicked, you

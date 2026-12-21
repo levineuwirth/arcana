@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baldin, Century Herdmaster — `{4}{W}{W}` 0/7 Legendary Human Warrior.
 //! During your turn, each creature assigns combat damage equal to its
 //! toughness rather than its power (GAP'd static). Whenever Baldin attacks,

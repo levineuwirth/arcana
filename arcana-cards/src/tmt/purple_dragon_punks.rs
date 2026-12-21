@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Purple Dragon Punks — `{1}{R}` 2/2 red Human Rogue.
 //! "{T}: Add {R}. Spend this mana only to cast an artifact spell or to
 //! activate an ability."

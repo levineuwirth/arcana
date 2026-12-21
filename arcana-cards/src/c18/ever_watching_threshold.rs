@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ever-Watching Threshold — `{2}{U}` enchantment.
 //! "Whenever an opponent attacks, if they attacked you and/or a
 //! planeswalker you control, draw a card."

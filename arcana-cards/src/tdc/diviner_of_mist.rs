@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diviner of Mist — `{4}{U}` 4/5 Dragon with Flying.
 //! "Whenever this creature attacks, mill four cards. You may cast an
 //! instant or sorcery spell from your graveyard with mana value 4 or

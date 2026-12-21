@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasive Species — `{2}{G}` 3/3 green Insect. "When this creature
 //! enters, return another permanent you control to its owner's hand."
 //! ETB trigger that bounces another permanent you control.

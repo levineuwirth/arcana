@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hoard Robber — `{1}{B}` 1/3 Tiefling Rogue. "Whenever this creature deals
 //! combat damage to a player, create a Treasure token."
 //!

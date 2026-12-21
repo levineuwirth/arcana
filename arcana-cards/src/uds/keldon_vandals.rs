@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keldon Vandals — `{2}{R}` 4/1 Human Rogue.
 //!
 //! * "Echo {2}{R}" — the Echo upkeep-tax mechanic is not in the

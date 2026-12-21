@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Impulse — `{1}{R}` sorcery. "Exile the top two cards of your
 //! library. Until the end of your next turn, you may play those cards."
 //! Impulse-draw (CR 601.3e): the two cards are exiled and flagged

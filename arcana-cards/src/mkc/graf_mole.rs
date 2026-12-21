@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Graf Mole — `{2}{G}` 2/4 green Creature — Mole Beast.
 //! "Whenever you sacrifice a Clue, you gain 3 life."
 

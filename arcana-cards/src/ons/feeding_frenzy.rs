@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feeding Frenzy — `{2}{B}` instant. "Target creature gets -X/-X
 //! until end of turn, where X is the number of Zombies on the
 //! battlefield."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mister Cheddar, Cheese Sliver — `{4}{B}` 5/5 Legendary Rat Sliver.
 //! Rats and Slivers you control are Rat Slivers in addition to their other
 //! types and have ratmanship.

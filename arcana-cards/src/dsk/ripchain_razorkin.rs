@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ripchain Razorkin — `{3}{R}` 5/3 Human Berserker.
 //! Reach. "{2}{R}, Sacrifice a land: Draw a card."
 

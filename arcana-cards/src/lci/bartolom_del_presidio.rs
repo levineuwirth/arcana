@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bartolomé del Presidio — `{W}{B}` 2/1 white/black Legendary Creature —
 //! Vampire Knight. "Sacrifice another creature or artifact: Put a +1/+1
 //! counter on Bartolomé del Presidio."

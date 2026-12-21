@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloud Djinn — `{5}{U}` 5/4 Djinn with Flying.
 //! This creature can block only creatures with flying.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mightstone's Animation — `{3}{U}` enchantment — Aura.
 //! "Enchant artifact. When this Aura enters, draw a card. Enchanted
 //!  artifact is a creature with base power and toughness 4/4 in addition

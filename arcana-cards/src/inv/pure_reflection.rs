@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pure Reflection — `{2}{W}` enchantment.
 //! "Whenever a player casts a creature spell, destroy all Reflections.
 //! Then that player creates an X/X white Reflection creature token, where

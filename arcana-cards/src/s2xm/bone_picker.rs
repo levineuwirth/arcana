@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bone Picker — `{3}{B}` 3/2 Bird with Flying and Deathtouch.
 //! "This spell costs {3} less to cast if a creature died this turn.
 //! Flying, deathtouch"

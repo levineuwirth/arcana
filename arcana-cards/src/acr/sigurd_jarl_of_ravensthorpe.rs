@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigurd, Jarl of Ravensthorpe — `{R}{G}{W}` 3/3 legendary Human Warrior
 //! with Vigilance, Trample, Lifelink.
 //! Boast — {1}: Put a lore counter on target Saga you control or remove one.

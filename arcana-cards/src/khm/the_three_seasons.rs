@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Three Seasons — `{G}{U}` green/blue Enchantment — Saga.
 //! I — Mill three cards.
 //! II — Return up to two target snow permanent cards from your graveyard to your hand.

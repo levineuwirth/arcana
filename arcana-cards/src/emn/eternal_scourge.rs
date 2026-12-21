@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eternal Scourge — `{3}` 3/3 Eldrazi Horror.
 //! You may cast this card from exile.
 //! When this creature becomes the target of a spell or ability an opponent

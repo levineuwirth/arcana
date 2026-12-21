@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempest Drake — `{1}{W}{U}` 2/2 Drake with Flying and Vigilance.
 //!
 //! # Rules references

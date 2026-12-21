@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ogre Sentry — `{1}{R}` 3/3 Ogre Warrior with Defender.
 //! A beefy red wall; Defender prevents it from attacking while its
 //! 3/3 body makes it a formidable blocker.

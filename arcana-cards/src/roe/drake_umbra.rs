@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drake Umbra — `{4}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+3 and has flying. Umbra armor
 //!  (If enchanted creature would be destroyed, instead remove all damage from

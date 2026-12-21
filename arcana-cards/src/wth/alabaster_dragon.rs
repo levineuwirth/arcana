@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alabaster Dragon — `{4}{W}{W}` 4/4 Dragon with Flying.
 //!
 //! Oracle:

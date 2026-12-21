@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kill Switch — {3} artifact (Mercadian Masques, 1999).
 //! "{2}, {T}: Tap all other artifacts. They don't untap during their
 //! controllers' untap steps for as long as this artifact remains

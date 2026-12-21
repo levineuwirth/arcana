@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Flash — `{2}{R}{R}` enchantment.
 //! "Whenever a creature enters, this enchantment deals 2 damage to it."
 

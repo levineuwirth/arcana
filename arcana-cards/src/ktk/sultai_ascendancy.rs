@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sultai Ascendancy — `{B}{G}{U}` enchantment.
 //! "At the beginning of your upkeep, surveil 2."
 

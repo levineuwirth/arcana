@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necrogen Scudder — `{2}{B}` 3/3 Phyrexian Horror.
 //! Flying.
 //! When this creature enters, you lose 3 life.

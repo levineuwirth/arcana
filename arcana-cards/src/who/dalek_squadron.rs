@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dalek Squadron — `{2}{B}` 3/3 Artifact Creature — Dalek with Menace.
 //! Myriad is not a usable keyword and its attack-trigger token copies are
 //! unexpressible.

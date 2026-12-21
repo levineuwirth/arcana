@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karplusan Wolverine — `{R}` 1/1 Snow Creature — Wolverine Beast.
 //! "Whenever this creature becomes blocked, you may have it deal 1 damage to any target."
 

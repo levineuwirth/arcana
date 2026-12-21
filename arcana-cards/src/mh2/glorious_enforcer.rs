@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glorious Enforcer — `{5}{W}{W}` 5/5 Creature — Angel with Flying and
 //! Lifelink.
 //!

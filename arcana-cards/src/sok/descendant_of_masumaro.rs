@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Descendant of Masumaro — `{2}{G}` 1/1 green Human Monk.
 //! "At the beginning of your upkeep, put a +1/+1 counter on this
 //! creature for each card in your hand, then remove a +1/+1 counter

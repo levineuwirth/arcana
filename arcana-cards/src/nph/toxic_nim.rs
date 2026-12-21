@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toxic Nim — `{4}{B}{B}` 4/1 Phyrexian Zombie.
 //! Infect.
 //! {B}: Regenerate this creature.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master of Dark Rites — `{B}` 1/1 black Vampire Cleric.
 //! "{T}, Sacrifice another creature: Add {B}{B}{B}. Spend this mana only to
 //! cast Vampire, Cleric, and/or Demon spells."

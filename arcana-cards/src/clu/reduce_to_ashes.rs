@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reduce to Ashes — `{4}{R}` sorcery. Deals 5 damage to target
 //! creature. (Exile-instead-of-die replacement not modeled.)
 

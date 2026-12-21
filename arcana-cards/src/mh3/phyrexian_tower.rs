@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Tower — legendary land (Urza's Saga, 1998).
 //! "{T}: Add {C}." and "{T}, Sacrifice a creature: Add {B}{B}."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mina and Denn, Wildborn — `{2}{R}{G}` 4/4 Legendary Elf Ally.
 //! "You may play an additional land on each of your turns.
 //!  {R}{G}, Return a land you control to its owner's hand: Target creature gains

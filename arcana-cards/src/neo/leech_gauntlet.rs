@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leech Gauntlet — `{1}{B}` 2/2 Artifact Creature — Equipment Leech with
 //! Lifelink.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oversold Cemetery — `{1}{B}` enchantment (Onslaught, 2002).
 //! "At the beginning of your upkeep, if you have four or more creature
 //! cards in your graveyard, you may return target creature card from your

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Etched Champion — `{3}` 2/2 Artifact Creature — Soldier (Modern Masters 2015).
 //! "Metalcraft — This creature has protection from each color as long as you
 //! control three or more artifacts."

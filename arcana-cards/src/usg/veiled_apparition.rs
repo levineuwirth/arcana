@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veiled Apparition — `{1}{U}` enchantment.
 //! "When an opponent casts a spell, if this permanent is an enchantment,
 //! it becomes a 3/3 Illusion creature with flying and 'At the beginning

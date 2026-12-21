@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manriki-Gusari — `{2}` artifact — Equipment (Saviors of Kamigawa,
 //! 2005). "Equipped creature gets +1/+2 and has '{T}: Destroy target
 //! Equipment.' Equip {1}"

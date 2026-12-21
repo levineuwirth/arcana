@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Domri, City Smasher — `{4}{R}{G}` Legendary Planeswalker — Domri,
 //! starting loyalty 5 — colors G, R.
 //!

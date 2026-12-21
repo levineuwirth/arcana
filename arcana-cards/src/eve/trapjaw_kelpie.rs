@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trapjaw Kelpie — `{4}{G/U}{G/U}` 3/3 Creature — Beast with Flash and
 //! Persist.
 //!

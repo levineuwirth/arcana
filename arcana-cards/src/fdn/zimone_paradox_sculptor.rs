@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zimone, Paradox Sculptor — `{2}{G}{U}` 1/4 Legendary Human Wizard.
 //! At the beginning of combat on your turn, put a +1/+1 counter on each of up
 //! to two target creatures you control.

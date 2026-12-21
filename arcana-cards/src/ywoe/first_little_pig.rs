@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! First Little Pig — `{1}{G/W}` 2/2 green/white Boar.
 //! "{1}{G/W}: Exile target artifact or enchantment. Activate only once."
 //!

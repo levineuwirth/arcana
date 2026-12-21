@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Compy Swarm — `{1}{B}{G}` 2/2 black-green Creature — Dinosaur.
 //! "At the beginning of your end step, if a creature died this turn, create
 //! a tapped token that's a copy of this creature."

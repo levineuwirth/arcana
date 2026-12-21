@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Andradite Leech — `{2}{B}` 2/2 Leech.
 //! "Black spells you cast cost {B} more to cast." (static cost increase — GAP)
 //! "{B}: This creature gets +1/+1 until end of turn."

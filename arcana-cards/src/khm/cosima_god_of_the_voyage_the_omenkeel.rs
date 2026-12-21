@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cosima, God of the Voyage // The Omenkeel — `{2}{U}` Legendary Creature —
 //! God 2/4 (front) // Legendary Artifact — Vehicle (back).
 //!

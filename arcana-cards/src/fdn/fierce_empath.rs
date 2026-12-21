@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fierce Empath — `{2}{G}` 1/1 green Elf.
 //! "When this creature enters, you may search your library for a creature card
 //! with mana value 6 or greater, reveal it, put it into your hand, then shuffle."

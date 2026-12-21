@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inferno Fist — `{1}{R}` enchantment — Aura.
 //! "Enchant creature you control. Enchanted creature gets +2/+0.
 //!  {R}, Sacrifice this Aura: This Aura deals 2 damage to any target."

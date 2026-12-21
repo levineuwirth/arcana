@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archivist — `{2}{U}{U}` 1/1 Creature — Human Wizard.
 //! `{T}: Draw a card.`
 

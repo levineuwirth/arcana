@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Simic Locket — `{3}` artifact (Ravnica Allegiance, 2019).
 //! "{T}: Add {G} or {U}." and "{G/U}{G/U}{G/U}{G/U}, {T}, Sacrifice
 //! this artifact: Draw two cards." The or-color mana ability is two

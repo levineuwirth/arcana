@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angry Rabble — `{1}{R}` 2/2 Human Citizen with Trample.
 //! "Whenever you cast a spell with mana value 4 or greater, this
 //! creature deals 1 damage to each opponent."

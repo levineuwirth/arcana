@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fossil Find — `{R/G}` sorcery, "Put target card from your graveyard on top of your library."
 //!
 //! Note: Colors spec says R+G (hybrid {R/G}).

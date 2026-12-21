@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrill-Kill Assassin — `{1}{B}` 1/2 Human Assassin with Deathtouch
 //! and Unleash.
 //!

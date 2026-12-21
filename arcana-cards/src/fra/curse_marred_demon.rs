@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Curse-Marred Demon — `{2}{R}{R}` 4/4 Creature — Demon.
 //! Flying, trample. When this creature enters, search your library for a card,
 //! put it into your hand, shuffle, then discard a card at random.

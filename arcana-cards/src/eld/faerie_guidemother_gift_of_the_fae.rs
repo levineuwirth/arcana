@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faerie Guidemother // Gift of the Fae — `{W}` / `{1}{W}` Adventure
 //!
 //! Creature: `{W}` Creature — Faerie (1/1)

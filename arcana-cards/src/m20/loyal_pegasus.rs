@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loyal Pegasus — `{W}` 2/1 white Pegasus with Flying.
 //! This creature can't attack or block alone.
 //! GAP: "can't attack or block alone" is a static combat restriction with no

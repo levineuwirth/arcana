@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gathan Raiders — `{3}{R}{R}` 3/3 red Human Warrior.
 //!
 //! All of this card's non-bones text is unexpressible with the supported API:

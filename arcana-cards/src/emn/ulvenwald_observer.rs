@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ulvenwald Observer — `{4}{G}{G}` 6/6 green Treefolk creature.
 //! "Whenever a creature you control with toughness 4 or greater
 //! dies, draw a card."

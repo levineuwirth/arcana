@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Abyss — `{3}{B}` World Enchantment.
 //! "At the beginning of each player's upkeep, destroy target
 //! nonartifact creature that player controls of their choice. It can't

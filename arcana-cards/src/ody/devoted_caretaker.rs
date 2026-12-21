@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devoted Caretaker — `{W}` 1/2 Creature — Human Cleric.
 //! `{W}, {T}: Target permanent you control gains protection from instant spells and from sorcery spells until end of turn.`
 //! GAP: "gains protection from instant spells and from sorcery spells" — Protection with a type restriction

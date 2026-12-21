@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rogue's Gloves — `{2}` artifact — Equipment.
 //! "Whenever equipped creature deals combat damage to a player, you
 //! may draw a card. Equip {2}." `with_equip` wires the canonical

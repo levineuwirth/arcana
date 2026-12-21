@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frenzied Tilling — `{3}{R}{G}` sorcery. "Destroy target land. Search
 //! your library for a basic land card, put that card onto the
 //! battlefield tapped, then shuffle."

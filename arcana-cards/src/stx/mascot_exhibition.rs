@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mascot Exhibition — `{7}` sorcery — Lesson. "Create a 2/1 white and
 //! black Inkling creature token with flying, a 3/2 red and white
 //! Spirit creature token, and a 4/4 blue and red Elemental creature

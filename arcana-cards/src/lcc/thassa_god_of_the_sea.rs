@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thassa, God of the Sea — `{2}{U}` 5/5 Legendary Enchantment Creature — God.
 //!
 //! * Indestructible (keyword).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blighted Steppe — nonbasic land (Battle for Zendikar).
 //! "{T}: Add {C}." and "{3}{W}, {T}, Sacrifice this land: You gain 2
 //! life for each creature you control."

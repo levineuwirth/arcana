@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rampaging Yao Guai — `{X}{G}{G}{G}` 2/2 Bear Mutant with Vigilance and Trample.
 //! Enters with X +1/+1 counters.
 //! When it enters, destroy any number of target artifacts and/or enchantments

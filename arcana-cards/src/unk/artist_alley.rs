@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Artist Alley — nonbasic land (Unfinity, 2022).
 //! "{T}: Add {C}" and "{T}: Add one mana of any color signed in this
 //! card's art box by someone who has illustrated a printed Magic

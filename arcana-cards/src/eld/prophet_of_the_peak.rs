@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prophet of the Peak — `{6}` 5/5 colorless Artifact Creature — Cat.
 //! "When this creature enters, scry 2."
 

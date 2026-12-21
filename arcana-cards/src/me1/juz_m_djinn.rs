@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Juzám Djinn — `{2}{B}{B}` 5/5 black Djinn. "At the beginning of your
 //! upkeep, this creature deals 1 damage to you."
 

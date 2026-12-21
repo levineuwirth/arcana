@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Depthshaker Titan — `{5}{R}{R}` 5/5 Artifact Creature — Robot.
 //! When this creature enters, any number of target noncreature artifacts you
 //! control become 3/3 artifact creatures. Sacrifice them at the beginning of

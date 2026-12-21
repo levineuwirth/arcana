@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arni Brokenbrow — `{2}{R}` 3/3 Legendary Human Berserker with Haste.
 //! "Boast — {1}: You may change Arni's base power to 1 plus the greatest
 //! power among other creatures you control until end of turn. (Activate

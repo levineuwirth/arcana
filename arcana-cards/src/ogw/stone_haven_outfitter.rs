@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stone Haven Outfitter — `{1}{W}` 2/2 Creature — Kor Artificer Ally.
 //! Equipped creatures you control get +1/+1.
 //! Whenever an equipped creature you control dies, draw a card.

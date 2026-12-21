@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fang Guardian — `{3}{G}` 4/2 Ape Druid.
 //! "Flash. When this creature enters, another target creature or Vehicle
 //!  you control gets +2/+2 until end of turn."

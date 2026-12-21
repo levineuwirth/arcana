@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drop Bear — `{3}{R}{G}` */* Koala Bear Horror.
 //! Flash, haste.
 //! "Drop Bear has power and toughness each equal to the number of Forests you

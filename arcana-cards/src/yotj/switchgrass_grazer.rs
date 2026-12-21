@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Switchgrass Grazer — `{2}{R}{R}` 4/4 Horse Mount with Haste.
 //! "Whenever Switchgrass Grazer attacks, it deals 1 damage to any
 //! target." Saddle 1.

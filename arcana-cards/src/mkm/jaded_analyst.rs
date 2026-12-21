@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jaded Analyst — `{1}{U}` 3/2 Human Detective.
 //!
 //! Defender.

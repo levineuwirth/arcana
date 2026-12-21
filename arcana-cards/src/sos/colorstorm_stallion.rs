@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colorstorm Stallion — `{1}{U}{R}` 3/3 Elemental Horse.
 //!
 //! Ward {1}, haste.

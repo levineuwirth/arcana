@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashcoat Bear — `{1}{G}` 2/2 green Bear with Flash.
 //!
 //! # Rules references

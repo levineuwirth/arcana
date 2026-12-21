@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kithkin Billyrider — `{2}{W}` 1/3 Kithkin Knight with Double Strike.
 //!
 //! # Rules references

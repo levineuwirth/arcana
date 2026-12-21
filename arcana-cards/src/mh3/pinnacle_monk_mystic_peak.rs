@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pinnacle Monk // Mystic Peak — MDFC
 //!
 //! Front: {3}{R}{R} Creature — Djinn Monk 2/2

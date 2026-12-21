@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suture Priest — `{1}{W}` 1/1 Phyrexian Cleric.
 //! "Whenever another creature you control enters, you may gain 1 life.
 //!  Whenever a creature an opponent controls enters, you may have that

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thoughtweft Imbuer — `{3}{W}` 0/5 white Kithkin Advisor. "Whenever a creature you
 //! control attacks alone, it gets +X/+X until end of turn, where X is the number of
 //! Kithkin you control."

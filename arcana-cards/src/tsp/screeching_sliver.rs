@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Screeching Sliver — `{U}` 1/1 Sliver.
 //! All Slivers have "{T}: Target player mills a card."
 //! GAP: "All Slivers have [ability]" — granting an ability to all creatures

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ash Barrens — nonbasic land.
 //! "{T}: Add {C}." and "Basic landcycling {1}". Per the keyword
 //! conventions, the landcycling variant is emitted as the generic

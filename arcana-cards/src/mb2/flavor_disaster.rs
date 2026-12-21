@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flavor Disaster — `{4}{G}` 4/3 Enchantment Creature — Elemental Pirate.
 //! Reach.
 //!

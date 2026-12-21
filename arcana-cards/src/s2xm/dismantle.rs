@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dismantle — `{2}{R}` sorcery. "Destroy target artifact. If that
 //! artifact had counters on it, put that many +1/+1 counters or
 //! charge counters on an artifact you control."

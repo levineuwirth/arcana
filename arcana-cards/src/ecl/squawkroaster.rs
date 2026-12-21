@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squawkroaster — `{3}{R}` */4 Elemental. Double strike.
 //! "Vivid — Squawkroaster's power is equal to the number of colors among permanents you
 //! control." — wired via a self-CDA installed on ETB

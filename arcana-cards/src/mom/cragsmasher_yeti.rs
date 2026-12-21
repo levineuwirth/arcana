@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cragsmasher Yeti — `{4}{R}{R}` 4/2 Yeti.
 //! Mountaincycling {2} (modeled as generic Cycling {2}; the type-search
 //! variant is not separately modeled).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of Lost Causes — `{W}{W}` 2/2 Human Knight with Vigilance.
 //! "As long as you are way behind, Knight of Lost Causes gets +3/+3 and has
 //! indestructible."

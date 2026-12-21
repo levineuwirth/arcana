@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grim Flayer — `{B}{G}` 2/2 Human Warrior with Trample.
 //! "Whenever this creature deals combat damage to a player, surveil 3."
 //! "Delirium — This creature gets +2/+2 as long as there are four or

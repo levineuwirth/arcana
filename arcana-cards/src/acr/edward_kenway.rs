@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Edward Kenway — `{2}{U}{B}{R}` 5/5 Legendary Human Assassin Pirate.
 //!
 //! Oracle:

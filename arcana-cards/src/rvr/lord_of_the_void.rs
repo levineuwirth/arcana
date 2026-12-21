@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lord of the Void — `{4}{B}{B}{B}` 7/7 Demon with Flying.
 //!
 //! Oracle:

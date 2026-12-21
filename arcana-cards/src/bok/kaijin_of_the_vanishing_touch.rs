@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaijin of the Vanishing Touch — `{1}{U}` 0/3 Creature — Spirit.
 //!
 //! * Defender.

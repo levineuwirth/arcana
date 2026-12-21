@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grave-Shell Scarab — `{2}{B}{G}{G}` 4/4 black-green Insect.
 //!
 //! Oracle:

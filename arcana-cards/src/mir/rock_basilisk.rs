@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rock Basilisk — `{4}{R}{G}` 4/5 red/green Creature — Basilisk.
 //! "Whenever this creature blocks or becomes blocked by a non-Wall creature,
 //! destroy that creature at end of combat."

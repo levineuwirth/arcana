@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boseiju, Who Shelters All — Legendary Land.
 //! "Boseiju enters tapped." and "{T}, Pay 2 life: Add {C}. If that
 //! mana is spent on an instant or sorcery spell, that spell can't be

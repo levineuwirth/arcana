@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nocturnal Feeder — `{2}{B}` 2/1 Vampire Rogue with Flying.
 //! "When this creature dies, each opponent loses 2 life and you gain 2 life."
 //!

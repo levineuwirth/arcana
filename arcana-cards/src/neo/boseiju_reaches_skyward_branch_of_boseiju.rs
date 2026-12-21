@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boseiju Reaches Skyward // Branch of Boseiju — transforming Saga // creature DFC.
 //!
 //! Front (Boseiju Reaches Skyward): {3}{G} Enchantment — Saga.

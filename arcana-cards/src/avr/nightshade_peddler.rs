@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightshade Peddler — `{1}{G}` 1/1 Human Druid.
 //! Soulbond.
 //! As long as this creature is paired with another creature, both

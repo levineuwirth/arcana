@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treno, Dark City — nonbasic land — Town (Final Fantasy).
 //! "This land enters tapped." and "{T}: Add {U} or {B}."
 //!

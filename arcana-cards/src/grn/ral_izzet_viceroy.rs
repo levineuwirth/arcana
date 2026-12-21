@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ral, Izzet Viceroy — `{3}{U}{R}` Legendary Planeswalker — Ral,
 //! starting loyalty 5.
 //!

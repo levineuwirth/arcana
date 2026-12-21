@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ezuri, Renegade Leader — `{1}{G}{G}` 2/2 Legendary Creature — Elf Warrior.
 //!
 //! Oracle:

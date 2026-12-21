@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Triclopean Sight — `{1}{W}` enchantment — Aura (Mercadian Masques).
 //! "Flash. Enchant creature. When this Aura enters, untap enchanted
 //!  creature. Enchanted creature gets +1/+1 and has vigilance."

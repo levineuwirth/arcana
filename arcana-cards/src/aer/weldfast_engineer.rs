@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weldfast Engineer — `{1}{B}{R}` 3/3 black/red Human Artificer. "At the beginning
 //! of combat on your turn, target artifact creature you control gets +2/+0 until
 //! end of turn."

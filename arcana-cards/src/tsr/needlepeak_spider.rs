@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Needlepeak Spider — `{3}{R}` 4/2 Spider with Reach.
 //! A red Spider that can block creatures with flying despite being
 //! a ground creature.

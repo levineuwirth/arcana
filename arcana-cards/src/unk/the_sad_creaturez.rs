@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Sad Creaturez — `{R}{G}{W}` 2/4 Legendary Elemental.
 //! "Creatures that haven't shared their feelings can't attack or block." (static — GAP)
 //! "All creatures have '{2}: …'" (ability-granting static — GAP)

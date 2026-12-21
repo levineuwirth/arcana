@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benthic Giant — `{5}{U}` 4/5 Giant with Hexproof.
 //!
 //! # Rules references

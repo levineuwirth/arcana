@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Expose to Daylight — `{2}{W}` instant. "Destroy target artifact or
 //! enchantment. Scry 1."
 

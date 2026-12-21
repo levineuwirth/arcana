@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilded Cerodon — `{4}{R}` 4/4 red Beast.
 //! "Whenever this creature attacks, if you control a Desert or there is a Desert card
 //! in your graveyard, target creature can't block this turn."

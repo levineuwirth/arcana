@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Topography Tracker — `{2}{G}` 2/2 Merfolk Scout.
 //!
 //! * When this creature enters, create a Map token.

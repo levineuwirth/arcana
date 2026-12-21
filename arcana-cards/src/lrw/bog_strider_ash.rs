@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bog-Strider Ash — `{3}{G}` 2/4 Treefolk Shaman with Swampwalk.
 //!
 //! Oracle:

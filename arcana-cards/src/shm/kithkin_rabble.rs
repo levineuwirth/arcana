@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kithkin Rabble — `{3}{W}` */* Kithkin with Vigilance.
 //! "Kithkin Rabble's power and toughness are each equal to the number of white
 //! permanents you control."

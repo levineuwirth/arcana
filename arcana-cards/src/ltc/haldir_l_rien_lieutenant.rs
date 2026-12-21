@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haldir, Lórien Lieutenant — `{X}{G}` 0/0 Legendary Elf Soldier.
 //! Haldir enters with X +1/+1 counters on it.
 //! Vigilance.

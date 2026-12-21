@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teferi's Protege — `{2}{U}` 2/3 Creature — Human Wizard.
 //! `{1}{U}, {T}: Draw a card, then discard a card.`
 

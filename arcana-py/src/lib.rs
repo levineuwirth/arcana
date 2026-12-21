@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! PyO3 bindings exposing the engine + AI utilities to Python.
 //!
 //! Build with `maturin develop` from the `arcana-py/` directory; see

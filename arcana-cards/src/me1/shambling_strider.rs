@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shambling Strider — `{4}{G}{G}` 5/5 green Yeti.
 //! "{R}{G}: This creature gets +1/-1 until end of turn."
 

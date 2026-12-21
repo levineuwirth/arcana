@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fungal Fortitude — `{1}{B}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets +2/+0. When
 //!  enchanted creature dies, return it to the battlefield tapped under

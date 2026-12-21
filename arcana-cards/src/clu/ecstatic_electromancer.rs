@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ecstatic Electromancer — `{1}{U/R}{U/R}` 2/3 Goblin Wizard.
 //! "Prowess (Whenever you cast a noncreature spell, this creature gets
 //!  +1/+1 until end of turn.)" — Prowess has no KeywordAbility variant; GAP'd.

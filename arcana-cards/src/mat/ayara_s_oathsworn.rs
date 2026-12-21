@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ayara's Oathsworn — `{1}{B}` 2/2 Human Knight with Menace.
 //! "Whenever this creature deals combat damage to a player, if it has fewer
 //!  than four +1/+1 counters on it, put a +1/+1 counter on it. Then if it has

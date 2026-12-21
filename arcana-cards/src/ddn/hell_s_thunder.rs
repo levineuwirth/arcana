@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hell's Thunder — `{1}{R}{R}` 4/4 Elemental with Flying and Haste.
 //! "At the beginning of the end step, sacrifice this creature."
 //! Unearth {4}{R} is not an expressible keyword variant — see GAP.

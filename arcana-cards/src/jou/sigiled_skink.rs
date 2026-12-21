@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigiled Skink — `{1}{R}` 2/1 red Creature — Lizard.
 //! "Whenever this creature attacks, scry 1."
 

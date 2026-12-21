@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quick Fixer — `{2}{B}` 2/3 Azra Employee with Menace.
 //! "Whenever this creature deals combat damage to a player, open an
 //! Attraction."

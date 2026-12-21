@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sosuke's Summons — `{2}{G}` Sorcery.
 //! "Create two 1/1 green Snake creature tokens.
 //! Whenever a nontoken Snake you control enters, you may return this card from your graveyard to your hand."

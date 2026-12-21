@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unrooted Ancestor — `{2}{B}` 3/2 Spirit Cleric with Flash.
 //! {1}, Sacrifice another creature: This creature gains indestructible until end
 //! of turn. Tap it.

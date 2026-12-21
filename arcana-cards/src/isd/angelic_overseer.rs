@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Overseer — `{3}{W}{W}` 5/3 Angel with Flying.
 //! "As long as you control a Human, this creature has hexproof and indestructible."
 

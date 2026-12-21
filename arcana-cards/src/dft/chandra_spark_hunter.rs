@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra, Spark Hunter — `{3}{R}` Legendary Planeswalker — Chandra,
 //! starting loyalty 4. Mono-red.
 //!

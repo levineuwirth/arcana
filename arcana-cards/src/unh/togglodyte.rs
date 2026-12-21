@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Togglodyte — `{3}` 4/4 colorless Artifact Creature — Golem.
 //!
 //! GAP (static): "This creature enters turned on." — the ON/OFF switch state is

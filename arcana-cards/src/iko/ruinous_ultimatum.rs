@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruinous Ultimatum — `{R}{R}{W}{W}{W}{B}{B}` sorcery. "Destroy all
 //! nonland permanents your opponents control."
 

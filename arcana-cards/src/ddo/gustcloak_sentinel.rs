@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gustcloak Sentinel — `{2}{W}{W}` 3/3 white Human Soldier.
 //! "Whenever this creature becomes blocked, you may untap it and remove it from combat."
 //! GAP: no "becomes blocked" TriggerCondition; SelfAttacks used as proxy.

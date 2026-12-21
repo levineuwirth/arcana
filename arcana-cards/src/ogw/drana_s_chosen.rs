@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drana's Chosen — `{3}{B}` 2/2 black Vampire Shaman Ally. "Cohort — {T}, Tap
 //! an untapped Ally you control: Create a tapped 2/2 black Zombie creature
 //! token."

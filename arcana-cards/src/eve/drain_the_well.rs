@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drain the Well — `{2}{B/G}{B/G}` sorcery. "Destroy target land.
 //! You gain 2 life."
 

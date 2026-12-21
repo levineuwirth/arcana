@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maraleaf Pixie — `{G}{U}` 2/2 Creature — Faerie. Flying.
 //! "{T}: Add {G} or {U}." Modeled as two separate mana abilities (one per
 //! color choice), each a tap-only mana ability.

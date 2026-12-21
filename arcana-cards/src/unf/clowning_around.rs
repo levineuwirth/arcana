@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clowning Around — `{1}{W}` sorcery. "Create two 1/1 white Clown
 //! Robot artifact creature tokens, then roll a six-sided die. If the
 //! result is equal to or less than the number of Robots you control,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dance of Flame — enchantment (no mana cost printed).
 //! "Whenever a Reveler attacks, Dance of Flame deals 1 damage to each
 //! player."

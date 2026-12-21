@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Donatello, the Brains — `{2}{U}` 2/4 Legendary Mutant Ninja Turtle.
 //! If one or more tokens would be created under your control, those tokens
 //! plus a Mutagen token are created instead.

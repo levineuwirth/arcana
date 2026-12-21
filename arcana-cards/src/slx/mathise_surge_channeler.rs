@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mathise, Surge Channeler — `{2}{U}` 1/1 Legendary Human Elf Shaman Sorcerer.
 //! Whenever you cast an instant or sorcery spell with mana value 3 or greater,
 //! roll a d20 (1-9 each player draws / 10-19 you draw / 20 copy that spell).

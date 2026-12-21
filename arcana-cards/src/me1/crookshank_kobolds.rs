@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crookshank Kobolds — vanilla 0/1 red creature for `{0}`.
 //! No abilities; pure stats.
 

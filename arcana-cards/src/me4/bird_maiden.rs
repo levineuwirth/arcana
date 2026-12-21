@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bird Maiden — `{2}{R}` 1/2 Human Bird with Flying.
 //!
 //! # Rules references

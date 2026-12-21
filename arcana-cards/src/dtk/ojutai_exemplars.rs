@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ojutai Exemplars — `{2}{W}{W}` 4/4 Creature — Human Monk.
 //!
 //! Whenever you cast a noncreature spell, choose one —

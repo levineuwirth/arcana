@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warg Rider — `{4}{B}` 4/3 Creature — Orc Warrior.
 //! Menace.
 //! GAP: "Other Orcs and Goblins you control have menace" — continuous static

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brutal Cathar // Moonrage Brute — `{2}{W}` Creature — Human Soldier Werewolf 2/2.
 //!
 //! Front face (Brutal Cathar):

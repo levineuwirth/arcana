@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sedge Troll — `{2}{R}` 2/2 Creature — Troll.
 //!
 //! * This creature gets +1/+1 as long as you control a Swamp. — GAP: a

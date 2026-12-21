@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Craftwork Crusher — `{3}{R}{R}{G}{G}` 7/5 Artifact Creature — Boar Construct.
 //! "Trample
 //! When this creature enters, choose two —

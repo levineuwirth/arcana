@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leo's Guidance — `{2}{W}` instant. "Put a +1/+1 counter on each of
 //! up to three target creatures. Untap them."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Syndicate Infiltrator — `{2}{U}{B}` 3/3 black/blue Vampire Wizard.
 //! Flying, ward {2}.
 //! As long as there are five or more mana values among cards in your

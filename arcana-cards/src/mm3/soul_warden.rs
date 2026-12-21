@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Warden — `{W}` 1/1 white Human Cleric.
 //! "Whenever another creature enters, you gain 1 life."
 

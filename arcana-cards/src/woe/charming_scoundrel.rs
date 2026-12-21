@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charming Scoundrel — `{1}{R}` 1/1 Human Rogue with Haste.
 //! "When this creature enters, choose one —
 //!  • Discard a card, then draw a card.

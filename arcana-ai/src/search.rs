@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monte-Carlo search baseline + a state-aware policy interface and an
 //! evaluation harness (win-rate between two policies).
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Filigree Fracture — `{2}{G}` instant. "Destroy target artifact or
 //! enchantment. If that permanent was blue or black, draw a card."
 

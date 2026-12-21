@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Druidic Ritual — `{2}{G}` sorcery. "You may mill three cards.
 //! Then return up to one creature card and up to one land card from
 //! your graveyard to your hand." Emits the mandatory mill; the

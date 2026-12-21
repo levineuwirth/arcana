@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reciprocate — `{W}` instant. "Exile target creature that dealt
 //! damage to you this turn."
 

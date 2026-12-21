@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meloku the Clouded Mirror — `{4}{U}` 2/4 Legendary Moonfolk Wizard (U).
 //! Flying.
 //! `{1}, Return a land you control to its owner's hand: Create a 1/1 blue

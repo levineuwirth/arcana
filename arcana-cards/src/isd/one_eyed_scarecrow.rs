@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! One-Eyed Scarecrow — `{3}` 2/3 Artifact Creature — Scarecrow with
 //! Defender. Creatures with flying your opponents control get -1/-0
 //! (static — GAP).

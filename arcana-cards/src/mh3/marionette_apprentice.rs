@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marionette Apprentice — `{1}{B}` 1/2 Human Artificer.
 //! "Fabricate 1 (When this enters, put a +1/+1 counter on it OR create a 1/1
 //!  colorless Servo artifact creature token.)" — Fabricate is not a usable

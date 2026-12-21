@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hissing Miasma — `{1}{B}{B}` enchantment (Guildpact).
 //! "Whenever a creature attacks you, its controller loses 1 life."
 

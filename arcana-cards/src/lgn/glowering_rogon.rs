@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glowering Rogon — `{5}{G}` 4/4 Beast with Amplify 1.
 //! A fearsome beast that grows larger as more creatures of its kin arrive alongside it.
 //!

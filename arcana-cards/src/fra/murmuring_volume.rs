@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murmuring Volume — `{3}` Artifact — Book.
 //! "{T}: Add one mana of any color.
 //! {2}, {T}, Discard a card: Draw a card."

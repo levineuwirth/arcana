@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Open Fire — `{2}{R}` instant. Deals 3 damage to any target.
 
 use arcana_core::effects::Effect;

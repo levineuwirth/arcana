@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scaldkin — `{3}{U}` 2/2 Elemental with Flying.
 //! `{2}{R}, Sacrifice this creature: It deals 2 damage to any target.`
 

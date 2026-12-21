@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alaborn Cavalier — `{2}{W}{W}` 2/2 Human Knight.
 //! "Whenever this creature attacks, you may tap target creature."
 

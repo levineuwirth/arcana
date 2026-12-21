@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Masked Blackguard — `{1}{B}` 2/1 Human Rogue with Flash.
 //!
 //! Rules text:

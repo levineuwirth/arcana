@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imperious Inkmage — `{1}{W}{B}` 3/3 Orc Warlock with Vigilance.
 //! When this creature enters, surveil 2.
 //! (Scryfall lists "Surveil" as a keyword, but it is not a usable

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Destructor Dragon — `{4}{G}{G}` 4/4 Creature — Dragon. Flying.
 //! "When this creature dies, destroy target noncreature permanent."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Mist — `{1}{U}` 0/5 Wall with Defender.
 //!
 //! # Rules references

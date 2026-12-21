@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Echoing Ruin — `{1}{R}` sorcery. "Destroy target artifact and all
 //! other artifacts with the same name as that artifact."
 

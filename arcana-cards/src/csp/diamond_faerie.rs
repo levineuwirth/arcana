@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diamond Faerie — `{2}{G}{W}{U}` 3/3 Snow Creature — Faerie.
 //!
 //! * Flying.

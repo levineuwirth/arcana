@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Salt Road Packbeast — `{5}{W}` 4/3 Beast.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deconstruction Hammer — `{W}` artifact — Equipment (white).
 //! "Equipped creature gets +1/+1 and has '{3}, {T}, Sacrifice Deconstruction
 //! Hammer: Destroy target artifact or enchantment.' Equip {1}."

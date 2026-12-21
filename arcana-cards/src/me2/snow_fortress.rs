@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snow Fortress — `{5}` 0/4 colorless Artifact Creature — Wall with Defender.
 //!
 //! Defender.

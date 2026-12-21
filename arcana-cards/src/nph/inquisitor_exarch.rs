@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inquisitor Exarch — `{W}{W}` 2/2 Phyrexian Cleric.
 //! "When this creature enters, choose one — You gain 2 life. / Target opponent
 //! loses 2 life."

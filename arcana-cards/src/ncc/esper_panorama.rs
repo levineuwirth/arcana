@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Esper Panorama — nonbasic land (Shards of Alara, 2008).
 //! "{T}: Add {C}." and "{1}, {T}, Sacrifice this land: Search your
 //! library for a basic Plains, Island, or Swamp card, put it onto the

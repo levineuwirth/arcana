@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sultai Devotee — `{1}{G}` 2/1 Creature — Zombie Snake Druid. Green.
 //!
 //! Oracle text:

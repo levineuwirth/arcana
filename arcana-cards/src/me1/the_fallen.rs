@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Fallen — `{1}{B}{B}{B}` 2/3 black Zombie. "At the beginning of your
 //! upkeep, this creature deals 1 damage to each opponent and planeswalker it
 //! has dealt damage to this game."

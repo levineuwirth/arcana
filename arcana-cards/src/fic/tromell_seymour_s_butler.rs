@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tromell, Seymour's Butler — `{2}{G}` 2/3 Legendary Elf Advisor.
 //! Each other nontoken creature you control enters with an additional
 //! +1/+1 counter on it (static replacement — GAP).

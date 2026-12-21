@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oppression — `{1}{B}{B}` enchantment.
 //! "Whenever a player casts a spell, that player discards a card."
 //!

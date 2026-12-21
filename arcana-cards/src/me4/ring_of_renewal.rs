@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ring of Renewal — `{5}` artifact (Fallen Empires, 1994).
 //! "{5}, {T}: Discard a card at random, then draw two cards." Random
 //! discard via `DiscardChoice::Random`, then a two-card draw.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Losheel, Clockwork Scholar — `{2}{W}` 2/4 Legendary Creature —
 //! Elephant Artificer.
 //!

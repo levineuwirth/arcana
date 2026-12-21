@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gold Rush — `{1}{G}` instant. "Create a Treasure token. Until end
 //! of turn, up to one target creature gets +2/+2 for each Treasure
 //! you control." Treasure token (artifact, "{T}, Sacrifice: add one

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani, Valiant Protector — `{4}{G}{W}` Legendary Planeswalker —
 //! Ajani, starting loyalty 4. G/W.
 //!

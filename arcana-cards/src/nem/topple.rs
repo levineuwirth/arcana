@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Topple — `{2}{W}` sorcery. Exile target creature with the greatest power
 //! among creatures on the battlefield.
 

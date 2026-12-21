@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lotus Field — nonbasic land (Core Set 2020, 2019).
 //! "Hexproof"
 //! "This land enters tapped."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grim Javelineer — `{2}{B}` 3/2 black creature. "Whenever you attack,
 //! target attacking creature gets +1/+0 until end of turn. When that
 //! creature dies this turn, surveil 1." The "when that creature dies this

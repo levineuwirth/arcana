@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lay Down Arms — `{W}` sorcery. "Exile target creature with mana
 //! value less than or equal to the number of Plains you control. Its
 //! controller gains 3 life." We approximate the bound using

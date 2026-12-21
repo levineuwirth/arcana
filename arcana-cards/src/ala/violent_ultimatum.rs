@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Violent Ultimatum — `{B}{B}{R}{R}{R}{G}{G}` sorcery. "Destroy
 //! three target permanents."
 

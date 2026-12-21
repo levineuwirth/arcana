@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cinderheart Giant — `{5}{R}{R}` 7/6 Giant Berserker with Trample.
 //! "When this creature dies, it deals 7 damage to a creature an opponent
 //! controls chosen at random."

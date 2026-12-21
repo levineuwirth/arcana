@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Power Word Kill — `{1}{B}` instant. "Destroy target non-Angel, non-Demon,
 //! non-Devil, non-Dragon creature."
 

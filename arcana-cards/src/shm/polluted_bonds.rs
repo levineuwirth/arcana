@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Polluted Bonds — `{3}{B}{B}` enchantment.
 //! "Whenever a land an opponent controls enters, that player loses 2
 //! life and you gain 2 life."

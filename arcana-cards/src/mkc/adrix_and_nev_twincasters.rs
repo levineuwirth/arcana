@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adrix and Nev, Twincasters — `{2}{G}{U}` 2/2 Legendary Merfolk Wizard.
 //! Ward {2}.
 //! If one or more tokens would be created under your control, twice that many of

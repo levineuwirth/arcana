@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tolarian Drake — `{2}{U}` 2/4 Drake (U) with Flying.
 //! Phasing (not in the supported keyword surface — GAP).
 

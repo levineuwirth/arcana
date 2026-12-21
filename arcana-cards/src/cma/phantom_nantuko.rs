@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantom Nantuko — `{2}{G}` 0/0 Insect Spirit with Trample.
 //! Enters with two +1/+1 counters (modeled as an ETB trigger).
 //! "If damage would be dealt to this creature, prevent that damage. Remove

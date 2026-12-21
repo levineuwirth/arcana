@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sonic the Hedgehog — `{1}{U}{R}{W}` 2/4 Legendary Hedgehog Warrior
 //! with Haste.
 //! Gotta Go Fast — Whenever Sonic the Hedgehog attacks, put a +1/+1

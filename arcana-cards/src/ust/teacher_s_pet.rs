@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teacher's Pet — `{1}{W}` 2/1 Cat Bird Scientist.
 //! `{2}{W}, Sacrifice this creature: Search your library for a card with augment, combine it with target host you control, then shuffle.`
 //! GAP: "augment" mechanic — no Effect for combining augment cards with hosts; entire effect is not expressible.

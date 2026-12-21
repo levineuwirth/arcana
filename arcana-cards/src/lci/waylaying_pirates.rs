@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Waylaying Pirates — `{3}{U}` 3/3 blue Human Pirate. "When this creature
 //! enters, if you control an artifact, tap target artifact or creature an
 //! opponent controls and put a stun counter on it." ETB trigger with

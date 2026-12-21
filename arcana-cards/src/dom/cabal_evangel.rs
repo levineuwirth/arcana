@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabal Evangel — vanilla 2/2 black creature for `{1}{B}`.
 //! No abilities; pure stats.
 

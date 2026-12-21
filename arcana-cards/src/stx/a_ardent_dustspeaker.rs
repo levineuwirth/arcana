@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Ardent Dustspeaker — `{2}{R}` 3/2 red Minotaur Shaman. "Whenever
 //! Ardent Dustspeaker attacks, you may put an instant or sorcery card
 //! from your graveyard on the bottom of your library. If you do, exile

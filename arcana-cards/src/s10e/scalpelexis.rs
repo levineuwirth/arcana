@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scalpelexis — `{4}{U}` 1/5 Beast with Flying.
 //! Whenever it deals combat damage to a player, that player exiles the top
 //! four cards of their library; if two or more share a name, repeat.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Commercial District — nonbasic land — Mountain Forest (Murders at
 //! Karlov Manor, 2024). "({T}: Add {R} or {G}.) This land enters
 //! tapped. When this land enters, surveil 1." Enters-tapped plus an

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeskai Runemark — `{2}{U}` enchantment — Aura (Fate Reforged).
 //! "Enchant creature. Enchanted creature gets +2/+2. Enchanted creature
 //!  has flying as long as you control a red or white permanent."

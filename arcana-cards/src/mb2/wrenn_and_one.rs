@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrenn and One — Land Planeswalker — Wrenn, starting loyalty 3. Colors: G. No mana cost.
 //! +1: Wrenn gains "{T}: Add {G}" until your next turn — GAP (no grant-activated-mana-ability primitive).
 //! -1: Create a 1/1 green Squirrel creature token — implemented.

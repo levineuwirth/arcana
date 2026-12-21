@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feldon of the Third Path — `{1}{R}{R}` 2/3 Legendary red Human Artificer.
 //! `{2}{R}, {T}: Create a token that's a copy of target creature card
 //! in your graveyard, except it's an artifact in addition to its other

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viridian Corrupter — `{1}{G}{G}` 2/2 Phyrexian Elf Shaman with Infect.
 //!
 //! Oracle: "Infect. When this creature enters, destroy target artifact."

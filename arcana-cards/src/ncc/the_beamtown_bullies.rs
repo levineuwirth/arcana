@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Beamtown Bullies — `{1}{B}{R}{G}` 4/4 Legendary Ogre Devil Warrior.
 //! Vigilance, haste. "{T}: Target opponent whose turn it is puts target
 //! nonlegendary creature card from your graveyard onto the battlefield under

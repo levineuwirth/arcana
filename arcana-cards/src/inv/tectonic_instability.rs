@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tectonic Instability — `{2}{R}` enchantment.
 //! "Whenever a land enters, tap all lands its controller controls."
 //!

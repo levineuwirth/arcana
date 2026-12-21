@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Master of Keys — `{X}{W}{U}{B}` 3/3 Legendary Enchantment Creature — Horror with Flying.
 //! When it enters, put X +1/+1 counters on it and mill twice X cards.
 //! Each enchantment card in your graveyard has escape (escape cost = mana cost + exile

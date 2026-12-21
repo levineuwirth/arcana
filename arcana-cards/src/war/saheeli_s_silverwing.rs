@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saheeli's Silverwing — `{4}` 2/3 Artifact Creature — Drake with Flying.
 //! "When this creature enters, look at the top card of target opponent's
 //! library."

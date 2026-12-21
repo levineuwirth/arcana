@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Hero — vanilla 2/2 red creature for `{2}{R}`.
 //! Goblin with no abilities; a vanilla three-drop used as a basic red
 //! creature and Goblin-subtype test-case in the seed set.

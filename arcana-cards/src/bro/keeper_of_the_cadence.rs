@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keeper of the Cadence — `{4}{U}` 2/5 blue Human Wizard.
 //! `{3}: Put target artifact, instant, or sorcery card from a
 //! graveyard on the bottom of its owner's library.`

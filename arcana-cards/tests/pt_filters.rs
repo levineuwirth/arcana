@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A power or toughness filter reads what a creature's are now, with every
 //! effect and counter, or were as it left (CR 613, 608.2h; A1.5cy).
 

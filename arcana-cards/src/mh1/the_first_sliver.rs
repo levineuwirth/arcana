@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The First Sliver — `{W}{U}{B}{R}{G}` 7/7 Legendary Sliver with Cascade.
 //! "Sliver spells you cast have cascade."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaalia, Zenith Seeker — `{R}{W}{B}` 3/3 Legendary Human Cleric
 //! (B/R/W). Flying, vigilance.
 //!

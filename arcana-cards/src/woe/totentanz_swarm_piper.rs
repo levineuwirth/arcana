@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Totentanz, Swarm Piper — `{1}{B}{R}` 2/3 Legendary Creature — Human Warlock Bard.
 //!
 //! * Whenever Totentanz or another nontoken creature you control dies, create a

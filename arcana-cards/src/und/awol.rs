@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! AWOL — `{2}{W}` instant. "Exile target attacking creature. Then
 //! remove it from the game. Then put it into the
 //! absolutely-removed-from-the-freaking-game-forever zone." Mechanically

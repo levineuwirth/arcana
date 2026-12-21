@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chalk Outline — `{3}{G}` enchantment.
 //! "Whenever one or more creature cards leave your graveyard, create a
 //! 2/2 white and blue Detective creature token, then investigate."

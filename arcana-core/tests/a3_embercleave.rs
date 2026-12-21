@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A3, Embercleave: "Flash. This spell costs {1} less to cast for each
 //! attacking creature you control. When Embercleave enters, attach it to
 //! target creature you control. Equipped creature gets +1/+1 and has double

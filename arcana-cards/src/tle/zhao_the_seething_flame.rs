@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zhao, the Seething Flame — `{4}{R}` 5/5 Legendary Human Soldier with Menace.
 //!
 //! # Rules references

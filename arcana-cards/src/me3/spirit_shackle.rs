@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirit Shackle — `{B}{B}` enchantment — Aura.
 //! "Enchant creature. Whenever enchanted creature becomes tapped, put a
 //!  -0/-2 counter on it."

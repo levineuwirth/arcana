@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reign of the Pit — `{4}{B}{B}` sorcery. Each player sacrifices a
 //! creature; create an X/X black Demon token with flying.
 

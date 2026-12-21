@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hollow One — `{5}` 4/4 Artifact Creature — Golem with Cycling {2}.
 //! "This spell costs {2} less to cast for each card you've cycled or discarded
 //! this turn" is a cost-reduction static (GAP'd).

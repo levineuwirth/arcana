@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Ixion — `{2}{W}` white Enchantment Creature — Saga Unicorn.
 //! First strike. 3/3.
 //! I — Exile target creature an opponent controls until this Saga leaves the battlefield.

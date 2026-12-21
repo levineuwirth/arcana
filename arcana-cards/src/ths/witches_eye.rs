@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witches' Eye — `{1}` artifact — Equipment.
 //! "Equipped creature has \"{1}, {T}: Scry 1.\"" and "Equip {1}".
 //! The Equip half is wired via `with_equip`. Granting an activated ability

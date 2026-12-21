@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Qarsi Revenant — `{1}{B}{B}` 3/3 Creature — Vampire.
 //! Flying, deathtouch, lifelink.
 //! "Renew — {2}{B}, Exile this card from your graveyard: Put a flying counter,

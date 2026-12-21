@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unstable Obelisk — `{3}` artifact.
 //! "{T}: Add {C}." and "{7}, {T}, Sacrifice this artifact: Destroy
 //! target permanent." A mana rock with a sacrifice-to-destroy

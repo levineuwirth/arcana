@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Erudite Wizard — `{2}{U}` 2/3 blue Human Wizard.
 //! "Whenever you draw your second card each turn, put a +1/+1 counter on this
 //! creature."

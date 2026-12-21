@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Calamitous Tide — `{4}{U}{U}` sorcery. "Return up to two target
 //! creatures to their owners' hands. Draw two cards, then discard a card."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vodalian Arcanist — `{1}{U}` 1/3 blue Merfolk Wizard.
 //! "{T}: Add {C}. Spend this mana only to cast an instant or sorcery spell."
 //!

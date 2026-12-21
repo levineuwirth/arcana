@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Wind Guide — `{2}{W}{U}` 2/3 Bird Warrior with Flying and Vigilance.
 //! The token-anthem static and Embalm are GAP'd (no continuous-anthem
 //! primitive; Embalm not in the usable keyword surface).

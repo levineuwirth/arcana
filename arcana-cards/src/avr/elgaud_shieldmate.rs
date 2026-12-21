@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elgaud Shieldmate — `{3}{U}` 2/3 Human Soldier.
 //!
 //! Oracle:

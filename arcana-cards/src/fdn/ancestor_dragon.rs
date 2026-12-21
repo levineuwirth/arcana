@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancestor Dragon — `{4}{W}{W}` 5/6 Creature — Dragon.
 //! Flying
 //! Whenever one or more creatures you control attack, you gain 1 life for each attacking creature.

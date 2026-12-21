@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flamewar, Brash Veteran // Flamewar, Streetwise Operative
 //! Front: `{1}{B}{R}` Legendary Artifact Creature — Robot 3/2.
 //!

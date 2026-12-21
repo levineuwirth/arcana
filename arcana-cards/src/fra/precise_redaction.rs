@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Precise Redaction — `{1}{U}` instant, "Counter target white or black spell."
 
 use arcana_core::effects::Effect;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psychatog — `{1}{U}{B}` 1/2 Atog.
 //! "Discard a card: This creature gets +1/+1 until end of turn.
 //!  Exile two cards from your graveyard: This creature gets +1/+1 until end

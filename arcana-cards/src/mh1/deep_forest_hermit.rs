@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deep Forest Hermit — `{3}{G}{G}` 1/1 Elf Druid with Vanishing 3.
 //!
 //! Oracle:

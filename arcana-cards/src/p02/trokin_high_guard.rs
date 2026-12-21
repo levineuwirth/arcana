@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trokin High Guard — vanilla 3/3 white creature for `{3}{W}`. No abilities;
 //! pure stats. A mid-curve Human Knight used as a combat test-case
 //! in the seed set.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shrieking Affliction — `{B}` enchantment.
 //! "At the beginning of each opponent's upkeep, if that player has one
 //! or fewer cards in hand, they lose 3 life."

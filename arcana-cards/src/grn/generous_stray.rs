@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Generous Stray — `{2}{G}` 1/2 green Cat creature. "When this
 //! creature enters, draw a card." Simple ETB cantrip in the
 //! Elvish Visionary mold.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agent of the Iron Throne — `{2}{B}` Legendary Enchantment —
 //! Background. "Commander creatures you own have 'Whenever an artifact
 //! or creature you control is put into a graveyard from the

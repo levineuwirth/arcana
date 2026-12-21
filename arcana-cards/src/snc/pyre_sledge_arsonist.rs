@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyre-Sledge Arsonist — `{2}{R}` 2/2 Lizard Shaman.
 //! `{1}, {T}: This creature deals X damage to any target, where X is the number of permanents
 //! you've sacrificed this turn.`

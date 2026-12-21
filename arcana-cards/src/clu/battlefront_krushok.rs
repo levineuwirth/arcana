@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battlefront Krushok — `{4}{G}` 3/4 Beast.
 //! "This creature can't be blocked by more than one creature."
 //! "Each creature you control with a +1/+1 counter on it can't be

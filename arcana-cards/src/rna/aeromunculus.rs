@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aeromunculus — `{1}{G}{U}` 2/3 Homunculus Mutant.
 //! Flying.
 //! {2}{G}{U}: Adapt 1. (If this creature has no +1/+1 counters on it,

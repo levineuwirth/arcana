@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tormented Pariah // Rampaging Werewolf — `{3}{R}` Creature — Human Warrior Werewolf 3/2 (red).
 //! Front face: At the beginning of each upkeep, if no spells were cast last turn, transform.
 //! Back face (Werewolf 5/4): At the beginning of each upkeep, if a player cast two or more

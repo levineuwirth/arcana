@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rebel Informer — `{2}{B}` 1/2 black Human Mercenary Rebel.
 //!
 //! * GAP (static): "This creature can't be the target of white spells or

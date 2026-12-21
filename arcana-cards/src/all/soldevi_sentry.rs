@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soldevi Sentry — `{1}` 1/1 colorless Artifact Creature — Soldier. "{1}:
 //! Choose target opponent. Regenerate this creature. When it regenerates this
 //! way, that player may draw a card."

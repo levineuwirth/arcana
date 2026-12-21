@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vizkopa Vampire — `{2}{W/B}` 3/1 Vampire with Lifelink.
 //! Colors: B, W (hybrid white-black).
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lay Bare the Heart — `{1}{B}` sorcery. "Target opponent reveals
 //! their hand. You choose a nonlegendary, nonland card from it. That
 //! player discards that card." Targeted discard with chooser/filter

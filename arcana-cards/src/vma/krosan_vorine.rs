@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krosan Vorine — `{3}{G}` 3/2 Cat Beast with Provoke.
 //! "This creature can't be blocked by more than one creature." (static, GAP)
 

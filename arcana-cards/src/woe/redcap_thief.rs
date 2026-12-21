@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Redcap Thief — `{2}{R}` 2/3 red Goblin Rogue.
 //! "When this creature enters, create a Treasure token."
 

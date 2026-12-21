@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burden of Guilt — `{W}` enchantment — Aura.
 //! "Enchant creature. {1}: Tap enchanted creature."
 //!

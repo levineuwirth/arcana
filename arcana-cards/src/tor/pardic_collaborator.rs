@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pardic Collaborator — `{3}{R}` 2/2 Human Barbarian (R).
 //! First strike.
 //! `{B}: This creature gets +1/+1 until end of turn.`

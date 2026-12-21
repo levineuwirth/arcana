@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Eldest Reborn — `{4}{B}` black Enchantment — Saga.
 //! I — Each opponent sacrifices a creature or planeswalker of their choice.
 //! II — Each opponent discards a card.

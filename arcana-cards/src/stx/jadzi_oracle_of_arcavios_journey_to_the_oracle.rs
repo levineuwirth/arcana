@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jadzi, Oracle of Arcavios // Journey to the Oracle
 //!
 //! Front: Legendary Creature — Human Wizard {6}{U}{U} 5/5 (blue)

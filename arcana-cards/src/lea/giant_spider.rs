@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Spider — `{3}{G}` 2/4 Spider with Reach. Alpha common; the
 //! canonical Reach creature and the standard "block this Serra
 //! Angel" test-case.

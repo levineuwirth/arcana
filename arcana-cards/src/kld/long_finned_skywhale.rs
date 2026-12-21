@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Long-Finned Skywhale — `{2}{U}{U}` 4/3 Whale with Flying.
 //! "This creature can block only creatures with flying."
 //!

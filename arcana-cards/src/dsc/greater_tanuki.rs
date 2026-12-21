@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greater Tanuki — `{4}{G}{G}` 6/5 green Enchantment Creature — Dog with
 //! Trample. "Channel — {2}{G}, Discard this card: Search your library for a
 //! basic land card, put it onto the battlefield tapped, then shuffle."

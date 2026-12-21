@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nettling Imp — `{2}{B}` 1/1 black Imp.
 //! `{T}: Choose target non-Wall creature the active player has
 //! controlled continuously since the beginning of the turn. That

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jace's Erasure — `{1}{U}` enchantment (Magic 2011).
 //! "Whenever you draw a card, you may have target player mill a card."
 //!

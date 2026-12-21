@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyrant's Machine — `{2}` artifact.
 //! "{4}, {T}: Tap target creature."
 

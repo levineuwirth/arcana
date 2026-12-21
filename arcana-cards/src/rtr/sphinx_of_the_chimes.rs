@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphinx of the Chimes — `{4}{U}{U}` 5/6 Sphinx (blue) with Flying.
 //!
 //! * Flying.

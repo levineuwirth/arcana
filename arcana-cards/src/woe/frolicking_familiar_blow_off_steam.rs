@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frolicking Familiar // Blow Off Steam — `{2}{U}` Otter Wizard creature
 //! 2/2 with Flying and "Whenever you cast an instant or sorcery spell, this
 //! creature gets +1/+1 until end of turn." Adventure face "Blow Off Steam"

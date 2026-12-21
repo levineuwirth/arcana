@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eye to Eye — `{2}{B}` instant, "You and target creature's
 //! controller have a staring contest. If you win, destroy that
 //! creature." The "staring contest" is a 50/50 randomized outcome

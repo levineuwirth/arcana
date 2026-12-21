@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nykthos, Shrine to Nyx — Legendary nonbasic land.
 //! "{T}: Add {C}." and "{2}, {T}: Choose a color. Add an amount of
 //! mana of that color equal to your devotion to that color." The

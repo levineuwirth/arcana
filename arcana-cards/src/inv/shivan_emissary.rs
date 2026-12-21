@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shivan Emissary — `{2}{R}` 1/1 red Human Wizard.
 //! "Kicker {1}{B}" — GAP: Kicker is not in the available KeywordAbility
 //! surface for this card class, and the kicked-state it produces is

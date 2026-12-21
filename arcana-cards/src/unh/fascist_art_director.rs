@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fascist Art Director — `{1}{W}{W}` 2/2 white Human Horror.
 //! "{W}{W}: This creature gains protection from the artist of your choice until end of turn."
 //! GAP: "protection from the artist of your choice" — protection-from-artist is not in

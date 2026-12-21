@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thawbringer — `{2}{G}` 4/2 green Insect Scout creature.
 //! "When this creature enters or dies, surveil 1."
 //! Two triggers: one for ETB, one for dies.

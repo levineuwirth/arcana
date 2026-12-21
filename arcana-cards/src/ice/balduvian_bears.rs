@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balduvian Bears — vanilla 2/2 green creature for `{1}{G}`. No
 //! abilities; pure stats. A direct analogue of Grizzly Bears from
 //! the Ice Age set.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thraben Heretic — `{1}{W}` 2/2 Creature — Human Wizard.
 //! `{T}: Exile target creature card from a graveyard.`
 

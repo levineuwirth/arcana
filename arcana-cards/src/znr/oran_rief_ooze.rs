@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oran-Rief Ooze — `{2}{G}` 2/2 Ooze.
 //!
 //! * "When this creature enters, put a +1/+1 counter on target creature

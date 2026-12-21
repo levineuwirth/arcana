@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yoked Plowbeast — `{5}{W}{W}` 5/5 Beast with Cycling `{2}`.
 //! A mighty draft beast that can be cycled away when raw power isn't needed.
 //!

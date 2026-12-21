@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slum Reaper — `{3}{B}` 4/2 black creature. "When this creature enters, each
 //! player sacrifices a creature of their choice."
 

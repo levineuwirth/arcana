@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra, Pyrogenius — `{4}{R}{R}` planeswalker, starting loyalty 5.
 //! Legendary Planeswalker — Chandra.
 //!

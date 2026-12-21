@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kozilek, Compleated — `{8}{C/P}{C/P}` 12/12 Legendary Creature — Phyrexian Eldrazi.
 //!
 //! COST GAP: the printed cost is `{8}{C/P}{C/P}` (colorless-Phyrexian pips).

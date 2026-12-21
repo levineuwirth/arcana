@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Longshot, Rebel Bowman — `{3}{R}` 3/3 Legendary Human Rebel Ally with Reach.
 //! "Noncreature spells you cast cost {1} less to cast." /
 //! "Whenever you cast a noncreature spell, Longshot deals 2 damage to each

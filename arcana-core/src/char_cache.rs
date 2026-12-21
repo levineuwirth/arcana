@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Computed characteristics kept between queries while nothing they read
 //! has changed (A6, design 2).
 //!

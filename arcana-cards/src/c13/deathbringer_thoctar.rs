@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathbringer Thoctar — `{4}{B}{R}` 3/3 Zombie Beast.
 //! Whenever another creature dies, you may put a +1/+1 counter on this creature.
 //! Remove a +1/+1 counter from this creature: It deals 1 damage to any target.

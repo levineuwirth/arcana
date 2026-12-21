@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urborg Mindsucker — `{2}{B}` 2/2 Horror.
 //! `{B}, Sacrifice this creature:` Target opponent discards a card at random.
 //! Activate only as a sorcery.

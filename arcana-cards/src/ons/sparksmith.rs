@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sparksmith — `{1}{R}` 1/1 Goblin.
 //! `{T}: This creature deals X damage to target creature and X damage to you, where X is
 //! the number of Goblins on the battlefield.`

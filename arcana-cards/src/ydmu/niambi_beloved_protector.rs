@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Niambi, Beloved Protector — `{W}{U}` 2/2 Legendary Human Cleric.
 //! Flash.
 //! When Niambi enters, if you cast it, choose target nonlegendary creature

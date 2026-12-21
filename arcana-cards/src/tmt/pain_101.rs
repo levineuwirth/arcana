@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pain 101 — `{1}{B}` instant. "Until end of turn, target creature gains
 //! deathtouch and 'When this creature dies, return it to the battlefield
 //! tapped under its owner's control.'" Only the deathtouch grant is

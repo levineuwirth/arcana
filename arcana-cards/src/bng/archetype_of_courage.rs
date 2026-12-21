@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archetype of Courage — `{1}{W}{W}` 2/2 Enchantment Creature — Human Soldier.
 //! Creatures you control have first strike.
 //! Creatures your opponents control lose first strike and can't have or gain

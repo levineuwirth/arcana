@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cathedral Sanctifier — `{W}` 1/1 white Creature — Human Cleric.
 //! "When this creature enters, you gain 3 life."
 

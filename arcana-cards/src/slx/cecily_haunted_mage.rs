@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cecily, Haunted Mage — `{1}{U}{B}{R}` 3/5 Legendary Human Wizard.
 //! Your maximum hand size is eleven.
 //! Whenever Cecily attacks, you draw a card and you lose 1 life. Then if you

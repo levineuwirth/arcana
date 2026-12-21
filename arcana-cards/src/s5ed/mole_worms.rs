@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mole Worms — `{2}{B}` 1/1 Worm.
 //! "You may choose not to untap this creature during your untap step." (static)
 //! "{T}: Tap target land. It doesn't untap during its controller's untap step

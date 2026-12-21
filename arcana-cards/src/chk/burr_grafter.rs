@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burr Grafter — `{3}{G}` 2/2 Spirit (green).
 //! Sacrifice this creature: Target creature gets +2/+2 until end of turn.
 //! Soulshift 3 (When this creature dies, you may return target Spirit card with

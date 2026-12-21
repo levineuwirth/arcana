@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alms Collector — `{3}{W}` 3/4 Cat Cleric with Flash.
 //! "If an opponent would draw two or more cards, instead you and that
 //! player each draw a card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nether Spirit — `{1}{B}{B}` 2/2 black creature (Spirit).
 //! "At the beginning of your upkeep, if this card is the only creature
 //! card in your graveyard, you may return this card to the battlefield."

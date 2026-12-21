@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Catch-Up Mechanic — `{4}{W}` 4/4 Human Artificer.
 //! ETB choose one (or any number if an opponent has 5+ more life): put two
 //! +1/+1 counters on another target creature/Vehicle; return a target artifact

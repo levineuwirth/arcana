@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempest Efreet — `{1}{R}{R}{R}` 3/3 Efreet.
 //! "{T}, Sacrifice this creature: Target opponent may pay 10 life. If that
 //!  player doesn't, they reveal a card at random from their hand. Exchange

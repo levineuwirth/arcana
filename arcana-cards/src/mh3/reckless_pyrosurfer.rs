@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Pyrosurfer — `{1}{R}` 2/2 Human Scout.
 //! - Haste.
 //! - Landfall — Whenever a land you control enters, this creature gains

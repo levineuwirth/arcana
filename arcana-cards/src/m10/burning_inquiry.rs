@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burning Inquiry — `{R}` sorcery. "Each player draws three cards,
 //! then discards three cards at random."
 

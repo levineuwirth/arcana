@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lumengrid Drake — `{3}{U}` 2/2 Drake with Flying.
 //! "Metalcraft — When this creature enters, if you control three or more
 //!  artifacts, return target creature to its owner's hand."

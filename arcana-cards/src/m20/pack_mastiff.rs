@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pack Mastiff — `{1}{R}` 2/2 red Dog.
 //! "{1}{R}: Each creature you control named Pack Mastiff gets +1/+0 until
 //! end of turn."

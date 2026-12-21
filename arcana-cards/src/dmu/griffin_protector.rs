@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Griffin Protector — `{3}{W}` 2/3 Griffin.
 //! Flying.
 //! "Whenever another creature you control enters, this creature gets

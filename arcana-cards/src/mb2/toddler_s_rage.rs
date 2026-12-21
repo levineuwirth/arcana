@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toddler's Rage — `{1}{R}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets +2/+1 and has tantrum."
 //!

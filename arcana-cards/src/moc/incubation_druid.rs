@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Incubation Druid — `{1}{G}` 0/2 Elf Druid.
 //! {T}: Add one mana of any type a land you control could produce (three if it
 //! has a +1/+1 counter) — GAP, "any type a land could produce" is not an

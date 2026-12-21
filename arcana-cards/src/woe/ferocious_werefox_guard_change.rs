@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ferocious Werefox // Guard Change — `{3}{G}` 4/3 green Elf Fox Warrior.
 //! "Trample."
 //! Adventure face "Guard Change" (`{1}{G}` Instant):

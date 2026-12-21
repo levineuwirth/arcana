@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crushing Pain — `{1}{R}` instant — Arcane. "Crushing Pain deals 6
 //! damage to target creature that was dealt damage this turn."
 

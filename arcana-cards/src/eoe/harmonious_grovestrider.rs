@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harmonious Grovestrider — `{3}{G}{G}` */* Beast with Ward {2}.
 //! "Harmonious Grovestrider's power and toughness are each equal to the
 //! number of lands you control" is a characteristic-defining ability;

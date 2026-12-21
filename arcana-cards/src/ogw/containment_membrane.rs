@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Containment Membrane — `{2}{U}` enchantment — Aura.
 //! "Surge {U}. Enchant creature. Enchanted creature doesn't untap during its
 //!  controller's untap step."

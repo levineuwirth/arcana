@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skycat Sovereign — `{W}{U}` 1/1 Elemental Cat with Flying.
 //! "This creature gets +1/+1 for each other creature you control with flying."
 //! (dynamic static buff — GAP'd.)

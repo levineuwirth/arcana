@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodthirsty Conqueror — `{3}{B}{B}` 5/5 Creature — Vampire Knight.
 //! Flying, deathtouch
 //! Whenever an opponent loses life, you gain that much life.

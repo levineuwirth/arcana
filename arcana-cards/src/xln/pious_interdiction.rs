@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pious Interdiction — `{3}{W}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, you gain 2 life. Enchanted
 //!  creature can't attack or block."

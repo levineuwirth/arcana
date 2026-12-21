@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grazing Kelpie — `{3}{G/U}` 2/3 Beast with Persist.
 //!
 //! Oracle:

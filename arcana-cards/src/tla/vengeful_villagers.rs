@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vengeful Villagers — `{3}{W}` 3/3 white Human Citizen creature.
 //! "Whenever this creature attacks, choose target creature an opponent controls.
 //! Tap it, then you may sacrifice an artifact or creature. If you do, put a stun counter

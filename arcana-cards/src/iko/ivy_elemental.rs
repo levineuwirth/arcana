@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ivy Elemental — `{X}{G}` 0/0 Elemental. "This creature enters with X
 //! +1/+1 counters on it."
 

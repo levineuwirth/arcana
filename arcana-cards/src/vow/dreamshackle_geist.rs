@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreamshackle Geist — `{1}{U}{U}` 3/1 Spirit with Flying.
 //!
 //! Oracle:

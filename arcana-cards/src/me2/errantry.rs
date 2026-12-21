@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Errantry — `{1}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+0 and can only attack alone."
 //!

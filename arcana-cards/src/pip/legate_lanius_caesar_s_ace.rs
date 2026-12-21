@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Legate Lanius, Caesar's Ace — `{2}{B}{R}` 2/2 Legendary Human Soldier.
 //! Decimate — When Legate Lanius enters, each opponent sacrifices a tenth of
 //!   the creatures they control of their choice, rounded up.

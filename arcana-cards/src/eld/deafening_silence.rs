@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deafening Silence — `{W}` enchantment.
 //! "Each player can't cast more than one noncreature spell each turn."
 

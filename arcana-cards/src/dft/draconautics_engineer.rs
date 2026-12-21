@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Draconautics Engineer — `{1}{R}` 2/2 Creature — Goblin Artificer.
 //! Exhaust — {R}: Other creatures you control gain haste until end of
 //!   turn. Put a +1/+1 counter on this creature.

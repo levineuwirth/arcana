@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonework Puma — vanilla 2/2 colorless Artifact Creature for `{3}`.
 //! Cat Ally with no abilities; pure stats on an artifact body.
 

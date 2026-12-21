@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cleansing Screech — `{4}{R}` sorcery. Deals 4 damage to any target.
 
 use arcana_core::effects::Effect;

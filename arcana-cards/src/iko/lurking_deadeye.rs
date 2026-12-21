@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lurking Deadeye — `{3}{B}` 4/2 Human Assassin with Flash.
 //!
 //! * Flash — keyword line.

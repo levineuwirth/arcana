@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Euroakus — `{4}{G}{G}` 6/6 Legendary Treefolk Wizard.
 //! "When Euroakus enters, create a number of 1/1 blue Human Wizard creature
 //!  tokens equal to the number of differently named lands you control.

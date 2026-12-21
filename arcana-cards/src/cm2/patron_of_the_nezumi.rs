@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patron of the Nezumi — `{5}{B}{B}` 6/6 Legendary Spirit.
 //! Rat offering (alternative cast cost — Offering keyword, not modeled).
 //! Whenever a permanent is put into an opponent's graveyard, that player loses

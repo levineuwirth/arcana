@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawnhand Dissident — `{B}` 1/2 Creature — Elf Warlock.
 //!
 //! * `{T}, Blight 1`: Surveil 1.

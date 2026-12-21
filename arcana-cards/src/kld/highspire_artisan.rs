@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Highspire Artisan — `{2}{G}` 0/3 Elf Artificer with Reach.
 //!
 //! * Reach.

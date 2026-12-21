@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Extended Absence — `{3}{B}` instant, "Exile target creature or planeswalker.
 //! Extended Absence deals 1 damage to each opponent and you gain 1 life."
 

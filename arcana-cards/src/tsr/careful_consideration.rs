@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Careful Consideration — `{2}{U}{U}` instant. "Target player draws
 //! four cards, then discards three cards. If you cast this spell
 //! during your main phase, instead that player draws four cards, then

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eternal Witness — `{1}{G}{G}` 2/1 green Human Shaman. "When this creature
 //! enters, you may return target card from your graveyard to your hand."
 

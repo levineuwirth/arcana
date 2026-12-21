@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sidisi, Brood Tyrant — `{1}{B}{G}{U}` legendary 3/3 Snake Shaman.
 //! Whenever Sidisi enters or attacks, mill three cards.
 //! Whenever one or more creature cards are put into your graveyard from your

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyshroud Condor — `{1}{U}` 2/2 Bird with Flying.
 //!
 //! * Cast this spell only if you've cast another spell this turn.

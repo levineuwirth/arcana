@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wardscale Crocodile — `{4}{G}` 5/3 Crocodile with Hexproof.
 //!
 //! # Rules references

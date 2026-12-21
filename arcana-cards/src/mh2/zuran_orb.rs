@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zuran Orb — `{0}` artifact (Ice Age).
 //! "Sacrifice a land: You gain 2 life." A sacrifice-a-chosen-land
 //! activation cost paying into a 2-life gain.

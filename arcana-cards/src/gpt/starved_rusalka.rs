@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Starved Rusalka — `{G}` 1/1 green Spirit.
 //! "{G}, Sacrifice a creature: You gain 1 life."
 //! GAP: "Sacrifice a creature" (not self) is not an ActivationCost field;

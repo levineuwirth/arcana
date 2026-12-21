@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tezzeret's Betrayal — `{3}{U}{B}` sorcery. Destroy target creature.
 //! You may search your library and/or graveyard for a card named
 //! Tezzeret, Master of Metal, reveal it, and put it into your hand.

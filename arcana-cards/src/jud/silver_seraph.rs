@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silver Seraph — `{5}{W}{W}{W}` 6/6 Angel.
 //! "Flying.
 //!  Threshold — Other creatures you control get +2/+2 as long as there

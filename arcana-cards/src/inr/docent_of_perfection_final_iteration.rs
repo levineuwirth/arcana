@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Docent of Perfection // Final Iteration — `{3}{U}{U}` Insect Horror 5/4 with Flying.
 //!
 //! Front face (Docent of Perfection):

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Safewright Cavalry — `{3}{G}` 4/4 Elf Warrior.
 //! "This creature can't be blocked by more than one creature."
 //! "{5}: Target Elf you control gets +2/+2 until end of turn."

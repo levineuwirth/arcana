@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atarka, World Render — `{5}{R}{G}` 6/4 Legendary Creature — Dragon.
 //! Flying, trample.
 //! Whenever a Dragon you control attacks, it gains double strike until end

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archaeological Dig — nonbasic land.
 //! "{T}: Add {C}." and "{T}, Sacrifice this land: Add one mana of any
 //! color." The any-color choice is modeled as FIVE tap+sacrifice mana

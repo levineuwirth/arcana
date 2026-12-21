@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gutterbones — `{B}` 2/1 Skeleton Warrior.
 //!
 //! * This creature enters tapped. (no documented enters-tapped hook — GAP)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guiltfeeder — `{3}{B}{B}` 0/4 Horror with Fear. "Whenever this
 //! creature attacks and isn't blocked, defending player loses 1 life for
 //! each card in their graveyard."

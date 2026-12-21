@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm God's Oracle — `{1}{U}{R}` 1/3 Enchantment Creature — Human Shaman.
 //!
 //! * `{1}: This creature gets +1/-1 until end of turn.`

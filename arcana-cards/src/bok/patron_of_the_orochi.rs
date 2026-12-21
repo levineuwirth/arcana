@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patron of the Orochi — `{6}{G}{G}` 7/7 Legendary Spirit.
 //! "Snake offering (...)"
 //! "{T}: Untap all Forests and all green creatures. Activate only once

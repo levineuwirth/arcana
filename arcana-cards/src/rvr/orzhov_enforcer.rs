@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orzhov Enforcer — `{1}{B}` 1/2 Human Rogue with Deathtouch and
 //! Afterlife 1. "When this creature dies, create a 1/1 white and black
 //! Spirit creature token with flying." (Afterlife 1 wires the death

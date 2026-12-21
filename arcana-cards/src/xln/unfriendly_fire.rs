@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unfriendly Fire — `{4}{R}` instant. "Unfriendly Fire deals 4
 //! damage to any target."
 

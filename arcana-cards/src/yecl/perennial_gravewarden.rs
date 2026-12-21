@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Perennial Gravewarden — `{B}{G}` 1/1 Elf Warlock with Menace.
 //! "When this creature enters, it perpetually gets +1/+1." (Perpetual is
 //! an Alchemy modification; approximated with a +1/+1 counter — GAP noted

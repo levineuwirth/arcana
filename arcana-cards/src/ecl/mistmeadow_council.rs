@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistmeadow Council — `{4}{G}` 4/3 Creature — Kithkin Advisor.
 //! This spell costs {1} less to cast if you control a Kithkin.
 //! When this creature enters, draw a card.

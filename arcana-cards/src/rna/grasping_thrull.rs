@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grasping Thrull — `{3}{W}{B}` 3/3 Thrull (B/W).
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iguana Parrot — `{2}{U}` 2/2 Creature — Lizard Bird Pirate.
 //! Flying, vigilance.
 //! Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1

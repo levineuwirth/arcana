@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frogify — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature loses all abilities and is a blue
 //!  Frog creature with base power and toughness 1/1."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akki Drillmaster — `{2}{R}` 2/2 red Goblin Shaman.
 //! "{T}: Target creature gains haste until end of turn."
 

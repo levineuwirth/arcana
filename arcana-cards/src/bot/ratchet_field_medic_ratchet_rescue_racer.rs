@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ratchet, Field Medic // Ratchet, Rescue Racer
 //!
 //! Front: {2}{W} Legendary Artifact Creature — Robot 2/4

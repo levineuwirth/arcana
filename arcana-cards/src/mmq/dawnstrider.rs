@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawnstrider — `{1}{G}` 1/1 Dryad Spellshaper.
 //! `{G}, {T}, Discard a card: Prevent all combat damage that would be dealt this turn.`
 //! GAP: ActivationCost has no "discard a card" field (only discard_self for cycling);

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Combat Tutorial — `{2}{U}` sorcery. "Target player draws two
 //! cards. Put a +1/+1 counter on up to one target creature you
 //! control."

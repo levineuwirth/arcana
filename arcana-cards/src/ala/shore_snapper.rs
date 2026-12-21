@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shore Snapper — `{2}{B}` 2/2 black Beast.
 //! "{U}: This creature gains islandwalk until end of turn."
 

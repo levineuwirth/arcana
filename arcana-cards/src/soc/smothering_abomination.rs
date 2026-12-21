@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smothering Abomination — `{2}{B}{B}` 4/3 Eldrazi with Devoid + Flying.
 //! "At the beginning of your upkeep, sacrifice a creature."
 //! "Whenever you sacrifice a creature, draw a card."

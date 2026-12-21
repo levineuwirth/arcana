@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Time of Ice — `{3}{U}` blue Enchantment — Saga.
 //! I, II — Tap target creature an opponent controls. It doesn't untap during its controller's
 //!   untap step for as long as you control this Saga.

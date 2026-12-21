@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treeshaker Chimera — `{5}{G}{G}` 8/5 green Chimera.
 //!
 //! Oracle text:

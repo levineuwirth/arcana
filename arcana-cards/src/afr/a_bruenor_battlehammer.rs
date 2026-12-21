@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Bruenor Battlehammer — `{2}{R}{W}` 5/4 Legendary Creature — Dwarf Warrior.
 //! "Each creature you control gets +2/+0 for each Equipment attached to it.
 //!  {0}: Attach target Equipment you control to target creature you control.

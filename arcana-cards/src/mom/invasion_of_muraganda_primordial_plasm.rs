@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Muraganda // Primordial Plasm — `{4}{G}` green Battle — Siege (front face).
 //! Enters with defense counters. When this Siege enters, put a +1/+1 counter on target
 //! creature you control. Then that creature fights up to one target creature you don't control.

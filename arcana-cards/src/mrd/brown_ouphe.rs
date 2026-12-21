@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brown Ouphe — `{G}` 1/1 green Ouphe.
 //! "{1}{G}, {T}: Counter target activated ability from an artifact source."
 //!

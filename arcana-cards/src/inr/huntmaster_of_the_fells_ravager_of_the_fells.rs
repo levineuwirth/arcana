@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Huntmaster of the Fells // Ravager of the Fells — `{2}{R}{G}` Creature —
 //! Human Werewolf 2/2 (red-green), transforming DFC.
 //!

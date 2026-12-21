@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Menagerie Liberator — `{3}{G}` 3/2 Creature — Human Warrior.
 //! Trample.
 //! "Melee (Whenever this creature attacks, it gets +1/+1 until end of turn

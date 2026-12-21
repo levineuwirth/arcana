@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garruk's Lost Wolf // Hey, Has Anyone Seen Garruk? — `{3}{G}` Creature —
 //! Wolf 2/2.
 //!

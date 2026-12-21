@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paragon of Modernity — `{4}` 2/2 Artifact Creature — Angel Warrior, Flying.
 //! * Flying — base keyword.
 //! * "{3}: This creature gets +1/+1 until end of turn. If exactly three

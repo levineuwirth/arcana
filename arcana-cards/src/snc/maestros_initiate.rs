@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maestros Initiate — `{2}{B}` 3/1 Creature — Human Citizen.
 //! `{4}{U/R}, Exile this card from your graveyard: Draw two cards, then discard a card.`
 //! GAP: ActivationZone::Graveyard not in catalog.

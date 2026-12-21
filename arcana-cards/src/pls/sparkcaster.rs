@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sparkcaster — `{2}{R}{G}` 5/3 Kavu.
 //! "When this creature enters, return a red or green creature you control to
 //! its owner's hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aunt May — `{W}` 0/2 Legendary Creature — Human Citizen.
 //! "Whenever another creature you control enters, you gain 1 life. If it's a Spider, put a +1/+1 counter on it."
 

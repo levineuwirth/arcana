@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avacynian Priest — `{1}{W}` 1/2 white Human Cleric.
 //! "{1}, {T}: Tap target non-Human creature."
 

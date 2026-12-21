@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Eldraine // Prickle Faeries
 //!
 //! Front: Battle — Siege {3}{B}, enters with 6 defense counters.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Martyr of Bones — `{B}` 1/1 black Human Wizard.
 //! "{1}, Reveal X black cards from your hand, Sacrifice this creature: Exile
 //! up to X target cards from a single graveyard."

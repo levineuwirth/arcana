@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kruin Outlaw // Terror of Kruin Pass — `{1}{R}{R}` transforming DFC werewolf.
 //! Front (Kruin Outlaw — Creature — Human Rogue Werewolf, 2/2):
 //!   First strike.

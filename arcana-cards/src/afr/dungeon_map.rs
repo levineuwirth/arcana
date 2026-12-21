@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dungeon Map — `{3}` artifact (Adventures in the Forgotten Realms,
 //! 2021). "{T}: Add {C}." and "{3}, {T}: Venture into the dungeon.
 //! Activate only as a sorcery." A mana rock plus a sorcery-speed Venture

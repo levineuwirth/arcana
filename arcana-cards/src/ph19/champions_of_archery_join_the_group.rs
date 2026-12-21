@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Champions of Archery // Join the Group — `{3}{R}` / `{2}{R}` Adventure
 //!
 //! Creature: `{3}{R}` Legendary Creature — Human Archer (1/4)

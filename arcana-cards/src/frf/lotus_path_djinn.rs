@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lotus Path Djinn — `{3}{U}` 2/3 Djinn Monk with Flying.
 //! "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1
 //! until end of turn.)"

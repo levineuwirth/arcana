@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rolling Stones — `{1}{W}` enchantment. "Wall creatures can attack as though they didn't have defender."
 
 use arcana_core::effects::{Effect, KeywordAbility};

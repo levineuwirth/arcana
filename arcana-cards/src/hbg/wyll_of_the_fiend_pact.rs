@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wyll of the Fiend Pact — `{3}{B}{R}{R}` 5/5 legendary black/red Human
 //! Warlock. "When this creature specializes, you may sacrifice another creature
 //! or an artifact. When you do, draw three cards unless target opponent pays

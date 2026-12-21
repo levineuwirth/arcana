@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tragic Banshee — `{4}{B}` 5/3 Spirit.
 //! "Morbid — When this creature enters, target creature an opponent controls
 //! gets -1/-1 until end of turn. If a creature died this turn, that creature

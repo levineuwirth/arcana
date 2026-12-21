@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tezzeret, Artifice Master — `{3}{U}{U}` Legendary Planeswalker — Tezzeret, starting loyalty 5.
 //!
 //! +1: Create a 1/1 colorless Thopter artifact creature token with flying.

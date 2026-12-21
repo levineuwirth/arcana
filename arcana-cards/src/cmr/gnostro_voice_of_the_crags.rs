@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnostro, Voice of the Crags — `{1}{U}{R}{W}` 3/3 Legendary Chimera.
 //! "{T}: Choose one. X is the number of spells you've cast this turn.
 //!  • Scry X.  • Gnostro deals X damage to target creature.

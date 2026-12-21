@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heliod's Punishment — `{1}{W}` enchantment — Aura (Theros Beyond Death).
 //! "Enchant creature. This Aura enters with four task counters on it.
 //!  Enchanted creature can't attack or block. It loses all abilities and

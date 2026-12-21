@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shimmering Wings — `{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has flying. {U}: Return this Aura
 //!  to its owner's hand."

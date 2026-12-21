@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shu Elite Companions — `{4}{W}` 3/3 Human Soldier with Horsemanship.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glade Gnarr — `{5}{G}` 4/4 green Creature — Beast.
 //! "Whenever a player casts a blue spell, this creature gets +2/+2 until end
 //! of turn."

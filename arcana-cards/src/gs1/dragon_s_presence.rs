@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon's Presence — `{2}{W}` instant. "Dragon's Presence deals 5
 //! damage to target attacking or blocking creature."
 

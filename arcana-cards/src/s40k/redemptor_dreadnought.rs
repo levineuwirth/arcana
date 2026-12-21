@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Redemptor Dreadnought — `{5}` 4/4 Artifact Creature — Astartes Dreadnought.
 //! Fallen Warrior — As an additional cost to cast this spell, you may exile a
 //! creature card from your graveyard. Trample. Plasma Incinerator — Whenever

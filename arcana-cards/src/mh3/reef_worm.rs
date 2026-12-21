@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reef Worm — `{3}{U}` 0/1 blue Worm creature. "When this creature dies,
 //! create a 3/3 blue Fish creature token with 'When this token dies, create
 //! a 6/6 blue Whale creature token with \"When this token dies, create a 9/9

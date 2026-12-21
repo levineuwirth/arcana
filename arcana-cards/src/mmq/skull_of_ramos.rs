@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skull of Ramos — `{3}` artifact.
 //! "{T}: Add {B}." and "Sacrifice this artifact: Add {B}."
 //!

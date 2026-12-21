@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frenzied Raptor — vanilla 4/2 red creature for `{2}{R}`. A
 //! Dinosaur with no abilities, pure stats.
 

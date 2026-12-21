@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Practiced Scrollsmith — `{R}{R/W}{W}` 3/2 Creature — Dwarf Cleric.
 //! First strike.
 //! When this creature enters, exile target noncreature, nonland card from

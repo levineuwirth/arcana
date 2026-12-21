@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kangee, Sky Warden — `{3}{W}{U}` 3/3 Legendary Bird Wizard with Flying
 //! and Vigilance.
 //! "Whenever Kangee attacks, attacking creatures with flying get +2/+0

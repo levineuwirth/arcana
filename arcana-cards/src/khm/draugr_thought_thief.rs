@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Draugr Thought-Thief — `{2}{U}` 3/2 Zombie Rogue. "When this creature
 //! enters, look at the top card of target player's library. You may put
 //! that card into their graveyard."

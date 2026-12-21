@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disturbing Conversion — `{1}{U}` enchantment — Aura.
 //! "Flash. Enchant creature. When this Aura enters, each player mills two
 //!  cards. Enchanted creature gets -X/-0, where X is the number of cards in

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Walk the Plank — `{B}{B}` sorcery. "Destroy target non-Merfolk
 //! creature."
 

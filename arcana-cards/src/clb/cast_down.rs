@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cast Down — `{1}{B}` instant. "Destroy target nonlegendary
 //! creature."
 

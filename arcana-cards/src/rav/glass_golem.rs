@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glass Golem — vanilla 6/2 colorless Artifact Creature for `{5}`.
 //! A Golem with no abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreamtide Whale — `{2}{U}` 7/5 Whale.
 //! Vanishing 2.
 //! "Whenever a player casts their second spell each turn, proliferate."

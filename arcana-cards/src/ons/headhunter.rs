@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Headhunter — `{1}{B}` 1/1 Human Cleric.
 //! "Whenever this creature deals combat damage to a player, that player
 //! discards a card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nimana Skydancer — `{2}{B}` 2/1 Human Rogue with Flash and Flying.
 //! "When this creature enters, target opponent mills two cards."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akroma, Vision of Ixidor — `{5}{W}{W}` 6/6 Legendary Angel.
 //! "Flying, first strike, vigilance, trample
 //!  At the beginning of each combat, until end of turn, each other creature

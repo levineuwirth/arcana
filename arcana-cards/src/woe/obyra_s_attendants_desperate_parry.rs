@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obyra's Attendants // Desperate Parry — `{4}{U}` 3/4 blue Faerie Wizard.
 //! Flying.
 //! Adventure face "Desperate Parry" (`{1}{U}` Instant):

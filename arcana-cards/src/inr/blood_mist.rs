@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood Mist — `{3}{R}` enchantment (Shadows over Innistrad).
 //! "At the beginning of combat on your turn, target creature you
 //! control gains double strike until end of turn."

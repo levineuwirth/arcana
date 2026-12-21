@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Likeness Looter — `{U}{B}` 1/1 Faerie Shapeshifter with Flying.
 //! "{T}: Draw a card, then discard a card."
 //! "{X}: This creature becomes a copy of target creature card in your

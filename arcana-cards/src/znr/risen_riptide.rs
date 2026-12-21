@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Risen Riptide — `{2}{U}` 0/5 Elemental.
 //! "Whenever you cast a kicked spell, this creature has base power
 //! and toughness 5/5 until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Topaz Dragon // Entropic Cloud — `{4}{B}{B}` // `{1}{B}` black Adventure creature.
 //! Creature: 4/4 Dragon. Flying, deathtouch.
 //! Adventure (Entropic Cloud — Instant): Creatures you control gain deathtouch until end of turn.

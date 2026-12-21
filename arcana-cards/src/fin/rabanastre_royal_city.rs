@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rabanastre, Royal City — nonbasic land, subtype Town.
 //! "This land enters tapped." and "{T}: Add {R} or {W}." The tapland
 //! archetype: `EntersWithSpec::Tapped` plus two mana abilities.

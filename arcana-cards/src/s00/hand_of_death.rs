@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hand of Death — `{2}{B}` sorcery. "Destroy target nonblack
 //! creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Legend of Kyoshi // Avatar Kyoshi — `{4}{G}{G}` Enchantment — Saga (transforming DFC).
 //! Front (The Legend of Kyoshi — Enchantment — Saga):
 //!   (As this Saga enters and after your draw step, add a lore counter.)

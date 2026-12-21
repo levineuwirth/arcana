@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Turtle-Seals — `{3}{U}` 2/4 Turtle Seal with Vigilance.
 //! A sturdy blue creature that attacks without tapping, combining
 //! defensive stats with offensive flexibility.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sudden Impact — `{3}{R}` instant. "Sudden Impact deals damage to
 //! target player equal to the number of cards in that player's hand."
 

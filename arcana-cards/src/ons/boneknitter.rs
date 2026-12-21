@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boneknitter — `{1}{B}` 1/1 black Zombie Cleric.
 //! "{1}{B}: Regenerate target Zombie."
 //! "Morph {2}{B}" — GAP: Morph is not in the available KeywordAbility

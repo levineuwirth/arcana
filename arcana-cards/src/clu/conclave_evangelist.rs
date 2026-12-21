@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conclave Evangelist — `{3}{G/W}{G/W}` 4/4 Elephant Cleric.
 //!
 //! Myriad. (GAP — not a usable keyword variant.)

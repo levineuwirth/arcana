@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abhorrent Overlord — `{5}{B}{B}` 6/6 Demon with Flying.
 //! "When this creature enters, create a number of 1/1 black Harpy creature tokens
 //!  with flying equal to your devotion to black."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Professor of Symbology — `{1}{W}` 2/1 white Kor Cleric. "When this
 //! creature enters, learn. (You may reveal a Lesson card you own from
 //! outside the game and put it into your hand, or discard a card to

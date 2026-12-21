@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vertigo — `{R}` instant. "Vertigo deals 2 damage to target creature
 //! with flying. That creature loses flying until end of turn." The
 //! removal installs a targeted `ContinuousEffect::remove_keyword`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Needle Specter — `{1}{B}{B}` 1/1 Specter with Flying and Wither.
 //! "Whenever this creature deals combat damage to a player, that player discards
 //! that many cards."

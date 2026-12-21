@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wyrm's Crossing Patrol — `{W}` 1/1 Human Soldier with Myriad.
 //!
 //! Myriad is not expressible with the current demonstrated `KeywordAbility`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Bear Force Pilot — `{1}{G}` 2/2 legendary green Bear Pilot. "When
 //! The Bear Force Pilot enters the battlefield, create a 0/0 colorless
 //! artifact Vehicle token with flying, 'This creature gets +1/+1 for each

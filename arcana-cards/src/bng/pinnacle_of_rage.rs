@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pinnacle of Rage — `{4}{R}{R}` sorcery. "Pinnacle of Rage deals 3
 //! damage to each of two targets."
 

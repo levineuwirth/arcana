@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alacrian Jaguar — `{4}{G}` 4/4 Cat Mount.
 //! Vigilance.
 //! Whenever this creature attacks while saddled, it gets +2/+2 until end

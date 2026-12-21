@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nahiri's Binding — `{1}{W}{W}` enchantment — Aura.
 //! "Enchant creature or planeswalker. Enchanted permanent can't attack or
 //!  block, and its activated abilities can't be activated."

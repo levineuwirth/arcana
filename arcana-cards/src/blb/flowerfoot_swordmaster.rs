@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flowerfoot Swordmaster — `{W}` 1/2 Mouse Soldier.
 //!
 //! * Offspring {2} — not in the usable keyword surface, GAP'd.

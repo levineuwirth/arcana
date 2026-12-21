@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Papercraft Decoy — `{2}` 2/1 colorless Artifact Creature — Frog.
 //! "When this creature leaves the battlefield, you may pay {2}. If you do, draw a card."
 //! GAP: "leaves the battlefield" trigger not in the engine trigger condition catalog;

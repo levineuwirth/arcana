@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ink-Eyes, Servant of Oni — `{4}{B}{B}` 5/4 Legendary Creature — Rat Ninja.
 //! Ninjutsu {3}{B}{B} (GAP'd — Ninjutsu is not an available keyword).
 //! Whenever Ink-Eyes deals combat damage to a player, you may put target

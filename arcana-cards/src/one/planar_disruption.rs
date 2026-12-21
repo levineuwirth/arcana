@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Planar Disruption — `{1}{W}` enchantment — Aura.
 //! "Enchant artifact, creature, or planeswalker
 //!  Enchanted permanent can't attack or block, and its activated abilities

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corsair Captain — `{2}{U}` 2/2 Human Pirate.
 //! "When this creature enters, create a Treasure token."
 //! "Other Pirates you control get +1/+1." (static, see GAP)

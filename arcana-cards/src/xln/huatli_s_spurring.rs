@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Huatli's Spurring — `{R}` instant. "Target creature gets +2/+0
 //! until end of turn. If you control a Huatli planeswalker, that
 //! creature gets +4/+0 until end of turn instead."

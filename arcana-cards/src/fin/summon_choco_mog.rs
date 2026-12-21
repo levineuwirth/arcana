@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Choco/Mog — `{2}{W}` white Enchantment Creature — Saga Bird Moogle.
 //! 3/3. I, II, III, IV — Stampede! — Other creatures you control get +1/+0 until end of turn.
 //! Final-chapter sacrifice is automatic (engine SBA).

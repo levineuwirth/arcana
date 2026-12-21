@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Brambles — `{2}{G}` 2/3 Plant Wall.
 //!
 //! * Defender.

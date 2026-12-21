@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kianne, Corrupted Memory — `{2}{G}{U}` 2/2 Legendary Illusion.
 //! "As long as Kianne's power is even, you may cast noncreature spells as
 //! though they had flash." (GAP — casting-permission static.)

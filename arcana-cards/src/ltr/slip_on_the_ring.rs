@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slip On the Ring — `{1}{W}` instant. "Exile target creature you
 //! own, then return it to the battlefield under your control. The Ring
 //! tempts you."

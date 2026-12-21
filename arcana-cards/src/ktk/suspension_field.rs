@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suspension Field — `{1}{W}` enchantment (Khans of Tarkir, 2014).
 //! "When this enchantment enters, you may exile target creature with
 //! toughness 3 or greater until this enchantment leaves the battlefield."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rasputin Dreamweaver — `{4}{W}{U}` 4/1 Legendary Human Wizard.
 //! Enters with seven dream counters.
 //! Remove a dream counter: Add {C}.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunhome Guildmage — `{R}{W}` 2/2 Human Wizard with two activated abilities.
 //!
 //! Oracle text:

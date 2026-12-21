@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pearled Unicorn — vanilla 2/2 white creature for `{2}{W}`.
 //! No abilities; a Unicorn at the standard bear rate for three mana.
 

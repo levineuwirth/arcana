@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gingerbread Cabin — Land — Forest. "({T}: Add {G}.) This land
 //! enters tapped unless you control three or more other Forests. When
 //! this land enters untapped, create a Food token."

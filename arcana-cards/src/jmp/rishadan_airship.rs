@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rishadan Airship — `{2}{U}` 3/1 Human Pirate with Flying.
 //! "This creature can block only creatures with flying."
 //!

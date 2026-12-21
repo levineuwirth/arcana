@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corrupted Roots — `{B}` enchantment — Aura.
 //! "Enchant Forest or Plains
 //!  Whenever enchanted land becomes tapped, its controller loses 2 life."

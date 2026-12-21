@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thundering Raiju — `{2}{R}{R}` 3/3 Spirit with Haste.
 //! "Haste.
 //!  Whenever this creature attacks, put a +1/+1 counter on target creature

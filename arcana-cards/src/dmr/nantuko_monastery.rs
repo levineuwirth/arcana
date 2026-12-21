@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nantuko Monastery — nonbasic land.
 //! "{T}: Add {C}." and "Threshold — {G}{W}: This land becomes a 4/4 green
 //! and white Insect Monk creature with first strike until end of turn.

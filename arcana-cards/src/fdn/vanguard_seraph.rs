@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vanguard Seraph — `{3}{W}` 3/3 Creature — Angel Warrior with Flying.
 //!
 //! * Flying (keyword).

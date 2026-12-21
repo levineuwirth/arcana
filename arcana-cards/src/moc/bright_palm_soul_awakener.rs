@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bright-Palm, Soul Awakener — `{1}{R}{G}{W}` 4/3 Legendary Fox Shaman.
 //!
 //! Oracle:

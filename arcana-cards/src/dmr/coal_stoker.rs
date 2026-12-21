@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coal Stoker — `{3}{R}` 3/3 red Elemental. "When this creature enters, if
 //! you cast it from your hand, add {R}{R}{R}."
 //!

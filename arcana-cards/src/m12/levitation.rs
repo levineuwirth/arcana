@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Levitation — `{2}{U}{U}` enchantment. "Creatures you control have
 //! flying."
 //!

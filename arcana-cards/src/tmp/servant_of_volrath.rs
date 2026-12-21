@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Servant of Volrath — `{2}{B}` 3/3 black Minion.
 //! "When this creature leaves the battlefield, sacrifice a creature."
 //! GAP: "leaves the battlefield" trigger not in the engine trigger condition catalog;

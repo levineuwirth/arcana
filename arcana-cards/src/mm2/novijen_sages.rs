@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Novijen Sages — `{4}{U}{U}` 0/0 Human Advisor Mutant with Graft 4.
 //!
 //! Oracle:

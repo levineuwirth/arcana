@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eiganjo Castle — Legendary Land (Champions of Kamigawa).
 //! "{T}: Add {W}." and "{W}, {T}: Prevent the next 2 damage that would
 //! be dealt to target legendary creature this turn." A white mana

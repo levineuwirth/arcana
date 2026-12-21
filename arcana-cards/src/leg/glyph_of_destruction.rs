@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glyph of Destruction — `{R}` instant. "Target blocking Wall you
 //! control gets +10/+0 until end of combat. Prevent all damage that
 //! would be dealt to it this turn. Destroy it at the beginning of the

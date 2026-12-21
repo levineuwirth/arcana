@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blazemire Verge — nonbasic land (Duskmourn: House of Horror, 2024).
 //! "{T}: Add {B}." and "{T}: Add {R}. Activate only if you control a
 //! Swamp or a Mountain." The control-a-Swamp-or-Mountain activation

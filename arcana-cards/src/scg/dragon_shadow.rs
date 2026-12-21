@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Shadow — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+0 and has fear. When a
 //!  creature with mana value 6 or greater enters, you may return this card

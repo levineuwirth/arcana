@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desert Drake — `{3}{R}` 2/2 Drake with Flying.
 //!
 //! # Rules references

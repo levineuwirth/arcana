@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tranquil Garden — nonbasic land.
 //! "{T}: Add {C}." and "{T}: Add {G} or {W}. This land doesn't untap
 //! during your next untap step."

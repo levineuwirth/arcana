@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Watchdog — `{3}` 1/2 Artifact Creature — Dog.
 //! "This creature blocks each combat if able.
 //!  As long as this creature is untapped, all creatures attacking you get

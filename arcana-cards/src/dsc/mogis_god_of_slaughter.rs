@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mogis, God of Slaughter — `{2}{B}{R}` 7/5 Legendary Enchantment Creature —
 //! God, with Indestructible.
 //! "As long as your devotion to black and red is less than seven, Mogis isn't a

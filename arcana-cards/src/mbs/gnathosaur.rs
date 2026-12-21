@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnathosaur — `{4}{R}{R}` 5/4 red Dinosaur.
 //! "Sacrifice an artifact: This creature gains trample until end of turn."
 //! GAP: ActivationCost only supports sacrifice-self (sacrifice: true); sacrificing

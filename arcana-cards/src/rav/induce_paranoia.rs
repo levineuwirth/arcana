@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Induce Paranoia — `{2}{U}{U}` instant. "Counter target spell. If
 //! {B} was spent to cast this spell, that spell's controller mills X
 //! cards, where X is the spell's mana value."

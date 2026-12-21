@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mystic Veil — `{1}{U}` enchantment — Aura.
 //! "You may cast this spell as though it had flash. If you cast it any time a
 //!  sorcery couldn't have been cast, the controller of the permanent it becomes

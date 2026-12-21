@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hauntwoods Shrieker — `{1}{G}{G}` 3/3 Beast Mutant.
 //! "Whenever this creature attacks, manifest dread." (GAP — no manifest-dread
 //! effect primitive; only Effect::Manifest exists, which is a different

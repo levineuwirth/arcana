@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deny the Divine — `{2}{U}` instant. "Counter target creature or
 //! enchantment spell. If that spell is countered this way, exile it
 //! instead of putting it into its owner's graveyard." Counter-then-

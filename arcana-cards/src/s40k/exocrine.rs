@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exocrine — `{X}{2}{R}` 2/2 Tyranid.
 //! Ravenous (gapped — not an available keyword; the "enters with X +1/+1
 //! counters, draw if X >= 5" rider is not expressible). Bio-plasmic

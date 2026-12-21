@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garruk, Savage Herald — `{4}{G}{G}` legendary planeswalker, starting loyalty 4.
 //! Subtype Garruk; mono-green.
 //!

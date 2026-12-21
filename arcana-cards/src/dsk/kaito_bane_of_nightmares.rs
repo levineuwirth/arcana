@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaito, Bane of Nightmares — `{2}{U}{B}` Legendary Planeswalker — Kaito, starting loyalty 5.
 //!
 //! Ninjutsu {1}{U}{B}.

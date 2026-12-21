@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zinnia, Valley's Voice — `{U}{R}{W}` 1/3 Legendary Bird Bard with Flying.
 //!
 //! * Zinnia gets +X/+0, where X is the number of other creatures you control with

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rootwater Diver — `{U}` 1/1 Merfolk.
 //! `{T}, Sacrifice this creature: Return target artifact card from your graveyard to your hand.`
 //! Tap + sacrifice self activation; targets an artifact card in the controller's graveyard.

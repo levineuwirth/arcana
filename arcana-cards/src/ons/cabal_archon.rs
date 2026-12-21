@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabal Archon — `{2}{B}` 2/2 black Human Cleric.
 //! `{B}, Sacrifice a Cleric: Target player loses 2 life and you gain 2 life.`
 //! GAP: ActivationCost has no "sacrifice a Cleric" (sacrifice permanent matching filter) cost field.

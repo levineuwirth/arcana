@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Icatian Javelineers — `{W}` 1/1 Human Soldier.
 //! This creature enters with a javelin counter on it.
 //! {T}, Remove a javelin counter from this creature: It deals 1 damage to any target.

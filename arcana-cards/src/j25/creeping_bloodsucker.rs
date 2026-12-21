@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Creeping Bloodsucker — `{1}{B}` 1/2 black Vampire creature.
 //! "At the beginning of your upkeep, this creature deals 1 damage to each opponent.
 //! You gain life equal to the damage dealt this way."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Body Dropper — `{B}{R}` 2/2 Devil Warrior.
 //!
 //! Oracle:

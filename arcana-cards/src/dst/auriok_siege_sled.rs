@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auriok Siege Sled — `{6}` 3/5 Artifact Creature — Juggernaut.
 //!
 //! * `{1}`: Target artifact creature blocks this creature this turn if

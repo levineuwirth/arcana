@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foster — `{2}{G}{G}` enchantment.
 //! "Whenever a creature you control dies, you may pay {1}. If you do,
 //! reveal cards from the top of your library until you reveal a creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Many Deeds of Belzenlok — `{1}{B}` Enchantment — Saga
 //!
 //! I — Exile up to one target Saga card from a graveyard. Copy its chapter I.

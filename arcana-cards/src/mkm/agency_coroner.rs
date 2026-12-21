@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agency Coroner — `{4}{B}` 3/6 Ogre Cleric.
 //! `{2}{B}, Sacrifice another creature: Draw a card. If the sacrificed creature was
 //! suspected, draw two cards instead.`

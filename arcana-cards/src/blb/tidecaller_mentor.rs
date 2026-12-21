@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tidecaller Mentor — `{1}{U}{B}` 3/3 Rat Wizard with Menace.
 //!
 //! "Threshold — When this creature enters, if there are seven or more

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rowan, Fearless Sparkmage — `{3}{R}{R}` Legendary Planeswalker — Rowan.
 //! Starting loyalty inferred 5.
 //! +1: Up to one target creature gets +3/+0 and gains first strike until end

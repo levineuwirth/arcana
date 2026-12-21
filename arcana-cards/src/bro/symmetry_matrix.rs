@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Symmetry Matrix — `{4}` artifact.
 //! "Whenever a creature you control with power equal to its toughness
 //! enters, you may pay {1}. If you do, draw a card."

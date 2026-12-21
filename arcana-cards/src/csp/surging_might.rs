@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surging Might — `{2}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2. Ripple 4."
 //!

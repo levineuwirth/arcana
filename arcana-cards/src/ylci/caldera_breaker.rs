@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caldera Breaker — `{3}{R}{R}{R}` 6/6 red Artifact Creature — Golem with Trample.
 //! ETB ("exile all Mountain cards from your library; when you do, deal that
 //! much damage to a target …") combines a library-wide exile with a reflexive

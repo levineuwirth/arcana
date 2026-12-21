@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Afflicted Deserter // Werewolf Ransacker (transforming DFC, layout "transform")
 //!
 //! Front face: Afflicted Deserter — {3}{R} Creature — Human Werewolf, 3/2.

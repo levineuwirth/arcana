@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra, Fire of Kaladesh // Chandra, Roaring Flame (transforming DFC, layout "transform").
 //!
 //! Front face — Legendary Creature — Human Shaman, 2/2, red:

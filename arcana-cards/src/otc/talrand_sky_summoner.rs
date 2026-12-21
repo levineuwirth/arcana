@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talrand, Sky Summoner — `{2}{U}{U}` 2/2 legendary blue Merfolk Wizard.
 //! "Whenever you cast an instant or sorcery spell, create a 2/2 blue Drake creature
 //! token with flying."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scouring Swarm — `{1}{B}{G}` 1/1 Creature — Insect.
 //! Flying.
 //! Whenever you sacrifice a land, create a tapped token that's a copy of

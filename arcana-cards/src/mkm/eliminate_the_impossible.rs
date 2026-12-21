@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eliminate the Impossible — `{1}{U}` instant. Investigate (create
 //! a Clue token) + opponents' creatures get -2/-0 until end of turn +
 //! clear suspected. Clue token + bulk-debuff via ForEach over filtered

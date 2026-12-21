@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Survey the Wreckage — `{4}{R}` sorcery. "Destroy target land.
 //! Create a 1/1 red Goblin creature token."
 

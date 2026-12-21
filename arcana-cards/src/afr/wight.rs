@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wight — `{1}{B}` 3/2 Creature — Zombie Soldier.
 //! "This creature enters tapped." — wired as an ETB trigger that taps itself.
 //! "Life Drain — Whenever a creature dealt damage by this creature this turn

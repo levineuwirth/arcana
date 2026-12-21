@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Straw Golem — `{1}` 2/3 colorless artifact creature Golem. "When an opponent
 //! casts a creature spell, sacrifice this creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Panther Warriors — vanilla 6/3 green creature for `{4}{G}`.
 //! No abilities; a Cat Warrior with high power for its five-mana cost.
 

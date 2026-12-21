@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sap Vitality — `{B}{B}` instant. "Sap Vitality deals 3 damage to
 //! target creature or planeswalker. Choose a creature card in your
 //! hand. It perpetually gets +3/+0." 'Perpetual' (Alchemy) buff in

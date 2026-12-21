@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gutsplitter Gang — `{3}{B}` 6/6 black Goblin Berserker.
 //! "At the beginning of your first main phase, you may blight 2. If you don't,
 //! you lose 3 life."

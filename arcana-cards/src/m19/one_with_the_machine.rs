@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! One with the Machine — `{3}{U}` sorcery, "Draw cards equal to the greatest
 //! mana value among artifacts you control."
 

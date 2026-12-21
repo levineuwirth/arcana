@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defiant Elf — `{G}` 1/1 Elf with Trample.
 //!
 //! # Rules references

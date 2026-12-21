@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drowner Initiate — `{U}` 1/1 blue Merfolk Wizard. "Whenever a player casts
 //! a blue spell, you may pay {1}. If you do, target player mills two cards."
 //!

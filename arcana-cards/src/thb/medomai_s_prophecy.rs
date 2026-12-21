@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Medomai's Prophecy — `{1}{U}` blue Enchantment — Saga. 4 chapters.
 //! I — Scry 2.
 //! II — Choose a card name.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Redoubled Stormsinger — `{2}{R}` 3/3 Orc Wizard with First strike.
 //!
 //! Oracle:

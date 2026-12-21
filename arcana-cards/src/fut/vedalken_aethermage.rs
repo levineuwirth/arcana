@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vedalken Aethermage — `{1}{U}` 1/2 Vedalken Wizard.
 //! Flash. ETB: return target Sliver to its owner's hand.
 //! Wizardcycling {3} (a typecycling variant — emitted as generic Cycling {3}).

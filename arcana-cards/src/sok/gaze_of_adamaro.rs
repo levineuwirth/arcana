@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gaze of Adamaro — `{2}{R}{R}` instant — Arcane. "Gaze of Adamaro deals
 //! damage to target player equal to the number of cards in that player's
 //! hand."

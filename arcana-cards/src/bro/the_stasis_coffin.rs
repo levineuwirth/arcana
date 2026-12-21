@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Stasis Coffin — `{3}` legendary artifact.
 //! "{2}, {T}, Exile The Stasis Coffin: You gain protection from everything
 //! until your next turn." Player protection-from-everything is approximated

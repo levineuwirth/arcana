@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barbed Battlegear — `{3}` artifact — Equipment.
 //! "Equipped creature gets +4/-1. Equip {2}." The +4/-1 static is
 //! installed as a layer-7c `attached_pt` continuous effect via an ETB

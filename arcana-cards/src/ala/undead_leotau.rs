@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undead Leotau — `{5}{B}` 3/4 Zombie Cat.
 //! "{R}: This creature gets +1/-1 until end of turn.
 //!  Unearth {2}{B} (...)"

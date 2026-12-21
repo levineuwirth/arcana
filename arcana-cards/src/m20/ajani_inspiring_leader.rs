@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani, Inspiring Leader — `{4}{W}{W}` legendary planeswalker, starting loyalty 5.
 //!
 //! +2: You gain 2 life. Put two +1/+1 counters on up to one target creature.

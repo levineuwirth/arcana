@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maga, Traitor to Mortals — `{X}{B}{B}{B}` 0/0 Legendary Human Wizard.
 //!
 //! Oracle:

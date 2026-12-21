@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warden of Evos Isle — `{2}{U}` 2/2 blue Bird Wizard.
 //! Flying. "Creature spells with flying you cast cost {1} less to cast."
 //!

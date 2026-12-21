@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Entomb — `{B}` instant. "Search your library for a card, put that
 //! card into your graveyard, then shuffle."
 

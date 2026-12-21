@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urborg Stalker — `{3}{B}` 2/4 black creature. "At the beginning of each
 //! player's upkeep, if that player controls a nonblack, nonland permanent, this
 //! creature deals 1 damage to that player."

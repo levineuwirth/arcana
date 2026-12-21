@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alphinaud Leveilleur — `{3}{U}` 2/4 Legendary Elf Wizard.
 //! * Partner with Alisaie Leveilleur (ETB: target player may tutor the partner
 //!   into hand). Partner / Partner-with are not usable KeywordAbility variants,

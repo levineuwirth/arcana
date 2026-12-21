@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harvestrite Host — `{2}{W}` 3/3 white Rabbit Citizen creature.
 //! "Whenever this creature or another Rabbit you control enters, target creature you
 //! control gets +1/+0 until end of turn. Then draw a card if this is the second time

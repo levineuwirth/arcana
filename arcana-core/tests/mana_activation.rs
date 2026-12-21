@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5cg: `is_mana_activation`, the read-only accessor a rollout rule uses
 //! to tell a mana ability from every other action. It reads the ability the
 //! action's flat index names in each of the index's three tiers: a registry

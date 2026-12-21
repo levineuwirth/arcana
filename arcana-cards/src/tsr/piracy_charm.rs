@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Piracy Charm — `{U}` instant. "Choose one — Target creature gains
 //! islandwalk until end of turn; or target creature gets +2/-1 until end of
 //! turn; or target player discards a card."

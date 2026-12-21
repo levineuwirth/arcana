@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra's Pyrohelix — `{1}{R}` instant. "Chandra's Pyrohelix deals
 //! 2 damage divided as you choose among one or two targets."
 //!

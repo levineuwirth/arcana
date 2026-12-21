@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! World Breaker — `{6}{G}` 5/7 colorless Eldrazi with Devoid and Reach.
 //!
 //! "Devoid (This card has no color.)

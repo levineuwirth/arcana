@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Morophon, the Boundless — `{7}` 6/6 Legendary Shapeshifter with Changeling.
 //! "As Morophon enters, choose a creature type."
 //! "Spells of the chosen type you cast cost {W}{U}{B}{R}{G} less to cast."

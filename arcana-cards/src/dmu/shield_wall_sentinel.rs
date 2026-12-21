@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shield-Wall Sentinel — `{4}` 1/3 colorless Artifact Creature — Golem
 //! with Defender.
 //! "When this creature enters, you may search your library for a creature

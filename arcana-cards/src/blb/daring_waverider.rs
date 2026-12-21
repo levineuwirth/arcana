@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daring Waverider — `{4}{U}{U}` 4/4 blue Otter Wizard. "When this creature
 //! enters, you may cast target instant or sorcery card with mana value 4 or
 //! less from your graveyard without paying its mana cost. If that spell would

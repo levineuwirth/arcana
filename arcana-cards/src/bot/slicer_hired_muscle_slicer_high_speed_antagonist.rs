@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slicer, Hired Muscle // Slicer, High-Speed Antagonist
 //!
 //! Front: Legendary Artifact Creature — Robot 3/4. Double strike, Haste.

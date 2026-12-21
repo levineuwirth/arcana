@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goliath Daydreamer — `{2}{R}{R}` 4/4 Giant Wizard.
 //! Whenever you cast an instant or sorcery spell from your hand, exile
 //! that card with a dream counter on it instead of putting it into your

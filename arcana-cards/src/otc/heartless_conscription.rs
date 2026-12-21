@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heartless Conscription — `{6}{B}{B}` sorcery. "Exile all
 //! creatures. For each card exiled this way, you may play that card
 //! for as long as it remains exiled, and mana of any type can be

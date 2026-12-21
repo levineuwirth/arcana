@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Claws of Gix — `{0}` artifact (Urza's Saga).
 //! "{1}, Sacrifice a permanent: You gain 1 life."
 //!

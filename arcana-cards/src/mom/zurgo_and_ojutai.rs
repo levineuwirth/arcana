@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zurgo and Ojutai — `{2}{U}{R}{W}` 4/4 Legendary Orc Dragon with Flying and Haste.
 //! "Zurgo and Ojutai has hexproof as long as it entered this turn.
 //!  Whenever one or more Dragons you control deal combat damage to a player or

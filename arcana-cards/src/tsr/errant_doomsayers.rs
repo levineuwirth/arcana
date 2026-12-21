@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Errant Doomsayers — `{1}{W}` 1/1 white Human Rebel. "{T}: Tap target
 //! creature with toughness 2 or less."
 

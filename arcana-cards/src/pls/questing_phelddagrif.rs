@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Questing Phelddagrif — `{1}{G}{W}{U}` 4/4 Phelddagrif (G/W/U).
 //!
 //! Three pip-activated abilities, each pumping/buffing this creature with a

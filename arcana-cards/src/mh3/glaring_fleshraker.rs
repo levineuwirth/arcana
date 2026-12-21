@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glaring Fleshraker — `{2}{C}` 2/2 Creature — Eldrazi Drone.
 //!
 //! * Whenever you cast a colorless spell, create a 0/1 colorless Eldrazi Spawn

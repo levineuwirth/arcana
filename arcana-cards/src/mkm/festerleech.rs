@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Festerleech — `{B}` 1/1 Zombie Leech.
 //! Whenever this creature deals combat damage to a player, you mill two
 //! cards.

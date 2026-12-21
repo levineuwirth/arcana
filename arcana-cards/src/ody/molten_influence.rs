@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Molten Influence — `{1}{R}` instant. "Counter target instant or
 //! sorcery spell unless its controller has Molten Influence deal 4
 //! damage to them."

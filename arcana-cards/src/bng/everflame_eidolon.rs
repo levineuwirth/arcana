@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Everflame Eidolon — `{1}{R}` 1/1 Enchantment Creature — Spirit.
 //!
 //! Oracle:

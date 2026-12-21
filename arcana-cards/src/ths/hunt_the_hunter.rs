@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hunt the Hunter — `{G}` sorcery. "Target green creature you
 //! control gets +2/+2 until end of turn. It fights target green
 //! creature an opponent controls."

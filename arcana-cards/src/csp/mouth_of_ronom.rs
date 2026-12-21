@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mouth of Ronom — snow nonbasic land.
 //! "{T}: Add {C}." and "{4}{S}, {T}, Sacrifice this land: It deals 4
 //! damage to target creature." Snow supertype on the characteristics;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hazoret the Fervent — `{3}{R}` 5/4 Legendary God.
 //! Indestructible, haste. "Hazoret can't attack or block unless you have one
 //! or fewer cards in hand." (A1.5bq; a printed static since A1.5br.)

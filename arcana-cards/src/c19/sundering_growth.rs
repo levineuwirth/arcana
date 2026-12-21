@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sundering Growth — `{G/W}{G/W}` instant. "Destroy target artifact
 //! or enchantment, then populate." Populate (token copy) is not in
 //! the catalog; destroy the target and GAP the populate.

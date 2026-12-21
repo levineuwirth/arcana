@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cerebral Download — `{4}{U}` instant. "Surveil X, where X is the
 //! number of artifacts you control. Then draw three cards."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vraska's Scorn — `{2}{B}{B}` sorcery. "Target opponent loses 4
 //! life. You may search your library and/or graveyard for a card
 //! named Vraska, Scheming Gorgon…" Named-card search across library

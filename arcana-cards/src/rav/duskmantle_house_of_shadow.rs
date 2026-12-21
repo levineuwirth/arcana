@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duskmantle, House of Shadow — nonbasic land (Guildpact).
 //! "{T}: Add {C}." and "{U}{B}, {T}: Target player mills a card."
 //!

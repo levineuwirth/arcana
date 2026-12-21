@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Waxen Shapethief — `{3}{U}` 0/0 Shapeshifter with Flash and Cycling {2}.
 //! "You may have this creature enter as a copy of an artifact or creature you
 //!  control." (copy-on-entry replacement — GAP)

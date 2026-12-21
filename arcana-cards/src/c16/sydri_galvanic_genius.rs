@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sydri, Galvanic Genius — `{W}{U}{B}` 2/2 Legendary Human Artificer.
 //! "{U}: Target noncreature artifact becomes an artifact creature with
 //! power and toughness each equal to its mana value until end of turn.

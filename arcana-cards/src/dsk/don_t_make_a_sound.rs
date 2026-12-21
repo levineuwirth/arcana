@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Don't Make a Sound — `{1}{U}` instant. "Counter target spell
 //! unless its controller pays {2}. If they do, surveil 2." We can't
 //! conditionally branch on whether the {2} was paid — best effort:

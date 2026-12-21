@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shore Lurker — `{3}{W}` 3/3 Merfolk Scout with Flying.
 //! "When this creature enters, surveil 1."
 //!

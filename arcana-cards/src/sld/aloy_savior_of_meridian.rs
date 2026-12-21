@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aloy, Savior of Meridian — `{3}{G}{U}` 3/5 Legendary Human Warrior
 //! with Vigilance and Reach.
 //! "In You, All Things Are Possible — Whenever one or more artifact

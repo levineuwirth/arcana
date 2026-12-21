@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Relic Sloth — `{3}{R}{W}` 4/4 Sloth Beast with Vigilance and Menace.
 //! Both abilities are evergreen keywords; nothing beyond the keyword line.
 

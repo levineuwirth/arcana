@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swordwise Centaur — vanilla 3/2 green creature for `{G}{G}`.
 //! No abilities; pure stats.
 

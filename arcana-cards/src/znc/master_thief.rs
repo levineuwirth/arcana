@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master Thief — `{2}{U}{U}` 2/2 blue Creature — Human Rogue.
 //! "When this creature enters, gain control of target artifact for as long
 //! as you control this creature."

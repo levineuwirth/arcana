@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood Bairn — `{2}{B}` 2/2 Creature — Vampire.
 //! `Sacrifice another creature: This creature gets +2/+2 until end of turn.`
 //! NOTE: "Sacrifice another creature" — ActivationCost.sacrifice = true sacrifices SELF.

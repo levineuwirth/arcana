@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Reveler — `{1}{R}` 2/1 red Satyr.
 //! "{R}, Sacrifice this creature: Destroy target artifact."
 

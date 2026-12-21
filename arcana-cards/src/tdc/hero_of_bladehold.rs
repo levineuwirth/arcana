@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hero of Bladehold — `{2}{W}{W}` 3/4 Human Knight.
 //! Battle cry.
 //! "Whenever this creature attacks, create two 1/1 white Soldier creature

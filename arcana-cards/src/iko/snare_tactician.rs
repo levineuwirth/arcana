@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snare Tactician — `{2}{W}` 2/3 white creature (Human Soldier).
 //! "Whenever you cycle a card, tap target creature an opponent
 //! controls."

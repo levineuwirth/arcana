@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meddling Kids — `{2}{W}{U}` 2/3 Human Child.
 //! As this creature enters, choose a word with four or more letters.
 //! Spells with the chosen word in their text box can't be cast.

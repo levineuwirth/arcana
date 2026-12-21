@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Impostor — `{2}{B}` 2/2 Vampire Assassin (black).
 //! "{4}{B}{B}: Exile target creature and put a +1/+1 counter on this creature.
 //!  This creature has all activated abilities of all creature cards exiled

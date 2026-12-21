@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bag End Porter — `{3}{G}` 4/4 green Creature — Dwarf.
 //! "Whenever this creature attacks, it gets +X/+X until end of turn, where X
 //! is the number of legendary creatures you control."

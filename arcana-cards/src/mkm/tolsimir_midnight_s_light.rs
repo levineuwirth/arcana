@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tolsimir, Midnight's Light — `{2}{G}{W}{W}` 3/2 Legendary Creature — Elf Scout.
 //!
 //! * Lifelink (keyword).

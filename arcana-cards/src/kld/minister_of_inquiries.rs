@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minister of Inquiries — `{U}` 1/2 Vedalken Advisor.
 //! "When this creature enters, you get {E}{E}."
 //! "{T}, Pay {E}: Target player mills three cards."

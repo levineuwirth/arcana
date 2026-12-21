@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anthroplasm — `{2}{U}{U}` 0/0 Shapeshifter.
 //! "This creature enters with two +1/+1 counters on it."
 //! "{X}, {T}: Remove all +1/+1 counters from this creature and put X +1/+1

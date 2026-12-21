@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skullmane Baku — `{3}{B}{B}` 2/1 black Spirit.
 //!
 //! * "Whenever you cast a Spirit or Arcane spell, you may put a ki

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Innocent Traveler // Malicious Invader
 //!
 //! Front face: `{2}{B}{B}` Creature — Human 1/3.

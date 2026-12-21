@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crystalline Armor — `{3}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 for each land you
 //!  control and has trample."

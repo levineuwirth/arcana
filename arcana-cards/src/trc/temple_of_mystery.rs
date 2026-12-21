@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temple of Mystery — nonbasic land (Theros, 2013).
 //! "This land enters tapped."
 //! "When this land enters, scry 1."

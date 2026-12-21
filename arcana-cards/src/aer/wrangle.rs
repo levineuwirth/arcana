@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrangle — `{1}{R}` sorcery.
 //! "Gain control of target creature with power 4 or less until end of turn.
 //! Untap that creature. It gains haste until end of turn."

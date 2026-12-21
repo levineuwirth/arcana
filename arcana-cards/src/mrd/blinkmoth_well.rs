@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blinkmoth Well — Land.
 //! "{T}: Add {C}." and "{2}, {T}: Tap target noncreature artifact."
 

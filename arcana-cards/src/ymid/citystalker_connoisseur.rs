@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Citystalker Connoisseur — `{3}{B}` 3/3 Vampire with Deathtouch.
 //! "When this creature enters, target opponent discards a nonland card
 //! with the greatest mana value among cards in their hand. Create a

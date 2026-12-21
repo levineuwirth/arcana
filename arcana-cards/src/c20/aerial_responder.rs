@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aerial Responder — `{1}{W}{W}` 2/3 Dwarf Soldier with Flying, Vigilance,
 //! and Lifelink.
 //!

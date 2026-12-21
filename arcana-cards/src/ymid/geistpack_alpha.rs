@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geistpack Alpha — `{3}{G}` 5/4 Wolf with Trample.
 //! "When Geistpack Alpha dies, seek a permanent card with mana value equal to
 //! the number of lands you control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ribbons of Night — `{4}{B}` sorcery. "Ribbons of Night deals 4 damage to
 //! target creature and you gain 4 life. If {U} was spent to cast this spell,
 //! draw a card."

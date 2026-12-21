@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Structural Collapse — `{5}{R}` sorcery. "Target player sacrifices
 //! an artifact and a land of their choice. Structural Collapse deals
 //! 2 damage to that player."

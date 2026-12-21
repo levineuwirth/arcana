@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benthic Djinn — `{2}{U}{B}` 5/3 Creature — Djinn.
 //!
 //! * Islandwalk → `KeywordAbility::Landwalk(intern("Island"))`.

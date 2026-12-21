@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Academy Journeymage — `{4}{U}` 3/2 Human Wizard.
 //! "This spell costs {1} less to cast if you control a Wizard." (GAP)
 //! "When this creature enters, return target creature an opponent controls to

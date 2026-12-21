@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scorn-Blade Berserker — `{B}` 0/1 Human Berserker.
 //! Backup 1 (ETB: put a +1/+1 counter on target creature; if another
 //! creature, it gains an ability — the granted ability is a GAP).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soilshaper — `{1}{G}` 1/1 green Spirit. "Whenever you cast a
 //! Spirit or Arcane spell, target land becomes a 3/3 creature until
 //! end of turn. It's still a land."

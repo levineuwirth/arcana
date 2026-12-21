@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Perrie, the Pulverizer — `{1}{G}{W}{U}` 3/3 Legendary Rhino Soldier.
 //! "When Perrie enters, put a shield counter on target creature."
 //! "Whenever Perrie attacks, target creature you control gains trample and

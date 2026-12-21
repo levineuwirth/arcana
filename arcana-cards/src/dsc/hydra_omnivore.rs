@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hydra Omnivore — `{4}{G}{G}` 8/8 green creature (Hydra).
 //! "Whenever this creature deals combat damage to an opponent, it deals
 //! that much damage to each other opponent."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frodo, Determined Hero — `{1}{W}` 2/2 Legendary Halfling Warrior.
 //! "Whenever Frodo enters or attacks, you may attach target Equipment you
 //! control with mana value 2 or 3 to Frodo. During your turn, prevent all

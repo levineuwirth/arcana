@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hurl into History — `{3}{U}{U}` instant. "Counter target artifact
 //! or creature spell. Discover X, where X is that spell's mana value."
 //!

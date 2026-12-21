@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vodalian War Machine — `{1}{U}{U}` 0/4 Wall with Defender.
 //! "Tap an untapped Merfolk you control: This creature can attack this
 //! turn as though it didn't have defender."

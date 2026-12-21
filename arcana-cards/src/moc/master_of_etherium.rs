@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master of Etherium — `{2}{U}` */* Artifact Creature — Vedalken Wizard (U).
 //! Both abilities are continuous statics with no triggered/activated component, so
 //! both are GAP'd. Its */* CDA is unrepresentable in the Fixed-only P/T surface;

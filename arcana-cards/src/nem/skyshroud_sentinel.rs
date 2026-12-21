@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyshroud Sentinel — `{2}{G}` 1/1 green Elf creature.
 //! "When this creature enters, you may search your library for up to three cards named
 //! Skyshroud Sentinel, reveal them, put them into your hand, then shuffle."

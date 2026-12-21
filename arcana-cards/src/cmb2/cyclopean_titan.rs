@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cyclopean Titan — `{4}{B}{B}{B}{B}` 8/4 Zombie Giant.
 //!
 //! * When Cyclopean Titan dies, two target lands become Swamps. Exile

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nut Collector — `{5}{G}` 1/1 Human Druid.
 //! At the beginning of your upkeep, you may create a 1/1 green Squirrel token.
 //! Threshold — All Squirrels get +2/+2 while you have 7+ cards in graveyard

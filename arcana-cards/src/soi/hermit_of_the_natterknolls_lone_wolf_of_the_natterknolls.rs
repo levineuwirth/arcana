@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hermit of the Natterknolls // Lone Wolf of the Natterknolls
 //! {2}{G} Creature — Human Werewolf (2/3) // Creature — Werewolf
 //! Front: Whenever an opponent casts a spell during your turn, draw a card.

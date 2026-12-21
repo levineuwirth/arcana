@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chaos Mutation — `{3}{U}{R}` instant. "Exile any number of target
 //! creatures controlled by different players. For each creature exiled
 //! this way, its controller reveals cards from the top of their library

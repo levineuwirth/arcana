@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plaguebearer — `{1}{B}` 1/1 black Zombie.
 //! "{X}{X}{B}: Destroy target nonblack creature with mana value X."
 //!

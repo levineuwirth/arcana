@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shatterstorm — `{2}{R}{R}` sorcery. "Destroy all artifacts. They
 //! can't be regenerated." GAP: 'can't be regenerated' rider.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Milling Runner — `{U/B}{U/B}{U/B}` 1/2 Legendary Cat Gamer.
 //! Islandwalk, swampwalk. Whenever it deals combat damage to a player,
 //! target player mills three cards. Ready to run (Commander variant rule).

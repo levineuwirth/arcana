@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atarka Pummeler — `{4}{R}` 4/5 red Ogre Warrior. "Formidable — {3}{R}{R}:
 //! Creatures you control gain menace until end of turn. Activate only if
 //! creatures you control have total power 8 or greater."

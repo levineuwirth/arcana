@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mentor of the Meek — `{2}{W}` 2/2 white Human Soldier. "Whenever another
 //! creature you control with power 2 or less enters, you may pay {1}. If you
 //! do, draw a card." ZoneChange trigger on friendly creature with power ≤ 2;

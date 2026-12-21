@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pulsemage Advocate — `{2}{W}` 1/3 white Human Cleric.
 //! "{T}: Return three target cards from an opponent's graveyard to their hand.
 //! Return target creature card from your graveyard to the battlefield."

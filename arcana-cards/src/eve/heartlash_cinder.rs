@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heartlash Cinder — `{1}{R}` 1/1 Elemental Warrior with Haste.
 //! "Chroma — When this creature enters, it gets +X/+0 until end of
 //! turn, where X is the number of red mana symbols in the mana costs

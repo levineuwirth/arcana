@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ingenious Leonin — `{4}{W}` 4/4 white Cat Soldier.
 //! "{3}{W}: Put a +1/+1 counter on another target attacking creature you
 //! control. If that creature is a Cat, it gains first strike until end of

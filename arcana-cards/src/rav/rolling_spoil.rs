@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rolling Spoil — `{2}{G}{G}` sorcery. "Destroy target land. If {B} was
 //! spent to cast this spell, all creatures get -1/-1 until end of turn."
 //! The 'spent-to-cast' condition isn't surfaced by the catalog — we

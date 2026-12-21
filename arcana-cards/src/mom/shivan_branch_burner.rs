@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shivan Branch-Burner — `{5}{R}{R}` 4/4 Dragon with Flying and Haste.
 //!
 //! Convoke (not modeled — see GAP), Flying, Haste.

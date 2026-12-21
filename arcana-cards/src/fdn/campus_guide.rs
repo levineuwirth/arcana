@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Campus Guide — `{2}` 2/1 colorless Artifact Creature — Golem.
 //! "When this creature enters, you may search your library for a basic land
 //! card, reveal it, then shuffle and put that card on top."

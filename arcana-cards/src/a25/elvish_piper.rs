@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Piper — `{3}{G}` 1/1 green Elf Shaman.
 //! `{G}, {T}: You may put a creature card from your hand onto the
 //! battlefield.`

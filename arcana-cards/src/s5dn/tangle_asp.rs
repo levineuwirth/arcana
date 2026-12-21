@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tangle Asp — `{1}{G}` 1/2 green Snake.
 //! "Whenever this creature blocks or becomes blocked by a creature, destroy that creature at end of combat."
 //! GAP: "at end of combat" timing — destroy is emitted immediately; DelayedAction::Destroy at EndOfCombat step not modeled.

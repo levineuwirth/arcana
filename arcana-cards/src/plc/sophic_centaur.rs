@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sophic Centaur — `{3}{G}` 1/1 green Centaur Spellshaper.
 //! "{2}{G}{G}, {T}, Discard a card: You gain 2 life for each card in your hand."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thundering Wurm — `{2}{G}` 4/4 green Wurm.
 //! "When this creature enters, sacrifice it unless you discard a land card."
 //! GAP: the payment is a TYPED discard ("a land card"), but

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sivriss, Nightmare Speaker — `{3}{B}` 3/3 Legendary Snake Cleric Warlock.
 //! "{T}, Sacrifice another creature or an artifact: For each opponent, you mill a
 //! card, then return that card from your graveyard to your hand unless that player

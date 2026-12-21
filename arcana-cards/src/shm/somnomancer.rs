@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Somnomancer — `{1}{W/U}` 2/1 Creature — Kithkin Wizard.
 //! "When this creature enters, you may tap target creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bramblecrush — `{2}{G}{G}` sorcery. "Destroy target noncreature
 //! permanent."
 

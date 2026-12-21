@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hurkyl, Master Wizard — `{1}{U}{U}` 2/4 Legendary blue Human Wizard Advisor.
 //! "At the beginning of your end step, if you've cast a noncreature spell this
 //! turn, reveal the top five cards of your library. For each card type among

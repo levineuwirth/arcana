@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serra Aviary — `{3}{W}` World enchantment. "Creatures with flying
 //! get +1/+1."
 //!

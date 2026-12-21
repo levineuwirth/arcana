@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cephalid Inkshrouder — `{2}{U}` 2/1 Octopus.
 //! `Discard a card: This creature gains shroud until end of turn and can't be blocked this turn.`
 //! The "Discard a card" cost is modeled via the `discard_other` activation

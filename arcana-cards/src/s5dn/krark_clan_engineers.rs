@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krark-Clan Engineers — `{3}{R}` 2/2 red Goblin Artificer.
 //! "{R}, Sacrifice two artifacts: Destroy target artifact."
 //!

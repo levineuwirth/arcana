@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kastral, the Windcrested — `{3}{W}{U}` 4/5 Legendary Bird Scout.
 //!
 //! Flying.

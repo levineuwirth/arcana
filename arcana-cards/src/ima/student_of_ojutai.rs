@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Student of Ojutai — `{3}{W}` 2/4 white Creature — Human Monk.
 //! "Whenever you cast a noncreature spell, you gain 2 life."
 

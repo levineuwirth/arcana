@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wizards of Thay — `{3}{U}` 3/3 Human Wizard.
 //! Myriad → GAP (not a keyword variant; token-copy-per-opponent attack mechanic).
 //! "Instant and sorcery spells you cast cost {1} less to cast." → GAP (cost reduction).

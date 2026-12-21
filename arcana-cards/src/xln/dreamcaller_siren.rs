@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreamcaller Siren — `{2}{U}{U}` 3/3 Siren Pirate with Flash and Flying.
 //! "This creature can block only creatures with flying." (Static block
 //! restriction — GAP'd.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sidequest: Hunt the Mark // Yiazmat, Ultimate Mark — `{3}{B}{B}` black transforming DFC (CR 712).
 //!
 //! Front face (Sidequest: Hunt the Mark): Enchantment.

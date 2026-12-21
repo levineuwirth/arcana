@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Activated-ability timing (A1.5s). An ability whose text sets no timing
 //! restriction can be activated whenever its controller has priority
 //! (CR 602.2): on any player's turn and with spells on the stack. "Activate

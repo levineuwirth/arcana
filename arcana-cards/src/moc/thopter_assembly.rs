@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thopter Assembly — `{6}` 5/5 Artifact Creature — Thopter with Flying.
 //!
 //! Oracle:

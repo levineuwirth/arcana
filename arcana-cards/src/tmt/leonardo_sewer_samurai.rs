@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonardo, Sewer Samurai — `{3}{W}` 3/3 Legendary Mutant Ninja Turtle Samurai
 //! with Double strike.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! They Went This Way — `{2}{G}` sorcery. "Search your library for a
 //! basic land card, put it onto the battlefield tapped, then shuffle.
 //! Investigate." The Clue token's '{2}, Sacrifice: Draw a card'

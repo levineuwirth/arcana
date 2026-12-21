@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wilt-Leaf Liege — `{1}{G/W}{G/W}{G/W}` 4/4 Elf Knight (G/W).
 //! All three lines are statics with no triggered/activated form: two anthem
 //! continuous effects (other green / other white creatures you control get

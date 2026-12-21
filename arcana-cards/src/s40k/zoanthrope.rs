@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zoanthrope — `{X}{U}{R}` 0/0 Creature — Tyranid.
 //! Ravenous (enters with X +1/+1 counters; if X >= 5 draw a card on ETB).
 //! Flying, ward {2}.

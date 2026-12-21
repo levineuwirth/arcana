@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stun Sniper — `{R}{W}` 1/1 red/white Human Archer.
 //! "{1}, {T}: This creature deals 1 damage to target creature. Tap that creature."
 

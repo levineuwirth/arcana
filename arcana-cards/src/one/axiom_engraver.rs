@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Axiom Engraver — `{1}{R}` 1/3 Phyrexian Wizard.
 //! Enters with two oil counters.
 //! {T}, Remove an oil counter, Discard a card: Draw a card.

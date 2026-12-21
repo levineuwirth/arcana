@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bonethorn Valesk — `{4}{R}` 4/2 red Beast. "Whenever a permanent is turned face
 //! up, this creature deals 1 damage to any target."
 //! GAP: No TriggerCondition for "a permanent is turned face up". Using closest

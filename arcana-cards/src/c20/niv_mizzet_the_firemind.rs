@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Niv-Mizzet, the Firemind — `{2}{U}{U}{R}{R}` 4/4 Legendary Dragon Wizard (U/R).
 //! Flying.
 //! "Whenever you draw a card, Niv-Mizzet deals 1 damage to any target."

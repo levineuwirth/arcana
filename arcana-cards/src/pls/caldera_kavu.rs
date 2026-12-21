@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caldera Kavu — `{2}{R}` 2/2 red Kavu.
 //! {1}{B}: This creature gets +1/+1 until end of turn.
 //! {G}: This creature becomes the color of your choice until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Layer-3 semantic gate: stub detection.
 //!
 //! Layers 1 (compiles) and 2 (structural fingerprint matches

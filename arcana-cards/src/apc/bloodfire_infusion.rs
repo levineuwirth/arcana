@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodfire Infusion — `{2}{R}` enchantment — Aura.
 //! "Enchant creature you control. {R}, Sacrifice enchanted creature: This
 //!  Aura deals damage equal to the sacrificed creature's power to each

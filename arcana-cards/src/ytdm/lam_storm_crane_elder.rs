@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lam, Storm Crane Elder — `{2}{W}{W}` 3/3 Legendary Human Monk.
 //!
 //! * "Prowess" — not a supported KeywordAbility for this card class, GAP

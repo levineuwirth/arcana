@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emrakul's Evangel — `{2}{G}` 3/2 green Human Horror.
 //! "{T}, Sacrifice this creature and any number of other non-Eldrazi creatures:
 //! Create a 3/2 colorless Eldrazi Horror creature token for each creature

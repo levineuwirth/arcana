@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaervek, the Punisher — `{1}{B}{B}` 3/3 Legendary Human Warlock.
 //! "Whenever you commit a crime, exile up to one target black card from your
 //! graveyard and copy it. You may cast the copy. If you do, you lose 2 life."

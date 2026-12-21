@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Unity — `{1}{W}` 1/3 Angel Cleric.
 //! Flying, lifelink.
 //! Whenever Angel of Unity enters or you cast a party spell, choose a party

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fiendish Duo — `{4}{R}{R}` 5/5 Devil with First strike.
 //! If a source would deal damage to an opponent, it deals double that
 //! damage to that player instead.

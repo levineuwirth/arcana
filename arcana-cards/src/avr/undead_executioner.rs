@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undead Executioner — `{3}{B}` 2/2 black Zombie.
 //! "When this creature dies, target creature gets -2/-2 until end of turn."
 

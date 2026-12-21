@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gorgon's Head — `{1}` artifact — Equipment (Theros, 2013).
 //! "Equipped creature has deathtouch. Equip {2}."
 //! The Equip activation is wired via the builder; the deathtouch half

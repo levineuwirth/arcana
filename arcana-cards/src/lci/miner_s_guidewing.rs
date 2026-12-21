@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Miner's Guidewing — `{W}` 1/1 Bird with Flying and Vigilance.
 //! "When this creature dies, target creature you control explores."
 

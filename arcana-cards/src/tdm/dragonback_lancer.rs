@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragonback Lancer — `{3}{W}` 3/3 Creature — Human Soldier.
 //!
 //! Oracle:

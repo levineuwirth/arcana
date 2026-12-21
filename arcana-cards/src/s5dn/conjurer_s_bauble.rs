@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conjurer's Bauble — `{1}` artifact (Fifth Dawn).
 //! "{T}, Sacrifice this artifact: Put up to one target card from your
 //! graveyard on the bottom of your library. Draw a card." The target

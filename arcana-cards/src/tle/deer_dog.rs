@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deer-Dog — `{1}{R}` 1/3 Elk Dog with First Strike.
 //!
 //! # Rules references

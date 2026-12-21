@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merchant Raiders — `{3}{U}` 2/4 blue Human Pirate creature.
 //! "Whenever this creature or another Pirate you control enters, tap up to one target creature.
 //! That creature doesn't untap during its controller's untap step for as long as you control

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sproutwatch Dryad — `{1}{G}{G}` 3/3 green Dryad.
 //! "At the beginning of each combat, Sproutwatch Dryad gains flying until end
 //! of turn if a creature you control or a card in your hand has flying. The

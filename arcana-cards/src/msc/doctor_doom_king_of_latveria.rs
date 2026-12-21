@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doctor Doom, King of Latveria — `{1}{U}{B}{R}` 3/3 Legendary Human
 //! Noble Villain.
 //! 1. "Whenever you discard one or more land cards, each opponent loses

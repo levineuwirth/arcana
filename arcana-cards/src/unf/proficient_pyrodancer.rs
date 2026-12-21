@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Proficient Pyrodancer — `{2}{R}` 2/3 Human Performer.
 //! ETB: you may put an art sticker on a nonland permanent you own.
 //! {2}{R}: Another target creature with an art sticker on it gets +2/+0

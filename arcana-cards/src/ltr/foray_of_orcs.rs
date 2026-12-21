@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foray of Orcs — `{3}{R}` sorcery. "Amass Orcs 2. When you do, Foray of
 //! Orcs deals X damage to target creature an opponent controls, where X is the
 //! amassed Army's power."

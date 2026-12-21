@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suffocating Blast — `{1}{U}{U}{R}` instant. "Counter target spell
 //! and Suffocating Blast deals 3 damage to target creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wingmantle Chaplain — `{3}{W}` 0/3 Human Cleric with Defender.
 //! ETB: create a 1/1 white Bird with flying for each creature with defender
 //! you control. Whenever another creature you control with defender enters,

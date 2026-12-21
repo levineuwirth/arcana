@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fatal Attraction — `{2}{R}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, it deals 2 damage to enchanted
 //!  creature. At the beginning of your upkeep, this Aura deals 4 damage to

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enormous Baloth — vanilla 7/7 green creature for `{6}{G}`.
 //! Beast with no abilities; pure stats.
 

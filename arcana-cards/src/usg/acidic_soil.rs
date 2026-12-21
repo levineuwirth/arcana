@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Acidic Soil — `{2}{R}` sorcery. "Acidic Soil deals damage to each
 //! player equal to the number of lands they control."
 

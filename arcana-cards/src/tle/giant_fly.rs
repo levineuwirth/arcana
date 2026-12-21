@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Fly — `{2}{B}` 2/2 Insect with Flying.
 //! "Whenever you sacrifice another permanent, this creature gets
 //! +1/+0 until end of turn."

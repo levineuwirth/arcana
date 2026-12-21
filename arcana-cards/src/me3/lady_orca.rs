@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lady Orca — vanilla 7/4 legendary black-red creature for `{5}{B}{R}`.
 //! Legendary Creature — Demon. No abilities, pure stats.
 

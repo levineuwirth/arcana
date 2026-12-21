@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sea Eagle — `{1}{U}` 1/1 Bird with Flying.
 //! Can only be blocked by creatures with flying or reach.
 //!

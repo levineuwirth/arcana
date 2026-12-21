@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rampart Hunter — `{3}{B}` 3/3 Horror with Deathtouch.
 //! "Deathtouch
 //! When this creature enters, target creature gets +2/+2 and gains deathtouch until end of turn."

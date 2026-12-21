@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Truce — `{2}{W}` instant. Each player may draw up to two cards. For
 //! each card less than two a player draws this way, that player gains
 //! 2 life.

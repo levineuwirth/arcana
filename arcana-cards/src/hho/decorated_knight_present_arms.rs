@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Decorated Knight // Present Arms
 //! Creature face: `{3}{U}` Legendary Creature — Human Knight 3/3
 //! Whenever Decorated Knight attacks, draw a card from your original deck if it's outside the game.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigil of the Nayan Gods — `{1}{G}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 for each creature you
 //!  control. Cycling {G/W}."

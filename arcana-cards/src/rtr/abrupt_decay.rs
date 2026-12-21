@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abrupt Decay — `{B}{G}` instant. "This spell can't be countered. Destroy
 //! target nonland permanent with mana value 3 or less." Targeting is restricted
 //! to nonland permanents; the mana-value-3 check is enforced at resolution.

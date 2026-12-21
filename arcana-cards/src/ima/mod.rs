@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! IMA — set module. Auto-created by land_cards.py; add a proper set summary when curating.
 pub mod dead_reveler;
 pub mod greater_basilisk;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pariah's Shield — {5} artifact — Equipment. "All damage that would
 //! be dealt to you is dealt to equipped creature instead. Equip {3}"
 //!

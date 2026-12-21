@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cunning Breezedancer — `{4}{W}{U}` 4/4 Dragon.
 //!
 //! * Flying.

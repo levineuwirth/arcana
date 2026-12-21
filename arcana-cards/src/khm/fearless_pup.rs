@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fearless Pup — `{R}` 1/1 Wolf.
 //! First strike.
 //! Boast — {2}{R}: This creature gets +2/+0 until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Highland Game — `{1}{G}` 2/1 green Elk creature.
 //! "When this creature dies, you gain 2 life."
 

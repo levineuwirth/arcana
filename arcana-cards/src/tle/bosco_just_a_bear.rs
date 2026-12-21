@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bosco, Just a Bear — `{4}{G}` 4/4 Legendary Bear.
 //! ETB: create a Food token for each legendary creature you control.
 //! "{2}{G}, Sacrifice a Food: Put two +1/+1 counters on Bosco. He gains

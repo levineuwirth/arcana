@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pestilence Demon — `{5}{B}{B}{B}` 7/6 Creature — Demon.
 //! Flying; "{B}: This creature deals 1 damage to each creature and each
 //! player."

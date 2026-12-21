@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agent of Acquisitions — `{2}` 2/1 Artifact Creature — Construct.
 //!
 //! * Draft this card face up.

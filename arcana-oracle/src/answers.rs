@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A step's `choices`: what each player answers when the engine asks.
 //!
 //! A scenario describes an answer by its meaning (`sacrifice: [cub]`) and

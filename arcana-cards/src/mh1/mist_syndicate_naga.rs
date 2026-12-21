@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mist-Syndicate Naga — `{2}{U}` 3/1 Snake Ninja.
 //!
 //! Ninjutsu {2}{U} — GAP: Ninjutsu is not a usable `KeywordAbility`

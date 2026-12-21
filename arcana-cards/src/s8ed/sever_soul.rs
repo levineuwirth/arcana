@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sever Soul — `{3}{B}{B}` sorcery. "Destroy target nonblack
 //! creature. It can't be regenerated. You gain life equal to its
 //! toughness."

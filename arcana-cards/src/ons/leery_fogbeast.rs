@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leery Fogbeast — `{2}{G}` 4/2 green Creature — Beast. "Whenever
 //! this creature becomes blocked, prevent all combat damage that would
 //! be dealt this turn."

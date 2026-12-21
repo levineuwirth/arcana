@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcane Flight — `{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 and has flying."
 //!

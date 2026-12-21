@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pacesetter Paragon — `{2}{R}` 2/3 red Human Pilot.
 //! "Exhaust — {2}{R}: Put a +1/+1 counter on this creature. It gains double
 //! strike until end of turn. (Activate each exhaust ability only once.)"

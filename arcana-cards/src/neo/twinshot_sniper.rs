@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twinshot Sniper — `{3}{R}` 2/3 Artifact Creature — Goblin Archer
 //! with Reach.
 //!

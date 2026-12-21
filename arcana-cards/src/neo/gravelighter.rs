@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gravelighter — `{2}{B}` 2/2 Spirit with Flying.
 //! "When this creature enters, draw a card if a creature died this turn.
 //!  Otherwise, each player sacrifices a creature of their choice."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thraben Doomsayer — `{1}{W}{W}` 2/2 Human Cleric.
 //! "{T}: Create a 1/1 white Human creature token.
 //!  Fateful hour — As long as you have 5 or less life, other creatures

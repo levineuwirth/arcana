@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Izzet Charm — `{U}{R}` modal instant. "Choose one — Counter target
 //! noncreature spell unless its controller pays {2}; or Izzet Charm deals 2
 //! damage to target creature; or draw two cards, then discard two cards."

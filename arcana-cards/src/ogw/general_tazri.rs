@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! General Tazri — `{4}{W}` 3/4 legendary Human Ally.
 //! "When General Tazri enters, you may search your library for an Ally
 //! creature card, reveal it, put it into your hand, then shuffle.

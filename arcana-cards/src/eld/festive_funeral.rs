@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Festive Funeral — `{4}{B}` instant. Target creature gets -X/-X until end
 //! of turn, where X is the number of cards in your graveyard.
 

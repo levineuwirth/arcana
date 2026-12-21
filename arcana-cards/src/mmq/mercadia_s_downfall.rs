@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mercadia's Downfall — `{2}{R}` instant. "Each attacking creature gets +1/+0
 //! until end of turn for each nonbasic land defending player controls."
 

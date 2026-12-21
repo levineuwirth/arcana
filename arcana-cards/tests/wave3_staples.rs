@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! End-to-end behavioral tests for the trickier Wave 3 staples:
 //! - Mystic Sanctuary (3+ other Islands, Changeling non-match, untapped ETB top-of-library)
 //! - The Great Henge (greatest-power cost reduction, mana+life ability, nontoken ETB trigger)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Pony — `{R}` 1/1 red Horse.
 //! "{1}{R}, {T}: Target Dwarf creature gains mountainwalk until end of turn."
 

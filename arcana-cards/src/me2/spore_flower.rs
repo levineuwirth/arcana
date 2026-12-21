@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spore Flower — `{G}{G}` 0/1 Fungus.
 //! At the beginning of your upkeep, put a spore counter on this creature.
 //! Remove three spore counters from this creature: Prevent all combat

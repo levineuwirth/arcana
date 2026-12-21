@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tainted Peak — Land.
 //! "{T}: Add {C}." and "{T}: Add {B} or {R}. Activate only if you
 //! control a Swamp."

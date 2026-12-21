@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sultai Banner — `{3}` artifact.
 //! "{T}: Add {B}, {G}, or {U}." and "{B}{G}{U}, {T}, Sacrifice this
 //! artifact: Draw a card." Three mana abilities (the color choice)

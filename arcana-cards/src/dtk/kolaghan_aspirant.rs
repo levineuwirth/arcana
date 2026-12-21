@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kolaghan Aspirant — `{1}{R}` 2/1 red Human Warrior.
 //! "Whenever this creature becomes blocked by a creature, this creature deals
 //! 1 damage to that creature."

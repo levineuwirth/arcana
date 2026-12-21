@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coercive Impetus — `{2}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 and is goaded. Whenever
 //!  enchanted creature attacks, you draw a card and lose 1 life."

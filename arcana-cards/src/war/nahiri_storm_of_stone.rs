@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nahiri, Storm of Stone — `{2}{R/W}{R/W}` Legendary Planeswalker — Nahiri, starting loyalty 5.
 //!
 //! Static (NOT a loyalty ability): During your turn, creatures you

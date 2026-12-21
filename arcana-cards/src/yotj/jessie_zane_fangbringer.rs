@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jessie Zane, Fangbringer — `{1}{G}{G}` 3/4 Legendary Creature — Human Assassin.
 //! Deathtouch.
 //! "When Jessie Zane enters and whenever you cast a Snake spell, conjure a card

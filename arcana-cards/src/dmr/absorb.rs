@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Absorb — `{W}{U}{U}` instant. "Counter target spell. You gain 3
 //! life."
 

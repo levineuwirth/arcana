@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hearth Elemental // Stoke Genius — `{5}{R}` / `{1}{R}` Adventure
 //!
 //! Creature: `{5}{R}` Creature — Elemental (4/5)

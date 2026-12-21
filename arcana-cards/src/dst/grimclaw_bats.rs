@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grimclaw Bats — `{1}{B}` 1/1 Bat with Flying.
 //!
 //! "{B}, Pay 1 life: This creature gets +1/+1 until end of turn."

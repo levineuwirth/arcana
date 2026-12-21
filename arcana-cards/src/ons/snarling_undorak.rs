@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snarling Undorak — `{2}{G}{G}` 3/3 Beast.
 //! "{2}{G}: Target Beast creature gets +1/+1 until end of turn."
 //! Morph {1}{G}{G} is not in the KeywordAbility surface (GAP).

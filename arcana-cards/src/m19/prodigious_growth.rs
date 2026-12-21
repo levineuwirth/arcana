@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prodigious Growth — `{4}{G}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +7/+7 and has trample."
 //!

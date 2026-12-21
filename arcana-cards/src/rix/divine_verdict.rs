@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Divine Verdict — `{3}{W}` instant. "Destroy target attacking or
 //! blocking creature." The combat-state restriction is expressed via
 //! ObjectFilter::attacking_or_blocking_only.

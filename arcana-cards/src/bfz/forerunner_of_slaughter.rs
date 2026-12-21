@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forerunner of Slaughter — `{B}{R}` 3/2 colorless (Devoid) Eldrazi Drone.
 //! {1}: Target colorless creature gains haste until end of turn.
 

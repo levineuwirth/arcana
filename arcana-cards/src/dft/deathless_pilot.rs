@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathless Pilot — `{1}{B}` 2/2 Zombie Pilot.
 //! "This creature saddles Mounts and crews Vehicles as though its power were 2
 //!  greater."

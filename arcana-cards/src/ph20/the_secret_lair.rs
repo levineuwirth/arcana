@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Secret Lair — legendary land, subtype Lair (Unfinity, 2022).
 //! "{T}: Add {C}." and "{T}, Say the secret word: Add one mana of any
 //! color. Scry 1. You gain 1 life." The any-color choice is modeled as

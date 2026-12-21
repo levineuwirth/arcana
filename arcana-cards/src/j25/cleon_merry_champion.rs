@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cleon, Merry Champion — `{2}{R}` 2/2 Legendary Human Soldier with
 //! Double strike. "Heroic — Whenever you cast a spell that targets Cleon,
 //! exile the top card of your library. You may play that card until the end

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Watcher of the Wayside — `{3}` 3/2 colorless Artifact Creature — Golem.
 //! "When this creature enters, target player mills two cards. You gain 2
 //! life." ETB trigger with a single player target; resolver mills the

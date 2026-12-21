@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dan, Shrewd Trader — `{3}{B}` 3/4 Legendary Creature — Human Gamer.
 //!
 //! Oracle:

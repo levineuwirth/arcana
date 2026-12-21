@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feudkiller's Verdict — `{4}{W}{W}` Kindred Sorcery — Giant. "You
 //! gain 10 life. Then if you have more life than an opponent, create
 //! a 5/5 white Giant Warrior creature token."

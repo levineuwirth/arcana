@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Counterpoint — `{3}{U}{B}` instant. "Counter target spell. You may
 //! cast a creature, instant, sorcery, or planeswalker spell from your
 //! graveyard with mana value less than or equal to that spell's mana

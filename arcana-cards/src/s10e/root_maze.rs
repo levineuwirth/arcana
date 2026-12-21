@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Root Maze — `{G}` enchantment. "Artifacts and lands enter tapped."
 //!
 //! Implementation: the ETB trigger installs a

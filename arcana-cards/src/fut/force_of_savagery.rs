@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Force of Savagery — `{2}{G}` 8/0 Elemental with Trample.
 //! A creature of extreme offensive power and zero toughness; it dies
 //! immediately as a state-based action unless toughness is boosted.

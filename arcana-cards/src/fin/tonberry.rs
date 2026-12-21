@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tonberry — `{B}` 2/1 Salamander Horror.
 //! "This creature enters tapped with a stun counter on it.
 //!  Chef's Knife — During your turn, this creature has first strike and

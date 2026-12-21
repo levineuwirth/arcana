@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viscera Dragger — `{3}{B}` 3/3 Zombie Ogre Warrior.
 //! Cycling {2} (synthesized from the keyword). Unearth {1}{B} is GAP'd —
 //! it is not part of the usable `KeywordAbility` surface.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ingenious Infiltrator — `{2}{U}{B}` 2/3 Vedalken Ninja.
 //! Ninjutsu {U}{B} (GAP — keyword not expressible).
 //! Whenever a Ninja you control deals combat damage to a player, draw a card.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ill-Gotten Gains — `{2}{B}{B}` sorcery. "Exile Ill-Gotten Gains. Each
 //! player discards their hand, then returns up to three cards from their
 //! graveyard to their hand." Only the per-player hand discard is

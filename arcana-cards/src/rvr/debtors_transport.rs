@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Debtors' Transport — `{5}{B}` 5/3 Thrull with Afterlife 2.
 //! When Debtors' Transport dies, create two 1/1 white and black Spirit
 //! creature tokens with flying. (CR 702.151 — Afterlife.)

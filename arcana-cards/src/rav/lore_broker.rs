@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lore Broker — `{1}{U}` 1/2 blue Human Rogue.
 //! "{T}: Each player draws a card, then discards a card."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Edgar, Master Machinist — `{2}{R}{W}` 2/4 Legendary Human Artificer
 //! Noble.
 //! "Once during each of your turns, you may cast an artifact spell from

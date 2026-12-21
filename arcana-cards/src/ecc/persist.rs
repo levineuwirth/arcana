@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Persist — `{1}{B}` sorcery. "Return target nonlegendary creature
 //! card from your graveyard to the battlefield with a -1/-1 counter
 //! on it." Nonlegendary filter has no ObjectFilter refinement; -1/-1

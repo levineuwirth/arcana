@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mouth of the Storm — `{6}{U}` 6/6 Elemental with Flying and Ward {2}.
 //! "When this creature enters, creatures your opponents control get -3/-0
 //! until your next turn."

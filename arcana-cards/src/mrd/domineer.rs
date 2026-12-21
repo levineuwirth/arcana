@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Domineer — `{1}{U}{U}` enchantment — Aura.
 //! "Enchant artifact creature. You control enchanted artifact creature."
 //!

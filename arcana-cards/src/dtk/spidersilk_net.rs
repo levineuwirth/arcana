@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spidersilk Net — `{0}` artifact — Equipment.
 //! "Equipped creature gets +0/+2 and has reach. Equip {2}." The
 //! +0/+2 is a layer-7c `ContinuousEffect::attached_pt` installed by

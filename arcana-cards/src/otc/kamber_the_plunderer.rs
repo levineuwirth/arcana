@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kamber, the Plunderer — `{3}{B}` 3/4 Legendary Vampire Rogue.
 //! Lifelink. "Whenever a creature an opponent controls dies, you gain 1
 //! life and create a Blood token."

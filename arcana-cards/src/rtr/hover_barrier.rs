@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hover Barrier — `{2}{U}` 0/6 Illusion Wall with Defender and Flying.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sacred Foundry — Ravnica shock land. "Land — Mountain Plains", "({T}: Add {R}
 //! or {W}.)" and "As this land enters, you may pay 2 life. If you don't, it
 //! enters tapped." The shock clause is wired via

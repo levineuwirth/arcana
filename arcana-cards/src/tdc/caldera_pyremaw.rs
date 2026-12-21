@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caldera Pyremaw — `{3}{R}{R}` 3/3 Dragon with Flying.
 //! "Whenever you cast an instant or sorcery spell, put a +1/+1 counter on
 //!  this creature. Then this creature deals damage equal to its power to

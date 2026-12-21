@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Standing Stones — `{3}` artifact.
 //! "{1}, {T}, Pay 1 life: Add one mana of any color." The any-color
 //! choice is modeled as five separately activatable mana abilities,

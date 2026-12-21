@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brightspear Zealot — `{2}{W}` 2/4 Human Soldier with Vigilance.
 //! "Vigilance. This creature gets +2/+0 as long as you've cast two or more
 //!  spells this turn."

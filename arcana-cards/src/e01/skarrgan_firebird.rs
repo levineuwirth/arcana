@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skarrgan Firebird — `{4}{R}{R}` 3/3 Phoenix with Bloodthirst 3 and
 //! Flying.
 //!

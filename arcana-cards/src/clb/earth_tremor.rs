@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earth Tremor — `{3}{R}` instant. Deals damage to target creature or
 //! planeswalker equal to lands you control.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sear — `{1}{R}` instant. "Sear deals 4 damage to target creature
 //! or planeswalker."
 

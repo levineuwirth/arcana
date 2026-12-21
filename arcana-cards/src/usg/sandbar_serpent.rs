@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sandbar Serpent — `{4}{U}` 3/4 Serpent with Cycling `{2}`.
 //! A great sea serpent lurking in the sandbars, able to be cycled away.
 //!

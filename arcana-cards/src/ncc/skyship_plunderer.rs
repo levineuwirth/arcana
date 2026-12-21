@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyship Plunderer — `{1}{U}` 2/1 Human Pirate with Flying.
 //! "Whenever this creature deals combat damage to a player, for each kind of
 //!  counter on target permanent or player, give that permanent or player

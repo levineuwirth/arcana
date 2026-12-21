@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wishmonger — `{3}{W}` 3/3 white Unicorn Monger.
 //! "{2}: Target creature gains protection from the color of its controller's choice until end of turn.
 //! Any player may activate this ability."

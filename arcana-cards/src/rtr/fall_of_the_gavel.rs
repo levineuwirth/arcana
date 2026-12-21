@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fall of the Gavel — `{3}{W}{U}` instant. "Counter target spell. You
 //! gain 5 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Vitality — `{2}{W}` 2/2 Creature — Angel.
 //! "Flying"
 //! "If you would gain life, you gain that much life plus 1 instead."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flay — `{3}{B}` sorcery. "Target player discards a card at random.
 //! Then that player discards another card at random unless they pay
 //! {1}."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seer of the Last Tomorrow — `{2}{U}` 1/4 blue Snake Cleric.
 //! "{U}, {T}, Discard a card: Target player mills three cards."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radiant Grace // Radiant Restraints — `{W}` transforming enchantment — Aura.
 //! Front (Radiant Grace): "Enchant creature. Enchanted creature gets +1/+0 and
 //!  has vigilance. When enchanted creature dies, return this card to the

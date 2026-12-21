@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carnivorous Death-Parrot — `{1}{U}` 2/2 Bird with Flying.
 //! "At the beginning of your upkeep, sacrifice this creature unless you
 //! say its flavor text."

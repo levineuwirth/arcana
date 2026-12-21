@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Nova — `{3}{W}{W}` instant. "Exile target attacking creature
 //! and all Equipment attached to it." Attacking-only filter + Aura/
 //! Equipment attachment relationship not in catalog; exile only.

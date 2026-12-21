@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wildfire Awakener — `{X}{1}{R}{W}` 3/2 red-white Human Wizard with Convoke.
 //!
 //! "Convoke

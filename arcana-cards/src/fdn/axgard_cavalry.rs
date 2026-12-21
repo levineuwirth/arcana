@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Axgard Cavalry — `{1}{R}` 2/2 Dwarf Berserker.
 //! `{T}: Target creature gains haste until end of turn.`
 

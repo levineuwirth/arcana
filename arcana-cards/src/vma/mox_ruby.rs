@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mox Ruby — `{0}` artifact.
 //! "{T}: Add {R}."
 

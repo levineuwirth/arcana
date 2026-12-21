@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tangle Hulk — `{5}` 5/3 Artifact Creature Phyrexian Beast.
 //! `{2}{G}: Regenerate this creature.`
 

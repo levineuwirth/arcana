@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teferi, Temporal Archmage — `{4}{U}{U}` Legendary Planeswalker — Teferi, starting loyalty 5.
 //! +1: Look at top two, put one in hand, other on bottom — GAP (no look-at-top primitive).
 //! -1: Untap up to four target permanents — implemented.

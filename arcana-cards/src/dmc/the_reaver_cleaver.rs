@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Reaver Cleaver — `{2}{R}` legendary artifact — Equipment.
 //! "Equipped creature gets +1/+1 and has trample and 'Whenever this
 //! creature deals combat damage to a player or planeswalker, create

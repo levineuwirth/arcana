@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Dominaria // Serra Faithkeeper — `{2}{W}` Battle — Siege
 //! with 4 defense counters (front) / Angel creature (back).
 //!

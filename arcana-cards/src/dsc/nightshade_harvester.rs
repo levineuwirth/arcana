@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightshade Harvester — `{3}{B}` 2/2 black Elf Shaman.
 //! "Whenever a land enters under an opponent's control, that player loses 1 life and you put
 //! a +1/+1 counter on Nightshade Harvester."

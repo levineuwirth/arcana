@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Powder Ganger — `{2}{R}` 2/2 Human Rogue.
 //! "Squad {2}" (additional-cost copy mechanic — not a supported keyword;
 //! GAP, both the cost rider and its copy-token ETB are unmodeled).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infiltration Lens — `{1}` artifact — Equipment (Scars of Mirrodin, 2010).
 //! "Whenever equipped creature becomes blocked by a creature, you may
 //! draw two cards. Equip {1}."

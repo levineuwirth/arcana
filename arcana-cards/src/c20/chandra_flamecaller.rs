@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra, Flamecaller — `{4}{R}{R}` Legendary Planeswalker — Chandra, starting loyalty 4.
 //!
 //! +1: Create two 3/1 red Elemental creature tokens with haste. Exile

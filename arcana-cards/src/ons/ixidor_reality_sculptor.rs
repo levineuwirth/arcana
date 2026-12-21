@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ixidor, Reality Sculptor — `{3}{U}{U}` 3/4 Legendary Human Wizard.
 //!
 //! * Face-down creatures get +1/+1. (Static anthem scoped to face-down

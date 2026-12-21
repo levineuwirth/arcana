@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tainted Isle — nonbasic land.
 //! "{T}: Add {C}." and "{T}: Add {U} or {B}. Activate only if you control
 //! a Swamp." The colored abilities are modeled as two mana abilities

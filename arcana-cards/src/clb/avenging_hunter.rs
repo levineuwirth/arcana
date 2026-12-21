@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avenging Hunter — `{4}{G}` 5/4 Dragon Ranger with Trample.
 //!
 //! Trample.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bugenhagen, Wise Elder — `{1}{G}` 1/3 Legendary Human Shaman.
 //! Reach.
 //! At the beginning of your upkeep, if you control a creature with power 7

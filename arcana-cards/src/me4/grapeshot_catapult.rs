@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grapeshot Catapult — `{4}` 2/3 colorless Artifact Creature — Construct.
 //! "{T}: This creature deals 1 damage to target creature with flying."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mardu Skullhunter — `{1}{B}` 2/1 Human Warrior.
 //! "This creature enters tapped." (enters-tapped rider — GAP'd)
 //! "Raid — When this creature enters, if you attacked this turn,

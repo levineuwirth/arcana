@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desperate Sentry — `{2}{W}` 1/2 white Human Soldier.
 //!
 //! Oracle text:

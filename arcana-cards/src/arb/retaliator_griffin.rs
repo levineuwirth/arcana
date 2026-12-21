@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Retaliator Griffin — `{1}{R}{G}{W}` 2/2 Griffin with Flying.
 //! "Whenever a source an opponent controls deals damage to you, you may
 //! put that many +1/+1 counters on this creature."

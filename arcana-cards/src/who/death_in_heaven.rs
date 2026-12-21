@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Death in Heaven — `{3}{B}` Enchantment — Saga
 //!
 //! I, II — Target player mills two cards, then exiles their graveyard.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anguished Recollection — `{1}{R}` sorcery. "Discard a card. If you
 //! do, seek two cards that don't share a card type with the discarded
 //! card." 'Seek' isn't a catalog primitive, nor is 'doesn't share a

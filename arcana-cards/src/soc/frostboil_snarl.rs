@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frostboil Snarl — nonbasic land.
 //! "As this land enters, you may reveal an Island or Mountain card
 //! from your hand. If you don't, this land enters tapped." and

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Discerning Peddler — `{1}{R}` 2/2 red Human Rogue.
 //! "When this creature enters, you may discard a card. If you do, draw a card."
 //!

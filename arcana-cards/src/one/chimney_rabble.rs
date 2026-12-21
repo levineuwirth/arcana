@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chimney Rabble — `{3}{R}` 3/3 Phyrexian Goblin Warrior with Haste.
 //! When it enters, create a 1/1 red Phyrexian Goblin creature token.
 

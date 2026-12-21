@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fragmentize — `{W}` sorcery. "Destroy target artifact or
 //! enchantment with mana value 4 or less."
 

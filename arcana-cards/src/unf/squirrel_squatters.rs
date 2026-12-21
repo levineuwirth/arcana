@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squirrel Squatters — `{3}{G}{G}` 4/4 Squirrel.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imoen, Trickster Friend — `{1}{U}` 2/1 Legendary Human Rogue Wizard.
 //! "Specialize {5}. This ability costs {3} less to activate if there are
 //! two or more instant and/or sorcery cards in your graveyard.

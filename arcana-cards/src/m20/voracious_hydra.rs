@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voracious Hydra — `{X}{G}{G}` 0/1 Hydra with Trample.
 //!
 //! Trample is a base keyword. `EntersWithSpec::CountersFromX` adds X +1/+1

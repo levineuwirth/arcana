@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Junkyo Bell — `{4}` artifact (Saviors of Kamigawa).
 //! "At the beginning of your upkeep, you may have target creature you
 //! control get +X/+X until end of turn, where X is the number of creatures

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyroceratops — `{3}{R}` 2/3 Elemental Dinosaur with Trample.
 //! "Whenever you cast a noncreature spell, put a +1/+1 counter on this creature."
 

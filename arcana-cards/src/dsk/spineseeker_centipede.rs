@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spineseeker Centipede — `{2}{G}` 2/1 Insect.
 //!
 //! * "When this creature enters, search your library for a basic land card,

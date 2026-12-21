@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grizzly Ghoul — `{2}{B}{G}` 4/3 Zombie Bear (B/G). Trample. Enters with
 //! a +1/+1 counter on it for each creature that died this turn (static
 //! enters-with replacement → GAP).

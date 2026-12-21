@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lava Flow — `{3}{R}{R}` sorcery. "Destroy target creature or land."
 
 use arcana_core::effects::Effect;

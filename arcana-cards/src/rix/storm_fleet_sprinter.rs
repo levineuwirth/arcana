@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm Fleet Sprinter — `{1}{U}{R}` 2/2 Human Pirate with Haste.
 //! Haste.
 //! This creature can't be blocked.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crash the Party — `{5}{G}` instant. "Create a tapped 4/4 green
 //! Rhino Warrior creature token for each tapped creature you
 //! control."

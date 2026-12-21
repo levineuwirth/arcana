@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zoetic Cavern — nonbasic land (Future Sight).
 //! "{T}: Add {C}." and "Morph {2}."
 //!

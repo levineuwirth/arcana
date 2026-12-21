@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunderblust — `{2}{R}{R}{R}` 7/2 Elemental with Haste and Persist.
 //! It has trample as long as it has a -1/-1 counter on it (GAP: conditional
 //! static keyword grant).

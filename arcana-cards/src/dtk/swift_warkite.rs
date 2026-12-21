@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swift Warkite — `{4}{B}{R}` 4/4 Dragon with Flying.
 //!
 //! Flying.

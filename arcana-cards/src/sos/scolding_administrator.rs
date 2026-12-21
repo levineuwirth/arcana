@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scolding Administrator — `{W}{B}` 2/2 Dwarf Cleric with Menace.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dazzling Ramparts — `{4}{W}` 0/7 Wall with Defender.
 //! `{1}{W}, {T}: Tap target creature.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Runed Servitor — `{2}` 2/2 colorless Artifact Creature — Construct.
 //! "When this creature dies, each player draws a card."
 

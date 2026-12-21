@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Siren Song Lyre — `{2}` artifact — Equipment.
 //! "Equipped creature has '{2}, {T}: Tap target creature.' Equip
 //! {2}." `with_equip` wires the canonical Equip activation.

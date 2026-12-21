@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fathom Fleet Firebrand — `{1}{R}` 2/2 red Human Pirate.
 //! "{1}{R}: This creature gets +1/+0 until end of turn."
 

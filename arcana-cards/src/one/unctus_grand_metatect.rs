@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unctus, Grand Metatect — `{1}{U}{U}` 2/4 Legendary Artifact Creature
 //! — Phyrexian Vedalken (U).
 //!

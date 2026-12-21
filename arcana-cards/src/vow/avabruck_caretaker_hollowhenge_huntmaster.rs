@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avabruck Caretaker // Hollowhenge Huntmaster
 //!
 //! Front: Creature — Human Werewolf {4}{G}{G}, 4/4

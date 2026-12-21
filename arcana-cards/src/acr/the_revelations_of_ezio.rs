@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Revelations of Ezio — `{2}{B}` Enchantment — Saga
 //!
 //! I — Destroy target tapped creature an opponent controls.

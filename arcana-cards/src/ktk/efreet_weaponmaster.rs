@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Efreet Weaponmaster — `{3}{U}{R}{W}` 4/3 Efreet Monk with First strike.
 //! "When this creature enters or is turned face up, another target creature you
 //! control gets +3/+0 until end of turn." Morph {2}{U}{R}{W}.

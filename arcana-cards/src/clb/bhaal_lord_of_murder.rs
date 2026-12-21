@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bhaal, Lord of Murder — `{2}{B}{R}{G}` 4/4 Legendary God.
 //! "As long as your life total is less than or equal to half your
 //!  starting life total, Bhaal has indestructible."

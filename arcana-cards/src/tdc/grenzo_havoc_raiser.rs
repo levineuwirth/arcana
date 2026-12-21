@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grenzo, Havoc Raiser — `{R}{R}` 2/2 Legendary Goblin Rogue.
 //!
 //! "Whenever a creature you control deals combat damage to a player,

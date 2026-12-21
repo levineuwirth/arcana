@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Revenant — `{3}{B}` 3/1 Vampire Spirit with Flying.
 //! A black evasive creature that soars over ground-based defenses,
 //! combining vampire and spirit creature types.

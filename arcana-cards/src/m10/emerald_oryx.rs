@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emerald Oryx — `{3}{G}` 2/3 Antelope with Forestwalk.
 //! Mirage common; a green Antelope that is unblockable in the mirror
 //! match where opponents control Forests.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phytoburst — `{1}{G}` sorcery. "Target creature gets +5/+5 until
 //! end of turn."
 

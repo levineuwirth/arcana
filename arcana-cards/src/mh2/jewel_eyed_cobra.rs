@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jewel-Eyed Cobra — `{2}{G}` 3/1 green Snake with Deathtouch.
 //! When this creature dies, create a Treasure token.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cho-Arrim Legate — `{2}{W}` 1/2 Human Soldier.
 //! "If an opponent controls a Swamp and you control a Plains, you may cast this
 //! spell without paying its mana cost." (alternative-cost permission — GAP)

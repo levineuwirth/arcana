@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serpent Warrior — `{2}{B}` 3/3 black creature. "When this creature enters,
 //! you lose 3 life."
 

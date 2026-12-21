@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alrund, God of the Cosmos // Hakka, Whispering Raven — MDFC.
 //!
 //! Front (Alrund): `{3}{U}{U}` Legendary Creature — God 1/1.

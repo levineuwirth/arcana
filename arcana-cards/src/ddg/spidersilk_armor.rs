@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spidersilk Armor — `{2}{G}` enchantment. "Creatures you control get
 //! +0/+1 and have reach."
 //!

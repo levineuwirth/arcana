@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Samut's Sprint — `{R}` instant. "Target creature gets +2/+1 and
 //! gains haste until end of turn. Scry 1."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cyclops Tyrant — `{5}{R}` 3/4 Creature — Cyclops.
 //! Intimidate.
 //! "This creature can't block creatures with power 2 or less." — a pure

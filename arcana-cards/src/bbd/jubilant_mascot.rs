@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jubilant Mascot — `{2}{W}` 1/1 white Homunculus. "At the beginning of
 //! combat on your turn, you may pay {3}{W}. If you do, support 2. (Put a
 //! +1/+1 counter on each of up to two other target creatures.)"

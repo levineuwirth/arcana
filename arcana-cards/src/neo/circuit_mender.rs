@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Circuit Mender — `{3}` 2/3 Artifact Creature — Insect.
 //! "When this creature enters, you gain 2 life."
 //! "When this creature leaves the battlefield, draw a card."

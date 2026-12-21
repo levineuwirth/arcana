@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gruesome Deformity — `{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has intimidate."
 //!

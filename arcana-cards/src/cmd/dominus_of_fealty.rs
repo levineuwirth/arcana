@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dominus of Fealty — `{U/R}{U/R}{U/R}{U/R}{U/R}` 4/4 Spirit Avatar.
 //! Flying.
 //! "At the beginning of your upkeep, you may gain control of target

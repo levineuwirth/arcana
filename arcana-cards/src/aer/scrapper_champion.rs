@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrapper Champion — `{3}{R}` 2/2 Human Artificer with Double strike.
 //! "When this creature enters, you get {E}{E} (two energy counters)."
 //! "Whenever this creature attacks, you may pay {E}{E}. If you do, put a

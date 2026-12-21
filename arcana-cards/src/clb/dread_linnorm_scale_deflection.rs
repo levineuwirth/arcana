@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dread Linnorm // Scale Deflection — `{6}{G}` / `{3}{G}` Adventure
 //!
 //! Creature: `{6}{G}` Creature — Snake Dragon (7/6)

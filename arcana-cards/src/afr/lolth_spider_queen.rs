@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lolth, Spider Queen — `{3}{B}{B}` Legendary Planeswalker — Lolth, starting
 //! loyalty 4. Mono-black.
 //!

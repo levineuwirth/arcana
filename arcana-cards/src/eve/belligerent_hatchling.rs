@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Belligerent Hatchling — `{3}{R/W}` 6/6 Elemental with First strike.
 //! "This creature enters with four -1/-1 counters on it." (modeled as an ETB
 //!  trigger placing four -1/-1 counters)

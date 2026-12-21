@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witch's Cottage — nonbasic land, subtype Swamp (Throne of Eldraine, 2019).
 //! "({T}: Add {B}.)" / "This land enters tapped unless you control three or
 //! more other Swamps." / "When this land enters untapped, you may put target

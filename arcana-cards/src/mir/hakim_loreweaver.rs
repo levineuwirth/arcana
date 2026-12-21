@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hakim, Loreweaver — `{3}{U}{U}` 2/4 Legendary Human Wizard.
 //! Flying.
 //! {U}{U}: Return target Aura card from your graveyard to the battlefield

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fogwalker — `{1}{U}` 1/3 Spirit with Skulk.
 //!
 //! Skulk (can't be blocked by creatures with greater power).

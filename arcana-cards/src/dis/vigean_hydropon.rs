@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vigean Hydropon — `{1}{G}{U}` 0/0 Plant Mutant.
 //!
 //! Graft 5 (This creature enters with five +1/+1 counters on it. Whenever

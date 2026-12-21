@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veteran's Sidearm — `{2}` artifact — Equipment.
 //! "Equipped creature gets +1/+1. Equip {1}"
 //!

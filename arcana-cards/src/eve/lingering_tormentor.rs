@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lingering Tormentor — `{3}{B}` 2/2 Spirit with Fear and Persist.
 //!
 //! Oracle:

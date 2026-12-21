@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lizard Blades — `{1}{R}` 1/1 Artifact Creature — Equipment Lizard with
 //! Double strike. "Equipped creature has double strike." Reconfigure {2}.
 

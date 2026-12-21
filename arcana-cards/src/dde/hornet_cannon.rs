@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hornet Cannon — `{4}` artifact.
 //! "{3}, {T}: Create a 1/1 colorless Insect artifact creature token
 //! with flying and haste named Hornet. Destroy it at the beginning of

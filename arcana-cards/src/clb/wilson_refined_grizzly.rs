@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wilson, Refined Grizzly — `{1}{G}` 2/2 Legendary Bear Warrior.
 //! Vigilance, Reach, Trample, Ward {2}.
 //! "This spell can't be countered." — uncounterable static (GAP).

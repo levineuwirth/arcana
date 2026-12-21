@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flicker of Fate — `{1}{W}` instant. "Exile target creature or
 //! enchantment, then return it to the battlefield under its owner's
 //! control." Schedule a delayed return from exile in the same

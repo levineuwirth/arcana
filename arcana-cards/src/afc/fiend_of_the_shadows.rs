@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fiend of the Shadows — `{3}{B}{B}` 3/3 Vampire Wizard.
 //!
 //! Flying

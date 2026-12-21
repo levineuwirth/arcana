@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arrogant Bloodlord — `{1}{B}{B}` 4/4 black Vampire Knight creature.
 //! "Whenever this creature blocks or becomes blocked by a creature with power 1 or less,
 //! destroy this creature at end of combat."

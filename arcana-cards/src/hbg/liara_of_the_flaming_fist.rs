@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liara of the Flaming Fist — `{R}{W}` 2/2 Legendary Creature — Human
 //! Soldier.
 //! "At the beginning of each combat, each creature you control gets +1/+1

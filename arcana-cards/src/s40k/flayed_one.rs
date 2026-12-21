@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flayed One — `{2}{B}` 4/1 Artifact Creature — Necron.
 //! Lifelink; "Flesh Flayer — When this creature enters, mill three cards."
 //!

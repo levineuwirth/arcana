@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forgestoker Dragon — `{4}{R}{R}` 5/4 Creature — Dragon.
 //! Flying.
 //! {1}{R}: This creature deals 1 damage to target creature. That creature can't block

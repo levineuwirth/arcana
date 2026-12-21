@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Demon // Archdemon of Greed — `{3}{B}{B}` Demon creature 4/4.
 //! Front: Sacrifice a Human: Transform this creature. Activate only as a sorcery.
 //! Back: Flying, trample. At the beginning of your upkeep, sacrifice a Human. If you can't,

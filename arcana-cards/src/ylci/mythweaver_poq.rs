@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mythweaver Poq — `{3}{G}` */* Legendary Cat Shaman.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Generous Plunderer — `{1}{R}` 2/2 Human Rogue with Menace.
 //! Upkeep: create a Treasure (opponent's tapped Treasure GAP'd).
 //! Attacks: deals damage to defending player equal to artifacts they control.

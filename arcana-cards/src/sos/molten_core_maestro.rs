@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Molten-Core Maestro — `{1}{R}` 2/2 Goblin Bard.
 //! Menace.
 //! Opus — Whenever you cast an instant or sorcery spell, put a +1/+1

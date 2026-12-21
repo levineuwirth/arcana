@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dire Fleet Hoarder — `{1}{B}` 2/1 black Human Pirate.
 //! "When this creature dies, create a Treasure token."
 

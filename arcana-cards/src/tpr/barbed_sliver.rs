@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barbed Sliver — `{2}{R}` 2/2 red Sliver.
 //! "All Sliver creatures have '{2}: This creature gets +1/+0 until end of turn.'"
 //!

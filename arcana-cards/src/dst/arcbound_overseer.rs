@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Overseer — `{8}` 0/0 Artifact Creature — Golem with Modular 6.
 //! "At the beginning of your upkeep, put a +1/+1 counter on each creature you
 //! control with modular."

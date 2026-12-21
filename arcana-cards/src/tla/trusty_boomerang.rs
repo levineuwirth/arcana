@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trusty Boomerang — `{1}` artifact — Equipment (Bloomburrow).
 //! "Equipped creature has \"{1}, {T}: Tap target creature. Return
 //! Trusty Boomerang to its owner's hand.\" Equip {1}."

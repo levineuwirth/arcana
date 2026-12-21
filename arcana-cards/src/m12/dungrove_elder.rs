@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dungrove Elder — `{2}{G}` */* Treefolk with Hexproof.
 //! "Dungrove Elder's power and toughness are each equal to the number of
 //! Forests you control."

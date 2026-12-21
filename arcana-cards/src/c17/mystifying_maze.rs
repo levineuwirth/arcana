@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mystifying Maze — nonbasic land (Magic 2011, 2010).
 //! "{T}: Add {C}." and "{4}, {T}: Exile target attacking creature an
 //! opponent controls. At the beginning of the next end step, return it to

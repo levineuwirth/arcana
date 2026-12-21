@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reki, the History of Kamigawa — `{2}{G}` 1/2 green Legendary Creature — Human Shaman.
 //! "Whenever you cast a legendary spell, draw a card."
 

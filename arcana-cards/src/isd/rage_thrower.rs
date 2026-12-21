@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rage Thrower — `{5}{R}` 4/2 red Human Shaman.
 //! "Whenever another creature dies, this creature deals 2 damage to
 //! target player or planeswalker."

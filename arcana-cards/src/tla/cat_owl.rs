@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cat-Owl — `{3}{W/U}` 3/3 Creature — Cat Bird. W/U.
 //! Flying.
 //! "Whenever this creature attacks, untap target artifact or creature."

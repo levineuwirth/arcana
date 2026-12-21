@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Culvert Ambusher — `{3}{G}{G}` 4/5 Creature — Wurm Horror.
 //! "When this creature enters or is turned face up, target creature
 //! blocks this turn if able. Disguise {4}{G}."

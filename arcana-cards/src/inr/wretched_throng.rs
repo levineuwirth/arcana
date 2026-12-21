@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wretched Throng — `{1}{U}` 2/1 blue Zombie Horror. "When this creature dies, you
 //! may search your library for a card named Wretched Throng, reveal it, put it into
 //! your hand, then shuffle."

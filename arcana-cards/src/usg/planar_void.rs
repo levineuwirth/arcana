@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Planar Void — `{B}` enchantment.
 //! "Whenever another card is put into a graveyard from anywhere, exile
 //! that card."

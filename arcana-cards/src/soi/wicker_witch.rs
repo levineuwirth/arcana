@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wicker Witch — vanilla 3/1 colorless artifact creature for `{3}`.
 //! No abilities; a Scarecrow with aggressive stats on an artifact body.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wingbright Thief — `{W}{U}` 2/2 Enchantment Creature — Bird Glimmer.
 //! Flying.
 //! When Wingbright Thief enters, target opponent reveals each nonland card in

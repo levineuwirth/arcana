@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambitious Aetherborn — `{4}{B}` 4/3 Aetherborn Artificer with Fabricate 1.
 //!
 //! Fabricate is not expressible with the current `KeywordAbility` variants;

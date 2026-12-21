@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thoughtweft Lieutenant — `{G}{W}` 2/2 green/white Kithkin Soldier. "Whenever this
 //! creature or another Kithkin you control enters, target creature you control gets
 //! +1/+1 and gains trample until end of turn."

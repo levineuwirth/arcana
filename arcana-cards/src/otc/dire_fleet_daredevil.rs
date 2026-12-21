@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dire Fleet Daredevil — `{1}{R}` 2/1 Creature — Human Pirate.
 //!
 //! * First strike (keyword).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hakbal of the Surging Soul — `{2}{G}{U}` 3/3 Legendary Merfolk Scout.
 //! "At the beginning of combat on your turn, each Merfolk creature you control
 //! explores."

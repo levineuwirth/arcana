@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Takeno, Samurai General — `{5}{W}` 3/3 legendary Human Samurai with
 //! Bushido 2. "Each other Samurai creature you control gets +1/+1 for
 //! each point of bushido it has."

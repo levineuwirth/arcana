@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voidwielder — `{4}{U}` 1/4 blue Human Wizard.
 //! "When this creature enters, you may return target creature to its owner's hand."
 //! GAP: "you may" optional bounce not expressible; emitting unconditionally.

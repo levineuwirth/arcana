@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcum Dagsson — `{3}{U}` 2/2 blue Legendary Human Artificer. "{T}: Target
 //! artifact creature's controller sacrifices it. That player may search their
 //! library for a noncreature artifact card, put it onto the battlefield,

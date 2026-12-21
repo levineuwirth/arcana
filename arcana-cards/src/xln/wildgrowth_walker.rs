@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wildgrowth Walker — `{1}{G}` 1/3 green Elemental creature.
 //! "Whenever a creature you control explores, put a +1/+1 counter on this creature and
 //! you gain 3 life."

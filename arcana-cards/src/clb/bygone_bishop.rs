@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bygone Bishop — `{2}{W}` 2/3 Spirit Cleric with Flying.
 //! "Whenever you cast a creature spell with mana value 3 or less,
 //! investigate." (Create a Clue token.)

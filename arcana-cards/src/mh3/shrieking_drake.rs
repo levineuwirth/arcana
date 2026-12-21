@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shrieking Drake — `{U}` 1/1 Drake with Flying.
 //!
 //! Oracle:

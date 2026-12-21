@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nyxborn Courser — vanilla 2/4 white enchantment creature for `{1}{W}{W}`.
 //! Enchantment Creature — Centaur Scout. No abilities, pure stats.
 

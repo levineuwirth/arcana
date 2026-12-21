@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Null Caller — `{3}{B}` 2/4 Creature — Vampire Shaman.
 //! `{3}{B}, Exile a creature card from your graveyard: Create a tapped 2/2 black Zombie creature token.`
 

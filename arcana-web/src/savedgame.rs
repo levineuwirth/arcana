@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Finished games, kept on disk so they can be looked at again.
 //!
 //! A game's seed and moves rebuild it only on the engine that played it: a rule

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrath of the Bloodmane — `{2}{R}` instant.
 //! "This spell costs {1} less to cast if you control a legendary creature.
 //! Wrath of the Bloodmane deals 4 damage to target creature or planeswalker."

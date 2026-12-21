@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Regeneration — `{1}{G}` enchantment — Aura.
 //! "Enchant creature. {G}: Regenerate enchanted creature."
 //!

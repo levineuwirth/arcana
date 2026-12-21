@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nullstone Gargoyle — `{9}` 4/5 Artifact Creature — Gargoyle with Flying.
 //!
 //! Oracle:

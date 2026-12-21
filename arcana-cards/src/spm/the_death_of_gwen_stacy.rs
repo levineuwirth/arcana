@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Death of Gwen Stacy — `{2}{B}` black Enchantment — Saga.
 //! I — Destroy target creature.
 //! II — Each player may discard a card. Each player who doesn't loses 3 life.

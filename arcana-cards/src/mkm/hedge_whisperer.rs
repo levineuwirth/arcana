@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hedge Whisperer — `{G}` 0/3 Elf Druid Detective.
 //! You may choose not to untap this creature during your untap step (GAP —
 //! optional-untap static not expressible).

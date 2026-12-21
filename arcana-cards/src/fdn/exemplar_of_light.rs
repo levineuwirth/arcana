@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exemplar of Light — `{2}{W}{W}` 3/3 Angel with Flying.
 //! * Flying — base keyword.
 //! * "Whenever you gain life, put a +1/+1 counter on this creature."

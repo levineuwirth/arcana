@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dream Thief — `{2}{U}` 2/1 Faerie Rogue.
 //!
 //! * Flying.

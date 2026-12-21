@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warren Warleader — `{2}{W}{W}` 4/4 Rabbit Knight.
 //!
 //! * Offspring {2} — "Offspring" is not a usable `KeywordAbility` variant (the

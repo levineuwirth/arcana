@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Light of the Legion — `{4}{W}{W}` 5/5 Angel with Flying and Mentor.
 //! "When this creature dies, put a +1/+1 counter on each white creature you control."
 

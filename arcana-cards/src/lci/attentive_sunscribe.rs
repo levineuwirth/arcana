@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Attentive Sunscribe — `{1}{W}` 2/2 white Artifact Creature — Gnome.
 //! "Whenever this creature becomes tapped, scry 1." A self-tap
 //! triggered ability that resolves into a one-card scry for the

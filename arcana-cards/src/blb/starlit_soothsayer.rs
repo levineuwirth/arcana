@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Starlit Soothsayer — `{2}{B}` 2/2 Bat Cleric with Flying.
 //! "At the beginning of your end step, if you gained or lost life this turn,
 //!  surveil 1."

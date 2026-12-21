@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scroll of Fate — {3} artifact.
 //! "{T}: Manifest a card from your hand. (Put that card onto the battlefield
 //! face down as a 2/2 creature. Turn it face up any time for its mana cost if

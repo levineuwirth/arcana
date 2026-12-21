@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boromir, Gondor's Hope — `{2}{W}{U}` 3/4 white-blue Legendary Creature —
 //! Human Warrior.
 //! "Whenever Boromir enters or attacks, look at the top six cards of your

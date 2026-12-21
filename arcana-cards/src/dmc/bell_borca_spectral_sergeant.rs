@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bell Borca, Spectral Sergeant — `{2}{R}{W}` */5 Legendary Spirit
 //! Soldier.
 //! "Note the mana value of each card as it's put into exile."

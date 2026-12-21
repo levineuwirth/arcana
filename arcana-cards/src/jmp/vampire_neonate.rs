@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Neonate — `{B}` 0/3 black Vampire. "{2}, {T}: Each opponent
 //! loses 1 life and you gain 1 life."
 

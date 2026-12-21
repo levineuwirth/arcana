@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peter Parker // Amazing Spider-Man
 //!
 //! Front: Legendary Creature — Human Scientist Hero {1}{W}, 0/1

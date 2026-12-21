@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadow Rider — `{2}{B}{B}` 3/3 Knight with Flanking.
 //! A black flanking knight that punishes blockers without flanking
 //! by giving them -1/-1 until end of turn.

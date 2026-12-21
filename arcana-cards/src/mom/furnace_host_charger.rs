@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furnace Host Charger — `{5}{R}` 5/5 Phyrexian Giant with Haste.
 //! Mountaincycling {2} (a typecycling variant — emitted as generic Cycling
 //! with its printed cost per engine convention).

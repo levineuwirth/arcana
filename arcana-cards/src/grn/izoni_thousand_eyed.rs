@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Izoni, Thousand-Eyed — `{2}{B}{B}{G}{G}` 2/3 Legendary Elf Shaman.
 //! Undergrowth — ETB "create a 1/1 black and green Insect token for each creature
 //! card in your graveyard" → effect GAP (no allowed script helper counts creature

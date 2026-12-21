@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Multani's Decree — `{3}{G}` sorcery. "Destroy all enchantments.
 //! You gain 2 life for each enchantment destroyed this way."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Dynamo — `{5}{R}{R}` Creature — Goblin Mutant, 4/4.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Genesis — `{4}{G}` 4/4 green creature. "At the beginning of your upkeep,
 //! if this creature is in your graveyard, you may pay {2}{G}. If you do,
 //! return target creature card from your graveyard to your hand."

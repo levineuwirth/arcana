@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illusionary Armor — `{4}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +4/+4. When enchanted
 //! creature becomes the target of a spell or ability, sacrifice this Aura."

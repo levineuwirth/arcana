@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eye of Duskmantle — `{5}{B}{B}` 3/8 Eye.
 //!
 //! Oracle:

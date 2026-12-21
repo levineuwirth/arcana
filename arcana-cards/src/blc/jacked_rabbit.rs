@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jacked Rabbit — `{X}{1}{W}` 1/2 Rabbit Warrior.
 //! Ravenous (enters with X +1/+1 counters; if X >= 5 draw a card on ETB).
 //! "Whenever this creature attacks, create a number of 1/1 white Rabbit

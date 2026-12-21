@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Tale of Tamiyo — `{2}{U}` blue Legendary Enchantment — Saga.
 //! I, II, III — Mill two cards. If two cards that share a card type were
 //!              milled this way, draw a card and repeat this process.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Metropolis Angel — `{2}{W}{U}` 3/1 Angel Soldier with Flying.
 //! "Whenever you attack with one or more creatures with counters on them,
 //! draw a card."

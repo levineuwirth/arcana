@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cogwork Librarian — `{4}` 3/3 Artifact Creature — Construct.
 //! "Draft this card face up."
 //! "As you draft a card, you may draft an additional card from that

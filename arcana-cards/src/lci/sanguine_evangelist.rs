@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanguine Evangelist — `{2}{W}` 2/1 Vampire Cleric with Battle cry.
 //! "When this creature enters or dies, create a 1/1 black Bat creature token
 //! with flying."

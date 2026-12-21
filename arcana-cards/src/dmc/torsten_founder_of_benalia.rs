@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torsten, Founder of Benalia — `{5}{G}{W}` 7/7 legendary Human
 //! Soldier (G/W).
 //!

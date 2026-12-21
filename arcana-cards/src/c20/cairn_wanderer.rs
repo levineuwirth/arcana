@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cairn Wanderer — `{4}{B}` 4/4 Shapeshifter with Changeling.
 //! As long as a creature card with flying is in a graveyard, this
 //! creature has flying — likewise for fear, first strike, double

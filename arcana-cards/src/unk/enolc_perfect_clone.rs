@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enolc, Perfect Clone — `*/*` Legendary Creature — Shapeshifter, no
 //! mana cost (a commander-only card).
 //!

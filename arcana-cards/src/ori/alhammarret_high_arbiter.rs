@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alhammarret, High Arbiter — `{5}{U}{U}` 5/5 Legendary Sphinx with Flying.
 //! ETB: each opponent reveals their hand; you choose the name of a nonland
 //! card revealed. Static: your opponents can't cast spells with the chosen

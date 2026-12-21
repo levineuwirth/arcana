@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! False Summoning — `{1}{U}` instant. "Counter target creature spell."
 
 use arcana_core::effects::Effect;

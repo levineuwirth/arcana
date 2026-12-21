@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Showdown of the Skalds — `{2}{R}{W}` red/white Enchantment — Saga.
 //! I — Exile the top four cards of your library. Until the end of your next turn, you may play those cards.
 //! II, III — Whenever you cast a spell this turn, put a +1/+1 counter on target creature you control.

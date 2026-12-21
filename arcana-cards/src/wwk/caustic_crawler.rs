@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caustic Crawler — `{3}{B}{B}` 4/3 Insect.
 //! "Landfall — Whenever a land you control enters, you may have target
 //! creature get -1/-1 until end of turn."

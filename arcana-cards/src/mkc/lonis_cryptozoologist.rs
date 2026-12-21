@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lonis, Cryptozoologist — `{G}{U}` 1/2 Legendary Snake Elf Scout.
 //!
 //! * Whenever another nontoken creature you control enters, investigate

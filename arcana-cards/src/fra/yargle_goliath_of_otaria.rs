@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yargle, Goliath of Otaria — `{4}{U}` 3/9 Legendary Frog Spirit (vanilla).
 
 use arcana_core::mana::ManaCost;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Birthing Hulk — `{6}{G}` 5/4 Eldrazi Drone.
 //! Devoid (this card has no color). (GAP — not a KeywordAbility variant;
 //! reflected by the colorless color identity.)

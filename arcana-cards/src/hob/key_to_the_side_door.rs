@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Key to the Side-Door — `{1}` artifact.
 //! "{2}, {T}: Target creature can't be blocked this turn.
 //! {1}, {T}, Discard a legendary card with the same name as a legendary permanent you

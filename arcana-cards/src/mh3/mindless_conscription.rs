@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindless Conscription — `{2}{B}` enchantment.
 //! "When this enchantment enters and whenever you draw your third card each
 //! turn, amass Zombies 3."

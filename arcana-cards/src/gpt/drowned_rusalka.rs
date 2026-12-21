@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drowned Rusalka — `{U}` 1/1 blue Spirit. "{U}, Sacrifice a creature:
 //! Discard a card, then draw a card."
 //!

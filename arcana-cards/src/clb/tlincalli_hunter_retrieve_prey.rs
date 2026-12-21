@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tlincalli Hunter // Retrieve Prey — `{5}{G}{G}` / `{1}{G}` Adventure
 //!
 //! Creature: `{5}{G}{G}` Creature — Scorpion Scout (7/7)

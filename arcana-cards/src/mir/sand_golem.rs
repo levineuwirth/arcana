@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sand Golem — `{5}` 3/3 colorless Artifact Creature — Golem.
 //! "When a spell or ability an opponent controls causes you to discard this card, return
 //! this card from your graveyard to the battlefield with a +1/+1 counter on it at the

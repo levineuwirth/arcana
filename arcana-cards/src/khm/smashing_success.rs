@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smashing Success — `{3}{R}` instant. "Destroy target artifact or
 //! land. If an artifact is destroyed this way, create a Treasure
 //! token." The conditional-on-destroyed-type rider is approximated:

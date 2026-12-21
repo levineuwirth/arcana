@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heron of Hope — {3}{W} 2/3 Bird.
 //! Flying. If you would gain life, gain that much plus 1 instead.
 //! {1}{W}: This creature gains lifelink until end of turn.

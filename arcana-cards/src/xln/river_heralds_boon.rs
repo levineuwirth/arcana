@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! River Heralds' Boon — `{1}{G}` instant. "Put a +1/+1 counter on
 //! target creature and a +1/+1 counter on up to one target Merfolk."
 

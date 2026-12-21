@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sip of Hemlock — `{4}{B}{B}` sorcery. "Destroy target creature.
 //! Its controller loses 2 life."
 

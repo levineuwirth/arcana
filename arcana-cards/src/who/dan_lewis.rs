@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dan Lewis — `{1}{R}` 2/2 Legendary Human. Static: noncreature, non-Equipment
 //! artifacts you control become Equipment with "Equipped creature gets +1/+0"
 //! and equip {1}. Doctor's companion.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bull Elephant — `{3}{G}` 4/4 green Elephant creature.
 //! "When this creature enters, sacrifice it unless you return two Forests you control
 //! to their owner's hand."

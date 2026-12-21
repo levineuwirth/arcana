@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sue, Everlasting Dinosaur — `{3}{R}{G}{W}` 7/6 Legendary Creature — Dinosaur.
 //! Trample. Each creature card in your graveyard has fossilize / Fossilize
 //! {R}{G}{W} (GAP'd — Fossilize is a bespoke graveyard keyword with no

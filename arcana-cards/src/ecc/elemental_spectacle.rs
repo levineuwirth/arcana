@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elemental Spectacle — `{5}{G}` sorcery. "Vivid — Create a number of 5/5
 //! red and green Elemental creature tokens equal to the number of colors among
 //! permanents you control. Then you gain life equal to the number of creatures

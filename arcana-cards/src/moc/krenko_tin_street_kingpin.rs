@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krenko, Tin Street Kingpin — `{2}{R}` 1/2 red Legendary Goblin.
 //! "Whenever this creature attacks, put a +1/+1 counter on it, then create a number of 1/1
 //! red Goblin creature tokens equal to its power."

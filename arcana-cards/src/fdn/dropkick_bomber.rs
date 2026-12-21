@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dropkick Bomber — `{2}{R}` 2/3 Creature — Goblin Warrior.
 //!
 //! * Other Goblins you control get +1/+1 — a static continuous anthem; GAP'd

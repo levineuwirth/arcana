@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grotesque Hybrid — `{4}{B}` 3/3 Zombie.
 //! "Whenever this creature deals combat damage to a creature, destroy that
 //! creature. It can't be regenerated."

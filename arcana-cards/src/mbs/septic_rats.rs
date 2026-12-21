@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Septic Rats — `{1}{B}{B}` 2/2 Phyrexian Rat with Infect.
 //! "Whenever this creature attacks, if defending player is poisoned, it
 //! gets +1/+1 until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heaven Sent — `{U}{R}` blue/red Enchantment — Saga.
 //! I, II — Investigate.
 //! III — Deal 1 damage to each opponent. If an opponent has 0 or less life, draw seven cards.

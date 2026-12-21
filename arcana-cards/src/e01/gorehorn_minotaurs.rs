@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gorehorn Minotaurs — `{2}{R}{R}` 3/3 Creature — Minotaur Warrior
 //! with Bloodthirst 2.
 //!

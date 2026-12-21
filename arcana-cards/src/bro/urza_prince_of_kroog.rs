@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza, Prince of Kroog — `{2}{W}{U}` 2/3 Legendary Human Artificer.
 //! "Artifact creatures you control get +2/+2." (static, GAP)
 //! "{6}: Create a token that's a copy of target artifact you control, except

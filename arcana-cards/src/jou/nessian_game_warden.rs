@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nessian Game Warden — `{3}{G}{G}` 4/5 green Beast. "When this
 //! creature enters, look at the top X cards of your library, where X
 //! is the number of Forests you control. You may reveal a creature

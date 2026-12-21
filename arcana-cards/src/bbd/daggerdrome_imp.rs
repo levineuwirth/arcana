@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daggerdrome Imp — `{1}{B}` 1/1 Imp with Flying and Lifelink.
 
 use arcana_core::effects::KeywordAbility;

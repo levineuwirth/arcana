@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battle Menu — `{1}{W}` instant.
 //! "Choose one —
 //! • Attack — Create a 2/2 white Knight creature token.

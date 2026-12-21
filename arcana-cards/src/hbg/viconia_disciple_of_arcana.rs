@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viconia, Disciple of Arcana — `{1}{U}{B}` 3/4 Legendary Elf Cleric (U/B).
 //! Conjure keyword (Arena-only; not modeled — GAP).
 //! When this creature specializes, choose up to one creature card and up to

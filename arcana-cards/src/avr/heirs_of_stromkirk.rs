@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heirs of Stromkirk — `{2}{R}{R}` 2/2 Vampire with Intimidate.
 //! "Whenever this creature deals combat damage to a player, put a +1/+1
 //!  counter on it."

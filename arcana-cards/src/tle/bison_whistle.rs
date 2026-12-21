@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bison Whistle — `{1}{G}` Artifact (green).
 //! "{1}, {T}: Look at the top card of your library. If it's a Bison
 //! card, you may put it onto the battlefield. If it's a creature card,

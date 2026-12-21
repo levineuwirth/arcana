@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greater Basilisk — `{3}{G}{G}` 3/5 Basilisk with Deathtouch.
 //! Any amount of damage this creature deals to another creature is
 //! enough to destroy it.

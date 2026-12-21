@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Harpy — `{2}{B}` 1/2 Harpy with Flying.
 //! {1}, Sacrifice another creature: Put a +1/+1 counter on this
 //! creature.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forsworn Paladin — `{B}` 1/1 Human Knight.
 //! Menace.
 //! {1}{B}, {T}, Pay 1 life: Create a Treasure token.

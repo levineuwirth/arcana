@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hidden Spider — `{G}` enchantment (Urza's Saga, 1998).
 //! "When an opponent casts a creature spell with flying, if this permanent
 //! is an enchantment, it becomes a 3/5 Spider creature with reach."

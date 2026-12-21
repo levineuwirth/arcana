@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Workshop Assistant — `{3}` 1/2 colorless Artifact Creature —
 //! Construct. "When this creature dies, return another target
 //! artifact card from your graveyard to your hand." A dies-trigger

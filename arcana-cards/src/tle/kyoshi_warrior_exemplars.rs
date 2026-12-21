@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kyoshi Warrior Exemplars — `{3}{G}` 4/3 green Human Warrior Ally.
 //! "Whenever this creature attacks, if you control eight or more lands,
 //! creatures you control get +2/+2 until end of turn."

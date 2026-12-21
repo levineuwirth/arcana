@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Willow Satyr — `{2}{G}{G}` 1/1 Satyr.
 //!
 //! Oracle:

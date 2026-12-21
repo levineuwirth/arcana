@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thurid, Mare of Destiny — `{2}{W}{W}` 2/4 Legendary Pegasus with Flying
 //! and Lifelink.
 //! "Whenever you cast a Pegasus, Unicorn, or Horse creature spell, copy it.

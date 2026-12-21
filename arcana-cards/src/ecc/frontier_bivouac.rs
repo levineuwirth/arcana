@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frontier Bivouac — nonbasic land (Khans of Tarkir, 2014).
 //! "This land enters tapped." and "{T}: Add {G}, {U}, or {R}."
 //! The tri-land archetype: `EntersWithSpec::Tapped` plus the

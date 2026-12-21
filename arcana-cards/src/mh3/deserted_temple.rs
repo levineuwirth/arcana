@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deserted Temple — nonbasic land (Odyssey, 2001).
 //! "{T}: Add {C}." and "{1}, {T}: Untap target land."
 

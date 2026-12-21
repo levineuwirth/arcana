@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Scout — `{G}` 1/1 green Elf Scout.
 //! "{G}, {T}: Untap target attacking creature you control. Prevent all combat damage
 //! that would be dealt to and dealt by it this turn."

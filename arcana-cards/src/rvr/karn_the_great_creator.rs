@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karn, the Great Creator — `{4}` legendary planeswalker, starting
 //! loyalty 5. Subtype Karn; colorless. (The static "opponents' artifact
 //! activated abilities can't be activated" is a continuous ability, not a

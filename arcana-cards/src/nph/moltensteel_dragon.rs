@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moltensteel Dragon — `{4}{R/P}{R/P}` 4/4 Artifact Phyrexian Dragon with Flying.
 //! "{R/P}: This creature gets +1/+0 until end of turn."
 

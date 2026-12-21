@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Velomachus Lorehold — `{5}{R}{W}` 5/5 Legendary Elder Dragon.
 //!
 //! Flying, vigilance, haste.

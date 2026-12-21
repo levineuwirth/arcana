@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sabin, Master Monk — `{4}{R}` 4/3 Legendary Human Noble Monk with
 //! Double strike.
 //! Blitz—{2}{R}{R}, Discard a card.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dockside Chef — `{B}` 1/2 black Enchantment Creature — Human Citizen.
 //! `{1}{B}, Sacrifice an artifact or creature: Draw a card.`
 //! GAP: ActivationCost has no "sacrifice an artifact or creature" cost field.

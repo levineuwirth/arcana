@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Risky Shortcut — `{2}{B}` sorcery. "Draw two cards. Each player
 //! loses 2 life."
 

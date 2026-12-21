@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malakir Soothsayer — `{4}{B}` 4/4 black Vampire Shaman Ally.
 //! "Cohort — {T}, Tap an untapped Ally you control: You draw a card and you lose 1 life."
 //! GAP: "Tap an untapped Ally you control" as part of activation cost — tapping a

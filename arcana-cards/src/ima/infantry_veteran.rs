@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infantry Veteran — `{W}` 1/1 white Human Soldier. "{T}: Target attacking
 //! creature gets +1/+1 until end of turn."
 //!

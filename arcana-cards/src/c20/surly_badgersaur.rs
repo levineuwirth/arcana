@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surly Badgersaur — `{3}{R}` 3/3 Creature — Badger Dinosaur.
 //!
 //! Whenever you discard a creature card, put a +1/+1 counter on this creature.

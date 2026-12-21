@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stage-3 modal triggers: registered clients, stack-placement choices,
 //! per-mode targeting, captured exile identities, and replay.
 use arcana_core::actions::{Action, CardDestination, ChoiceKind, ChoiceResponse};

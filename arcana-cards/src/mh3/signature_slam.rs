@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Signature Slam — `{2}{G}` instant. "Put a +1/+1 counter on target
 //! creature you control, then each modified creature you control
 //! deals damage equal to its power to target creature you don't

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Facevaulter — `{B}` 1/1 Goblin Warrior.
 //! `{B}, Sacrifice a Goblin:` This creature gets +2/+2 until end of turn.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valiant Veteran — `{1}{W}` 2/2 Kor Soldier.
 //! "Other Soldiers you control get +1/+1." (static — GAP'd)
 //! "{3}{W}{W}, Exile this card from your graveyard: Put a +1/+1

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cathodion — `{3}` 3/3 colorless Artifact Creature — Construct.
 //! "When this creature dies, add {C}{C}{C}."
 

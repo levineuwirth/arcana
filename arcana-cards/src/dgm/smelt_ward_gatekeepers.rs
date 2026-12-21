@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smelt-Ward Gatekeepers — `{3}{R}` 2/4 red Creature — Human Warrior.
 //! "When this creature enters, if you control two or more Gates, gain control
 //! of target creature an opponent controls until end of turn. Untap that

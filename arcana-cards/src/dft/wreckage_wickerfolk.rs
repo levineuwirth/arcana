@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wreckage Wickerfolk — `{1}{B}` 1/3 Artifact Creature — Scarecrow.
 //! Flying. "When this creature enters, surveil 2." (Surveil is the
 //! triggered effect, not a standalone keyword variant.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frantic Strength — `{2}{G}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets +2/+2 and has
 //!  trample."

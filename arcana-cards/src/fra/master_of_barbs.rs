@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master of Barbs — `{1}{R}` 2/1 red Lizard Bard.
 //! Menace
 //! Whenever one or more opponents are dealt noncombat damage, creatures you

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gravewaker — `{4}{B}{B}` 5/5 Creature — Bird Spirit.
 //! Flying.
 //! {5}{B}{B}: Return target creature card from your graveyard to the

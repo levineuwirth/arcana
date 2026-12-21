@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabal Coffers — nonbasic land. "{2}, {T}: Add {B} for each Swamp
 //! you control." A dynamic-amount mana ability: the resolver counts
 //! Swamps you control at resolution and adds that many black pips.

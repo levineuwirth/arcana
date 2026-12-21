@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vantress Gargoyle — `{1}{U}` 5/4 blue Artifact Creature — Gargoyle.
 //!
 //! Oracle:

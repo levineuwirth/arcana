@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Last Breath — `{1}{W}` instant. "Exile target creature with power
 //! 2 or less. Its controller gains 4 life."
 

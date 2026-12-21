@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reef Pirates — `{1}{U}{U}` 2/2 blue Zombie Pirate creature.
 //! "Whenever this creature deals damage to an opponent, that player mills a card."
 //! NOTE: Mill keyword on Scryfall is not a KeywordAbility — the effect is expressed

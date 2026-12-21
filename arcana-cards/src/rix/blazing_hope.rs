@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blazing Hope — `{W}` instant. "Exile target creature with power greater
 //! than or equal to your life total."
 

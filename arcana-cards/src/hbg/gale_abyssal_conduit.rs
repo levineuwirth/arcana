@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gale, Abyssal Conduit — `{3}{U}{B}` 4/5 legendary blue-black creature.
 //! "Whenever you cast an instant or sorcery spell, each opponent loses 2 life."
 

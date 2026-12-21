@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunlit Hoplite — `{1}{W}` 2/1 Human Soldier.
 //!
 //! "During your turn, this creature has first strike." and "This creature gets

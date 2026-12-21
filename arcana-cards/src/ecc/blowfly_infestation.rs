@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blowfly Infestation — `{2}{B}` enchantment.
 //! "Whenever a creature dies, if it had a -1/-1 counter on it, put a
 //! -1/-1 counter on target creature."

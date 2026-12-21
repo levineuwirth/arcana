@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Warthog — `{5}{G}` 5/5 Boar Beast with Trample.
 //! A large green Beast that tramples over blockers.
 //!

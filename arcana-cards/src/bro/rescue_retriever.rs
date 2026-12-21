@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rescue Retriever — `{3}{W}{W}` 3/3 Creature — Dog Soldier with Flash.
 //!
 //! Flash.

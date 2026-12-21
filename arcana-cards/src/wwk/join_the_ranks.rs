@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Join the Ranks — `{3}{W}` instant. Create two 1/1 white Soldier
 //! Ally creature tokens.
 

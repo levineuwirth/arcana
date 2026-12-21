@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Specter's Wail — `{1}{B}` sorcery. "Target player discards a card at
 //! random."
 

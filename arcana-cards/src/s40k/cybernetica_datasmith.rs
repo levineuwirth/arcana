@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cybernetica Datasmith — `{1}{U}{B}` 0/1 Artifact Creature — Human Artificer.
 //! Protection from Robots.
 //! Field Reprogramming — {U}, {T}: Target player draws a card. Another target

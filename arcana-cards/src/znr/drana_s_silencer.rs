@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drana's Silencer — `{5}{B}` 3/2 black Vampire Rogue. "When this
 //! creature enters, target creature an opponent controls gets -X/-X
 //! until end of turn, where X is the number of creatures in your

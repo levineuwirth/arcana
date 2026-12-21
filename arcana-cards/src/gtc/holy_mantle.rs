@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Holy Mantle — `{2}{W}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2 and has protection from creatures."
 //!

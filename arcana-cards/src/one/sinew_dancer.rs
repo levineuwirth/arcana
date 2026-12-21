@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sinew Dancer — `{W}` 1/1 white Phyrexian Soldier.
 //!
 //! Oracle:

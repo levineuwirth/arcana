@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quirion Druid — `{2}{G}` 1/2 Creature — Elf Druid.
 //! `{G}, {T}: Target land becomes a 2/2 green creature that's still a land.
 //!  (This effect lasts indefinitely.)`

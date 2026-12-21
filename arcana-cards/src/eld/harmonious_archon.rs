@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harmonious Archon — `{4}{W}{W}` 4/5 Archon with Flying.
 //! "Flying"
 //! "Non-Archon creatures have base power and toughness 3/3." (static — GAP)

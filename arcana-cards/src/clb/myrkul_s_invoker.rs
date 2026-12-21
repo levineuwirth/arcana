@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myrkul's Invoker — `{2}{B}` 2/3 Cat Rogue.
 //! Psychic Blades — `{8}:` Creatures you control get +2/+0 and gain menace
 //! until end of turn.

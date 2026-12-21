@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teshar, Ancestor's Apostle — `{3}{W}` 2/2 Legendary Bird Cleric with
 //! Flying.
 //!

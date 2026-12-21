@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fiendslayer Paladin — `{1}{W}{W}` 2/2 Creature — Human Knight.
 //! First strike, lifelink. Can't be the target of black or red spells your
 //! opponents control.

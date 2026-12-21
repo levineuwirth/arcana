@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Territorial Boar — `{1}{G}` 2/2 green Boar creature.
 //! "Whenever a creature you control with power 4 or greater enters, this creature gets
 //! +1/+1 and gains vigilance until end of turn."

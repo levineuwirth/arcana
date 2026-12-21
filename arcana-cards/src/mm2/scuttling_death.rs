@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scuttling Death — `{4}{B}` 4/2 Spirit with Soulshift 4.
 //! "Sacrifice this creature: Target creature gets -1/-1 until end of
 //! turn."

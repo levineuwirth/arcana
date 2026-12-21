@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inscribed Tablet — `{1}` artifact (Ixalan, 2017).
 //! "{1}, {T}, Sacrifice this artifact: Reveal the top five cards of your
 //! library. Put a land card from among them into your hand and the rest on

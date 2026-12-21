@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burlfist Oak — `{2}{G}{G}` 2/3 green Treefolk.
 //! "Whenever you draw a card, this creature gets +2/+2 until end of turn."
 

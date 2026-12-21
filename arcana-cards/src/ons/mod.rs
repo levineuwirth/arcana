@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Onslaught (ONS) — October 2002. Canonical printing for Tranquil
 //! Thicket, the seed's touchstone for CR 702.29 Cycling.
 

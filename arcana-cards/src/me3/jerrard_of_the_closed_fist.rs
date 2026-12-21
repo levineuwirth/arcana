@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jerrard of the Closed Fist — vanilla 6/5 legendary green-red creature for `{3}{R}{G}{G}`.
 //! No abilities; pure stats.
 

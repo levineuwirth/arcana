@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kessig Flamebreather — `{1}{R}` 1/3 red Human Shaman.
 //! "Whenever you cast a noncreature spell, this creature deals 1
 //! damage to each opponent."

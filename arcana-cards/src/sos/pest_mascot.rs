@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pest Mascot — `{1}{B}{G}` 2/3 Pest Ape with Trample.
 //! "Whenever you gain life, put a +1/+1 counter on this creature."
 

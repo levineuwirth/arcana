@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Picklock Prankster // Free the Fae — `{1}{U}` / `{1}{U}` Adventure
 //!
 //! Creature: `{1}{U}` Creature — Faerie Rogue (1/3)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Common Crook — `{1}{B}` 2/2 black Creature — Human Rogue Villain.
 //! "When this creature dies, create a Treasure token."
 

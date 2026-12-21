@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gonti, Canny Acquisitor — `{2}{B}{G}{U}` Legendary 5/5 Aetherborn Rogue.
 //!
 //! Spells you cast but don't own cost {1} less to cast.

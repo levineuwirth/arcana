@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lys Alana Scarblade — `{2}{B}` 1/1 Elf Assassin.
 //! `{T}, Discard an Elf card: Target creature gets -X/-X until end of turn, where X is the
 //! number of Elves you control.`

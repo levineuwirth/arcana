@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pompous Gadabout — `{2}{G}` 4/2 Human Citizen.
 //! "During your turn, this creature has hexproof." (conditional static)
 //! "This creature can't be blocked by creatures that don't have a name."

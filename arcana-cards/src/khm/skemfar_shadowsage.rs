@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skemfar Shadowsage — `{3}{B}` 2/5 Creature — Elf Cleric. B.
 //! "When this creature enters, choose one —
 //!  • Each opponent loses X life, where X is the greatest number of

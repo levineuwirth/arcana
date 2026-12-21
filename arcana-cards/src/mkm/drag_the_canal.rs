@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drag the Canal — `{U}{B}` instant. "Create a 2/2 white and blue
 //! Detective creature token. If a creature died this turn, you gain 2
 //! life, surveil 2, then investigate." The died-this-turn conditional is

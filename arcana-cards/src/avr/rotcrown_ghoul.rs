@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rotcrown Ghoul — `{4}{U}` 3/3 blue creature. "When this creature dies,
 //! target player mills five cards."
 

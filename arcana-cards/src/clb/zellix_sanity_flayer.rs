@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zellix, Sanity Flayer — `{2}{U}` 2/3 Legendary Horror.
 //!
 //! Hive Mind — Whenever a player mills one or more creature cards, you create

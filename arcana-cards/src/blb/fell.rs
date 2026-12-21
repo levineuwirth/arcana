@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fell — `{1}{B}` sorcery. "Destroy target creature."
 
 use arcana_core::effects::Effect;

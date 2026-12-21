@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Meria's Outrider — `{4}{R}` 4/4 Elf Archer with Reach.
 //!
 //! Oracle:

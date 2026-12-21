@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Porcelain Legionnaire — `{2}{W/P}` 3/1 Artifact Creature — Phyrexian Soldier
 //! with First strike. ({W/P} can be paid with {W} or 2 life.)
 

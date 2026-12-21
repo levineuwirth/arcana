@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrasios, Triton Hero — `{G}{U}` 1/3 Legendary Merfolk Wizard.
 //!
 //! Oracle text:

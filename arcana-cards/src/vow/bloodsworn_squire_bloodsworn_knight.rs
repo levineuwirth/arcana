@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodsworn Squire // Bloodsworn Knight — `{3}{B}` Vampire Soldier creature 3/3.
 //! Front: {1}{B}, Discard a card: This creature gains indestructible until end of
 //!   turn. Tap it. Then if there are four or more creature cards in your graveyard,

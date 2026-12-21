@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yare — `{2}{W}` instant. "Target creature defending player controls
 //! gets +3/+0 until end of turn. That creature can block up to two
 //! additional creatures this turn." The defending-player target filter

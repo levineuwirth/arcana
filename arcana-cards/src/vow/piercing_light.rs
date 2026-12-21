@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Piercing Light — `{W}` instant. "Piercing Light deals 2 damage to
 //! target attacking or blocking creature. Scry 1." The combat-state
 //! restriction is enforced via

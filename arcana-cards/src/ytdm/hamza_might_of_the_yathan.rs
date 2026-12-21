@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hamza, Might of the Yathan — `{2}{W}{B}{G}` 5/6 Legendary Elephant Warrior.
 //! "Whenever a creature you control is turned face up, it endures X, where X is that
 //! creature's toughness."

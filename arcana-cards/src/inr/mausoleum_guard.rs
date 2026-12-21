@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mausoleum Guard — `{3}{W}` 2/2 white Human Scout.
 //! "When this creature dies, create two 1/1 white Spirit creature tokens with
 //! flying."

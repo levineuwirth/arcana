@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Excise the Imperfect — `{1}{W}{W}` instant, "Exile target nonland
 //! permanent. Its controller incubates X, where X is its mana value."
 //!

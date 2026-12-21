@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Nation Cadets — `{R}` 1/2 Creature — Human Soldier.
 //! GAP: "This creature has firebending 2 as long as there's a Lesson card in
 //! your graveyard." — a conditional grant of the custom firebending keyword

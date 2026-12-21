@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carrier Pigeons — `{3}{W}` 1/1 Bird with Flying.
 //! "When this creature enters, draw a card at the beginning of the next
 //!  turn's upkeep." (delayed draw scheduled for the next upkeep.)

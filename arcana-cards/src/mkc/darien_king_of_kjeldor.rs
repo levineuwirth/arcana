@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darien, King of Kjeldor — `{4}{W}{W}` 3/3 legendary white Human Soldier.
 //! "Whenever you're dealt damage, you may create that many 1/1 white Soldier creature tokens."
 //! GAP: "whenever you're dealt damage" trigger not directly in catalog; using

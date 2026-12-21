@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathless Angel — `{4}{W}{W}` 5/7 Angel with Flying.
 //!
 //! Flying

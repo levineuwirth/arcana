@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Relic Retriever — `{1}{R}` 2/1 Spirit Monkey.
 //! First strike.
 //! At the beginning of each end step, if a card left your graveyard this turn,

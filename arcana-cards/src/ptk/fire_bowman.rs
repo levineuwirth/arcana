@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Bowman — `{R}` 1/1 red Human Soldier Archer.
 //! "Sacrifice this creature: It deals 1 damage to any target. Activate only during
 //! your turn, before attackers are declared."

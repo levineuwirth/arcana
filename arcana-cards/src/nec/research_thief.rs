@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Research Thief — `{4}{U}` 3/3 Artifact Creature — Moonfolk Wizard with
 //! Flash and Flying. "Whenever an artifact creature you control deals combat
 //! damage to a player, draw a card."

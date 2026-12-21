@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fatal Push — `{B}` instant. "Destroy target creature if it has mana value 2
 //! or less."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kagha, Shadow Archdruid — `{2}{B}{G}` 1/4 Legendary Elf Druid.
 //! "Whenever Kagha attacks, it gains deathtouch until end of turn. Mill two
 //!  cards."

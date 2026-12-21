@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blade Banish — `{3}{W}` instant. "Exile target creature with
 //! power 4 or greater."
 

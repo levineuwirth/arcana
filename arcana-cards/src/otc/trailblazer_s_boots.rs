@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trailblazer's Boots — `{2}` artifact — Equipment.
 //! "Equipped creature has nonbasic landwalk. Equip {2}."
 //! Keyword-only static: the Equip half is wired via `with_equip`; nonbasic

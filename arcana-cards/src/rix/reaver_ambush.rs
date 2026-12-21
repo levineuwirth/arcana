@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reaver Ambush — `{2}{B}` instant. "Exile target creature with
 //! power 3 or less."
 

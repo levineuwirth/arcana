@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flash Thompson, Spider-Fan — `{1}{W}` 2/2 Legendary Human Citizen
 //! with Flash.
 //! "When Flash Thompson enters, choose one or both —

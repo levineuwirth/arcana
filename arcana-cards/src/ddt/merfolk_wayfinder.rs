@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk Wayfinder — `{2}{U}` 1/2 blue Merfolk Scout.
 //! Flying (Scryfall-parsed keyword).
 //! "When this creature enters, reveal the top three cards of your library.

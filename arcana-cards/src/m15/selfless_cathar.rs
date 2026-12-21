@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selfless Cathar — `{W}` 1/1 white Human Cleric.
 //! "{1}{W}, Sacrifice this creature: Creatures you control get +1/+1 until end of turn."
 

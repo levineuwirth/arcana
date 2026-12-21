@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Niblis of the Mist — `{2}{W}` 2/1 Spirit with Flying.
 //! "When this creature enters, you may tap target creature."
 

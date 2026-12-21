@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liminal Hold — `{3}{W}` enchantment.
 //! "When this enchantment enters, exile up to one target nonland
 //! permanent an opponent controls until this enchantment leaves the

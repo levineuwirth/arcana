@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Divine Arrow — `{1}{W}` instant. "Divine Arrow deals 4 damage to
 //! target attacking or blocking creature." Attacking/blocking filter
 //! not expressible; emit as plain creature target.

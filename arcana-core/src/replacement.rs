@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Replacement effects — CR 614.
 //!
 //! Phase 1 Task #18. Depends on tasks 5 (events), 6 (state),

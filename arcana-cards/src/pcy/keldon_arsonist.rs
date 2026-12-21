@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keldon Arsonist — `{2}{R}` 1/1 red Human Soldier.
 //! "{1}, Sacrifice two lands: Destroy target land."
 //! GAP: "Sacrifice two lands" as an activation cost is not expressible in

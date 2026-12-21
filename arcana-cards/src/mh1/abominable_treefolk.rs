@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abominable Treefolk — `{2}{G}{U}` */* Snow Treefolk with Trample.
 //!
 //! * Trample.

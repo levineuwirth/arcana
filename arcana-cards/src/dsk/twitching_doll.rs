@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twitching Doll — `{1}{G}` 2/2 Artifact Creature — Spider Toy.
 //!
 //! * `{T}: Add one mana of any color. Put a nest counter on this creature.`

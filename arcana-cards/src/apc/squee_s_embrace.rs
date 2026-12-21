@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squee's Embrace — `{R}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2. When enchanted creature
 //!  dies, return that card to its owner's hand."

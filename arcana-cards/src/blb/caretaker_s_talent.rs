@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caretaker's Talent — `{2}{W}` white Enchantment — Class.
 //! Level 1 (base): Whenever one or more tokens you control enter, draw a card.
 //!                 This ability triggers only once each turn.

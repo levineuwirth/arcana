@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sojourner's Enforcermite — `{6}` 6/6 Artifact Creature
 //! (Frog Myr Salamander).
 //!

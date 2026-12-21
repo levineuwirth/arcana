@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ray Fillet, Wave Warrior — `{2}{U}` 0/2 legendary blue Fish Mutant with
 //! Flying and Evolve.
 //!

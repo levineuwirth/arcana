@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lifegift — `{2}{G}` enchantment.
 //! "Whenever a land enters, you may gain 1 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furtive Courier — `{2}{U}` 3/2 Merfolk Advisor.
 //! "This creature can't be blocked as long as you've sacrificed an
 //! artifact this turn." — GAP (conditional static).

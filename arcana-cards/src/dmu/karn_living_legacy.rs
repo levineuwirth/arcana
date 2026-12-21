@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karn, Living Legacy — `{4}` Legendary Planeswalker — Karn, starting
 //! loyalty 5.
 //!

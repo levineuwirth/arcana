@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kyren Legate — `{1}{R}` 1/1 Goblin with Haste.
 //! "If an opponent controls a Plains and you control a Mountain, you may cast
 //! this spell without paying its mana cost."

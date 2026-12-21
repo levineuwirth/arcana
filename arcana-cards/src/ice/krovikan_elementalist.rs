@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krovikan Elementalist — `{B}{B}` 1/1 Human Wizard.
 //! "{2}{R}: Target creature gets +1/+0 until end of turn."
 //! "{U}{U}: Target creature you control gains flying until end of turn.

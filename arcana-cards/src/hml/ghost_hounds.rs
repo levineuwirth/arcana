@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghost Hounds — `{1}{B}` 1/1 Dog Spirit with Vigilance. Whenever it blocks
 //! or becomes blocked by a white creature, it gains first strike until end of
 //! turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arboretum Elemental — `{7}{G}{G}` 7/5 Creature — Elemental.
 //!
 //! Oracle:

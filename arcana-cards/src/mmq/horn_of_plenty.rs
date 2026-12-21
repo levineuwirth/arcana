@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horn of Plenty — `{6}` artifact (Mercadian Masques, 1999).
 //! "Whenever a player casts a spell, they may pay {1}. If the player does,
 //! they draw a card at the beginning of the next end step."

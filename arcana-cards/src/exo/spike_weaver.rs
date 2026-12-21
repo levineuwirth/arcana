@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spike Weaver — `{2}{G}{G}` 0/0 Creature — Spike.
 //! This creature enters with three +1/+1 counters on it.
 //! {2}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on

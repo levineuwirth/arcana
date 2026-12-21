@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fleshpulper Giant — `{5}{R}{R}` 4/4 red Giant.
 //! "When this creature enters, you may destroy target creature with toughness 2 or less."
 

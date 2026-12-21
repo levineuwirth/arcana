@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Body of Jukai — `{7}{G}{G}` 8/5 green Spirit.
 //! Trample.
 //! Soulshift 8 (When this creature dies, you may return target Spirit card

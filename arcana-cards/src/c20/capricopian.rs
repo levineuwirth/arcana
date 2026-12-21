@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Capricopian — `{X}{G}` 0/0 Goat Hydra.
 //! "This creature enters with X +1/+1 counters on it."
 //! "{2}: Put a +1/+1 counter on this creature, then you may reselect which player

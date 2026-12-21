@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ramosian Captain — `{1}{W}{W}` 2/2 Creature — Human Rebel.
 //! First strike.
 //! `{5}, {T}: Search your library for a Rebel permanent card with mana

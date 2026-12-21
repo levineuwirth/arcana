@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quirion Beastcaller — `{1}{G}` 2/2 green Dryad Warrior.
 //! "Whenever you cast a creature spell, put a +1/+1 counter on this creature."
 //! "When this creature dies, distribute X +1/+1 counters among any number of

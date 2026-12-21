@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bant Sojourners — `{1}{G}{W}{U}` 2/4 Human Soldier with Cycling {2}{W}.
 //! "When you cycle this card and when this creature dies, you may create a 1/1
 //! white Soldier creature token."

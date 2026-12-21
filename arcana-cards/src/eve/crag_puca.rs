@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crag Puca — `{U/R}{U/R}{U/R}` 2/4 Shapeshifter.
 //! `{U/R}: Switch this creature's power and toughness until end of turn.`
 //! GAP: No Effect variant for "switch power and toughness until end of turn".

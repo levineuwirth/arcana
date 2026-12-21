@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloatfly Swarm — `{3}{B}` 0/0 Insect Mutant with Flying.
 //!
 //! Oracle:

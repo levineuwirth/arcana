@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tireless Missionaries — `{4}{W}` 2/3 white Human Cleric. "When this
 //! creature enters, you gain 3 life."
 

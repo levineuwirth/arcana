@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syr Ginger, the Meal Ender — `{2}` Legendary 3/1 Artifact Creature —
 //! Food Knight.
 //! Syr Ginger has trample, hexproof, and haste as long as an opponent

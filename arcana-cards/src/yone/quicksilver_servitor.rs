@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quicksilver Servitor — `{2}{U}` 3/3 Phyrexian Cleric (blue).
 //! Ward {2}.
 //! "Whenever you cast a spell from among cards put into your hand this turn,

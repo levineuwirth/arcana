@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meishin, the Mind Cage — `{4}{U}{U}{U}` Legendary Enchantment.
 //! "All creatures get -X/-0, where X is the number of cards in your
 //! hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Akki Ronin — `{R}` 1/2 red Goblin Samurai. "Whenever a Samurai or Warrior you
 //! control attacks alone, you may put a card from your hand on the bottom of your
 //! library. If you do, draw a card."

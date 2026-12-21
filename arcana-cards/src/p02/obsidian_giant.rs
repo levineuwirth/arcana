@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obsidian Giant — vanilla 4/4 red creature for `{4}{R}`.
 //! No abilities; a Giant with balanced stats for five mana.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kinsbaile Balloonist — `{3}{W}` 2/2 Creature — Kithkin Soldier.
 //!
 //! * Flying.

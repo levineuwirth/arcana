@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kodama of the South Tree — `{2}{G}{G}` 4/4 green Legendary Creature — Spirit.
 //! "Whenever you cast a Spirit or Arcane spell, each other creature you control
 //! gets +1/+1 and gains trample until end of turn."

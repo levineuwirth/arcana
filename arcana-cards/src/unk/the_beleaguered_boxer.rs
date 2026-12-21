@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Beleaguered Boxer — `{W}{U}{B}{R}{G}` 6/6 Legendary Human
 //! Warrior.
 //! Its Commander deckbuilding restriction is a deck-construction rule,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lita, Mechanical Engineer — `{2}{W}` 3/3 Legendary Artifact Creature —
 //! Artificer with Vigilance.
 //! At the beginning of your end step, untap each other artifact creature you

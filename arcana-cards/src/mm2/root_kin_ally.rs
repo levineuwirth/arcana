@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Root-Kin Ally — `{4}{G}{G}` 3/3 Elemental Warrior.
 //!
 //! * GAP: Convoke is not in the usable keyword surface — emitted as no

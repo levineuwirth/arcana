@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aeve, Progenitor Ooze — `{2}{G}{G}{G}` 2/2 legendary Ooze.
 //! Storm. Aeve isn't legendary if it's a token. Aeve enters with a +1/+1
 //! counter on it for each other Ooze you control.

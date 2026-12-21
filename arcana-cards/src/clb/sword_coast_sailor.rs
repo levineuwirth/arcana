@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sword Coast Sailor — `{1}{U}` Legendary Enchantment — Background.
 //! "Commander creatures you own have 'Whenever this creature attacks
 //! a player, if no opponent has more life than that player, this

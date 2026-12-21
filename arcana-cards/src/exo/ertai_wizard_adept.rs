@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ertai, Wizard Adept — `{2}{U}` 1/1 blue Legendary Human Wizard.
 //! "{2}{U}{U}, {T}: Counter target spell."
 

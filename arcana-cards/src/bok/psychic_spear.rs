@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psychic Spear — `{B}` sorcery. "Target player reveals their hand.
 //! You choose a Spirit or Arcane card from it. That player discards
 //! that card."

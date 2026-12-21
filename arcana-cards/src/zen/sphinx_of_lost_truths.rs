@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphinx of Lost Truths — `{3}{U}{U}` 3/5 Creature — Sphinx.
 //! Kicker {1}{U}. Flying.
 //! When this creature enters, draw three cards. Then if it wasn't

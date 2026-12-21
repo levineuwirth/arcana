@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Species Gorger — `{3}{G}{U}` 6/6 green/blue Frog Beast.
 //! "At the beginning of your upkeep, return a creature you control to its
 //! owner's hand."

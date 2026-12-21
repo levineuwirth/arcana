@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Cantor — `{R/G}` 1/1 Creature — Human Druid (red/green).
 //! "Sacrifice this creature: Add one mana of any color." A sacrifice-cost
 //! mana ability.

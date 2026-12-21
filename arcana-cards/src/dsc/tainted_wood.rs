@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tainted Wood — Land.
 //! "{T}: Add {C}." and "{T}: Add {B} or {G}. Activate only if you
 //! control a Swamp."

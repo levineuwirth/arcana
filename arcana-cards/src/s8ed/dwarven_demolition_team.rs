@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Demolition Team — `{2}{R}` 1/1 red Dwarf.
 //! "{T}: Destroy target Wall."
 //!

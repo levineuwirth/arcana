@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drana and Linvala — `{1}{W}{W}{B}` Legendary 3/4 Vampire Angel (B/W).
 //!
 //! Rules text:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frostwielder — `{2}{R}{R}` 1/2 red Human Shaman.
 //! If a creature dealt damage by this creature this turn would die,
 //! exile it instead.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eyes of the Watcher — `{2}{U}` enchantment.
 //! "Whenever you cast an instant or sorcery spell, you may pay {1}.
 //! If you do, scry 2."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gustcloak Cavalier — `{3}{W}{W}` 2/2 Human Knight with Flanking.
 //! "Whenever this creature attacks, you may tap target creature."
 //! "Whenever this creature becomes blocked, you may untap this creature and

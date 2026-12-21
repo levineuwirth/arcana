@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantasmal Abomination — `{1}{U}{U}` 5/5 Illusion.
 //! Defender.
 //! When this creature becomes the target of a spell or ability,

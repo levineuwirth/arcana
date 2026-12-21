@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abyssal Gorestalker — {4}{B}{B} 6/6 black Horror. "When this
 //! creature enters, each player sacrifices two creatures of their
 //! choice."

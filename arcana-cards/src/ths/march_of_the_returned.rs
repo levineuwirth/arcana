@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! March of the Returned — `{3}{B}` sorcery. "Return up to two target
 //! creature cards from your graveyard to your hand."
 

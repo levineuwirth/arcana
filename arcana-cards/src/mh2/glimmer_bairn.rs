@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glimmer Bairn — `{G}` 1/2 green Ouphe.
 //! "Sacrifice a token: This creature gets +2/+2 until end of turn."
 //!

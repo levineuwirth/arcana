@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arlinn, Voice of the Pack — `{4}{G}{G}` Legendary Planeswalker —
 //! Arlinn, starting loyalty 5. Green.
 //!

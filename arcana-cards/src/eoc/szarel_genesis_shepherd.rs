@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Szarel, Genesis Shepherd — `{2}{B}{R}{G}` Legendary 2/5 Insect Druid.
 //! Flying.
 //! You may play lands from your graveyard.

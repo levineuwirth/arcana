@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Misshapen Fiend — `{1}{B}` 1/1 Horror Mercenary with Flying.
 //! A black horror flying mercenary; an evasive one-drop threat.
 //!

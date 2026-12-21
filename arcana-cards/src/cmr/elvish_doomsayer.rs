@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Doomsayer — `{1}{B}` 1/1 Elf Shaman. "When this creature
 //! dies, each opponent discards a card." A dies-trigger that fans
 //! out one `Discard` effect per opponent via `script::opponents`.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lady Caleria — `{3}{G}{G}{W}{W}` 3/6 Legendary Elf Archer.
 //! `{T}: Lady Caleria deals 3 damage to target attacking or blocking creature.`
 

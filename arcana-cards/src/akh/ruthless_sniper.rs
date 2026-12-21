@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruthless Sniper — `{B}` 1/2 black Human Archer.
 //! "Whenever you cycle or discard a card, you may pay {1}. If you do,
 //! put a -1/-1 counter on target creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patrician Geist — `{2}{U}` 2/2 Spirit Knight with Flying.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viridescent Bog — nonbasic land.
 //! "{1}, {T}: Add {B}{G}." A filter land: one mana ability whose cost is
 //! mana plus tap and whose effect adds one black and one green mana.

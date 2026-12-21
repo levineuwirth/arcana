@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temur Banner — `{3}` artifact (Khans of Tarkir banner cycle).
 //! "{T}: Add {G}, {U}, or {R}." and "{G}{U}{R}, {T}, Sacrifice this
 //! artifact: Draw a card."

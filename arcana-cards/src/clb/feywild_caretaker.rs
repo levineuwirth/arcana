@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feywild Caretaker — `{4}{U}` 3/4 Orc Wizard.
 //!
 //! Oracle:

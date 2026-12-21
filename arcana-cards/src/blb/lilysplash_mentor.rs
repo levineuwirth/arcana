@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lilysplash Mentor — `{2}{G}{U}` 4/4 Frog Druid with Reach.
 //! "{1}{G}{U}: Exile another target creature you control, then return it
 //! to the battlefield under its owner's control with a +1/+1 counter on

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enslave — `{4}{B}{B}` enchantment — Aura.
 //! "Enchant creature. You control enchanted creature. At the beginning of
 //!  your upkeep, enchanted creature deals 1 damage to its owner."

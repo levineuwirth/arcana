@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aura Shards — `{1}{G}{W}` enchantment.
 //! "Whenever a creature you control enters, you may destroy target
 //! artifact or enchantment."

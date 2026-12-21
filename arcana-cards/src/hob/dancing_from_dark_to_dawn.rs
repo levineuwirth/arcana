@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dancing from Dark to Dawn — `{3}{G}{G}` enchantment.
 //! "Whenever you cast a creature spell, put X +1/+1 counters on target
 //! creature you control, where X is that spell's mana value.

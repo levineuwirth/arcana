@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taoist Hermit — `{2}{G}` 2/2 Human Mystic with Hexproof.
 //! A green human mystic that cannot be targeted by opponents'
 //! spells or abilities.

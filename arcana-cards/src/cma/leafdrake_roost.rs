@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leafdrake Roost — `{3}{G}{U}` enchantment — Aura.
 //! "Enchant land. Enchanted land has \"{G}{U}, {T}: Create a 2/2 green and
 //!  blue Drake creature token with flying.\""

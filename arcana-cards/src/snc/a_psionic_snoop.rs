@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Psionic Snoop — `{2}{U}` 0/4 blue Human Rogue.
 //!
 //! Rules text:

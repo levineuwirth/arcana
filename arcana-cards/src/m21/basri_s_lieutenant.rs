@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Basri's Lieutenant — `{3}{W}` 3/4 white Creature — Human Knight.
 //! Vigilance, protection from multicolored.
 //! When this creature enters, put a +1/+1 counter on target creature you control.

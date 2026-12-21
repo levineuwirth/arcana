@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quarry Beetle — `{4}{G}` 4/5 green Insect.
 //! "When this creature enters, you may return target land card from
 //! your graveyard to the battlefield."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ahriman — `{2}{B}` 2/2 Eye Horror with Flying and Deathtouch.
 //!
 //! Oracle:

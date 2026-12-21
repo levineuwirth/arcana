@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Combat Professor — `{3}{W}` 2/3 Creature — Bird Cleric.
 //! Flying.
 //! At the beginning of combat on your turn, target creature you control gets +1/+0

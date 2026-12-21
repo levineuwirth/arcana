@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whirlermaker — `{3}` artifact.
 //! "{4}, {T}: Create a 1/1 colorless Thopter artifact creature token
 //! with flying."

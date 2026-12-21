@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempt with Glory — `{5}{W}` sorcery. "Tempting offer — Put a
 //! +1/+1 counter on each creature you control. Each opponent may put
 //! a +1/+1 counter on each creature they control. For each opponent

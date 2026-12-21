@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witherbloom Charm — `{B}{G}` Instant.
 //! "Choose one —
 //! • You may sacrifice a permanent. If you do, draw two cards.

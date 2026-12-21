@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarkhan the Masterless — `{3}{R}{R}` Legendary Planeswalker — Sarkhan, starting loyalty 5.
 //!
 //! Triggered (static): "Whenever a creature attacks you or a planeswalker you

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vitu-Ghazi, the City-Tree — Land (Ravnica: City of Guilds).
 //! "{T}: Add {C}." and "{2}{G}{W}, {T}: Create a 1/1 green Saproling
 //! creature token." A colorless mana ability plus a token-making

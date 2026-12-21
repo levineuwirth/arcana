@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armasaur Guide — `{4}{W}` 4/4 Dinosaur with Vigilance.
 //!
 //! Vigilance.

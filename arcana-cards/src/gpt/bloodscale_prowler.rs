@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodscale Prowler — `{2}{R}` 3/1 Lizard Warrior with Bloodthirst 1.
 //! Guildpact common; enters with a +1/+1 counter if an opponent was dealt
 //! damage this turn (Bloodthirst 1).

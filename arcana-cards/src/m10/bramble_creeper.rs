@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bramble Creeper — `{4}{G}` 0/3 Creature — Elemental.
 //! "Whenever this creature attacks, it gets +5/+0 until end of turn."
 

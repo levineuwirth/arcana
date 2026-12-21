@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hour of Devastation (HOU) — July 2017. Canonical printing for
 //! Abrade, the seed's touchstone for CR 700.2 modal spells.
 

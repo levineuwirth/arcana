@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tolarian Emissary — `{2}{U}` 1/2 Human Wizard with Flying.
 //! "Kicker {1}{W}. Flying. When this creature enters, if it was
 //! kicked, destroy target enchantment."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nikko-Onna — `{2}{W}` 2/2 Spirit.
 //! When this creature enters, destroy target enchantment.
 //! Whenever you cast a Spirit or Arcane spell, you may return this creature to

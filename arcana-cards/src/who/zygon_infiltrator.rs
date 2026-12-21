@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zygon Infiltrator — `{2}{U}` 3/2 blue Alien Shapeshifter Soldier.
 //! "Body-print — {2}{U}: Tap another target creature and put a stun counter
 //! on it. This creature becomes a copy of that creature for as long as that

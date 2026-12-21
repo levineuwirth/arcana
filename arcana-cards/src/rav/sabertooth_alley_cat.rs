@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sabertooth Alley Cat — `{1}{R}{R}` 2/1 Cat.
 //! This creature attacks each combat if able. (GAP'd — static
 //! must-attack restriction, no trigger / activated / keyword form.)

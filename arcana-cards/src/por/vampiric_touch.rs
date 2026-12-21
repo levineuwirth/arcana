@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampiric Touch — `{2}{B}` sorcery. "Vampiric Touch deals 2 damage
 //! to target opponent or planeswalker and you gain 2 life."
 

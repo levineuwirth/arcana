@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beluna's Gatekeeper // Entry Denied — `{5}{U}` / `{1}{U}` Adventure
 //!
 //! Creature: `{5}{U}` Creature — Giant Soldier (6/5)

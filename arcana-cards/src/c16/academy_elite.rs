@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Academy Elite — `{3}{U}` 0/0 Human Wizard.
 //! "This creature enters with X +1/+1 counters on it, where X is the number of
 //! instant and sorcery cards in all graveyards."

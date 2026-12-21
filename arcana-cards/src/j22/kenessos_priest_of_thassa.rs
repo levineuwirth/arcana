@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kenessos, Priest of Thassa — `{1}{U}` 1/3 Legendary Merfolk Cleric.
 //! If you would scry a number of cards, scry that many plus one instead
 //! (static replacement — GAP).

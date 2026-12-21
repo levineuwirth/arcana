@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whipgrass Entangler — `{2}{W}` 1/3 white Human Cleric.
 //! "{1}{W}: Until end of turn, target creature gains 'This creature can't attack or block
 //! unless its controller pays {1} for each Cleric on the battlefield.'"

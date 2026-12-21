@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Racer — `{2}{R}` 2/3 Human Pilot with First strike.
 //! "Whenever this creature becomes tapped, you may discard a card. If you
 //!  do, draw a card."

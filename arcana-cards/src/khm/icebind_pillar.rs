@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Icebind Pillar — {2}{U} Snow Artifact (Modern Horizons, 2019).
 //! "{S}, {T}: Tap target artifact or creature." ({S} is one mana from
 //! a snow source.)

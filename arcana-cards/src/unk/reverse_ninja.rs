@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reverse Ninja — `{1}{B}` 1/1 black Snake Ninja.
 //!
 //! * Deathtouch (keyword).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! War-Torch Goblin — `{R}` 1/1 red Goblin Warrior.
 //! "{R}, Sacrifice this creature: It deals 2 damage to target blocking creature."
 

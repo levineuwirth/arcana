@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rimewind Taskmage — `{1}{U}` 1/2 blue Human Wizard.
 //! "{1}, {T}: You may tap or untap target permanent. Activate only if you control
 //! four or more snow permanents."

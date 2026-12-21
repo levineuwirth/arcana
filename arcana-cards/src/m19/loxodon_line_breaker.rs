@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loxodon Line Breaker — vanilla 3/2 white creature for `{2}{W}`.
 //! No abilities; pure stats.
 

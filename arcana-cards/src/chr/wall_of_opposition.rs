@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Opposition — `{3}{R}{R}` 0/6 Wall with Defender.
 //!
 //! "{1}: This creature gets +1/+0 until end of turn."

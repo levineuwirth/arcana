@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sephara, Sky's Blade — `{4}{W}{W}{W}` 7/7 Legendary Angel.
 //! You may pay {W} and tap four untapped creatures you control with
 //! flying rather than pay this spell's mana cost. — GAP (alternative

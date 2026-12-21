@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruin Ghost — `{1}{W}` 1/1 white Creature — Spirit.
 //! {W}, {T}: Exile target land you control, then return it to the battlefield under your control.
 //! GAP: "exile then return" for a land — ExilePermanent + ReturnFromExileToBattlefield.

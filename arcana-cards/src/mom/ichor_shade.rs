@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ichor Shade — `{2}{B}` 2/3 black Phyrexian Shade. "At the beginning of your end
 //! step, if an artifact or creature was put into a graveyard from the battlefield
 //! this turn, put a +1/+1 counter on this creature."

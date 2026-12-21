@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Awaken the Bear — `{2}{G}` instant. "Target creature gets +3/+3
 //! and gains trample until end of turn."
 

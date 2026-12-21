@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Astral Dragon — `{6}{U}{U}` 4/4 Dragon with Flying.
 //! "Project Image — When this creature enters, create two tokens that
 //!  are copies of target noncreature permanent, except they're 3/3

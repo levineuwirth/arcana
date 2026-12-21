@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadow Summoning — `{W}{B}` sorcery. "Create two tapped 1/1 white
 //! Spirit creature tokens with flying." TokenDefinition has no
 //! 'enter tapped' flag exposed in the catalog; we create the tokens

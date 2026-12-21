@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Octomancer — `{3}{G}{U}` 3/3 Frog Druid.
 //! "Gift an Octopus … At the beginning of each end step, create a token that's
 //! a copy of target creature token that entered the battlefield this turn."

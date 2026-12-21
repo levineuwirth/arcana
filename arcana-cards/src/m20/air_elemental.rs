@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Air Elemental — `{3}{U}{U}` 4/4 Elemental with Flying.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Custodi Squire — `{4}{W}` 3/3 Spirit Cleric with Flying.
 //!
 //! Oracle:

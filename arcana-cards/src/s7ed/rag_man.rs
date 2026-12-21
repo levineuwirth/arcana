@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rag Man — `{2}{B}{B}` 2/1 black Human Minion.
 //! "{B}{B}{B}, {T}: Target opponent reveals their hand and discards a
 //! creature card at random. Activate only during your turn."

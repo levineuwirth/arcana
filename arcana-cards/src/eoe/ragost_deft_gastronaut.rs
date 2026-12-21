@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ragost, Deft Gastronaut — `{R}{W}` 2/2 Legendary Lobster Citizen.
 //! "Artifacts you control are Foods … and have '{2},{T},Sacrifice this artifact:
 //!  You gain 3 life.'" (ability-granting static — GAP)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lay Claim — `{5}{U}{U}` enchantment — Aura.
 //! "Enchant permanent. You control enchanted permanent. Cycling {2}."
 //!

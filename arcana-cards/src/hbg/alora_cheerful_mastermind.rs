@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alora, Cheerful Mastermind — `{3}{W}{U}` 4/4 legendary white-blue creature.
 //! "Whenever you attack, up to one target attacking creature can't be blocked
 //! this turn. At the beginning of the next end step, return that creature to its

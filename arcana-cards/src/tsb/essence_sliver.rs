@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Essence Sliver — `{3}{W}` 3/3 white Sliver.
 //! "Whenever a Sliver deals damage, its controller gains that much life."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boris Devilboon — `{3}{B}{R}` 2/2 black/red Legendary Zombie Wizard.
 //! `{2}{B}{R}, {T}: Create a 1/1 black and red Demon creature token named Minor Demon.`
 

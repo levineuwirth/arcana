@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Priest of Gix — `{2}{B}` 2/1 black Phyrexian Human Cleric Minion. "When
 //! this creature enters, add {B}{B}{B}." ETB trigger; add three black mana.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murderous Cut — `{4}{B}` instant. "Delve. Destroy target creature."
 
 use arcana_core::effects::{Effect, KeywordAbility};

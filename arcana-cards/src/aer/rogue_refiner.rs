@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rogue Refiner — `{1}{G}{U}` 3/2 green/blue Human Rogue. "When this creature enters,
 //! draw a card and you get {E}{E} (two energy counters)."
 //! GAP: Energy counter mechanic not in engine effect catalog; emitting draw only.

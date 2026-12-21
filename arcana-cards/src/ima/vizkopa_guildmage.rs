@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vizkopa Guildmage — `{W}{B}` 2/2 Human Wizard.
 //! `{1}{W}{B}: Target creature gains lifelink until end of turn.`
 //! `{1}{W}{B}: Whenever you gain life this turn, each opponent loses that much

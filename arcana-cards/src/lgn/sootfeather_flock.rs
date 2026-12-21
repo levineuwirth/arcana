@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sootfeather Flock — `{4}{B}` 3/2 Bird.
 //! Flying.
 //! Morph {3}{B} — not an expressible keyword (GAP'd).

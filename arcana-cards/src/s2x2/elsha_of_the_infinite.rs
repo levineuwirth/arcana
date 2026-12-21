@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elsha of the Infinite — `{2}{U}{R}{W}` 3/3 Legendary Djinn Monk.
 //!
 //! All three non-bones abilities are GAP'd:

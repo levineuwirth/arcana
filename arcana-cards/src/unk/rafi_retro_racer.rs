@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rafi, Retro Racer — `{3}{R}` 3/3 Legendary Dinosaur Pilot (red).
 //!
 //! * "When Rafi enters and at the beginning of the first upkeep in a game

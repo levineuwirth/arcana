@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Precipitous Drop — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. When Precipitous Drop enters, venture into the dungeon.
 //! Enchanted creature gets -2/-2. It gets -5/-5 instead as long as you've

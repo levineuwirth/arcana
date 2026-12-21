@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gate of the Black Dragon — Land — Swamp Gate. "({T}: Add {B}.)
 //! Gate of the Black Dragon enters the battlefield tapped. {3}{B}, {T}:
 //! Seek a nonland card. Activate only once."

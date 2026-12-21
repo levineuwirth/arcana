@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctuary Warden — `{4}{W}{W}` 5/5 Angel Soldier.
 //!
 //! Flying.

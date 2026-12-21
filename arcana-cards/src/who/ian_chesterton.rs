@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ian Chesterton — `{2}{W}` 2/3 Legendary Human Scientist.
 //! "Science Teacher — Each Saga spell you cast has replicate ..." is a
 //! static cast-modifier (GAP — not a triggered/activated ability, and

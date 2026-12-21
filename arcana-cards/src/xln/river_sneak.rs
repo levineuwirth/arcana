@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! River Sneak — `{1}{U}` 1/1 Merfolk Warrior.
 //! "This creature can't be blocked." (wired as a self-static via an ETB
 //! trigger applying CantBeBlocked for as long as it's on the battlefield)

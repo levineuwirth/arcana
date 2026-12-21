@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Catacomb Slug — vanilla 2/6 black creature for `{4}{B}`.
 //! No abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Willow-Wind — `{4}{U}` 3/4 Elemental with Flying.
 //! "When this creature enters, scry 2."
 

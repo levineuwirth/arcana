@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Throne of the Grim Captain // The Grim Captain (transforming DFC, layout "transform").
 //!
 //! Front (Throne of the Grim Captain — Legendary Artifact, {2}):

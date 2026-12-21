@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auroral Procession — `{G}{U}` instant. "Return target card from
 //! your graveyard to your hand."
 

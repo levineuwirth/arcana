@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Ringleader — `{3}{R}` 2/2 Goblin with Haste.
 //! "When this creature enters, reveal the top four cards of your library.
 //! Put all Goblin cards revealed this way into your hand and the rest on

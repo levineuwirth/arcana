@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gibbering Kami — `{3}{B}` 2/2 Spirit with Flying and Soulshift 3.
 //! "Soulshift 3 (When this creature dies, you may return target Spirit
 //! card with mana value 3 or less from your graveyard to your hand.)"

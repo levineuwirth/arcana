@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wing Snare — `{2}{G}` sorcery. "Destroy target creature with
 //! flying."
 

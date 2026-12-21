@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk Skydiver — `{G}{U}` 1/1 Merfolk Mutant with Flying.
 //! "When this creature enters, put a +1/+1 counter on target creature
 //! you control. {3}{G}{U}: Proliferate."

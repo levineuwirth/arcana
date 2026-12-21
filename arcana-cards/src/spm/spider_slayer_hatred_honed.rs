@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider-Slayer, Hatred Honed — `{2}` 2/1 Legendary Artifact Creature —
 //! Human Villain (colorless).
 //! "Whenever Spider-Slayer deals damage to a Spider, destroy that creature.

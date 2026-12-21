@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rot Wolf — `{2}{G}` 2/2 Phyrexian Wolf with Infect.
 //! "Whenever a creature dealt damage by Rot Wolf this turn dies, you may
 //! draw a card."

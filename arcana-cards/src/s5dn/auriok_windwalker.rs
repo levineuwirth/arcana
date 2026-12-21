@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auriok Windwalker — `{3}{W}` 2/3 Human Wizard with Flying.
 //! "{T}: Attach target Equipment you control to target creature you
 //!  control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Clone Saga — `{3}{U}` blue Enchantment — Saga.
 //! I — Surveil 3.
 //! II — When you next cast a creature spell this turn, copy it, except the copy isn't legendary.

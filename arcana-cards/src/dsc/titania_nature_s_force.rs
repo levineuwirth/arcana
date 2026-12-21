@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Titania, Nature's Force — `{4}{G}{G}` 6/6 Legendary Elemental.
 //! You may play Forests from your graveyard. (static permission — GAP.)
 //! Whenever a Forest you control enters, create a 5/3 green Elemental creature

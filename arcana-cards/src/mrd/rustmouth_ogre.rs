@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rustmouth Ogre — `{4}{R}{R}` 5/4 red Ogre. "Whenever this creature deals
 //! combat damage to a player, you may destroy target artifact that player
 //! controls."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crowd Favorites — `{6}{W}` 4/4 Human Soldier.
 //! `{3}{W}: Tap target creature.`
 //! `{3}{W}: This creature gets +0/+5 until end of turn.`

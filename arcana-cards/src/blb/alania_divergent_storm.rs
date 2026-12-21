@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alania, Divergent Storm — `{3}{U}{R}` 3/5 Legendary Creature — Otter
 //! Wizard (red/blue). "Whenever you cast a spell, if it's the first instant
 //! spell, the first sorcery spell, or the first Otter spell other than Alania

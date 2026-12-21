@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tetsuo, Imperial Champion — `{U}{B}{R}` 3/3 Legendary Human Samurai.
 //!
 //! Whenever Tetsuo attacks, if it's equipped, choose one —

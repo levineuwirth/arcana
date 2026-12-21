@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sea Gate Loremaster — `{4}{U}` 1/3 blue Merfolk Wizard Ally. "{T}: Draw a
 //! card for each Ally you control."
 

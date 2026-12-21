@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reprobation — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature loses all abilities and is a
 //!  Coward creature with base power and toughness 0/1."

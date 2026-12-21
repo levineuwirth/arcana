@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harrier Strix — `{U}` 1/1 Creature — Bird.
 //! Flying.
 //! When this creature enters, tap target permanent.

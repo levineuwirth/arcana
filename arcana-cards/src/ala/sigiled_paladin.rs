@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigiled Paladin — `{W}{W}` 2/2 Human Knight with First strike and Exalted.
 
 use arcana_core::effects::KeywordAbility;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lurking Jackals — `{B}` enchantment.
 //! "When an opponent has 10 or less life, if this permanent is an
 //! enchantment, it becomes a 3/2 Jackal creature."

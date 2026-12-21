@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smoldering Butcher — `{3}{B}` 4/2 Elemental Warrior with Wither.
 //! Eventide common; a black Wither creature at 4 mana with above-curve
 //! power.

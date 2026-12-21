@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kitnap — `{2}{U}{U}` enchantment — Aura.
 //! "Gift a card. Enchant creature. When this Aura enters, tap enchanted
 //! creature. If the gift wasn't promised, put three stun counters on it. You

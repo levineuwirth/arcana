@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Argothian Sprite — `{1}{G}` 2/2 Creature — Faerie.
 //!
 //! Oracle:

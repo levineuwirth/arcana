@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Combustion Man — `{3}{R}{R}` 4/6 legendary red Human Assassin.
 //! "Whenever Combustion Man attacks, destroy target permanent unless its
 //! controller has Combustion Man deal damage to them equal to his power."

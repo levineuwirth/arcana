@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blizzard Elemental — `{5}{U}{U}` 5/5 blue Elemental with Flying.
 //! "{3}{U}: Untap this creature."
 

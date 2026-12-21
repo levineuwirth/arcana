@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zuran Spellcaster — `{2}{U}` 1/1 blue Human Wizard.
 //! "{T}: This creature deals 1 damage to any target."
 

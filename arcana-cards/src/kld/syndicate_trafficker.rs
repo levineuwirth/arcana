@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syndicate Trafficker — `{1}{B}` 3/1 black Aetherborn Rogue.
 //! "{1}, Sacrifice an artifact: Put a +1/+1 counter on this creature. It
 //! gains indestructible until end of turn."

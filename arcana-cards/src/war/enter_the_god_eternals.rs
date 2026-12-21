@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enter the God-Eternals — `{2}{U}{U}{B}` sorcery. Deals 4 damage to
 //! target creature; you gain life equal to the damage dealt this way.
 //! Target player mills four cards. Amass Zombies 4. (Amass not

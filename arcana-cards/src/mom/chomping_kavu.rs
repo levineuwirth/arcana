@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chomping Kavu — `{3}{G}` 3/3 Kavu.
 //!
 //! * "Backup 1" — Backup is not in the KeywordAbility surface; its ETB

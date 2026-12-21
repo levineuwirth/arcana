@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whisperwood Elemental — `{3}{G}{G}` 4/4 Elemental.
 //! At the beginning of your end step, manifest the top card of your library.
 //! Sacrifice this creature: Until end of turn, face-up nontoken creatures

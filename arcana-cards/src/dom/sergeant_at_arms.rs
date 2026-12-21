@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sergeant-at-Arms — `{2}{W}` 2/3 Human Soldier.
 //!
 //! * Kicker {2}{W}.

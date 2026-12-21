@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noxious Revival — `{G/P}` instant.
 //! "({G/P} can be paid with either {G} or 2 life.)
 //! Put target card from a graveyard on top of its owner's library."

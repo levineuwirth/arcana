@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bejeweled Warg — `{1}{G}` 3/2 Wolf with Trample.
 //! Whenever this creature deals combat damage to a player, choose one —
 //! • Put a +1/+1 counter on target Wolf you control.

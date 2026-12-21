@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyrewild Shaman — `{2}{R}` 3/1 Goblin Shaman.
 //!
 //! Bloodrush — {1}{R}, Discard this card: Target attacking creature gets

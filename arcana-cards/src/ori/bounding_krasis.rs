@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bounding Krasis — `{1}{G}{U}` 3/3 Fish Lizard with Flash.
 //!
 //! Oracle:

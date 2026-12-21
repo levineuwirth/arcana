@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyvar the Bellicose — `{2}{B}{G}` 5/4 Legendary Elf Warrior.
 //! "Whenever one or more Elves you control attack, they gain deathtouch
 //!  until end of turn.

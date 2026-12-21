@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skullsnap Nuisance — `{U}{B}` 1/4 Insect Skeleton (blue/black) with Flying.
 //!
 //! * Flying (keyword line). (Surveil / Eerie are ability mechanics, not

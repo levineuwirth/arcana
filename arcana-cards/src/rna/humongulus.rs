@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Humongulus — `{4}{U}` 2/5 Homunculus with Hexproof.
 //! A large blue homunculus that cannot be targeted by opponents'
 //! spells or abilities.

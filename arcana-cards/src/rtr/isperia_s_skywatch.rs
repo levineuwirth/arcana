@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Isperia's Skywatch — `{5}{U}` 3/3 Vedalken Knight with Flying.
 //!
 //! Flying.

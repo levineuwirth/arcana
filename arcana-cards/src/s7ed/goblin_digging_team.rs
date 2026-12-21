@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Digging Team — `{R}` 1/1 red Goblin.
 //! "{T}, Sacrifice this creature: Destroy target Wall."
 

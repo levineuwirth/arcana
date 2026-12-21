@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Bazaar — `{1}{U}` 0/1 blue Human Wizard.
 //! "{T}: Draw two cards, then discard three cards."
 

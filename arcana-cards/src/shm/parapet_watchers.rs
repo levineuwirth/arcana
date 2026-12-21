@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Parapet Watchers — `{2}{U}` 2/2 blue Kithkin Soldier.
 //! `{W/U}: This creature gets +0/+1 until end of turn.`
 

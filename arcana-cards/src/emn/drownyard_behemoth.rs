@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drownyard Behemoth — `{9}` 5/7 Creature — Eldrazi Crab with Flash.
 //! Emerge {7}{U}. "This creature has hexproof as long as it entered this
 //! turn."

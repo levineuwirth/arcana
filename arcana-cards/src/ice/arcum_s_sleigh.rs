@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcum's Sleigh — `{1}` artifact (Ice Age).
 //! "{2}, {T}: Target creature gains vigilance until end of turn.
 //! Activate only during combat and only if defending player controls

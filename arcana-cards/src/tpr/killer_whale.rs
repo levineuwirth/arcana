@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Killer Whale — `{3}{U}{U}` 3/5 blue Whale.
 //! `{U}: This creature gains flying until end of turn.`
 

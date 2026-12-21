@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swirling Sandstorm — `{3}{R}` sorcery. "Threshold — Swirling
 //! Sandstorm deals 5 damage to each creature without flying if there
 //! are seven or more cards in your graveyard."

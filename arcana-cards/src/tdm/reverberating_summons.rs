@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reverberating Summons — `{1}{R}` enchantment.
 //! "At the beginning of each combat, if you've cast two or more spells this
 //! turn, this enchantment becomes a 3/3 Monk creature with haste in addition

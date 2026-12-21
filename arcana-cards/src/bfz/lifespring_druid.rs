@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lifespring Druid — `{2}{G}` 2/1 green Elf Druid.
 //! "{T}: Add one mana of any color."
 

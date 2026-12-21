@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Champion of Dusk — `{3}{B}{B}` 4/4 black Creature — Vampire Knight.
 //! "When this creature enters, you draw X cards and you lose X life, where
 //! X is the number of Vampires you control."

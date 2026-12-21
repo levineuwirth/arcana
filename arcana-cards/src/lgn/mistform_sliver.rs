@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistform Sliver — `{1}{U}` 1/1 blue Illusion Sliver.
 //! "All Slivers have '{1}: This permanent becomes the creature type of your
 //! choice in addition to its other types until end of turn.'"

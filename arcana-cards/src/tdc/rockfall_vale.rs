@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rockfall Vale — Land (Midnight Hunt slow land).
 //! "This land enters tapped unless you control two or more other
 //! lands." and "{T}: Add {R} or {G}." The slow-land condition ("unless

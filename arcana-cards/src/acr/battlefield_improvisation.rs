@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battlefield Improvisation — `{1}{W}` instant. "Target creature
 //! gets +2/+2 until end of turn. If that creature is attacking, you
 //! may attach any number of Equipment you control to it." Equipment

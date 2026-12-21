@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigil Captain — `{1}{G}{W}{W}` 3/3 green-white Rhino Soldier. "Whenever a
 //! creature you control enters, if that creature is 1/1, put two +1/+1 counters
 //! on it." ZoneChange trigger on friendly creature ETB with intervening-if

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonin Snarecaster — `{1}{W}` 2/1 white Creature — Cat Soldier.
 //! "When this creature enters, you may tap target creature."
 

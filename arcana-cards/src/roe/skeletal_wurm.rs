@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skeletal Wurm — `{7}{B}` 7/6 Creature — Skeleton Wurm.
 //! `{B}: Regenerate this creature.`
 

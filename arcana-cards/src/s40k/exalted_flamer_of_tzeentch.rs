@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exalted Flamer of Tzeentch — `{2}{U}{R}` 2/4 blue/red Demon.
 //!
 //! Oracle:

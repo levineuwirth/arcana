@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eyeblight Assassin — `{2}{B}` 2/2 black creature (Elf Assassin).
 //! "When this creature enters, target creature an opponent controls gets
 //! -1/-1 until end of turn."

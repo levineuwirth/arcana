@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elder Spawn — `{4}{U}{U}{U}` 6/6 Spawn.
 //! "At the beginning of your upkeep, unless you sacrifice an Island,
 //!  sacrifice this creature and it deals 6 damage to you." — GAP: the

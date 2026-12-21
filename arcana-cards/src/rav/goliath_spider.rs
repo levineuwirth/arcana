@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goliath Spider — `{6}{G}{G}` 7/6 Spider with Reach.
 //!
 //! # Rules references

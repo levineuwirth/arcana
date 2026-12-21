@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! White Auracite — `{2}{W}{W}` white artifact (Final Fantasy, 2025).
 //! "When this artifact enters, exile target nonland permanent an
 //! opponent controls until this artifact leaves the battlefield." and

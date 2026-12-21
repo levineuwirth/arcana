@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flash Conscription — `{5}{R}` instant. "Untap target creature and
 //! gain control of it until end of turn. That creature gains haste
 //! until end of turn. If {W} was spent to cast this spell, the

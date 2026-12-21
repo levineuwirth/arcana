@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aeronaut Cavalry — `{4}{W}` 3/4 white Human Soldier.
 //!
 //! Oracle:

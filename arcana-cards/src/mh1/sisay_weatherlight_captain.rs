@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sisay, Weatherlight Captain — `{2}{W}` 2/2 Legendary Creature — Human
 //! Soldier. White.
 //! "Sisay gets +1/+1 for each color among other legendary permanents you

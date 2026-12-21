@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Aesthir — `{2}{W}` 1/1 Bird with Flying and First Strike.
 //! `{W}{W}: This creature gets +2/+0 until end of turn. Activate only
 //! once each turn.`

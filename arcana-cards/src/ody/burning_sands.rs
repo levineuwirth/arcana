@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burning Sands — `{3}{R}{R}` enchantment (Odyssey, 2001).
 //! "Whenever a creature dies, that creature's controller sacrifices a land
 //! of their choice."

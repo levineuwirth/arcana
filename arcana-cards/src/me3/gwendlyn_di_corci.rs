@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gwendlyn Di Corci — `{U}{B}{B}{R}` 3/5 blue/black/red Legendary Human Rogue.
 //! "{T}: Target player discards a card at random. Activate only during your turn."
 

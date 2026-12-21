@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skeleton Key — `{1}` artifact — Equipment.
 //! "Equipped creature has skulk.
 //! Whenever equipped creature deals combat damage to a player, you may draw a

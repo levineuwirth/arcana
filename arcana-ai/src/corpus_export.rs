@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A2.3 teacher-corpus feature exporter (Rust → flat binary memmap for PyTorch).
 //!
 //! Reads the tab-separated shards emitted by `search::teacher_corpus` (`game`,

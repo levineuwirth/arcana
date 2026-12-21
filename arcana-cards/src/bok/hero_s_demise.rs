@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hero's Demise — `{1}{B}` instant. "Destroy target legendary
 //! creature." 'Legendary' as a supertype constraint isn't a TargetFilter
 //! primitive — best-effort: target a creature; GAP the legendary

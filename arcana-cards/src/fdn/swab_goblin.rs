@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swab Goblin — vanilla 2/2 red creature for `{1}{R}`.
 //! No abilities; a Goblin Pirate at the standard bear rate.
 

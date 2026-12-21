@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Biogenic Ooze — `{3}{G}{G}` 2/2 green Ooze.
 //!
 //! Oracle:

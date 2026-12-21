@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dynamite Diver — `{R}` 1/1 Goblin Pilot.
 //!
 //! Rules text:

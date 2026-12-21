@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jace Reawakened — `{U}{U}` Legendary Planeswalker — Jace. Starting loyalty 5.
 //!
 //! Static (not a loyalty ability): "You can't cast Jace Reawakened during your

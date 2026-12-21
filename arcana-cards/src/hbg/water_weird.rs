@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Water Weird — `{3}{U}` 3/4 Elemental Weird.
 //! "Whenever Water Weird deals combat damage to a player, put a +1/+1
 //! counter on it if the top card of your library is a nonland card.

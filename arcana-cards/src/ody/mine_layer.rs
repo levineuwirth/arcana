@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mine Layer — `{3}{R}` 1/1 red Dwarf.
 //!
 //! * {1}{R}, {T}: Put a mine counter on target land.

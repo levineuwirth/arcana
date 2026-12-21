@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabal Therapist — `{B}` 1/1 black Horror.
 //! Menace.
 //! "At the beginning of your first main phase, you may sacrifice a creature.

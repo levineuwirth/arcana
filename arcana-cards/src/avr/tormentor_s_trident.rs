@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tormentor's Trident — `{2}` artifact — Equipment (Magic Origins,
 //! 2015). "Equipped creature gets +3/+0 and attacks each combat if
 //! able." and "Equip {3}".

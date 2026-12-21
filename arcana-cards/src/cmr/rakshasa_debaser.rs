@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakshasa Debaser — `{4}{B}{B}` 6/6 black Demon.
 //! "Whenever this creature attacks, put target creature card from defending
 //!  player's graveyard onto the battlefield under your control."

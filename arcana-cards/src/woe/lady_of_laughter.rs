@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lady of Laughter — `{3}{W}{W}` 4/5 Faerie Noble with Flying.
 //! "Celebration — At the beginning of your end step, if two or more
 //! nonland permanents entered the battlefield under your control this

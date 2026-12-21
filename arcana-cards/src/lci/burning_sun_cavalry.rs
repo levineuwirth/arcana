@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burning Sun Cavalry — `{1}{R}` 2/2 Creature — Human Knight.
 //! "Whenever this creature attacks or blocks while you control a Dinosaur, this creature gets +1/+1 until end of turn."
 //! GAP: trigger also fires when this creature blocks; only SelfAttacks modeled.

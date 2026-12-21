@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mothrider Patrol — `{W}` 1/1 Fox Warrior with Flying.
 //!
 //! Oracle:

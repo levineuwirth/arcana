@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primal Might — `{X}{G}` sorcery, "Target creature you control gets +X/+X
 //! until end of turn. Then it fights up to one target creature you don't
 //! control."

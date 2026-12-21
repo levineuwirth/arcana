@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Godtracker of Jund — `{1}{R}{G}` 2/2 red-green Elf Shaman.
 //! "Whenever a creature you control with power 5 or greater enters, you may put a +1/+1 counter on this creature."
 

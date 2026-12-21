@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rally the Righteous — `{1}{R}{W}` instant. Radiance — untap target
 //! creature and each other creature sharing a color; +2/+0 until eot.
 

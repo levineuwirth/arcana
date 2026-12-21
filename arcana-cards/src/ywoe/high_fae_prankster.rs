@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! High Fae Prankster — `{2}{U}{B}` 1/4 Faerie Rogue. Flying, deathtouch.
 //! ETB modal: "choose up to one —
 //!  • Perpetually exchange target creature's base power with another's base power.

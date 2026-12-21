@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aryel, Knight of Windgrace — `{2}{W}{B}` 4/4 Legendary Human Knight.
 //! Vigilance.
 //! {2}{W}, {T}: Create a 2/2 white Knight creature token with vigilance.

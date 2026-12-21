@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Homarid Warrior — `{4}{U}` 3/3 blue Homarid Warrior.
 //! "{U}: This creature gains shroud until end of turn and doesn't untap during
 //! your next untap step. Tap it."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armaggon, Future Shark — `{6}{B}{B}` 9/6 Legendary Creature — Shark Horror Mutant.
 //! Flash. When Armaggon enters, destroy up to three target creatures.
 

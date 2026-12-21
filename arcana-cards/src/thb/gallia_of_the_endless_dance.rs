@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gallia of the Endless Dance — `{R}{G}` 2/2 Legendary Creature — Satyr.
 //!
 //! Oracle:

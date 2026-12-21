@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terror of Towashi — `{2}{B}{B}` 4/3 Phyrexian Ogre.
 //! Deathtouch.
 //! Whenever this creature attacks, you may pay {3}{B}. When you do,

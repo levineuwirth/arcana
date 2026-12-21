@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tiana, Ship's Caretaker — `{3}{R}{W}` 3/3 Legendary Angel Artificer with
 //! Flying and First strike.
 //!

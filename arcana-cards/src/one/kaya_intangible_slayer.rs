@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaya, Intangible Slayer — `{3}{W}{W}{B}{B}` Legendary Planeswalker —
 //! Kaya, starting loyalty 7. B/W. Has Hexproof.
 //!

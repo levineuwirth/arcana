@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Déjà Vu — `{2}{U}` sorcery. "Return target sorcery card from your
 //! graveyard to your hand."
 

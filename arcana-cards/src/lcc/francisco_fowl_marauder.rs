@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Francisco, Fowl Marauder — `{1}{B}` 0/1 Legendary Bird Pirate with Flying.
 //!
 //! Oracle:

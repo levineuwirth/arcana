@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yuma, Proud Protector — `{5}{R}{G}{W}` 6/6 Legendary Creature —
 //! Human Ranger.
 //! "This spell costs {1} less to cast for each land card in your

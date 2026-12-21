@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daghatar the Adamant — `{3}{W}` 0/0 Legendary Human Warrior.
 //! Vigilance.
 //! Daghatar enters with four +1/+1 counters on it.

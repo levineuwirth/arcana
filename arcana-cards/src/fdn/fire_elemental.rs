@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Elemental — vanilla 5/4 red creature for `{3}{R}{R}`. An
 //! Elemental with no abilities, pure stats.
 

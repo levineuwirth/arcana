@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulblade Djinn — `{3}{U}{U}` 4/3 Djinn with Flying.
 //! "Whenever you cast a noncreature spell, creatures you control get
 //! +1/+1 until end of turn."

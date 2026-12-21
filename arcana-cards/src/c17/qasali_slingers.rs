@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Qasali Slingers — `{4}{G}` 3/5 Cat Warrior with Reach.
 //! "Reach. Whenever this creature or another Cat you control enters, you may
 //!  destroy target artifact or enchantment."

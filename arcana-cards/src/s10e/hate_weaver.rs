@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hate Weaver — `{1}{B}` 2/1 black Zombie Wizard.
 //! "{2}: Target blue or red creature gets +1/+0 until end of turn."
 

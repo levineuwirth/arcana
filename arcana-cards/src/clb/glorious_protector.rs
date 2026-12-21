@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glorious Protector — `{2}{W}{W}` 3/4 Angel Cleric with Flash and Flying.
 //! Flash, Flying.
 //! When this creature enters, you may exile any number of non-Angel creatures

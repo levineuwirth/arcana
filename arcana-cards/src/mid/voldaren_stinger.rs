@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voldaren Stinger — `{R}` 1/1 Vampire Warrior.
 //!
 //! Rules text:

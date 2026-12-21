@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Thran Spider — `{3}` 2/4 Artifact Creature — Spider. Colorless.
 //! Reach.
 //! "When Thran Spider enters, you and target opponent each create a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devilthorn Fox — vanilla 3/1 white creature for `{1}{W}`. A Fox with no
 //! abilities; an aggressive body with high power relative to cost.
 

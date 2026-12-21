@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sea's Claim — `{U}` enchantment — Aura.
 //! "Enchant land. Enchanted land is an Island."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sultai Scavenger — `{5}{B}` 3/3 Bird Warrior.
 //! Delve (cast-cost reduction by exiling graveyard cards).
 //! Flying.

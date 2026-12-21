@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Impractical Joke — `{R}` sorcery. "Damage can't be prevented this turn.
 //! Impractical Joke deals 3 damage to up to one target creature or
 //! planeswalker."

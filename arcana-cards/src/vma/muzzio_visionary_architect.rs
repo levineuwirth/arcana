@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Muzzio, Visionary Architect — `{1}{U}{U}` 1/3 blue Legendary Human Artificer.
 //! "{3}{U}, {T}: Look at the top X cards of your library, where X is the
 //! greatest mana value among artifacts you control. You may put an artifact

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orazca Raptor — vanilla 3/4 red creature for `{2}{R}{R}`. No
 //! abilities; pure stats as a Dinosaur.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Warring Triad — `{3}` 5/5 Legendary Artifact Creature — God (colorless).
 //! Flying, trample, haste.
 //! As long as there are fewer than eight cards in your graveyard, The Warring

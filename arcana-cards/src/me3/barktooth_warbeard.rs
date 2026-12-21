@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barktooth Warbeard — vanilla 6/5 legendary black-red creature for `{4}{B}{R}{R}`.
 //! No abilities; a Legendary Human Warrior with multicolor identity.
 

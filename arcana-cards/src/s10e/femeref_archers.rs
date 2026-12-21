@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Femeref Archers — `{2}{G}` 2/2 green Human Archer.
 //! "{T}: This creature deals 4 damage to target attacking creature with
 //! flying."

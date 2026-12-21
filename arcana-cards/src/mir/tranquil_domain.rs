@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tranquil Domain — `{1}{G}` instant. "Destroy all non-Aura
 //! enchantments." The Aura exclusion is expressed with
 //! `ObjectFilter::without_subtype_sym`.

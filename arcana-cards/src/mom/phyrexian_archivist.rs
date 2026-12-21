@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Archivist — `{6}` 4/5 Artifact Creature — Phyrexian Construct with Reach.
 //! `{2}, {T}`: Put target card from a graveyard on the bottom of its owner's library.
 

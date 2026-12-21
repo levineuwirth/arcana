@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viridian Shaman — `{2}{G}` 2/2 green Elf Shaman creature.
 //! "When this creature enters, destroy target artifact."
 

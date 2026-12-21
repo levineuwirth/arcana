@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swift Justice — `{W}` instant. "Until end of turn, target creature
 //! gets +1/+0 and gains first strike and lifelink."
 

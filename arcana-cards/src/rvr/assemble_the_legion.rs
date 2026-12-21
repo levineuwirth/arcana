@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Assemble the Legion — `{3}{R}{W}` enchantment (Gatecrash, 2013).
 //! "At the beginning of your upkeep, put a muster counter on this
 //! enchantment. Then create a 1/1 red and white Soldier creature token

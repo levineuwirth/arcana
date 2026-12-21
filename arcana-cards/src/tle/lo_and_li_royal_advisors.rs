@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lo and Li, Royal Advisors — `{2}{B}{B}` 3/3 Legendary Creature —
 //! Human Advisor.
 //!

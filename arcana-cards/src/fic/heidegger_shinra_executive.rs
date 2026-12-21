@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heidegger, Shinra Executive — `{3}{W}` 3/3 Legendary Human Soldier.
 //!
 //! Oracle text:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Highborn Vampire — vanilla 4/3 black creature for `{3}{B}`.
 //! No abilities; pure stats.
 

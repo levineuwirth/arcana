@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drogskol Shieldmate — `{2}{W}` 2/3 Spirit Soldier with Flash.
 //!
 //! Flash.

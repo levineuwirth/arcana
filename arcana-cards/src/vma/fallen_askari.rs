@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fallen Askari — `{1}{B}` 2/2 black Human Knight.
 //! * Flanking (keyword).
 //! * "This creature can't block." — a static self-restriction installed as a

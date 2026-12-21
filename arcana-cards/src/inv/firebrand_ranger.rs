@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firebrand Ranger — `{1}{R}` 2/1 red Human Soldier Ranger.
 //! "{G}, {T}: You may put a basic land card from your hand onto the battlefield."
 

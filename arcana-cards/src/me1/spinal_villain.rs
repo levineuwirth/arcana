@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spinal Villain — `{2}{R}` 1/2 Beast.
 //! `{T}: Destroy target blue creature.`
 

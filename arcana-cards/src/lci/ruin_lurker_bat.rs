@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruin-Lurker Bat — `{W}` 1/1 Bat with Flying and Lifelink.
 //! "At the beginning of your end step, if you descended this turn, scry 1."
 //! (the "if you descended this turn" intervening-if has no condition

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reptilian Recruiter — `{3}{R}{R}` 4/2 Creature — Lizard Warrior.
 //! Trample.
 //! When this creature enters, choose target creature. If that

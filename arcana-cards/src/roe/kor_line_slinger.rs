@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kor Line-Slinger — `{1}{W}` 0/1 white Kor Scout.
 //! `{T}: Tap target creature with power 3 or less.`
 

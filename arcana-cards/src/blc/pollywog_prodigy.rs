@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pollywog Prodigy — `{1}{U}` 1/3 blue Frog Wizard with Evolve.
 //! "Whenever an opponent casts a noncreature spell with mana value less
 //! than this creature's power, draw a card."

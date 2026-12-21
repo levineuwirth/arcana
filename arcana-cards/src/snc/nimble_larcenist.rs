@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nimble Larcenist — `{W}{U}{B}` 2/1 Bird Rogue with Flying.
 //!
 //! Rules text:

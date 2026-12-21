@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirrorwood Treefolk — `{3}{G}` 2/4 Creature — Treefolk.
 //! `{2}{R}{W}: The next time damage would be dealt to this creature this turn, that damage is dealt to any target instead.`
 //! GAP: "redirect damage to any target" — no Effect for damage redirection.

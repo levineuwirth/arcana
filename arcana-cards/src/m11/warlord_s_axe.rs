@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warlord's Axe — `{3}` artifact — Equipment.
 //! "Equipped creature gets +3/+1. Equip `{4}`."
 

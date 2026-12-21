@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage of Days — `{2}{U}` 3/2 blue Human Wizard.
 //! "When this creature enters, look at the top three cards of your library.
 //! You may put one of those cards back on top of your library. Put the rest

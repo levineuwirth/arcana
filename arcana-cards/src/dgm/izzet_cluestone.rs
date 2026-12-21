@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Izzet Cluestone — `{3}` artifact.
 //! "{T}: Add {U} or {R}." and "{U}{R}, {T}, Sacrifice this artifact:
 //! Draw a card."

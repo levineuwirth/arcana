@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Back on Track — `{4}{B}` sorcery. "Return target creature or
 //! Vehicle card from your graveyard to the battlefield. Create a 1/1
 //! colorless Pilot creature token with [crew-helper text]." The Pilot

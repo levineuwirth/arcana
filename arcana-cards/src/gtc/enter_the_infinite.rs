@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enter the Infinite — `{8}{U}{U}{U}{U}` sorcery. "Draw cards equal
 //! to the number of cards in your library, then put a card from your
 //! hand on top of your library. You have no maximum hand size until

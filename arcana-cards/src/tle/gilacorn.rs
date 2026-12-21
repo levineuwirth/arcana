@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilacorn — `{B}` 1/1 Lizard with Deathtouch.
 //!
 //! # Rules references

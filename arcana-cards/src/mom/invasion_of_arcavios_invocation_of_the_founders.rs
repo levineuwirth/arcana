@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Arcavios // Invocation of the Founders — {3}{U}{U} Battle — Siege (front)
 //! ETB: Search your library, graveyard, and/or outside the game for an instant or sorcery card
 //!      you own, reveal it, and put it into your hand. If you searched your library, shuffle.

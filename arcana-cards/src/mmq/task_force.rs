@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Task Force — `{2}{W}` 1/3 white creature (Human Rebel).
 //! "Whenever this creature becomes the target of a spell or ability,
 //! it gets +0/+3 until end of turn."

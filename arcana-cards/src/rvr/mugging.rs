@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mugging — `{R}` sorcery. "Mugging deals 2 damage to target creature.
 //! That creature can't block this turn."
 

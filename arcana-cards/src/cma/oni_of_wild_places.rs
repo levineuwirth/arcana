@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oni of Wild Places — `{5}{R}` 6/5 Demon Spirit with Haste.
 //! "At the beginning of your upkeep, return a red creature you control to
 //!   its owner's hand." (modeled as a forced choice of one red creature you

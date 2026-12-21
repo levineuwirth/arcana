@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urban Daggertooth — `{2}{G}{G}` 4/3 Dinosaur with Vigilance.
 //! "Enrage — Whenever this creature is dealt damage, proliferate."
 //! (Enrage and Proliferate are not stand-alone KeywordAbility variants;

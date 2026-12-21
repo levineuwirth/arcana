@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Songstitcher — `{W}` 1/1 white Human Cleric.
 //! "{1}{W}: Prevent all combat damage that would be dealt this turn by
 //! target attacking creature with flying."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daxos the Returned — `{1}{W}{B}` Legendary 2/2 Zombie Soldier.
 //!
 //! Whenever you cast an enchantment spell, you get an experience counter.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sauroform Hybrid — `{1}{G}` 2/2 Human Lizard Warrior.
 //! `{4}{G}{G}: Adapt 4.`
 //! GAP: Adapt "if no +1/+1 counters" precondition not modeled; using unconditional

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eye of Nowhere — `{U}{U}` sorcery. Return target permanent to its
 //! owner's hand. (Arcane subtype not modeled.)
 

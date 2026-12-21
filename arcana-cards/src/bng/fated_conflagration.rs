@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fated Conflagration — `{1}{R}{R}{R}` instant. "Fated Conflagration deals 5
 //! damage to target creature or planeswalker. If it's your turn, scry 2."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Choked Estuary — nonbasic land (Shadows over Innistrad, 2016).
 //! "As this land enters, you may reveal an Island or Swamp card from
 //! your hand. If you don't, this land enters tapped." and

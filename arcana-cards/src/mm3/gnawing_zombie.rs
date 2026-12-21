@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnawing Zombie — `{1}{B}` 1/3 Zombie.
 //! `{1}{B}, Sacrifice a creature: Target player loses 1 life and you gain 1 life.`
 

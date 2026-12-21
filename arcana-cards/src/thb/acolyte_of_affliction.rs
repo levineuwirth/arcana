@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Acolyte of Affliction — `{2}{B}{G}` 2/3 black-green creature. "When this
 //! creature enters, mill two cards, then you may return a permanent card from
 //! your graveyard to your hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm Skreelix — `{3}{U}{R}` 2/4 Creature — Drake Horror.
 //! "Flying
 //!  Instant and sorcery spells you cast cost {1} less to cast.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shatter the Sky — `{2}{W}{W}` sorcery. "Each player who controls a
 //! creature with power 4 or greater draws a card. Then destroy all
 //! creatures."

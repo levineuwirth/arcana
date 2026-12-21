@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirri, Cat Warrior — `{1}{G}{G}` 2/3 Legendary Cat Warrior with
 //! First Strike, Forestwalk, and Vigilance.
 //! Exodus rare; Mirri is a companion of Gerrard and a powerful

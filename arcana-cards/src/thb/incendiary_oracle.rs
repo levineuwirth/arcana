@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Incendiary Oracle — `{1}{R}` 2/2 red Human Shaman.
 //!
 //! * `{1}{R}`: This creature gets +1/+0 until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodrage Vampire — `{2}{B}` 3/1 Vampire with Bloodthirst 1.
 //! Magic 2012 common; enters with a +1/+1 counter if an opponent was
 //! dealt damage this turn.

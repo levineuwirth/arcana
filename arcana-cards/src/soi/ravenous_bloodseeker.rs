@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Bloodseeker — `{1}{R}` 1/3 Vampire Berserker.
 //! `Discard a card:` This creature gets +2/-2 until end of turn.
 //! GAP: "Discard a card" (any card, not self) — discard_self discards

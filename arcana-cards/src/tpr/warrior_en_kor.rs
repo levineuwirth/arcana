@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warrior en-Kor — `{W}{W}` 2/2 white Kor Warrior Knight. "{0}: The next 1
 //! damage that would be dealt to this creature this turn is dealt to target
 //! creature you control instead."

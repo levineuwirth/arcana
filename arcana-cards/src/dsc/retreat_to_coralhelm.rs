@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Retreat to Coralhelm — `{2}{U}` enchantment.
 //! "Landfall — Whenever a land you control enters, choose one —
 //! • You may tap or untap target creature.

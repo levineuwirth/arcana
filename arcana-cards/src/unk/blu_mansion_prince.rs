@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blu, Mansion Prince — `{3}{U}` 2/3 Legendary Human Noble.
 //! "Whenever this creature enters or attacks, investigate."
 //! "Whenever you sacrifice a Clue, choose a Room card at random. Create a token

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cephalid Scout — `{1}{U}` 1/1 blue Octopus Wizard Scout.
 //! Flying.
 //! "{2}{U}, Sacrifice a land: Draw a card."

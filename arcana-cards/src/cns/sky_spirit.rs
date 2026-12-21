@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sky Spirit — `{1}{W}{U}` 2/2 Spirit with Flying and First Strike.
 //! Invasion uncommon; a white-blue flying first striker that excels
 //! in aerial combat.

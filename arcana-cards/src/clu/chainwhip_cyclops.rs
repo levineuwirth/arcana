@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chainwhip Cyclops — `{4}{R}` 4/4 Creature — Cyclops Warrior.
 //! `{3}{R}: Target creature can't block this turn.`
 //! GAP: "can't block" — no Effect::ForbidBlocking variant.

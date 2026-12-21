@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Honest Work — `{U}` enchantment — Aura.
 //! "Enchant creature an opponent controls. When this Aura enters, tap
 //!  enchanted creature and remove all counters from it. Enchanted creature

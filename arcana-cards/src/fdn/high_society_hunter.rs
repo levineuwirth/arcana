@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! High-Society Hunter — `{3}{B}{B}` 5/3 Vampire Noble.
 //!
 //! * Flying.

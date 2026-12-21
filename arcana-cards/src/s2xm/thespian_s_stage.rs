@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thespian's Stage — nonbasic land (Gatecrash, 2013).
 //! "{T}: Add {C}." and "{2}, {T}: This land becomes a copy of target
 //! land, except it has this ability."

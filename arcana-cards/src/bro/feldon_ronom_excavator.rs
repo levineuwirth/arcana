@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feldon, Ronom Excavator — `{1}{R}` 2/2 Legendary Human Artificer.
 //! Haste.
 //! Feldon can't block.

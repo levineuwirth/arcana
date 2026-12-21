@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pox — `{B}{B}{B}` sorcery. "Each player loses a third of their
 //! life, then discards a third of the cards in their hand, then
 //! sacrifices a third of the creatures they control of their choice,

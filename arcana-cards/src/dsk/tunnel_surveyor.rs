@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tunnel Surveyor — `{2}{U}` 2/2 blue Human Detective creature.
 //! "When this creature enters, create a 1/1 white Glimmer enchantment creature token."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prismari Pledgemage — `{U/R}{U/R}` 3/3 Orc Wizard with Defender.
 //! "Magecraft — Whenever you cast or copy an instant or sorcery spell, this
 //! creature can attack this turn as though it didn't have defender." — the

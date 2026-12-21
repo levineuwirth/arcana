@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lavaleaper — `{3}{R}` 4/4 Elemental.
 //! "All creatures have haste." — static keyword grant, wired as a
 //! `SelfEntersBattlefield` trigger installing a board-wide

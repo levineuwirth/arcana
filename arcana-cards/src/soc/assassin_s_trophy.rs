@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Assassin's Trophy — `{B}{G}` instant. Destroy target permanent an
 //! opponent controls; its controller may search for a basic land.
 

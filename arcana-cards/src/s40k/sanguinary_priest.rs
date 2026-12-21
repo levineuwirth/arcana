@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanguinary Priest — `{3}{B}` 2/4 Astartes Cleric with Lifelink.
 //! "Blood Chalice — Whenever another creature you control dies, this creature
 //! deals 1 damage to any target." ("Blood Chalice" is an ability word, not a

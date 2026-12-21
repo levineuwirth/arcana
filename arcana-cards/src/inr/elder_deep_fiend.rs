@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elder Deep-Fiend — `{8}` 5/6 Eldrazi Octopus.
 //!
 //! Oracle:

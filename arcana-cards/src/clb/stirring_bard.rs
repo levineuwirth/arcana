@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stirring Bard — `{3}{R}` 0/4 Dragon Bard with Defender.
 //! "When this creature enters, you take the initiative."
 //! "Mantle of Inspiration — {T}: Target creature gains menace and

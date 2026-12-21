@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrecking Gecko — `{4}{G}` 5/5 green Artifact Creature — Lizard Construct.
 //! Ward `{2}`. `{6}{G}{G}`: This creature gets +4/+4 and gains trample until
 //! end of turn.

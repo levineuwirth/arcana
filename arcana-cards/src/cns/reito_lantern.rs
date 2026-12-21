@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reito Lantern — `{2}` artifact.
 //! "{3}: Put target card from a graveyard on the bottom of its owner's
 //! library."

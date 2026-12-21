@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Contest of Claws — `{1}{G}` sorcery. "Target creature you control
 //! deals damage equal to its power to another target creature. If
 //! excess damage was dealt this way, discover X, where X is that

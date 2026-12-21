@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Revoke Existence — `{1}{W}` sorcery. "Exile target artifact or
 //! enchantment."
 

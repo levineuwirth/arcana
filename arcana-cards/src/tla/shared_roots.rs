@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shared Roots — `{1}{G}` sorcery (Lesson). "Search your library
 //! for a basic land card, put it onto the battlefield tapped, then
 //! shuffle."

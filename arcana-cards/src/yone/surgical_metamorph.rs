@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surgical Metamorph — `{3}{U}` 0/0 Artifact Creature — Phyrexian Shapeshifter.
 //! "This spell costs {1} less to cast if you weren't the starting player." → GAP
 //! (cost-reduction static).

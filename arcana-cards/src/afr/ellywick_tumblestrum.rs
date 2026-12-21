@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ellywick Tumblestrum — `{2}{G}{G}` Legendary Planeswalker — Ellywick,
 //! starting loyalty 5. Colors G.
 //!

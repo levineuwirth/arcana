@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Robotics Mastery — `{4}{U}` enchantment — Aura.
 //! "Flash. Enchant creature. When this Aura enters, create two 1/1
 //!  colorless Robot artifact creature tokens with flying. Enchanted

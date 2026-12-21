@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benalish Heralds — `{3}{W}` 2/4 white Human Soldier.
 //! "{3}{U}, {T}: Draw a card."
 

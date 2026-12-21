@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loyal Apprentice — `{1}{R}` 2/1 Human Artificer with Haste.
 //! "Lieutenant — At the beginning of combat on your turn, if you control
 //! your commander, create a 1/1 colorless Thopter artifact creature token

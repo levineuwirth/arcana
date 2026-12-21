@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zuko, Conflicted — `{B}{R}` 2/3 Legendary Human Rogue.
 //! "At the beginning of your first main phase, choose one that hasn't been
 //! chosen and you lose 2 life — • Draw a card. • Put a +1/+1 counter on Zuko.

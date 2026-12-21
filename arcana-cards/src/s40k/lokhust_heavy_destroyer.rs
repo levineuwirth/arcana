@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lokhust Heavy Destroyer — {1}{B}{B}{B} 3/2 Artifact Creature — Necron.
 //! Flying. When it enters, each player sacrifices a creature of their choice.
 //! Unearth {5}{B}{B}{B}.

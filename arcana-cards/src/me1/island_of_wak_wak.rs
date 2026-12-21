@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Island of Wak-Wak — nonbasic land (Arabian Nights).
 //! "{T}: Target creature with flying has base power 0 until end of turn."
 //! The base-power set is modeled with `SetBasePT`, preserving the

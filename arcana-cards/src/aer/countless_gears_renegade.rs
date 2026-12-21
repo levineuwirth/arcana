@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Countless Gears Renegade — `{1}{W}` 2/2 Dwarf Artificer.
 //! "Revolt — When this creature enters, if a permanent left the battlefield
 //! under your control this turn, create a 1/1 colorless Servo artifact creature

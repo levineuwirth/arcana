@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thraben Inspector investigates when it enters.
 
 use arcana_core::effects::{CommodityToken, Effect};

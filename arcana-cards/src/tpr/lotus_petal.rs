@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lotus Petal — `{0}` artifact.
 //! "{T}, Sacrifice this artifact: Add one mana of any color." Modeled as
 //! five separately activatable mana abilities (one per WUBRG color), each

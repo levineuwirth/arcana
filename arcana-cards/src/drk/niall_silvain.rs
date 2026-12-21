@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Niall Silvain — `{G}{G}{G}` 2/2 green Ouphe.
 //! "{G}{G}{G}{G}, {T}: Regenerate target creature."
 

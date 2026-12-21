@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Morphling — `{3}{U}{U}` 3/3 Shapeshifter.
 //! {U}: Untap this creature.
 //! {U}: This creature gains flying until end of turn.

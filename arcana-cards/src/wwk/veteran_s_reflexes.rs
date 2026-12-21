@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veteran's Reflexes — `{W}` instant. Target creature gets +1/+1
 //! until end of turn. Untap that creature.
 

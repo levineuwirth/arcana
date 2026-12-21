@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elderscale Wurm — `{4}{G}{G}{G}` 7/7 Wurm with Trample.
 //! When this creature enters, if your life total is less than 7, your life
 //!   total becomes 7.

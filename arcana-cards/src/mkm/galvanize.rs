@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Galvanize — `{1}{R}` instant. "Galvanize deals 3 damage to target
 //! creature. If you've drawn two or more cards this turn, Galvanize
 //! deals 5 damage to that creature instead." Per-turn draws-counter

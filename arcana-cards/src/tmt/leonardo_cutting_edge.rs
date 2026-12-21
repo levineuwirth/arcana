@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonardo, Cutting Edge — `{1}{W}` 1/1 Legendary Mutant Ninja Turtle
 //! with Lifelink. Whenever you gain life, put a +1/+1 counter on Leonardo.
 //! Sneak {W} (alternative cast cost) is not in the supported keyword

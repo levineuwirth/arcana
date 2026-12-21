@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nurturing Licid — `{1}{G}` 1/1 Licid.
 //!
 //! GAP: "{G}, {T}: This creature loses this ability and becomes an Aura

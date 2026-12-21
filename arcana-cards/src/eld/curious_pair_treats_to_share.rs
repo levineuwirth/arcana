@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Curious Pair // Treats to Share — `{1}{G}` 1/3 green Human Peasant.
 //! Adventure face "Treats to Share" (`{G}` Sorcery):
 //! "Create a Food token."

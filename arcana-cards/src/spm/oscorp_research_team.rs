@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oscorp Research Team — `{3}{U}` 1/5 blue Human Scientist.
 //! "{6}{U}: Draw two cards."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bandit's Talent — `{1}{B}` black Enchantment — Class.
 //! Level 1 (ETB): Each opponent discards two cards unless they discard a nonland card.
 //! Level 2: At the beginning of each opponent's upkeep, if that player has one or fewer

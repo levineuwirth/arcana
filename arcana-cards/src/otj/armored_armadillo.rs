@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armored Armadillo — `{W}` 0/4 Armadillo with Ward {1}.
 //!
 //! Oracle:

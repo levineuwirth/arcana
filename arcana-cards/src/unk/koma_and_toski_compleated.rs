@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Koma and Toski, Compleated — `{6}{U}{G}` 7/7 Legendary Phyrexian Serpent
 //! Squirrel.
 //! "This spell can't be countered."

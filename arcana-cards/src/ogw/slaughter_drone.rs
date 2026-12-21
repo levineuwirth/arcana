@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slaughter Drone — `{1}{B}` 2/2 Eldrazi Drone.
 //! Devoid (this card has no color).
 //! "{C}: This creature gains deathtouch until end of turn."

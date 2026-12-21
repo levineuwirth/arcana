@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gemhide Sliver — `{1}{G}` 1/1 Sliver.
 //! "All Slivers have '{T}: Add one mana of any color.'"
 //! GAP: "All Slivers have ..." — static grant-ability-to-subtype effect not modeled; emitting Vec::new().

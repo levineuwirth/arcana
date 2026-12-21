@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Castle — `{3}{W}` enchantment. "Untapped creatures you control get
 //! +0/+2."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feed the Serpent — `{2}{B}{B}` instant. "Exile target creature or
 //! planeswalker."
 

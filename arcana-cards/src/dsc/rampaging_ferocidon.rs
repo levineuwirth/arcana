@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rampaging Ferocidon — `{2}{R}` 3/3 Dinosaur with Menace.
 //! Whenever another creature enters, this creature deals 1 damage to that
 //! creature's controller.

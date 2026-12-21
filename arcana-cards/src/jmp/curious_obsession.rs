@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Curious Obsession — `{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 and has \"Whenever
 //! this creature deals combat damage to a player, you may draw a card.\"

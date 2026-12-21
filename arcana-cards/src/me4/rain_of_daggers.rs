@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rain of Daggers — `{4}{B}{B}` sorcery. "Destroy all creatures
 //! target opponent controls. You lose 2 life for each creature
 //! destroyed this way."

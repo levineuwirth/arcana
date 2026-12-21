@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Howling Mine — `{2}` artifact (Alpha, 1993).
 //! "At the beginning of each player's draw step, if this artifact is
 //! untapped, that player draws an additional card."

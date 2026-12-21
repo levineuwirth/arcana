@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kagemaro's Clutch — `{3}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -X/-X, where X is the number
 //!  of cards in your hand."

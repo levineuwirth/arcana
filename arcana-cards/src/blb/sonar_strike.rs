@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sonar Strike — `{1}{W}` instant. "Sonar Strike deals 4 damage to
 //! target attacking, blocking, or tapped creature. You gain 3 life if
 //! you control a Bat."

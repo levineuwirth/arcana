@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dakra Mystic — `{U}` 1/1 blue Merfolk Wizard.
 //! "{U}, {T}: Each player reveals the top card of their library. You may put the revealed
 //! cards into their owners' graveyards. If you don't, each player draws a card."

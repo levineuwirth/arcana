@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dementia Bat — `{4}{B}` 2/2 black Phyrexian Bat with Flying.
 //! "{4}{B}, Sacrifice this creature: Target player discards two cards."
 

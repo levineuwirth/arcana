@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saheeli, Radiant Creator — `{1}{G}{U}{R}` 4/4 legendary Human Artificer.
 //! "Whenever you cast an Artificer or artifact spell, you get {E} (an energy
 //!  counter)."

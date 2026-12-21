@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk Seastalkers — `{3}{U}` 2/3 Merfolk Scout.
 //! * Islandwalk (keyword → Landwalk("Island"))
 //! * "{2}{U}: Tap target creature without flying." (targeted activated)

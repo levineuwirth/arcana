@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diabolic Machine — `{7}` 4/4 colorless Artifact Creature — Construct.
 //! "{3}: Regenerate this creature."
 

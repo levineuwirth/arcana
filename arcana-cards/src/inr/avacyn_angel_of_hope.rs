@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avacyn, Angel of Hope — `{5}{W}{W}{W}` 8/8 Legendary Angel.
 //! "Flying, vigilance, indestructible"
 //! "Other permanents you control have indestructible."

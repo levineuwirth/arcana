@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Helium Squirter — `{4}{U}` 0/0 Creature — Beast Mutant with Graft 3.
 //! "Graft 3 (This creature enters with three +1/+1 counters on it.
 //!  Whenever another creature enters, you may move a +1/+1 counter from

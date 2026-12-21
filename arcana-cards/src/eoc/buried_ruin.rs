@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Buried Ruin — nonbasic land (Magic 2012).
 //! "{T}: Add {C}." and "{2}, {T}, Sacrifice this land: Return target
 //! artifact card from your graveyard to your hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloudsculpt Technician — `{2}{U}` 1/4 Jellyfish Artificer.
 //! Flying.
 //! "As long as you control an artifact, this creature gets +1/+0." —

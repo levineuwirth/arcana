@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vectis Agents — `{3}{U}{B}` 4/3 blue/black Artifact Creature — Human Rogue.
 //! "{U}{B}: This creature gets -2/-0 until end of turn and can't be blocked
 //! this turn."

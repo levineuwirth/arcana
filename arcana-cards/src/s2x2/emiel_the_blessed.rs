@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emiel the Blessed — `{2}{W}{W}` 4/4 Legendary Unicorn.
 //!
 //! Oracle:

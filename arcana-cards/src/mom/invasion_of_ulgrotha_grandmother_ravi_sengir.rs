@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Ulgrotha // Grandmother Ravi Sengir
 //!
 //! Front face: `{4}{B}` Battle — Siege with 6 defense counters.

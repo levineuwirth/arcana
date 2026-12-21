@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Worldheart Phoenix — `{3}{R}` 2/2 Phoenix.
 //! Flying.
 //! You may cast this card from your graveyard by paying {W}{U}{B}{R}{G}

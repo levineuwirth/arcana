@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Sky Raider — `{2}{R}` 1/2 Goblin Warrior with Flying.
 //! An unusual red Goblin with the Flying keyword — evasion over aggression.
 //!

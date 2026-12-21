@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloud Manta — `{3}{U}` 3/2 Fish with Flying.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Narnam Renegade — `{G}` 1/2 Elf Warrior with Deathtouch.
 //! Revolt — enters with a +1/+1 counter if a permanent left the battlefield
 //! under your control this turn. (enters-with replacement — GAP)

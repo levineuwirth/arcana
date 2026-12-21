@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brutal Nightstalker — `{3}{B}{B}` 3/2 Creature — Nightstalker.
 //! "When this creature enters, you may have target opponent discard a card."
 

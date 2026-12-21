@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mine Worker — `{2}` 2/1 colorless Artifact Creature — Assembly-Worker.
 //! "{T}: You gain 1 life. If you control creatures named Power Plant Worker and Tower
 //! Worker, you gain 3 life instead."

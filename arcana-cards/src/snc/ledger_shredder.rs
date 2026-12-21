@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ledger Shredder — `{1}{U}` 1/3 Bird Advisor with Flying.
 //! "Whenever a player casts their second spell each turn, this creature
 //! connives." (connive = draw a card, then discard a card; on a nonland

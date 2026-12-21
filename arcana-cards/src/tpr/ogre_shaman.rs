@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ogre Shaman — `{3}{R}{R}` 3/3 red Ogre Shaman.
 //! `{2}, Discard a card at random: This creature deals 2 damage to any target.`
 //! GAP: ActivationCost has no "discard a card at random" cost field.

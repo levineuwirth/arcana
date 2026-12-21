@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodland Stream — nonbasic land.
 //! "This land enters tapped." and "{T}: Add {G} or {U}."
 //!

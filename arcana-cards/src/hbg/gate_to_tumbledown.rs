@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gate to Tumbledown — nonbasic land — Mountain Gate.
 //! "({T}: Add {R}.)" / "Gate to Tumbledown enters the battlefield
 //! tapped." / "{3}{R}, {T}: Seek a nonland card. Activate only once."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Havoc Devils — `{2}{R}{R}` 4/3 Devil with Trample.
 //!
 //! # Rules references

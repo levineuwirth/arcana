@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chancellor of the Dross — `{4}{B}{B}{B}` 6/6 Phyrexian Vampire.
 //!
 //! * Flying, Lifelink.

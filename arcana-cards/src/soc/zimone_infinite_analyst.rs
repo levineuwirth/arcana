@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zimone, Infinite Analyst — `{1}{G}{U}` 0/4 Legendary Human Wizard.
 //! Cost-reduction static is GAP'd.
 //! "Whenever you cast your first spell with {X} in its mana cost each turn,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hinata, Dawn-Crowned — `{1}{U}{R}{W}` 4/4 Legendary Kirin Spirit.
 //!
 //! Oracle:

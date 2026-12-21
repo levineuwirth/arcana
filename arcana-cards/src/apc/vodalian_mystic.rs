@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vodalian Mystic — `{1}{U}` 1/1 blue Merfolk Wizard.
 //! "{T}: Target instant or sorcery spell becomes the color of your choice."
 //!

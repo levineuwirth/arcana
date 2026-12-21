@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Spirit Guide — `{2}{G}` 2/2 green Elf Spirit.
 //! "Exile this creature from your hand: Add {G}."
 //! GAP: "Exile from your hand" — ActivationCost has exile_self for battlefield.

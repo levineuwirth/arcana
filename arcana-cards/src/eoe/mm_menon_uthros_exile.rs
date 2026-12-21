@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mm'menon, Uthros Exile — `{1}{U}{R}` 1/3 Legendary Jellyfish Advisor.
 //! Flying.
 //! Whenever an artifact you control enters, put a +1/+1 counter on

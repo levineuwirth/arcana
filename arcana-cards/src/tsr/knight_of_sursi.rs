@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of Sursi — `{3}{W}` 2/2 Human Knight.
 //! Flying; flanking.
 //! Suspend 3—{W}.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golgari Decoy — `{3}{G}` 2/2 Elf Rogue.
 //! All creatures able to block this creature do so. (Lure-style static — GAP)
 //! Scavenge {3}{G}{G} (the engine synthesizes the graveyard activated ability

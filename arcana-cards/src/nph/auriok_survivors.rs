@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auriok Survivors — `{5}{W}` 4/6 white Human Soldier.
 //! "When this creature enters, you may return target Equipment card
 //! from your graveyard to the battlefield. If you do, you may attach

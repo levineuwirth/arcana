@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rewind — `{2}{U}{U}` instant. "Counter target spell. Untap up to four
 //! lands."
 //!

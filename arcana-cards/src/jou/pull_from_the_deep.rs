@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pull from the Deep — `{2}{U}{U}` sorcery. "Return up to one target
 //! instant card and up to one target sorcery card from your graveyard
 //! to your hand. Exile Pull from the Deep."

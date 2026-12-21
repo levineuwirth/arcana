@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Niblis of Frost — `{2}{U}{U}` 3/3 Spirit with Flying (and Prowess).
 //! "Whenever you cast an instant or sorcery spell, tap target creature an opponent
 //! controls. That creature doesn't untap during its controller's next untap step."

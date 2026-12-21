@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Salvation Swan — `{3}{W}` 3/3 Bird Cleric with Flash and Flying.
 //! "Whenever this creature or another Bird you control enters, exile up to one
 //!  target creature you control without flying. Return it to the battlefield

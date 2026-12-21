@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earthquake Dragon — `{14}{G}` 10/10 Elemental Dragon.
 //!
 //! This spell costs {X} less to cast, where X is the total mana value of

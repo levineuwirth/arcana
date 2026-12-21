@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Edgar Markov — `{3}{R}{W}{B}` 4/4 Legendary Vampire Knight with
 //! First strike and Haste.
 //!

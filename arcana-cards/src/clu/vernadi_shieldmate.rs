@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vernadi Shieldmate — `{1}{G/W}` 2/2 Human Soldier with Vigilance.
 //!
 //! Colors: G, W (hybrid mana cost; both colors apply per engine

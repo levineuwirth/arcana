@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wandering Musicians — {3}{R/W} 2/5 red-white creature. "Whenever
 //! this creature attacks, creatures you control get +1/+0 until end
 //! of turn." Attack trigger that mass-pumps your creatures.

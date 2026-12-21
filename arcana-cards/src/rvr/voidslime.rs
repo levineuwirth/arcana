@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voidslime — `{G}{U}{U}` instant. "Counter target spell, activated
 //! ability, or triggered ability."
 

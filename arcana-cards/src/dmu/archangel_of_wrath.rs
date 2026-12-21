@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archangel of Wrath — `{2}{W}{W}` 3/4 Angel.
 //! Kicker {B} and/or {R} (additional cost — not a KeywordAbility; GAP).
 //! Flying, lifelink.

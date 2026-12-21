@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conifer Strider — `{3}{G}` 5/1 Elemental with Hexproof.
 //! Can't be the target of spells or abilities your opponents control.
 //!

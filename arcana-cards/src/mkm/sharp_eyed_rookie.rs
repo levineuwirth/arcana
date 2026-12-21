@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sharp-Eyed Rookie — `{1}{G}` 2/2 Human Detective with Vigilance.
 //! Whenever a creature you control enters, if its power is greater than this
 //! creature's power or its toughness is greater than this creature's toughness,

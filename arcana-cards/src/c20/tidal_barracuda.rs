@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tidal Barracuda — `{3}{U}` 3/4 Fish (blue).
 //! "Any player may cast spells as though they had flash.
 //!  Your opponents can't cast spells during your turn."

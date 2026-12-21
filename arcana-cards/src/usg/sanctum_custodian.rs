@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctum Custodian — `{2}{W}` 1/2 white Human Cleric. "{T}: Prevent the
 //! next 2 damage that would be dealt to any target this turn."
 

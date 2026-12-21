@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rapid Hybridization — `{U}` instant. "Destroy target creature. It
 //! can't be regenerated. That creature's controller creates a 3/3
 //! green Frog Lizard creature token."

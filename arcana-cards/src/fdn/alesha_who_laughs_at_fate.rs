@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alesha, Who Laughs at Fate — `{1}{B}{R}` 2/2 Legendary Human Warrior.
 //! First strike.
 //! "Whenever Alesha attacks, put a +1/+1 counter on it."

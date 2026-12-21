@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Priest of Yawgmoth — `{1}{B}` 1/2 black Phyrexian Human Cleric.
 //! "{T}, Sacrifice an artifact: Add an amount of {B} equal to the
 //! sacrificed artifact's mana value."

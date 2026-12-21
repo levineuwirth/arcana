@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ballynock Trapper — `{3}{W}` 2/2 Kithkin Soldier.
 //! "{T}: Tap target creature."
 //! "Whenever you cast a white spell, you may untap this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ranger's Longbow — `{1}{G}` artifact — Equipment.
 //! "Equipped creature gets +2/+1 and has reach. Equip {3}." The +2/+1
 //! is installed as an attached-PT continuous effect; the reach grant

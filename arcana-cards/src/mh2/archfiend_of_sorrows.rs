@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archfiend of Sorrows — `{5}{B}{B}` 4/5 black Demon with Flying.
 //!
 //! * Flying — keyword.

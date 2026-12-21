@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bottle of Suleiman — `{4}` artifact (Arabian Nights).
 //! "{1}, Sacrifice this artifact: Flip a coin. If you win the flip,
 //! create a 5/5 colorless Djinn artifact creature token with flying.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ride Down — `{R}{W}` instant. "Destroy target blocking creature.
 //! Creatures that were blocked by that creature this combat gain
 //! trample until end of turn." The attackers blocked by the target are

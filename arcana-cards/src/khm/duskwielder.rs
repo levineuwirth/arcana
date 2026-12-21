@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duskwielder — `{B}` 1/2 black Elf Berserker.
 //! "Boast — {1}: Target opponent loses 1 life and you gain 1 life."
 //! The "attacked this turn" half of Boast is enforced via

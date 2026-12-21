@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serializable view of a game for UI frontends — the keystone for the
 //! web/server GUI (the live [`GameState`]/`Session` can't serialize because it
 //! holds fn-pointer-bearing continuous/replacement/triggered effects, so we send

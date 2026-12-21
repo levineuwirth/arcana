@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blastfire Bolt — `{5}{R}` instant. "Blastfire Bolt deals 5 damage
 //! to target creature. Destroy all Equipment attached to that
 //! creature."

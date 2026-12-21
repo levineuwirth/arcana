@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dryad Greenseeker — `{1}{G}` 1/3 Creature — Dryad.
 //! `{T}: Look at the top card of your library. If it's a land card, you may reveal it
 //!  and put it into your hand.`

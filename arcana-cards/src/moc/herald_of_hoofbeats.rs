@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herald of Hoofbeats — `{3}{U}` 3/3 Human Knight with Horsemanship.
 //! Other Knights you control have horsemanship. (static — GAP)
 

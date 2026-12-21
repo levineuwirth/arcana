@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! G'raha Tia — `{4}{W}` Legendary Creature — Cat Archer, 3/5.
 //!
 //! Oracle:

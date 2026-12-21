@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodthirster — `{5}{R}` 6/6 Creature — Demon.
 //! Flying, trample
 //! Whenever this creature deals combat damage to a player, untap it. After

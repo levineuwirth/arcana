@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tree of Tales — artifact land (Mirrodin, 2003).
 //! "{T}: Add {G}." An artifact land: `TypeLine(ARTIFACT | LAND)`, no
 //! mana cost (lands are played, not cast), one green mana ability.

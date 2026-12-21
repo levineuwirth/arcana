@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Repel Calamity — `{1}{W}` instant. "Destroy target creature with
 //! power or toughness 4 or greater." Best effort: target a creature
 //! with min_power 4 (toughness disjunction is the GAP).

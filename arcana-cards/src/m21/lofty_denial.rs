@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lofty Denial — `{1}{U}` instant. "Counter target spell unless its
 //! controller pays {1}. If you control a creature with flying, counter
 //! that spell unless its controller pays {4} instead."

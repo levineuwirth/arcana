@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rapturous Moment — `{4}{U}{R}` sorcery. "Draw three cards, then
 //! discard two cards. Add {U}{U}{R}{R}{R}."
 

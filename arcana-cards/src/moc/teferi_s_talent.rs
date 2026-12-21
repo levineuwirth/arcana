@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teferi's Talent — `{3}{U}{U}` enchantment — Aura.
 //! "Enchant planeswalker. Enchanted planeswalker has '[−12]: You get an
 //!  emblem with ...'. Whenever you draw a card, put a loyalty counter on

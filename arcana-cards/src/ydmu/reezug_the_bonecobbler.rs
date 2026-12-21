@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reezug, the Bonecobbler — `{1}{B}` 1/3 Legendary Creature — Spirit Artificer.
 //! `{T}: Target creature card in your graveyard perpetually becomes an artifact. You may cast that card this turn.`
 //! GAP: "perpetually becomes an artifact" (Alchemy perpetual modification) and "you may cast that card this turn"

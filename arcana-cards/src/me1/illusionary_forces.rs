@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illusionary Forces — `{3}{U}` 4/4 Creature — Illusion with Flying.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crash Through — `{R}` sorcery.
 //! "Creatures you control gain trample until end of turn.
 //! Draw a card."

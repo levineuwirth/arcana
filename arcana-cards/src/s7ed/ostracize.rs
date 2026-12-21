@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ostracize — `{B}` sorcery. "Target opponent reveals their hand.
 //! You choose a creature card from it. That player discards that
 //! card."

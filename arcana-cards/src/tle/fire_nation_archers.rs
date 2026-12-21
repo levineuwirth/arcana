@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Nation Archers — `{3}{R}` 3/4 Human Archer (red).
 //! Reach.
 //! "{5}: This creature deals 2 damage to each opponent. Create a 2/2 red

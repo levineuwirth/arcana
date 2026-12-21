@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rack and Ruin — `{2}{R}` instant. "Destroy two target
 //! artifacts."
 

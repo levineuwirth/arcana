@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lychguard — `{2}{B}` 2/3 black Artifact Creature — Necron. "{3}{B},
 //! Sacrifice this creature: Return all legendary creature cards from your
 //! graveyard to your hand."

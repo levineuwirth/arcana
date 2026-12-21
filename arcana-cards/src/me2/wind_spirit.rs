@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wind Spirit — `{4}{U}` 3/2 Creature — Elemental Spirit with Flying and
 //! Menace.
 

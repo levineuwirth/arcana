@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Din of the Fireherd — `{5}{B/R}{B/R}{B/R}` sorcery. "Create a 5/5
 //! black and red Elemental creature token. Target opponent sacrifices
 //! a creature of their choice for each black creature you control,

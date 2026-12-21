@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyrider Patrol — `{2}{G}{U}` 2/3 Elf Scout (G/U).
 //!
 //! Oracle:

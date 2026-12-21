@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vanquish the Foul — `{5}{W}` sorcery. "Destroy target creature
 //! with power 4 or greater. Scry 1."
 

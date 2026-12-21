@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vodalian Mage — `{2}{U}` 1/1 blue Creature — Merfolk Wizard.
 //! {U}, {T}: Counter target spell unless its controller pays {1}.
 //! GAP: "counter unless controller pays {1}" — counterspell with mana exemption not in Effect catalog.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Morbius the Living Vampire — `{2}{U}{B}` 3/1 legendary Vampire
 //! Scientist Villain with Flying, Vigilance, Lifelink.
 //! "{U}{B}, Exile this card from your graveyard: Look at the top three

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savage Surge — `{1}{G}` instant. "Target creature gets +2/+2 until
 //! end of turn. Untap that creature."
 

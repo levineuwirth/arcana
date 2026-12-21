@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! In Search of Greatness — `{G}{G}` enchantment (Kaldheim, 2021).
 //! "At the beginning of your upkeep, you may cast a permanent spell
 //! from your hand with mana value equal to 1 plus the greatest mana

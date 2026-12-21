@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Concordant Crossroads — `{G}` World Enchantment. "All creatures
 //! have haste."
 //!

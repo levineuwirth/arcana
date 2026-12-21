@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirit Mascot — `{R}{W}` 2/2 red-white creature. "Whenever one or more cards
 //! leave your graveyard, put a +1/+1 counter on this creature."
 //!

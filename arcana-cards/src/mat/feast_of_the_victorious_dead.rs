@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feast of the Victorious Dead — `{W}{B}` Enchantment.
 //! "At the beginning of your end step, if one or more creatures died this turn, you gain that
 //! much life and distribute that many +1/+1 counters among any number of creatures you control."

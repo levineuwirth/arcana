@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taught by Narset — `{1}{U}` enchantment — Aura.
 //! "Commander enchantment. When you cast Taught by Narset, draw a card.
 //!  Enchanted creature has prowess and ward {2}."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exile — `{2}{W}` instant. "Exile target nonwhite attacking creature.
 //! You gain life equal to its toughness."
 

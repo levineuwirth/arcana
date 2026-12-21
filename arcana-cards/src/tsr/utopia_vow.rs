@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Utopia Vow — `{1}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack or block.
 //!  Enchanted creature has \"{T}: Add one mana of any color.\""

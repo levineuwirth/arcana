@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deceiver Exarch — `{2}{U}` 1/4 Phyrexian Cleric with Flash.
 //! "When this creature enters, choose one — • Untap target permanent you
 //! control. • Tap target permanent an opponent controls." A modal trigger

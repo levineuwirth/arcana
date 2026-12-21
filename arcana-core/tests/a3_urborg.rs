@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A3, Urborg, Tomb of Yawgmoth: "Each land is a Swamp in addition to its
 //! other land types." A layer 4 filtered subtype grant, and the mana
 //! abilities a land has from basic land types it gains (CR 305.6), derived

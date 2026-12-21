@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shimmering Glasskite — `{3}{U}` 2/3 Creature — Spirit. U.
 //! Flying.
 //! "Whenever this creature becomes the target of a spell or ability for the

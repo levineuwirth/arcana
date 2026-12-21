@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Otherworldly Journey — `{1}{W}` instant (Arcane). Exile target creature.
 //! At the next end step, return it with a +1/+1 counter on it.
 

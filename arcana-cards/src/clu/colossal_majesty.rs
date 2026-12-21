@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colossal Majesty — `{2}{G}` enchantment.
 //! "At the beginning of your upkeep, if you control a creature with
 //! power 4 or greater, draw a card."

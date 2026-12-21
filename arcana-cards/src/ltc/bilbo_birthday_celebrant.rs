@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bilbo, Birthday Celebrant — `{W}{B}{G}` 2/3 Legendary Halfling Rogue.
 //! If you would gain life, you gain that much life plus 1 instead.
 //! `{2}{W}{B}{G}, {T}, Exile Bilbo: Search your library for any number of

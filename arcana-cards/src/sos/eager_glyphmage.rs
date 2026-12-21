@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eager Glyphmage — `{3}{W}` 3/3 Cat Cleric.
 //! "When this creature enters, create a 1/1 white and black Inkling
 //! creature token with flying."

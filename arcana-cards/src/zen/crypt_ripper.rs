@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crypt Ripper — `{2}{B}{B}` 2/2 Shade.
 //! Haste.
 //! {B}: This creature gets +1/+1 until end of turn.

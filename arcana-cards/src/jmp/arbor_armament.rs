@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arbor Armament — `{G}` instant. "Put a +1/+1 counter on target
 //! creature. That creature gains reach until end of turn."
 

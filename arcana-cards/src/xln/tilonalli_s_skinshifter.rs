@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tilonalli's Skinshifter — `{2}{R}` 0/1 Human Shaman with Haste.
 //! "Whenever this creature attacks, it becomes a copy of another target
 //! nonlegendary attacking creature until end of turn."

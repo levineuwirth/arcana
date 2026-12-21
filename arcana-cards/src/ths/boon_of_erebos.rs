@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boon of Erebos — `{B}` instant. "Target creature gets +2/+0 until end
 //! of turn. Regenerate it. You lose 2 life."
 

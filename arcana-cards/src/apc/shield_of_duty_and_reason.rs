@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shield of Duty and Reason — `{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has protection from green and
 //!  from blue."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lady Evangela — `{W}{U}{B}` 1/2 Legendary Human Cleric.
 //! `{W}{B}, {T}: Prevent all combat damage that would be dealt by target creature this turn.`
 //! GAP: "prevent all combat damage from target creature" — no targeted

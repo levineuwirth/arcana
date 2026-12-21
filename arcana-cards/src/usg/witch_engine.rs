@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witch Engine — `{5}{B}` 4/4 Horror with Swampwalk.
 //! "{T}: Add {B}{B}{B}{B}. Target opponent gains control of this creature.
 //! (Activate only as an instant.)"

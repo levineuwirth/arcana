@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seedship Agrarian — `{3}{G}` 3/3 Insect Scientist.
 //!
 //! Landfall — an ability-word, not a keyword-line KeywordAbility; GAP.

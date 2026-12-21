@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarcatog — `{1}{B}{R}` 1/2 Atog.
 //!
 //! * Exile two cards from your graveyard: This creature gets +1/+1 until end

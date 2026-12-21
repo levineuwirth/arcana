@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flamewake Phoenix — `{1}{R}{R}` 2/2 Phoenix with Flying, Haste.
 //! "Attacks each combat if able." Ferocious — at the beginning of combat on
 //! your turn, if you control a creature with power 4+, you may pay {R} to

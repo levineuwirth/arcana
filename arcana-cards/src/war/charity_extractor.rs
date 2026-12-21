@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charity Extractor — `{3}{B}` 1/5 Human Knight with Lifelink.
 //!
 //! # Rules references

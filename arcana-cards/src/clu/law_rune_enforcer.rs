@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Law-Rune Enforcer — `{W}` 1/2 white Human Soldier.
 //! `{1}, {T}: Tap target creature with mana value 2 or greater.`
 

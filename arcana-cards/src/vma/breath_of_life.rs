@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Breath of Life — `{3}{W}` sorcery. "Return target creature card
 //! from your graveyard to the battlefield."
 

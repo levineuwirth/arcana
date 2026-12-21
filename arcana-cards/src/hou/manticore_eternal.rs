@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manticore Eternal — `{3}{R}{R}` 5/4 Zombie Manticore.
 //! "Afflict 3 (Whenever this creature becomes blocked, defending player loses 3 life.)"
 //! "This creature attacks each combat if able."

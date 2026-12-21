@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Territory Culler — `{4}{G}` 7/5 Eldrazi with Reach. Devoid (colorless).
 //!
 //! Oracle:

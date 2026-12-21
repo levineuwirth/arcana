@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! SP//dr, Piloted by Peni — `{3}{W}{U}` 4/4 Legendary Artifact Creature —
 //! Spider Hero.
 //!

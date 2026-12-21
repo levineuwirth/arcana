@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xenagos, God of Revels — `{3}{R}{G}` 6/5 Legendary Enchantment
 //! Creature — God with Indestructible.
 //!

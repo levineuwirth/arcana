@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rooftop Assassin — `{3}{B}` 2/2 Vampire Assassin with Flash, Flying, Lifelink.
 //!
 //! * Flash, flying, lifelink.

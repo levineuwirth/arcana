@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blight Keeper — `{B}` 1/1 black Bat Imp with Flying.
 //! "{7}{B}, {T}, Sacrifice this creature: Target opponent loses 4 life
 //! and you gain 4 life."

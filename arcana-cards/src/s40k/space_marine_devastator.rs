@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Space Marine Devastator — `{3}{W}` 3/3 Astartes Warrior.
 //! "Squad {2}.
 //!  Grav-cannon — When this creature enters, destroy up to one target

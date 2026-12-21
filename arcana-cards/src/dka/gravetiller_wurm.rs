@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gravetiller Wurm — `{5}{G}` 4/4 Creature — Wurm.
 //! Trample.
 //! Morbid — This creature enters with four +1/+1 counters on it if a

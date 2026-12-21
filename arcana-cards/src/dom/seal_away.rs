@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seal Away — `{1}{W}` enchantment.
 //! "Flash. When this enchantment enters, exile target tapped creature an
 //! opponent controls until this enchantment leaves the battlefield."

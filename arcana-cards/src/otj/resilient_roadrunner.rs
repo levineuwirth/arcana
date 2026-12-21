@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Resilient Roadrunner — `{1}{R}` 2/2 Bird.
 //! "Haste, protection from Coyotes
 //!  {3}: This creature can't be blocked this turn except by creatures with haste."

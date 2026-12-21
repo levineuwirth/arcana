@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lurker in the Deep — `{3}{U}{U}{U}` 7/7 Fish Illusion Enchantment Creature.
 //! Impending 3—{2}{U}{U}.
 //! "Whenever Lurker in the Deep enters or attacks, seek a nonland card."

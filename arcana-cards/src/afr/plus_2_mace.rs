@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! +2 Mace — `{1}{W}` white artifact — Equipment (Adventures in the
 //! Forgotten Realms, 2021). "Equipped creature gets +2/+2. Equip {3}."
 

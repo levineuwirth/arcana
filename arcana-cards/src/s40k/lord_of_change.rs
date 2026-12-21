@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lord of Change — `{6}{U}` 6/6 Demon.
 //! Flying, ward {3}.
 //! Architect of Deception — When this creature enters, draw three cards.

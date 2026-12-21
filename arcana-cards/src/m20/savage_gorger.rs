@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savage Gorger — `{1}{B}{B}` 1/1 Vampire with Flying.
 //! "At the beginning of your end step, if an opponent lost life this turn, put
 //!  a +1/+1 counter on this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Along the Crooked Way — `{2}{B}` enchantment.
 //! "When this enchantment enters, return target creature card from your
 //! graveyard to your hand.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vedalken Engineer — `{1}{U}` 1/1 blue Vedalken Artificer.
 //! "{T}: Add two mana of any one color. Spend this mana only to cast artifact spells or
 //! activate abilities of artifacts."

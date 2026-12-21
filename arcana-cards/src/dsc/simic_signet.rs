@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Simic Signet — `{2}` artifact.
 //! "{1}, {T}: Add {G}{U}." A single mana ability whose cost combines
 //! mana and tap, producing one green and one blue mana.

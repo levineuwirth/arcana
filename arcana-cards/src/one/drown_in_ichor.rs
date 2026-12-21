@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drown in Ichor — `{1}{B}` sorcery. "Target creature gets -4/-4 until end of
 //! turn. Proliferate."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Hellkite — `{4}{R}{R}{R}` 6/6 Dragon with Flying.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Personal Sanctuary — `{2}{W}` enchantment. "During your turn,
 //! prevent all damage that would be dealt to you."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silverchase Fox — `{1}{W}` 2/2 white Fox.
 //! "{1}{W}, Sacrifice this creature: Exile target enchantment."
 

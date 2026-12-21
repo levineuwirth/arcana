@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alpine Houndmaster — `{R}{W}` 2/2 Human Warrior.
 //! "When this creature enters, you may search your library for a card
 //! named Alpine Watchdog and/or a card named Igneous Cur, reveal them,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Honor the Fallen — `{1}{W}` instant. "Exile all creature cards
 //! from all graveyards. You gain 1 life for each card exiled this
 //! way."

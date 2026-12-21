@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feral Contest — `{3}{G}` sorcery. "Put a +1/+1 counter on target creature
 //! you control. Another target creature blocks it this turn if able."
 

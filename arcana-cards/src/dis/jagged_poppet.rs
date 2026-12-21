@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jagged Poppet — `{1}{B}{R}` 3/4 Ogre Warrior.
 //! "Whenever this creature is dealt damage, discard that many cards."
 //! "Hellbent — Whenever this creature deals combat damage to a player,

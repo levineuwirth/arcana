@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minamo Scrollkeeper — `{1}{U}` 2/3 Human Wizard with Defender.
 //! "Your maximum hand size is increased by one." is a static with no
 //! expressible primitive.

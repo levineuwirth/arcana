@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mephidross Vampire — `{4}{B}{B}` 3/4 Vampire with Flying.
 //!
 //! Oracle:

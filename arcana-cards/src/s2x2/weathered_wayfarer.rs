@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weathered Wayfarer — `{W}` 1/1 Human Nomad Cleric.
 //! `{W}, {T}: Search your library for a land card, reveal it, put it into your hand, then shuffle.
 //! Activate only if an opponent controls more lands than you.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Samite Elder — `{2}{W}` 1/2 white Human Cleric.
 //! `{T}: Creatures you control gain protection from the colors of
 //! target permanent you control until end of turn.`

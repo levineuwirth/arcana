@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant's Boulder — `{1}` artifact.
 //! "When this artifact enters, scry 2.
 //! {1}, {T}: Add one mana of any color.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Priority system: [`PriorityState`], priority-passing logic, APNAP
 //! ordering, and the predicate for "does this step grant priority?"
 //!

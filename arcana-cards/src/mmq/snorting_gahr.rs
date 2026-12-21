@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snorting Gahr — `{2}{G}{G}` 3/3 Creature — Rhino Beast.
 //! "Whenever this creature becomes blocked, it gets +2/+2 until end of turn."
 

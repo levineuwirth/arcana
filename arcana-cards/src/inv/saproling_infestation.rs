@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saproling Infestation — `{1}{G}` enchantment.
 //! "Whenever a player kicks a spell, you create a 1/1 green Saproling
 //! creature token."

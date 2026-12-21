@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian of Cloverdell — `{5}{G}{G}` 4/5 Treefolk Shaman.
 //! "When this creature enters, create three 1/1 white Kithkin Soldier
 //!  creature tokens."

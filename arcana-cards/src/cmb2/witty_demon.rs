@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witty Demon — `{1}{B}{B}` 4/3 Demon.
 //! Flying. "When Witty Demon enters, if your starting library had at least
 //!  13 cards over the minimum, search your library for a card and put it

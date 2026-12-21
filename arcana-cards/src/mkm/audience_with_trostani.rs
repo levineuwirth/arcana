@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Audience with Trostani — `{2}{G}` sorcery. "Create a 0/1 green
 //! Plant creature token, then draw cards equal to the number of
 //! differently named creature tokens you control."

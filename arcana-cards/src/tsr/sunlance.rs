@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunlance — `{W}` sorcery. "Sunlance deals 3 damage to target
 //! nonwhite creature."
 

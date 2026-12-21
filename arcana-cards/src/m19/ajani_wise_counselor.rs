@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani, Wise Counselor — `{3}{W}{W}` Legendary Planeswalker — Ajani,
 //! starting loyalty 6.
 //!

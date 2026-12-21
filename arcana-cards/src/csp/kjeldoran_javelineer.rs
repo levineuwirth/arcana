@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kjeldoran Javelineer — `{W}` 1/2 Human Soldier.
 //! Cumulative upkeep {1} (GAP — keyword not expressible).
 //! {T}: This creature deals damage equal to the number of age counters on

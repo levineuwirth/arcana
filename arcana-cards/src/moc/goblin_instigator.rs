@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Instigator — `{1}{R}` 1/1 Creature — Goblin Rogue.
 //! "When this creature enters, create a 1/1 red Goblin creature token."
 

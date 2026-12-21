@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seasoned Pyromancer — `{1}{R}{R}` 2/2 Human Shaman.
 //! ETB: discard two cards, then draw two cards. For each nonland card discarded
 //!   this way, create a 1/1 red Elemental token. (token count is GAP)

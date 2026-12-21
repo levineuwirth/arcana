@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keeper of Fables — `{3}{G}{G}` 4/5 green Cat. "Whenever one or more
 //! non-Human creatures you control deal combat damage to a player, draw a
 //! card." DamageDealt trigger (Human exclusion via `without_subtype_sym`);

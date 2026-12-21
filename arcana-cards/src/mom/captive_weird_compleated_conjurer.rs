@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captive Weird // Compleated Conjurer — `{U}` Weird creature 1/3 with
 //! Defender. Front face: `{3}{R/P}`: Transform this creature (sorcery speed).
 //! Back face (Compleated Conjurer): When this creature transforms into

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Redwood Treefolk — vanilla 3/6 green creature for `{4}{G}`.
 //! No abilities; a Treefolk with toughness-skewed bulk for five mana.
 

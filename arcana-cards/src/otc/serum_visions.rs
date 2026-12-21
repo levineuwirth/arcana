@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serum Visions — `{U}` sorcery. Draw a card. Scry 2.
 
 use arcana_core::effects::Effect;

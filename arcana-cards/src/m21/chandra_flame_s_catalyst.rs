@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra, Flame's Catalyst — `{4}{R}{R}` Legendary Planeswalker — Chandra,
 //! starting loyalty 5. Mono-red.
 //!

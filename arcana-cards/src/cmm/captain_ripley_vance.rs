@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captain Ripley Vance — `{2}{R}` 3/2 red Legendary Human Pirate.
 //! "Whenever you cast your third spell each turn, put a +1/+1 counter on
 //! Captain Ripley Vance, then it deals damage equal to its power to any target."

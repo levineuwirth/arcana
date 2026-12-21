@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Starfighter Pilot — `{1}{W}` 2/2 white Human Pilot. "Whenever this creature becomes
 //! tapped, surveil 1." Keywords: Surveil.
 

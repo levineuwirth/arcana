@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grim Lavamancer — `{R}` 1/1 red Human Wizard.
 //! "{R}, {T}, Exile two cards from your graveyard: This creature deals 2
 //! damage to any target."

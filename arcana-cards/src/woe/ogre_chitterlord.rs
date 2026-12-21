@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ogre Chitterlord — `{4}{R}{R}` 6/5 Creature — Ogre Warrior.
 //! * Menace (keyword line).
 //! * "Whenever this creature enters or attacks, create two 1/1 black Rat

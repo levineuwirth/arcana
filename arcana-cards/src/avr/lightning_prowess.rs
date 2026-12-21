@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Prowess — `{2}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has haste and '{T}: This
 //!  creature deals 1 damage to any target.'"

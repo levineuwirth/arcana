@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nagao, Bound by Honor — `{3}{W}` 3/3 Legendary Human Samurai with Bushido 1.
 //! Whenever Nagao attacks, Samurai creatures you control get +1/+1 until end
 //! of turn.

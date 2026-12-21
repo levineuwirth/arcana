@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hag of Death's Legion — `{2}{B}` 2/2 black Hag Warlock creature.
 //! "At the beginning of your upkeep, create a 1/1 black Skeleton
 //! creature token." Upkeep trigger + token creation.

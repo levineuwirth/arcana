@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Village Cannibals — `{2}{B}` 2/2 black Human.
 //! "Whenever another Human creature dies, put a +1/+1 counter on this creature."
 

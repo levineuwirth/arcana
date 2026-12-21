@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toymaker — `{2}` 1/1 Artifact Creature — Spellshaper. Colorless.
 //! `{1}, {T}, Discard a card: Target noncreature artifact becomes an artifact creature with
 //! power and toughness each equal to its mana value until end of turn.`

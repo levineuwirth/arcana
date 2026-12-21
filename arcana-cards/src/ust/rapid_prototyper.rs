@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rapid Prototyper — artifact, subtype Contraption.
 //! "Whenever you crank this Contraption, create an X/X colorless
 //! Construct artifact creature token, where X is the number of

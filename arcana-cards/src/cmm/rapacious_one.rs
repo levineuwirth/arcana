@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rapacious One — `{5}{R}` 5/4 red Creature — Eldrazi Drone.
 //! Trample.
 //! Whenever this creature deals combat damage to a player, create that many

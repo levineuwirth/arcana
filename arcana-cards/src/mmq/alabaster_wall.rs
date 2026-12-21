@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alabaster Wall — `{2}{W}` 0/4 Wall with Defender.
 //! "{T}: Prevent the next 1 damage that would be dealt to any target this turn."
 

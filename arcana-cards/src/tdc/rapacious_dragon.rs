@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rapacious Dragon — `{4}{R}` 3/3 Dragon with Flying.
 //! "When this creature enters, create two Treasure tokens."
 

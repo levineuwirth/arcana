@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Resistance Squad — `{2}{W}` 3/2 white Creature — Human Soldier.
 //! "When this creature enters, if you control another Human, draw a card."
 //! Intervening-if clause: "if you control another Human" — modeled as None

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kodama of the West Tree — `{2}{G}` 3/3 Legendary Spirit with Reach.
 //! "Reach
 //!  Modified creatures you control have trample.

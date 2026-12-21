@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rootwise Survivor — `{3}{G}{G}` 3/4 Human Survivor with Haste.
 //! Survival — At the beginning of your second main phase, if this creature is
 //! tapped, put three +1/+1 counters on up to one target land you control. That

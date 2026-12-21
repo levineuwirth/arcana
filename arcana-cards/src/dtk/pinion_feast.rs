@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pinion Feast — `{4}{G}` instant. "Destroy target creature with flying.
 //! Bolster 2."
 //!

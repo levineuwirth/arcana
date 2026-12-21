@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Assassin's Strike — `{4}{B}{B}` sorcery. "Destroy target creature.
 //! Its controller discards a card."
 

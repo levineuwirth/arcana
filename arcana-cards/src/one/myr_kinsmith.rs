@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myr Kinsmith — `{4}` 3/1 colorless Artifact Creature — Myr.
 //! "When this creature enters, you may search your library for a Myr card,
 //! reveal it, put it into your hand, then shuffle."

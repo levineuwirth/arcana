@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treachery — `{3}{U}{U}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, untap up to five lands.
 //!  You control enchanted creature."

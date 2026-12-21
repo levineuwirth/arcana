@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tolaria West — nonbasic land (Future Sight, 2007).
 //! "This land enters tapped."
 //! "{T}: Add {U}."

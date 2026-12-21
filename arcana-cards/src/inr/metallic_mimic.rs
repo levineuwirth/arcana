@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Metallic Mimic — `{2}` 2/1 Artifact Creature — Shapeshifter.
 //! "As this creature enters, choose a creature type."
 //! "This creature is the chosen type in addition to its other types."

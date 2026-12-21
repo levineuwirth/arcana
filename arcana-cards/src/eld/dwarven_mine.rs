@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Mine — land — Mountain.
 //! "({T}: Add {R}.)" / "This land enters tapped unless you control three or
 //! more other Mountains." / "When this land enters untapped, create a 1/1

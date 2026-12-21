@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stagecoach Security — `{4}{W}` 4/5 Human Soldier.
 //! When this creature enters, creatures you control get +1/+1 and gain
 //! vigilance until end of turn.

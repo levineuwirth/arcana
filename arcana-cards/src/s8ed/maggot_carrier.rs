@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maggot Carrier — `{B}` 1/1 black Zombie creature. "When this
 //! creature enters, each player loses 1 life." ETB trigger affecting
 //! all players symmetrically.

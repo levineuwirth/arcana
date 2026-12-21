@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Molten Hydra — `{1}{R}` 1/1 Hydra.
 //! {1}{R}{R}: Put a +1/+1 counter on this creature.
 //! {T}, Remove all +1/+1 counters from this creature: It deals damage to any

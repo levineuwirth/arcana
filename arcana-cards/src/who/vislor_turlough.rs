@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vislor Turlough — `{3}{B}` Legendary 2/5 Rogue.
 //! ETB: you may have an opponent gain control of it; if you do it's goaded
 //! while they control it (GAP — opponent-gains-control + ongoing goad linkage).

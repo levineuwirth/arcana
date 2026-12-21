@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Katara, Heroic Healer — `{4}{W}` Legendary 2/3 Human Warrior Ally
 //! with Lifelink. "When Katara enters, put a +1/+1 counter on each
 //! other creature you control."

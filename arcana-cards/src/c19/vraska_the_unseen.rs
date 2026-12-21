@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vraska the Unseen — `{3}{B}{G}` Legendary Planeswalker — Vraska, starting
 //! loyalty 5.
 //!

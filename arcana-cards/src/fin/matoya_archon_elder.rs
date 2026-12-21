@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Matoya, Archon Elder — `{2}{U}` 1/4 blue legendary creature (Human
 //! Warlock). "Whenever you scry or surveil, draw a card. (Draw after
 //! you scry or surveil.)"

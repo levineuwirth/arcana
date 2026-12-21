@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thriving Skyclaw — `{2}{R}{R}` 3/2 Creature — Cat Dragon.
 //!
 //! Flying.

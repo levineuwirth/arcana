@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """Put the SPDX copyright and license header on every source file.
 
     spdx_headers.py            # add the header where it is missing

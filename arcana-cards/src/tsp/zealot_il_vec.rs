@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zealot il-Vec — `{2}{W}` 1/1 Human Rebel with Shadow.
 //! Whenever this creature attacks and isn't blocked, you may have it deal
 //! 1 damage to target creature. If you do, prevent all combat damage this

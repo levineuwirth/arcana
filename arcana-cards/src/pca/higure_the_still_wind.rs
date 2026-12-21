@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Higure, the Still Wind — `{3}{U}{U}` 3/4 Legendary Human Ninja.
 //! "Ninjutsu {2}{U}{U}" (deferred — not an expressible keyword).
 //! "Whenever Higure deals combat damage to a player, you may search

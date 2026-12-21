@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gruul Guildmage — `{R/G}{R/G}` 2/2 red/green Human Shaman.
 //! "{3}{R}, Sacrifice a land: This creature deals 2 damage to target player or
 //!  planeswalker.

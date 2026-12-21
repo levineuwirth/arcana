@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Universal Automaton — `{1}` 1/1 Artifact Creature — Shapeshifter with Changeling.
 //! Modern Horizons common; a colorless artifact creature that is
 //! every creature type simultaneously due to the Changeling ability.

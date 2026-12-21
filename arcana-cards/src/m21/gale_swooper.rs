@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gale Swooper — `{3}{W}` 3/2 Creature — Griffin with Flying.
 //! "When this creature enters, target creature gains flying until end of turn."
 

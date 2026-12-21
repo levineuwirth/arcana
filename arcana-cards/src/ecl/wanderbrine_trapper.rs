@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wanderbrine Trapper — `{W}` 2/1 Merfolk Scout.
 //! `{1}, {T}, Tap another untapped creature you control: Tap target creature an opponent
 //! controls.`

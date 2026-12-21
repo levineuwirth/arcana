@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fortress Cyclops — `{3}{R}{W}` 3/3 Cyclops Soldier.
 //! "Whenever this creature attacks, it gets +3/+0 until end of turn."
 //! "Whenever this creature blocks, it gets +0/+3 until end of turn."

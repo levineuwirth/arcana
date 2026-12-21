@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Genasi Enforcers — `{1}{R}` 1/3 Elemental Shaman.
 //! Myriad. (GAP — Myriad is not an expressible KeywordAbility variant,
 //! and its attack-token-copy mechanic has no primitive.)

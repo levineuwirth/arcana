@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathbringer Regent — `{5}{B}{B}` 5/6 Dragon with Flying.
 //!
 //! Oracle:

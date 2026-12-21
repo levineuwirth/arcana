@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tainted Observer — `{1}{G}{U}` 2/3 Phyrexian Bird with Flying and
 //! Toxic 1.
 //!

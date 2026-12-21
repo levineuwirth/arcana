@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coveted Peacock — `{3}{U}{U}` 3/4 Bird with Flying.
 //! "Whenever this creature attacks, you may goad target creature defending
 //! player controls."

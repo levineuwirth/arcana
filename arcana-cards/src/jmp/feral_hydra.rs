@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feral Hydra — `{X}{G}` 0/0 Hydra Beast.
 //!
 //! * "This creature enters with X +1/+1 counters on it." — GAP: the

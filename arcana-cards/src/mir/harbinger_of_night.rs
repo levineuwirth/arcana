@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harbinger of Night — `{2}{B}{B}` 2/3 black Creature — Spirit.
 //! "At the beginning of your upkeep, put a -1/-1 counter on each creature."
 

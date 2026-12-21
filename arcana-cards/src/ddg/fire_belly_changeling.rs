@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire-Belly Changeling — `{1}{R}` 1/1 Shapeshifter with Changeling.
 //! "{R}: This creature gets +1/+0 until end of turn. Activate no more
 //! than twice each turn."

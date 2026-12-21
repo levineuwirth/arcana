@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evacuation — `{3}{U}{U}` instant. "Return all creatures to their
 //! owners' hands."
 

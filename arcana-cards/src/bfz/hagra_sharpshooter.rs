@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hagra Sharpshooter — `{2}{B}` 2/2 black Human Assassin Ally.
 //! `{4}{B}: Target creature gets -1/-1 until end of turn.`
 

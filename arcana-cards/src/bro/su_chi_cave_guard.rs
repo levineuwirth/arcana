@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Su-Chi Cave Guard — `{8}` 8/8 Artifact Construct with Vigilance and Ward {4}.
 //! When this creature dies, add eight {C}. (The "you don't lose this mana as
 //! steps and phases end" rider is GAP'd — not expressible.)

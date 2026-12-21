@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Victory's Herald — `{3}{W}{W}{W}` 4/4 white Angel.
 //!
 //! Oracle:

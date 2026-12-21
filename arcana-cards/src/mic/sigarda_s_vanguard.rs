@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigarda's Vanguard — `{4}{W}` 3/3 white Angel.
 //! Flash, Flying.
 //! Whenever this creature enters or attacks, choose any number of creatures

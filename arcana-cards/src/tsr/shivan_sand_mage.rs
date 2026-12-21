@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shivan Sand-Mage — `{2}{R}{R}` 3/2 Lizard Shaman.
 //! ETB choose one: remove two time counters, or add two time counters.
 //! Suspend 4—{R} (not modeled).

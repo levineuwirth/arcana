@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Earth King — `{3}{G}` Legendary 2/2 Human Noble Ally.
 //!
 //! When The Earth King enters, create a 4/4 green Bear creature token.

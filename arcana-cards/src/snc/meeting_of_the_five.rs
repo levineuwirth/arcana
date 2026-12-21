@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meeting of the Five — `{3}{W}{U}{B}{R}{G}` sorcery. "Exile the
 //! top ten cards of your library. You may cast spells with exactly
 //! three colors from among them this turn. Add {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}."

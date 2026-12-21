@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whirling Catapult — `{4}` artifact (Alliances).
 //! "{2}, Exile the top two cards of your library: This artifact deals
 //! 1 damage to each creature with flying and each player." The

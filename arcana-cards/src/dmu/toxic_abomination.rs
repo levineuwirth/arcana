@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toxic Abomination — `{1}{B}` 3/2 black creature. "When this creature
 //! enters, you lose 2 life."
 

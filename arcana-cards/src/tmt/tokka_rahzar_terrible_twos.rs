@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tokka & Rahzar, Terrible Twos — `{B/R}{B/R}` 3/2 Legendary Turtle Wolf Mutant.
 //! This spell can't be countered. (GAP — static uncounterable not expressible)
 //! Menace.

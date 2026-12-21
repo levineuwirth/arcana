@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fetid Gargantua — `{4}{B}` 4/4 Horror.
 //!
 //! Oracle:

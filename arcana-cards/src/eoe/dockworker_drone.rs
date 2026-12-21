@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dockworker Drone — `{1}{W}` 1/1 white Artifact Creature — Robot.
 //!
 //! * "This creature enters with a +1/+1 counter on it." — modeled as a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elfhame Wurm — `{4}{G}` 5/4 Wurm with Vigilance and Trample.
 //!
 //! # Rules references

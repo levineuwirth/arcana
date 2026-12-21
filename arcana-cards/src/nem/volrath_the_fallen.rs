@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volrath the Fallen — `{3}{B}{B}{B}` 6/4 black Legendary Phyrexian Shapeshifter.
 //! "{1}{B}, Discard a creature card: Volrath gets +X/+X until end of turn, where X
 //! is the discarded card's mana value."

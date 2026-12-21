@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stratosoarer — `{4}{U}` 3/5 Elemental with Flying.
 //! When this creature enters, target creature gains flying until end of
 //! turn. Basic landcycling {1}{U} is GAP (Basic landcycling / Typecycling

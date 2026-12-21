@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jagwasp Swarm — `{3}{B}` 3/2 Insect with Flying.
 //!
 //! # Rules references

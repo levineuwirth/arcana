@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chancellor of the Forge — `{4}{R}{R}{R}` 5/5 Phyrexian Giant.
 //!
 //! "You may reveal this card from your opening hand. If you do, at the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archangel Avacyn // Avacyn, the Purifier
 //!
 //! Front: {3}{W}{W} Legendary Creature — Angel 4/4

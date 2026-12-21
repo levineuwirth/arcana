@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bucknard's Everfull Purse — `{2}` colorless Artifact.
 //! "{1}, {T}: Roll a d4 and create a number of Treasure tokens equal to the result.
 //! The player to your right gains control of this artifact."

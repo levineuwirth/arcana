@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wildwood Escort — `{4}{G}` 3/3 Elf Warrior.
 //! When this creature enters, return target creature or battle card from
 //! your graveyard to your hand.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gamble — `{R}` sorcery. "Search your library for a card, put that
 //! card into your hand, discard a card at random, then shuffle." We
 //! tutor any card (filter is unconstrained), then discard at random.

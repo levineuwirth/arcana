@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Korvold and the Noble Thief — `{3}{R}` Enchantment — Saga
 //!
 //! I, II — Create a Treasure token.

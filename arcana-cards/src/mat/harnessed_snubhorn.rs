@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harnessed Snubhorn — `{3}{W}` 2/5 Dinosaur with Vigilance.
 //! Whenever it deals combat damage to a player, return target artifact or
 //! enchantment card from your graveyard to the battlefield.

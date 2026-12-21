@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blistering Firecat — `{1}{R}{R}{R}` 7/1 Elemental Cat.
 //! Trample, haste.
 //! "At the beginning of the end step, sacrifice this creature."

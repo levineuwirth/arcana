@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saddleback Lagac — `{3}{G}` 3/1 green Creature — Lizard.
 //! "When this creature enters, support 2. (Put a +1/+1 counter on each
 //! of up to two other target creatures.)"

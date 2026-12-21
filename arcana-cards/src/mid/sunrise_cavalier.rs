@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunrise Cavalier — `{1}{R}{W}` 3/3 Human Knight with Trample and Haste.
 //! "If it's neither day nor night, it becomes day as this creature enters.
 //!  Whenever day becomes night or night becomes day, put a +1/+1 counter on

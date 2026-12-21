@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wu Scout — `{1}{U}` 1/1 Human Soldier Scout. Horsemanship.
 //! "When this creature enters, look at target opponent's hand."
 //!

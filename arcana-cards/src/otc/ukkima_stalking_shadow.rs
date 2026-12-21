@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ukkima, Stalking Shadow — `{1}{U}{B}` 2/2 legendary Whale Wolf.
 //! "Partner with Cazur, Ruthless Stalker" — GAP (Partner-with tutor is
 //! not expressible; Partner is not a usable KeywordAbility).

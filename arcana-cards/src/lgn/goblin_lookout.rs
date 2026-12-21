@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Lookout — `{1}{R}` 1/2 red Goblin.
 //! "{T}, Sacrifice a Goblin: Goblin creatures get +2/+0 until end of turn."
 //!

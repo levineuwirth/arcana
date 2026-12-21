@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rampaging Baloths — `{4}{G}{G}` 6/6 Creature — Beast.
 //! Trample.
 //! Landfall — Whenever a land you control enters, create a 4/4 green Beast

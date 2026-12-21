@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yosei, the Morning Star — `{4}{W}{W}` 5/5 Legendary Dragon Spirit with Flying.
 //! When Yosei dies, target player skips their next untap step. Tap up to five
 //! target permanents that player controls.

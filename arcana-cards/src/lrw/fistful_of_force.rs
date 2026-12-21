@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fistful of Force — `{1}{G}` instant. "Target creature gets +2/+2
 //! until end of turn. Clash with an opponent. If you win, that
 //! creature gets an additional +2/+2 and gains trample until end of

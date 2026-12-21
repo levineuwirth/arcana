@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vela the Night-Clad — `{4}{U}{B}` 4/4 Legendary Human Wizard with Intimidate.
 //!
 //! "Other creatures you control have intimidate." — WIRED as an ETB-installed

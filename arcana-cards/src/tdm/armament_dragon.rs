@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armament Dragon — `{3}{W}{B}{G}` 3/4 Dragon. Flying.
 //! "When this creature enters, distribute three +1/+1 counters among one, two, or three
 //! target creatures you control." (GAP — counter distribution not expressible; one +1/+1

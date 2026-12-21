@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mechan Navigator — `{1}{U}` 2/1 blue Artifact Creature — Robot Pilot.
 //! "Whenever this creature becomes tapped, draw a card, then discard a card."
 //! SelfBecomesTapped trigger; loot effect.

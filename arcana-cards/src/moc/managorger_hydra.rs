@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Managorger Hydra — `{2}{G}` 1/1 Hydra with Trample. "Whenever a
 //! player casts a spell, put a +1/+1 counter on this creature."
 //!

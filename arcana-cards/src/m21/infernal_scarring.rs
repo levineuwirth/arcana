@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infernal Scarring — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+0 and has \"When this
 //!  creature dies, draw a card.\""

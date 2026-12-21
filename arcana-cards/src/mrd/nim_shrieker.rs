@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nim Shrieker — `{3}{B}` 0/1 black Zombie.
 //! Flying.
 //! This creature gets +1/+0 for each artifact you control.

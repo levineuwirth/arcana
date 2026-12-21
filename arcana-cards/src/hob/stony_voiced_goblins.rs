@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stony-Voiced Goblins — `{1}{B}` 1/1 Goblin Bard.
 //! "When this creature enters, each opponent discards a card."
 

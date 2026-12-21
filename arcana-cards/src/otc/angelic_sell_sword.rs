@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Sell-Sword — `{4}{W}` 4/4 Angel Mercenary (W) with Flying and Vigilance.
 //! Whenever this or another nontoken creature you control enters, create a 1/1 red
 //! Mercenary token (its printed activated ability is GAP'd — TokenDefinition.abilities

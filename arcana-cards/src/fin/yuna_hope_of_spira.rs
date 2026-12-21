@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yuna, Hope of Spira — `{3}{G}{W}` 3/5 Legendary Creature — Human Cleric.
 //!
 //! Oracle:

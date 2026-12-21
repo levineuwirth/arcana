@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overseer of Vault 76 — `{2}{W}` 3/3 legendary Human Advisor.
 //! "First Contact — Whenever Overseer of Vault 76 or another creature you
 //!  control with power 3 or less enters, put a quest counter on Overseer."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savvy Hunter — `{1}{B}{G}` 3/3 Human Warrior.
 //! "Whenever this creature attacks or blocks, create a Food token."
 //! "Sacrifice two Foods: Draw a card."

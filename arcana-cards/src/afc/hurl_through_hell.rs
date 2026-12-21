@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hurl Through Hell — `{2}{B}{R}` instant. "Exile target creature.
 //! Until the end of your next turn, you may cast that card and you
 //! may spend mana as though it were mana of any color to cast that

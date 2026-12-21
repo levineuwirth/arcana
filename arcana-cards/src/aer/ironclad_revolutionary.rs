@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ironclad Revolutionary — `{4}{B}{B}` 4/4 black Aetherborn Artificer.
 //! "When this creature enters, you may sacrifice an artifact. If you do, put two
 //! +1/+1 counters on this creature and each opponent loses 2 life."

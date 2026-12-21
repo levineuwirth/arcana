@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trumpeting Carnosaur — `{4}{R}{R}` 7/6 Dinosaur.
 //!
 //! * Trample.

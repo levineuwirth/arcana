@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zilortha, Strength Incarnate — `{3}{R}{G}` 7/3 Legendary Dinosaur with
 //! Trample.
 //! "Lethal damage dealt to creatures you control is determined by their power

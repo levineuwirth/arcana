@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hullbreacher — `{2}{U}` 3/2 Merfolk Pirate with Flash.
 //! "If an opponent would draw a card except the first one they draw in each
 //!  of their draw steps, instead you create a Treasure token."

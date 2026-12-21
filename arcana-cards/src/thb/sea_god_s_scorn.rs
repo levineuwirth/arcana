@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sea God's Scorn — `{4}{U}{U}` sorcery. Return up to three target
 //! creatures and/or enchantments to their owners' hands.
 

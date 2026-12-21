@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Mutation — `{3}{G}{U}` sorcery. "Return target creature to
 //! its owner's hand. Create X 1/1 green Saproling creature tokens,
 //! where X is that creature's mana value."

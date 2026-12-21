@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abian, Luvion Usurper — `{5}{R}{G}` Legendary Planeswalker — Abian,
 //! starting loyalty 20.
 //!

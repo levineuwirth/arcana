@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragonlord Dromoka — `{4}{G}{W}` 5/7 Legendary Elder Dragon.
 //! Flying, lifelink.
 //! GAP: "This spell can't be countered." — a static cast property.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riptide Turtle — `{1}{U}` 0/5 Turtle with Flash and Defender.
 
 use arcana_core::effects::KeywordAbility;

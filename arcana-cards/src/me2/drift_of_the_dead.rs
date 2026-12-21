@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drift of the Dead — `{3}{B}` */* Wall with Defender.
 //!
 //! "Drift of the Dead's power and toughness are each equal to the number

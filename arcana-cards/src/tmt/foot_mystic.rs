@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foot Mystic — `{3}{B}` 2/4 Human Ninja Warlock with Lifelink.
 //! Disappear — When this creature enters, if a permanent left the battlefield
 //! under your control this turn, create a 1/1 black Ninja token.

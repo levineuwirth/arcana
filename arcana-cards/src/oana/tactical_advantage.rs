@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tactical Advantage — `{W}` instant. "Target blocking or blocked
 //! creature you control gets +2/+2 until end of turn."
 

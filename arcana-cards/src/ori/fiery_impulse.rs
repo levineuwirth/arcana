@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fiery Impulse — `{R}` instant. "Fiery Impulse deals 2 damage to target
 //! creature. Spell mastery — If there are two or more instant and/or sorcery
 //! cards in your graveyard, Fiery Impulse deals 3 damage instead."

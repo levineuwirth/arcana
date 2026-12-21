@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seafloor Stalker — `{2}{U}` 2/3 Creature — Merfolk Rogue.
 //! `{4}{U}: This creature gets +1/+0 until end of turn and can't be blocked this turn.
 //!  This ability costs {1} less to activate for each creature in your party.`

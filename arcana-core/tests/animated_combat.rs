@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Combat with permanents that become creatures, or stop being creatures,
 //! through continuous effects (A1.5x). Combat enumerates, validates and
 //! resolves by an object's computed creature type (CR 613), never its

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maraleaf Rider — `{1}{G}` 3/1 green Elf Knight.
 //! `Sacrifice a Food: Target creature blocks this creature this turn if able.`
 //! GAP: "target creature blocks this creature if able" effect not modeled in engine effect catalog.

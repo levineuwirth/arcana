@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balduvian Frostwaker — `{2}{U}` 1/1 Human Wizard.
 //! `{U}, {T}: Target snow land becomes a 2/2 blue Elemental creature with flying. It's still a land.`
 //! GAP: "becomes a 2/2 blue Elemental creature with flying … It's still a land" — there is no

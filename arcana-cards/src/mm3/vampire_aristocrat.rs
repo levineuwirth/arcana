@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Aristocrat — `{2}{B}` 2/2 black Vampire Rogue Noble. "Sacrifice a
 //! creature: This creature gets +2/+2 until end of turn."
 

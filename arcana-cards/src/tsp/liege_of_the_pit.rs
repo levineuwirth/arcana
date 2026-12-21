@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liege of the Pit — `{5}{B}{B}{B}` 7/7 Demon with Flying and Trample.
 //! "At the beginning of your upkeep, sacrifice a creature other than
 //!  this creature. If you can't, this creature deals 7 damage to you.

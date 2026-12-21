@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rune of Sustenance — `{1}{W}` enchantment — Aura Rune.
 //! "Enchant permanent. When this Aura enters, draw a card. As long as
 //!  enchanted permanent is a creature, it has lifelink. As long as enchanted

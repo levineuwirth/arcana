@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abzan Battle Priest — `{3}{W}` 3/2 white Human Cleric.
 //! Outlast {W} ({W}, {T}: Put a +1/+1 counter on this creature. Sorcery speed.)
 //! Each creature you control with a +1/+1 counter on it has lifelink. (static — GAP)

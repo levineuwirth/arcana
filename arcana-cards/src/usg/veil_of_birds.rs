@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veil of Birds — `{U}` enchantment.
 //! "When an opponent casts a spell, if this permanent is an enchantment,
 //! it becomes a 1/1 Bird creature with flying."

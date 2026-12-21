@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tough Cookie — `{1}{G}` 2/2 Artifact Creature — Food Golem.
 //! "When this creature enters, create a Food token."
 //! "{2}{G}: Until end of turn, target noncreature artifact you control becomes a

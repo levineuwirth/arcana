@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zopandrel, Hunger Dominus — `{5}{G}{G}` 4/6 Legendary Phyrexian
 //! Horror with Reach.
 //! Ability 1 ("At the beginning of each combat, double the power and

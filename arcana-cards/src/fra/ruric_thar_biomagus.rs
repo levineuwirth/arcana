@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruric Thar, Biomagus — `{4}{U}{U}` 4/6 Legendary Ogre Crab Wizard with Flying and Prowess, prowess.
 //! "Flying
 //! Prowess, prowess

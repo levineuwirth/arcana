@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captain America, Super-Soldier — `{1}{W}{W}` 3/2 Legendary Human
 //! Soldier Hero.
 //!

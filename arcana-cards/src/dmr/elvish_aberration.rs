@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Aberration — `{5}{G}` 4/5 Elf Mutant.
 //! "{T}: Add {G}{G}{G}."
 //! "Forestcycling {2}" (a typecycling variant) — modeled as the generic

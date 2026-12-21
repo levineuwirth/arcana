@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloudchaser Eagle — `{3}{W}` 2/2 Bird with Flying.
 //!
 //! "When this creature enters, destroy target enchantment."

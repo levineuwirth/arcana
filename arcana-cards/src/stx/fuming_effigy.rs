@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fuming Effigy — `{3}{R}` 4/3 red Creature — Spirit.
 //! "Whenever one or more cards leave your graveyard, this creature
 //! deals 1 damage to each opponent."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lapis Orb of Dragonkind — `{2}{U}` blue artifact (Adventures in the
 //! Forgotten Realms Commander, 2021). "{T}: Add {U}. When you spend
 //! this mana to cast a Dragon creature spell, scry 2."

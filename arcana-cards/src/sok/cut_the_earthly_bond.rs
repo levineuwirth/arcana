@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cut the Earthly Bond — `{U}` instant — Arcane. "Return target
 //! enchanted permanent to its owner's hand."
 //!

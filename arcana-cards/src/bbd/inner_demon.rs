@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inner Demon — `{2}{B}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2, has flying, and is
 //! a Demon in addition to its other types. When this Aura enters, all

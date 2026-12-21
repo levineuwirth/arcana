@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vazi, Keen Negotiator — `{2}{B}{R}{G}` Legendary 3/3 Human Advisor.
 //!
 //! Rules text:

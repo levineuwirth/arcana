@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silversmote Ghoul — `{2}{B}` 3/1 Zombie Vampire.
 //! At the beginning of your end step, if you gained 3 or more life
 //! this turn, return this card from your graveyard to the battlefield

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Omnath, Locus of All — `{W}{U}{B/P}{R}{G}` 4/4 Legendary Phyrexian
 //! Elemental (all five colors).
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightguard Patrol — `{2}{W}` 2/1 Human Soldier with First Strike and
 //! Vigilance.
 //!

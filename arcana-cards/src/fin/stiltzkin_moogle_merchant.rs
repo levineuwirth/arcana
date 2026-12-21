@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stiltzkin, Moogle Merchant — `{W}` 1/2 Legendary Moogle with Lifelink.
 //! `{2}, {T}`: Target opponent gains control of another target permanent
 //! you control. If they do, you draw a card.

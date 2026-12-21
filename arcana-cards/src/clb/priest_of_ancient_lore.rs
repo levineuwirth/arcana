@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Priest of Ancient Lore — `{2}{W}` 2/1 white Dwarf Cleric creature.
 //! "When this creature enters, you gain 1 life and draw a card."
 

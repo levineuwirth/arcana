@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempest Harvester — `{1}{U}` 2/1 Merfolk Wizard.
 //! "When this creature enters, you get {E}{E} (two energy counters)."
 //! "{T}, Pay {E}: Draw a card, then discard a card."

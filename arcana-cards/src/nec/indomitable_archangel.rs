@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Indomitable Archangel — `{2}{W}{W}` 4/4 Angel.
 //! Flying.
 //! Metalcraft — Artifacts you control have shroud as long as you control

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vexing Devil — `{R}` 4/3 red Devil.
 //! "When this creature enters, any opponent may have it deal 4 damage to
 //! them. If a player does, sacrifice this creature."

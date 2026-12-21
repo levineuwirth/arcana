@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of the Pilgrim's Road — `{2}{W}` 3/2 Human Knight with Renown 1.
 //! Magic Origins common; a three-mana white creature that grows
 //! permanently after dealing combat damage to a player via Renown.

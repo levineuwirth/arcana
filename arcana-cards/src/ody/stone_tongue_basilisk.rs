@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stone-Tongue Basilisk — `{4}{G}{G}{G}` 4/5 Basilisk. (Threshold is not a usable
 //! KeywordAbility variant.)
 //! "Whenever this creature deals combat damage to a creature, destroy that creature

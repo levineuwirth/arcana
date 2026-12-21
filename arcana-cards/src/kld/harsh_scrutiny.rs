@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harsh Scrutiny — `{B}` sorcery. Opponent reveals; you choose a creature;
 //! they discard it. Scry 1.
 

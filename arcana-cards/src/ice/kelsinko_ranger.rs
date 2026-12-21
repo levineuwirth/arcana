@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kelsinko Ranger — `{W}` 1/1 white Human Ranger. "{1}{W}: Target green
 //! creature gains first strike until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leeching Bite — `{1}{G}` instant. Target creature gets +1/+1;
 //! another target creature gets -1/-1 until end of turn.
 

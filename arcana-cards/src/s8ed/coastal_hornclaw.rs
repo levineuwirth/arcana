@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coastal Hornclaw — `{4}{U}` 3/3 blue Bird.
 //! `Sacrifice a land: This creature gains flying until end of turn.`
 //!

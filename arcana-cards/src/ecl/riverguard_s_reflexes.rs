@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riverguard's Reflexes — `{1}{W}` instant. Target creature gets +2/+2 and
 //! gains first strike eot. Untap it.
 

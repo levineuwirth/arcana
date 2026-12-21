@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Windreaver — `{3}{W}{U}` 1/3 Elemental with Flying.
 //! "{W}: This creature gains vigilance until end of turn."
 //! "{W}: This creature gets +0/+1 until end of turn."

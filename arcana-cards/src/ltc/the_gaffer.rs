@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Gaffer — `{2}{W}` 2/3 Legendary Creature — Halfling Peasant.
 //! "At the beginning of each end step, if you gained 3 or more life this turn, draw a card."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abomination of Gudul — `{3}{B}{G}{U}` 3/4 Horror.
 //! Flying.
 //! Whenever this creature deals combat damage to a player, you may draw

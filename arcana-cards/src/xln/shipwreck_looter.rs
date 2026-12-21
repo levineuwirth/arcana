@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shipwreck Looter — `{1}{U}` 2/1 Human Pirate.
 //! "Raid — When this creature enters, if you attacked this turn, you may draw
 //! a card. If you do, discard a card."

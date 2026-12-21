@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prophet of Distortion — `{U}` 1/2 Eldrazi Drone.
 //! Devoid (this card has no color — modeled via a colorless ColorSet).
 //! {3}{C}: Draw a card.

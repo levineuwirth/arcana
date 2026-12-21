@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roast — `{1}{R}` sorcery. "Roast deals 5 damage to target creature
 //! without flying."
 

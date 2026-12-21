@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Naturalize 2 — `{1}{G}` instant. Destroy target artifact,
 //! enchantment, emblem, or gameplay tracker. (Emblems/trackers not
 //! permanents; approximate as artifact-or-enchantment.)

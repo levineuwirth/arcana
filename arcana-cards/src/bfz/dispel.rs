@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dispel — `{U}` instant. "Counter target instant spell."
 
 use arcana_core::effects::Effect;

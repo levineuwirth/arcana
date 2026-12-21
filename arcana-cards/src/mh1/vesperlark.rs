@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vesperlark — `{2}{W}` 2/1 Elemental.
 //! Flying.
 //! When this creature leaves the battlefield, return target creature card with

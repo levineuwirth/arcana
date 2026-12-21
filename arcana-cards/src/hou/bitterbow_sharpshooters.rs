@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bitterbow Sharpshooters — `{4}{G}` 4/4 Jackal Archer with Vigilance and Reach.
 //! Attacking doesn't cause this creature to tap; it can also block
 //! creatures with flying.

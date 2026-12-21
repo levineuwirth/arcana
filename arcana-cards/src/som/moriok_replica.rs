@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moriok Replica — `{3}` 2/2 colorless Artifact Creature — Warrior.
 //! "{1}{B}, Sacrifice this creature: You draw two cards and you lose 2 life."
 

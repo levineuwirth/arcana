@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cunning Geysermage — `{2}{U}` 3/2 Human Wizard.
 //!
 //! Oracle:

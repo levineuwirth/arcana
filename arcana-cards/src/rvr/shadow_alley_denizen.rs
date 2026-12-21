@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadow Alley Denizen — `{B}` 1/1 black Vampire Rogue. "Whenever another
 //! black creature you control enters, target creature gains intimidate until
 //! end of turn." ZoneChange trigger on friendly black creature ETB; grant

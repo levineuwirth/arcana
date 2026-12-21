@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk Cave-Diver — `{2}{U}` 2/4 Merfolk Scout.
 //! "Whenever a creature you control explores, this creature gets +1/+0 until end of turn and can't be blocked this turn."
 //! GAP: "whenever a creature you control explores" — no TriggerCondition::Explore; using ZoneChange as best effort.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Game-driving core for the `arcana-web` server, kept separate from the HTTP
 //! wiring (`main.rs`) so it can be unit-tested without a socket.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akoum Warrior // Akoum Teeth
 //!
 //! Front: Creature — Minotaur Warrior {5}{R} 4/5 (red)

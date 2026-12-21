@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gothmog, Morgul Lieutenant — `{3}{B}` 3/3 Legendary Creature — Human Soldier.
 //! When Gothmog enters, amass Orcs 1.
 //! Creature tokens you control have deathtouch. (static — GAP)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monsoon — `{2}{R}{G}` enchantment.
 //! "At the beginning of each player's end step, tap all untapped Islands
 //! that player controls and this enchantment deals X damage to the player,

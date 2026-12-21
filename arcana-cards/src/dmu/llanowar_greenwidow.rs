@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Llanowar Greenwidow — `{2}{G}` 4/3 Spider with Reach and Trample.
 //! "Domain — {7}{G}: Return this card from your graveyard to the
 //!  battlefield tapped. It gains 'If this permanent would leave the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drag to the Bottom — `{2}{B}{B}` sorcery. "Domain — Each creature gets
 //! -X/-X until end of turn, where X is 1 plus the number of basic land types
 //! among lands you control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Éomer of the Riddermark — `{4}{R}` 5/4 legendary Human Knight (R)
 //! with Haste.
 //!

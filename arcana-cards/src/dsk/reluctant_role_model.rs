@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reluctant Role Model — `{1}{W}` 2/2 Creature — Human Survivor.
 //! Lifelink. (Survival is a keyword ability that gates the first trigger on
 //! this creature being tapped; the keyword itself has no KeywordAbility variant

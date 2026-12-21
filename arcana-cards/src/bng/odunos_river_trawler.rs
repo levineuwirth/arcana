@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Odunos River Trawler — `{2}{B}` 2/2 Zombie.
 //! "When this creature enters, return target enchantment creature card from your
 //! graveyard to your hand."

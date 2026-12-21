@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Joraga Invocation — `{4}{G}{G}` sorcery. "Each creature you
 //! control gets +3/+3 until end of turn and must be blocked this turn
 //! if able."

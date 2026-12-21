@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mishra's Self-Replicator — `{5}` 2/2 colorless Artifact Creature — Assembly-Worker.
 //! "Whenever you cast a historic spell, you may pay {1}. If you do, create a token that's
 //! a copy of this creature. (Artifacts, legendaries, and Sagas are historic.)"

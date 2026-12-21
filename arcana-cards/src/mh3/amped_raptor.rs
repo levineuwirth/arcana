@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amped Raptor — `{1}{R}` 2/1 Dinosaur.
 //! First strike.
 //! When this creature enters, you get {E}{E} (two energy counters). Then if

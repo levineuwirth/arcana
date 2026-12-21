@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nimbus Champion — `{5}{U}` 4/4 Avatar Warrior with Flying.
 //! "Whenever this creature attacks, you may return target creature to its
 //!  owner's hand if that creature's power is less than or equal to the

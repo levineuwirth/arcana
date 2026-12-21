@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cinderhaze Wretch — `{4}{B}` 3/2 Elemental Shaman.
 //! "{T}: Target player discards a card. Activate only during your turn."
 //! "Put a -1/-1 counter on this creature: Untap this creature."

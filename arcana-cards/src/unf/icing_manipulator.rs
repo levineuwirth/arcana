@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Icing Manipulator — `{1}{G}` 1/3 Human Employee.
 //! Each +1/+1 counter on a creature you control is also a Food token.
 //! {3}{G}, {T}: Roll two d6; for each odd result, put a +1/+1 counter on a

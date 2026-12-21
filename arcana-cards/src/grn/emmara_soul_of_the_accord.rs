@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emmara, Soul of the Accord — `{G}{W}` 2/2 green-white Legendary Creature —
 //! Elf Cleric.
 //! "Whenever Emmara becomes tapped, create a 1/1 white Soldier creature token

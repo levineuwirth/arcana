@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Involuntary Employment — `{3}{R}` sorcery. "Gain control of target
 //! creature until end of turn. Untap that creature. It gains haste until
 //! end of turn. Create a Treasure token."

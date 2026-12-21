@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golden-Scale Aeronaut — `{4}{W}` 2/3 Dwarf Pilot with Flying and Backup 1.
 //!
 //! Backup 1: when this creature enters, put a +1/+1 counter on target creature.

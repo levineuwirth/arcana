@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chaos Confetti — `{4}` artifact (Unglued, 1998).
 //! "{4}, {T}: Tear this artifact into pieces. Throw the pieces onto the
 //! battlefield from a distance of at least five feet. Destroy each

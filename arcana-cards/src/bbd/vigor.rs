@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vigor — `{3}{G}{G}{G}` 6/6 Creature — Elemental Incarnation.
 //! Trample. If damage would be dealt to another creature you control,
 //! prevent it and put that many +1/+1 counters on that creature instead.

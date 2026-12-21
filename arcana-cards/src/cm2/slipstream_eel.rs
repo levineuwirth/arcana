@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slipstream Eel — `{5}{U}{U}` 6/6 Fish Beast with Cycling {1}{U}.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! New Horizons — `{2}{G}` enchantment — Aura.
 //! "Enchant land. When this Aura enters, put a +1/+1 counter on target
 //!  creature you control. Enchanted land has '{T}: Add two mana of any

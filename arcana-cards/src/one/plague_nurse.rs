@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plague Nurse — `{3}{G}` 3/4 Phyrexian Cleric.
 //! Toxic 2.
 //! {2}{G}: Each other creature you control with toxic gains toxic 1 until

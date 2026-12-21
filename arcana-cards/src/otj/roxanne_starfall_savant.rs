@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roxanne, Starfall Savant — `{3}{R}{G}` 4/3 Legendary Cat Druid.
 //! Whenever Roxanne enters or attacks, create a tapped colorless artifact
 //! token named Meteorite (its printed ETB-damage and tap-for-mana abilities

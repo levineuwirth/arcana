@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scourge of Kher Ridges — `{6}{R}{R}` 6/6 Dragon.
 //!
 //! Flying.

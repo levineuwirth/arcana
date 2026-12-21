@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodstone Cameo — `{3}` artifact.
 //! "{T}: Add {B} or {R}."
 //! The two-color mana choice is modeled as TWO separately activatable

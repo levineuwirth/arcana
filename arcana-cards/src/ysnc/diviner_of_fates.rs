@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diviner of Fates — `{W}{U}{B}` 2/3 Octopus Wizard.
 //!
 //! When this creature enters the battlefield, it connives. Connive is

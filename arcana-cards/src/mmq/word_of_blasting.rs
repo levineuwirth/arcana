@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Word of Blasting — `{1}{R}` instant. "Destroy target Wall. It can't be
 //! regenerated. Word of Blasting deals damage equal to that Wall's mana
 //! value to the Wall's controller."

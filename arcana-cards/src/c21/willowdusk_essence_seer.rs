@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Willowdusk, Essence Seer — `{1}{B}{G}` 3/3 Legendary Creature — Dryad Druid.
 //! `{1}, {T}: Put +1/+1 counters on target creature equal to life gained or lost this turn (whichever is greater). Sorcery speed.`
 //! GAP: no script helper for "life gained this turn" or "life lost this turn".

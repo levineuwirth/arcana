@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elfhame Sanctuary — `{1}{G}` enchantment (Invasion, 2000).
 //! "At the beginning of your upkeep, you may search your library for a
 //! basic land card, reveal that card, put it into your hand, then shuffle.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inverted Iceberg // Iceberg Titan — `{1}{U}` Artifact (front) that
 //! transforms (via Craft) into the back-face Artifact Creature — Golem
 //! "Iceberg Titan".

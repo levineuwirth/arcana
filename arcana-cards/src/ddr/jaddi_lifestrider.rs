@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jaddi Lifestrider — `{4}{G}` 2/8 green Elemental.
 //! "When this creature enters, you may tap any number of untapped creatures you control. You gain 2 life for each creature tapped this way."
 //! GAP: "choose any number of untapped creatures to tap; gain 2 per" — multi-creature tap-and-gain not fully expressible.

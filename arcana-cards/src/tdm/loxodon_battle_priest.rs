@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loxodon Battle Priest — `{4}{W}` 3/5 white Elephant Cleric creature.
 //! "At the beginning of combat on your turn, put a +1/+1 counter on another target
 //! creature you control."

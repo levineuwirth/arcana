@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Namor the Sub-Mariner — `{1}{U}{U}` */4 Legendary Mutant Merfolk Villain.
 //!
 //! Oracle:

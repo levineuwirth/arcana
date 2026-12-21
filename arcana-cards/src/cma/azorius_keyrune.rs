@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azorius Keyrune — `{3}` artifact.
 //! "{T}: Add {W} or {U}." and "{W}{U}: This artifact becomes a 2/2 white and
 //! blue Bird artifact creature with flying until end of turn." The mana

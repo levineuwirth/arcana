@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kill Shot — `{2}{W}` instant. "Destroy target attacking creature."
 
 use arcana_core::effects::Effect;

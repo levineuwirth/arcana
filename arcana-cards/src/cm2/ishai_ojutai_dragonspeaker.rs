@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ishai, Ojutai Dragonspeaker — `{2}{W}{U}` 1/1 Legendary Bird Monk.
 //! Flying.
 //! "Whenever an opponent casts a spell, put a +1/+1 counter on Ishai."

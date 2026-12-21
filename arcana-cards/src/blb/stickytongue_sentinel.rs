@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stickytongue Sentinel — `{2}{G}` 3/3 Frog Warrior with Reach.
 //! "When this creature enters, return up to one other target permanent you
 //! control to its owner's hand."

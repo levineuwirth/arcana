@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volcanic Island — original dual land. "Land — Island Mountain", "({T}: Add {U} or
 //! {R}.)". Enters untapped with no drawback (no `enters_with`); two basic
 //! land subtypes plus the two mana abilities.

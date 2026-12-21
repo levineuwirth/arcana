@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darksteel Myr — `{3}` 0/1 colorless Artifact Creature — Myr with Indestructible.
 //!
 //! # Rules references

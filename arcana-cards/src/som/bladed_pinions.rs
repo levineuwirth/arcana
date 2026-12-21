@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bladed Pinions — `{2}` artifact — Equipment.
 //! "Equipped creature has flying and first strike. Equip {2}."
 //! Both keyword grants install as `attached_keyword` continuous effects

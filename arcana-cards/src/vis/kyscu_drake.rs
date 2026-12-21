@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kyscu Drake — `{3}{G}` 2/2 green Drake.
 //!
 //! Flying.

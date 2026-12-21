@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiked Baloth — `{3}{G}` 4/2 Beast with Trample.
 //! This creature can deal excess combat damage to the player or
 //! planeswalker it's attacking.

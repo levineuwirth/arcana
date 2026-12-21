@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ceaseless Conflict — `{3}{W}{W}` sorcery. "Destroy all creatures.
 //! Then create a 3/2 red and white Spirit creature token for each
 //! nontoken creature you controlled that was destroyed this way."

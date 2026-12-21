@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Painsmith — `{1}{B}` 2/1 black Human Artificer creature.
 //! "Whenever you cast an artifact spell, you may have target creature get +2/+0 and
 //! gain deathtouch until end of turn."

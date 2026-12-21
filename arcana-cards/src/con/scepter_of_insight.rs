@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scepter of Insight — `{1}{U}{U}` artifact (blue).
 //! "{3}{U}, {T}: Draw a card."
 //!

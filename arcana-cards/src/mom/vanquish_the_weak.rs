@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vanquish the Weak — `{2}{B}` instant. "Destroy target creature with power
 //! 3 or less."
 

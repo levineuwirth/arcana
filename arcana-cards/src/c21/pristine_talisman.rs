@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pristine Talisman — `{3}` artifact (New Phyrexia, 2011).
 //! "{T}: Add {C}. You gain 1 life." The ability adds mana AND gains life,
 //! so per the catalog rule it is wired `is_mana_ability: false` (the

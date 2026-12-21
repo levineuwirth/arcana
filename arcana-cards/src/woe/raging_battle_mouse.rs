@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raging Battle Mouse — `{1}{R}` 2/1 Creature — Mouse.
 //! Static: "The second spell you cast each turn costs {1} less to cast." — GAP
 //! (spell cost-reduction static; no cost-reduction Effect/primitive).

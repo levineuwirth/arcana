@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyrranax — `{4}{G}{G}` 5/4 green Dinosaur Beast.
 //! "{1}{G}: This creature gets -1/+1 until end of turn."
 

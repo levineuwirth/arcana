@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Microbenchmarks for the observation encoder.
 //!
 //! Per-encode time matters: every legal-action eval in MCTS, every

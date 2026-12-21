@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ahn-Crop Crasher — AKH uncommon. `{2}{R}` 3/2 Human Warrior with
 //! Menace, plus a triggered ability that hobbles a chosen creature
 //! for the turn (stubbed — see below). The seed's touchstone for

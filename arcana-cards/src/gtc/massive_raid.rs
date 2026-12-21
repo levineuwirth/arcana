@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Massive Raid — `{1}{R}{R}` instant. "Massive Raid deals damage to
 //! any target equal to the number of creatures you control."
 

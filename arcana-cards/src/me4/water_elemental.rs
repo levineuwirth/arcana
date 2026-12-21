@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Water Elemental — vanilla 5/4 blue creature for `{3}{U}{U}`. No
 //! abilities; pure stats. A classic Elemental reprinted across many
 //! core sets.

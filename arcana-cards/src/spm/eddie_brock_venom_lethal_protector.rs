@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eddie Brock // Venom, Lethal Protector
 //! Front: `{2}{B}` Legendary Creature — Human Hero Villain 3/3
 //! When Eddie Brock enters, return target creature card with mana value 1 or less from your

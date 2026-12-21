@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dream Spoilers — `{3}{B}` 2/2 Faerie Warlock with Flying.
 //! "Whenever you cast a spell during an opponent's turn, up to one
 //! target creature an opponent controls gets -1/-1 until end of turn."

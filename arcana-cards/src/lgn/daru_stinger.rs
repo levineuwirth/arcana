@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daru Stinger — `{3}{W}` 1/1 Soldier with Amplify 1.
 //! "Amplify 1 (As this creature enters, put a +1/+1 counter on it for each
 //!   Soldier card you reveal in your hand.)

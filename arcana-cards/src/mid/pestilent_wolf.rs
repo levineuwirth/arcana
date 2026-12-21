@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pestilent Wolf — `{1}{G}` 2/2 green Wolf.
 //! "{2}{G}: This creature gains deathtouch until end of turn."
 

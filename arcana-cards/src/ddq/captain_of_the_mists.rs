@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captain of the Mists — `{2}{U}` 2/3 Human Wizard.
 //! "Whenever another Human you control enters, untap this creature."
 //! "{1}{U}, {T}: You may tap or untap target permanent."

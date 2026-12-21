@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skulking Fugitive — `{2}{B}` 3/4 Horror Mercenary. "When this
 //! creature becomes the target of a spell or ability, sacrifice it."
 

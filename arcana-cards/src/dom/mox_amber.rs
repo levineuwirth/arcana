@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mox Amber — `{0}` legendary artifact.
 //! "{T}: Add one mana of any color among legendary creatures and
 //! planeswalkers you control."

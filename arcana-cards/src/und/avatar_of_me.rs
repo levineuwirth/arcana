@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avatar of Me — `{2}{U}{U}` */* blue Avatar (Unglued silver-border).
 //! "This spell costs {1} more to cast for each ten years you've been
 //! alive. Avatar of Me's power is equal to your height in feet and its

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zhur-Taa Swine — `{3}{R}{G}` 5/4 Boar.
 //! Bloodrush — `{1}{R}{G}, Discard this card:` Target attacking creature gets
 //! +5/+4 until end of turn.

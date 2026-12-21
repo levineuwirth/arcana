@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Gathering — `{2}{R}` sorcery. "Create a number of 1/1 red
 //! Goblin creature tokens equal to two plus the number of cards named
 //! Goblin Gathering in your graveyard."

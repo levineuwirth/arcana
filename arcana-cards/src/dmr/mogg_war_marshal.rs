@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mogg War Marshal — `{1}{R}` 1/1 red Goblin Warrior.
 //! "Echo {1}{R}. When this creature enters or dies, create a 1/1 red
 //! Goblin creature token."

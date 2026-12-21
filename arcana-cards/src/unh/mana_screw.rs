@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mana Screw — `{1}` artifact (Limited Edition Alpha, 1993).
 //! "{1}: Flip a coin. If you win the flip, add {C}{C}. Activate only as
 //! an instant." Coin-flip-gated mana: `Effect::FlipCoin` wrapping the

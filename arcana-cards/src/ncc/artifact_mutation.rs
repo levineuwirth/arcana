@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Artifact Mutation — `{R}{G}` instant. "Destroy target artifact. It
 //! can't be regenerated. Create X 1/1 green Saproling creature tokens,
 //! where X is that artifact's mana value."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mammoth Spider — `{4}{G}` 3/5 Spider with Reach.
 //! A large green Spider capable of blocking creatures with Flying.
 //!

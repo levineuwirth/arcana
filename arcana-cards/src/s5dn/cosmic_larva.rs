@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cosmic Larva — `{1}{R}{R}` 7/6 Beast with Trample.
 //!
 //! Trample.

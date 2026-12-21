@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silverwing Squadron — `{5}{W}` */* Creature — Human Knight. W.
 //! Flying, vigilance.
 //! "Power and toughness are each equal to the number of creatures you

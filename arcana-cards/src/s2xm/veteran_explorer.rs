@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veteran Explorer — `{G}` 1/1 green creature. "When this creature dies,
 //! each player may search their library for up to two basic land cards, put
 //! them onto the battlefield, then shuffle."

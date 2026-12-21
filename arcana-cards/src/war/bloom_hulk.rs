@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloom Hulk — `{3}{G}` 4/4 Creature — Plant Elemental.
 //! "When this creature enters, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
 

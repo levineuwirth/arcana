@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flow of Ideas — `{5}{U}` sorcery. "Draw a card for each Island
 //! you control."
 

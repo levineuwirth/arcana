@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trostani's Judgment — `{5}{W}` instant. Exile target creature, then
 //! populate.
 

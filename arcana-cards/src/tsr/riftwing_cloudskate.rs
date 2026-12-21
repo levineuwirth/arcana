@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riftwing Cloudskate — `{3}{U}{U}` 2/2 Creature — Illusion.
 //! Flying.
 //! "When this creature enters, return target permanent to its owner's

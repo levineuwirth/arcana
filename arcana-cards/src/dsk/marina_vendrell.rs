@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marina Vendrell — `{W}{U}{B}{R}{G}` 3/5 Legendary Human Warlock.
 //!
 //! Oracle:

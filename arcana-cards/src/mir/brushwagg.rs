@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brushwagg — `{1}{G}{G}` 3/2 green creature. "Whenever this creature blocks
 //! or becomes blocked, it gets -2/+2 until end of turn."
 //!

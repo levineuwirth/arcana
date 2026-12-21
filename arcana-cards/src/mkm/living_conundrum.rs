@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Living Conundrum — `{4}{U}` 2/5 Elemental with Hexproof.
 //! If you would draw a card while your library is empty, skip that draw.
 //! As long as your library is empty, this creature has base P/T 10/10 and

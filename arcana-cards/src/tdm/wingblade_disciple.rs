@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wingblade Disciple — `{2}{U}` 2/2 Human Monk with Flying.
 //! Flurry — Whenever you cast your second spell each turn, create a
 //! 1/1 white Bird creature token with flying.

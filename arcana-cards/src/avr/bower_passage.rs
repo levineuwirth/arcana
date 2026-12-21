@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bower Passage — `{1}{G}` enchantment. "Creatures with flying can't block
 //! creatures you control." In a two-player game, equivalent to: creatures
 //! with flying can't block.

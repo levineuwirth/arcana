@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana's Devotee — `{2}{B}` 2/3 Human Warlock.
 //! "Zombies you control get +1/+0." (static anthem — GAP)
 //! "At the beginning of your end step, if a creature died this turn, you may pay

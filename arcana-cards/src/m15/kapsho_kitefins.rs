@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kapsho Kitefins — `{4}{U}{U}` 3/3 Fish with Flying.
 //!
 //! Oracle:

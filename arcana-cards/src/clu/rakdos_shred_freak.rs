@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos Shred-Freak — `{B/R}{B/R}` 2/1 black-red Human Berserker with
 //! Haste. Hybrid mana cost; colors are both B and R per spec.
 //!

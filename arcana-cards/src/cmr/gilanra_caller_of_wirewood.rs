@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilanra, Caller of Wirewood — `{2}{G}` 1/2 Legendary Elf Druid.
 //! {T}: Add {G}. The reflexive "when you spend this mana to cast a spell with
 //! mana value 6 or greater, draw a card" is GAP'd (no mana-spend trigger).

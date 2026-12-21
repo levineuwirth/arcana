@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodcloaker — `{5}{G}` 3/3 Elf.
 //!
 //! Oracle:

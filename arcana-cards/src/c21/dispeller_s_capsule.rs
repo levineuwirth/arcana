@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dispeller's Capsule — `{W}` artifact (white).
 //! "{2}{W}, {T}, Sacrifice this artifact: Destroy target artifact or
 //! enchantment."

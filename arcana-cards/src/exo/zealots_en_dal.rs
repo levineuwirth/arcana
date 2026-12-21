@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zealots en-Dal — `{3}{W}` 2/4 white creature (Human Soldier).
 //! "At the beginning of your upkeep, if all nonland permanents you control
 //! are white, you gain 1 life."

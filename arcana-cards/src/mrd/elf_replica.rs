@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elf Replica — `{3}` 2/2 Artifact Creature — Elf.
 //! `{1}{G}, Sacrifice this creature: Destroy target enchantment.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Qarsi Deceiver — `{1}{U}` 0/4 blue Snake Wizard.
 //! "{T}: Add {C}. Spend this mana only to cast a face-down creature spell,
 //! pay a mana cost to turn a manifested creature face up, or pay a morph cost."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Ogre — `{3}{R}` 3/2 red creature. "Whenever this creature
 //! attacks alone, it gets +3/+0 until end of turn."
 

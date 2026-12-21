@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Young Red Dragon // Bathe in Gold — `{3}{R}` // `{1}{R}` red Adventure creature.
 //! Creature: 3/2 Dragon. Flying. "This creature can't block."
 //! Adventure (Bathe in Gold — Instant): Create a Treasure token.

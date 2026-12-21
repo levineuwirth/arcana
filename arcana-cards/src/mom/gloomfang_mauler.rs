@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gloomfang Mauler — `{5}{B}{B}` 5/5 Nightmare. Menace.
 //! Swampcycling {2} (typecycling — emitted as generic Cycling {2}).
 //! Backup 2 — "When this creature enters, put two +1/+1 counters on target creature."

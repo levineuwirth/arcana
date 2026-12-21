@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crown of Flames — `{R}` enchantment — Aura.
 //! "Enchant creature. {R}: Enchanted creature gets +1/+0 until end of turn.
 //!  {R}: Return this Aura to its owner's hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tower Winder — `{1}{G}` 1/1 Snake with Reach and Deathtouch.
 //! "When this creature enters, search your library and/or graveyard for a
 //!  card named Command Tower, reveal it, and put it into your hand. If you

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bringer of the Blue Dawn — `{7}{U}{U}` 5/5 Bringer with Trample.
 //! "You may pay {W}{U}{B}{R}{G} rather than pay this spell's mana cost."
 //! "At the beginning of your upkeep, you may draw two cards."

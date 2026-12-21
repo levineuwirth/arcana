@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Morgue Burst — `{4}{B}{R}` sorcery. "Return target creature card
 //! from your graveyard to your hand. Morgue Burst deals damage to any
 //! target equal to the power of the card returned this way."

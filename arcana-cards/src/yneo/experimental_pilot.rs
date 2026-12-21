@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Experimental Pilot — `{U}` 1/2 Human Pilot with Ward {2}.
 //! "{U}, Discard two cards: Draft a card from Experimental Pilot's spellbook."
 //!   (spellbook draft is an Alchemy/Arena mechanic — effect GAP'd)

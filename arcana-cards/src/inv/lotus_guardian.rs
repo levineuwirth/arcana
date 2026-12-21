@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lotus Guardian — `{7}` 4/4 Artifact Creature — Dragon with Flying.
 //! {T}: Add one mana of any color.
 //!

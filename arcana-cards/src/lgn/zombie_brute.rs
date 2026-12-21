@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zombie Brute — `{6}{B}` 5/4 Zombie with Amplify 1 and Trample.
 
 use arcana_core::effects::KeywordAbility;

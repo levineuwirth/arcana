@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karmic Guide — `{3}{W}{W}` 2/2 Angel Spirit.
 //! Flying, protection from black, Echo {3}{W}{W}.
 //! "When this creature enters, return target creature card from your

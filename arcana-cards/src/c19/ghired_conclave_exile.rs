@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghired, Conclave Exile — `{2}{R}{G}{W}` 2/5 Legendary Human Shaman.
 //! "When Ghired enters, create a 4/4 green Rhino creature token with trample."
 //! "Whenever Ghired attacks, populate. The token enters tapped and

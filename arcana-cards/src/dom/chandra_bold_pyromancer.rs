@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra, Bold Pyromancer — `{4}{R}{R}` Legendary Planeswalker —
 //! Chandra, starting loyalty 4. Red.
 //!

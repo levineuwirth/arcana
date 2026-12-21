@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ixidor's Will — `{2}{U}` instant. "Counter target spell unless its
 //! controller pays {2} for each Wizard on the battlefield."
 //!

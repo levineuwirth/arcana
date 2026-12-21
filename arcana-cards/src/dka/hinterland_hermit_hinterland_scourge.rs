@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hinterland Hermit // Hinterland Scourge — `{1}{R}` Human Werewolf 2/1.
 //!
 //! Front face (Hinterland Hermit):

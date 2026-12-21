@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fade from History — `{2}{G}{G}` sorcery. "Each player who controls
 //! an artifact or enchantment creates a 2/2 green Bear creature
 //! token. Then destroy all artifacts and enchantments."

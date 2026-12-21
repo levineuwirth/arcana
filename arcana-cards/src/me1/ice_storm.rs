@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ice Storm — `{2}{G}` sorcery. "Destroy target land."
 
 use arcana_core::effects::Effect;

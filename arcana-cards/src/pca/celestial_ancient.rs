@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celestial Ancient — `{3}{W}{W}` 3/3 Elemental with Flying.
 //!
 //! "Flying" + "Whenever you cast an enchantment spell, put a +1/+1

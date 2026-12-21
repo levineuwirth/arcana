@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glory — `{3}{W}{W}` 3/3 Incarnation with Flying.
 //! "{2}{W}: Choose a color. Creatures you control gain protection from
 //! the chosen color until end of turn. Activate only if this card is in

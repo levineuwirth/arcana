@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantasmal Shieldback — `{U}` 1/3 Turtle Illusion.
 //! When it becomes the target of a spell or ability, sacrifice it.
 //! When it dies, draw a card.

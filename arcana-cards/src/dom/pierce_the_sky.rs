@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pierce the Sky — `{1}{G}` instant. "Pierce the Sky deals 7 damage
 //! to target creature with flying." Flying-target filter not in
 //! ObjectFilter; emit as plain creature target.

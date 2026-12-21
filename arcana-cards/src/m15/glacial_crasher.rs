@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glacial Crasher — `{4}{U}{U}` 5/5 Elemental with Trample.
 //! This creature can't attack unless there is a Mountain on the battlefield.
 

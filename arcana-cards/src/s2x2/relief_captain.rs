@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Relief Captain — `{2}{W}{W}` 3/2 white Kor Knight Ally.
 //! "When this creature enters, support 3." (Put a +1/+1 counter on each of
 //! up to three other target creatures.)

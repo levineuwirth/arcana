@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silverglade Pathfinder — `{1}{G}` 1/1 green Dryad Spellshaper.
 //! `{1}{G}, {T}, Discard a card: Search your library for a basic land
 //! card, put that card onto the battlefield tapped, then shuffle.`

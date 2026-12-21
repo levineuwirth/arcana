@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage-Eye Avengers — `{4}{U}{U}` 4/5 Djinn Monk.
 //!
 //! Oracle:

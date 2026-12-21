@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawn's Light Archer — `{2}{G}` 4/2 Creature — Elf Archer.
 //! Flash, Reach.
 

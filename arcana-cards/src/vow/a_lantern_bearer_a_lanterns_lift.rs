@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Lantern Bearer // A-Lanterns' Lift — `{U}` Creature — Spirit 1/1 with Flying.
 //! Disturb {1}{U}: cast from graveyard transformed (GAP: Disturb keyword not in engine).
 //! Back face (A-Lanterns' Lift): Enchantment — Aura.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quick Study — `{2}{U}` instant. "Draw two cards."
 
 use arcana_core::effects::Effect;

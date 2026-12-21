@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunfrill Imitator — `{2}{G}` 3/3 green Dinosaur. "Whenever this
 //! creature attacks, you may have it become a copy of another target
 //! Dinosaur you control, except its name is Sunfrill Imitator and it

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jurin, Leading the Charge — `{4}{R}{R}` 4/6 Legendary Human Barbarian (red).
 //! Haste.
 //! Jurin must be blocked if able.

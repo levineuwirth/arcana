@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hollow Marauder — `{6}{B}` 4/2 Specter Rogue with Flying.
 //!
 //! 1. "This spell costs {1} less to cast for each creature card in your

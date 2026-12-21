@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Paragon of Modernity — `{4}` 2/3 colorless Artifact Creature
 //! (Angel Warrior).
 //!

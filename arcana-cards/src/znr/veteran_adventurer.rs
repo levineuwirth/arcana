@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veteran Adventurer — `{5}{G}` 5/5 Human Cleric Rogue Warrior Wizard with
 //! Vigilance. Has all four party types; costs {1} less per creature in your
 //! party; Vigilance.

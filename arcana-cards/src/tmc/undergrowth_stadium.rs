@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undergrowth Stadium — nonbasic land. "This land enters tapped unless
 //! you have two or more opponents. {T}: Add {B} or {G}."
 //!

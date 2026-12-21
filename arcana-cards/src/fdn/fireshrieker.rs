@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fireshrieker — `{3}` artifact — Equipment.
 //! "Equipped creature has double strike. Equip {2}." The double-strike
 //! half installs an `attached_keyword` continuous effect on ETB; the

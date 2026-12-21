@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warm Welcome — `{2}{G}` instant. "Look at the top five cards of
 //! your library. You may reveal a creature card from among them and
 //! put it into your hand. Put the rest on the bottom of your library

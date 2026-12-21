@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyvar Kell — `{2}{G}{G}` Legendary Planeswalker — Tyvar, starting loyalty 5.
 //!
 //! Static: "Elves you control have \"{T}: Add {B}.\"" — an ability-granting

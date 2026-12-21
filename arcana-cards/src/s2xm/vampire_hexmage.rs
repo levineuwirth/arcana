@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Hexmage — `{B}{B}` 2/1 Creature — Vampire Shaman.
 //!
 //! Oracle:

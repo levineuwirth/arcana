@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nalathni Dragon — `{2}{R}{R}` 1/1 Dragon with Flying and Banding.
 //!
 //! Oracle text:

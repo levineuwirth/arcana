@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Elder Dragon War — `{2}{R}{R}` red Enchantment — Saga. Read Ahead variant.
 //! I — Deal 2 damage to each creature and each opponent.
 //! II — Discard any number of cards, then draw that many cards.

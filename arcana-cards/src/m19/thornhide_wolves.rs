@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thornhide Wolves — vanilla 4/5 green creature for `{4}{G}`.
 //! A Wolf with no abilities; pure stats.
 

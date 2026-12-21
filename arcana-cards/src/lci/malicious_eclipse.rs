@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malicious Eclipse — `{1}{B}{B}` sorcery. "All creatures get -2/-2
 //! until end of turn. If a creature an opponent controls would die
 //! this turn, exile it instead." Emit the -2/-2 sweep; GAP the

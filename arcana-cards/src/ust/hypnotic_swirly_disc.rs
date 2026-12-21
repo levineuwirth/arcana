@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hypnotic Swirly Disc — artifact — Contraption (Unstable, 2017).
 //! "Whenever you crank this Contraption, target player mills X cards,
 //! where X is the number of creatures you control."

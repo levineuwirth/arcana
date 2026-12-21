@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Great Forest Druid — `{1}{G}` 0/4 Creature — Treefolk Druid.
 //! `{T}: Add one mana of any color.`
 

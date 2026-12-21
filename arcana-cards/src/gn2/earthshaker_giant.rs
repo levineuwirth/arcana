@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earthshaker Giant — `{4}{G}{G}` 6/6 green Giant Druid.
 //!
 //! * Trample (keyword).

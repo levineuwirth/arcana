@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enduring Bondwarden — `{W}` 0/1 Human Scout.
 //!
 //! * Backup 1 — When this creature enters, put a +1/+1 counter on target creature.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kavu Chameleon — `{3}{G}{G}` 4/4 Kavu.
 //! "This spell can't be countered." (static cast-modifier — GAP)
 //! "{G}: This creature becomes the color of your choice until end of turn."

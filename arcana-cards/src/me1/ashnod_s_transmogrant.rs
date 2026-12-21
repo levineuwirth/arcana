@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashnod's Transmogrant — `{1}` artifact.
 //! "{T}, Sacrifice this artifact: Put a +1/+1 counter on target nonartifact
 //! creature. That creature becomes an artifact in addition to its other

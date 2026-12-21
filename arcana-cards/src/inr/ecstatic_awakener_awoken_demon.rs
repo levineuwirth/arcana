@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ecstatic Awakener // Awoken Demon — `{B}` Human Wizard creature 1/1 (front) /
 //! Demon creature (back). Transform TDFC.
 //!

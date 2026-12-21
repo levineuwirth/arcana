@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctum Prelate — `{1}{W}{W}` 2/2 Human Cleric.
 //!
 //! Oracle:

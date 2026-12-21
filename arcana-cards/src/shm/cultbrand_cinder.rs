@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cultbrand Cinder — `{4}{B/R}` 3/3 black-red Elemental Shaman. "When this
 //! creature enters, put a -1/-1 counter on target creature." ETB trigger;
 //! add -1/-1 counter to a target creature.

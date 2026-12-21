@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Megatog — `{4}{R}{R}` 3/4 Creature — Atog.
 //! Sacrifice an artifact: This creature gets +3/+3 and gains trample until end of turn.
 //! "Sacrifice an artifact" cost modeled via `sacrifice_other` (artifact filter).

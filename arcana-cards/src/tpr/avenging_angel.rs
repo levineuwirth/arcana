@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avenging Angel — `{3}{W}{W}` 3/3 Angel.
 //! - Flying.
 //! - When this creature dies, you may put it on top of its owner's

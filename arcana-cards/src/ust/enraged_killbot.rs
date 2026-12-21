@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enraged Killbot — vanilla 2/1 colorless artifact creature for `{2}`.
 //! Killbot with no abilities; pure stats.
 

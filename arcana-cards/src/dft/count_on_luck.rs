@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Count on Luck — `{R}{R}{R}` enchantment. "At the beginning of your
 //! upkeep, exile the top card of your library. You may play that card
 //! this turn."

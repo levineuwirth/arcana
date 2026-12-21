@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """a2_h2h_summary.py — A2.1's head-to-head readout, fixed before the run.
 
     python3 -I arcana-ai/scripts/a2_h2h_summary.py --first 1000 --games-per-deck 216 \\

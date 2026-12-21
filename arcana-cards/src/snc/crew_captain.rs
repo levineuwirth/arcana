@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crew Captain — `{B}{R}{G}` 4/2 Human Warrior with Haste.
 //! This creature has indestructible as long as it entered this turn.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Intimidation Bolt — `{1}{R}{W}` instant. "Intimidation Bolt deals
 //! 3 damage to target creature. Other creatures can't attack this
 //! turn." The attack restriction is a filtered can't-attack static

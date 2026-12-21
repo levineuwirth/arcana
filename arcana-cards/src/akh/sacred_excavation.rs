@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sacred Excavation — `{3}{U}` sorcery. "Return up to two target cards
 //! with cycling from your graveyard to your hand." The cycling qualifier
 //! cannot be filtered; targets are graveyard cards returned to hand.

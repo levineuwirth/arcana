@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Recumbent Bliss — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack or block. At the
 //!  beginning of your upkeep, you may gain 1 life."

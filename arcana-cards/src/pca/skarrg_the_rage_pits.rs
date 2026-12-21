@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skarrg, the Rage Pits — Land.
 //! "{T}: Add {C}." and "{R}{G}, {T}: Target creature gets +1/+1 and
 //! gains trample until end of turn."

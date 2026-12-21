@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disciple of the Old Ways — `{1}{G}` 2/2 green Human Warrior. "{R}: This
 //! creature gains first strike until end of turn."
 

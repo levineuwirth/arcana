@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Piggy Bank — `{1}{R}` 3/2 red Artifact Creature — Boar Toy.
 //! "When this creature dies, create a Treasure token."
 

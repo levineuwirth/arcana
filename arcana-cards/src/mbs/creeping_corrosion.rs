@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Creeping Corrosion — `{2}{G}{G}` sorcery. "Destroy all artifacts."
 
 use arcana_core::effects::Effect;

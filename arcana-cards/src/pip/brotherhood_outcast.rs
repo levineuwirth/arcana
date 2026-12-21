@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brotherhood Outcast — `{2}{W}` 3/2 white Human Soldier.
 //! "When this creature enters, choose one —
 //!   • Return target Aura or Equipment card with mana value 3 or less

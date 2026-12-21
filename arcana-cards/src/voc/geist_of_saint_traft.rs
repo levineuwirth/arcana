@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geist of Saint Traft — `{1}{W}{U}` 2/2 Legendary Spirit Cleric with Hexproof.
 //! "Whenever Geist of Saint Traft attacks, create a 4/4 white Angel creature
 //! token with flying that's tapped and attacking. Exile that token at end of

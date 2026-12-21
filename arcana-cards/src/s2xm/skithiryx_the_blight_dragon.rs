@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skithiryx, the Blight Dragon — `{3}{B}{B}` 4/4 Legendary Phyrexian
 //! Dragon Skeleton with Flying and Infect.
 //! "{B}: Skithiryx gains haste until end of turn.

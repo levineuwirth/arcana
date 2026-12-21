@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smelt-Ward Ignus — `{1}{R}` 2/1 red Elemental.
 //! "{2}{R}, Sacrifice this creature: Gain control of target creature with power 3 or less
 //! until end of turn. Untap that creature. It gains haste until end of turn. Activate only as a sorcery."

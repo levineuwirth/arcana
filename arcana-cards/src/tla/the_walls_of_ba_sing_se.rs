@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Walls of Ba Sing Se — `{8}` 0/30 Legendary Artifact Creature — Wall.
 //!
 //! Defender

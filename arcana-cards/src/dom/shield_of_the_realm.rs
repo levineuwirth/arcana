@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shield of the Realm — {2} artifact — Equipment. "If a source would
 //! deal damage to equipped creature, prevent 2 of that damage.
 //! Equip {1}"

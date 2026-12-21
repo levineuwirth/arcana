@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oriq Loremage — `{2}{B}{B}` 3/3 black Human Warlock.
 //! "{T}: Search your library for a card, put it into your graveyard, then shuffle.
 //! If it's an instant or sorcery card, put a +1/+1 counter on this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golgari Longlegs — vanilla 5/4 black-green creature for `{3}{B/G}{B/G}`.
 //! Insect with no abilities; pure stats.
 

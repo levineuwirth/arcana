@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soratami Mindsweeper — `{3}{U}` 1/4 Moonfolk Wizard with Flying.
 //! "{2}, Return a land you control to its owner's hand: Target player
 //! mills two cards."

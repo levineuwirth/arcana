@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Warriors — `{2}{R}` 1/1 Creature — Dwarf Warrior.
 //! `{T}: Target creature with power 2 or less can't be blocked this turn.`
 //! GAP: no Effect variant for "can't be blocked this turn". Emitting Vec::new().

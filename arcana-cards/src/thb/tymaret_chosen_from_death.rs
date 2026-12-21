@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tymaret, Chosen from Death — `{B}{B}` Legendary Enchantment Creature — Demigod, 2/*.
 //!
 //! Oracle:

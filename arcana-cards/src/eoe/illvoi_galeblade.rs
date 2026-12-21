@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illvoi Galeblade — `{U}` 1/1 Jellyfish Warrior with Flash and Flying.
 //!
 //! * Flash, Flying (keywords).

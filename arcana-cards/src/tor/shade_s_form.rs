@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shade's Form — `{1}{B}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has \"{B}: This creature gets
 //! +1/+1 until end of turn.\" When enchanted creature dies, return that

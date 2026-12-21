@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gloomdrifter — `{3}{B}` 2/2 Zombie Minion.
 //! Flying.
 //! Threshold — As long as there are seven or more cards in your graveyard,

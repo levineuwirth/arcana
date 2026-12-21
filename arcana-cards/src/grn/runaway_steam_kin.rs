@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Runaway Steam-Kin — `{1}{R}` 1/1 Elemental (R).
 //! Whenever you cast a red spell, if this creature has fewer than three
 //! +1/+1 counters on it, put a +1/+1 counter on this creature.

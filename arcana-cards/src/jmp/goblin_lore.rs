@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Lore — `{1}{R}` sorcery. Draw four cards, then discard three cards
 //! at random.
 

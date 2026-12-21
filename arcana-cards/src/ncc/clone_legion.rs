@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clone Legion — `{7}{U}{U}` sorcery. "For each creature target
 //! player controls, create a token that's a copy of that creature."
 //!

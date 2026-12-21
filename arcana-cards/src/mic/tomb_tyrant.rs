@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tomb Tyrant — `{3}{B}` 3/3 Zombie Noble.
 //! "Other Zombies you control get +1/+1." (static, see GAP) and
 //! "{2}{B}, {T}, Sacrifice a creature: Return a Zombie creature card

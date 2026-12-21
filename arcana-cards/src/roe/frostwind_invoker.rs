@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frostwind Invoker — `{4}{U}` 3/3 Merfolk Wizard with Flying.
 //! "{8}: Creatures you control gain flying until end of turn."
 

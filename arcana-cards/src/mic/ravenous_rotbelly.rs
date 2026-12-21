@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Rotbelly — `{4}{B}` 4/5 black Zombie Horror. "When this
 //! creature enters, you may sacrifice up to three Zombies. When you
 //! sacrifice one or more Zombies this way, each opponent sacrifices

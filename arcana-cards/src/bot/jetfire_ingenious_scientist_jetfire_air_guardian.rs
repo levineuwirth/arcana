@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jetfire, Ingenious Scientist // Jetfire, Air Guardian
 //!
 //! Front: {4}{U} Legendary Artifact Creature — Robot 3/4.

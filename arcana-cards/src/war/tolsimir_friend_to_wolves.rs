@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tolsimir, Friend to Wolves — `{2}{G}{G}{W}` 3/3 Legendary Elf Scout.
 //!
 //! * When Tolsimir enters, create Voja, Friend to Elves, a legendary 3/3

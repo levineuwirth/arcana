@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haunt of the Dead Marshes — `{B}` 1/1 black Nightmare Elf.
 //!
 //! Oracle:

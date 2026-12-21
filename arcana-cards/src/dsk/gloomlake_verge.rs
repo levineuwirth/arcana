@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gloomlake Verge — nonbasic land (Duskmourn verge).
 //! "{T}: Add {U}." and "{T}: Add {B}. Activate only if you control an
 //! Island or a Swamp."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Mercadia // Kyren Flamewright (Battle — Siege, MOM transform).
 //! Front (Invasion of Mercadia — {1}{R} Battle — Siege, 5 defense):
 //!   When this Siege enters, you may discard a card. If you do, draw two cards.

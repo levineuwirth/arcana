@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blade Splicer — `{2}{W}` 1/1 Creature — Phyrexian Human Artificer.
 //!
 //! Oracle:

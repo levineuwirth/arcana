@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Westfold Rider — `{1}{W}` 3/1 white Human Knight.
 //! "Sacrifice this creature: Destroy target artifact or enchantment. Activate only as a sorcery."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nessian Wilds Ravager — `{4}{G}{G}` 6/6 Creature — Hydra (green).
 //!
 //! * Tribute 6 — Tribute is not a usable KeywordAbility variant and its

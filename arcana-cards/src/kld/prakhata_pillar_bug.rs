@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prakhata Pillar-Bug — `{3}` 2/3 colorless Artifact Creature — Insect.
 //! `{B}: This creature gains lifelink until end of turn.`
 

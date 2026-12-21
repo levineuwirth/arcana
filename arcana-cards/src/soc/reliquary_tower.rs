@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reliquary Tower — nonbasic land (Conflux, 2009).
 //! "You have no maximum hand size." and "{T}: Add {C}."
 //!

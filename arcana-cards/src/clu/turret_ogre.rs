@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Turret Ogre — `{3}{R}` 4/3 Ogre Warrior with Reach.
 //! "When this creature enters, if you control another creature with power
 //! 4 or greater, this creature deals 2 damage to each opponent."

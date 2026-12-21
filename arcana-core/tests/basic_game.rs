@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Integration test: the Lightning Bolt milestone game.
 //!
 //! Addendum Section 14 / Listing 20 — the "Phase 1 complete" gate.

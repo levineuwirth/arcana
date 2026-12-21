@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unexpected Fangs — `{1}{B}` instant. "Put a +1/+1 counter and a
 //! lifelink counter on target creature." Only PlusOnePlusOne is in the
 //! catalog's CounterKind — the lifelink counter is a GAP.

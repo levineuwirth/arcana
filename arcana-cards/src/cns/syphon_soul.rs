@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syphon Soul — `{2}{B}` sorcery. "Syphon Soul deals 2 damage to each
 //! other player. You gain life equal to the damage dealt this way."
 

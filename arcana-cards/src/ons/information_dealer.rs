@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Information Dealer — `{1}{U}` 1/1 Human Wizard.
 //! `{T}: Look at the top X cards of your library, where X is the number of Wizards on the
 //! battlefield, then put them back in any order.`

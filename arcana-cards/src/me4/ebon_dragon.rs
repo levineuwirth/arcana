@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ebon Dragon — `{5}{B}{B}` 5/4 Dragon.
 //! Flying.
 //! When this creature enters, you may have target opponent discard a card.

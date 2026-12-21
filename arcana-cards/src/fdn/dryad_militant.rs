@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dryad Militant — `{G/W}` 2/1 Dryad Soldier.
 //!
 //! Oracle:

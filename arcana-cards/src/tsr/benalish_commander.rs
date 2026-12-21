@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benalish Commander — `{3}{W}` */* Human Soldier.
 //!
 //! Oracle:

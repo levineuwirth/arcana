@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primal Rage — `{1}{G}` enchantment. "Creatures you control have
 //! trample."
 //!

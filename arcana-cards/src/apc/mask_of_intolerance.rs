@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mask of Intolerance — `{2}` artifact.
 //! "At the beginning of each player's upkeep, if there are four or more
 //! basic land types among lands that player controls, this artifact deals

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noose Constrictor — `{1}{G}` 2/2 Snake with Reach.
 //! "Discard a card: This creature gets +1/+1 until end of turn."
 

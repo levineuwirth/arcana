@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thriving Ibex — `{3}{W}` 2/4 Creature — Goat.
 //!
 //! * When this creature enters, you get {E}{E} (two energy counters).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wanderer's Twig — `{1}` artifact (Lorwyn).
 //! "{1}, Sacrifice this artifact: Search your library for a basic
 //! land card, reveal it, put it into your hand, then shuffle." A

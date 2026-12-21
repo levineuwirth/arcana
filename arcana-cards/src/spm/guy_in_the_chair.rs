@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guy in the Chair — `{2}{G}` 2/3 Human Advisor.
 //! * "{T}: Add one mana of any color." — modeled as five mana abilities, one
 //!   per WUBRG color (the player picks the color by choosing which ability to

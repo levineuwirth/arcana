@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra's Emberling — `{2}{R}` 2/2 Creature — Gremlin Elemental.
 //! "Haste
 //! Whenever you cast a noncreature spell, put a +1/+1 counter on this

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chromium, the Mutable — `{4}{W}{U}{B}` 7/7 Legendary Elder Dragon.
 //! Flash; "This spell can't be countered."; Flying; `Discard a card: until end of
 //! turn, Chromium becomes a Human with base P/T 1/1, loses all abilities, and gains

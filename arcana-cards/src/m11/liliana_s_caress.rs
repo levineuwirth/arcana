@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana's Caress — `{1}{B}` enchantment.
 //! "Whenever an opponent discards a card, that player loses 2 life."
 //!

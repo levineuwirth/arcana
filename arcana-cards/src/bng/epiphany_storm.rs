@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Epiphany Storm — `{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has \"{R}, {T}, Discard a card: Draw a card.\""
 //!

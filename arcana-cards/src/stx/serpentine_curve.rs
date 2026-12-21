@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serpentine Curve — `{3}{U}` sorcery. "Create a 0/0 green and blue Fractal
 //! creature token. Put X +1/+1 counters on it, where X is one plus the total
 //! number of instant and sorcery cards you own in exile and in your graveyard."

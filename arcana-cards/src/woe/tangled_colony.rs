@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tangled Colony — `{1}{B}` 3/2 black Rat.
 //!
 //! Rules text:

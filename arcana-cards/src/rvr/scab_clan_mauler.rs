@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scab-Clan Mauler — `{R}{G}` 1/1 Human Berserker with Bloodthirst 2
 //! and Trample.
 

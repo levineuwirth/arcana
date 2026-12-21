@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savai Crystal — `{3}` artifact.
 //! "{T}: Add {R}, {W}, or {B}." and "Cycling {2}". The three-color choice
 //! is modeled as THREE separately activatable mana abilities (CR 605.1a /

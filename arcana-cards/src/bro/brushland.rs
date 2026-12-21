@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brushland — nonbasic land (Ice Age painland).
 //! "{T}: Add {C}." and "{T}: Add {G} or {W}. This land deals 1 damage
 //! to you." The colored half is two mana abilities (one per color),

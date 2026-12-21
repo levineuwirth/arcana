@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashaya, Soul of the Wild — `{3}{G}{G}` Legendary Elemental, */*.
 //! "Ashaya's power and toughness are each equal to the number of lands
 //! you control." (a characteristic-defining ability — not expressible.)

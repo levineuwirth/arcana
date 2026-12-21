@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beorn's Hospitality — `{1}{G}` enchantment.
 //! "Landfall — Whenever a land you control enters, put a +1/+1 counter on
 //! target creature you control.

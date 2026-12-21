@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sinuous Striker — `{2}{U}` 2/2 Snake Warrior.
 //!
 //! `{U}: This creature gets +1/-1 until end of turn.`

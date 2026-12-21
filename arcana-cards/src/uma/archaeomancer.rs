@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archaeomancer — `{2}{U}{U}` 1/2 blue Human Wizard.
 //! "When this creature enters, return target instant or sorcery card
 //! from your graveyard to your hand."

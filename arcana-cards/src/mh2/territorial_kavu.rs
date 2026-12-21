@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Territorial Kavu — `{R}{G}` */* Kavu.
 //! "Domain — Territorial Kavu's power and toughness are each equal to
 //! the number of basic land types among lands you control." — GAP. `*` is the

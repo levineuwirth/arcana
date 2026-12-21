@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Owen Grady, Raptor Trainer — `{1}{R}{G}` 3/2 Legendary Human Soldier
 //! Scientist.
 //! "Partner with Blue, Loyal Raptor. {T}: Put your choice of a menace,

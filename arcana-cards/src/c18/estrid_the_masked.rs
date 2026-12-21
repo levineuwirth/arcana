@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Estrid, the Masked — `{1}{G}{W}{U}` Legendary Planeswalker — Estrid,
 //! starting loyalty 5. Colors G/U/W.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guard Dogs — `{3}{W}` 2/2 white Dog. "{2}{W}, {T}: Choose a permanent you
 //! control. Prevent all combat damage target creature would deal this turn if
 //! it shares a color with that permanent."

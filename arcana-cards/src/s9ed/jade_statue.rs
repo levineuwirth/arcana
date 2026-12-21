@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jade Statue — `{4}` artifact (Limited Edition Alpha, 1993).
 //! "{2}: This artifact becomes a 3/6 Golem artifact creature until
 //! end of combat. Activate only during combat."

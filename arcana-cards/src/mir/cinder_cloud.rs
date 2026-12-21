@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cinder Cloud — `{3}{R}{R}` instant. "Destroy target creature. If a
 //! white creature dies this way, Cinder Cloud deals damage to that
 //! creature's controller equal to the creature's power." Dies-rider

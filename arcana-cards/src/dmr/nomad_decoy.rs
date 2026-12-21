@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nomad Decoy — `{2}{W}` 1/2 Human Nomad.
 //! "{W}, {T}: Tap target creature."
 //! "Threshold — {W}{W}, {T}: Tap two target creatures. Activate only if

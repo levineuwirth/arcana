@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Winged Coatl — `{1}{G}{U}` 1/1 green/blue Snake with Flash, Flying,
 //! and Deathtouch. All three are evergreen keyword abilities recorded
 //! as base characteristics; the runtime pipelines do the rest.

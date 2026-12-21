@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarinth Greatwurm — `{4}{R}{G}` 7/6 Creature — Wurm.
 //! Trample.
 //! Whenever a land enters, create a tapped Powerstone token.

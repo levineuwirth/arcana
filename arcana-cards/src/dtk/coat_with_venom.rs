@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coat with Venom — `{B}` instant. "Target creature gets +1/+2 and
 //! gains deathtouch until end of turn."
 

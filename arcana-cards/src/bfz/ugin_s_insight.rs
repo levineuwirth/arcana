@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ugin's Insight — `{3}{U}{U}` sorcery. "Scry X, where X is the
 //! greatest mana value among permanents you control, then draw three
 //! cards."

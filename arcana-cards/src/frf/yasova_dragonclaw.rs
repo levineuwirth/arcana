@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yasova Dragonclaw — `{2}{G}` 4/2 legendary green Human Warrior with Trample.
 //!
 //! Oracle:

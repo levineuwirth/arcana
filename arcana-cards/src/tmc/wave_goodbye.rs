@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wave Goodbye — `{2}{U}{U}` sorcery.
 //! "Return each creature without a +1/+1 counter on it to its owner's hand."
 //!

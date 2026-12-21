@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunspire Gatekeepers — `{3}{W}` 2/4 white Creature — Human Soldier.
 //! "When this creature enters, if you control two or more Gates, create a
 //! 2/2 white Knight creature token with vigilance."

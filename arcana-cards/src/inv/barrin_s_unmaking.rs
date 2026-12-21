@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barrin's Unmaking — `{1}{U}` instant. Return target permanent to
 //! its owner's hand if that permanent shares a color with the most
 //! common color among all permanents or a color tied for most common.

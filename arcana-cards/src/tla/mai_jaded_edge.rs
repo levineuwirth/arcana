@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mai, Jaded Edge — `{1}{R}` 1/3 Legendary Human Noble.
 //! Prowess (modeled as a triggered ability — not a usable KeywordAbility).
 //! Exhaust — {3}: Put a double strike counter on Mai. (Activate each exhaust

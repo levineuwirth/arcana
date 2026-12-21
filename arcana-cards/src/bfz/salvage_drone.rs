@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Salvage Drone — `{U}` 1/1 Eldrazi Drone.
 //!
 //! Oracle text:

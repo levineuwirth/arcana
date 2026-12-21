@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valorous Stance — `{1}{W}` instant.
 //! "Choose one —
 //! • Target creature gains indestructible until end of turn.

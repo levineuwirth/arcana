@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savannah Lions — vanilla 2/1 white creature for `{W}`. No abilities;
 //! pure stats. A classic aggressive one-drop Cat used as an early-game
 //! combat and curve test-case in the seed set.

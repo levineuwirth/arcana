@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mischievous Pup — `{2}{W}` 3/1 Dog with Flash.
 //! "When this creature enters, return up to one other target
 //! permanent you control to its owner's hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burning-Tree Bloodscale — `{2}{R}{G}` 2/2 Lizard Berserker (G/R).
 //! Bloodthirst 1.
 //! `{2}{R}: Target creature can't block this creature this turn.`

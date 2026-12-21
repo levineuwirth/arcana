@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindwarper — `{2}{B}{B}` 0/0 black Spirit.
 //!
 //! Oracle:

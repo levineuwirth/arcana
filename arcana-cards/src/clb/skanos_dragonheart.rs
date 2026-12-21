@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skanos Dragonheart — `{4}{G}` 4/4 Legendary Dragon Ranger.
 //! "Whenever Skanos Dragonheart attacks, it gets +X/+X until end of turn, where
 //!  X is the greatest power among other Dragons you control and Dragon cards in

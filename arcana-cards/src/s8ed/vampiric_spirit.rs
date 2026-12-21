@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampiric Spirit — `{2}{B}{B}` 4/3 Spirit with Flying.
 //! "When this creature enters, you lose 4 life."
 

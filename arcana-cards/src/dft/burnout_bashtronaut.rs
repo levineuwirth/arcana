@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burnout Bashtronaut — `{R}` 1/1 red Goblin Warrior with Menace.
 //! "{2}: This creature gets +1/+0 until end of turn."
 //! "Max speed — This creature has double strike." (static, speed-gated)

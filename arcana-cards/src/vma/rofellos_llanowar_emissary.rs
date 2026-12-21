@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rofellos, Llanowar Emissary — `{G}{G}` 2/1 Legendary Elf Druid.
 //! `{T}:` Add {G} for each Forest you control.
 

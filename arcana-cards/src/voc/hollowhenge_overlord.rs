@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hollowhenge Overlord — `{4}{G}{G}` 4/4 green Wolf.
 //! "Flash. At the beginning of your upkeep, for each creature you control
 //! that's a Wolf or a Werewolf, create a 2/2 green Wolf creature token."

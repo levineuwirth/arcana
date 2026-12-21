@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sacred Boon — `{1}{W}` instant. "Prevent the next 3 damage that
 //! would be dealt to target creature this turn. At the beginning of
 //! the next end step, put a +0/+1 counter on that creature for each 1

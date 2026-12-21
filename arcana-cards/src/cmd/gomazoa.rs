@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gomazoa — `{2}{U}` 0/3 Jellyfish.
 //! Defender, flying; "{T}: Put this creature and each creature it's
 //! blocking on top of their owners' libraries, then those players shuffle."

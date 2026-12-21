@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chainflinger — `{3}{R}` 2/2 Beast.
 //! `{1}{R}, {T}: This creature deals 1 damage to any target.`
 //! `Threshold — {2}{R}, {T}: This creature deals 2 damage to any target.

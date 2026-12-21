@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sentinel of the Nameless City — `{2}{G}` 3/4 Merfolk Warrior Scout.
 //! "Vigilance"
 //! "Whenever this creature enters or attacks, create a Map token."

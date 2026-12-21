@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Renewal — {5}{W} 4/4 Creature — Angel Ally.
 //! Flying.
 //! When this creature enters, you gain 1 life for each creature you control.

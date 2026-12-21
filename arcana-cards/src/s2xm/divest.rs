@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Divest — `{B}` sorcery. "Target player reveals their hand. You choose an
 //! artifact or creature card from it. That player discards that card."
 //!

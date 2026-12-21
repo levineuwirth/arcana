@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flaring Flame-Kin — `{2}{R}` 2/2 Elemental Warrior.
 //! As long as this creature is enchanted, it gets +2/+2, has trample, and has
 //! `{R}: This creature gets +1/+0 until end of turn.`

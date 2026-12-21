@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terra, Magical Adept // Esper Terra
 //!
 //! Front: `{1}{R}{G}` Legendary Creature — Human Wizard Warrior 4/2.

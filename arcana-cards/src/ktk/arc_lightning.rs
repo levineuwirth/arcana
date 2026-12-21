@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arc Lightning — `{2}{R}` sorcery. "Arc Lightning deals 3 damage
 //! divided as you choose among one, two, or three targets."
 //!

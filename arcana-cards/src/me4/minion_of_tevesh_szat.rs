@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minion of Tevesh Szat — `{4}{B}{B}{B}` 4/4 Demon Minion.
 //! At the beginning of your upkeep, this creature deals 2 damage to you
 //! unless you pay {B}{B}.

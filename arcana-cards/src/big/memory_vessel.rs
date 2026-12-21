@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Memory Vessel — `{3}{R}{R}` artifact.
 //! "{T}, Exile this artifact: Each player exiles the top seven cards
 //! of their library. Until your next turn, players may play cards they

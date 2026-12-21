@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blaring Recruiter — `{3}{W}` 2/2 Elf Warrior.
 //! "Partner with Blaring Captain (When this creature enters, target player
 //!  may put Blaring Captain into their hand from their library, then

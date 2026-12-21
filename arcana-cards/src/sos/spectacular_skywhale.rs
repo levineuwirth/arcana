@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectacular Skywhale — `{2}{U}{R}` 1/4 Elemental Whale with Flying.
 //! Opus — Whenever you cast an instant or sorcery spell, it gets +3/+0 EOT
 //! (the "if five or more mana was spent → three +1/+1 counters instead"

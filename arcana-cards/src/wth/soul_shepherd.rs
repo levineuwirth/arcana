@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Shepherd — `{1}{W}` 2/1 white Human Cleric.
 //! "{W}, Exile a creature card from your graveyard: You gain 1 life."
 //! GAP: The activation cost "exile a creature card from your graveyard" is not

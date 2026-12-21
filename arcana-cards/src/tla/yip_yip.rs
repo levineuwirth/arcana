@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yip Yip! — `{W}` instant — Lesson. "Target creature you control
 //! gets +2/+2 until end of turn. If that creature is an Ally, it also
 //! gains flying until end of turn."

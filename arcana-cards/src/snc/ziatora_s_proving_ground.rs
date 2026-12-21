@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ziatora's Proving Ground — nonbasic land — Swamp Mountain Forest
 //! (Streets of New Capenna, 2022). "({T}: Add {B}, {R}, or {G}.) This
 //! land enters tapped. Cycling {3}." Enters-tapped triland with a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anje's Ravager — `{2}{R}` 3/3 Creature — Vampire Berserker (red).
 //!
 //! * "This creature attacks each combat if able." — a SELF must_attack

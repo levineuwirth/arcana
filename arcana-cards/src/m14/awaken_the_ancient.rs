@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Awaken the Ancient — `{1}{R}{R}{R}` enchantment — Aura (Zendikar).
 //! "Enchant Mountain. Enchanted Mountain is a 7/7 red Giant creature
 //!  with haste. It's still a land."

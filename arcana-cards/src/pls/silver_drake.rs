@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silver Drake — `{1}{W}{U}` 3/3 Drake with Flying.
 //!
 //! Oracle:

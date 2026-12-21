@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcades Sabboth — `{2}{G}{G}{W}{W}{U}{U}` 7/7 Legendary Creature — Elder Dragon.
 //! Flying.
 //! At the beginning of your upkeep, sacrifice Arcades Sabboth unless you pay {G}{W}{U}.

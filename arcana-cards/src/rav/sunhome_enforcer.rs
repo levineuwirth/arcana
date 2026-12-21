@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunhome Enforcer — `{2}{R}{W}` 2/4 Creature — Giant Soldier.
 //! "Whenever this creature deals combat damage, you gain that much
 //!  life.

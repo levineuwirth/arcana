@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vikya, Scorching Stalwart — `{2}{W}` 2/4 Legendary Human Warrior.
 //! Training (whenever it attacks with another creature with greater power, put a
 //! +1/+1 counter on it); `{4}{R}, {Q}, Discard a card: deals damage equal to its

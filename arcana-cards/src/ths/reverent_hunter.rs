@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reverent Hunter — `{2}{G}` 1/1 green Human Archer.
 //! "When this creature enters, put a number of +1/+1 counters on it
 //! equal to your devotion to green. (Each {G} in the mana costs of

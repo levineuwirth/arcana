@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stasis Snare — `{1}{W}{W}` enchantment.
 //! "Flash
 //! When this enchantment enters, exile target creature an opponent controls

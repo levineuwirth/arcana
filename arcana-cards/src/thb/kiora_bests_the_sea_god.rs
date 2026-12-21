@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kiora Bests the Sea God — `{5}{U}{U}` blue Enchantment — Saga.
 //! I — Create an 8/8 blue Kraken creature token with hexproof.
 //! II — Tap all nonland permanents target opponent controls. They don't untap during their controller's next untap step.

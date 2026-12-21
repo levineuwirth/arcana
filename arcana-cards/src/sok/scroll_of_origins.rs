@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scroll of Origins — `{2}` artifact (Saviors of Kamigawa, 2005).
 //! "{2}, {T}: Draw a card if you have seven or more cards in hand."
 //! The hand-size condition is checked at resolution via

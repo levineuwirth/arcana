@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crucible of Fire — `{3}{R}` enchantment. "Dragon creatures you
 //! control get +3/+3." Tribal layer-7c lord.
 //!

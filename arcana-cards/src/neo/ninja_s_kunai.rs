@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ninja's Kunai — `{1}` artifact — Equipment (Kamigawa: Neon
 //! Dynasty). "Equipped creature has \"{1}, {T}, Sacrifice Ninja's
 //! Kunai: Ninja's Kunai deals 3 damage to any target.\" Equip {1}."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Replenish — `{3}{W}` sorcery.
 //! "Return all enchantment cards from your graveyard to the battlefield.
 //! (Auras with nothing to enchant remain in your graveyard.)"

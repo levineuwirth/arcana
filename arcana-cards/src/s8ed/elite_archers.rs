@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elite Archers — `{5}{W}` 3/3 white Human Soldier Archer.
 //! `{T}: This creature deals 3 damage to target attacking or blocking
 //! creature.`

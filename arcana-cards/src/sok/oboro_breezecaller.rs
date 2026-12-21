@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oboro Breezecaller — `{1}{U}` 1/1 Moonfolk Wizard with Flying.
 //!
 //! Oracle:

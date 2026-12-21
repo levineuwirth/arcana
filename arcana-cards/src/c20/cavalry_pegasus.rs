@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cavalry Pegasus — `{1}{W}` 1/1 white Pegasus with Flying.
 //!
 //! Oracle text:

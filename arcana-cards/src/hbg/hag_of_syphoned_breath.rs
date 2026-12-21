@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hag of Syphoned Breath — `{2}{B}` 2/2 Hag Warlock.
 //! "At the beginning of your upkeep, each opponent loses 2 life and
 //! you gain 2 life."

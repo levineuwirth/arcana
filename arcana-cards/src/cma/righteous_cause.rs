@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Righteous Cause — `{3}{W}{W}` enchantment.
 //! "Whenever a creature attacks, you gain 1 life."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire-Lit Thicket — nonbasic land (Shadowmoor, 2008).
 //! "{T}: Add {C}." and "{R/G}, {T}: Add {R}{R}, {R}{G}, or {G}{G}."
 //! The three-way filter choice is modeled as three separately

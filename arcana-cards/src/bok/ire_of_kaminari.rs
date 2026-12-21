@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ire of Kaminari — `{3}{R}` instant (Arcane). "Ire of Kaminari
 //! deals damage to any target equal to the number of Arcane cards in
 //! your graveyard." The damage amount is dynamic, counted at

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Sunstriker — `{1}{W}{W}` 1/1 Bird Warrior with Flying, Double strike.
 //!
 //! Oracle:

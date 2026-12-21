@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gretchen Titchwillow — `{G}{U}` 0/4 legendary green/blue Halfling Druid.
 //! "{2}{G}{U}: Draw a card. You may put a land card from your hand onto the battlefield."
 

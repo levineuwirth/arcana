@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mnemonic Wall — `{4}{U}` 0/4 Creature — Wall.
 //! Defender.
 //! When this creature enters, you may return target instant or sorcery

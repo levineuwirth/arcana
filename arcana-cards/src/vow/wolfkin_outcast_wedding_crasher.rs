@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wolfkin Outcast // Wedding Crasher — `{5}{G}` Human Werewolf 5/4 (front).
 //! This spell costs {2} less to cast if you control a Wolf or Werewolf.
 //! Daybound.

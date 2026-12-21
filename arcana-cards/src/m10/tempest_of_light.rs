@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempest of Light — `{2}{W}` instant. "Destroy all enchantments."
 
 use arcana_core::effects::Effect;

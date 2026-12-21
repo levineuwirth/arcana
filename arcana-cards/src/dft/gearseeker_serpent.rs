@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gearseeker Serpent — `{5}{U}{U}` 5/6 Serpent with Affinity for
 //! artifacts.
 //! "{5}{U}: This creature can't be blocked this turn."

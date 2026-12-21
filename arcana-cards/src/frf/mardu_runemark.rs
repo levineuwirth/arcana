@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mardu Runemark — `{2}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2. Enchanted creature has
 //!  first strike as long as you control a white or black permanent."

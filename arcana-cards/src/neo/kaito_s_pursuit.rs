@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaito's Pursuit — `{2}{B}` sorcery. "Target player discards two
 //! cards. Ninjas and Rogues you control gain menace until end of
 //! turn."

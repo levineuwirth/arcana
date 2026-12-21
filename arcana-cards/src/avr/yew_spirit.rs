@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yew Spirit — `{4}{G}` 3/3 green Spirit Treefolk. "{2}{G}{G}: This creature
 //! gets +X/+X until end of turn, where X is its power."
 

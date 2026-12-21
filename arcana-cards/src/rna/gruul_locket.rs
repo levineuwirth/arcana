@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gruul Locket — `{3}` artifact (Ravnica Allegiance, 2019).
 //! "{T}: Add {R} or {G}." and "{R/G}{R/G}{R/G}{R/G}, {T}, Sacrifice
 //! this artifact: Draw two cards." The two-color mana choice is modeled

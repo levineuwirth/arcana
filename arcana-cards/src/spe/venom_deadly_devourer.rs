@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venom, Deadly Devourer — `{2}{B}{G}` 4/4 Legendary Creature — Symbiote
 //! Villain with Vigilance and Menace.
 //! "{3}: Exile target creature card from a graveyard. When you do, put X

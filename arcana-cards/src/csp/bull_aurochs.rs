@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bull Aurochs — `{1}{G}` 2/1 Aurochs.
 //!
 //! Oracle:

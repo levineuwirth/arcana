@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oakhame Ranger // Bring Back — `{G/W}{G/W}{G/W}{G/W}` // `{G/W}{G/W}{G/W}{G/W}` green/white Adventure creature.
 //! Creature: 2/2 Elf Knight Ranger. "{T}: Creatures you control get +1/+1 until end of turn."
 //! Adventure (Bring Back — Sorcery): Create two 1/1 white Human creature tokens.

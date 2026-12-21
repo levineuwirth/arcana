@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Improvised Weaponry — `{2}{R}` sorcery. "Improvised Weaponry deals
 //! 2 damage to any target. Create a Treasure token." Treasure's
 //! activated ability ({T},sac→any color) is not modeled on the token.

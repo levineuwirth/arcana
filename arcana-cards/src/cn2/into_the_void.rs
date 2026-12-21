@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Into the Void — `{3}{U}` sorcery. "Return up to two target
 //! creatures to their owners' hands."
 

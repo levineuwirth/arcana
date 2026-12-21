@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Most Valuable Slayer — `{3}{R}` 2/4 red Human Warrior creature. "Whenever
 //! you attack, target attacking creature gets +1/+0 and gains first strike
 //! until end of turn."

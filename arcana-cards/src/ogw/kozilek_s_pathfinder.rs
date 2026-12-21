@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kozilek's Pathfinder — `{6}` 5/5 colorless Eldrazi.
 //! "{C}: Target creature can't block this creature this turn."
 //!

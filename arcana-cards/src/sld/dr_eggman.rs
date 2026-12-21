@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dr. Eggman — `{2}{U}{B}{R}` 3/6 Legendary Human Scientist with Flying.
 //! At the beginning of your end step, draw a card. Then each opponent faces a
 //! villainous choice — That player discards a card, or you may put a Construct,

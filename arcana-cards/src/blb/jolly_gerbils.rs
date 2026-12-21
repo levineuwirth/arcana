@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jolly Gerbils — `{1}{W}` 2/3 white Hamster Citizen. "Whenever you
 //! give a gift, draw a card."
 

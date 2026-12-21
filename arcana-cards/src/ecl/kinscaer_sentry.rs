@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kinscaer Sentry — `{1}{W}` 2/2 Kithkin Soldier with First strike and Lifelink.
 //! "Whenever this creature attacks, you may put a creature card with mana value X or
 //!  less from your hand onto the battlefield tapped and attacking, where X is the

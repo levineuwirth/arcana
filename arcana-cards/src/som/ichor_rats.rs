@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ichor Rats — `{1}{B}{B}` 2/1 Phyrexian Rat with Infect.
 //!
 //! Infect

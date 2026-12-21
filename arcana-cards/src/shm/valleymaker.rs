@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valleymaker — `{5}{R/G}` 5/5 Giant Shaman (red/green).
 //!
 //! * `{T}, Sacrifice a Mountain: This creature deals 3 damage to target creature.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reinforced Bulwark — `{3}` 0/4 Artifact Creature — Wall with Defender.
 //! "{T}: Prevent the next 1 damage that would be dealt to you this turn."
 

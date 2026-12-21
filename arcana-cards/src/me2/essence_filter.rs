@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Essence Filter — `{1}{G}{G}` sorcery. "Destroy all enchantments or
 //! all nonwhite enchantments." Modal choice not expressible; the
 //! all-enchantments mode is emitted.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treetop Sentries — `{3}{G}` 2/4 Creature — Squirrel Archer.
 //! Reach.
 //! When this creature enters, you may forage. If you do, draw a card.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Give No Ground — `{3}{W}` instant. "Target creature gets +2/+6
 //! until end of turn and can block any number of creatures this
 //! turn." GAP: 'can block any number' rider not in catalog; emit

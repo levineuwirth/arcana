@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steelbane Hydra — `{X}{G}{G}` 0/0 Turtle Hydra.
 //!
 //! Oracle:

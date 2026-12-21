@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elenda's Hierophant — `{2}{W}` 1/1 Vampire Cleric with Flying.
 //! "Whenever you gain life, put a +1/+1 counter on this creature."
 //! "When this creature dies, create X 1/1 white Vampire creature tokens

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian Gladewalker — `{1}{G}` 1/1 Shapeshifter with Changeling.
 //! "When this creature enters, put a +1/+1 counter on target creature."
 

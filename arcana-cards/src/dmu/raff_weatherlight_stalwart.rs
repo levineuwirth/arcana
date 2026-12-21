@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raff, Weatherlight Stalwart — `{W}{U}` Legendary 1/3 Human Wizard.
 //! "Whenever you cast an instant or sorcery spell, you may tap two untapped
 //! creatures you control. If you do, draw a card.

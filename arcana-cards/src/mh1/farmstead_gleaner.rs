@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Farmstead Gleaner — `{3}` 2/2 Artifact Creature — Scarecrow.
 //! This creature doesn't untap during your untap step. (static — GAP)
 //! {2}, {Q}: Put a +1/+1 counter on this creature. ({Q} is the untap symbol.)

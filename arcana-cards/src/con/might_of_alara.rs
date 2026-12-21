@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Might of Alara — `{G}` instant. "Domain — Target creature gets
 //! +1/+1 until end of turn for each basic land type among lands you
 //! control." The pump amount scales with the number of distinct basic

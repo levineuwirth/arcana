@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orcish Spy — `{R}` 1/1 red Orc Rogue.
 //! "{T}: Look at the top three cards of target player's library."
 //! GAP: "Look at the top three cards of target player's library" — no Effect for

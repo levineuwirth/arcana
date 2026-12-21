@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sickle Dancer — `{2}{B}` 3/2 Human Warrior. "Whenever this
 //! creature attacks, if your team controls another Warrior, this
 //! creature gets +1/+1 until end of turn." Implemented as a

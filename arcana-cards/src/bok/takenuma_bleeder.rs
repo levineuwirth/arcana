@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Takenuma Bleeder — `{2}{B}` 3/3 black Ogre Shaman creature.
 //! "Whenever this creature attacks or blocks, you lose 1 life if you don't control a Demon."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wylie Duke, Atiin Hero — `{1}{G}{W}` 4/2 Legendary Human Ranger.
 //! Vigilance.
 //! Whenever Wylie Duke becomes tapped, you gain 1 life and draw a card.

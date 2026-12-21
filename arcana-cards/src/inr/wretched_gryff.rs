@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wretched Gryff — `{7}` 3/4 colorless Creature — Eldrazi Hippogriff.
 //!
 //! Emerge {5}{U}.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wandering Mind — `{1}{U}{R}` 2/1 Horror with Flying.
 //! "When this creature enters, look at the top six cards of your library.
 //! You may reveal a noncreature, nonland card from among them and put it

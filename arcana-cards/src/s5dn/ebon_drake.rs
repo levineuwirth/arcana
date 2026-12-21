@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ebon Drake — `{2}{B}` 3/3 black Drake.
 //! Flying.
 //! Whenever a player casts a spell, you lose 1 life.

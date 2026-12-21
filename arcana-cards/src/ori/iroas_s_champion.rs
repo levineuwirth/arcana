@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iroas's Champion — `{1}{R}{W}` 2/2 Human Soldier with Double Strike.
 //! Born of the Gods uncommon; a red-white human soldier champion of Iroas,
 //! god of victory, dealing both first-strike and regular combat damage.

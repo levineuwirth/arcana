@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Preston Garvey, Minuteman — `{2}{R}{G}{W}` 4/4 Legendary Human
 //! Soldier.
 //! "At the beginning of combat on your turn, create a green Aura

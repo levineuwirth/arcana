@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rona, Sheoldred's Faithful — `{1}{U}{B}{B}` 3/4 Legendary Creature —
 //! Human Wizard.
 //! "Whenever you cast an instant or sorcery spell, each opponent loses

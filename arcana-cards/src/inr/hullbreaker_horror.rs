@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hullbreaker Horror — `{5}{U}{U}` 7/8 Kraken Horror with Flash.
 //! "This spell can't be countered." (static — GAP)
 //! "Whenever you cast a spell, choose up to one — return target spell you

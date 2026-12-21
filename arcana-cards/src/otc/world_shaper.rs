@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! World Shaper — `{3}{G}` 3/3 Creature — Merfolk Shaman.
 //! Whenever this creature attacks, you may mill three cards.
 //! When this creature dies, return all land cards from your graveyard to the

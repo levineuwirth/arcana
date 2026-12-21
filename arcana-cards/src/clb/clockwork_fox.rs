@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clockwork Fox — `{3}` 3/2 colorless Artifact Creature — Fox.
 //! "When this creature leaves the battlefield, you draw two cards and each opponent
 //! draws a card."

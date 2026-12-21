@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bayek of Siwa — `{3}{R}{W}` 3/4 Legendary Creature — Human Assassin.
 //! Double strike.
 //! During your turn, other historic creatures you control have double strike. (static — GAP)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! O-Kagachi, Vengeful Kami — `{1}{W}{U}{B}{R}{G}` 6/6 Legendary
 //! Dragon Spirit with Flying and Trample.
 //!

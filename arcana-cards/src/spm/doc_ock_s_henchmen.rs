@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doc Ock's Henchmen — `{2}{U}` 2/1 Creature — Human Villain with Flash.
 //!
 //! * "Whenever this creature attacks, it connives." — partially wired: the

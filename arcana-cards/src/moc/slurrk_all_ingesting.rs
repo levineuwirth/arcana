@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slurrk, All-Ingesting — `{5}{G}` 0/0 Legendary Ooze.
 //! "Slurrk enters with five +1/+1 counters on it.
 //!  Whenever Slurrk or another creature you control dies, if it had a

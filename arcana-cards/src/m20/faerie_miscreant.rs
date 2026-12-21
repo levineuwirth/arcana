@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faerie Miscreant — `{U}` 1/1 blue Faerie Rogue with Flying.
 //! "When this creature enters, if you control another creature named Faerie
 //!  Miscreant, draw a card."

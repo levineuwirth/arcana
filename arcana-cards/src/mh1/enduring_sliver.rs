@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enduring Sliver — `{1}{W}` 2/2 Creature — Sliver.
 //!
 //! Outlast {2} ({2}, {T}: Put a +1/+1 counter on this creature. Outlast only

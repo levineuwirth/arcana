@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Free-Range Chicken — `{3}{G}` 3/3 Bird.
 //! `{1}{G}:` Roll two six-sided dice; if both match, +X/+X until EOT where
 //! X is that result; if total matches a prior roll this turn, sacrifice it.

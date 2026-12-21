@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hubris — `{1}{U}` instant. "Return target creature and all Auras
 //! attached to it to their owners' hands." The 'attached Auras'
 //! follow-along isn't modeled; emit the creature bounce, GAP the

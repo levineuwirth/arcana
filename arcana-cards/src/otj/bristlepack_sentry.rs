@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bristlepack Sentry — `{1}{G}` 3/3 Creature — Plant Wolf.
 //! Defender.
 //! As long as you control a creature with power 4 or greater, this creature can

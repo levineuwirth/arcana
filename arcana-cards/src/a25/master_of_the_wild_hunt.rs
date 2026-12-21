@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master of the Wild Hunt — `{2}{G}{G}` 3/3 Human Shaman.
 //! At the beginning of your upkeep, create a 2/2 green Wolf creature
 //! token.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vulture, Scheming Scavenger — `{5}{U/B}` 4/6 Legendary Human Artificer
 //! Villain with Flying. "Whenever Vulture attacks, other Villains you
 //! control gain flying until end of turn."

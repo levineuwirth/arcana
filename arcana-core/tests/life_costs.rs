@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5bd: an activated ability's life cost is paid once. Before, the
 //! engine deducted the cost itself and then paid the action's declared
 //! `PayLife` again, so each Mana Confluence tap cost 2 life.

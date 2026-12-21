@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Genku, Future Shaper — `{2}{W}{U}` 2/5 Legendary Moonfolk Wizard.
 //!
 //! * Whenever another nontoken permanent you control leaves the battlefield,

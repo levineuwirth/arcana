@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thousand Moons Crackshot — `{1}{W}` 2/2 Human Soldier.
 //! "Whenever this creature attacks, you may pay {2}{W}. When you do,
 //! tap target creature."

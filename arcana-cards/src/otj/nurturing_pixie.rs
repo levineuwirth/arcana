@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nurturing Pixie — `{W}` 1/1 Faerie Rogue.
 //! Flying.
 //! When this enters, return up to one target non-Faerie, nonland permanent you

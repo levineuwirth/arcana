@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Planar Bridge — `{6}` legendary artifact.
 //! "{8}, {T}: Search your library for a permanent card, put it onto the
 //! battlefield, then shuffle."

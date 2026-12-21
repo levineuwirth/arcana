@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tournament Grounds — nonbasic land.
 //! "{T}: Add {C}." and "{T}: Add {R}, {W}, or {B}. Spend this mana
 //! only to cast a Knight or Equipment spell." Four mana abilities

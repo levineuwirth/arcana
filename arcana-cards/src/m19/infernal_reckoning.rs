@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infernal Reckoning — `{B}` instant. "Exile target colorless
 //! creature. You gain life equal to its power."
 

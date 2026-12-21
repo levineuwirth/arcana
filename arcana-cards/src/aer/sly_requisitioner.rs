@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sly Requisitioner — `{4}{B}` 2/2 Human Artificer.
 //! (Improvise is a cost-reduction static — not in the usable keyword surface — GAP.)
 //! "Whenever a nontoken artifact you control is put into a graveyard from the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tegan Jovanka — `{2}{W}` 2/2 Legendary Human.
 //!
 //! * "Brave Heart — Whenever you attack, target attacking historic creature

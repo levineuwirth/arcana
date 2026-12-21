@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Souls of the Faultless — `{W}{B}{B}` 0/4 Spirit.
 //! Defender. Whenever this creature is dealt combat damage, you gain that much
 //! life and the attacking player loses that much life. (The gain-life is wired

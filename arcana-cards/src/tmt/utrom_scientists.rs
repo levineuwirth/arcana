@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Utrom Scientists — `{2}{U}` 2/2 blue Artifact Creature — Utrom Robot Scientist.
 //! "When this creature enters, tap up to one target creature and put a stun counter on it."
 //!

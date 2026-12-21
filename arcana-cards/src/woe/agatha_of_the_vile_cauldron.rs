@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agatha of the Vile Cauldron — `{R}{G}` 1/1 Legendary Human Warlock.
 //! "{4}{R}{G}: Other creatures you control get +1/+1 and gain trample and
 //! haste until end of turn." The activated-ability cost-reduction static

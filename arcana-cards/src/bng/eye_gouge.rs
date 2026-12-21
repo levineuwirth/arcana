@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eye Gouge — `{B}` instant. "Target creature gets -1/-1 until end
 //! of turn. If it's a Cyclops, destroy it." The 'if it's a Cyclops'
 //! subtype check on the chosen target isn't expressible from the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! End-of-combat token exile: Kari Zev, Skyship Raider. "Whenever Kari
 //! Zev attacks, create Ragavan, a legendary 2/1 red Monkey creature token.
 //! Ragavan enters tapped and attacking. Exile that token at end of

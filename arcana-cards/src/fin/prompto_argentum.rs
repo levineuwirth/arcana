@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prompto Argentum — `{1}{R}` 2/2 Legendary Creature — Human Scout.
 //!
 //! * Haste.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bayou Dragonfly — `{1}{G}` 1/1 Insect with Flying and Swampwalk.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Essence Feed — `{5}{B}` sorcery. "Target player loses 3 life. You
 //! gain 3 life and create three 0/1 colorless Eldrazi Spawn creature
 //! tokens. They have 'Sacrifice this token: Add {C}.'"

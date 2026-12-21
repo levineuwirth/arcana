@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terraformer — `{2}{U}` 2/2 blue Human Wizard.
 //! `{1}: Choose a basic land type. Each land you control becomes that type until end of turn.`
 //! GAP: "change all controlled lands to a chosen type until end of turn" not modeled in engine effect catalog.

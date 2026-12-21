@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skywinder Drake — `{2}{U}` 3/1 Drake.
 //! Flying.
 //! This creature can block only creatures with flying. (static blocking

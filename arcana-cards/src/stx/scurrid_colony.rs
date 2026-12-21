@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scurrid Colony — `{1}{G}` 2/2 Squirrel with Reach.
 //! "This creature gets +2/+2 as long as you control eight or more lands."
 //!

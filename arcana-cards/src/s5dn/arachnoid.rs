@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arachnoid — `{6}` 2/6 Artifact Creature — Spider with Reach.
 //! A colorless artifact Spider that can block creatures with flying.
 //!

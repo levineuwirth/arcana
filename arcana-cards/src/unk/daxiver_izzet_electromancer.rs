@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daxiver, Izzet Electromancer — `{1}{U}{R}` 2/4 Legendary Goblin Wizard.
 //! "{T}: Add one mana of any color. Spend this mana only to cast instant and
 //!  sorcery spells."

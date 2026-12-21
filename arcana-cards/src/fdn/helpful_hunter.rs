@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Helpful Hunter — `{1}{W}` 1/1 white Creature — Cat.
 //! "When this creature enters, draw a card."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rock Badger — `{4}{R}` 3/3 Badger Beast with Mountainwalk.
 //!
 //! # Rules references

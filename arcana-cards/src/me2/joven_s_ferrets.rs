@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Joven's Ferrets — `{G}` 1/1 Ferret.
 //! "Whenever this creature attacks, it gets +0/+2 until end of turn."
 //! "At end of combat, tap all creatures that blocked this creature this

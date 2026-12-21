@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spitfire Handler — `{1}{R}` 1/1 Creature — Goblin.
 //!
 //! * This creature can't block creatures with power greater than this

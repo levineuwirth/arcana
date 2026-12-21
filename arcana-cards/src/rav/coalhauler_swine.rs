@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coalhauler Swine — `{4}{R}{R}` 4/4 red Boar Beast. "Whenever Coalhauler
 //! Swine is dealt damage, it deals that much damage to each player."
 

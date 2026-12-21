@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ballyrush Banneret — `{1}{W}` 2/1 Creature — Kithkin Soldier.
 //! Kithkin spells and Soldier spells you cast cost {1} less to cast.
 

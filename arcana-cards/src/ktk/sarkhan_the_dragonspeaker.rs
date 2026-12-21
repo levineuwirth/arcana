@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarkhan, the Dragonspeaker — `{3}{R}{R}` Legendary Planeswalker — Sarkhan, starting loyalty 4.
 //!
 //! +1: Until end of turn, Sarkhan becomes a legendary 4/4 red Dragon

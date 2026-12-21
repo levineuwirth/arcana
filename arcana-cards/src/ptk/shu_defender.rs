@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shu Defender — `{2}{W}` 2/2 white Human Soldier. "Whenever this creature
 //! blocks, it gets +0/+2 until end of turn." Blocks trigger; pump self +0/+2.
 

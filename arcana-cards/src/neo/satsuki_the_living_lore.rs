@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Satsuki, the Living Lore — `{G}{W}` 1/3 Legendary Human Druid.
 //!
 //! * `{T}: Put a lore counter on each Saga you control. Activate only as

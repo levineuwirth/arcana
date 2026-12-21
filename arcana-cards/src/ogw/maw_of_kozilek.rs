@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maw of Kozilek — `{3}{R}` 2/5 Eldrazi Drone.
 //! Devoid (colorless). "{C}: This creature gets +2/-2 until end of turn."
 //!

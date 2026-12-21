@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kitsune, Dragon's Daughter — `{4}{U}{U}` 6/6 Legendary Fox Warlock Avatar
 //! with Vigilance.
 //!

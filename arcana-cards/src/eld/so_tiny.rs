@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! So Tiny — `{U}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets -2/-0. It gets -6/-0
 //! instead as long as its controller has seven or more cards in their

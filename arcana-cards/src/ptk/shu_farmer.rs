@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shu Farmer — `{1}{W}` 1/1 Human.
 //! `{T}: You gain 1 life. Activate only during your turn, before attackers are declared.`
 //! The "during your turn, before attackers are declared" window is

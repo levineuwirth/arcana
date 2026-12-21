@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Magus Sisters — `{4}{G}` 5/5 green Enchantment Creature — Saga Faerie.
 //! Haste. Chapter abilities I/II/III each choose at random:
 //! "Combine Powers!" — put three +1/+1 counters on target creature;

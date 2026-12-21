@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seam Rip — `{W}` enchantment.
 //! "When this enchantment enters, exile target nonland permanent an
 //! opponent controls with mana value 2 or less until this enchantment

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iroas's Blessing — `{3}{R}` enchantment — Aura.
 //! "Enchant creature you control. When this Aura enters, it deals 4 damage
 //!  to target creature or planeswalker an opponent controls. Enchanted

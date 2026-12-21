@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Snap — `{3}{B}{B}` sorcery. "Remove all counters from all
 //! permanents and exile all tokens." Bulk counter removal (only the
 //! single-permanent RemoveCounters is in catalog) — we emit the

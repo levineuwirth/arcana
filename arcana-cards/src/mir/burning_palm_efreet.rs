@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burning Palm Efreet — `{2}{R}{R}` 2/2 red Creature — Efreet.
 //! {1}{R}{R}: This creature deals 2 damage to target creature with flying and that creature loses flying until end of turn.
 //! "Loses flying until end of turn" installs a targeted

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cosmium Blast — `{1}{W}` instant. "Cosmium Blast deals 4 damage to
 //! target attacking or blocking creature." The combat-state
 //! restriction is enforced via

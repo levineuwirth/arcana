@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pathbreaker Ibex — `{4}{G}{G}` 3/3 green Goat. "Whenever this
 //! creature attacks, creatures you control gain trample and get +X/+X
 //! until end of turn, where X is the greatest power among creatures

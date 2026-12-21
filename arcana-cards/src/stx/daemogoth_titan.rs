@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daemogoth Titan — `{B/G}{B/G}{B/G}{B/G}` 11/10 black/green Demon. "Whenever this
 //! creature attacks or blocks, sacrifice a creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cindering Cutthroat — `{2}{B/R}` 3/2 Lizard Assassin (B/R).
 //! Enters with a +1/+1 counter if an opponent lost life this turn (modeled as an
 //! ETB trigger gated by an intervening-if). `{1}{B/R}: gains menace until end of turn`.

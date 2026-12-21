@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Macabre Waltz — `{1}{B}` sorcery. "Return up to two target creature
 //! cards from your graveyard to your hand, then discard a card."
 

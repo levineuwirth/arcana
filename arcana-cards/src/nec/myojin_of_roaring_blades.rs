@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myojin of Roaring Blades — `{5}{R}{R}{R}` 7/4 Legendary Creature — Spirit.
 //!
 //! * "Enters with an indestructible counter on it if you cast it from your

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lash Out — `{1}{R}` instant. "Lash Out deals 3 damage to target
 //! creature. Clash with an opponent. If you win, Lash Out deals 3
 //! damage to that creature's controller." Clash is not in the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of the Widget — `{2}{W}` */* Artifact Creature — Cyborg Knight.
 //! Vigilance. Power and toughness each equal to the number of Order of the Widget
 //! watermarks among permanents you control. The watermark-counting CDA P/T is a

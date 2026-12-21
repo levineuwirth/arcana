@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burnished Hart — `{3}` 2/2 colorless Artifact Creature — Elk.
 //! "{3}, Sacrifice this creature: Search your library for up to two basic land cards,
 //! put them onto the battlefield tapped, then shuffle."

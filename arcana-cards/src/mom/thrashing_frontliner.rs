@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrashing Frontliner — `{1}{R}` 2/2 Phyrexian Lizard with Trample.
 //! "Whenever this creature attacks a battle, it gets +1/+1 until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volcanic Rambler — `{5}{R}` 6/4 red Elemental. "{2}{R}: This creature deals
 //! 1 damage to target player or planeswalker."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avalanche Caller — `{1}{U}` 1/3 blue Snow Creature — Human Wizard.
 //! "{2}: Target snow land you control becomes a 4/4 Elemental creature with hexproof and
 //! haste until end of turn. It's still a land."

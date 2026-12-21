@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torch Gauntlet — `{2}` artifact — Equipment.
 //! "Equipped creature gets +2/+0. Equip {2}."
 //! Mirrors the Bonesplitter pattern: `with_equip` wires the canonical

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Cannon — `{4}` artifact.
 //! "{2}: This artifact deals 1 damage to any target. Sacrifice this
 //! artifact." A mana-only activation with an any-target ping; the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lifecraft Cavalry — `{4}{G}` 4/4 Elf Warrior with Trample.
 //! Revolt — This creature enters with two +1/+1 counters on it if a permanent
 //! left the battlefield under your control this turn.

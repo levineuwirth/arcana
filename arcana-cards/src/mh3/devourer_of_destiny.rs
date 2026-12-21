@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devourer of Destiny — `{5}{C}{C}` 6/6 Eldrazi (colorless).
 //!
 //! * You may reveal this card from your opening hand. If you do, at the beginning

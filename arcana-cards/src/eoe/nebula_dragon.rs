@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nebula Dragon — `{6}{R}` 4/4 Dragon with Flying.
 //!
 //! Oracle:

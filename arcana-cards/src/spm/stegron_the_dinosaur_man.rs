@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stegron the Dinosaur Man — `{4}{R}` 5/4 Legendary Dinosaur Villain with Menace.
 //! "Dinosaur Formula — {1}{R}, Discard this card: Until end of turn, target
 //!  creature you control gets +3/+1 and becomes a Dinosaur in addition to its

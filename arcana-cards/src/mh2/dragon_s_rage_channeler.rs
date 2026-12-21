@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon's Rage Channeler — `{R}` 1/1 Human Shaman.
 //! "Whenever you cast a noncreature spell, surveil 1." plus a Delirium
 //! static (+2/+2, flying, attacks-each-combat while four or more card

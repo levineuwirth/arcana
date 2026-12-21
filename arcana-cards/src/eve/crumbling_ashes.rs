@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crumbling Ashes — `{1}{B}` enchantment (Shadowmoor, 2008).
 //! "At the beginning of your upkeep, destroy target creature with a -1/-1
 //! counter on it."

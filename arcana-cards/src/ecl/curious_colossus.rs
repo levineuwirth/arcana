@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Curious Colossus — `{5}{W}{W}` 7/7 white creature. "When this creature
 //! enters, each creature target opponent controls loses all abilities, becomes a
 //! Coward in addition to its other types, and has base power and toughness 1/1."

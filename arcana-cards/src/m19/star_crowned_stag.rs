@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Star-Crowned Stag — `{3}{W}` 3/3 white creature. "Whenever this creature
 //! attacks, tap target creature defending player controls."
 

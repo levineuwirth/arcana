@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sewer Shambler — `{2}{B}` 2/1 Zombie.
 //! Swampwalk.
 //! Scavenge {2}{B}.

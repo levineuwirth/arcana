@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gristleback — `{2}{G}` 2/2 Boar Beast with Bloodthirst 1.
 //! "Bloodthirst 1 (If an opponent was dealt damage this turn, this creature
 //! enters with a +1/+1 counter on it.)"

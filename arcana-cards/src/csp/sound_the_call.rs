@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sound the Call — `{2}{G}` sorcery. "Create a 1/1 green Wolf creature
 //! token. It has 'This token gets +1/+1 for each card named Sound the
 //! Call in each graveyard.'"

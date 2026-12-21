@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Time to Reflect — `{W}` instant. "Exile target creature that
 //! blocked or was blocked by a Zombie this turn." Blocked-by-X
 //! historical predicate isn't a TargetFilter refinement.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skull Saucer — `{4}{B}{B}` 4/1 Zombie Head (B) with Flying.
 //!
 //! * Flying

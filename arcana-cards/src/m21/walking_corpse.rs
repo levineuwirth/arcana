@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Walking Corpse — vanilla 2/2 black creature for `{1}{B}`.
 //! A Zombie with no abilities; pure stats.
 

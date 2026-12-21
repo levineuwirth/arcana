@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tainted Well — `{2}{B}` enchantment — Aura.
 //! "Enchant land
 //!  When this Aura enters, draw a card.

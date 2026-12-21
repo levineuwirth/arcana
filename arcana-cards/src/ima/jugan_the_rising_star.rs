@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jugan, the Rising Star — `{3}{G}{G}{G}` 5/5 Legendary Dragon Spirit
 //! (green) with Flying.
 //! "When Jugan dies, you may distribute five +1/+1 counters among any number

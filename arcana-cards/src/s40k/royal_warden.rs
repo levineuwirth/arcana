@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Royal Warden — `{3}{B}{B}` 3/2 black Artifact Creature — Necron.
 //!
 //! Oracle text:

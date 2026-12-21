@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master Healer — `{4}{W}` 1/4 Human Cleric.
 //! `{T}: Prevent the next 4 damage that would be dealt to any target this turn.`
 //! A tap activation that sets up damage prevention on any target.

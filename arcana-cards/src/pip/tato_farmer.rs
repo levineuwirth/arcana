@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tato Farmer — `{2}{G}` 1/4 Creature — Zombie Mutant Peasant.
 //! "Landfall — Whenever a land you control enters, you may get two rad counters.
 //!  {T}: Put target land card in a graveyard that was milled this turn onto the

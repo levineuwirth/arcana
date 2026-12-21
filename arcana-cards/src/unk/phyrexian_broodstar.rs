@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Broodstar — `{6}{U}{U}` */* Phyrexian Beast with Flying.
 //! "Affinity for Phyrexians (This spell costs {1} less to cast for each
 //!  Phyrexian you control.)

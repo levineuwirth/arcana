@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shineshadow Snarl — nonbasic land (Strixhaven: School of Mages, 2021).
 //! "As this land enters, you may reveal a Plains or Swamp card from your
 //! hand. If you don't, this land enters tapped." / "{T}: Add {W} or {B}."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cyclops Electromancer — `{4}{R}` 4/2 red Cyclops Wizard.
 //! "When this creature enters, it deals X damage to target creature
 //! an opponent controls, where X is the number of instant and sorcery

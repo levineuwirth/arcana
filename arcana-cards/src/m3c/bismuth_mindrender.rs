@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bismuth Mindrender — `{3}{B}` 4/3 Eldrazi, Devoid (colorless), Menace.
 //! "Whenever this creature deals combat damage to a player, that player exiles
 //! cards from the top of their library until they exile a nonland card. You may

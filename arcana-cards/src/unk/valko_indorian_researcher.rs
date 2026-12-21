@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valko Indorian, Researcher — `{W}{U}` 2/2 Legendary Human Wizard.
 //! Rulebreaker (Commander deckbuilding rule) and the static "artifacts and
 //! enchantments you own become both types" are not expressible. Implemented:

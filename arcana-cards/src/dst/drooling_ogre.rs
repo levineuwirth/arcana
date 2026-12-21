@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drooling Ogre — `{1}{R}` 3/3 Ogre.
 //! "Whenever a player casts an artifact spell, that player gains
 //! control of this creature."

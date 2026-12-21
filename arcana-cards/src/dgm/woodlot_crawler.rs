@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodlot Crawler — `{U}{B}` 2/1 Insect with Forestwalk.
 //! "Protection from green" is GAP'd (Protection is not in the usable
 //! keyword surface).

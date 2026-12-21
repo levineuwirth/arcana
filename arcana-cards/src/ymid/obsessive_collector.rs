@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obsessive Collector — `{3}{U}` 4/4 blue Spirit.
 //!
 //! Flying, Ward {2}.

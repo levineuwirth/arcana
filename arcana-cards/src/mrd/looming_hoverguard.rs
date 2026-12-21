@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Looming Hoverguard — `{4}{U}{U}` 3/3 Drone with Flying.
 //! "When this creature enters, put target artifact on top of its
 //! owner's library."

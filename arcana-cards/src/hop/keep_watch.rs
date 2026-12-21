@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keep Watch — `{2}{U}` instant, "Draw a card for each attacking creature."
 
 use arcana_core::effects::Effect;

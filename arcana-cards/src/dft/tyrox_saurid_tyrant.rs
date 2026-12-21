@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyrox, Saurid Tyrant — vanilla legendary 4/1 red creature for `{1}{R}`.
 //! Dinosaur Warrior with no abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quillspike — `{2}{B/G}` 1/1 black/green Beast.
 //! "{B/G}, Remove a -1/-1 counter from a creature you control: This creature gets +3/+3 until end of turn."
 //! GAP: "Remove a -1/-1 counter from a creature you control" as part of activation cost —

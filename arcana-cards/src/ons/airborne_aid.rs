@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Airborne Aid — `{3}{U}` sorcery. "Draw a card for each Bird on
 //! the battlefield." Dynamic count = number of Birds globally; we
 //! approximate via subtype_filter and count_matching (resolver

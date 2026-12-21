@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5bf: a created token enters the battlefield (CR 603.6a), so "whenever
 //! a creature enters" triggers written on a zone change see it. Before, a
 //! token emitted no zone change and those triggers missed every token.

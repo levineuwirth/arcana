@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coastline Chimera — `{3}{U}` 1/5 Chimera with Flying.
 //! "Flying
 //!  {1}{W}: This creature can block an additional creature this turn."

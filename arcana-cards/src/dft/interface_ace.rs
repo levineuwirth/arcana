@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Interface Ace — `{1}{W}` 0/4 Artifact Creature — Robot Pilot.
 //! "This creature saddles Mounts and crews Vehicles using its toughness
 //! rather than its power." (GAP — saddle/crew-cost static replacement.)

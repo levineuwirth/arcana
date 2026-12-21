@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obelisk of Naya — `{3}` artifact (Shards of Alara, 2008).
 //! "{T}: Add {R}, {G}, or {W}." A three-color mana rock: the color
 //! choice is modeled as three separately activatable mana abilities,

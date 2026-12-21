@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ordinary Bear — `{3}{G}` 4/5 Bear.
 
 use arcana_core::mana::ManaCost;

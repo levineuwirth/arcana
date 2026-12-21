@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jaws, Relentless Predator — `{3}{R}{R}` 5/5 Legendary Shark.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emerge from the Cocoon — `{4}{W}` sorcery. "Return target creature
 //! card from your graveyard to the battlefield. You gain 3 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarevok, Mighty Usurper — `{3}{B}{G}` Legendary 4/4 Human Knight with Trample.
 //!
 //! Oracle:

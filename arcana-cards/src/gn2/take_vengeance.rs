@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Take Vengeance — `{1}{W}` sorcery. "Destroy target tapped
 //! creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Identity Echo — `{2}{R}` red Enchantment.
 //! `{3}{R}`: Exile target creature or planeswalker you control. Reveal cards
 //! from the top of your library until you reveal a creature or planeswalker

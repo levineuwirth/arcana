@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrenn and Seven — `{3}{G}{G}` Legendary Planeswalker — Wrenn.
 //! Starting loyalty 5 (oracle).
 //!

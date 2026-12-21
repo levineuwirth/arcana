@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Petra Sphinx — `{2}{W}{W}{W}` 3/4 white Sphinx.
 //! "{T}: Target player chooses a card name, then reveals the top card of
 //! their library. If that card has the chosen name, that player puts it

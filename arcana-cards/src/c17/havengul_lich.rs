@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Havengul Lich — `{3}{U}{B}` 4/4 blue/black Zombie Wizard.
 //! "{1}: You may cast target creature card in a graveyard this turn. When
 //! you cast it this turn, this creature gains all activated abilities of

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skirk Ridge Exhumer — `{1}{B}` 1/1 Zombie Spellshaper.
 //! `{B}, {T}, Discard a card:` Create a 1/1 black Zombie Goblin creature
 //! token named Festering Goblin. It has "When this token dies, target

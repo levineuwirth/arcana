@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iron Man, Titan of Innovation — `{3}{U}{R}` 4/4 Legendary Artifact
 //! Creature — Human Hero.
 //!

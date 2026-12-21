@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rooting Moloch — `{4}{R}` 4/4 Lizard.
 //!
 //! * When this creature enters, exile target card with a cycling ability

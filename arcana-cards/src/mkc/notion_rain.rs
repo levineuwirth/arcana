@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Notion Rain — `{1}{U}{B}` sorcery. "Surveil 2, then draw two cards.
 //! Notion Rain deals 2 damage to you."
 

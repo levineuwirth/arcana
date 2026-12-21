@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maelstrom Djinn — `{7}{U}` 5/6 Djinn (blue) with Flying and Morph.
 //!
 //! Oracle:

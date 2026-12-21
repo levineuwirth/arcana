@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Resplendent Griffin — `{1}{W}{U}` 2/2 Griffin with Flying (and Ascend).
 //! Whenever this creature attacks, if you have the city's blessing,
 //! put a +1/+1 counter on it.

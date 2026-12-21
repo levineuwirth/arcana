@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riot Gear — `{2}` artifact — Equipment (Return to Ravnica, 2012).
 //! "Equipped creature gets +1/+2. Equip {2}." The Bonesplitter
 //! pattern: `with_equip({2})` plus an ETB-installed layer-7c

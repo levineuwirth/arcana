@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Bruiser — `{5}` 0/0 Artifact Creature — Golem with Modular 3.
 //! Darksteel common; enters with three +1/+1 counters (Modular 3) and
 //! distributes them to a target artifact creature when it dies.

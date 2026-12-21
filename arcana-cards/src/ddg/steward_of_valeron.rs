@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steward of Valeron — `{G}{W}` 2/2 Human Druid Knight with Vigilance.
 //! "{T}: Add {G}." A vigilant mana dork.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodland Champion — `{1}{G}` 2/2 Elf Scout.
 //! "Whenever one or more tokens you control enter, put that many
 //! +1/+1 counters on this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slayers' Stronghold — nonbasic land.
 //! "{T}: Add {C}." and "{R}{W}, {T}: Target creature gets +2/+0 and
 //! gains vigilance and haste until end of turn."

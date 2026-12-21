@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alchemist's Assistant — `{1}{B}` 2/1 Monkey.
 //! Lifelink.
 //! Renew — {1}{B}, Exile this card from your graveyard: Put a lifelink

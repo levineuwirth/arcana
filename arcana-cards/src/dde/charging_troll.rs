@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charging Troll — `{2}{G}{W}` 3/3 Troll with Vigilance.
 //! {G}: Regenerate this creature.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Erinis, Gloom Stalker — `{2}{G}` 3/3 Legendary Halfling Ranger.
 //!
 //! Deathtouch.

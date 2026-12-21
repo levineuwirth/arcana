@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormsplitter — `{3}{R}` 1/4 Otter Wizard with Haste. "Whenever you
 //! cast an instant or sorcery spell, create a token that's a copy of
 //! this creature. Exile that token at the beginning of the next end

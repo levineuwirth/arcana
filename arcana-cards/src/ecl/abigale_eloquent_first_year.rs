@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abigale, Eloquent First-Year — `{W/B}{W/B}` 1/1 Legendary Bird Bard.
 //! Flying, first strike, lifelink.
 //! When Abigale enters, up to one other target creature loses all

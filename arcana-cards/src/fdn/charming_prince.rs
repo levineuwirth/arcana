@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charming Prince — `{1}{W}` 2/2 Human Noble.
 //!
 //! When this creature enters, choose one —

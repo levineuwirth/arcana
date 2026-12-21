@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garruk's Gorehorn — vanilla 7/3 green creature for `{4}{G}`.
 //! No abilities; a Beast with extreme power bias for its cost.
 

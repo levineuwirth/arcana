@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savage Gorilla — `{4}{G}` 3/3 green Ape. "{U}{B}, {T}, Sacrifice this
 //! creature: Target creature gets -3/-3 until end of turn. Draw a card."
 

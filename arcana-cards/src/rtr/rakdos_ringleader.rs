@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos Ringleader — `{4}{B}{R}` 3/1 Skeleton Warrior.
 //! First strike.
 //! "Whenever this creature deals combat damage to a player, that player

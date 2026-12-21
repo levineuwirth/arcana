@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infernal Genesis — `{4}{B}{B}` enchantment.
 //! "At the beginning of each player's upkeep, that player mills a card.
 //! Then they create X 1/1 black Minion creature tokens, where X is the

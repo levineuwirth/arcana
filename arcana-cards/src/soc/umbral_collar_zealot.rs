@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Umbral Collar Zealot — `{1}{B}` 3/2 black Human Cleric.
 //! "Sacrifice another creature or artifact: Surveil 1."
 //! GAP: Sacrifice of "another creature or artifact" (not self) is not expressible

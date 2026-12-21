@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blurred Mongoose — `{1}{G}` 2/1 Mongoose with Shroud.
 //! "This spell can't be countered." (cast-time static — GAP)
 //! Shroud is a base keyword.

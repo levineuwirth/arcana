@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Draugr Necromancer — `{3}{B}` 4/4 Snow Zombie Cleric.
 //! "If a nontoken creature an opponent controls would die, exile that
 //! card with an ice counter on it instead."

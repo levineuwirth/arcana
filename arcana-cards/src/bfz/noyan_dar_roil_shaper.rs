@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noyan Dar, Roil Shaper — `{3}{W}{U}` 4/4 white-blue Legendary Creature —
 //! Merfolk Ally.
 //! "Whenever you cast an instant or sorcery spell, you may put three +1/+1

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unleash the Inferno — `{1}{B}{R}{G}` instant. "Unleash the Inferno
 //! deals 7 damage to target creature or planeswalker. When it deals
 //! excess damage this way, destroy target artifact or enchantment an

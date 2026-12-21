@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thran Spider — `{3}` 2/4 Artifact Creature — Spider.
 //! Reach.
 //! When this creature enters, you and target opponent each create a tapped

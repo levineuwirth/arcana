@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krark-Clan Ogre — `{3}{R}{R}` 3/3 red Ogre. "{R}, Sacrifice an artifact: Target
 //! creature can't block this turn."
 //! GAP: "Sacrifice an artifact (not self)" is not expressible in ActivationCost.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mine Bearer — `{2}{W}` 1/1 Human Soldier.
 //! `{T}, Sacrifice this creature:` Destroy target attacking creature.
 

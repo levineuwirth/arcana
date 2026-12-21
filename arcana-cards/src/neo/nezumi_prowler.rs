@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nezumi Prowler — `{1}{B}` 3/1 Artifact Creature — Rat Ninja.
 //!
 //! Oracle:

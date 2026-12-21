@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragonmaster Outcast — `{R}` 1/1 red Human Shaman.
 //! "At the beginning of your upkeep, if you control six or more lands,
 //! create a 5/5 red Dragon creature token with flying."

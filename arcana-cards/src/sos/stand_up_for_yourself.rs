@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stand Up for Yourself — `{2}{W}` instant. "Destroy target creature
 //! with power 3 or greater."
 

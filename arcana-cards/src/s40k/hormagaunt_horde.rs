@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hormagaunt Horde — `{X}{G}` 1/1 Tyranid with Ravenous and Endless Swarm.
 //! "Ravenous (enters with X +1/+1 counters; if X is 5+, draw a card when it enters.)
 //!  Endless Swarm — Whenever a land you control enters, you may pay {2}{G}. If you

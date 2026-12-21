@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Excava, the Risen Past — `{2}{R}{W}` Legendary 3/3 Spirit Horse with
 //! Flying and Haste.
 //!

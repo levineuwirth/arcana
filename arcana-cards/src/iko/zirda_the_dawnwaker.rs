@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zirda, the Dawnwaker — `{1}{R/W}{R/W}` 3/3 Legendary Creature — Elemental Fox.
 //!
 //! * Companion — Each permanent card in your starting deck has an activated

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quick Draw — `{R}` instant. "Target creature you control gets
 //! +1/+1 and gains first strike until end of turn. Creatures target
 //! opponent controls lose first strike and double strike until end of

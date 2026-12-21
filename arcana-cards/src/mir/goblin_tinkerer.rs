@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Tinkerer — `{1}{R}` 1/2 red Goblin Artificer. "{R}, {T}: Destroy
 //! target artifact. That artifact deals damage equal to its mana value to this
 //! creature."

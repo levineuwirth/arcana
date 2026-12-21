@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tornellan Protector — `{2}{W}` 1/2 white Cleric.
 //! "{T}: Until end of turn, each time damage is dealt to target creature or player,
 //! prevent X of that damage, where X is a number from 1 to 3 chosen at random each time."

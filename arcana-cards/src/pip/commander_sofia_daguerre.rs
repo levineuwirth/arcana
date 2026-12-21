@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Commander Sofia Daguerre — `{3}{W}` 1/3 legendary Human Pilot with
 //!  Flash.
 //! "Crash Landing — When Commander Sofia Daguerre enters, destroy up to

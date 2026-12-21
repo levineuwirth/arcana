@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A card Bomat Courier exiles face down is hidden from both players, its
 //! owner included (CR 406.3): each player's projection anonymizes it, and
 //! each player's sampled worlds deal that slot from the cards that player

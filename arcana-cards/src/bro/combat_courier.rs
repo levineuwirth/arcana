@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Combat Courier — `{1}` 1/1 Artifact Creature — Construct.
 //! "{2}, Sacrifice this creature: Draw a card." Unearth {U}.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razor Swine — `{2}{R}` 2/1 Phyrexian Boar with First strike and Infect.
 
 use arcana_core::effects::KeywordAbility;

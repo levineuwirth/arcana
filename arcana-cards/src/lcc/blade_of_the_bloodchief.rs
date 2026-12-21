@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blade of the Bloodchief — `{1}` artifact — Equipment.
 //! "Whenever a creature dies, put a +1/+1 counter on equipped
 //! creature. If equipped creature is a Vampire, put two +1/+1

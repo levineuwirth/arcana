@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Precision Bolt — `{2}{R}` sorcery. "Precision Bolt deals 3 damage
 //! to any target."
 

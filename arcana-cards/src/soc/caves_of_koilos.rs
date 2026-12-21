@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caves of Koilos — nonbasic land (Apocalypse painland).
 //! "{T}: Add {C}." and "{T}: Add {W} or {B}. This land deals 1 damage
 //! to you." The colored half is two mana abilities (one per color),

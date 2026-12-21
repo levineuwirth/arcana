@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skanos, Dragon Vassal — `{4}{G}` 4/4 Legendary Dragon Ranger.
 //! Specialize {4} (keyword not in the available surface).
 //! "Whenever Skanos, Dragon Vassal attacks, another target attacking creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slaying Mantis — `{5}{G}{G}` 6/6 Creature — Insect Wrestler (Unfinity).
 //!
 //! An Un-set (acorn) card whose abilities rely on physical-dexterity

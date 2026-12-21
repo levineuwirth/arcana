@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taranika, Akroan Veteran — `{1}{W}{W}` 3/3 Legendary Human Soldier.
 //! Vigilance.
 //! Whenever Taranika attacks, untap another target creature you

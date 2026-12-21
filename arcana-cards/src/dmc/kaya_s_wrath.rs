@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaya's Wrath — `{W}{W}{B}{B}` sorcery. "Destroy all creatures. You
 //! gain life equal to the number of creatures you controlled that
 //! were destroyed this way." Counts your creatures pre-wipe as a

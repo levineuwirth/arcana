@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hekma Sentinels — `{2}{U}` 2/3 blue Creature — Human Cleric.
 //! "Whenever you cycle or discard a card, this creature gets +1/+1
 //! until end of turn."

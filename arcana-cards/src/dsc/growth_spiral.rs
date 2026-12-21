@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Growth Spiral — `{G}{U}` instant. "Draw a card. You may put a land
 //! card from your hand onto the battlefield."
 

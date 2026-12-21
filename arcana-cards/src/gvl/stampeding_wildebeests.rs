@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stampeding Wildebeests — `{2}{G}{G}` 5/4 green Antelope Beast.
 //! Trample.
 //! At the beginning of your upkeep, return a green creature you control to

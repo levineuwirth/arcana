@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tarkiran Towelsbane — `{5}{R}{W}` 2/2 Legendary Shark Rebel.
 //! When Tarkiran enters, create five 1/1 red Human Rebel creature tokens.
 //! Whenever one or more Rebels you control deal combat damage to a player,

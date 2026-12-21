@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scalestorm Summoner — `{2}{R}` 3/3 red Creature — Human Warlock.
 //! "Whenever this creature attacks, create a 3/1 red Dinosaur creature token
 //! if you control a creature with power 4 or greater."

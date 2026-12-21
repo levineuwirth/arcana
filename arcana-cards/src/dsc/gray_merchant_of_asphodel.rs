@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gray Merchant of Asphodel — `{3}{B}{B}` 2/4 black Zombie. "When this
 //! creature enters, each opponent loses X life, where X is your devotion to
 //! black. You gain life equal to the life lost this way."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nyxborn Wolf — `{2}{G}` 3/1 green Enchantment Creature — Wolf.
 //! Bestow {4}{G} (GAP — Bestow not in usable keyword surface).
 //! Enchanted creature gets +3/+1. (GAP — aura static; only relevant when cast

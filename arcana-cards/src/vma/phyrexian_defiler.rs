@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Defiler — `{2}{B}{B}` 3/3 black Phyrexian Carrier.
 //! "{T}, Sacrifice this creature: Target creature gets -3/-3 until end of turn."
 

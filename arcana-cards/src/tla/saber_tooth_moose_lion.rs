@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saber-Tooth Moose-Lion — `{4}{G}{G}` 7/7 Elk Cat with Reach.
 //!
 //! "Reach. Forestcycling {2}."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Waif // Merciless Predator — `{R}` Human Rogue Werewolf creature 1/1.
 //! At the beginning of each upkeep, if no spells were cast last turn, transform.
 //! Back face "Merciless Predator": Creature — Werewolf (no P/T given; see oracle).

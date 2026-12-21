@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Balrog, Flame of Udûn — `{3}{B}{R}` 7/7 Legendary Avatar Demon.
 //! Trample.
 //! "When a legendary creature an opponent controls dies, put The Balrog

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Robaran Mercenaries — `{3}{W}` 3/4 Human Mercenary with Vigilance.
 //! "This creature has all activated abilities of all legendary creatures
 //! you control" is a static ability-granting effect that the demonstrated

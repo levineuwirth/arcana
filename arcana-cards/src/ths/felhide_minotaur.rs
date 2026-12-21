@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Felhide Minotaur — vanilla 2/3 black creature for `{2}{B}`.
 //! Minotaur with no abilities; pure stats.
 

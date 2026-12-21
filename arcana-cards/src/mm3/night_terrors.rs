@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Night Terrors — `{2}{B}` sorcery.
 //! "Target player reveals their hand. You choose a nonland card from it.
 //! Exile that card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pelakka Wurm — `{4}{G}{G}{G}` 7/7 green Wurm with Trample.
 //! "When this creature enters, you gain 7 life."
 //! "When this creature dies, draw a card."

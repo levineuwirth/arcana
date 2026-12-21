@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soratami Savant — `{2}{U}{U}` 2/2 Moonfolk Wizard with Flying.
 //! "{3}, Return a land you control to its owner's hand: Counter target spell
 //! unless its controller pays {3}."

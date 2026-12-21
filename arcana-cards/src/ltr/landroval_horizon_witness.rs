@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Landroval, Horizon Witness — `{4}{W}` 3/4 Legendary Bird Noble with
 //! Flying.
 //! "Whenever two or more creatures you control attack a player, target

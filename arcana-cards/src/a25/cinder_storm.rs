@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cinder Storm — `{6}{R}` sorcery. "Cinder Storm deals 7 damage to
 //! any target."
 

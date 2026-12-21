@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistform Wall — `{2}{U}` 1/4 Creature — Illusion Wall.
 //!
 //! Oracle:

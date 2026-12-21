@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian Scalelord — `{4}{W}` 3/4 Dragon with Flying.
 //!
 //! Oracle:

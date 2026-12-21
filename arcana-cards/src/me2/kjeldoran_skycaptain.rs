@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kjeldoran Skycaptain — `{4}{W}` 2/2 Human Soldier with Flying, First strike, Banding.
 //! The commanding officer of the Kjeldoran aerial corps, a master of aerial combat.
 //!

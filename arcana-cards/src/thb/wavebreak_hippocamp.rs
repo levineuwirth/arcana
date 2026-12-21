@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wavebreak Hippocamp — `{2}{U}` 2/2 blue Enchantment Creature — Horse Fish.
 //! "Whenever you cast your first spell during each opponent's turn, draw a card."
 //! GAP: "first spell during each opponent's turn" trigger not in engine condition catalog;

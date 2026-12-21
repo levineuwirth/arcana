@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrapheap Scrounger — `{2}` 3/2 Artifact Creature — Construct.
 //! "This creature can't block." (static)
 //! "{1}{B}, Exile another creature card from your graveyard: Return this card

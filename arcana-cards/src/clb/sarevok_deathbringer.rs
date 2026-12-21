@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarevok, Deathbringer — `{3}{B}` 3/4 Legendary Human Knight.
 //! At the beginning of each player's end step, if no permanents left the
 //! battlefield this turn, that player loses X life, where X is Sarevok's

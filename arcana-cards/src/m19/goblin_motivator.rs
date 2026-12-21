@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Motivator — `{R}` 1/1 Creature — Goblin Warrior.
 //! `{T}: Target creature gains haste until end of turn.`
 

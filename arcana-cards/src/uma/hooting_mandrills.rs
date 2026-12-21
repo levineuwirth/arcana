@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hooting Mandrills — `{5}{G}` 4/4 green Ape. Trample.
 //! "Delve. Trample."
 //!

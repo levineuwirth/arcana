@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invade the City — `{1}{U}{R}` sorcery. "Amass Zombies X, where X is the
 //! number of instant and sorcery cards in your graveyard."
 //!

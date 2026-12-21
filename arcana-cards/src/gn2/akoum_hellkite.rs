@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akoum Hellkite — `{4}{R}{R}` 4/4 Dragon with Flying.
 //!
 //! * Landfall — Whenever a land you control enters, this creature deals 1 damage

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raging Poltergeist — vanilla 6/1 red creature for `{4}{R}`.
 //! A Spirit with no abilities; pure stats.
 

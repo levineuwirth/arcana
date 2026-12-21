@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nested Ghoul — `{3}{B}{B}` 4/2 black Phyrexian Zombie Warrior.
 //! "Whenever a source deals damage to Nested Ghoul, create a 2/2 black
 //! Phyrexian Zombie creature token."

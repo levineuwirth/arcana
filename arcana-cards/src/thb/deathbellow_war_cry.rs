@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathbellow War Cry — `{5}{R}{R}{R}` sorcery. "Search your library
 //! for up to four Minotaur creature cards with different names, put
 //! them onto the battlefield, then shuffle."

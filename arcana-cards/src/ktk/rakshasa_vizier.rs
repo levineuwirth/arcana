@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakshasa Vizier — `{2}{B}{G}{U}` 4/4 blue/black/green Demon.
 //! "Whenever one or more cards are put into exile from your graveyard,
 //! put that many +1/+1 counters on this creature."

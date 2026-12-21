@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Musician — `{2}{U}` 1/3 blue Human Wizard.
 //! Cumulative upkeep {1}.
 //! {T}: Put a music counter on target creature. If it doesn't have "At the

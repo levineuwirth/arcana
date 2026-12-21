@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Scales — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+2 and has vigilance.
 //!  When a creature with mana value 6 or greater enters, you may return

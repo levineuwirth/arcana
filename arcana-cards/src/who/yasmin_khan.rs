@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yasmin Khan — `{3}{R}` 3/3 Legendary Creature — Human Detective.
 //!
 //! * "{T}: Exile the top card of your library. Until your next end step, you may

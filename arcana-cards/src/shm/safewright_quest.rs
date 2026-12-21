@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Safewright Quest — `{G/W}` sorcery. "Search your library for a
 //! Forest or Plains card, reveal it, put it into your hand, then
 //! shuffle." Two tutors (Forest OR Plains) isn't a single filter we

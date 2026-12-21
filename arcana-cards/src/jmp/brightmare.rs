@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brightmare — `{2}{W}` 2/3 Unicorn.
 //! "When this creature enters, tap up to one target creature. You gain
 //! life equal to that creature's power."

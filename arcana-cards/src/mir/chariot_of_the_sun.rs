@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chariot of the Sun — {3} artifact (Homelands, 1995).
 //! "{2}, {T}: Until end of turn, target creature you control gains
 //! flying and has base toughness 1." Grants flying and sets base

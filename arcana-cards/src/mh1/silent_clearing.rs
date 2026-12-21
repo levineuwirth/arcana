@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silent Clearing — nonbasic land (horizon land).
 //! "{T}, Pay 1 life: Add {W} or {B}." and "{1}, {T}, Sacrifice this land:
 //! Draw a card." The two-color choice is modeled as TWO mana abilities

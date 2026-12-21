@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeskai Revelation — `{4}{U}{R}{W}` instant. "Return target spell
 //! or permanent to its owner's hand. Jeskai Revelation deals 4 damage
 //! to any target. Create two 1/1 white Monk creature tokens with

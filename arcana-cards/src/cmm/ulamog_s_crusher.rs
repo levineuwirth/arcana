@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ulamog's Crusher — `{8}` 8/8 Eldrazi.
 //! Annihilator 2 (Whenever this creature attacks, defending player sacrifices
 //! two permanents of their choice.)

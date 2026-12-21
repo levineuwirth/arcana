@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krumar Initiate — `{1}{B}` 2/2 Creature — Human Cleric.
 //! `{X}{B}, {T}, Pay X life: This creature endures X.`
 //! (Endure X: Put X +1/+1 counters on it or create an X/X white Spirit creature token.)

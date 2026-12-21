@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flame-Kin War Scout — `{3}{R}` 2/4 red Elemental Scout. "When
 //! another creature enters, sacrifice this creature. If you do, this
 //! creature deals 4 damage to that creature."

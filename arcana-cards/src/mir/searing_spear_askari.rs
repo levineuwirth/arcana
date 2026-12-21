@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Searing Spear Askari — `{2}{R}` 2/2 Human Knight with Flanking.
 //! "{1}{R}: This creature gains menace until end of turn."
 

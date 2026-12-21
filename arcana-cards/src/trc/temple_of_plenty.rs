@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temple of Plenty — nonbasic land (Born of the Gods, 2014).
 //! "This land enters tapped."
 //! "When this land enters, scry 1."

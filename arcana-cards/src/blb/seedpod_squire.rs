@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seedpod Squire — `{3}{W/U}` 3/3 Bird Scout with Flying. "Whenever
 //! this creature attacks, target creature you control without flying
 //! gets +1/+1 until end of turn."

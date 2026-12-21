@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lasyd Prowler — `{2}{G}{G}` 5/5 green Snake Ranger.
 //!
 //! * When this creature enters, you may mill cards equal to the number

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Graven Lore — `{3}{U}{U}` snow instant. "Scry X, where X is the
 //! amount of {S} spent to cast this spell, then draw three cards."
 //!

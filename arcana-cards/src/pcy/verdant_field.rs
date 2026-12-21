@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Verdant Field — `{2}{G}` enchantment — Aura.
 //! "Enchant land. Enchanted land has '{T}: Target creature gets +1/+1
 //! until end of turn.'"

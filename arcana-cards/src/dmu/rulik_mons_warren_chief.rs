@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rulik Mons, Warren Chief — `{1}{R}{G}{G}` 3/3 Legendary Goblin with
 //! Menace.
 //! Whenever Rulik Mons attacks: look at the top card; if it's a land you

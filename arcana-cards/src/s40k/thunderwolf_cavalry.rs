@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunderwolf Cavalry — `{4}{W}` 4/4 Astartes Warrior with First strike.
 //!
 //! * First strike — base keyword.

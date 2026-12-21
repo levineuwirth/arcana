@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Consume Strength — `{1}{B}{G}` instant. "Target creature gets +2/+2
 //! until end of turn. Another target creature gets -2/-2 until end of
 //! turn."

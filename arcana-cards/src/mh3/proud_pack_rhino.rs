@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Proud Pack-Rhino — `{2}{W}` 3/3 white Rhino.
 //! "When this creature enters, choose one —
 //!  • Put a shield counter on target permanent.

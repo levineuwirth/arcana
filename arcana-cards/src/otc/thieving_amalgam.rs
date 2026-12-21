@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thieving Amalgam — `{5}{B}{B}` 6/7 black Ape Snake.
 //!
 //! Oracle:

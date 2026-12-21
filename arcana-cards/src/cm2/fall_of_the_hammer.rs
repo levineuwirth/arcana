@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fall of the Hammer — `{1}{R}` instant. "Target creature you
 //! control deals damage equal to its power to another target
 //! creature."

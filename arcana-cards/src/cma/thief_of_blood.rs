@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thief of Blood — `{4}{B}{B}` 1/1 black Vampire with Flying.
 //! GAP: the ETB replacement "remove all counters from all permanents;
 //! enters with a +1/+1 counter for each counter removed this way" cannot be

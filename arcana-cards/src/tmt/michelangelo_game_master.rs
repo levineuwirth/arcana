@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Michelangelo, Game Master — `{2}{G}` 3/3 green Legendary Creature — Mutant
 //! Ninja Turtle.
 //! "Disappear — At the beginning of your end step, if a permanent left the

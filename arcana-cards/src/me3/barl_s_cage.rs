@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barl's Cage — `{4}` artifact (Legends, 1994).
 //! "{3}: Target creature doesn't untap during its controller's next
 //! untap step."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphinx of Forgotten Lore — `{2}{U}{U}` 3/3 blue Sphinx with Flash and Flying.
 //! "Whenever this creature attacks, target instant or sorcery card in your
 //! graveyard gains flashback until end of turn. The flashback cost is equal to

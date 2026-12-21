@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greenhouse Propagator — `{2}{G}` 2/3 Creature — Cat Druid.
 //! Whenever another creature you control enters, you gain 1 life.
 //! `{T}`: Add `{G}`.

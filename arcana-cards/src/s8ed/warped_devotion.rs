@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warped Devotion — `{2}{B}` enchantment.
 //! "Whenever a permanent is returned to a player's hand, that player
 //! discards a card."

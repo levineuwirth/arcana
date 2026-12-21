@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glass Asp — `{1}{G}{G}` 2/1 green Snake.
 //! "Whenever this creature deals combat damage to a player, that player loses 2 life
 //! at the beginning of their next draw step unless they pay {2} before that step."

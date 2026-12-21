@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fear of Isolation — `{1}{U}` 2/3 Enchantment Creature — Nightmare with Flying.
 //!
 //! "As an additional cost to cast this spell, return a permanent you control to

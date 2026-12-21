@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Waxmane Baku — `{2}{W}` 2/2 Spirit.
 //! "Whenever you cast a Spirit or Arcane spell, you may put a ki counter on this
 //! creature."

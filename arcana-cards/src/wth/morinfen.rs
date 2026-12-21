@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Morinfen — `{3}{B}{B}` 5/4 Legendary Phyrexian Horror.
 //! Flying.
 //! Cumulative upkeep—Pay 1 life.

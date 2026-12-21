@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wasp of the Bitter End — `{1}{B}` 2/1 Insect Horror with Flying.
 //! "Whenever you cast a Bolas planeswalker spell, you may sacrifice this
 //!  creature. If you do, destroy target creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Salivating Gremlins — `{2}{R}` 2/3 red Gremlin.
 //! "Whenever an artifact you control enters, this creature gets +2/+0
 //! and gains trample until end of turn."

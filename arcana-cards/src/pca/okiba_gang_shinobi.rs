@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Okiba-Gang Shinobi — `{3}{B}{B}` 3/2 Rat Ninja.
 //! Ninjutsu {3}{B} (not an expressible keyword — GAP).
 //! Whenever this creature deals combat damage to a player, that player discards

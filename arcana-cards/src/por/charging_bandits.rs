@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charging Bandits — `{4}{B}` 3/3 black Human Rogue.
 //! "Whenever this creature attacks, it gets +2/+0 until end of turn."
 

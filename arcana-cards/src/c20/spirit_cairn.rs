@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirit Cairn — `{2}{W}` enchantment.
 //! "Whenever a player discards a card, you may pay {W}. If you do, create
 //! a 1/1 white Spirit creature token with flying."

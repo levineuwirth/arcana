@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reiver Demon — `{4}{B}{B}{B}{B}` 6/6 Demon with Flying.
 //! "When this creature enters, if you cast it from your hand, destroy all
 //!   nonartifact, nonblack creatures. They can't be regenerated."

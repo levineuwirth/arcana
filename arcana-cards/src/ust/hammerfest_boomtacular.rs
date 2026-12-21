@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hammerfest Boomtacular — `{3}{R}{R}` enchantment (Unstable).
 //! "Whenever you cast a spell with a Goblin Explosioneers watermark,
 //! this enchantment deals 2 damage to any target."

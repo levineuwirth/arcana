@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Breath — `{1}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has haste. {R}: Enchanted creature
 //!  gets +1/+0 until end of turn. When a creature with mana value 6 or

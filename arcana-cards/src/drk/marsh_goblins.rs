@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marsh Goblins — `{B}{R}` 1/1 Goblin with Swampwalk.
 //!
 //! # Rules references

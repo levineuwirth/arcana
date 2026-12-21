@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golden Sidekick — `{W}{B}` 1/3 Enchantment Creature — Bat Glimmer
 //! with Flying and Lifelink.
 //! Whenever you gain life, a random creature card in your hand

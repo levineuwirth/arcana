@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lorthos, Tentacled Terror — `{6}{U}{U}` 8/8 Legendary Octopus.
 //! Mono Eminence — starting-hand-size commander static (GAP).
 //! Whenever Lorthos attacks, tap all permanents your opponent controls.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venomous Dragonfly — `{3}{G}` 1/1 Insect with Flying.
 //! "Whenever this creature blocks or becomes blocked by a creature,
 //! destroy that creature at end of combat."

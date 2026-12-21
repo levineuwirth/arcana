@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kitsune Bonesetter — `{2}{W}` 0/1 white Fox Cleric.
 //! "{T}: Prevent the next 3 damage that would be dealt to target creature this turn.
 //! Activate only if you have more cards in hand than each opponent."

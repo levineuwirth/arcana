@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Well-Worn Spatula — `{1}` Artifact — Equipment.
 //! When this Equipment enters, you gain 2 life. Equipped creature gets +1/+1.
 //! Equip `{1}`.

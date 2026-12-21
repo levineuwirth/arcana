@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ayesha Tanaka, Armorer — `{3}{W}{U}` 2/4 Legendary Human Artificer.
 //! "Whenever Ayesha attacks, look at the top four cards of your library.
 //! You may put any number of artifact cards with mana value <= Ayesha's

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burning Sun's Avatar — `{3}{R}{R}{R}` 6/6 red Dinosaur Avatar.
 //! "When this creature enters, it deals 3 damage to target opponent or planeswalker
 //! and 3 damage to up to one target creature."

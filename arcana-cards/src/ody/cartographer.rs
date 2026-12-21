@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cartographer — `{2}{G}` 2/2 green Human creature.
 //! "When this creature enters, you may return target land card from your graveyard to your hand."
 

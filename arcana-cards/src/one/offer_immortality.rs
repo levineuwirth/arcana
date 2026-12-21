@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Offer Immortality — `{1}{B}` instant. "Target creature gains
 //! deathtouch and indestructible until end of turn."
 

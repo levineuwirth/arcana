@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcus Acolyte — `{G}{W}` 2/2 Human Cleric Archer.
 //! Reach, lifelink. Outlast {G/W} ({G/W}, {T}: Put a +1/+1 counter on this creature;
 //! sorcery speed) — modeled as a sorcery-speed activated ability (Outlast is not a

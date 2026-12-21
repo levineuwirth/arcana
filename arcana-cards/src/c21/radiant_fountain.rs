@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radiant Fountain — nonbasic land (Magic 2015, 2014).
 //! "When this land enters, you gain 2 life." / "{T}: Add {C}."
 

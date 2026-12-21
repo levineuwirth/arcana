@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wolfkin Bond — `{4}{G}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, create a 2/2 green Wolf creature
 //! token. Enchanted creature gets +2/+2."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shoreline Ranger — `{5}{U}` 3/4 Bird Soldier Ranger with Flying.
 //! "Islandcycling {2}" — modeled as generic Cycling {2} (the type-search
 //! variant is not separately modeled; the engine synthesizes the

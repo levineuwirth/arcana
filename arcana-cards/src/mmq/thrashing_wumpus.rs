@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrashing Wumpus — `{3}{B}{B}` 3/3 black Beast.
 //! "{B}: This creature deals 1 damage to each creature and each player."
 

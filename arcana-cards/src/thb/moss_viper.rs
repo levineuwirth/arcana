@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moss Viper — `{G}` 1/1 Snake with Deathtouch.
 //! A cheap green snake that destroys any creature it damages.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herd Baloth — `{3}{G}{G}` 4/4 green Beast. "Whenever one or more +1/+1 counters are
 //! put on this creature, you may create a 4/4 green Beast creature token."
 //! CounterAdded trigger on self.

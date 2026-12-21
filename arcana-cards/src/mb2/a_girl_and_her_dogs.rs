@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A Girl and Her Dogs — `{4}{W}` 3/3 white Creature — Human.
 //! "When A Girl and Her Dogs enters the battlefield and at the beginning of
 //! your upkeep, create a 1/1 white legendary Dog creature token and name it."

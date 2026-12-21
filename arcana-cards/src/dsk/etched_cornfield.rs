@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Etched Cornfield — nonbasic land (Duskmourn).
 //! "This land enters tapped unless a player has 13 or less life." and
 //! "{T}: Add {G} or {W}."

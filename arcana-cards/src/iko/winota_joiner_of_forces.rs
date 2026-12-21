@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Winota, Joiner of Forces — `{2}{R}{W}` 4/4 red-white Legendary Human Warrior.
 //! "Whenever a non-Human creature you control attacks, look at the top six cards of your library.
 //! You may put a Human creature card from among them onto the battlefield tapped and attacking.

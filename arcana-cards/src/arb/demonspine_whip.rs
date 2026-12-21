@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demonspine Whip — `{B}{R}` artifact — Equipment.
 //! "{X}: Equipped creature gets +X/+0 until end of turn. Equip {1}"
 //! The Equip activation is real; the {X} pump activation acts on the

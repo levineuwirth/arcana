@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hawkeater Moth — `{3}{G}` 1/2 Insect with Flying and Shroud.
 
 use arcana_core::effects::KeywordAbility;

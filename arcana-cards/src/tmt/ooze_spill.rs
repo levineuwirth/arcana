@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ooze Spill — `{1}{U}{U}` instant. "Counter target spell. Create a
 //! Mutagen token." Mutagen token's '{1}, {T}, Sacrifice: +1/+1
 //! counter' isn't a token primitive; emit counter + bare Mutagen.

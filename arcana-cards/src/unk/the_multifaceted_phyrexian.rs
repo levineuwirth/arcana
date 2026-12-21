@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Multifaceted Phyrexian — `{2}{B}{B}` 2/4 Legendary Phyrexian Ninja.
 //!
 //! Oracle:

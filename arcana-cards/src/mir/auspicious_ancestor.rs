@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auspicious Ancestor — `{3}{W}` 2/3 Human Cleric.
 //!
 //! Oracle:

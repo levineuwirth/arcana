@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Brigadier — `{3}{W}{W}{W}` 3/5 Bird Soldier with Flying.
 //! "Other Bird creatures get +1/+1." / "Other Soldier creatures get +1/+1."
 //! — both are static continuous anthems (no trigger word, no cost), not

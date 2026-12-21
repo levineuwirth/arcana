@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horrible Hordes — `{3}` 2/2 Artifact Creature — Spirit with Rampage 1.
 //! Legends common (1994); a colorless Artifact Creature Spirit with Rampage 1.
 //!

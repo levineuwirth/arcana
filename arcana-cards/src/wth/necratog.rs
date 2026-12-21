@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necratog — `{1}{B}{B}` 1/2 black Atog.
 //! "Exile the top creature card of your graveyard: This creature gets
 //! +2/+2 until end of turn."

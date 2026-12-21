@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mox Lotus — `{15}` artifact (Unhinged, 2004).
 //! "{T}: Add {∞}." and "{100}: Add one mana of any color."
 //! The infinite-mana ability is a GAP stub ({∞} is not a parseable or

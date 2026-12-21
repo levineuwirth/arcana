@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Risen Reef — `{1}{G}{U}` 1/1 green/blue Elemental.
 //! "Whenever this creature or another Elemental you control enters, look at
 //! the top card of your library. If it's a land card, you may put it onto

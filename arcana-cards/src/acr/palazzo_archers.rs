@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Palazzo Archers — `{2}{G}` 2/3 Human Archer with Reach.
 //! "Whenever a creature with flying attacks you or a planeswalker you control,
 //!  this creature deals damage equal to its power to that creature."

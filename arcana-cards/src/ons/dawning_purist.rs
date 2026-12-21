@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawning Purist — `{2}{W}` 2/2 Human Cleric.
 //! "Whenever this creature deals combat damage to a player, you may
 //! destroy target enchantment that player controls."

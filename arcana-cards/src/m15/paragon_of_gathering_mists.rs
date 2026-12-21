@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paragon of Gathering Mists — `{3}{U}` 2/2 Creature — Human Wizard.
 //! Other blue creatures you control get +1/+1. (GAP: static anthem.)
 //! {U}, {T}: Another target blue creature you control gains flying until end of turn.

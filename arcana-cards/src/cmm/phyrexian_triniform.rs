@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Triniform — `{9}` 9/9 colorless Artifact Creature — Phyrexian Golem.
 //!
 //! Oracle:

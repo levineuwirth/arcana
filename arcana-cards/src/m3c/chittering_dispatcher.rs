@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chittering Dispatcher — `{2}{G}` 2/3 Eldrazi Drone.
 //! Devoid (colorless) and Myriad. "When this creature leaves the
 //! battlefield, create a 0/1 colorless Eldrazi Spawn creature token

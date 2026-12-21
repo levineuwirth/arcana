@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bigfin Bouncer — `{3}{U}` 3/2 blue Creature — Shark Pirate.
 //! "When this creature enters, return target creature an opponent controls
 //! to its owner's hand."

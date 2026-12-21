@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Order of Midnight // Alter Fate — `{1}{B}` // `{1}{B}` black Adventure creature.
 //! Creature: 2/2 Human Knight. Flying. "This creature can't block."
 //! Adventure (Alter Fate — Sorcery): Return target creature card from your graveyard to your hand.

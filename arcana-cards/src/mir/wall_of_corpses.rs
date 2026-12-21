@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Corpses — `{1}{B}` 0/2 Wall with Defender.
 //! "Defender. {B}, Sacrifice this creature: Destroy target creature this
 //! creature is blocking."

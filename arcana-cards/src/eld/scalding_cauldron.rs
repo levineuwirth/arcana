@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scalding Cauldron — `{1}` artifact.
 //! "{3}, {T}, Sacrifice this artifact: It deals 3 damage to target
 //! creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riding the Dilu Horse — `{2}{G}` sorcery. "Target creature gets
 //! +2/+2 and gains horsemanship."
 

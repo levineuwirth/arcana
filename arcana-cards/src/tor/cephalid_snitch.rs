@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cephalid Snitch — `{1}{U}` 1/1 blue Octopus Wizard.
 //! "Sacrifice this creature: Target creature loses protection from black until end of turn."
 //! GAP: "loses protection from black" — no Effect variant for removing a Protection keyword.

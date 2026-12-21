@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vulshok War Boar — `{2}{R}{R}` 5/5 red Creature — Boar Beast.
 //! "When this creature enters, sacrifice it unless you sacrifice an artifact."
 //! Wired as an optional sacrifice payment: the controller may sacrifice an

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hapatra, Vizier of Poisons — `{B}{G}` 2/2 Legendary Creature —
 //! Human Cleric.
 //! Whenever Hapatra deals combat damage to a player, you may put a

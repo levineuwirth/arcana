@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrull Wizard — `{2}{B}` 1/1 black Thrull Wizard.
 //! "{1}{B}: Counter target black spell unless that spell's controller pays {B} or {3}."
 //! GAP: Counterspell with "unless pay" not in Effect catalog.

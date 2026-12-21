@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alora, Rogue Companion — `{3}{U}` 3/3 Legendary Creature — Halfling Rogue.
 //!
 //! Specialize {2}

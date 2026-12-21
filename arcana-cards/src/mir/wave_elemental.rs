@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wave Elemental — `{2}{U}{U}` 2/3 Elemental.
 //! `{U}, {T}, Sacrifice this creature: Tap up to three target creatures without flying.`
 

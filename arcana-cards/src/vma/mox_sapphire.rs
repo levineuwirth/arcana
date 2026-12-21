@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mox Sapphire — `{0}` artifact.
 //! "{T}: Add {U}." The classic zero-cost mana rock.
 

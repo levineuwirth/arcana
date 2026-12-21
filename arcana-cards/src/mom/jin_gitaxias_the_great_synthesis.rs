@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jin-Gitaxias // The Great Synthesis
 //!
 //! Front face: Legendary Creature — Phyrexian Praetor, 5/5, {3}{U}{U}

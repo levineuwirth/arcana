@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Towering Gibbon — `{3}{G}` */4 Ape with Reach.
 //! "Towering Gibbon's power is equal to the greatest mana value among creatures
 //! you control."

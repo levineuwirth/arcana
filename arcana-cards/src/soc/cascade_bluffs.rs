@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cascade Bluffs — nonbasic land. "{T}: Add {C}." and "{U/R}, {T}:
 //! Add {U}{U}, {U}{R}, or {R}{R}."
 //!

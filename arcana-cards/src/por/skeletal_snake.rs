@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skeletal Snake — vanilla 2/1 black creature for `{1}{B}`.
 //! A Snake Skeleton with no abilities; pure stats.
 

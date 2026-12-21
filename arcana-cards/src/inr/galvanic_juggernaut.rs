@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Galvanic Juggernaut — `{4}` 5/5 Artifact Creature — Juggernaut.
 //! This creature attacks each combat if able.
 //! This creature doesn't untap during your untap step.

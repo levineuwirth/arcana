@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Solve the Equation — `{2}{U}` sorcery. "Search your library for an
 //! instant or sorcery card, reveal it, put it into your hand, then
 //! shuffle."

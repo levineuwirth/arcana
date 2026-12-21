@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mossborn Hydra — `{2}{G}` 0/0 Creature — Elemental Hydra.
 //! Trample.
 //! This creature enters with a +1/+1 counter on it.

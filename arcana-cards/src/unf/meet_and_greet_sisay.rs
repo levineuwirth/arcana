@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meet and Greet "Sisay" — `{R}{G}` 1/1 Legendary Elf Performer.
 //! Whenever you cast a spell, choose one —
 //!   Flavor — gets +1/+1 EOT for each line of flavor text that spell has.

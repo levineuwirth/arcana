@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Windreader — `{3}{U}{U}` 3/3 Bird Soldier Wizard.
 //! Flying.
 //! `{1}{U}: Target player reveals the top card of their library.`

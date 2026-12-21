@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viscerid Drone — `{1}{U}` 1/2 Homarid Drone.
 //!
 //! {T}, Sacrifice a creature and a Swamp: Destroy target nonartifact

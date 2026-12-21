@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stampede Rider — `{2}{R}` 2/3 Creature — Satyr with Trample.
 //! "At the beginning of each combat, if you control a creature with
 //!  power 4 or greater, this creature gets +1/+1 until end of turn."

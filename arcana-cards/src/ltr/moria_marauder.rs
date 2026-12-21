@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moria Marauder — `{R}{R}` 1/1 Goblin Warrior with Double strike.
 //! "Whenever a Goblin or Orc you control deals combat damage to a
 //! player, exile the top card of your library. You may play that card

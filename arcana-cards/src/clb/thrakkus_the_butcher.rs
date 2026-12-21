@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrakkus the Butcher — `{3}{R}{G}` 3/4 Legendary Dragon Peasant with Trample.
 //! "Whenever Thrakkus attacks, double the power of each Dragon you control
 //!  until end of turn."

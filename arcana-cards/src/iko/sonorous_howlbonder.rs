@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sonorous Howlbonder — `{1}{B/R}{B/R}` 2/2 black/red Human Warrior.
 //!
 //! Menace.

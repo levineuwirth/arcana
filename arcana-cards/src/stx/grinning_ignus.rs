@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grinning Ignus — `{2}{R}` 2/2 Elemental.
 //! `{R}, Return this creature to its owner's hand:` Add {C}{C}{R}.
 //! Activate only as a sorcery.

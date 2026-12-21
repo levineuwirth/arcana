@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skullscorch — `{R}{R}` sorcery. "Target player discards two cards
 //! at random unless that player has Skullscorch deal 4 damage to
 //! them."

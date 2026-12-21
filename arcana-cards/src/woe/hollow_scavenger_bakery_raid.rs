@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hollow Scavenger // Bakery Raid — `{2}{G}` 3/2 green Wolf.
 //! "{1}, Sacrifice a Food: This creature gets +2/+2 until end of turn.
 //! Activate only once each turn."

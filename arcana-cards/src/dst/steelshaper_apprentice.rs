@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steelshaper Apprentice — `{2}{W}{W}` 1/3 white Human Soldier.
 //! "{W}, {T}, Return this creature to its owner's hand: Search your library
 //! for an Equipment card, reveal that card, put it into your hand, then

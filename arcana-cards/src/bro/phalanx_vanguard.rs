@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phalanx Vanguard — `{1}{W}` 2/2 Human Soldier. Vigilance. Whenever an
 //! artifact you control enters, this creature gets +1/+0 until end of turn.
 

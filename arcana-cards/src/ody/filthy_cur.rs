@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Filthy Cur — `{1}{B}` 2/2 black Dog creature.
 //! "Whenever this creature is dealt damage, you lose that much life."
 

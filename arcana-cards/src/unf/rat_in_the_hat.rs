@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rat in the Hat — `{B}` 1/2 Rat Rogue.
 //! `{T}, Sacrifice this creature: Until end of turn, you may cast target creature card that
 //! has a hat from your graveyard.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Molder Slug — `{3}{G}{G}` 4/6 green Slug Beast. "At the beginning of each
 //! player's upkeep, that player sacrifices an artifact of their choice."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pale Recluse — `{4}{G}{W}` 4/5 Spider with Reach.
 //! "Reach.
 //!  Forestcycling {2}, plainscycling {2} ({2}, Discard this card: Search

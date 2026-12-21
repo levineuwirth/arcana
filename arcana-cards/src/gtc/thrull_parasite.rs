@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrull Parasite — `{B}` 1/1 Thrull.
 //! Extort (keyword unsupported for this card class — GAP).
 //! "{T}, Pay 2 life: Remove a counter from target nonland permanent."

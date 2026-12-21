@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smuggler Captain — `{3}{B}` 2/2 Human Pirate.
 //! "Draft this card face up." (draft-matters static)
 //! "As you draft a card, you may reveal it, note its name, then turn this card

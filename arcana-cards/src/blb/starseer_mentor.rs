@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Starseer Mentor — `{3}{W}{B}` 3/5 Bat Warlock with Flying and Vigilance.
 //! "At the beginning of your end step, if you gained or lost life this turn,
 //! target opponent loses 3 life unless they sacrifice a nonland permanent of

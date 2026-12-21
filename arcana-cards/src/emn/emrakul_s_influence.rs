@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emrakul's Influence — `{2}{G}{G}` enchantment.
 //! "Whenever you cast an Eldrazi creature spell with mana value 7 or
 //! greater, draw two cards."

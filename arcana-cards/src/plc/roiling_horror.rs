@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roiling Horror — `{3}{B}{B}` */* Horror.
 //!
 //! * "Roiling Horror's power and toughness are each equal to your life

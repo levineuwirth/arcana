@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ugin, the Spirit Dragon — `{8}` Legendary Planeswalker — Ugin, starting
 //! loyalty 7. Colorless.
 //!

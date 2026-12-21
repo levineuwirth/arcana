@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kathari Bomber — `{1}{B}{R}` 2/2 Bird Shaman with Flying.
 //! When this creature deals combat damage to a player, create two 1/1
 //! red Goblin creature tokens and sacrifice this creature. The self-

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malboro — `{4}{B}{B}` 4/4 Plant Horror.
 //! Bad Breath — When this creature enters, each opponent discards a card,
 //! loses 2 life, and exiles the top three cards of their library.

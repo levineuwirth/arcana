@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Donatello's Science Lesson — `{2}{U}` instant. "Tap up to two
 //! target creatures. Up to two target players each draw a card."
 

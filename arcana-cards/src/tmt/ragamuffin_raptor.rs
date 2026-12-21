@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ragamuffin Raptor — `{4}{G}` 4/3 green Dinosaur creature.
 //! "When this creature enters, return up to one target creature or Food card from your
 //! graveyard to your hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! General's Enforcer — `{W}{B}` 2/3 Human Soldier.
 //!
 //! Oracle text:

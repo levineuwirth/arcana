@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Open the Vaults — `{4}{W}{W}` sorcery. "Return all artifact and enchantment
 //! cards from all graveyards to the battlefield under their owners' control."
 //! GAP: ReturnFromGraveyardToBattlefield targets a single card; a board-wide

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seaside Citadel — nonbasic land. "This land enters tapped." and
 //! "{T}: Add {G}, {W}, or {U}." — a tri-land: enters tapped plus a
 //! three-color mana choice modeled as three separate mana abilities.

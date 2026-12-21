@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barrier of Bones — `{B}` 0/3 Skeleton Wall with Defender.
 //! "When this creature enters, surveil 1."
 

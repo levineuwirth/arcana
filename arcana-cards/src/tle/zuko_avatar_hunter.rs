@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zuko, Avatar Hunter — `{3}{R}{R}` 4/5 Legendary Creature — Human Noble.
 //! Reach.
 //! "Whenever you cast a red spell, create a 2/2 red Soldier creature

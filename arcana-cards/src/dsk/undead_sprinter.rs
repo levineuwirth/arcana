@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undead Sprinter — `{B}{R}` 2/2 Zombie with Trample and Haste.
 //!
 //! * Trample, Haste (keywords).

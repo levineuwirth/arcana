@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Khenra Spellspear // Gitaxian Spellstalker — {1}{R} Creature — Jackal Warrior // Phyrexian Jackal (2/2)
 //! Front: Trample, Prowess (GAP: Prowess not in keyword surface).
 //!   {3}{U/P}: Transform this creature. Activate only as a sorcery.

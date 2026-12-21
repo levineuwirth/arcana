@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Heartfire Hero — `{R}` 0/1 red Mouse Soldier.
 //! Valiant — Whenever Heartfire Hero becomes the target of a spell or
 //! ability you control for the first time each turn, put a +1/+1 counter

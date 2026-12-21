@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bladecoil Serpent — `{X}{6}` 5/4 Artifact Creature — Serpent.
 //! Three ETB triggers keyed on the doubled colored mana spent to cast it.
 

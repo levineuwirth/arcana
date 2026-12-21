@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dulcet Sirens — `{2}{U}` 1/3 Siren.
 //! "{U}, {T}: Target creature attacks target opponent this turn if able."
 //!   (modeled with Goad — "must attack each combat, can't attack you";

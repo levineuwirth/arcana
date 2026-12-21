@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hammerfist Giant — `{4}{R}{R}` 5/4 Giant Warrior.
 //! `{T}: Hammerfist Giant deals 4 damage to each creature without flying
 //! and each player.`

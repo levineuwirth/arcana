@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodied Ghost — `{1}{W/B}{W/B}` 3/3 Spirit.
 //!
 //! Oracle:

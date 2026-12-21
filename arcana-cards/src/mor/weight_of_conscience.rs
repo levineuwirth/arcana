@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weight of Conscience — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack. Tap two untapped
 //!  creatures you control that share a creature type: Exile enchanted

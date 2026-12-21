@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Starfall — `{4}{R}` instant. Deals 3 to target creature; if it's an
 //! enchantment, also deals 3 to its controller.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rysorian Badger — `{2}{G}` 2/2 green Badger. "Whenever this
 //! creature attacks and isn't blocked, you may exile up to two target
 //! creature cards from defending player's graveyard. If you do, you

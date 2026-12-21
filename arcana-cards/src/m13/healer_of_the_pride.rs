@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Healer of the Pride — `{3}{W}` 2/3 white Cat Cleric.
 //! "Whenever another creature you control enters, you gain 2 life."
 

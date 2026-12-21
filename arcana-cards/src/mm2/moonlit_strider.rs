@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonlit Strider — `{3}{W}` 1/4 Spirit with Soulshift 3.
 //! "Sacrifice this creature: Target creature you control gains protection from
 //!  the color of your choice until end of turn."

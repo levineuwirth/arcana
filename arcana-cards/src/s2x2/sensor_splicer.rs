@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sensor Splicer — `{4}{W}` 1/1 Phyrexian Artificer.
 //! ETB: create a 3/3 colorless Phyrexian Golem artifact creature token.
 //! Static "Golem creatures you control have vigilance" is GAP'd.

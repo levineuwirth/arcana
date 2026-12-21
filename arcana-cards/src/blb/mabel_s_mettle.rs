@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mabel's Mettle — `{1}{W}` instant. "Target creature gets +2/+2 until
 //! end of turn. Up to one other target creature gets +1/+1 until end of
 //! turn."

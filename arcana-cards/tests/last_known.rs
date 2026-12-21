@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! What an ability asks about a permanent that has left is answered as it last
 //! existed (CR 608.2h; A1.5el): its counters, its power and toughness, and who
 //! controlled it. So is what it was when it deals damage afterwards (A1.5ep).

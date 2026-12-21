@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vhati il-Dal — `{2}{B}{G}` 3/3 black/green Legendary Human Warrior.
 //! "{T}: Until end of turn, target creature has base power 1 or base toughness 1."
 

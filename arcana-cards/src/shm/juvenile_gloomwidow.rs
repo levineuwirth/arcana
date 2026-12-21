@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Juvenile Gloomwidow — `{G}{G}` 1/3 Spider with Reach and Wither.
 //! Both abilities are evergreen/parametrized keyword statics; nothing
 //! beyond the `keywords` vec is required.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Makindi Griffin — `{3}{W}` 2/4 Griffin with Flying.
 //! Common from Rise of the Eldrazi (2010); a defensive white flier
 //! with above-average toughness for its cost.

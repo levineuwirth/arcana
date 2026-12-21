@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zurgo's Vanguard — `{2}{R}` */3 red Dog Soldier.
 //!
 //! * Mobilize 1 — not in the usable keyword surface, so the keyword

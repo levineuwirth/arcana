@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krark-Clan Stoker — `{2}{R}` 2/2 Creature — Goblin Shaman.
 //! `{T}, Sacrifice an artifact: Add {R}{R}.`
 //! GAP: ActivationCost::sacrifice is self-only; "sacrifice an artifact" (any artifact) not expressible.

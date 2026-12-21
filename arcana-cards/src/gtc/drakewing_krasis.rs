@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drakewing Krasis — `{1}{G}{U}` 3/1 Lizard Drake with Flying and Trample.
 //! A green-blue creature from Gatecrash; a Simic hybrid combining aerial
 //! agility with ground-breaking momentum.

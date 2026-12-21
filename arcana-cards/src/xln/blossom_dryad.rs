@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blossom Dryad — `{2}{G}` 2/2 green Dryad.
 //! "{T}: Untap target land."
 

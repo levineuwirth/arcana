@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnottvold Recluse — `{2}{G}` 4/2 Spider with Reach.
 //!
 //! # Rules references

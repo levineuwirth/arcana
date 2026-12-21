@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Worldweave — `{2}{G}` enchantment.
 //! "Whenever you cast a creature spell, seek a land card and put it onto
 //! the battlefield tapped."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Animating Faerie // Bring to Life — `{2}{U}` // `{2}{U}` blue Adventure creature.
 //! Creature: 2/2 Faerie. Flying.
 //! Adventure (Bring to Life — Sorcery): Target noncreature artifact you control becomes a 0/0 artifact creature. Put four +1/+1 counters on it.

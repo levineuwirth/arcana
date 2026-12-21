@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Qala, Ajani's Pridemate — `{3}{W}` 3/3 Legendary Cat Warrior.
 //!
 //! 1. "Whenever Qala attacks, other attacking creatures you control get

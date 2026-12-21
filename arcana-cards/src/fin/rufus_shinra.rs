@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rufus Shinra — `{1}{W}{B}` 2/4 legendary Human Noble. "Whenever
 //! Rufus Shinra attacks, if you don't control a creature named
 //! Darkstar, create Darkstar, a legendary 2/2 white and black Dog

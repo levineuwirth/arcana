@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unlicensed Disintegration — `{1}{B}{R}` instant. Destroy target creature.
 //! If you control an artifact, deal 3 damage to its controller.
 

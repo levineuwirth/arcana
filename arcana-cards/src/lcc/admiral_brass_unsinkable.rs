@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Admiral Brass, Unsinkable — `{2}{U}{B}{R}` 3/3 Legendary Creature — Human Pirate.
 //! "When Admiral Brass enters, mill four cards."
 //! "At the beginning of combat on your turn, you may return target Pirate

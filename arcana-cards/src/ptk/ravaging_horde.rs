@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravaging Horde — `{3}{R}{R}` 3/3 red Human Soldier. "When this creature
 //! enters, destroy target land."
 

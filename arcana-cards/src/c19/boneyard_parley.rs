@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boneyard Parley — `{5}{B}{B}` sorcery. "Exile up to five target creature
 //! cards from graveyards. An opponent separates those cards into two piles. Put
 //! all cards from the pile of your choice onto the battlefield under your

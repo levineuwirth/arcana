@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashen Ghoul — `{3}{B}` 3/1 Zombie with Haste.
 //! "{B}: Return this card from your graveyard to the battlefield. Activate only
 //!  during your upkeep and only if three or more creature cards are above this

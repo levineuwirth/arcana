@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Encampment Keeper — `{W}` 1/1 white Dog.
 //! First strike.
 //! {7}{W}, {T}, Sacrifice this creature: Creatures you control get +2/+2

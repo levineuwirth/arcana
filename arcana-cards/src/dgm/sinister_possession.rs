@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sinister Possession — `{B}` enchantment — Aura.
 //! "Enchant creature. Whenever enchanted creature attacks or blocks, its
 //!  controller loses 2 life."

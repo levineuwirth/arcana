@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pus Kami — `{5}{B}{B}` 3/3 Creature — Spirit.
 //! {B}, Sacrifice this creature: Destroy target nonblack creature.
 //! Soulshift 6 (engine synthesizes the dies trigger from the keyword).

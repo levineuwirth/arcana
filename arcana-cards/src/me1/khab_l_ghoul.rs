@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Khabál Ghoul — `{2}{B}` 1/1 black Zombie. "At the beginning of each end
 //! step, put a +1/+1 counter on this creature for each creature that died
 //! this turn."

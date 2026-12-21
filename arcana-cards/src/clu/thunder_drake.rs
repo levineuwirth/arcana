@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunder Drake — `{3}{U}` 2/3 blue Elemental Drake with Flying.
 //! "Whenever you cast your second spell each turn, put a +1/+1 counter
 //! on this creature."

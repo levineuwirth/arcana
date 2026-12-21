@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Curious Farm Animals — `{W}` 1/1 Boar Elk Bird Ox.
 //!
 //! Oracle:

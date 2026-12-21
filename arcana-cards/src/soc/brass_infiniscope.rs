@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brass Infiniscope — `{4}` artifact (Final Fantasy, 2025).
 //! "{T}: Add {C}{C}. When you next cast a spell with {X} in its mana
 //! cost this turn, you draw a card and gain half X life, rounded down."

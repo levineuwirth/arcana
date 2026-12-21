@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raphael, Tag Team Tough — `{4}{R}{R}` legendary 5/6 Mutant Ninja
 //! Turtle with Menace.
 //!

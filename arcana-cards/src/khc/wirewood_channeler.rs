@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wirewood Channeler — `{3}{G}` 2/2 Creature — Elf Druid.
 //! `{T}: Add X mana of any one color, where X is the number of Elves on the battlefield.`
 //! NOTE: "any one color" player choice of mana color is a GAP. Using Green as approximation.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witch-Maw Nephilim — `{G}{W}{U}{B}` 1/1 Creature — Nephilim (B/G/U/W).
 //!
 //! * Whenever you cast a spell, you may put two +1/+1 counters on this

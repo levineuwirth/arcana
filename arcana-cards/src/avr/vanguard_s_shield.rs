@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vanguard's Shield — `{2}` artifact — Equipment (Theros Beyond
 //! Death, 2020). "Equipped creature gets +0/+3 and can block an
 //! additional creature each combat. Equip {3}."

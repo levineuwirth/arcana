@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plague Beetle — `{B}` 1/1 Insect with Swampwalk.
 //! Urza's Saga common; a pestilent insect that infiltrates swamps
 //! with ease.

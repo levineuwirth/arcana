@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Triumphant Chomp — `{R}` sorcery. Deals damage to target creature
 //! equal to 2 or greatest power among Dinosaurs you control, whichever
 //! is greater.

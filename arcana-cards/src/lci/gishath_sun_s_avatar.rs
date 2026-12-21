@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gishath, Sun's Avatar — `{5}{R}{G}{W}` 7/6 Legendary Dinosaur Avatar with
 //! Vigilance, Trample, and Haste.
 //! Whenever Gishath deals combat damage to a player, reveal that many cards

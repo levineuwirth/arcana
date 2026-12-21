@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nezumi Freewheeler // Hideous Fleshwheeler (transforming DFC, layout "transform")
 //!
 //! Front face: Nezumi Freewheeler — {3}{B} Creature — Rat Samurai, 3/3 (B).

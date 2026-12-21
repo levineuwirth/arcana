@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minimal profiling target — a single thread tight-looping the
 //! workloads we want to analyze. Used for flamegraph / samply runs;
 //! deliberately free of criterion so the recorded samples don't

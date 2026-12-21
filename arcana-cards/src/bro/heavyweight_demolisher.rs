@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heavyweight Demolisher — `{7}` 8/6 colorless Artifact Creature — Construct.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectral Reserves — `{3}{W}` sorcery. "Create two 1/1 white Spirit
 //! creature tokens with flying. You gain 2 life."
 

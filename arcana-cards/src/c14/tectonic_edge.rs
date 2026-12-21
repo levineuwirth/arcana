@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tectonic Edge — nonbasic land (Worldwake, 2010).
 //! "{T}: Add {C}." and "{1}, {T}, Sacrifice this land: Destroy target
 //! nonbasic land. Activate only if an opponent controls four or more

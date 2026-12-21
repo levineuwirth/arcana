@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desperate Farmer // Depraved Harvester — `{2}{B}` Human Peasant 2/2 with lifelink.
 //! Front face: Lifelink. When another creature you control dies, transform this creature.
 //! Back face: Depraved Harvester — Human Knight, also with Lifelink.

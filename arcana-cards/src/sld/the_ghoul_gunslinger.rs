@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Ghoul, Gunslinger — `{1}{B}{B}` 2/3 Legendary Zombie Mutant Rogue with
 //! First strike.
 //! Whenever The Ghoul or another nontoken Zombie or Mutant you control dies,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Grappler — `{R}` 1/1 Goblin with Provoke.
 //! A scrappy goblin that forces enemy creatures to block it.
 //!

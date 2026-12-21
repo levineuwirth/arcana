@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul of Mirrodin — `{6}` 6/6 Artifact Creature — Spirit.
 //!
 //! * Trample (keyword).

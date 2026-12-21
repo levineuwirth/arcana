@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jumbo Imp — `{2}{B}` 0/0 Imp with Flying.
 //! "As this creature enters, roll a six-sided die. This creature enters with a
 //!  number of +1/+1 counters on it equal to the result."

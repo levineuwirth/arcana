@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Punish the Enemy — `{4}{R}` instant. Deals 3 damage to target player
 //! or planeswalker; 3 damage to target creature.
 

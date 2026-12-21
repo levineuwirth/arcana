@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drunau Corpse Trawler — `{3}{U}` 1/1 Zombie.
 //! - When this creature enters, create a 2/2 black Zombie creature token.
 //! - {2}{B}: Target Zombie gains deathtouch until end of turn.

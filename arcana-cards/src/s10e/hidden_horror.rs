@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hidden Horror — `{1}{B}{B}` 4/4 black Horror creature.
 //! "When this creature enters, sacrifice it unless you discard a creature card."
 //!

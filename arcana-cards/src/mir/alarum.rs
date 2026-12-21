@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alarum — `{1}{W}` instant. "Untap target nonattacking creature. It
 //! gets +1/+3 until end of turn."
 

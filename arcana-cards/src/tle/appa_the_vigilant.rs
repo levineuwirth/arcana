@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Appa, the Vigilant — `{5}{W}{W}` 6/6 Legendary Creature — Bison Ally
 //! with Flying and Vigilance.
 //!

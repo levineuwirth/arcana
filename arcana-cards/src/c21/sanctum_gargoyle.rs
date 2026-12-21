@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctum Gargoyle — `{3}{W}` 2/3 Artifact Creature — Gargoyle.
 //!
 //! Oracle:

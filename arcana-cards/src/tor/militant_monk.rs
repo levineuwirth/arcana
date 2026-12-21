@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Militant Monk — `{1}{W}{W}` 2/1 Human Monk Cleric (white) with Vigilance.
 //!
 //! * Vigilance.

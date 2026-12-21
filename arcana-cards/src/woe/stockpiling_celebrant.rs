@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stockpiling Celebrant — `{2}{W}` 3/2 white Creature — Dwarf Knight.
 //! "When this creature enters, you may return another target nonland permanent you control to its
 //! owner's hand. If you do, scry 2."

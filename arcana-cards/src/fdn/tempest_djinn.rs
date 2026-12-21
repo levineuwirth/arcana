@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempest Djinn — `{U}{U}{U}` 0/4 Djinn.
 //! Flying.
 //! "This creature gets +1/+0 for each basic Island you control."

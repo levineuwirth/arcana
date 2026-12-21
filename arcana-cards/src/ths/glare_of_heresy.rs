@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glare of Heresy — `{1}{W}` sorcery. "Exile target white
 //! permanent."
 

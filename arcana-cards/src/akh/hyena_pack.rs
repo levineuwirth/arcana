@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hyena Pack — vanilla 3/4 red creature for `{2}{R}{R}`.
 //! Hyena; no abilities, pure stats.
 

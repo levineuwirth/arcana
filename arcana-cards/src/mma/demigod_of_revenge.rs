@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demigod of Revenge — `{B/R}{B/R}{B/R}{B/R}{B/R}` 5/4 Spirit Avatar
 //! with Flying and Haste.
 //! "When you cast this spell, return all cards named Demigod of Revenge

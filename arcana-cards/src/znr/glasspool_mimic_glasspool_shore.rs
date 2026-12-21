@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glasspool Mimic // Glasspool Shore
 //!
 //! Front: Creature — Shapeshifter Rogue {2}{U} 0/0 (blue)

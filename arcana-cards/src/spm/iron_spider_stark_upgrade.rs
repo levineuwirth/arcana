@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iron Spider, Stark Upgrade — `{3}` 2/3 Legendary Artifact Creature —
 //! Spider Hero, with Vigilance.
 //! "{T}: Put a +1/+1 counter on each artifact creature and/or Vehicle

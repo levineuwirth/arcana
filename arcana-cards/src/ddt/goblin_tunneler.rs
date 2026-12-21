@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Tunneler — `{1}{R}` 1/1 red Goblin Rogue.
 //! "{T}: Target creature with power 2 or less can't be blocked this turn."
 //!

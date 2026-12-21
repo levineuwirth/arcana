@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Animate Wall — `{W}` enchantment — Aura.
 //! "Enchant Wall. Enchanted Wall can attack as though it didn't have defender."
 //!

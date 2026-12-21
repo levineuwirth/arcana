@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Villainous Wrath — `{3}{B}{B}` sorcery. "Target opponent loses life
 //! equal to the number of creatures they control. Then destroy all
 //! creatures."

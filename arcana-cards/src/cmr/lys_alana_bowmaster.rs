@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lys Alana Bowmaster — `{2}{G}` 2/2 Elf Archer.
 //!
 //! "Reach

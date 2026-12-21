@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furtive Analyst — `{2}{U}` 1/4 Human Wizard.
 //!
 //! Vigilance

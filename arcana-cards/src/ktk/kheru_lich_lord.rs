@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kheru Lich Lord — `{3}{B}{G}{U}` 4/4 black/green/blue Creature — Zombie Wizard.
 //! "At the beginning of your upkeep, you may pay {2}{B}. If you do, return a creature card at
 //! random from your graveyard to the battlefield. It gains flying, trample, and haste. Exile that

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deepway Navigator — `{W}{U}` 2/2 Creature — Merfolk Wizard.
 //!
 //! * Flash (keyword).

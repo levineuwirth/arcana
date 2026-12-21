@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! For the Family — `{G}` instant. "Target creature gets +2/+2 until end
 //! of turn. If you control four or more creatures, that creature gets
 //! +4/+4 until end of turn instead."

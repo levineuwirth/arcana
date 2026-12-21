@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hive Stirrings — `{2}{W}` sorcery. "Create two 1/1 colorless Sliver
 //! creature tokens."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haakon, Stromgald Scourge — `{1}{B}{B}` 3/3 Legendary Creature — Zombie Knight.
 //! You may cast this card from your graveyard, but not from anywhere else.
 //! As long as Haakon is on the battlefield, you may cast Knight spells from

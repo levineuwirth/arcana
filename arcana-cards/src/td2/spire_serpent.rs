@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spire Serpent — `{4}{U}` 3/5 Creature — Serpent (U).
 //! Defender. Metalcraft — as long as you control three or more
 //! artifacts, this creature gets +2/+2 and can attack as though it

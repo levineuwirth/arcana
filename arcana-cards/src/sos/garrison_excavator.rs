@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garrison Excavator — `{3}{R}` 3/4 Creature — Orc Sorcerer with Menace.
 //! "Whenever one or more cards leave your graveyard, create a 2/2 red and white
 //! Spirit creature token."

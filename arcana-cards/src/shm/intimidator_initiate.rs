@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Intimidator Initiate — `{R}` 1/1 red Goblin Shaman.
 //! "Whenever a player casts a red spell, you may pay {1}. If you do, target
 //! creature can't block this turn."

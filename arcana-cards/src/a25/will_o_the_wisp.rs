@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Will-o'-the-Wisp — `{B}` 0/1 Spirit with Flying.
 //! "{B}: Regenerate this creature."
 

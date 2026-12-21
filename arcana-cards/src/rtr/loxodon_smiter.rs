@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loxodon Smiter — `{1}{G}{W}` 4/4 Elephant Soldier.
 //! "This spell can't be countered." (GAP — uncounterable static not expressible)
 //! "If a spell or ability an opponent controls causes you to discard this card, put it

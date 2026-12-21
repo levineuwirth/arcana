@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skysnare Spider — `{4}{G}{G}` 6/6 Spider with Vigilance and Reach.
 
 use arcana_core::effects::KeywordAbility;

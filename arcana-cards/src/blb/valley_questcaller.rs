@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valley Questcaller — `{1}{W}` 2/3 Rabbit Warrior.
 //!
 //! Oracle:

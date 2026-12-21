@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Focus the Mind — `{4}{U}` instant.
 //! "This spell costs {2} less to cast if you've cast another spell this turn.
 //! Draw three cards, then discard a card."

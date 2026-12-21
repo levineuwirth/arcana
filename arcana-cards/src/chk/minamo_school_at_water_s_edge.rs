@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minamo, School at Water's Edge — legendary land (Champions of
 //! Kamigawa, 2004). "{T}: Add {U}." and "{U}, {T}: Untap target
 //! legendary permanent."

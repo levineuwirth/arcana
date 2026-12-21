@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrack with Madness — `{3}{R}` sorcery. "Target creature deals damage to
 //! itself equal to its power."
 

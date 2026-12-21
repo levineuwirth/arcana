@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctum of Calm Waters — `{3}{U}` legendary enchantment — Shrine.
 //! "At the beginning of your first main phase, you may draw X cards,
 //! where X is the number of Shrines you control. If you do, discard a

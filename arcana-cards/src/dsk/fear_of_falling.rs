@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fear of Falling — `{3}{U}{U}` 4/4 Enchantment Creature — Nightmare
 //! with Flying.
 //! "Whenever this creature attacks, target creature defending player

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dour Port-Mage — `{1}{U}` 1/3 Frog Wizard.
 //!
 //! Whenever one or more other creatures you control leave the

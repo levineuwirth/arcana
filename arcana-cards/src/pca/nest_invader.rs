@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nest Invader — `{1}{G}` 2/2 Eldrazi Drone.
 //! "When this creature enters, create a 0/1 colorless Eldrazi Spawn
 //! creature token. It has 'Sacrifice this token: Add {C}.'"

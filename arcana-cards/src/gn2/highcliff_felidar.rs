@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Highcliff Felidar — `{5}{W}{W}` 5/5 white Cat Beast with Vigilance.
 //! "When this creature enters, for each opponent, choose a creature with the
 //! greatest power among creatures that player controls. Destroy those

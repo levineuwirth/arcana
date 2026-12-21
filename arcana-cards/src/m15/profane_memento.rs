@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Profane Memento — `{1}` artifact.
 //! "Whenever a creature card is put into an opponent's graveyard from
 //! anywhere, you gain 1 life." Modeled with a ZoneChange trigger; the

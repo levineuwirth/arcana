@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battle Squadron — `{3}{R}{R}` */* red Goblin with Flying.
 //! "Battle Squadron's power and toughness are each equal to the number of
 //! creatures you control." (a characteristic-defining ability — wired via a

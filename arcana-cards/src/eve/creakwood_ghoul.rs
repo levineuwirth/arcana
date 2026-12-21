@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Creakwood Ghoul — `{4}{B}` 3/3 Creature — Plant Zombie.
 //! `{B/G}{B/G}: Exile target card from a graveyard. You gain 1 life.`
 

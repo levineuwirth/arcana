@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fearless Halberdier — vanilla 3/2 red creature for `{2}{R}`.
 //! Creature — Human Warrior. No abilities, pure stats.
 

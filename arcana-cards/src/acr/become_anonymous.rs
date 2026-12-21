@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Become Anonymous — `{2}{U}{U}` instant.
 //! "Exile target nontoken creature you own and the top two cards of your
 //! library in a face-down pile, shuffle that pile, then cloak those cards."

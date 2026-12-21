@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rogue Kavu — `{1}{R}` 1/1 Kavu.
 //! "Whenever this creature attacks alone, it gets +2/+0 until end of turn."
 //!

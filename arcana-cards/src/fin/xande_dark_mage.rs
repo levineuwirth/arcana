@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xande, Dark Mage — `{2}{U}{B}` 3/3 Legendary Human Wizard with Menace.
 //! "Xande gets +1/+1 for each noncreature, nonland card in your graveyard."
 //! Only the keyword line is expressible here; the dynamic static buff is a GAP.

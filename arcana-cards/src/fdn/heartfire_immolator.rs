@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heartfire Immolator — `{1}{R}` 2/2 Creature — Human Wizard.
 //! Prowess. (not in usable keyword surface — GAP)
 //! {R}, Sacrifice this creature: It deals damage equal to its power to

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defiler of Dreams — `{3}{U}{U}` 4/3 Phyrexian Sphinx with Flying.
 //! Additional-cost / cost-reduction static is GAP (cast-modifier, not a
 //! triggered/activated ability). Whenever you cast a blue permanent

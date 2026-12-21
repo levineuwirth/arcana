@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of the Skyward Eye — `{1}{W}` 2/2 white Human Knight. "{3}{G}: This
 //! creature gets +3/+3 until end of turn. Activate only once each turn."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plague Fiend — `{1}{B}` 1/1 black Insect.
 //! "Whenever this creature deals combat damage to a creature, destroy that creature
 //! unless its controller pays {2}."

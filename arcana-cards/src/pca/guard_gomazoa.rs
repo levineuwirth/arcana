@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guard Gomazoa — `{2}{U}` 1/3 Creature — Jellyfish.
 //! Defender, flying.
 //! Prevent all combat damage that would be dealt to this creature.

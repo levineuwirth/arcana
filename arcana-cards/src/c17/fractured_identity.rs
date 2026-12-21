@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fractured Identity — `{3}{W}{U}` sorcery. "Exile target nonland
 //! permanent. Each player other than its controller creates a token
 //! that's a copy of it."

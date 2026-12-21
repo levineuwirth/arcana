@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illustrious Historian — `{1}{R}` 2/1 red Creature — Human Shaman.
 //! {5}, Exile this card from your graveyard: Create a tapped 3/2 red and white Spirit creature token.
 //! This is a graveyard activated ability (activation_zone: Graveyard).

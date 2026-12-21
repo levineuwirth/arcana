@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harabaz Druid — `{1}{G}` 0/1 green Human Druid Ally.
 //! "{T}: Add X mana of any one color, where X is the number of Allies you
 //! control."

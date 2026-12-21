@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ultimate Green Goblin — `{1}{B/R}{B/R}` 5/4 Legendary Goblin Villain (B/R).
 //! "At the beginning of your upkeep, discard a card, then create a Treasure
 //!  token."

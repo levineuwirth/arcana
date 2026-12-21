@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Collectigull // Only the Best — `{2}{W}` // `{1}{W}` white Adventure creature.
 //! Creature: 1/1 Bird. Flying, protection from common (not in keyword catalog).
 //! Whenever Collectigull attacks, reveal top card of library. If it's a Booster Fun card, put it in hand.

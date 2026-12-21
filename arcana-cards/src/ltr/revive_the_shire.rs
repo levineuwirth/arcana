@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Revive the Shire — `{1}{G}` sorcery. "Return target permanent card
 //! from your graveyard to your hand. Create a Food token." The Food
 //! token's activated ability ({2},{T},sac→3 life) isn't modeled here —

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! YTDM — set module. Auto-created by land_cards.py; add a proper set summary when curating.
 pub mod sibsig_s_artisan;
 pub mod cunning_azurescale_divining_dive;

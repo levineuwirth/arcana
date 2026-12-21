@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Mime — `{1}{R}` 2/2 red Goblin Mime. "When you speak,
 //! sacrifice this creature." An Un-set card whose trigger is a
 //! real-world event ("you speak") with no game-state representation.

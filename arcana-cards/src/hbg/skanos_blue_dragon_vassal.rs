@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skanos, Blue Dragon Vassal — `{4}{G}{U}` 4/4 Legendary Dragon Ranger with
 //! Flying. Whenever Skanos attacks, another target attacking creature gains
 //! flying and gets +X/+0 until end of turn, where X is Skanos's power.

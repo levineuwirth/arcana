@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Streetwise Negotiator — `{1}{G}` 0/2 green Cat Citizen with Backup 1.
 //!
 //! "Backup 1 (When this creature enters, put a +1/+1 counter on target creature.

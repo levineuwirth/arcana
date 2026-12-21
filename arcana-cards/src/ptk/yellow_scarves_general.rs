@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yellow Scarves General — `{3}{R}` 2/2 Human Soldier.
 //! Horsemanship. "This creature can't block."
 //!

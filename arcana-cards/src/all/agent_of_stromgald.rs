@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agent of Stromgald — `{R}` 1/1 red Human Knight. "{R}: Add {B}."
 
 use arcana_core::effects::Effect;

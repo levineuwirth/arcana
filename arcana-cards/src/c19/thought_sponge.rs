@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thought Sponge — `{3}{U}` 1/1 Sponge.
 //! Flash.
 //! This creature enters with a number of +1/+1 counters on it equal to

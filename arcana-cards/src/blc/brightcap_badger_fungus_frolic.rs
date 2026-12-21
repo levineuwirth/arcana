@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brightcap Badger // Fungus Frolic — `{3}{G}` Badger Druid creature 3/4 (front face).
 //! "Each Fungus and Saproling you control has '{T}: Add {G}.'"
 //! "At the beginning of your end step, create a 1/1 green Saproling creature token."

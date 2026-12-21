@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Topsoil Turner — `{2}{G}` 2/4 Treefolk Druid with Reach.
 //! "When this creature enters, each Forest and Treefolk card in your hand
 //! perpetually gains '{T}: Add {G}{G}.'"

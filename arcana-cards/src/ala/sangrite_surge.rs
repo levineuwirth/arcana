@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sangrite Surge — `{4}{R}{G}` sorcery. Target creature gets +3/+3
 //! and gains double strike until end of turn.
 

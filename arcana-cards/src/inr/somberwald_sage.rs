@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Somberwald Sage — `{2}{G}` 0/1 green Human Druid. "{T}: Add three mana of
 //! any one color. Spend this mana only to cast creature spells."
 //!

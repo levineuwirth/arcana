@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enhanced Awareness — `{4}{U}` instant. "Draw three cards, then
 //! discard a card."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unnatural Restoration — `{1}{G}` sorcery. "Return target permanent card
 //! from your graveyard to your hand. Proliferate."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pestered Wellguard — `{3}{U}` 3/2 blue creature (Merfolk Soldier).
 //! "Whenever this creature becomes tapped, create a 1/1 blue and black
 //! Faerie creature token with flying."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stern Scolding — `{U}` instant. "Counter target creature spell
 //! with power or toughness 2 or less."
 

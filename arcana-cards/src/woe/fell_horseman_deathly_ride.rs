@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fell Horseman // Deathly Ride
 //!
 //! Creature face: `{3}{B}` Creature — Zombie Knight 3/3.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serene Sleuth — `{1}{W}` 2/2 Creature — Human Detective.
 //! When this creature enters, investigate (create a Clue token).
 //! At the beginning of combat on your turn, investigate for each goaded creature

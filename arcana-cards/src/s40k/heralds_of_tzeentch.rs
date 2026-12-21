@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heralds of Tzeentch — `{4}{U}` 3/3 blue Demon with Flying.
 //!
 //! Oracle text:

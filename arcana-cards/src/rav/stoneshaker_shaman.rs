@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stoneshaker Shaman — `{2}{R}` 1/1 red Creature — Human Shaman.
 //! "At the beginning of each player's end step, that player sacrifices an
 //! untapped land of their choice."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foulmire Knight // Profane Insight — `{B}` / `{2}{B}` Adventure
 //!
 //! Creature: `{B}` Creature — Zombie Knight (1/1)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pileated Provisioner — `{4}{W}` 3/4 Bird Scout with Flying.
 //! "When this creature enters, put a +1/+1 counter on target creature you
 //! control without flying."

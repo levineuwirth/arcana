@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nasty Little Rabbit — `{G}` 1/2 Rabbit.
 //! "Ferocious — At the beginning of combat on your turn, if you control a
 //! creature with power 4 or greater, put a +1/+1 counter on this creature."

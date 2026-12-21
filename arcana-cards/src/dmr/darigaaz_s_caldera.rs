@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darigaaz's Caldera — nonbasic land, subtype Lair (Planeshift).
 //! "When this land enters, sacrifice it unless you return a non-Lair
 //! land you control to its owner's hand." and "{T}: Add {B}, {R}, or

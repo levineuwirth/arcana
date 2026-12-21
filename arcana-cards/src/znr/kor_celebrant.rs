@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kor Celebrant — `{2}{W}` 1/4 white Kor Cleric.
 //! "Whenever this creature or another creature you control enters, you gain 1 life."
 

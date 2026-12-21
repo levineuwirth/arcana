@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scholar of Athreos — `{2}{W}` 1/4 Human Cleric.
 //! `{2}{B}: Each opponent loses 1 life. You gain life equal to the life lost this way.`
 

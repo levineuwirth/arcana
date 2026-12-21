@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hanweir Watchkeep // Bane of Hanweir — `{2}{R}` transforming DFC werewolf.
 //! Front (Hanweir Watchkeep — Creature — Human Warrior Werewolf, 1/5):
 //!   Defender.

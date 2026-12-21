@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haunted Angel — `{2}{W}` 3/3 Angel with Flying.
 //! When it dies, exile it and each other player creates a 3/3 black Angel
 //! creature token with flying.

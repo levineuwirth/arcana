@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brenard, Ginger Sculptor — `{1}{G}{W}{U}` 3/3 Legendary Human Artificer.
 //! * "Each creature you control that's a Food or a Golem gets +2/+2 and
 //!   has trample." — a filtered static anthem; GAP.

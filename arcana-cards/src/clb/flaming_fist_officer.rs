@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flaming Fist Officer — `{2}{W}` 2/2 white Creature — Gnome Soldier.
 //! "Whenever another creature you control leaves the battlefield, put a +1/+1 counter
 //! on this creature."

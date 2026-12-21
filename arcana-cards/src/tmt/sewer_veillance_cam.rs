@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sewer-veillance Cam — `{U}` Artifact.
 //! "Flash
 //! When this artifact enters or leaves the battlefield, you may tap or untap target creature.

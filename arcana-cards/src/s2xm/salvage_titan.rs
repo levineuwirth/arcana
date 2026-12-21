@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Salvage Titan — `{4}{B}{B}` 6/4 Artifact Creature — Golem.
 //! "You may sacrifice three artifacts rather than pay this spell's mana
 //!  cost." (alternative cost — not expressible.)

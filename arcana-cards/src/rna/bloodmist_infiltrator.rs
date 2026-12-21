@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodmist Infiltrator — `{2}{B}` 3/1 black Vampire. "Whenever this creature
 //! attacks, you may sacrifice another creature. If you do, this creature can't
 //! be blocked this turn."

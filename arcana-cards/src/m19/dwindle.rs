@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwindle — `{2}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -6/-0. When enchanted
 //!  creature blocks, destroy it."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alaborn Musketeer — `{1}{W}` 2/1 Human Soldier with Reach.
 //! Can block creatures with flying.
 //!

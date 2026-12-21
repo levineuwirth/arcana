@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tori D'Avenant, Fury Rider — `{1}{R}{R}{W}` 3/3 Legendary Human Knight.
 //! Vigilance, trample.
 //! Whenever Tori attacks: all OTHER attacking creatures you control get

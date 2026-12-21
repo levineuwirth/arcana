@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rainveil Rejuvenator — `{3}{G}` 2/4 Elephant Druid.
 //! "When this creature enters, you may mill three cards.
 //!  {T}: Add an amount of {G} equal to this creature's power."

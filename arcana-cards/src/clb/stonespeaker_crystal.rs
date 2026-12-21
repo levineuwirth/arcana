@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonespeaker Crystal — `{4}` artifact.
 //! "{T}: Add {C}{C}." and "{2}, {T}, Sacrifice this artifact: Exile
 //! any number of target players' graveyards. Draw a card."

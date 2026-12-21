@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mardu Hordechief — `{2}{W}` 2/3 Human Warrior.
 //! "Raid — When this creature enters, if you attacked this turn, create a 1/1
 //! white Warrior creature token."

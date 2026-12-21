@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unified Lunge — Sorcery (no mana cost). "Unified Lunge deals X
 //! damage to each player, where X is the number of Heads on the
 //! battlefield."

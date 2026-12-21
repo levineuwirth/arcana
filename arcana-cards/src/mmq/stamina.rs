@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stamina — `{2}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has vigilance. Sacrifice this Aura:
 //! Regenerate enchanted creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lae'zel, Vlaakith's Champion — `{2}{W}` 3/3 Legendary Gith Warrior.
 //!
 //! GAP: "If you would put one or more counters on a creature or planeswalker you

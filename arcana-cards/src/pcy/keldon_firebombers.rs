@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keldon Firebombers — `{3}{R}{R}` 3/3 red Human Soldier. "When this
 //! creature enters, each player sacrifices all lands they control
 //! except for three."

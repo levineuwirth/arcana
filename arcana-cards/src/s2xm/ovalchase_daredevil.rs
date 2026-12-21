@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ovalchase Daredevil — `{3}{B}` 4/2 black Human Pilot.
 //! "Whenever an artifact you control enters, you may return this card from your
 //! graveyard to your hand."

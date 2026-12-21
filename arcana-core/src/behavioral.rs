@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Behavioral smoke-probe — does a card's resolver actually DO anything?
 //!
 //! Layer-2 verify certifies a card's bones; the L3 stub check is purely

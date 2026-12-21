@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! See Red — `{1}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+1 and has first strike.
 //! At the beginning of your end step, if you didn't attack with a creature

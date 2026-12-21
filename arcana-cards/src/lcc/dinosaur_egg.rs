@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dinosaur Egg — `{1}{G}` 0/3 green Dinosaur Egg.
 //! "Evolve. When this creature dies, you may discover X, where X is its
 //! toughness."

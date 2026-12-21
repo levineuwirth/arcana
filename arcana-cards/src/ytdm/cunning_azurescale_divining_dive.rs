@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cunning Azurescale // Divining Dive — `{5}{U}` 5/5 blue Dragon.
 //! Flash, flying. "When this creature enters, secretly choose land or nonland.
 //! Seek two cards of the chosen kind."

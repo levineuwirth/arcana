@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lost in Thought — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack or block, and its
 //!  activated abilities can't be activated. Its controller may exile three

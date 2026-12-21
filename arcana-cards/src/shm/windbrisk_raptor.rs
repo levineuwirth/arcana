@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Windbrisk Raptor — `{5}{W}{W}` 5/7 Creature — Bird with Flying.
 //!
 //! Oracle text:

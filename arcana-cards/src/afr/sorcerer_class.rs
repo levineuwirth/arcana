@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sorcerer Class — `{U}{R}` Enchantment — Class.
 //! Level 1 (ETB): When this Class enters, draw two cards, then discard two cards.
 //! Level 2 ({U}{R}): Creatures you control have "{T}: Add {U} or {R}. Spend this

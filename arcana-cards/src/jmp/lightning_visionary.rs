@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Visionary — `{1}{R}` 2/1 Minotaur Shaman with Prowess.
 //! Prowess is not in the demonstrated `KeywordAbility` API;
 //! flagged for the verify pipeline. Keywords list is empty as a best-effort.

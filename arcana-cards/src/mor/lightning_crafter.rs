@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Crafter — `{3}{R}` 3/3 Goblin Shaman.
 //! Champion a Goblin or Shaman (ETB exile-or-sacrifice + leaves-the-battlefield
 //! return). `{T}: This creature deals 3 damage to any target.`

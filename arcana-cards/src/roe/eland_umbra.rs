@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eland Umbra — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +0/+4.
 //!  Umbra armor (If enchanted creature would be destroyed, instead

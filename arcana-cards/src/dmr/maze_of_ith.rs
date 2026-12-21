@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maze of Ith — nonbasic land (The Dark, 1983).
 //! "{T}: Untap target attacking creature. Prevent all combat damage that
 //! would be dealt to and dealt by that creature this turn." The untap and

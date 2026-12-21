@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dogged Detective — `{1}{B}` 2/1 Human Rogue.
 //! "When this creature enters, surveil 2."
 //! "Whenever an opponent draws their second card each turn, you may

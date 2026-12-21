@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chain Stasis — `{U}` instant. "You may tap or untap target
 //! creature. Then that creature's controller may pay {2}{U}. If the
 //! player does, they may copy this spell and may choose a new target

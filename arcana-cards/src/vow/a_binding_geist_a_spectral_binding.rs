@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Binding Geist // A-Spectral Binding — {1}{U} Creature — Spirit (front) 2/1 (blue)
 //! Whenever Binding Geist attacks, target creature an opponent controls gets -2/-0 until your next turn.
 //! Disturb {U} (cast from graveyard transformed)

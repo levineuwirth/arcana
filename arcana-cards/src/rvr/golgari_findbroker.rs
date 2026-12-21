@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golgari Findbroker — `{B}{B}{G}{G}` 3/4 black-green Creature — Elf Shaman.
 //! "When this creature enters, return target permanent card from your
 //! graveyard to your hand."

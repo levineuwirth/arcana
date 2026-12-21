@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kiki-Jiki, Mirror Breaker — `{2}{R}{R}{R}` 2/2 Legendary Creature —
 //! Goblin Shaman with Haste.
 //!

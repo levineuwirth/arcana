@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sandsteppe Scavenger — `{4}{G}` 2/2 green Dog Scout. "When this creature
 //! enters, bolster 2."
 //!

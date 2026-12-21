@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Augur — `{3}{U}` 2/2 Bird Wizard with Flying.
 //!
 //! Oracle:

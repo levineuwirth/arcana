@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dinosaurs on a Spaceship — `{4}{R}{W}` 7/7 Dinosaur.
 //! Vigilance, trample.
 //! "Other Dinosaurs you control get +1/+1 and have vigilance and trample."

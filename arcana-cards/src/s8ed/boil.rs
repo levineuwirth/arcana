@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boil — `{3}{R}` instant. "Destroy all Islands." Subtype-targeted
 //! land wipe via subtype_filter + ForEach.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Decommission — `{2}{W}` instant.
 //! "Destroy target artifact or enchantment.
 //! Revolt — If a permanent left the battlefield under your control this turn,

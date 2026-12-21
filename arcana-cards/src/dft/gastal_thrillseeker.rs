@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gastal Thrillseeker — `{B}{R}` 2/3 Lizard Berserker.
 //! Start your engines! (speed mechanic — unmodeled).
 //! When this creature enters, it deals 1 damage to target opponent and you

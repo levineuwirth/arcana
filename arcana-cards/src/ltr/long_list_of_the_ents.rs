@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Long List of the Ents — `{G}` Enchantment — Saga
 //!
 //! Chapters I-VI — Note a creature type that hasn't been noted for this Saga.

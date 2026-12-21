@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Olivia's Dragoon — `{1}{B}` 2/2 black Vampire Berserker.
 //! "Discard a card: This creature gains flying until end of turn."
 

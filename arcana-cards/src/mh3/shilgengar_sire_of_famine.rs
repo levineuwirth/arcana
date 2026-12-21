@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shilgengar, Sire of Famine — `{3}{B}{B}` 6/6 Legendary Creature —
 //! Elder Demon.
 //! Flying.

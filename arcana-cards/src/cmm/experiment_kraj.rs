@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Experiment Kraj — `{2}{G}{G}{U}{U}` 4/6 Legendary Ooze Mutant.
 //!
 //! Oracle:

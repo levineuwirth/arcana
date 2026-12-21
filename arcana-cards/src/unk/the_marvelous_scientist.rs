@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Marvelous Scientist — `{1}{U}{R}` 2/2 Legendary Human Wizard.
 //!
 //! As this creature enters, choose cosplay or science.

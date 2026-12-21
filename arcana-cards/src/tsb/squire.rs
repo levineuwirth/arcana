@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squire — vanilla 1/2 white creature for `{1}{W}`.
 //! Human Soldier with no abilities; pure stats.
 

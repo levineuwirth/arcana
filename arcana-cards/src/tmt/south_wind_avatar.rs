@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! South Wind Avatar — `{3}{B}` 3/4 Snake Spirit Avatar.
 //! Deathtouch.
 //! Whenever another creature you control dies, you gain life equal to its

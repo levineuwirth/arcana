@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Winter, Team Player — `{4}{R}` 3/3 legendary red Human Warrior.
 //! Convoke. Whenever you cast a noncreature spell, creatures you control get
 //! +1/+0 until end of turn.

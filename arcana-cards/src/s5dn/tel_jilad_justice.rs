@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tel-Jilad Justice — `{1}{G}` instant. "Destroy target artifact.
 //! Scry 2."
 

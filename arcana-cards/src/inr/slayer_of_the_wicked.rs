@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slayer of the Wicked — `{3}{W}` 3/2 white Human Soldier.
 //! "When this creature enters, you may destroy target Vampire, Werewolf, or Zombie."
 

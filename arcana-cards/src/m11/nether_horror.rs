@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nether Horror — vanilla 4/2 black creature for `{3}{B}`.
 //! No abilities; a Horror with power-skewed stats at four mana.
 

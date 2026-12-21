@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zhur-Taa Druid — `{R}{G}` 1/1 red-green Human Druid.
 //!
 //! {T}: Add {G}.

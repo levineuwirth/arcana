@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanguimancy — `{4}{B}` sorcery. "You draw X cards and you lose X
 //! life, where X is your devotion to black." X is computed at
 //! resolution via `script::devotion` (count of {B} pips among permanents

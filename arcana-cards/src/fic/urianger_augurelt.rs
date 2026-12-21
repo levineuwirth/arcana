@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urianger Augurelt — `{W}{U}` Legendary 1/3 Elf Advisor.
 //!
 //! Rules text:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Narci, Fable Singer — `{1}{W}{B}{G}` 3/3 Legendary Human Bard with
 //! Lifelink.
 //! "Whenever you sacrifice an enchantment, draw a card."

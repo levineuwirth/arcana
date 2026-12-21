@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wurmskin Forger — `{5}{G}{G}` 2/2 green Elf Warrior.
 //! "When this creature enters, distribute three +1/+1 counters among one, two,
 //! or three target creatures."

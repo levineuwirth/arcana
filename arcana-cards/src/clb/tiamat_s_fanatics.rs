@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tiamat's Fanatics — `{4}{R}` 4/3 Dragon Warrior.
 //! Haste.
 //! Myriad. (keyword not in the usable surface — GAP)

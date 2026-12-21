@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Transdimensional Bovine — `{2}{G}` 0/4 Creature — Ox Avatar with Flying.
 //!
 //! Flying.

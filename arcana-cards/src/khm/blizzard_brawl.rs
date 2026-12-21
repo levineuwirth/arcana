@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blizzard Brawl — `{G}` snow sorcery. "Choose target creature you
 //! control and target creature you don't control. If you control three
 //! or more snow permanents, the creature you control gets +1/+0 and

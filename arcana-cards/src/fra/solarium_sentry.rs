@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Solarium Sentry — `{G}{W}` 3/3 Cat Soldier.
 //! "Whenever an opponent casts a spell with mana value 2 or less, you gain
 //! 2 life."

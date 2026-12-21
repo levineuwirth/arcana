@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geological Appraiser — `{2}{R}{R}` 3/2 red Human Artificer.
 //! "When this creature enters, if you cast it, discover 3."
 

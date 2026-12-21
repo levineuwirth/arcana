@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nessian Demolok — `{3}{G}{G}` 3/3 Beast.
 //! Tribute 3; "When this creature enters, if tribute wasn't paid,
 //! destroy target noncreature permanent."

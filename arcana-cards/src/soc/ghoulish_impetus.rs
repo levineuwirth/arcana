@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghoulish Impetus — `{2}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1, has deathtouch, and is
 //!  goaded. When enchanted creature dies, return this card to the

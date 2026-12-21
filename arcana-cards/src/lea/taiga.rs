@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taiga — original dual land. "Land — Mountain Forest", "({T}: Add {R} or
 //! {G}.)". Enters untapped with no drawback (no `enters_with`); two basic
 //! land subtypes plus the two mana abilities.

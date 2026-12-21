@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragonfly Swarm — `{1}{U}{R}` */3 Dragon Insect.
 //! Flying, ward {1}.
 //! Its power is equal to the number of noncreature, nonland cards in your

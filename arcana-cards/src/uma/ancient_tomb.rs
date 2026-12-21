@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Tomb — nonbasic land (Tempest).
 //! "{T}: Add {C}{C}. This land deals 2 damage to you."
 //!

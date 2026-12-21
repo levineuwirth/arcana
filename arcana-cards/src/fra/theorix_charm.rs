@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Theorix Charm — `{U}{B}` instant.
 //! "Choose one —
 //! • Counter target noncreature spell unless its controller pays {2}.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thalisse, Reverent Medium — `{3}{W}{B}` Legendary 3/4 white/black
 //! Human Cleric. "At the beginning of each end step, create X 1/1 white
 //! Spirit creature tokens with flying, where X is the number of tokens

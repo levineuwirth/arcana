@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akoum Flameseeker — `{2}{R}` 3/2 red Creature — Human Shaman Ally.
 //! Cohort — {T}, Tap an untapped Ally you control: Discard a card. If you do, draw a card.
 //! GAP: Cohort "tap an untapped Ally you control" — additional tap-an-ally cost not in ActivationCost.

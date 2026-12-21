@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Splinter, Hamato Yoshi — `{1}{B}` 1/3 Legendary Mutant Ninja Rat.
 //! Sneak {B}; Menace; "Other Ninjas you control get +1/+1."
 //!

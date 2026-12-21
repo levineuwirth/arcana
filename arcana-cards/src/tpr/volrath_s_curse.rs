@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volrath's Curse — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack or block, and its
 //! activated abilities can't be activated. That creature's controller may

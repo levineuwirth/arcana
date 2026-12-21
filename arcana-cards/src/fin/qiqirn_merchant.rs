@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Qiqirn Merchant — `{2}{U}` 1/4 blue Beast Citizen.
 //!
 //! `{1}`, `{T}`: Draw a card, then discard a card.

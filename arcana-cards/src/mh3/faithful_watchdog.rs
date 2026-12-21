@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faithful Watchdog — `{G}{W}` 0/0 Dog with Vigilance.
 //! "This creature enters with three +1/+1 counters on it."
 //!

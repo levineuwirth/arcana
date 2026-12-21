@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Gigamole — `{3}{B}` 2/3 Mole Horror. "When this creature enters,
 //! mill three cards. You may put a creature card from among the cards milled
 //! this way into your hand. If you don't, put a +1/+1 counter on this

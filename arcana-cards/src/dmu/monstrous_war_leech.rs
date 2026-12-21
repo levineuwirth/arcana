@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monstrous War-Leech — `{3}{B}` */* Leech Horror.
 //!
 //! Oracle:

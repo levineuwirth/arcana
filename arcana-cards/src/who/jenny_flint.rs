@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jenny Flint — `{1}{U}{R}` 2/2 Legendary Human Detective.
 //! Partner with Madame Vastra.
 //! First strike.

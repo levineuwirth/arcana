@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ugin's Conjurant — `{X}` 0/0 Spirit Monk.
 //! "This creature enters with X +1/+1 counters on it." — X is the cast
 //! mana-value, which has no PendingTrigger accessor in this shape, so

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mayael's Aria — `{R}{G}{W}` enchantment.
 //! "At the beginning of your upkeep, put a +1/+1 counter on each creature
 //! you control if you control a creature with power 5 or greater. Then you

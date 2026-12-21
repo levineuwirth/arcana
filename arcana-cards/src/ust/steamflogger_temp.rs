@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steamflogger Temp — `{1}{R}` 2/1 red Goblin Rigger.
 //! "{6}, {T}: This creature assembles a Contraption."
 //!

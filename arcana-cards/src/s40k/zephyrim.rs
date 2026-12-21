@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zephyrim — `{3}{W}` 3/3 Human Warrior.
 //!
 //! "Squad {2} (As an additional cost to cast this spell, you may pay {2}

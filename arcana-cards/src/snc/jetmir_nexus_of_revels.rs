@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jetmir, Nexus of Revels — `{1}{R}{G}{W}` 5/4 Legendary Cat Demon.
 //!
 //! Oracle:

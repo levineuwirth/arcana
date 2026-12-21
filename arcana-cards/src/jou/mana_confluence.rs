@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mana Confluence — nonbasic land (Journey into Nyx, 2014).
 //! "{T}, Pay 1 life: Add one mana of any color." Modeled as five
 //! mana abilities, one per WUBRG color, each costing tap + 1 life —

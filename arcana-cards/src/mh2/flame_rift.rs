@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flame Rift — `{1}{R}` sorcery. "Deals 4 damage to each player."
 
 use arcana_core::effects::Effect;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Freejam Regent — `{4}{R}{R}` 4/4 Creature — Cat Dragon with Flying.
 //! Improvise (a cast-time cost-reduction mechanic — not an available
 //! KeywordAbility variant, so it is GAP'd; only Flying is recorded).

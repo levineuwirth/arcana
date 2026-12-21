@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Koma, World-Eater — `{3}{G}{G}{U}{U}` 8/12 Legendary green/blue Serpent.
 //!
 //! * "This spell can't be countered." — a static cast-property; not

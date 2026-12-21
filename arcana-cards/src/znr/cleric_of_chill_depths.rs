@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cleric of Chill Depths — `{1}{U}` 1/3 blue Merfolk Cleric.
 //! "Whenever this creature blocks a creature, that creature doesn't
 //! untap during its controller's next untap step."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Water Tribe Captain — `{2}{W}` 3/3 white Human Soldier Ally.
 //! "{5}: Creatures you control get +1/+1 until end of turn."
 

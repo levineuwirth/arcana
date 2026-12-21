@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devoted Retainer — `{W}` 1/1 Human Samurai with Bushido 1.
 //! Champions of Kamigawa common; a humble one-drop samurai that gets
 //! +1/+1 whenever it blocks or becomes blocked.

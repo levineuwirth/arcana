@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fungal Sprouting — `{3}{G}` sorcery. "Create X 1/1 green Saproling
 //! creature tokens, where X is the greatest power among creatures you
 //! control."

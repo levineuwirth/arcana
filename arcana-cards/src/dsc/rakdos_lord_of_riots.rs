@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos, Lord of Riots — `{B}{B}{R}{R}` 6/6 Legendary Creature — Demon.
 //!
 //! Flying, trample

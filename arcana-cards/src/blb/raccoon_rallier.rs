@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raccoon Rallier — `{1}{R}` 2/2 Creature — Raccoon Bard.
 //! `{T}: Target creature you control gains haste until end of turn. Activate only as a sorcery.`
 

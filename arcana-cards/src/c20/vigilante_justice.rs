@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vigilante Justice — `{3}{R}` enchantment.
 //! "Whenever a Human you control enters, this enchantment deals 1
 //! damage to any target."

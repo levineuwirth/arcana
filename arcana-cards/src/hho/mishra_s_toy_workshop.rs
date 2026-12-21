@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mishra's Toy Workshop — nonbasic land (Unfinity, 2022).
 //! "{T}: Add {C}{C}{C}. Spend this mana only on spells and abilities
 //! that put tokens onto the battlefield. Use toys to represent the

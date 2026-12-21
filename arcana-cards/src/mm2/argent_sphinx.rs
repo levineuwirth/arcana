@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Argent Sphinx — `{2}{U}{U}` 4/3 Sphinx with Flying.
 //! "Metalcraft — {U}: Exile this creature. Return it to the
 //!  battlefield under your control at the beginning of the next end

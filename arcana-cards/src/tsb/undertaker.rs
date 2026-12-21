@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undertaker — `{1}{B}` 1/1 black Human Spellshaper.
 //! "{B}, {T}, Discard a card: Return target creature card from your graveyard to your hand."
 //!

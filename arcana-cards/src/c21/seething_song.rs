@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seething Song — `{2}{R}` instant. "Add {R}{R}{R}{R}{R}."
 
 use arcana_core::effects::Effect;

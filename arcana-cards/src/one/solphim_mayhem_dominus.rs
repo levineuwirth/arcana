@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Solphim, Mayhem Dominus — `{2}{R}{R}` 5/4 Legendary Phyrexian Horror.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lumengrid Gargoyle — `{6}` 4/4 Artifact Creature — Gargoyle with Flying.
 //! Colorless artifact creature.
 //!

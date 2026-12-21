@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Detention Vortex — `{W}` enchantment — Aura.
 //! "Enchant nonland permanent. Enchanted permanent can't attack or block, and
 //!  its activated abilities can't be activated. {3}: Destroy this Aura. Only

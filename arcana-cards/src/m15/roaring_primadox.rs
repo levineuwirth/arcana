@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roaring Primadox — `{3}{G}` 4/4 green Beast.
 //! "At the beginning of your upkeep, return a creature you control to
 //! its owner's hand."

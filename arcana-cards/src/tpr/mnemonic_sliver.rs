@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mnemonic Sliver — `{2}{U}` 2/2 Creature — Sliver.
 //! All Slivers have "{2}, Sacrifice this permanent: Draw a card."
 //! GAP: "All Slivers have [ability]" — continuous grant-ability effect not in catalog.

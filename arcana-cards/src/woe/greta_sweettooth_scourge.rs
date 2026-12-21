@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greta, Sweettooth Scourge — `{1}{B}{G}` 3/3 Legendary Human Warrior.
 //! When Greta enters, create a Food token.
 //! {G}, Sacrifice a Food: Put a +1/+1 counter on target creature. Sorcery

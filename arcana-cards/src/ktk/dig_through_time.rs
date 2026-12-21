@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dig Through Time — `{6}{U}{U}` instant with Delve. (GAP: the printed effect
 //! is "look at the top seven cards, put two into your hand, rest on the bottom"
 //! — selection from seven isn't expressible with the single-pick dig effect, so

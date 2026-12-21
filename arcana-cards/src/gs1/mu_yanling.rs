@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mu Yanling — `{4}{U}{U}` Legendary Planeswalker — Yanling,
 //! starting loyalty 5.
 //!

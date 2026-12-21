@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savaen Elves — `{G}` 1/1 green Elf.
 //! "{G}{G}, {T}: Destroy target Aura attached to a land."
 //! GAP: "Aura attached to a land" filter not in ObjectFilter.

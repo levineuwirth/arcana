@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhox — `{4}{G}{G}` 5/5 Rhino Beast.
 //! - "You may have this creature assign its combat damage as though it
 //!   weren't blocked" is a static combat-damage modifier with no engine

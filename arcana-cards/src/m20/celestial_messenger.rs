@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celestial Messenger — `{2}{U}{U}` 3/2 Bird Spirit with Flash and
 //! Flying.
 //! "This creature gets +1/+1 as long as you control a Yanling

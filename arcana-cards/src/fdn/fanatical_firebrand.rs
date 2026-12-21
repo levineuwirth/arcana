@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fanatical Firebrand — `{R}` 1/1 Goblin Pirate with Haste.
 //! "{T}, Sacrifice this creature: It deals 1 damage to any target."
 

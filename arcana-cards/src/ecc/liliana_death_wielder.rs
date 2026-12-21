@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana, Death Wielder — `{5}{B}{B}` Legendary Planeswalker — Liliana.
 //! Starting loyalty inferred 6.
 //! +2: Put a -1/-1 counter on up to one target creature.

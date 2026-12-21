@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necromaster Dragon — `{3}{U}{B}` 4/4 Dragon with Flying.
 //!
 //! * Flying — keyword.

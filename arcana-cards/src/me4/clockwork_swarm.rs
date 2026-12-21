@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clockwork Swarm — `{4}` 0/3 colorless Artifact Creature — Insect.
 //!
 //! This creature enters with four +1/+0 counters on it.

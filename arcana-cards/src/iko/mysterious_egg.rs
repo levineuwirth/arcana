@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mysterious Egg — `{1}` 0/2 colorless Creature — Egg.
 //! "Whenever this creature mutates, put a +1/+1 counter on it."
 //! GAP: trigger "whenever this creature mutates" — no TriggerCondition for

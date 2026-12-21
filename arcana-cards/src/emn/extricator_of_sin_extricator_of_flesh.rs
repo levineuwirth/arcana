@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Extricator of Sin // Extricator of Flesh — `{2}{W}` Human Cleric creature 0/3.
 //!
 //! Front face (Extricator of Sin):

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Take Possession — `{5}{U}{U}` enchantment — Aura.
 //! "Split second. Enchant permanent. You control enchanted permanent."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frantic Firebolt — `{2}{R}` instant. "Frantic Firebolt deals X
 //! damage to target creature, where X is 2 plus the number of cards
 //! in your graveyard that are instant cards, sorcery cards, and/or

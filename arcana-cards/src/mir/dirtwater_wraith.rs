@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dirtwater Wraith — `{3}{B}` 1/3 Wraith.
 //! Swampwalk; `{B}: This creature gets +1/+0 until end of turn.`
 

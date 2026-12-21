@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood Seeker — `{1}{B}` 1/1 black creature. "Whenever a creature an
 //! opponent controls enters, you may have that player lose 1 life."
 

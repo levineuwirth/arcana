@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Needleshot Gourna — `{4}{G}{G}` 3/6 Beast with Reach.
 //!
 //! # Rules references

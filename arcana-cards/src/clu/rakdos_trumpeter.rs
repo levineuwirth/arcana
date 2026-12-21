@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos Trumpeter — `{1}{B}` 1/3 Creature — Human Shaman.
 //!
 //! * Menace.

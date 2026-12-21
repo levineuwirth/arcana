@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treasure Hunter — `{2}{W}` 2/2 white Creature — Human.
 //! "When this creature enters, you may return target artifact card from your
 //! graveyard to your hand."

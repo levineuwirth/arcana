@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rush of Vitality — `{1}{B}` instant. Target creature gets +1/+0 and
 //! gains lifelink and indestructible until end of turn.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dusk's Landing — `{B}` sorcery. "Draw a card. If an opponent
 //! lost life this turn and you gained life this turn, seek two
 //! Vampire cards instead." GAP: 'opponent lost life this turn /

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burning-Tree Shaman — `{1}{R}{G}` 3/4 red-green Creature — Centaur Shaman.
 //! "Whenever a player activates an ability that isn't a mana ability, this
 //! creature deals 1 damage to that player."

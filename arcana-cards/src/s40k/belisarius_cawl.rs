@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Belisarius Cawl — `{2}{W}{U}` 2/4 Legendary Artifact Creature — Human.
 //!
 //! Ultima Founding — {T}, Tap two untapped artifacts you control: Create a

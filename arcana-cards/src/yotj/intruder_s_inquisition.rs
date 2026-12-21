@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Intruder's Inquisition — `{B}{R}` sorcery. "Target creature you
 //! control deals damage equal to its power to target creature an
 //! opponent controls. If excess damage was dealt to a creature this

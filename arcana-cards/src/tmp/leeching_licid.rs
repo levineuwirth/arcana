@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leeching Licid — `{1}{B}` 1/1 Licid.
 //! "{B}, {T}: This creature loses this ability and becomes an Aura
 //! enchantment with enchant creature. Attach it to target creature.

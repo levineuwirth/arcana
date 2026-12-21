@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Radha's Firebrand — `{1}{R}` 3/1 Human Warrior. (Domain — not a usable
 //! KeywordAbility variant; the Domain cost-reduction is on the activated
 //! ability via `ActivationCost::cost_reduction`.)

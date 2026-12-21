@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fiend Artisan — `{B/G}{B/G}` 1/1 Creature — Nightmare.
 //! Gets +1/+1 for each creature card in your graveyard (static — GAP'd).
 //! {X}{B/G}, {T}, Sacrifice another creature: Search your library for a

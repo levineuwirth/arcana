@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serpent-Blade Assailant — `{2}{G}` 2/1 Elf Warrior with Backup 1 and
 //! Deathtouch.
 //! "Backup 1 (When this creature enters, put a +1/+1 counter on target

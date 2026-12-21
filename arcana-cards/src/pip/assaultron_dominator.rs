@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Assaultron Dominator — `{1}{R}` 2/2 Artifact Creature — Robot.
 //! "When this creature enters, you get {E}{E}. Whenever an artifact
 //! creature you control attacks, you may pay {E}. If you do, put your

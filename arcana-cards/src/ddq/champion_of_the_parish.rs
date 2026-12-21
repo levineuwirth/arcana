@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Champion of the Parish — `{W}` 1/1 white Human Soldier. "Whenever another
 //! Human you control enters, put a +1/+1 counter on this creature."
 //! ZoneChange trigger on friendly Human ETB; add +1/+1 counter to self.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arvad of the Weatherlight — `{2}{W}{B}` 3/4 Legendary Human Knight.
 //! "Rulebreaker — (Commander deck-building rule). Whenever Arvad deals
 //! combat damage to an opponent, you may put a legendary permanent card

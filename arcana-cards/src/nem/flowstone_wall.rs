@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flowstone Wall — `{2}{R}` 0/6 Wall with Defender.
 //! "{R}: This creature gets +1/-1 until end of turn."
 

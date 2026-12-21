@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Saheeli, Filigree Master — `{2}{U}{R}` Legendary Planeswalker — Saheeli, starting loyalty 3.
 //! +1: Scry 2, then if you control an artifact, draw a card (resolution-time conditional draw).
 //! −2: Create two 1/1 colorless Thopter artifact creature tokens with flying. (haste-until-eot rider GAP'd)

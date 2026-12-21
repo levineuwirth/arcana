@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ersatz Gnomes — `{3}` 1/1 Artifact Creature — Gnome.
 //! "{T}: Target spell becomes colorless."
 //! "{T}: Target permanent becomes colorless until end of turn."

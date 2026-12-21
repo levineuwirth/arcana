@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witchstalker — `{1}{G}{G}` 3/3 Wolf with Hexproof.
 //! "Whenever an opponent casts a blue or black spell during your turn,
 //! put a +1/+1 counter on this creature."

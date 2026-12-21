@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Neurok Prodigy — `{2}{U}` 2/1 Human Wizard with Flying.
 //! "Discard an artifact card: Return this creature to its owner's hand."
 

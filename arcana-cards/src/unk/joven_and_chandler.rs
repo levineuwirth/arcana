@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Joven and Chandler — `{3}{R}{R}` 3/3 Legendary Human Rogue.
 //! Backup 2 (ETB: put two +1/+1 counters on target creature; if another
 //! creature, it gains this card's abilities until end of turn — the

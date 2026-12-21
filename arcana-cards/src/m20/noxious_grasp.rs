@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noxious Grasp — `{1}{B}` instant. "Destroy target creature or
 //! planeswalker that's green or white. You gain 1 life."
 

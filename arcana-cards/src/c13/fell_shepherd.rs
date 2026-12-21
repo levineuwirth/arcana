@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fell Shepherd — `{5}{B}{B}` 8/6 black Avatar.
 //! "Whenever this creature deals combat damage to a player, you may return
 //! to your hand all creature cards that were put into your graveyard from

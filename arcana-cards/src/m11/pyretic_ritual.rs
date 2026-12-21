@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyretic Ritual — `{1}{R}` instant. "Add {R}{R}{R}."
 
 use arcana_core::effects::Effect;

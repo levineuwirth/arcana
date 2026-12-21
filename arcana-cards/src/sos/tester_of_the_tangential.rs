@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tester of the Tangential — `{1}{U}` 1/1 Djinn Wizard.
 //! Increment (Whenever you cast a spell, if the mana you spent is greater than
 //!   this creature's power or toughness, put a +1/+1 counter on it.)

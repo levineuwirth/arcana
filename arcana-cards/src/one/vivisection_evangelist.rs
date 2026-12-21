@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vivisection Evangelist — `{3}{W}{B}` 4/4 Phyrexian Cleric with Vigilance.
 //! "Corrupted — When this creature enters, if an opponent has three or
 //!  more poison counters, destroy target creature or planeswalker an

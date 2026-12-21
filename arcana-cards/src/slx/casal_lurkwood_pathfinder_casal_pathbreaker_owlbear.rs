@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Casal, Lurkwood Pathfinder // Casal, Pathbreaker Owlbear — `{3}{G}` green
 //! Legendary Creature — Tiefling Druid (3/3) / Legendary Creature — Bird Bear.
 //!

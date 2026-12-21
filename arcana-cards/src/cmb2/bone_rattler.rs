@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bone Rattler — `{3}{B}{B}` 4/4 black Skeleton.
 //! "When Bone Rattler is put into your graveyard from anywhere, exile it. When you do,
 //! create four Reassembling Skeleton token cards and put them into your graveyard."

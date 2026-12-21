@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temple Bell — `{3}` artifact (Magic 2011, 2010).
 //! "{T}: Each player draws a card."
 

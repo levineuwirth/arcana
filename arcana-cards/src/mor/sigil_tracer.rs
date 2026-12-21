@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigil Tracer — `{1}{U}{U}` 2/2 blue Merfolk Wizard.
 //! "{1}{U}, Tap two untapped Wizards you control: Copy target instant or
 //! sorcery spell. You may choose new targets for the copy."

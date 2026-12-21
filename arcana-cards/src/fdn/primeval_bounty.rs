@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primeval Bounty — `{5}{G}` enchantment.
 //! "Whenever you cast a creature spell, create a 3/3 green Beast creature token.
 //! Whenever you cast a noncreature spell, put three +1/+1 counters on target

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Djinni Windseer — `{3}{U}` 3/3 Djinn with Flying.
 //! "When this creature enters, roll a d20. 1-9: Scry 1. 10-19: Scry 2.
 //! 20: Scry 3." (d20 roll has no primitive; effect GAP'd.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aladdin's Lamp — `{10}` artifact.
 //! "{X}, {T}: The next time you would draw a card this turn, instead
 //! look at the top X cards of your library, put all but one of them on

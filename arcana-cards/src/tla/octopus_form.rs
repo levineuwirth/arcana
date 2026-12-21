@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Octopus Form — `{U}` instant. Target creature you control gets +1/+1
 //! and gains hexproof until end of turn. Untap it.
 

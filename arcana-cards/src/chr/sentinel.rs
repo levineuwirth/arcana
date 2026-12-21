@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sentinel — `{4}` 1/1 colorless Artifact Creature — Shapeshifter.
 //! "{0}: Change this creature's base toughness to 1 plus the power of target
 //! creature blocking or blocked by this creature. (This effect lasts

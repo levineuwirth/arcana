@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timid Shieldbearer — `{1}{W}` 2/2 white Kithkin Soldier. "{4}{W}: Creatures
 //! you control get +1/+1 until end of turn."
 

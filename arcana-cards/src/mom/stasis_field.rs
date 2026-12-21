@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stasis Field — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has base power and toughness 0/2,
 //!  has defender, and loses all other abilities."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wisecrack — `{2}{R}` instant. "Target creature deals damage equal
 //! to its power to itself. If that creature is attacking, Wisecrack
 //! deals 2 damage to that creature's controller." The attacking rider

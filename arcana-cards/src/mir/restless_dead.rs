@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Restless Dead — `{1}{B}` 1/1 Creature — Skeleton.
 //! `{B}: Regenerate this creature.`
 

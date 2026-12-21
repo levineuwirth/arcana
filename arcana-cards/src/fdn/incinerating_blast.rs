@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Incinerating Blast — `{4}{R}` Sorcery.
 //! "Incinerating Blast deals 6 damage to target creature.
 //! You may discard a card. If you do, draw a card."

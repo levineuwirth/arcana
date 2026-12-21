@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vermin Gorger — `{1}{B}` 2/2 Vampire.
 //! `{T}, Sacrifice another creature: Each opponent loses 2 life and you gain 2 life.`
 //! GAP: ActivationCost has no "sacrifice another creature" field (only sacrifice self).

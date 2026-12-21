@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noble Hierarch — `{G}` 0/1 Human Druid with Exalted.
 //!
 //! Oracle:

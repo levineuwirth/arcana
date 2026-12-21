@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Jolly Balloon Man — `{1}{R}{W}` Legendary 1/4 Human Clown with Haste.
 //! "{1}, {T}: Create a token that's a copy of another target creature you
 //! control, except it's a 1/1 red Balloon creature in addition to its other

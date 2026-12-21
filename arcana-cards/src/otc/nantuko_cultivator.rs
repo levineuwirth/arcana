@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nantuko Cultivator — `{3}{G}` 2/2 green Insect Druid. "When this
 //! creature enters, you may discard any number of land cards. Put that
 //! many +1/+1 counters on this creature and draw that many cards."

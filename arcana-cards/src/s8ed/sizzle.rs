@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sizzle — `{2}{R}` sorcery. "Sizzle deals 3 damage to each opponent."
 
 use arcana_core::effects::Effect;

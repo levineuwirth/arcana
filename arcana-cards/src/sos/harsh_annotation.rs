@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harsh Annotation — `{1}{W}` instant. "Destroy target creature. Its
 //! controller creates a 1/1 white and black Inkling creature token
 //! with flying."

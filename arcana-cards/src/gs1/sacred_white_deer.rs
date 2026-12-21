@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sacred White Deer — `{1}{G}` 2/2 green Elk.
 //! "{3}{G}, {T}: You gain 4 life. Activate only if you control a Yanggu planeswalker."
 //! "only if you control a Yanggu planeswalker" modeled via

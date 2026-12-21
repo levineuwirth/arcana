@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lurking Roper — `{2}{G}` 4/5 Horror.
 //!
 //! "This creature doesn't untap during your untap step." (static restriction —

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mind Meanderer — `{3}{G}{U}{U}` 4/4 green/blue Bird Fish Illusion.
 //! Flying
 //! This creature has vigilance as long as you control a Jace planeswalker.

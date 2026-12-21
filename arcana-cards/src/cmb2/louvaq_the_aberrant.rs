@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Louvaq, the Aberrant — `{2}{G}{U}` 3/4 Legendary Mutant.
 //! "Protection from modified creatures.
 //!  At the beginning of each player's end step, you may put a +1/+1

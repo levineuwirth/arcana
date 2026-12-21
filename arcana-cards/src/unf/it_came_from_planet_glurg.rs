@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! It Came from Planet Glurg — `{X}{X}{G}{U}` 0/0 Legendary Creature — Alien Ooze.
 //! "You may have It Came from Planet Glurg enter as a copy of X different
 //! creatures on the battlefield." — an enters-as-a-copy(-of-multiple)

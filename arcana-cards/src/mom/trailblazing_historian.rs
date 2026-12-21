@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trailblazing Historian — `{1}{R}` 1/3 Creature — Human Shaman. Red.
 //! Haste.
 //! "{T}: Another target creature gains haste until end of turn." — the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Changeling Outcast — `{B}` 1/1 Shapeshifter with Changeling.
 //! "Changeling (this card is every creature type.)
 //!  This creature can't block and can't be blocked."

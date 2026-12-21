@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xyris, the Writhing Storm — `{2}{G}{U}{R}` 3/5 Legendary Snake Leviathan (G/U/R).
 //! Flying.
 //! Whenever an opponent draws a card except the first one they draw in each of

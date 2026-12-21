@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battlefield entry that can pause before the move for a decision its
 //! controller makes as the permanent enters: an optional life payment
 //! (A1.5bj) or the reveal of a card from hand. The request owns the entry

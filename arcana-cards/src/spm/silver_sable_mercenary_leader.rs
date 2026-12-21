@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silver Sable, Mercenary Leader — `{2}{W}` 2/3 Legendary Creature —
 //! Human Mercenary Hero.
 //!

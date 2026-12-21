@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! District Mascot — `{G}` 0/0 Dog Mount.
 //! This creature enters with a +1/+1 counter on it.
 //! {1}{G}, Remove two +1/+1 counters from this creature: Destroy target

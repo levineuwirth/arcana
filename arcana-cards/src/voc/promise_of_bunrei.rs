@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Promise of Bunrei — `{2}{W}` enchantment.
 //! "When a creature you control dies, sacrifice this enchantment. If you
 //! do, create four 1/1 colorless Spirit creature tokens."

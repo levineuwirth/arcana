@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rush of Knowledge — `{4}{U}` sorcery, "Draw cards equal to the greatest
 //! mana value among permanents you control."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oona's Blackguard — `{1}{B}` 1/1 Faerie Rogue. Flying.
 //! "Each other Rogue creature you control enters with an additional +1/+1 counter on it." (GAP — ETB-counter static replacement)
 //! "Whenever a creature you control with a +1/+1 counter on it deals combat damage to a

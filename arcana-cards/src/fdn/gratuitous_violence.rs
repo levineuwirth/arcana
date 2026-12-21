@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gratuitous Violence — `{2}{R}{R}{R}` enchantment. "If a creature you
 //! control would deal damage to a permanent or player, it deals double
 //! that damage instead."

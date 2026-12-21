@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doom Blade — `{1}{B}` instant. Destroy target nonblack creature.
 
 use arcana_core::effects::Effect;

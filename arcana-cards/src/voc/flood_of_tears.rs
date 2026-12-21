@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flood of Tears — `{4}{U}{U}` sorcery. "Return all nonland
 //! permanents to their owners' hands. If you return four or more
 //! nontoken permanents you control this way, you may put a permanent

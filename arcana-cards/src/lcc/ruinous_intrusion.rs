@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruinous Intrusion — `{3}{G}` instant. "Exile target artifact or
 //! enchantment. Put X +1/+1 counters on target creature you control,
 //! where X is the mana value of the permanent exiled this way."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trash Panda — `{4}{B}{G}` 5/5 Raccoon Bear.
 //! When it enters, exile target opponent's graveyard and create a Food
 //! token per creature card exiled this way. When it dies, put it into a

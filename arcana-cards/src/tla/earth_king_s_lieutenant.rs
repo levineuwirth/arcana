@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earth King's Lieutenant — `{G}{W}` 1/1 Human Soldier Ally with Trample.
 //! "When this creature enters, put a +1/+1 counter on each other Ally
 //!  creature you control."

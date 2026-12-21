@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lucent Liminid — `{3}{W}{W}` 3/3 Enchantment Creature — Elemental with Flying.
 //!
 //! # Rules references

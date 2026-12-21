@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyfire Kirin — `{2}{R}{R}` 3/3 Legendary Kirin Spirit with Flying.
 //! "Whenever you cast a Spirit or Arcane spell, you may gain control of
 //! target creature with that spell's mana value until end of turn."

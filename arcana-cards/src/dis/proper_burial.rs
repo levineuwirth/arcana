@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Proper Burial — `{3}{W}` enchantment.
 //! "Whenever a creature you control dies, you gain life equal to that
 //! creature's toughness."

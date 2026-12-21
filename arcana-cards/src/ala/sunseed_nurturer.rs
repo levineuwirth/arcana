@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunseed Nurturer — `{2}{W}` 1/1 Human Druid Wizard.
 //!
 //! Oracle:

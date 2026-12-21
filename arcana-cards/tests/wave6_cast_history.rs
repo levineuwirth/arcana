@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! End-to-end integration tests for Wave 6 (PR #56 cast-history wave),
 //! proving post-resolution `turn_casts` persistence across empty stacks:
 //! - Radagast of Rhosgobel (discounts + flashes ONLY the 1st creature spell even after stack empties)

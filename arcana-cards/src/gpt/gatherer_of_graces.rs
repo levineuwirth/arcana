@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gatherer of Graces — `{1}{G}` 1/2 Creature — Human Druid (green).
 //!
 //! * "This creature gets +1/+1 for each Aura attached to it." — a power/

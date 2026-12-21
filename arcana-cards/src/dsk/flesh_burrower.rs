@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flesh Burrower — `{1}{G}` 2/2 Insect with Deathtouch.
 //! "Whenever this creature attacks, another target creature you control gains deathtouch
 //! until end of turn."

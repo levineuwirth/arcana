@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonecloaker — `{2}{W}` 3/2 Gargoyle with Flash and Flying.
 //! ETB 1: return a creature you control to its owner's hand.
 //! ETB 2: exile target card from a graveyard.

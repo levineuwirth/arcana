@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vibrance — `{3}{R/G}{R/G}` 4/4 red-green Elemental Incarnation (Evoke).
 //! "When this creature enters, if {R}{R} was spent to cast it, this creature
 //!  deals 3 damage to any target.

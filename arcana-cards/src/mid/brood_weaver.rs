@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brood Weaver — `{3}{G}` 2/4 Spider with Reach.
 //! When this creature dies, create a 1/2 green Spider creature token with
 //! reach.

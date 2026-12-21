@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Martyr of Frost — `{U}` 1/1 Creature — Human Wizard.
 //! `{2}, Reveal X blue cards from your hand, Sacrifice this creature: Counter target spell
 //!  unless its controller pays {X}.`

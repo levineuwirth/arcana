@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of Stromgald — `{B}{B}` 2/1 Creature — Human Knight.
 //!
 //! * Protection from white.

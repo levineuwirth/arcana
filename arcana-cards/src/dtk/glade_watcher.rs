@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glade Watcher — `{1}{G}` 3/3 Elemental with Defender.
 //! "Formidable — {G}: This creature can attack this turn as though it
 //! didn't have defender. Activate only if creatures you control have

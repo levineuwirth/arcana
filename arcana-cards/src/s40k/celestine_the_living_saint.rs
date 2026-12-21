@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celestine, the Living Saint — `{4}{W}` 3/4 Legendary Human Warrior.
 //! Flying, lifelink.
 //! "Healing Tears — At the beginning of your end step, return target creature

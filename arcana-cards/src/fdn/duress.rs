@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duress — `{B}` sorcery, "Target opponent reveals their hand. You choose a
 //! noncreature, nonland card from it. That player discards that card."
 //!

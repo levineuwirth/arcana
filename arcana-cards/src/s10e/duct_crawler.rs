@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duct Crawler — `{R}` 1/1 red Insect.
 //! "{1}{R}: Target creature can't block this creature this turn."
 //!

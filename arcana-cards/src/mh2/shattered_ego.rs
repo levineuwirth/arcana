@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shattered Ego — `{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -3/-0.
 //!  {3}{U}{U}: Put enchanted creature into its owner's library third

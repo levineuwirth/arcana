@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunderbond Vanguard — `{2}{W}` */* Human Warrior (W).
 //!
 //! Oracle:

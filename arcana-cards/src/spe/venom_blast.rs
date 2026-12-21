@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venom Blast — `{2}{G}{G}` sorcery. "Put two +1/+1 counters on target
 //! creature you control. It deals damage equal to its power to up to one
 //! other target creature."

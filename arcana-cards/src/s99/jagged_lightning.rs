@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jagged Lightning — `{3}{R}{R}` sorcery. Deals 3 damage to each of
 //! two target creatures.
 

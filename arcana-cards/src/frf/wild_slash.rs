@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Slash — `{R}` instant. "Wild Slash deals 2 damage to any target."
 //! (Ferocious rider — "if you control a creature with power 4+, that damage
 //! can't be prevented this turn" — is elided; modeled as plain 2 damage.)

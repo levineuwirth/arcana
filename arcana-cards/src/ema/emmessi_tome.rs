@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emmessi Tome — `{4}` artifact — Book (Fifth Edition).
 //! "{5}, {T}: Draw two cards, then discard a card."
 

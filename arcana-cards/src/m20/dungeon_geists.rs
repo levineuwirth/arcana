@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dungeon Geists — `{2}{U}{U}` 3/3 blue Spirit with Flying.
 //!
 //! Oracle:

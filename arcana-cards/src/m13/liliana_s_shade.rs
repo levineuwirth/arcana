@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana's Shade — `{2}{B}{B}` 1/1 Creature — Shade.
 //! "When this creature enters, you may search your library for a Swamp card,
 //! reveal it, put it into your hand, then shuffle."

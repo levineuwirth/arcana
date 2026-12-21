@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noxious Newt — `{1}{G}` 1/2 Salamander with Deathtouch.
 //! "{T}: Add {G}."
 

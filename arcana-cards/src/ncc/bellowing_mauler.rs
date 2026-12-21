@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bellowing Mauler — `{4}{B}` 4/6 black Ogre Warrior.
 //! "At the beginning of your end step, each player loses 4 life unless they sacrifice
 //! a nontoken creature of their choice."

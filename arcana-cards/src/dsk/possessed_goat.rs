@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Possessed Goat — `{W}` 1/1 white Goat.
 //! `{3}, Discard a card: Put three +1/+1 counters on this creature and it becomes a black Demon in addition to its other colors and types. Activate only once.`
 //! The Demon subtype-add is a targeted continuous effect (ContinuousEffect::add_subtypes,

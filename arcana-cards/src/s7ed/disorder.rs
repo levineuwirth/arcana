@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disorder — `{1}{R}` sorcery. Deals 2 damage to each white creature
 //! and each player who controls a white creature.
 

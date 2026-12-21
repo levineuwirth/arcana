@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire's Kiss — `{1}{B}` sorcery. Target player loses 2 life and
 //! you gain 2 life. Blood tokens — partial (basic 0/0 colorless
 //! artifact placeholder).

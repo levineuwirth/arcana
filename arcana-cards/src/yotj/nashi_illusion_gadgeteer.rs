@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nashi, Illusion Gadgeteer — `{1}{B}{G}{U}` 4/4 Legendary Rat Rogue.
 //! Flash. Menace, Ward {2}.
 //! When Nashi enters, secretly choose a card in your graveyard and conjure a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rough Rhino Cavalry — `{4}{R}` 5/5 Human Mercenary.
 //! "Firebending 2 (Whenever this creature attacks, add {R}{R}. This mana lasts
 //!   until end of combat.)

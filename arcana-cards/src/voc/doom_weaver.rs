@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doom Weaver — `{4}{B}{B}` 1/8 Spider Horror with Reach.
 //! Soulbond.
 //! "As long as Doom Weaver is paired with another creature, each of those

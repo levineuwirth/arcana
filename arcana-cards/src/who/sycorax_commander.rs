@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sycorax Commander — `{2}{B}{R}` 4/2 Alien Soldier with First strike
 //! and Haste.
 //!

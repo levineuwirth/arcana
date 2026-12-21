@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disruptor Wanderglyph — `{4}` 3/4 colorless artifact creature. "Whenever
 //! this creature attacks, exile target card from an opponent's graveyard."
 

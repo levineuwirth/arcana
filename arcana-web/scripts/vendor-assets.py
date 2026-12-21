@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """vendor-assets.py — the web client's fonts and mana symbols, from their upstream releases.
 
     uv run --no-project --with fonttools --with brotli arcana-web/scripts/vendor-assets.py

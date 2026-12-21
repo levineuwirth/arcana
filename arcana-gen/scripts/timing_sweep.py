@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """A1.5s: lift the sorcery-speed gate from the catalog's activated abilities
 that the rules let a player activate whenever they have priority.
 

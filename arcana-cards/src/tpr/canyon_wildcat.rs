@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Canyon Wildcat — `{1}{R}` 2/1 Cat with Mountainwalk.
 //!
 //! # Rules references

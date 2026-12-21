@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Echo Tracer — `{2}{U}` 2/2 Human Wizard.
 //! "Morph {2}{U}. When this creature is turned face up, return target creature
 //! to its owner's hand."

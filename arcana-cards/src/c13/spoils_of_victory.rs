@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spoils of Victory — `{2}{G}` sorcery. "Search your library for a
 //! Plains, Island, Swamp, Mountain, or Forest card and put that card
 //! onto the battlefield. Then shuffle."

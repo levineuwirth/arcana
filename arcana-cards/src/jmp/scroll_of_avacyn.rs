@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scroll of Avacyn — {1} artifact. "{1}, Sacrifice this artifact:
 //! Draw a card. If you control an Angel, you gain 5 life." The Angel
 //! check is a resolution-time board count.

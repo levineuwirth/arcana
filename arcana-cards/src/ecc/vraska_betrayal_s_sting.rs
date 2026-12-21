@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vraska, Betrayal's Sting — `{4}{B}{B/P}` legendary planeswalker,
 //! starting loyalty 7. Subtype Vraska; mono-black. (Compleated — the
 //! "pay 2 life, enter with two fewer loyalty" rider isn't expressible by

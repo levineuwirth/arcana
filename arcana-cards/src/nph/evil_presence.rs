@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evil Presence — `{B}` enchantment — Aura.
 //! "Enchant land. Enchanted land is a Swamp."
 //!

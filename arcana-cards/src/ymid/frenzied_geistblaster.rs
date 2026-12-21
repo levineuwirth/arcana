@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frenzied Geistblaster — `{1}{R}` 2/2 Human Wizard.
 //! "Prowess" (not in the usable keyword surface) / "Seek" (no engine
 //!  primitive).

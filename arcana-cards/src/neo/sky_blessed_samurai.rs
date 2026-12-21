@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sky-Blessed Samurai — `{6}{W}` 4/4 Enchantment Creature — Human Samurai.
 //! Affinity for enchantments (cost reduction); Flying.
 //!

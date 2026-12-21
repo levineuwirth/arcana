@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jace's Phantasm — `{U}` 1/1 Illusion with Flying.
 //! "This creature gets +4/+4 as long as an opponent has ten or more cards
 //!  in their graveyard."

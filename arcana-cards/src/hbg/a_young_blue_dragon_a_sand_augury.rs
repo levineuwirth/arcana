@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Young Blue Dragon // A-Sand Augury — `{4}{U}` / `{1}{U}` Adventure
 //!
 //! Creature: `{4}{U}` Creature — Dragon (3/4)

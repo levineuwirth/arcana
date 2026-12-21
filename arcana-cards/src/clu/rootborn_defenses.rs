@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rootborn Defenses — `{2}{W}` instant. "Populate. Creatures you
 //! control gain indestructible until end of turn." Populate (copy a
 //! creature token you control) is not in catalog; we emit the

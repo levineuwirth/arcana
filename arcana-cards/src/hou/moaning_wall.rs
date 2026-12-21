@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moaning Wall — `{2}{B}` 0/5 Zombie Wall with Defender and
 //! Cycling {2}. The Cycling activated ability is synthesized by the
 //! engine from the keyword.

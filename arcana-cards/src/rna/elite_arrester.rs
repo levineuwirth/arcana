@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elite Arrester — `{W}` 0/3 Human Soldier.
 //! `{1}{U}, {T}: Tap target creature.`
 

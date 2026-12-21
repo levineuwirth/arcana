@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orzhov Cluestone — `{3}` artifact.
 //! "{T}: Add {W} or {B}." and "{W}{B}, {T}, Sacrifice this artifact: Draw
 //! a card." The two-color choice is modeled as TWO mana abilities

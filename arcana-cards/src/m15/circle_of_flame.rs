@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Circle of Flame — `{1}{R}` enchantment.
 //! "Whenever a creature without flying attacks you or a planeswalker you
 //! control, this enchantment deals 1 damage to that creature."

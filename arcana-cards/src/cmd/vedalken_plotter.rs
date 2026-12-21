@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vedalken Plotter — `{2}{U}` 1/1 Creature — Vedalken Wizard.
 //! When this creature enters, exchange control of target land you control and target land
 //! an opponent controls.

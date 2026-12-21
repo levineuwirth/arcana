@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yargle, Glutton of Urborg — legendary vanilla 9/3 black creature for `{4}{B}`.
 //! A Frog Spirit with no abilities — pure stats. Notable for its extreme power-to-toughness ratio.
 

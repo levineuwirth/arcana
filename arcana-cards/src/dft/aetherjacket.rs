@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aetherjacket — `{3}` 2/1 Artifact Creature — Thopter.
 //! Flying, vigilance.
 //! {2}, {T}, Sacrifice this creature: Destroy another target artifact.

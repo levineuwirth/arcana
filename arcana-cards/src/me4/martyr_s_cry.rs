@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Martyr's Cry — `{W}{W}` sorcery. "Exile all white creatures. For
 //! each creature exiled this way, its controller draws a card."
 

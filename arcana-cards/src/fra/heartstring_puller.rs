@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heartstring Puller — `{3}{R}` 3/1 red Elf Sorcerer.
 //! Trample
 //! When this creature enters, create a 2/2 colorless Wizard Soldier creature

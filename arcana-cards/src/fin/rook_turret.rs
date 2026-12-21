@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rook Turret — `{3}{U}` 3/3 Artifact Creature — Construct with Flying.
 //! Whenever another artifact you control enters, you may draw a card.
 //! If you do, discard a card.

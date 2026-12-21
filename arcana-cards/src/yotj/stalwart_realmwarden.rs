@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stalwart Realmwarden — `{1}{W}{W}` 2/2 Human Soldier with First
 //! strike and Lifelink.
 //! When Stalwart Realmwarden enters, the next noncreature spell target

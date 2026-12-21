@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snowhorn Rider — `{3}{G}{U}{R}` 5/5 Human Warrior with Trample.
 //! Morph {2}{G}{U}{R} is not in the usable keyword surface and is GAP'd.
 

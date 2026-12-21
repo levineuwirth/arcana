@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Order of Leitbur — `{W}{W}` 2/1 Human Cleric Knight.
 //! Protection from black (not expressible — GAP'd, see below).
 //! "{W}: This creature gains first strike until end of turn."

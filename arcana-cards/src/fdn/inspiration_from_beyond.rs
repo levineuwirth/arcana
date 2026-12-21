@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inspiration from Beyond — `{2}{U}` sorcery, "Mill three cards, then return
 //! an instant or sorcery card from your graveyard to your hand. Flashback
 //! {5}{U}{U}."

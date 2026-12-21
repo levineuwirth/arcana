@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plummet — `{1}{G}` instant. "Destroy target creature with flying."
 //! The flying restriction is enforced via
 //! `ObjectFilter::creature().with_keyword(KeywordAbility::Flying)`.

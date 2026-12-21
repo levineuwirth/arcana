@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Contaminated Ground — `{1}{B}` enchantment — Aura.
 //! "Enchant land. Enchanted land is a Swamp. Whenever enchanted land
 //!  becomes tapped, its controller loses 2 life."

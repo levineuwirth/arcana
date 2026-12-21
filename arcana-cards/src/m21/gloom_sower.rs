@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gloom Sower — `{5}{B}{B}` 8/6 Horror. "Whenever this creature becomes
 //! blocked by a creature, that creature's controller loses 2 life and
 //! you gain 2 life."

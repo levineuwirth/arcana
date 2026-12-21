@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darkwater Egg — {1} artifact (Odyssey, 2001).
 //! "{2}, {T}, Sacrifice this artifact: Add {U}{B}. Draw a card."
 //! One activation: mana + tap + sacrifice-self, producing one blue

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gigantoplasm — `{3}{U}` 0/0 blue Shapeshifter. "You may have this creature
 //! enter as a copy of any creature on the battlefield, except it has '{X}:
 //! This creature has base power and toughness X/X.'"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jodah, Archmage Eternal — `{1}{U}{R}{W}` 4/3 Legendary Human Wizard
 //! with Flying.
 //!

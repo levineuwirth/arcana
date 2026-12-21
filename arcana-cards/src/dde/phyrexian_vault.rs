@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Vault — {3} artifact. "{2}, {T}, Sacrifice a creature:
 //! Draw a card." A sacrifice-outlet artifact: the sacrificed creature
 //! is a chosen permanent (`sacrifice_other`), not this card.

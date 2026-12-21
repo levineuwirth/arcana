@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stratus Walk — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw a card. Enchanted
 //! creature has flying. Enchanted creature can block only creatures with

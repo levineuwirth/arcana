@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Artificer Class — `{1}{U}` blue Enchantment — Class.
 //! Level 1: "The first artifact spell you cast each turn costs {1} less to cast."
 //! Level 2 ({1}{U}): "When this Class becomes level 2, reveal cards from the top

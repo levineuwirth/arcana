@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mountain Titan — `{2}{B}{R}` 2/2 Giant.
 //! `{1}{R}{R}: Until end of turn, whenever you cast a black spell, put a +1/+1 counter on
 //! this creature.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Escaped Experiment — `{1}{U}` 2/1 Artifact Creature — Phyrexian Beast.
 //! "Whenever this creature attacks, target creature an opponent controls
 //! gets -X/-0 until end of turn, where X is the number of artifacts you

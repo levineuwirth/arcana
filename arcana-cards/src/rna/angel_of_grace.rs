@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Grace — `{3}{W}{W}` 5/4 white Angel.
 //! Flash, Flying.
 //! When this creature enters, until end of turn, damage that would reduce your

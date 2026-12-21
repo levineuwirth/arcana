@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cayth, Famed Mechanist — `{1}{U}{R}{W}` 3/3 Legendary Creature —
 //! Dwarf Artificer.
 //! "Fabricate 1 (When this creature enters, put a +1/+1 counter on it or

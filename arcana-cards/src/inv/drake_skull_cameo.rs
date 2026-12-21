@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drake-Skull Cameo — `{3}` artifact.
 //! "{T}: Add {U} or {B}." Modeled as TWO separately activatable mana
 //! abilities (CR 605.1a / CR 106.3) — choosing which to activate IS the

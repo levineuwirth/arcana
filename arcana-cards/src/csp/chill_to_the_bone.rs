@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chill to the Bone — `{3}{B}` instant. "Destroy target nonsnow
 //! creature." "Nonsnow" supertype filter not in ObjectFilter; emit
 //! plain creature target.

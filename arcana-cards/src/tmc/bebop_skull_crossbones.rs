@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bebop, Skull & Crossbones — `{1}{B}` 2/1 Legendary Boar Mutant.
 //! "Partner with Rocksteady, Mutant Marauder (When this creature enters, target
 //!  player may put Rocksteady into their hand from their library, then shuffle.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chained Throatseeker — `{5}{U}` 5/5 Creature — Phyrexian Horror with Infect.
 //!
 //! Infect.

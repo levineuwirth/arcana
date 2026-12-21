@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nested Shambler — `{B}` 1/1 black Zombie.
 //! "When this creature dies, create X tapped 1/1 green Squirrel creature tokens,
 //! where X is this creature's power."

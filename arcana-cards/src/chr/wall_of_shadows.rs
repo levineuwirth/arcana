@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Shadows — `{1}{B}{B}` 0/1 Wall with Defender.
 //! "Prevent all damage that would be dealt to this creature by creatures
 //! it's blocking" and the can't-be-targeted-by-Wall-only static are both

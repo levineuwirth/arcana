@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doubling Chant — `{5}{G}` sorcery, "For each creature you control, you may search your
 //! library for a creature card with the same name as that creature. Put those cards onto the
 //! battlefield, then shuffle."

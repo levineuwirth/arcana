@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merry, Esquire of Rohan — `{R}{W}` 2/2 Legendary Halfling Knight with Haste.
 //! "Merry has first strike as long as it's equipped. (conditional static — GAP'd)
 //!  Whenever you attack with Merry and another legendary creature, draw a card."

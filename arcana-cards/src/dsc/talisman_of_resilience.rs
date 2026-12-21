@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talisman of Resilience — {2} artifact. "{T}: Add {C}." and "{T}:
 //! Add {B} or {G}. This artifact deals 1 damage to you."
 //!

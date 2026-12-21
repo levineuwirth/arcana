@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zhalfirin Void — nonbasic land (Dominaria, 2018).
 //! "When this land enters, scry 1." and "{T}: Add {C}."
 

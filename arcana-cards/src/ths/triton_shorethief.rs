@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Triton Shorethief — vanilla 1/2 blue creature for `{U}`.
 //! Merfolk Rogue with no abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ezuri, Claw of Progress — `{2}{G}{U}` 3/3 Legendary Phyrexian Elf
 //! Warrior.
 //! "Whenever a creature you control with power 2 or less enters, you get an

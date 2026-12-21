@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prossh, Skyraider of Kher — `{3}{B}{R}{G}` 5/5 Legendary Dragon.
 //! Flying.
 //! When you cast this spell, create X 0/1 red Kobold tokens named

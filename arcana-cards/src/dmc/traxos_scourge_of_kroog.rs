@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Traxos, Scourge of Kroog — `{4}` 7/7 Legendary Artifact Creature — Construct.
 //! Trample.
 //! Traxos enters tapped and doesn't untap during your untap step.

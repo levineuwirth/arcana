@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """Promote verify-passed candidates into the arcana-cards catalog.
 
 This is the *landing* step of the subagent card-gen loop:

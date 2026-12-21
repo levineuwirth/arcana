@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inkling Summoning — `{1}{W/B}{W/B}` sorcery — Lesson. "Create a 2/1 white
 //! and black Inkling creature token with flying."
 

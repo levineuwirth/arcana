@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zo-Zu the Punisher — `{1}{R}{R}` 2/2 legendary red Goblin Warrior. "Whenever a
 //! land enters, Zo-Zu deals 2 damage to that land's controller."
 //!

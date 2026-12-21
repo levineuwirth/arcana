@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silence the Echo — `{1}{B}` sorcery.
 //! "As an additional cost to cast this spell, sacrifice a creature or
 //! planeswalker or pay {3}. Destroy target creature or planeswalker."

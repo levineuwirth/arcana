@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Nation Sentinels — `{3}{B}{B}` 4/4 black Human Soldier.
 //! "Whenever a nontoken creature an opponent controls dies, put a +1/+1 counter on each creature you control."
 

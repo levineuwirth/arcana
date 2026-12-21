@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scavenger Regent // Exude Toxin — `{3}{B}` / `{X}{B}{B}` Adventure
 //!
 //! Creature: `{3}{B}` Creature — Dragon (4/4)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roadkill Rodney — `{2}` 2/1 colorless Artifact Creature — Robot.
 //! Squad {3}; Deathtouch; "Whenever this creature deals combat damage to
 //! a player, create a Mutagen token."

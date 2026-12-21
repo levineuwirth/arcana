@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lobber Crew — `{2}{R}` 0/4 Goblin Warrior with Defender.
 //!
 //! * Defender — keyword line.

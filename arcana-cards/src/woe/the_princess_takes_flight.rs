@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Princess Takes Flight — `{2}{W}` white Enchantment — Saga.
 //! I — Exile up to one target creature.
 //! II — Target creature you control gets +2/+2 and gains flying until end of

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balefire Liege — `{2}{R/W}{R/W}{R/W}` 2/4 Spirit Horror.
 //! Other red creatures you control get +1/+1. (static — GAP)
 //! Other white creatures you control get +1/+1. (static — GAP)

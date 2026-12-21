@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shellephant — `{1}{G}{G}` Turtle and/or Elephant (green). Base P/T is `?/?`
 //! (defined by its ability).
 //! {0}: Choose one. You may activate this ability while Shellephant is in any

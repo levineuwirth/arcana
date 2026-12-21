@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul-Strike Technique — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 and has vigilance.
 //!  When enchanted creature dies, manifest the top card of your library."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swift Demise — `{2}{B}` instant. "Swift Demise deals 1 damage to
 //! target creature. Then destroy each creature you don't control that
 //! was dealt damage this turn." The 'dealt damage this turn' set is not

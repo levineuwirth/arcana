@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plea for Guidance — `{5}{W}` sorcery. Search your library for up to
 //! two enchantment cards, put them into your hand.
 

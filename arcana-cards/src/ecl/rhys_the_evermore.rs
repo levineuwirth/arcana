@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhys, the Evermore — `{1}{W}` 2/2 Legendary Elf Warrior with Flash.
 //! ETB: another target creature you control gains persist until end of turn.
 //! {W}, {T}: remove any number of counters from target creature you control

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Duke of Midrange — `{2}{B}{R}{G}` */1+* Legendary Lhurgoyf Wizard.
 //! When The Duke of Midrange enters the battlefield, choose one of
 //! Thoughtseize, Lightning Bolt, or Abrupt Decay. Cast a copy of the

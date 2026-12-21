@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cactuar — `{G}` 3/3 Plant with Trample.
 //!
 //! "At the beginning of your end step, if this creature didn't enter the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auratog — `{1}{W}` 1/2 white Atog.
 //! "Sacrifice an enchantment: This creature gets +2/+2 until end of turn."
 //! "Sacrifice an enchantment" cost modeled via `sacrifice_other` (enchantment

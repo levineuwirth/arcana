@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reins of the Vinesteed — `{3}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2. When enchanted creature
 //!  dies, you may return this card from your graveyard to the battlefield

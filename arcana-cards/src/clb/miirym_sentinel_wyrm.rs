@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Miirym, Sentinel Wyrm — `{3}{G}{U}{R}` 6/6 Legendary Creature —
 //! Dragon Spirit.
 //!

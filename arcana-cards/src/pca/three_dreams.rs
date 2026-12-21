@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Three Dreams — `{4}{W}` sorcery. "Search your library for up to
 //! three Aura cards with different names, reveal them, put them into
 //! your hand, then shuffle."

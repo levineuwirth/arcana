@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voracious Vermin — `{2}{B}` 2/1 Creature — Rat. Black.
 //! "When this creature enters, create a 1/1 black Rat creature token with
 //! 'This token can't block.'" — the token is minted; its printed "can't

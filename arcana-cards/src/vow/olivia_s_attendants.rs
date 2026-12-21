@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Olivia's Attendants — `{4}{R}{R}` 6/6 Vampire with Menace.
 //! "Whenever this creature deals damage, create that many Blood tokens."
 //! "{2}{R}: This creature deals 1 damage to any target."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Convulsing Licid — `{2}{R}` 2/2 Licid.
 //! `{R}, {T}: This creature loses this ability and becomes an Aura enchantment
 //! with enchant creature. Attach it to target creature. You may pay {R} to end

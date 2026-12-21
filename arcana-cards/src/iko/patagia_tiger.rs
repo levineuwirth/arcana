@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patagia Tiger — `{4}{W}` 3/4 Creature — Cat.
 //! Flying.
 //! "When this creature enters, target Human you control gets +2/+2 until end of turn."

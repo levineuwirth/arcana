@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benalish Cavalry — `{1}{W}` 2/2 Human Knight with Flanking.
 //! Tempest common; a white flanking knight that punishes blockers
 //! without flanking by giving them -1/-1 until end of turn.

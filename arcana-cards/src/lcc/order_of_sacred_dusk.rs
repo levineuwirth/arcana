@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Order of Sacred Dusk — `{6}{W}{B}` 5/5 Vampire Knight.
 //! Convoke; Flying, lifelink, haste; Exalted; other Vampires you control
 //! have exalted.

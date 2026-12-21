@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plaxcaster Frogling — `{1}{G}{U}` 0/0 Frog Mutant with Graft 3.
 //!
 //! Oracle:

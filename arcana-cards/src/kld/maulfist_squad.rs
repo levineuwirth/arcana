@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maulfist Squad — `{3}{B}` 3/1 Human Artificer with Menace.
 //! "Fabricate 1 (When this creature enters, put a +1/+1 counter on it or
 //! create a 1/1 colorless Servo artifact creature token.)"

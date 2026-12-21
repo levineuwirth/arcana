@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Simulacrum Shaper — `{1}{G}{G}` 2/2 Elf Druid.
 //! "When this creature enters, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.
 //! When this creature dies, draw a card."

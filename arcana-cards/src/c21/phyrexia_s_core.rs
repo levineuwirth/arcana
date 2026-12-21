@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexia's Core — nonbasic land.
 //! "{T}: Add {C}." and "{1}, {T}, Sacrifice an artifact: You gain 1
 //! life."

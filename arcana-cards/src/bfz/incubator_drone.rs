@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Incubator Drone — `{3}{U}` 2/3 colorless Eldrazi Drone (Devoid).
 //! "Devoid (This card has no color.)
 //!  When this creature enters, create a 1/1 colorless Eldrazi Scion creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadow Lance — `{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has first strike.
 //! {1}{B}: Enchanted creature gets +2/+2 until end of turn."

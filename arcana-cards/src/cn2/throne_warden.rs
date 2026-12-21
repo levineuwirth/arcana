@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Throne Warden — `{1}{W}` 2/2 white creature. "At the beginning of your
 //! end step, if you're the monarch, put a +1/+1 counter on this creature."
 //! The monarch check is an intervening-if; the monarch mechanic is not

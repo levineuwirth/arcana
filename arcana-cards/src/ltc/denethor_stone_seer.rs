@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Denethor, Stone Seer — `{1}{U}` 1/3 Legendary Creature — Human Noble.
 //!
 //! When Denethor enters, scry 2.

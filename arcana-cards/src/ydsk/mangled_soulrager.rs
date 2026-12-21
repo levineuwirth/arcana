@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mangled Soulrager — `{1}{U}{R}` 1/4 Spirit with Flying and Cycling {1}{U}.
 //!
 //! Oracle:

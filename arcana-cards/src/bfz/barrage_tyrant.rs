@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barrage Tyrant — `{4}{R}` 5/3 colorless Eldrazi (Devoid).
 //! "{2}{R}, Sacrifice another colorless creature: This creature deals
 //!  damage equal to the sacrificed creature's power to any target."

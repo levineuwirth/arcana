@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quakestrider Ceratops — vanilla 12/8 green creature for `{3}{G}{G}{G}`.
 //! No abilities; pure stats. Creature type: Dinosaur.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merciless Enforcers — `{1}{B}` 2/1 Human Mercenary Villain with Lifelink.
 //!
 //! * Lifelink.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lava Axe — `{4}{R}` sorcery. "Lava Axe deals 5 damage to target
 //! player or planeswalker." Player-or-planeswalker target uses an
 //! any_target requirement (target spec doesn't expose a TargetFilter

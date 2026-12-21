@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celestial Force — `{5}{W}{W}{W}` 7/7 white Elemental.
 //! "At the beginning of each upkeep, you gain 3 life."
 

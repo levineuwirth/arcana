@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flowstone Kavu — `{2}{R}` 2/3 Kavu (R) with Menace.
 //!
 //! Oracle:

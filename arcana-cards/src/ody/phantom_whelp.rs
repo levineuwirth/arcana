@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantom Whelp — `{1}{U}` 2/2 blue Creature — Illusion Dog.
 //! "When this creature attacks or blocks, return it to its owner's hand at end
 //! of combat."

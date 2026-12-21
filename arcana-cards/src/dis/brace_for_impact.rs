@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brace for Impact — `{4}{W}` instant. "Prevent all damage that
 //! would be dealt to target multicolored creature this turn. For each
 //! 1 damage prevented this way, put a +1/+1 counter on that creature."

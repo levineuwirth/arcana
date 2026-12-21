@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Scroll — `{R}` 1/1 red Human Wizard.
 //! "{3}, {T}: Choose a card name, then reveal a card at random from your hand.
 //! If that card has the chosen name, this creature deals 2 damage to any target."

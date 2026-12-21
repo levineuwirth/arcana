@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonin Bola — {1} artifact — Equipment. "Equipped creature has
 //! \"{T}, Unattach Leonin Bola: Tap target creature.\" Equip {1}"
 //!

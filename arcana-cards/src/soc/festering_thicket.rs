@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Festering Thicket — nonbasic land — Swamp Forest. "({T}: Add {B}
 //! or {G}.) This land enters tapped. Cycling {2}"
 //!

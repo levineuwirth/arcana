@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keldon Mantle — `{1}{R}` enchantment — Aura.
 //! "Enchant creature. {B}: Regenerate enchanted creature. {R}: Enchanted
 //!  creature gets +1/+0 until end of turn. {G}: Enchanted creature gains

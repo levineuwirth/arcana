@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Harbinger — `{2}{G}` 1/2 Elf Druid.
 //! "When this creature enters, you may search your library for an Elf
 //!  card, reveal it, then shuffle and put that card on top.

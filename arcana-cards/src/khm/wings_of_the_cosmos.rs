@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wings of the Cosmos — `{W}` instant. "Target creature gets +1/+3
 //! and gains flying until end of turn. Untap it."
 

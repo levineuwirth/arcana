@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sabotage Strategist — `{2}{U}{U}` 2/2 Vedalken Ranger with Flying and
 //! Vigilance.
 //! "Whenever one or more creatures attack you, those creatures get -1/-0 until

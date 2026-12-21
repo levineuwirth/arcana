@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unruly Krasis — `{1}{G}{U}` 4/4 Shark Octopus Lizard with Trample.
 //! - "Whenever this creature attacks, you may have the base power and
 //!   toughness of another target creature you control become X/X until end of

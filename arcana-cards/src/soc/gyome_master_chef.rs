@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gyome, Master Chef — `{2}{B}{G}` 5/3 Legendary Troll Warlock with Trample.
 //! "At the beginning of your end step, create a number of Food tokens equal to
 //! the number of nontoken creatures you had enter the battlefield under your

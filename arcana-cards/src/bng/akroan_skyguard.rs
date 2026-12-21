@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akroan Skyguard — `{1}{W}` 1/1 white Human Soldier.
 //! Flying.
 //! Heroic — Whenever you cast a spell that targets this creature, put a +1/+1

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sudden Disappearance — `{5}{W}` sorcery. Exile all nonland permanents
 //! target player controls. Return them at the beginning of the next end
 //! step.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhystic Lightning — `{2}{R}` instant. Deals 4 damage to any target
 //! unless that permanent's controller or that player pays {2}. If they
 //! do, deals 2 damage instead.

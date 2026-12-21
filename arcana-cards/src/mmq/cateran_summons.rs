@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cateran Summons — `{B}` sorcery. "Search your library for a
 //! Mercenary card, reveal that card, put it into your hand, then
 //! shuffle."

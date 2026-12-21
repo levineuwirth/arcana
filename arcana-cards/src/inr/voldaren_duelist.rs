@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voldaren Duelist — `{3}{R}` 3/2 Vampire Warrior with Haste.
 //! When this creature enters, target creature can't block this turn.
 

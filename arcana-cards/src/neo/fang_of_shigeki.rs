@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fang of Shigeki — `{G}` 1/1 Enchantment Creature — Snake Ninja with
 //! Deathtouch. A green enchantment creature from Kamigawa: Neon Dynasty.
 //!

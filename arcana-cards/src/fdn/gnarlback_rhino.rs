@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnarlback Rhino — `{2}{G}{G}` 4/4 Creature — Rhino.
 //! Trample
 //! Whenever you cast a spell that targets this creature, draw a card.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghen, Arcanum Weaver — `{R}{W}{B}` 2/3 Legendary Creature — Human Wizard.
 //! `{R}{W}{B}, {T}, Sacrifice an enchantment: Return target enchantment card from your graveyard to the battlefield.`
 

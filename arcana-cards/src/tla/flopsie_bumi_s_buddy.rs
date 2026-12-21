@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flopsie, Bumi's Buddy — `{4}{G}{G}` 4/4 Legendary Ape Goat.
 //! "When Flopsie enters, put a +1/+1 counter on each creature you control.
 //! Each creature you control with power 4 or greater can't be blocked by more

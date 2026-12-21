@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Ravnica // Guildpact Paragon — `{5}` Battle — Siege.
 //! Front (Invasion of Ravnica — Battle — Siege, enters with 5 defense):
 //!   When this Siege enters, exile target nonland permanent an opponent

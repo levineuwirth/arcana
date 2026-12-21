@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desert Twister — `{4}{G}{G}` sorcery. Destroy target permanent.
 
 use arcana_core::effects::Effect;

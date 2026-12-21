@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rashida Scalebane — `{3}{W}{W}` 3/4 legendary white Human Soldier.
 //! "{T}: Destroy target attacking or blocking Dragon. It can't be regenerated.
 //! You gain life equal to its power." The target is an attacking-or-blocking

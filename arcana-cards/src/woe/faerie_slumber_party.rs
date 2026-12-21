@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faerie Slumber Party — `{4}{U}{U}` sorcery. "Return all creatures to their
 //! owners' hands. For each opponent who controlled a creature returned this
 //! way, you create two 1/1 blue Faerie creature tokens with flying and 'This

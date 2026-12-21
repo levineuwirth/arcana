@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Crusher — `{4}` 0/0 colorless Artifact Creature —
 //! Juggernaut with Trample and Modular 1.
 //!

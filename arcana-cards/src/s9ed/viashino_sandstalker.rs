@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Sandstalker — `{1}{R}{R}` 4/2 red Lizard Warrior with Haste.
 //! At the beginning of the end step, return this creature to its owner's hand.
 

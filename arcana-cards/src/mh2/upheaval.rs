@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Upheaval — `{4}{U}{U}` sorcery. "Return all permanents to their
 //! owners' hands."
 

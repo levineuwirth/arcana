@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Canopy Tactician — `{3}{G}` 3/3 Elf Warrior.
 //! Other Elves you control get +1/+1. (static — GAP)
 //! {T}: Add {G}{G}{G}.

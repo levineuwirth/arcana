@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stroke of Midnight — `{2}{W}` instant. "Destroy target nonland
 //! permanent. Its controller creates a 1/1 white Human creature token."
 

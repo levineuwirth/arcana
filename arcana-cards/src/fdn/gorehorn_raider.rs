@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gorehorn Raider — `{4}{R}` 4/4 Creature — Minotaur Pirate.
 //! Raid — When this creature enters, if you attacked this turn, this creature deals 2 damage to any target.
 

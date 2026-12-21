@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diplomatic Relations — `{2}{G}` instant. Target creature you
 //! control gets +1/+0 and gains vigilance until end of turn. It deals
 //! damage equal to its power to target creature an opponent controls.

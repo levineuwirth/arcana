@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crown of Vigor — `{1}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1. Sacrifice this
 //!  Aura: Enchanted creature and other creatures that share a creature

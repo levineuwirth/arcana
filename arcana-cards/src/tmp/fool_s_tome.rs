@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fool's Tome — `{4}` artifact — Book.
 //! "{2}, {T}: Draw a card. Activate only if you have no cards in
 //! hand." The draw activation is wired; the empty-hand activation

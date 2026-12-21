@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Supreme Verdict — `{1}{W}{W}{U}` sorcery. "This spell can't be countered.
 //! Destroy all creatures." A targetless board wipe; the destroy list is built
 //! from the battlefield at resolution (indestructible is respected by

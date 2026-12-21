@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rafiq of the Many — `{1}{G}{W}{U}` 3/3 Legendary Human Knight.
 //! Exalted. "Whenever a creature you control attacks alone, it gains
 //! double strike until end of turn."

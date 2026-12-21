@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zulaport Duelist — `{U}` 1/1 Human Rogue with Flash.
 //! "When this creature enters, up to one target creature gets -2/-0
 //!  until end of turn. Its controller mills two cards."

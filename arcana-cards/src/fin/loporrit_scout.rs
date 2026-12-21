@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loporrit Scout — `{2}{G}` 3/2 green Rabbit Scout. "Whenever another creature
 //! you control enters, this creature gets +1/+1 until end of turn."
 

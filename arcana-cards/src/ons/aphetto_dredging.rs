@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aphetto Dredging — `{3}{B}` sorcery. Return up to three target creature
 //! cards of the creature type of your choice from your graveyard to your
 //! hand.

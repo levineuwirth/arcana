@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pippin, Warden of Isengard — `{B}{G}` legendary 2/2 Halfling Advisor.
 //! `{1}, {T}: Create a Food token.`
 //! `{T}, Sacrifice four Foods: Other creatures you control get +3/+3 and gain

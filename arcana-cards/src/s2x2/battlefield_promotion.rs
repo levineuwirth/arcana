@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battlefield Promotion — `{1}{W}` instant. "Put a +1/+1 counter on
 //! target creature. That creature gains first strike until end of
 //! turn. You gain 2 life."

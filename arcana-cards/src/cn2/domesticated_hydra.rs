@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Domesticated Hydra — `{2}{G}{G}` 3/3 Creature — Hydra. Green.
 //! "{X}{G}{G}{G}: Monstrosity X." — approximated as putting X +1/+1 counters
 //! on this creature (the "becomes monstrous" flag is unmodeled).

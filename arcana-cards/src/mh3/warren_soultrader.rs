@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warren Soultrader — `{2}{B}` 3/3 Creature — Zombie Goblin Wizard.
 //! Pay 1 life, Sacrifice another creature: Create a Treasure token.
 //! GAP: "sacrifice another creature" (not self) — ActivationCost::sacrifice only supports self-sacrifice.

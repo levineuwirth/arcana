@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lingering Phantom — `{5}{B}` 5/4 black Spirit.
 //! "Whenever you cast a historic spell, you may pay {B}. If you do, return this card from
 //! your graveyard to your hand."

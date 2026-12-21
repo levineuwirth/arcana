@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fracture — `{W}{B}` instant. "Destroy target artifact,
 //! enchantment, or planeswalker."
 

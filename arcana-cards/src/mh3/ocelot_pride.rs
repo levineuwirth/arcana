@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ocelot Pride — `{W}` 1/1 white Cat with First strike and Lifelink.
 //! "Ascend. At the beginning of your end step, if you gained life this turn,
 //!  create a 1/1 white Cat creature token. Then if you have the city's

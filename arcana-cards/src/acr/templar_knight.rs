@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Templar Knight — `{1}{W}` 3/1 Creature — Human Knight.
 //!
 //! * Vigilance (keyword).

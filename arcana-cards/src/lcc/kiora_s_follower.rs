@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kiora's Follower — `{G}{U}` 2/2 green/blue Merfolk.
 //! "{T}: Untap another target permanent."
 

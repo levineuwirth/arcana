@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gate Colossus — `{8}` 8/8 Artifact Creature — Construct.
 //! Affinity for Gates.
 //! This creature can't be blocked by creatures with power 2 or less.

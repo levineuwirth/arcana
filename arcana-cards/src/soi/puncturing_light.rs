@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Puncturing Light — `{1}{W}` instant. "Destroy target attacking or
 //! blocking creature with power 3 or less."
 

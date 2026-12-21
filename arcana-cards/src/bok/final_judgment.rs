@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Final Judgment — `{4}{W}{W}` sorcery. "Exile all creatures."
 
 use arcana_core::effects::Effect;

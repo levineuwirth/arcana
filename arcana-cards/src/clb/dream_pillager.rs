@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dream Pillager — `{5}{R}{R}` 4/4 Dragon with Flying.
 //! "Flying. Whenever this creature deals combat damage to a player, exile that
 //!  many cards from the top of your library. Until end of turn, you may cast

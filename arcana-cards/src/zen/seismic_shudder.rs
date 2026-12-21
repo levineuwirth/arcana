@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seismic Shudder — `{1}{R}` instant. "Seismic Shudder deals 1 damage to
 //! each creature without flying."
 

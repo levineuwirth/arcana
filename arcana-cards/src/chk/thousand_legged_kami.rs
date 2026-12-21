@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thousand-legged Kami — `{6}{G}{G}` 6/6 Spirit with Soulshift 7.
 //! A great spirit whose passing revives fallen lesser spirits.
 //!

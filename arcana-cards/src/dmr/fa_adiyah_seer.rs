@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fa'adiyah Seer — `{1}{G}` 1/1 green Human Shaman. "{T}: Draw a card and
 //! reveal it. If it isn't a land card, discard it."
 //!

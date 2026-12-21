@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Floating Shield — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. As this Aura enters, choose a color. Enchanted creature
 //!  has protection from the chosen color. This effect doesn't remove this Aura.

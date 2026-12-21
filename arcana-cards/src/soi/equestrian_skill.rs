@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Equestrian Skill — `{3}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+3. As long as enchanted
 //!  creature is a Human, it has trample."

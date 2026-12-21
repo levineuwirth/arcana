@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obeka, Splitter of Seconds — `{1}{U}{B}{R}` 2/5 Legendary Ogre
 //! Warlock with Menace.
 //!

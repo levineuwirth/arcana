@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gau, Feral Youth — `{1}{R}` 2/2 Legendary Human Berserker.
 //! Rage — Whenever Gau attacks, put a +1/+1 counter on it.
 //! At the beginning of each end step, if a card left your graveyard this

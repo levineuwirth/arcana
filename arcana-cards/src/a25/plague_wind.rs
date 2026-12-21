@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plague Wind — `{7}{B}{B}` sorcery. "Destroy all creatures you
 //! don't control. They can't be regenerated."
 

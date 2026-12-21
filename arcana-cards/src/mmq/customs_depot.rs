@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Customs Depot — `{1}{U}` enchantment.
 //! "Whenever you cast a creature spell, you may pay {1}. If you do,
 //! draw a card, then discard a card."

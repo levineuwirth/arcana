@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nema Siltlurker — vanilla 3/5 green creature for `{4}{G}`.
 //! No abilities; a Lizard with toughness-skewed bulk for five mana.
 

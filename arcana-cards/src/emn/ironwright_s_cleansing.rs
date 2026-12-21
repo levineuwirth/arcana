@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ironwright's Cleansing — `{2}{W}` sorcery. "Exile target artifact
 //! or enchantment."
 

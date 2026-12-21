@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Station Monitor — `{W}{U}` 2/2 white/blue Lizard Artificer.
 //! "Whenever you cast your second spell each turn, create a 1/1 colorless
 //! Drone artifact creature token with flying and 'This token can block

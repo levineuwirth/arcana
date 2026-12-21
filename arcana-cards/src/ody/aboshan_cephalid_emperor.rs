@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aboshan, Cephalid Emperor — `{4}{U}{U}` 3/3 Legendary Octopus Noble.
 //! "Tap an untapped Octopus you control: Tap target permanent."
 //! "{U}{U}{U}: Tap all creatures without flying."

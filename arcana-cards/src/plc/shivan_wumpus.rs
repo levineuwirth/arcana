@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shivan Wumpus — `{3}{R}` 6/6 Beast with Trample.
 //! "When this creature enters, any player may sacrifice a land of their
 //! choice. If a player does, put this creature on top of its owner's

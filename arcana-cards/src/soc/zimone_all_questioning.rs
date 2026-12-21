@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zimone, All-Questioning — `{1}{G}{U}` 1/1 legendary green/blue Human Wizard.
 //! "At the beginning of your end step, if a land entered the battlefield under your
 //! control this turn and you control a prime number of lands, create Primo, the

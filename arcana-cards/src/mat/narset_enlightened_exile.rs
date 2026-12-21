@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Narset, Enlightened Exile — `{1}{U}{R}{W}` 3/4 Legendary Human Monk.
 //!
 //! Oracle:

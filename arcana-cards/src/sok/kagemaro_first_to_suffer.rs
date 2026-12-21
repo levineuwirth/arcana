@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kagemaro, First to Suffer — `{3}{B}{B}` */* Legendary Demon Spirit.
 //! Kagemaro's power and toughness are each equal to the number of cards
 //! in your hand (CDA — recorded as */* via PtValue::Star; wired at Layer

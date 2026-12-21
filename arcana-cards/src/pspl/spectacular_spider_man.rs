@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectacular Spider-Man — `{1}{W}` 3/2 Legendary Spider Human Hero
 //! with Flash.
 //!

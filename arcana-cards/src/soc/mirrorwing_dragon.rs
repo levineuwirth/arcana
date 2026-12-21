@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirrorwing Dragon — `{3}{R}{R}` 4/5 Dragon.
 //! Flying.
 //! Whenever a player casts an instant or sorcery spell that targets only this

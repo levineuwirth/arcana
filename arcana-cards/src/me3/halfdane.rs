@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Halfdane — `{1}{W}{U}{B}` 3/3 legendary white/blue/black Shapeshifter.
 //! "At the beginning of your upkeep, change Halfdane's base power and toughness
 //! to the power and toughness of target creature other than Halfdane until the

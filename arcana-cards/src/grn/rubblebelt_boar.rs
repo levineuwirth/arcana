@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rubblebelt Boar — `{3}{R}` 3/3 Creature — Boar.
 //! "When this creature enters, target creature gets +2/+0 until end of turn."
 

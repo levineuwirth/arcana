@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lich-Knights' Conquest — `{4}{B}` sorcery. "Sacrifice any number of
 //! artifacts, enchantments, and/or tokens. Return that many creature
 //! cards from your graveyard to the battlefield." The variable sacrifice

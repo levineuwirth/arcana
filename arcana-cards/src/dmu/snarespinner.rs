@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snarespinner — `{1}{G}` 1/3 green Spider.
 //! Reach.
 //! Whenever this creature blocks a creature with flying, this creature

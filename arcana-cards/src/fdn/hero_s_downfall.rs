@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hero's Downfall — `{1}{B}{B}` instant. "Destroy target creature or
 //! planeswalker."
 

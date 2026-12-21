@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Electromancer — `{U}{R}` 2/2 Goblin Wizard. "Instant and sorcery
 //! spells you cast cost `{1}` less to cast."
 

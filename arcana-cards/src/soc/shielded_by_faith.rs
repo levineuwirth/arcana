@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shielded by Faith — `{1}{W}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has indestructible. Whenever a
 //! creature enters, you may attach this Aura to that creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steel Overseer — `{2}` 1/1 colorless Artifact Creature — Construct.
 //! "{T}: Put a +1/+1 counter on each artifact creature you control."
 

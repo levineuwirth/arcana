@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battlefield Forge — nonbasic land.
 //! "{T}: Add {C}." and "{T}: Add {R} or {W}. This land deals 1 damage
 //! to you."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindlash Sliver — `{B}` 1/1 black Sliver.
 //! "All Slivers have `{1}, Sacrifice this permanent: Each player
 //! discards a card.`"

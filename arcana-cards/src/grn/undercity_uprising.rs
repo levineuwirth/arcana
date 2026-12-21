@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undercity Uprising — `{2}{B}{G}` sorcery. "Creatures you control
 //! gain deathtouch until end of turn. Then target creature you
 //! control fights target creature you don't control."

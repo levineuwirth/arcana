@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Really Epic Punch — `{1}{G}` sorcery. "Target creature you
 //! control gets +2/+2 if it's a host or has augment. Then it fights
 //! target creature you don't control." GAP: conditional pump on

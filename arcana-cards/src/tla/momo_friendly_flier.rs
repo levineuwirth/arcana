@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Momo, Friendly Flier — `{W}` 1/1 Legendary Lemur Bat Ally with Flying.
 //!
 //! Oracle:

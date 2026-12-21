@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Helbrute — `{3}{B}{R}` 5/4 Artifact Creature — Astartes Dreadnought
 //! (black/red) with Haste.
 //!

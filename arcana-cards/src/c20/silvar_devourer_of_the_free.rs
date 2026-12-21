@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silvar, Devourer of the Free — `{3}{B}{R}` 4/2 Legendary Cat Nightmare
 //! with Menace.
 //!

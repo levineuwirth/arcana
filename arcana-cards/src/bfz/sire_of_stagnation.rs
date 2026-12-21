@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sire of Stagnation — `{4}{U}{B}` 5/7 Eldrazi with Devoid (colorless).
 //! Whenever a land an opponent controls enters, that player exiles the top
 //! two cards of their library and you draw two cards.

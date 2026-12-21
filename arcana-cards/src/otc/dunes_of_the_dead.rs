@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dunes of the Dead — nonbasic land — Desert (Hour of Devastation,
 //! 2017). "{T}: Add {C}." and "When this land is put into a graveyard
 //! from the battlefield, create a 2/2 black Zombie creature token."

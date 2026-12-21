@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flametongue Kavu — `{3}{R}` 4/2 red Kavu creature.
 //! "When this creature enters, it deals 4 damage to target creature."
 

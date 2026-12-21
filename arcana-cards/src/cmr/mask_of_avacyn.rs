@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mask of Avacyn — `{2}` artifact — Equipment.
 //! "Equipped creature gets +1/+2 and has hexproof. Equip {3}." The
 //! +1/+2 is a layer-7c `ContinuousEffect::attached_pt` installed by

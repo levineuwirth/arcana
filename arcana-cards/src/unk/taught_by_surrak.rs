@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taught by Surrak — `{4}{G}` enchantment — Aura.
 //! "Enchant creature (Commander enchantment). When you cast Taught by
 //!  Surrak, draw a card. Enchanted creature gets +2/+2 and gains haste."

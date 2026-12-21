@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Funnel-Web Recluse — `{4}{G}` 3/5 green Spider with Reach.
 //! "Morbid — When this creature enters, if a creature died this turn,
 //! investigate." (Create a Clue token.)

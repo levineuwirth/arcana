@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voracious Typhon — `{2}{G}{G}` 4/4 green Snake Beast.
 //!
 //! Escape—`{5}{G}{G}`, Exile four other cards from your graveyard.

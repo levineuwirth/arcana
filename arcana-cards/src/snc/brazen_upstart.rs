@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brazen Upstart — `{R}{G}{W}` 4/2 Elf Shaman. Vigilance.
 //! When this creature dies, look at the top five cards of your library. You may
 //! reveal a creature card from among them and put it into your hand. Put the

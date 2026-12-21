@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shriek Raptor — `{3}{W}{W}` 2/3 Phyrexian Bird with Flying and Infect.
 //! A vanilla keyword-line creature.
 

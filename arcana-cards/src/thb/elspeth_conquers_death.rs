@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elspeth Conquers Death — `{3}{W}{W}` white Enchantment — Saga.
 //! I — Exile target permanent an opponent controls with mana value 3 or greater.
 //! II — Noncreature spells your opponents cast cost {2} more to cast until your next turn.

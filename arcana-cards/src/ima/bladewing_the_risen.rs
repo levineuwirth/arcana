@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bladewing the Risen — `{3}{B}{B}{R}{R}` 4/4 Legendary Zombie Dragon with
 //! Flying. "When Bladewing enters, you may return target Dragon permanent card
 //! from your graveyard to the battlefield." and "{B}{R}: Dragon creatures get

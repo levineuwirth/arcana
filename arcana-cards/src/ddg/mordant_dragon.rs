@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mordant Dragon — `{3}{R}{R}{R}` 5/5 red Dragon.
 //! Flying.
 //! {1}{R}: This creature gets +1/+0 until end of turn.

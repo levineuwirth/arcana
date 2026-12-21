@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Time Reversal — `{3}{U}{U}` sorcery. "Each player shuffles their hand
 //! and graveyard into their library, then draws seven cards. Exile Time
 //! Reversal."

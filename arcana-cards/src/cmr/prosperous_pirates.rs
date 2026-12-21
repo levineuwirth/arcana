@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prosperous Pirates — `{4}{U}` 3/4 blue Human Pirate. "When this creature
 //! enters, create two Treasure tokens."
 

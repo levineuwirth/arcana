@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Courtly Provocateur — `{2}{U}` 1/1 Human Wizard.
 //! `{T}: Target creature attacks this turn if able.`
 //! `{T}: Target creature blocks this turn if able.`

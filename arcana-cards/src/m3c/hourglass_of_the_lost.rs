@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hourglass of the Lost — `{2}{W}` artifact (The Lost Caverns of
 //! Ixalan). "{T}: Add {W}. Put a time counter on this artifact." and
 //! "{T}, Remove X time counters from this artifact and exile it:

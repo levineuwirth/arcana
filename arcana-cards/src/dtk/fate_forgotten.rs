@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fate Forgotten — `{2}{W}` instant. "Exile target artifact or
 //! enchantment."
 

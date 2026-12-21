@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swallowed by Leviathan — `{2}{U}` instant. "Choose target spell.
 //! Surveil 2, then counter the chosen spell unless its controller
 //! pays {1} for each card in your graveyard."

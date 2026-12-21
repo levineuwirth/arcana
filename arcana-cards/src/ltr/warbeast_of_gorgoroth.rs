@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warbeast of Gorgoroth — `{4}{R}` 5/4 red Beast. "Whenever this creature or
 //! another creature you control with power 4 or greater dies, amass Orcs 2."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sire of the Storm — `{4}{U}{U}` 3/3 blue Spirit.
 //! Flying.
 //! Whenever you cast a Spirit or Arcane spell, you may draw a card.

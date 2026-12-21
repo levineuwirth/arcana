@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ardent Electromancer — `{2}{R}` 3/2 red Human Wizard.
 //! "When this creature enters, add {R} for each creature in your party."
 //! (Your party consists of up to one each of Cleric, Rogue, Warrior, and

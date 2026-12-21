@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thassa's Oracle — `{U}{U}` 1/3 blue Merfolk Wizard. "When this
 //! creature enters, look at the top X cards of your library, where X is
 //! your devotion to blue. Put up to one of them on top of your library

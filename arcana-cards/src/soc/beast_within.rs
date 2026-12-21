@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beast Within — `{2}{G}` instant. "Destroy target permanent. Its controller
 //! creates a 3/3 green Beast creature token."
 

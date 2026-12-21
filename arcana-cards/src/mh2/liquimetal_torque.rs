@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liquimetal Torque — `{2}` artifact.
 //! "{T}: Add {C}." and "{T}: Target nonland permanent becomes an
 //! artifact in addition to its other types until end of turn."

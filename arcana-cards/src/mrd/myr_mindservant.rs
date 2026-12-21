@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myr Mindservant — `{1}` 1/1 colorless Artifact Creature — Myr.
 //! "{2}, {T}: Shuffle your library."
 //! GAP: "shuffle your library" as a standalone effect is not in the catalog

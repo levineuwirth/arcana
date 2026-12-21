@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Distinguished Conjurer — `{1}{W}` 1/2 Human Wizard.
 //! "Whenever another creature you control enters, you gain 1 life."
 //! "{4}{W}, {T}: Exile another target creature you control, then return it to

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Survivor of Korlis — `{W}` 1/1 Human Soldier.
 //! First strike.
 //! `{1}{W}, Exile this card from your graveyard: Scry 2.`

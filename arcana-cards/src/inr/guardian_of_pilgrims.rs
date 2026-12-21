@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian of Pilgrims — `{1}{W}` 2/2 white Spirit Cleric.
 //! "When this creature enters, target creature gets +1/+1 until end of turn."
 

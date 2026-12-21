@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bishop of the Bloodstained — `{3}{B}{B}` 3/3 black Vampire Cleric.
 //! "When this creature enters, target opponent loses 1 life for each Vampire you control."
 

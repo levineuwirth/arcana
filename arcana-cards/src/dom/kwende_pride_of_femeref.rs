@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kwende, Pride of Femeref — `{3}{W}` 2/2 Legendary Human Knight.
 //! Double strike. "Creatures you control with first strike have double
 //! strike."

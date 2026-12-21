@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Famished Paladin — `{1}{W}` 3/3 Vampire Knight.
 //! This creature doesn't untap during your untap step.
 //! Whenever you gain life, untap this creature.

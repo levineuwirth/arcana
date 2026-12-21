@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venomthrope — `{1}{G}{U}` 2/2 Tyranid with Flying, Deathtouch, and Hexproof.
 //!
 //! Green-blue multicolor creature.

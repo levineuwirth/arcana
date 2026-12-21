@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raptor Companion — vanilla 3/1 white creature for `{1}{W}`. A Dinosaur
 //! with no abilities; an aggressive body with high power relative to cost.
 

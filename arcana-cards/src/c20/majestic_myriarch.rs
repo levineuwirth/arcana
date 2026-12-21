@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Majestic Myriarch — `{4}{G}` */* Chimera (G).
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marketwatch Phantom — `{1}{W}` 2/2 Spirit Detective.
 //! "Whenever another creature you control with power 2 or less enters,
 //! this creature gains flying until end of turn."

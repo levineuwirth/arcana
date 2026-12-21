@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Divine Transformation — `{2}{W}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+3."
 //!

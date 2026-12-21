@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunscourge Champion — `{2}{W}` 2/3 Human Wizard.
 //!
 //! Oracle:

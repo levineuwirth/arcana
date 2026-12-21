@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardians of Oboro — `{2}{U}` 3/4 Moonfolk Samurai with Defender.
 //! "Modified creatures you control can attack as though they didn't have
 //!  defender."

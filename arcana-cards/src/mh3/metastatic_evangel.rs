@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Metastatic Evangel — `{1}{W}` 3/1 white Phyrexian Human Cleric.
 //! "Whenever another nontoken creature you control enters, proliferate."
 

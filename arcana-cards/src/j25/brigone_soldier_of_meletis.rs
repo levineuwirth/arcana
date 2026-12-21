@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brigone, Soldier of Meletis — `{1}{W}` 2/2 Legendary Human Soldier.
 //! Vigilance. Heroic — whenever you cast a spell that targets Brigone, put a
 //! +1/+1 counter on Brigone. {T}, Remove a +1/+1 counter from Brigone: Draw.

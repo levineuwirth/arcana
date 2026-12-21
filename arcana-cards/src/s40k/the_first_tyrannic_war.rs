@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The First Tyrannic War — `{2}{G}{U}{R}` green/blue/red Enchantment — Saga.
 //! I — You may put a creature card from your hand onto the battlefield.
 //!     If its mana cost contains {X}, it enters with +1/+1 counters equal to

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brallin, Skyshark Rider — `{3}{R}` 3/3 Legendary Human Shaman.
 //!
 //! * Partner with Shabraz, the Skyshark — Partner / Partner with are not

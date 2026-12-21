@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarkhan's Catharsis — `{4}{R}` instant. "Sarkhan's Catharsis deals
 //! 5 damage to target player or planeswalker."
 

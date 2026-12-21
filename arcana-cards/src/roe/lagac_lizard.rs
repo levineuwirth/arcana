@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lagac Lizard — vanilla 3/3 red creature for `{3}{R}`. No abilities;
 //! pure stats. A mid-curve beater used as a combat test-case in the seed set.
 

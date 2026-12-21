@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Attuma, Atlantean Warlord — `{2}{U}{U}` 3/4 Legendary Merfolk
 //! Warrior Villain. "Other Merfolk you control get +1/+1." (static — GAP)
 //! "Whenever one or more Merfolk you control attack a player, draw a card."

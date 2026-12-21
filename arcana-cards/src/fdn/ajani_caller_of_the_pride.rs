@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani, Caller of the Pride — `{1}{W}{W}` Legendary Planeswalker — Ajani,
 //! starting loyalty 4.
 //!

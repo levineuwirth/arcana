@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Navigator's Ruin — `{2}{U}` enchantment.
 //! "Raid — At the beginning of your end step, if you attacked this turn,
 //! target opponent mills four cards."

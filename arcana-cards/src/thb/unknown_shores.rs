@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unknown Shores — nonbasic land (Theros, 2013). "{T}: Add {C}." and
 //! "{1}, {T}: Add one mana of any color." The any-color choice is
 //! modeled as five separate mana abilities, one per WUBRG color —

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kessig Cagebreakers — `{4}{G}` 3/4 Human Rogue. "Whenever this creature
 //! attacks, create a 2/2 green Wolf creature token that's tapped and attacking
 //! for each creature card in your graveyard."

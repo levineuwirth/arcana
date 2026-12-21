@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glorifier of Dusk — `{3}{W}{W}` 4/4 Vampire Soldier.
 //! "Pay 2 life: This creature gains flying until end of turn.
 //!  Pay 2 life: This creature gains vigilance until end of turn."

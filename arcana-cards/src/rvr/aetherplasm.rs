@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aetherplasm — `{2}{U}{U}` 1/1 blue Illusion creature.
 //! "Whenever this creature blocks a creature, you may return this creature to its owner's
 //! hand. If you do, you may put a creature card from your hand onto the battlefield

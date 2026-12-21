@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Omnispell Adept — `{4}{U}` 3/4 Human Wizard.
 //! `{2}{U}, {T}:` You may cast an instant or sorcery spell from your hand
 //! without paying its mana cost.

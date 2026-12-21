@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desolate Mire — nonbasic land.
 //! "{1}, {T}: Add {W}{B}." A single mana ability whose cost combines
 //! one generic mana and a tap, producing one white and one black.

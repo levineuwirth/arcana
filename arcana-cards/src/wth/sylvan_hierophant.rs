@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sylvan Hierophant — `{1}{G}` 1/2 green Human Cleric.
 //! "When this creature dies, exile it, then return another target creature card
 //! from your graveyard to your hand."

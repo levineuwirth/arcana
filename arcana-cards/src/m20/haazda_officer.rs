@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haazda Officer — `{2}{W}` 3/2 white Human Soldier. "When this creature
 //! enters, target creature you control gets +1/+1 until end of turn."
 //! ETB trigger; pump a target friendly creature +1/+1.

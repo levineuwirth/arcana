@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fae Flight — `{1}{U}` enchantment — Aura.
 //! "Flash. Enchant creature. When this Aura enters, enchanted creature gains
 //!  hexproof until end of turn. Enchanted creature gets +1/+0 and has flying."

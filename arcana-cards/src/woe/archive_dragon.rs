@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archive Dragon — `{4}{U}{U}` 4/6 Dragon Wizard with Flying and Ward {2}.
 //! "When this creature enters, scry 2."
 

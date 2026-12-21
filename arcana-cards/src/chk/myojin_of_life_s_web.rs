@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myojin of Life's Web — `{6}{G}{G}{G}` 8/8 Legendary Spirit.
 //! "Enters with a divinity counter on it if you cast it from your hand.
 //! Has indestructible as long as it has a divinity counter on it.

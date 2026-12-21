@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Indrik Stomphowler — `{4}{G}` 4/4 green Beast. "When this
 //! creature enters, destroy target artifact or enchantment." ETB
 //! trigger with a single targeted destroy on an artifact-or-

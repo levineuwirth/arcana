@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nova Chaser — `{3}{R}` 10/2 Elemental Warrior with Trample.
 //! Champion an Elemental (when it enters, sacrifice it unless you exile
 //! another Elemental you control; when it leaves, that card returns).

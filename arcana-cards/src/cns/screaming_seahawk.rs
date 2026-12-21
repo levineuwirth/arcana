@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Screaming Seahawk — `{4}{U}` 2/2 Bird with Flying.
 //! "When this creature enters, you may search your library for a card named
 //! Screaming Seahawk, reveal it, put it into your hand, then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blighted Cataract — nonbasic land.
 //! "{T}: Add {C}." and "{5}{U}, {T}, Sacrifice this land: Draw two
 //! cards."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cogwork Grinder — `{6}` 0/0 Artifact Creature — Construct.
 //! Draft this card face up. As you draft a card, you may remove it from the
 //!   draft face down. (draft-time mechanics: GAP.)

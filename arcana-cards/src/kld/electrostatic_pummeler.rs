@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Electrostatic Pummeler — `{3}` 1/1 Artifact Creature — Construct.
 //! "When this creature enters, you get {E}{E}{E} (three energy counters)."
 //! "Pay {E}{E}{E}: This creature gets +X/+X until end of turn, where X is

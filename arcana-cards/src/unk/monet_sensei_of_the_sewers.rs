@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monet, Sensei of the Sewers — `{5}{B}{G}` 4/4 Legendary Rat Ninja Mutant.
 //! "When Monet enters, create four 1/1 green Turtle creature tokens with training.
 //! If Monet was ninjutsu'd, those tokens enter tapped and attacking."

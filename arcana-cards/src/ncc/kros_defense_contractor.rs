@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kros, Defense Contractor — `{1}{G}{W}{U}` 2/4 Legendary Cat Advisor.
 //!
 //! At the beginning of your upkeep, put a shield counter on target

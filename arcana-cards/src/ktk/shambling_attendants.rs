@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shambling Attendants — `{7}{B}` 3/5 Zombie with Deathtouch.
 //! Delve is not in the available keyword surface (GAP).
 

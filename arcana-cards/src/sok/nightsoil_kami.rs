@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightsoil Kami — `{4}{G}{G}` 6/4 Spirit with Soulshift 5.
 //! A massive earth-spirit who shepherds fallen spirits back from death.
 //!

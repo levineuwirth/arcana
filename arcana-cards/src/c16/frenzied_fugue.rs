@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frenzied Fugue — `{3}{R}` enchantment — Aura.
 //! "Enchant permanent. When this Aura enters and at the beginning of your
 //!  upkeep, gain control of enchanted permanent until end of turn. Untap that

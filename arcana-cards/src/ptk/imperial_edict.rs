@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imperial Edict — `{1}{B}` sorcery. "Target opponent chooses a creature
 //! they control. Destroy that creature."
 //!

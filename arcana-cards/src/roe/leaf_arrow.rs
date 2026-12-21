@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leaf Arrow — `{G}` instant. "Leaf Arrow deals 3 damage to target
 //! creature with flying."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eyes of the Wisent — `{1}{G}` Kindred Enchantment — Elemental
 //! (Morningtide, 2008). "Whenever an opponent casts a blue spell
 //! during your turn, you may create a 4/4 green Elemental creature

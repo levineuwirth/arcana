@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fates' Reversal — `{1}{B}` sorcery. Return up to one target creature
 //! card from your graveyard to your hand. Venture is a gap.
 

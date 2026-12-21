@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Decimator Beetle — `{3}{B}{G}` 4/5 Insect.
 //! "When this creature enters, put a -1/-1 counter on target creature you control."
 //! "Whenever this creature attacks, remove a -1/-1 counter from target creature

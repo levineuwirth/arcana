@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minions' Murmurs — `{2}{B}{B}` sorcery. "You draw X cards and you
 //! lose X life, where X is the number of creatures you control."
 

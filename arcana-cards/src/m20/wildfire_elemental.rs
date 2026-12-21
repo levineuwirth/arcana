@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wildfire Elemental — `{2}{R}{R}` 3/3 red Creature — Elemental.
 //! "Whenever an opponent is dealt noncombat damage, creatures you control
 //! get +1/+0 until end of turn."

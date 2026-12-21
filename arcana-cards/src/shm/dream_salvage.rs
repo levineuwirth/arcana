@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dream Salvage — `{U/B}` instant. "Draw cards equal to the number of
 //! cards target opponent discarded this turn."
 

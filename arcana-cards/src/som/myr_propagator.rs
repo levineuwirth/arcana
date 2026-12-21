@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myr Propagator — `{3}` 1/1 Artifact Creature — Myr.
 //! `{3}, {T}: Create a token that's a copy of this creature.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cult of the Waxing Moon — `{4}{G}` 5/4 green Human Shaman.
 //! "Whenever a permanent you control transforms into a non-Human creature, create a 2/2 green Wolf creature token."
 //! GAP: "transforms" trigger — no TriggerCondition for transform/double-faced card flip.

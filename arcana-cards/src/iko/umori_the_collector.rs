@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Umori, the Collector — `{2}{B/G}{B/G}` 4/5 Legendary Ooze.
 //! Companion (GAP — companion deck-building condition is not modeled).
 //! "As Umori enters, choose a card type." (GAP — no choose-card-type effect.)

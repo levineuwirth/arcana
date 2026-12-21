@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goldnight Commander — `{3}{W}` 2/2 white Creature — Human Cleric Soldier.
 //! "Whenever another creature you control enters, creatures you control get
 //! +1/+1 until end of turn."

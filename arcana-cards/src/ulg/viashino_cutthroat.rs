@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Cutthroat — `{2}{R}{R}` 5/3 Lizard with Haste.
 //! Haste.
 //! At the beginning of the end step, return this creature to its owner's hand.

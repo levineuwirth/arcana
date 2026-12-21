@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyclave Shadowcat — `{3}{B}` 3/3 Creature — Cat Horror.
 //!
 //! Oracle:

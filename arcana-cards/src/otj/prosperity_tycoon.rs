@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prosperity Tycoon — `{3}{W}` 4/2 Human Noble.
 //! - When this enters, create a 1/1 red Mercenary creature token
 //!   (its printed activated ability is GAP'd — TokenDefinition carries

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Towering Thunderfist — `{4}{R}` 4/4 Creature — Giant Soldier.
 //! `{W}: This creature gains vigilance until end of turn.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alpha Authority — `{1}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has hexproof and can't be blocked by
 //!  more than one creature."

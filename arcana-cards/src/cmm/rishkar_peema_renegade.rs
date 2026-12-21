@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rishkar, Peema Renegade — `{2}{G}` 2/2 Legendary Elf Druid.
 //! When Rishkar enters, put a +1/+1 counter on each of up to two
 //! target creatures.

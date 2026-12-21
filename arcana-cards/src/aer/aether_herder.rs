@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Herder — `{3}{G}` 3/3 Elf Artificer Druid. ETB: you get {E}{E}.
 //! Whenever it attacks, you may pay {E}{E}; if you do, create a 1/1 colorless
 //! Servo artifact creature token.

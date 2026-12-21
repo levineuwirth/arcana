@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chains of Custody — `{2}{W}` enchantment — Aura.
 //! "Enchant creature you control. When this Aura enters, exile target
 //!  nonland permanent an opponent controls until this Aura leaves the

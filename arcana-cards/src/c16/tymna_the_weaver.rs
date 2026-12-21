@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tymna the Weaver — `{1}{W}{B}` 2/2 Legendary Human Cleric with Lifelink.
 //! "At the beginning of each of your postcombat main phases, you may pay X
 //!  life, where X is the number of opponents that were dealt combat damage

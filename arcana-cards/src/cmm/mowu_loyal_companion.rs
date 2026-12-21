@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mowu, Loyal Companion — `{3}{G}` 3/3 Legendary Creature — Dog.
 //! Vigilance, trample.
 //! "If one or more +1/+1 counters would be put on Mowu, that many plus

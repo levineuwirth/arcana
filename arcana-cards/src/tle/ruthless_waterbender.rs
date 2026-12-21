@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruthless Waterbender — `{1}{B}` 1/3 black Human Soldier Ally.
 //! Waterbend {2}: This creature gets +1/+1 until end of turn.
 //!

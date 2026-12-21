@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ojer Axonil, Deepest Might // Temple of Power — `{2}{R}{R}` transforming DFC.
 //! Front (Ojer Axonil, Deepest Might — Legendary Creature — God, R, 4/4):
 //!   Trample.

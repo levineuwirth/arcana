@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tishana, Voice of Thunder — `{5}{G}{U}` */* Legendary Merfolk Shaman.
 //! "Tishana's power and toughness are each equal to the number of cards in
 //!  your hand." — a characteristic-defining ability installed as a Layer 7a

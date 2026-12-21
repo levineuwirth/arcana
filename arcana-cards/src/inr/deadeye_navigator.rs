@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadeye Navigator — `{4}{U}{U}` 5/5 Spirit.
 //! Soulbond; "As long as Deadeye Navigator is paired with another creature,
 //!  each of those creatures has '{1}{U}: Exile this creature, then return it

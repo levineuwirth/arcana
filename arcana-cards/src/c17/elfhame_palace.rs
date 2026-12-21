@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elfhame Palace — nonbasic land.
 //! "This land enters tapped." and "{T}: Add {G} or {W}." The tapland
 //! archetype: `EntersWithSpec::Tapped` plus a two-color mana choice

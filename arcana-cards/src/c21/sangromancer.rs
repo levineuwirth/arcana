@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sangromancer — `{2}{B}{B}` 3/3 Vampire Shaman with Flying.
 //! Whenever a creature an opponent controls dies, you may gain 3 life.
 //! Whenever an opponent discards a card, you may gain 3 life.

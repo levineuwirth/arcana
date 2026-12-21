@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreg Reaver — vanilla 4/3 black creature for `{4}{B}`.
 //! Zombie Beast with no abilities; a medium-sized black beater used as a
 //! multitype subtype registration test-case.

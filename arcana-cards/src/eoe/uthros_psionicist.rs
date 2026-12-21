@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uthros Psionicist — `{2}{U}` 2/4 Jellyfish Scientist.
 //! "The second spell you cast each turn costs {2} less to cast."
 

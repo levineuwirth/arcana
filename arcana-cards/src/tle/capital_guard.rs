@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Capital Guard — vanilla 2/2 red creature for `{1}{R}`.
 //! Human Soldier with no abilities; a standard two-drop used as a basic red
 //! creature test-case in the seed set.

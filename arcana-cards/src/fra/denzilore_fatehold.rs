@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Denzilore Fatehold — `{1}{W}{U}{U}` 3/4 Legendary Creature — Elder Sphinx.
 //! Flash, flying. Whenever you scry or surveil, put a +1/+1 counter on each
 //! creature you control.

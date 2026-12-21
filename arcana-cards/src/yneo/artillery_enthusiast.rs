@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Artillery Enthusiast — `{R}` 1/2 Goblin Artificer.
 //! "Modified creatures you control have menace." (static, GAP)
 //! ETB: "you may discard a card. If you do, seek a card with mana value

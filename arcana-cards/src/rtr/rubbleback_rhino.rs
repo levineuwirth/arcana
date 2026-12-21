@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rubbleback Rhino — `{4}{G}` 3/4 Rhino with Hexproof.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ferocious Pup — `{2}{G}` 0/1 green Creature — Wolf.
 //! "When this creature enters, create a 2/2 green Wolf creature token."
 

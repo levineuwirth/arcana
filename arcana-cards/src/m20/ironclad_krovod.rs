@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ironclad Krovod — vanilla 2/5 white creature for `{3}{W}`.
 //! Beast with no abilities; pure stats.
 

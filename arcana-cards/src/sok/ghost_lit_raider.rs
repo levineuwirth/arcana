@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghost-Lit Raider — `{2}{R}` 2/1 Spirit.
 //! "{2}{R}, {T}: This creature deals 2 damage to target creature.
 //!  Channel — {3}{R}, Discard this card: It deals 4 damage to target

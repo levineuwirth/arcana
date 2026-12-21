@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Territorial Hammerskull — `{2}{W}` 2/3 white Dinosaur. "Whenever this
 //! creature attacks, tap target creature an opponent controls."
 

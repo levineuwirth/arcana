@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thieving Skydiver — `{1}{U}` 2/1 Merfolk Rogue.
 //! Kicker {X}. X can't be 0. — GAP: Kicker is not in the implemented keyword
 //! surface for this card class.

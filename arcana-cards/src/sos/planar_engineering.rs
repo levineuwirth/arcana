@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Planar Engineering — `{3}{G}` sorcery. "Sacrifice two lands. Search your
 //! library for four basic land cards, put them onto the battlefield tapped,
 //! then shuffle."

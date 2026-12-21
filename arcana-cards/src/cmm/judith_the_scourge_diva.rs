@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Judith, the Scourge Diva — `{1}{B}{R}` 2/2 Legendary Human Shaman.
 //! "Other creatures you control get +1/+0.
 //!  Whenever a nontoken creature you control dies, Judith deals 1

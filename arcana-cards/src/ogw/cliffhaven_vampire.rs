@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cliffhaven Vampire — `{2}{W}{B}` 2/4 Vampire Warrior Ally with Flying.
 //! Whenever you gain life, each opponent loses 1 life.
 

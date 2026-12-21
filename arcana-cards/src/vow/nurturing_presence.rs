@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nurturing Presence — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has \"Whenever a creature you
 //! control enters, this creature gets +1/+1 until end of turn.\" When

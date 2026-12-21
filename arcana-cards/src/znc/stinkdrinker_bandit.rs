@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stinkdrinker Bandit — `{3}{B}` 2/1 Goblin Rogue.
 //! "Prowl {1}{B}
 //!  Whenever a Rogue you control attacks and isn't blocked, it gets

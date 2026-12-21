@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talrand's Invocation — `{2}{U}{U}` sorcery. Create two 2/2 blue
 //! Drake creature tokens with flying.
 

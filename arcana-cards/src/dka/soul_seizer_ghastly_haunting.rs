@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Seizer // Ghastly Haunting — `{3}{U}{U}` Spirit creature 1/3
 //! with Flying. When this creature deals combat damage to a player, you may
 //! transform it. If you do, attach it to target creature that player controls.

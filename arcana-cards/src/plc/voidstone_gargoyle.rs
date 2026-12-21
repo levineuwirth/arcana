@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voidstone Gargoyle — `{3}{W}{W}` 3/3 Creature — Gargoyle.
 //! Flying.
 //! "As this creature enters, choose a nonland card name."

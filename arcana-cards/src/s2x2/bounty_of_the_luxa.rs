@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bounty of the Luxa — `{2}{G}{U}` enchantment.
 //! "At the beginning of your first main phase, remove all flood
 //! counters from this enchantment. If no counters were removed this

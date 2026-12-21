@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirit of Resistance — `{2}{W}` enchantment. "As long as you
 //! control a permanent of each color, prevent all damage that would
 //! be dealt to you."

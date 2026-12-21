@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cradle Guard — `{1}{G}{G}` 4/4 Treefolk.
 //! Trample. "Echo {1}{G}{G}."
 //!

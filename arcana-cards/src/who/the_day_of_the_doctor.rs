@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Day of the Doctor — `{3}{R}{W}` red/white Enchantment — Saga. 4 chapters.
 //! I, II, III — Exile cards from top of library until you exile a legendary card.
 //!   You may play that card for as long as this Saga remains. Rest on bottom.

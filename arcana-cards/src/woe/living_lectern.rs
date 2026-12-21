@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Living Lectern — `{1}{U}` 0/4 blue Artifact Creature — Construct.
 //! "{1}, Sacrifice this creature: Draw a card. Create a Sorcerer Role token attached to up to
 //! one other target creature you control. Activate only as a sorcery."

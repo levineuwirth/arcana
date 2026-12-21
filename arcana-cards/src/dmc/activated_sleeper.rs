@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Activated Sleeper — `{2}{B}` 0/0 Phyrexian Shapeshifter with Flash.
 //!
 //! Flash.

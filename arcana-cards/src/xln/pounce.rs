@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pounce — `{1}{G}` instant, "Target creature you control fights
 //! target creature you don't control." A two-target Fight spell.
 

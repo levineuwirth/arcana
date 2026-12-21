@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crackling Club — `{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+0.
 //!  Sacrifice this Aura: It deals 1 damage to target creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreamspoiler Witches — `{3}{B}` 2/2 Faerie Wizard with Flying.
 //! "Whenever you cast a spell during an opponent's turn, you may have
 //! target creature get -1/-1 until end of turn."

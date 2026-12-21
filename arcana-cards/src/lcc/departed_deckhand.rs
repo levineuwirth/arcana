@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Departed Deckhand — `{1}{U}` 2/2 Spirit Pirate.
 //! "When this creature becomes the target of a spell, sacrifice it.
 //!  This creature can't be blocked except by Spirits.

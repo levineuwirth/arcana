@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fumigate — `{3}{W}{W}` sorcery. "Destroy all creatures. You gain 1
 //! life for each creature destroyed this way."
 

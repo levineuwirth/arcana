@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Augmenting Automaton — `{1}` colorless 1/1 Artifact Creature — Construct.
 //! "{1}{B}: This creature gets +1/+1 until end of turn."
 

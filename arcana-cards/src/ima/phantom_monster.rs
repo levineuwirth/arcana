@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantom Monster — `{3}{U}` 3/3 Illusion with Flying.
 //!
 //! # Rules references

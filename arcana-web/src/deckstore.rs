@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Server-side deck-store sync (Phase 2.2, W-10).
 //!
 //! The browser's versioned, lineage-aware deck store (`Arcana.Decks` in

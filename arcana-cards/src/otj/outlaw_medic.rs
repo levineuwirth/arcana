@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Outlaw Medic — `{1}{W}` 1/3 Human Rogue with Lifelink.
 //! "When this creature dies, draw a card."
 

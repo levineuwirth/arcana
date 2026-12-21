@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flesh to Dust — `{3}{B}{B}` instant. "Destroy target creature. It
 //! can't be regenerated."
 

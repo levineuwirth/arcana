@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pia Nalaar — `{2}{R}` 2/2 Legendary Human Artificer.
 //!
 //! Oracle:

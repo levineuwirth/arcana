@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heart Warden — `{1}{G}` 1/1 Creature — Elf Druid.
 //! {T}: Add {G}.
 //! {2}, Sacrifice this creature: Draw a card.

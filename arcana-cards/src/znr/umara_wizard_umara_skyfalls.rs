@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Umara Wizard // Umara Skyfalls — MDFC
 //!
 //! Front: {4}{U} Creature — Merfolk Wizard 4/3

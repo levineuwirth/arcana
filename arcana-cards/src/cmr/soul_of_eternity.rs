@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul of Eternity — `{5}{W}{W}` */* Avatar with Encore {7}{W}{W}.
 //!
 //! Soul of Eternity's power and toughness are each equal to your life total.

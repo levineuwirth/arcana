@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Python — vanilla 3/2 black creature for `{1}{B}{B}`.
 //! A Snake with no abilities; pure stats.
 

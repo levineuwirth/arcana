@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Technodrome — `{2}` 3/3 Artifact Creature — Construct.
 //!
 //! Oracle:

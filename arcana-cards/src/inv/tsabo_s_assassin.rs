@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tsabo's Assassin — `{2}{B}{B}` 1/1 Phyrexian Zombie Assassin.
 //! `{T}: Destroy target creature if it shares a color with the most common color among all permanents or a color tied for most common. A creature destroyed this way can't be regenerated.`
 //! GAP: "most common color among all permanents" — no script helper to determine most common color; emitting destroy unconditionally.

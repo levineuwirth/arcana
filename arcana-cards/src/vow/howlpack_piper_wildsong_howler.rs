@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Howlpack Piper // Wildsong Howler — `{3}{G}` Human Werewolf 2/2.
 //! Front face: This spell can't be countered. {1}{G}, {T}: You may put a
 //! creature card from your hand onto the battlefield. If it's a Wolf or

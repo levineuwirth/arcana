@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Circu, Dimir Lobotomist — `{2}{U}{B}` 2/3 Legendary Human Wizard (B/U).
 //! Whenever you cast a blue spell, exile the top card of target player's library.
 //! Whenever you cast a black spell, exile the top card of target player's library.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Epicure of Blood — `{4}{B}` 4/4 black creature. "Whenever you gain life,
 //! each opponent loses 1 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wizard Class — `{U}` blue Enchantment — Class.
 //!
 //! Level 1: You have no maximum hand size.

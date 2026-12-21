@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lobe Lobber — `{2}` artifact — Equipment.
 //! "Equipped creature has \"{T}: This creature deals 1 damage to target
 //! player or planeswalker. Roll a six-sided die. On a 5 or higher,

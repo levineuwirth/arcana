@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shabraz, the Skyshark — `{3}{W}{U}` 3/3 Legendary Creature — Shark Bird.
 //! Flying.
 //! Whenever you draw a card, put a +1/+1 counter on Shabraz and you gain 1 life.

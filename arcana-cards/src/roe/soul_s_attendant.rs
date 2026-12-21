@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul's Attendant — `{W}` 1/1 Creature — Human Cleric.
 //! "Whenever another creature enters, you may gain 1 life."
 

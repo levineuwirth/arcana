@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Day of Judgment — `{2}{W}{W}` sorcery. "Destroy all creatures."
 //! Classic board wipe — enumerate every creature on the battlefield
 //! and destroy each via `ForEach`.

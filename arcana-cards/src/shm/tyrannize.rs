@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyrannize — `{3}{B/R}{B/R}` sorcery. "Target player discards their hand
 //! unless they pay 7 life." The pay-life-or-discard choice has no catalog
 //! Effect, so it is modeled as the target player discarding their hand.

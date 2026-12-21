@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Walking Dream — `{3}{U}` 3/3 Illusion.
 //!
 //! This creature can't be blocked.

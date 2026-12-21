@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bog Smugglers — `{1}{B}{B}` 2/2 Human Mercenary with Swampwalk.
 //! Mercadian Masques common; human mercenaries who slip through swampy
 //! terrain undetected.

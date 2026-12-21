@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fencer Clique — `{2}{U}{U}` 3/2 Faerie Soldier with Flying.
 //! "{U}: Put this creature on top of its owner's library."
 

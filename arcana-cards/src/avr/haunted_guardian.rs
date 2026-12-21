@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haunted Guardian — `{2}` 2/1 Artifact Creature — Construct with
 //! Defender and First strike. A colorless artifact creature; combines
 //! wall-like Defender with First strike offense.

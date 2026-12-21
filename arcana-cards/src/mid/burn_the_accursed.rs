@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burn the Accursed — `{4}{R}` instant. "Burn the Accursed deals 5
 //! damage to target creature and 2 damage to that creature's
 //! controller. If that creature would die this turn, exile it

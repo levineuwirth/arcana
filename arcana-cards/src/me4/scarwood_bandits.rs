@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scarwood Bandits — `{2}{G}{G}` 2/2 Human Rogue with Forestwalk.
 //! "{2}{G}, {T}: Unless an opponent pays {2}, gain control of target artifact for as
 //! long as this creature remains on the battlefield." Modeled as an opponent-paid

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bebop & Rocksteady — `{1}{B/G}{B/G}` 7/5 black-green Legendary Creature —
 //! Boar Rhino Mutant.
 //! "Whenever Bebop & Rocksteady attack or block, sacrifice a permanent unless

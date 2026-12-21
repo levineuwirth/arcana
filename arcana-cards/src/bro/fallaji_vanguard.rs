@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fallaji Vanguard — `{2}{R}{W}` 2/3 Human Soldier with First strike.
 //!
 //! * First strike — base keyword.

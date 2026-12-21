@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sifter Wurm — `{5}{G}{G}` 7/7 Wurm with Trample.
 //! "When this creature enters, scry 3, then reveal the top card of your
 //! library. You gain life equal to that card's mana value."

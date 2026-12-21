@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mage Hunter — `{3}{B}` 3/4 black Horror.
 //! "Whenever an opponent casts or copies an instant or sorcery spell,
 //! they lose 1 life."

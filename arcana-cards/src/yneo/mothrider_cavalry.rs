@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mothrider Cavalry — `{2}{W}{W}` 2/2 Human Samurai with Flying.
 //! * "This spell costs {2} less to cast if you have no other creature
 //!   cards in hand or if the only other creature cards in your hand are

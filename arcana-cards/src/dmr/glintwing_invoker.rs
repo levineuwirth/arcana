@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glintwing Invoker — `{4}{U}` 3/3 Creature — Human Wizard Mutant.
 //! `{7}{U}: This creature gets +3/+3 and gains flying until end of turn.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rage-Scarred Berserker — `{4}{B}` 5/4 black Creature — Minotaur Berserker.
 //! "When this creature enters, target creature you control gets +1/+0 and
 //! gains indestructible until end of turn."

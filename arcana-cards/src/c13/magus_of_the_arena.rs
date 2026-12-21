@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Arena — `{4}{R}{R}` 5/5 red Human Wizard.
 //! `{3}, {T}: Tap target creature you control and target creature of an
 //! opponent's choice they control. Those creatures fight each other.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Reaper, King No More — `{2/B}{2/R}{2/G}` 3/3 Legendary Artifact Creature
 //! — Scarecrow.
 //! "When The Reaper enters, put a -1/-1 counter on each of up to two target

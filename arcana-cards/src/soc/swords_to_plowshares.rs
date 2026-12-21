@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swords to Plowshares — `{W}` instant. "Exile target creature. Its
 //! controller gains life equal to its power."
 

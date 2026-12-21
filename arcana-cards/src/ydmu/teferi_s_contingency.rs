@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teferi's Contingency — `{W}{U}{U}` instant. "Counter target spell.
 //! Each card in its controller's graveyard, hand, and library with the
 //! same name as that spell perpetually gains 'This spell costs {2}

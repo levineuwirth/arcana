@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devout Monk — `{W}` 1/1 white Human Monk Cleric.
 //! "When this creature enters, you gain 1 life."
 

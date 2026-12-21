@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strength of Isolation — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+2 and has protection from black.
 //!  Madness {W}."

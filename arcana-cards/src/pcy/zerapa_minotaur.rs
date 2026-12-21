@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zerapa Minotaur — `{2}{R}{R}` 3/3 red Minotaur with First strike.
 //!
 //! Oracle:

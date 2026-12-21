@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! True Conviction — `{3}{W}{W}{W}` enchantment. "Creatures you
 //! control have double strike and lifelink."
 //!

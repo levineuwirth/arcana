@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krang & Shredder — `{4}{U/B}{U/B}` 6/7 Legendary Utrom Human Ninja.
 //! Whenever Krang & Shredder enter or attack, each opponent exiles cards from
 //! the top of their library until they exile a nonland card.

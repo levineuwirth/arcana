@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Ice — `{2}{G}` 0/7 Wall with Defender.
 //!
 //! # Rules references

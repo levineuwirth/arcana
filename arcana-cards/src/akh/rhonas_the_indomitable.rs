@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhonas the Indomitable — `{2}{G}` 5/5 Legendary God with Deathtouch and
 //! Indestructible.
 //! Rhonas can't attack or block unless you control another creature with

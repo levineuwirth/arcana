@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keen-Eyed Curator — `{G}{G}` 3/3 Raccoon Scout.
 //! As long as there are four or more card types among cards exiled with this
 //! creature, it gets +4/+4 and has trample.

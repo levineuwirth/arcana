@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Robot Chicken — `{4}` 2/2 Artifact Creature — Chicken Construct (colorless).
 //!
 //! * "Whenever you cast a spell, put a 0/1 colorless Egg artifact creature

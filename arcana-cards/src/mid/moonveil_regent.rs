@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonveil Regent — `{3}{R}` 4/4 Dragon.
 //! "Flying.
 //!  Whenever you cast a spell, you may discard your hand. If you do, draw a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sidequest: Raise a Chocobo // Black Chocobo — `{1}{G}` Enchantment (G),
 //! transforming DFC.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sprite Dragon — `{U}{R}` 1/1 Faerie Dragon with Flying and Haste.
 //! "Whenever you cast a noncreature spell, put a +1/+1 counter on this
 //! creature."

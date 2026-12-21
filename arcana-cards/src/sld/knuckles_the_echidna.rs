@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knuckles the Echidna — `{2}{R}{R}` 2/4 Legendary Echidna Warrior.
 //!
 //! Oracle:

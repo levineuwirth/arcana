@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Revival of the Ancestors — `{1}{W}{B}{G}` Enchantment — Saga (three chapters).
 //!
 //! I — Create three 1/1 white Spirit creature tokens.

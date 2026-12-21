@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wicked Guardian — `{3}{B}` 4/2 Creature — Human Noble.
 //! "When this creature enters, you may have it deal 2 damage to another creature you control. If you do, draw a card."
 

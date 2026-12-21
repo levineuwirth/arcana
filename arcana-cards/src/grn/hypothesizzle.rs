@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hypothesizzle — `{3}{U}{R}` instant. "Draw two cards. Then you may
 //! discard a nonland card. When you do, Hypothesizzle deals 4 damage
 //! to target creature." Optional discard with reflexive trigger is

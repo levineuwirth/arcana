@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nykthos Paragon — `{4}{W}{W}` 4/6 white Enchantment Creature — Human Soldier.
 //! "Whenever you gain life, you may put that many +1/+1 counters on
 //! each creature you control. Do this only once each turn."

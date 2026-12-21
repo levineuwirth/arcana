@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Homarid Explorer — `{3}{U}` 3/3 blue Homarid Scout. "When this creature enters,
 //! target player mills four cards." Keywords: Mill.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seachrome Coast — nonbasic land (Scars of Mirrodin, 2010).
 //! "This land enters tapped unless you control two or fewer other lands."
 //! / "{T}: Add {W} or {U}."

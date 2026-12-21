@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amateur Hero — `{2}{W}` 3/3 white creature. "When this creature enters, you
 //! gain 2 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maeve, Insidious Singer — `{2}{U}{U}` 3/4 Legendary Creature — Siren.
 //! `{2}{U}: Goad target creature. Whenever that creature attacks one of your opponents
 //!  this turn, you draw a card.`

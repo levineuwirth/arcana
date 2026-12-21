@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Press the Enemy — `{2}{U}{U}` instant. "Return target spell or
 //! nonland permanent an opponent controls to its owner's hand. You
 //! may cast an instant or sorcery spell with equal or lesser mana

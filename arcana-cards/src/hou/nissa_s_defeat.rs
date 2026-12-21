@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nissa's Defeat — `{2}{G}` sorcery. "Destroy target Forest, green
 //! enchantment, or green planeswalker. If that permanent was a Nissa
 //! planeswalker, draw a card."

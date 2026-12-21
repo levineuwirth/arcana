@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marath, Will of the Wild — `{R}{G}{W}` Legendary 0/0 Elemental Beast.
 //!
 //! Rules text:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Erratic Apparition — `{2}{U}` 1/3 blue Spirit with Flying and Vigilance.
 //! Eerie — "Whenever an enchantment you control enters and whenever you fully
 //! unlock a Room, this creature gets +1/+1 until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jerren, Corrupted Bishop // Ormendahl, the Corrupter — `{2}{B}` Legendary
 //! Creature — Human Cleric 2/3.
 //! Whenever Jerren enters or another nontoken Human you control dies, you lose

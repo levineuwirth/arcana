@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flying Carpet — {4} artifact (Arabian Nights, 1993).
 //! "{2}, {T}: Target creature gains flying until end of turn."
 

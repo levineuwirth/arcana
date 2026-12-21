@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ormacar, Relic Wraith — `{1}{U}{B}` 1/1 Legendary Elf Wraith with
 //! Vigilance, Menace, and Lifelink.
 //! "Precious (…)" — a commander-variant deckbuilding rule, GAP.

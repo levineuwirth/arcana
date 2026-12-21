@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orzhov Pontiff — `{1}{W}{B}` 1/1 Creature — Human Cleric.
 //!
 //! Oracle:

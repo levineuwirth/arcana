@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thran Vigil — `{1}{B}` enchantment.
 //! "Whenever one or more artifact and/or creature cards leave your
 //! graveyard during your turn, put a +1/+1 counter on target creature

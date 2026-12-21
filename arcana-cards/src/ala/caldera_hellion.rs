@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caldera Hellion — `{3}{R}{R}` 3/3 Hellion.
 //! Devour 1.
 //! When this creature enters, it deals 3 damage to each creature.

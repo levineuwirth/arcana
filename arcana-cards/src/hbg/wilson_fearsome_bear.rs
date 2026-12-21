@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wilson, Fearsome Bear — `{1}{B}{G}` 4/4 Legendary Bear Warrior.
 //! Menace, reach, trample, Ward {2}.
 //! "{1}{B}{G}, Exile Wilson, Fearsome Bear from your graveyard: Target

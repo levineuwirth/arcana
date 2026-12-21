@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mage il-Vec — `{2}{R}` 2/2 red Human Wizard.
 //! `{T}, Discard a card at random: This creature deals 1 damage to
 //! any target.`

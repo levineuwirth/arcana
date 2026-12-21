@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Glory's Rise — `{5}{W}{W}` 4/6 Creature — Angel.
 //! Flying.
 //! When this creature enters, exile all Zombies, then return all Human

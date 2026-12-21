@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lotleth Troll — `{B}{G}` 2/1 Zombie Troll.
 //! Trample.
 //! Discard a creature card: Put a +1/+1 counter on this creature.

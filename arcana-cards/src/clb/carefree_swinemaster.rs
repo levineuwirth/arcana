@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carefree Swinemaster — `{2}{G}` 1/4 green Gnome Ranger.
 //! "Whenever this creature attacks, you may pay {1}{G}. If you do, create a
 //! 2/2 green Boar creature token that's tapped and attacking."

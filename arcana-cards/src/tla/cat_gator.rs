@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cat-Gator — `{6}{B}` 3/2 Fish Crocodile with Lifelink.
 //! When this creature enters, it deals damage equal to the number of Swamps
 //! you control to any target.

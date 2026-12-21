@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nissa, Steward of Elements — `{X}{G}{U}` Legendary Planeswalker — Nissa.
 //! Colors green/blue. Enters with X loyalty counters.
 //!

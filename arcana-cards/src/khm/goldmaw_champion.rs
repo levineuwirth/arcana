@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goldmaw Champion — `{2}{W}` 2/3 white Dwarf Warrior.
 //! "Boast — {1}{W}: Tap target creature. (Activate only if this creature
 //! attacked this turn and only once each turn.)"

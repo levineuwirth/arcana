@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jace, Ingenious Mind-Mage — `{4}{U}{U}` Legendary Planeswalker — Jace,
 //! starting loyalty 5.
 //!

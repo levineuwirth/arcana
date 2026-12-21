@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Mage — `{5}{R}{R}` 5/5 Dragon Wizard with Flying.
 //! Whenever it deals combat damage to a player, each player discards their
 //! hand, then draws seven cards.

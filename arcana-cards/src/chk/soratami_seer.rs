@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soratami Seer — `{4}{U}` 2/3 Moonfolk Wizard with Flying.
 //! "{4}, Return two lands you control to their owner's hand: Discard all
 //! the cards in your hand, then draw that many cards."

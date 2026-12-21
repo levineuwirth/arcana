@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Recollect — `{2}{G}` sorcery. "Return target card from your
 //! graveyard to your hand."
 

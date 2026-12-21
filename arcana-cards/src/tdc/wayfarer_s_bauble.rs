@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wayfarer's Bauble — `{1}` artifact.
 //! "{2}, {T}, Sacrifice this artifact: Search your library for a basic land
 //! card, put that card onto the battlefield tapped, then shuffle."

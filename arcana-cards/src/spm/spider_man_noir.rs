@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider-Man Noir — `{4}{B}` 4/4 Legendary Creature — Spider Human Hero.
 //! Menace.
 //! Whenever a creature you control attacks alone, put a +1/+1 counter on it.

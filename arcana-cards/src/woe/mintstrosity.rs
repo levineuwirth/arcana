@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mintstrosity — `{1}{B}` 3/1 Horror.
 //! Keywords: Food
 //! "When this creature dies, create a Food token."

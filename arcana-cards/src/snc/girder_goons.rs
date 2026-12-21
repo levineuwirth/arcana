@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Girder Goons — `{4}{B}` 4/4 Ogre Warrior.
 //!
 //! When this creature dies, create a tapped 2/2 black Rogue creature token.

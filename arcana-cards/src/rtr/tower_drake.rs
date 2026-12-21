@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tower Drake — `{2}{U}` 2/1 Drake with Flying. "{W}: This creature
 //! gets +0/+1 until end of turn."
 

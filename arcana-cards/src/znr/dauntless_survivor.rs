@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauntless Survivor — `{1}{G}` 1/1 green Human Warrior.
 //! "When this creature enters, put a +1/+1 counter on target creature."
 

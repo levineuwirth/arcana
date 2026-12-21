@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mary Read and Anne Bonny — `{1}{U}{R}` 3/3 Legendary Human Assassin
 //! Pirate with Haste.
 //! {T}: Draw a card, then discard a card.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Graverobber Spider — `{3}{G}` 2/4 Spider.
 //! Reach.
 //! {3}{B}: This creature gets +X/+X until end of turn, where X is the

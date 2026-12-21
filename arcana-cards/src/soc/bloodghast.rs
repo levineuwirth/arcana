@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodghast — `{B}{B}` 2/1 Vampire Spirit.
 //! "This creature can't block.
 //!  This creature has haste as long as an opponent has 10 or less life.

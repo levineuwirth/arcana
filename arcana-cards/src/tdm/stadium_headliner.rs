@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stadium Headliner — `{R}` 1/1 Goblin Warrior.
 //!
 //! Mobilize 1 (Whenever this creature attacks, create a tapped and

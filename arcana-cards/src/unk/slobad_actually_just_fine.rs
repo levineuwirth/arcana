@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slobad, Actually Just Fine — `{1}{B}{R}` 3/3 Legendary Goblin Artificer.
 //!
 //! Oracle:

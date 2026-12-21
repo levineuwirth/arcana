@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mire Shade — `{1}{B}` 1/1 black Shade.
 //! "{B}, Sacrifice a Swamp: Put a +1/+1 counter on this creature.
 //! Activate only as a sorcery."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chainweb Aracnir — `{G}` 1/2 Spider with Reach.
 //!
 //! Reach.

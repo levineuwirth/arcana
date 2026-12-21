@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shortcut Seeker — `{3}{U}` 2/5 blue Human Rogue. "Whenever this
 //! creature deals combat damage to a player, venture into the dungeon."
 

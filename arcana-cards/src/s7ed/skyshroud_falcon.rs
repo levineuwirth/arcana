@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyshroud Falcon — `{1}{W}` 1/1 Bird with Flying and Vigilance.
 //! Can only be blocked by creatures with flying or reach; attacking
 //! doesn't cause this creature to tap.

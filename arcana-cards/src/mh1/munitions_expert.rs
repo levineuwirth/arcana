@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Munitions Expert — `{B}{R}` 1/1 Goblin with Flash.
 //!
 //! "When this creature enters, you may have it deal damage to target creature

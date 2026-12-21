@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squallmonger — `{3}{G}` 3/3 Creature — Monger.
 //! `{2}: This creature deals 1 damage to each creature with flying and each player. Any player may activate this ability.`
 //! GAP: "any player may activate" — ActivationZone doesn't support opponent-activatable abilities.

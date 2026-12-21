@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mothrider Samurai — `{3}{W}` 2/2 white Human Samurai.
 //!
 //! Oracle:

@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 # a24_h2h.lsf — A2.4 2x2 head-to-head field arms on HPC LSF, one pair shard per task.
 #
 #   cd ~/arcana-runs && bsub -J "a24-<tag>[1-64]%32" \

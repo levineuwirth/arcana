@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steady-Handed Mook — `{2}{B}` 1/1 Creature — Human Rigger.
 //! "Deathtouch"
 //! "When this creature enters, it assembles a Contraption."

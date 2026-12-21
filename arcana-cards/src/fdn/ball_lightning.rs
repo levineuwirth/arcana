@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ball Lightning — `{R}{R}{R}` 6/1 Elemental with Haste and Trample.
 //! "At the beginning of the end step, sacrifice this creature."
 

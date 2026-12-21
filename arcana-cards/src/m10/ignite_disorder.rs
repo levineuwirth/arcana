@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ignite Disorder — `{1}{R}` instant. "Ignite Disorder deals 3
 //! damage divided as you choose among one, two, or three target white
 //! and/or blue creatures."

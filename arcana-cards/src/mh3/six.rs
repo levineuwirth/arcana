@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Six — `{2}{G}` 2/4 Legendary Treefolk.
 //! Reach.
 //! Whenever Six attacks, mill three cards. (The optional "put a land card from

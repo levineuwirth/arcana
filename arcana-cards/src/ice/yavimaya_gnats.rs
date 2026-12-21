@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yavimaya Gnats — `{2}{G}` 0/1 Insect with Flying.
 //! `{G}: Regenerate this creature.`
 

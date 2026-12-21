@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! High-Flying Ace — `{2}{W}` 2/3 Bird Mutant with Flying.
 //! {3}{W}: Target creature without flying gains flying until end of
 //! turn. Activate only as a sorcery.

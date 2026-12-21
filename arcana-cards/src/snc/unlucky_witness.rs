@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unlucky Witness — `{R}` 1/1 red Human Citizen. "When this creature
 //! dies, exile the top two cards of your library. Until your next end
 //! step, you may play one of those cards."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heliod, God of the Sun — `{3}{W}` 5/6 Legendary Enchantment Creature — God.
 //! Indestructible
 //! As long as your devotion to white is less than five, Heliod isn't a

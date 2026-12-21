@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geosurge — `{R}{R}{R}{R}` sorcery. "Add {R}{R}{R}{R}{R}{R}{R}. Spend this
 //! mana only to cast artifact or creature spells."
 

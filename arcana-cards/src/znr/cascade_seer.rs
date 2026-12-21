@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cascade Seer — `{3}{U}` 3/3 blue Merfolk Wizard creature.
 //! "When this creature enters, scry X, where X is the number of creatures in your party."
 //! Keywords (Scryfall-parsed): Scry (handled via trigger)

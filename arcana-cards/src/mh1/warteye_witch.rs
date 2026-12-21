@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warteye Witch — `{2}{B}` 3/2 black Creature — Goblin Shaman.
 //! "Whenever this creature or another creature you control dies, scry 1."
 

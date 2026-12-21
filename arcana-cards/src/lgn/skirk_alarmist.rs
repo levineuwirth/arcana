@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skirk Alarmist — `{1}{R}` 1/2 Human Wizard.
 //! Haste.
 //! `{T}: Turn target face-down creature you control face up. At the

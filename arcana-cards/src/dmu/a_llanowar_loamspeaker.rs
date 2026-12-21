@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Llanowar Loamspeaker — `{1}{G}` 1/3 Elf Druid.
 //! {T}: Add one mana of any color. (Modeled as five mana abilities, one
 //! per WUBRG color; the player picks the color by choosing which ability

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zhuge Jin, Wu Strategist — `{1}{U}{U}` 1/1 blue Legendary Human Advisor.
 //! "{T}: Target creature can't be blocked this turn. Activate only during
 //! your turn, before attackers are declared."

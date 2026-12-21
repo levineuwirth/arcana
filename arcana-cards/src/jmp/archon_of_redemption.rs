@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archon of Redemption — `{3}{W}{W}` 3/4 Creature — Archon. Mono-white.
 //!
 //! Oracle:

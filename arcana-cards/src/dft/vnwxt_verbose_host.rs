@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vnwxt, Verbose Host — `{1}{U}` 0/4 Legendary Homunculus.
 //! Start your engines! / Max speed mechanics, "no maximum hand size",
 //! and the Max-speed draw-replacement are all static/keyword text the

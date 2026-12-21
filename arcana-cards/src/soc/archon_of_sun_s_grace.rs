@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archon of Sun's Grace — `{2}{W}{W}` 3/4 Creature — Archon.
 //! Flying, lifelink.
 //! Pegasus creatures you control have lifelink.

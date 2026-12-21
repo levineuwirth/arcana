@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vault of the Archangel — nonbasic land (Dark Ascension).
 //! "{T}: Add {C}." and "{2}{W}{B}, {T}: Creatures you control gain
 //! deathtouch and lifelink until end of turn."

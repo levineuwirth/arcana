@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Canopy Crawler — `{3}{G}` 2/2 Beast with Amplify 1.
 //! Amplify 1 (As this enters, put a +1/+1 counter on it for each Beast
 //! card you reveal in your hand.)

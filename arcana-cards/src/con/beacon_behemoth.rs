@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beacon Behemoth — `{3}{G}{G}` 5/3 green Creature — Beast.
 //! {1}: Target creature with power 5 or greater gains vigilance until end of turn.
 

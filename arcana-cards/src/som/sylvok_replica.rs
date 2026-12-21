@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sylvok Replica — `{3}` 1/3 Artifact Creature — Shaman.
 //! `{G}, Sacrifice this creature:` Destroy target artifact or enchantment.
 

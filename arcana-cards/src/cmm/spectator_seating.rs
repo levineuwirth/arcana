@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectator Seating — nonbasic land.
 //! "This land enters tapped unless you have two or more opponents." and
 //! "{T}: Add {R} or {W}." In the engine's two-player games you always have

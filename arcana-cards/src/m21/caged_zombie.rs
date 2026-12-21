@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caged Zombie — `{2}{B}` 2/3 black Zombie.
 //! "{1}{B}, {T}: Each opponent loses 2 life. Activate only if a creature
 //! died this turn."

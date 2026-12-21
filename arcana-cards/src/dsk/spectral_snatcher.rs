@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectral Snatcher — `{4}{B}{B}` 6/5 Creature — Spirit.
 //!
 //! Oracle:

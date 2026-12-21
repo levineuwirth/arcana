@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wonderscape Sage — `{1}{U}` 1/3 Creature — Moonfolk Wizard.
 //!
 //! * Flying (keyword).

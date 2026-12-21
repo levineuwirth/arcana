@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talus Paladin — `{3}{W}` 2/3 Human Knight Ally.
 //! "Whenever this creature or another Ally you control enters, you
 //! may have Allies you control gain lifelink until end of turn, and

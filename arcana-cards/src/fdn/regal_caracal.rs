@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Regal Caracal — `{3}{W}{W}` 3/3 white Cat.
 //! Other Cats you control get +1/+1 and have lifelink (static anthem — GAP).
 //! When this creature enters, create two 1/1 white Cat creature tokens with lifelink.

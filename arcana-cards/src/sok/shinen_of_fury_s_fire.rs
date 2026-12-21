@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shinen of Fury's Fire — `{2}{R}` 2/1 Spirit (red).
 //! Haste.
 //! Channel — {R}, Discard this card: Target creature gains haste until end of

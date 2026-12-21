@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lizard, Connors's Curse — `{2}{G}{G}` 5/5 Legendary Lizard Villain.
 //! Trample.
 //! Lizard Formula — When Lizard, Connors's Curse enters, up to one other

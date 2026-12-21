@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tariel, Reckoner of Souls — `{4}{R}{W}{B}` 4/7 Legendary Angel with
 //! Flying and Vigilance.
 //! "{T}: Choose a creature card at random from target opponent's graveyard.

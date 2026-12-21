@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crown of Awe — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has protection from black and
 //!  from red. Sacrifice this Aura: Enchanted creature and other creatures

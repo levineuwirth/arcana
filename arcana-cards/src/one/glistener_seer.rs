@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glistener Seer — `{U}` 0/3 Creature — Phyrexian Advisor.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dross Ripper — `{4}` 3/3 Artifact Creature Phyrexian Dog.
 //! `{2}{B}: This creature gets +1/+1 until end of turn.`
 

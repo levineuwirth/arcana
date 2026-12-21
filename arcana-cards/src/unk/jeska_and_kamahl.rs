@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeska and Kamahl — `{3}{R}` 4/1 Legendary Human Barbarian Warrior with
 //! Haste and First strike.
 //! "{T}: Jeska and Kamahl deals 2 damage to target opponent, battle, or

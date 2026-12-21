@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lara Croft, Tomb Raider — `{G}{U}{R}` 3/4 Legendary Human Ranger.
 //! First strike, reach.
 //! Attack trigger (exile a legendary artifact/land card from a graveyard,

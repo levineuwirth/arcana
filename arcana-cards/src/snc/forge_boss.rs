@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forge Boss — `{2}{B}{R}` 3/4 black/red Human Warrior. "Whenever you
 //! sacrifice one or more other creatures, this creature deals 2 damage to
 //! each opponent. This ability triggers only once each turn."

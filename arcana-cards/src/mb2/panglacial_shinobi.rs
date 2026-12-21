@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Panglacial Shinobi — `{2}{U}` 1/3 Wurm Ninja (U).
 //! Library ninjutsu {1}{U} (cast-from-library combat trick) is not in the keyword
 //! surface — GAP'd. Combat-damage-to-a-player draw is wired via DamageDealt, with the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barge In — `{R}` instant. "Target attacking creature gets +2/+2
 //! until end of turn. Each attacking non-Human creature gains trample
 //! until end of turn."

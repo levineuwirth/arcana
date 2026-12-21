@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Salvation Colossus — `{6}{W}{W}` 9/9 Artifact Creature — Construct.
 //! Flying, vigilance, trample.
 //! Whenever you attack, other creatures you control get +2/+2 and gain

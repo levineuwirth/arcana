@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Creepy Doll — `{5}` 1/1 Artifact Creature — Construct.
 //! Indestructible.
 //! Whenever this creature deals combat damage to a creature, flip a coin. If

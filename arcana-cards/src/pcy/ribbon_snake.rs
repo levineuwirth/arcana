@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ribbon Snake — `{1}{U}{U}` 2/3 Snake with Flying.
 //! {2}: This creature loses flying until end of turn. Any player may activate this ability.
 //!

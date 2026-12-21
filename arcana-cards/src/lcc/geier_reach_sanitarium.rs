@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geier Reach Sanitarium — Legendary Land.
 //! "{T}: Add {C}." and "{2}, {T}: Each player draws a card, then discards a
 //! card." The colorless mana ability plus a wheel-ish utility activation;

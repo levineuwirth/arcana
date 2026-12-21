@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stronghold Assassin — `{1}{B}{B}` 2/1 black Phyrexian Zombie Assassin.
 //! "{T}, Sacrifice a creature: Destroy target nonblack creature."
 

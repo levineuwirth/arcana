@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormfist Crusader — `{B}{R}` 2/2 Human Knight with Menace.
 //! "At the beginning of your upkeep, each player draws a card and loses 1
 //!  life."

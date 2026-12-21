@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plasm Capture — `{G}{G}{U}{U}` instant. "Counter target spell. At
 //! the beginning of your next first main phase, add X mana in any
 //! combination of colors, where X is that spell's mana value."

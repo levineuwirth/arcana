@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tajic, Legion's Edge — `{1}{R}{W}` 3/2 Legendary Creature — Human Soldier.
 //!
 //! Haste.

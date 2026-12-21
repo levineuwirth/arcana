@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crosis, the Purger — `{3}{U}{B}{R}` 6/6 Legendary Creature — Dragon.
 //! Flying. Whenever Crosis deals combat damage to a player, you may pay {2}{B}.
 //! If you do, choose a color, then that player reveals their hand and discards

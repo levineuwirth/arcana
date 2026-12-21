@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inspiring Cleric — `{2}{W}` 3/2 Vampire Cleric.
 //! "When this creature enters, you gain 4 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghost Ship — `{2}{U}{U}` 2/4 blue Spirit with Flying.
 //!
 //! Oracle:

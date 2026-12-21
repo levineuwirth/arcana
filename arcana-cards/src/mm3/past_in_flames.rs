@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Past in Flames — `{3}{R}` sorcery.
 //! "Each instant and sorcery card in your graveyard gains flashback until end
 //! of turn. The flashback cost is equal to its mana cost.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sokka and Suki — `{U}{R}{W}` 3/3 Legendary Creature — Human Warrior Ally.
 //! Whenever Sokka and Suki or another Ally you control enters, attach up to
 //! one target Equipment you control to that creature.

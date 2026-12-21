@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raise the Alarm — `{1}{W}` instant. "Create two 1/1 white
 //! Soldier creature tokens."
 

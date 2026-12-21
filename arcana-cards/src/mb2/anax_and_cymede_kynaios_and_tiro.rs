@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anax and Cymede & Kynaios and Tiro — `{1}{R}{G}{W}{U}` 3/8 Legendary
 //! Human Soldier with First strike and Vigilance.
 //! "Heroic — Whenever you cast a spell that targets [this creature], draw a

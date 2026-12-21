@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fae Offering — `{2}{G}` enchantment.
 //! "At the beginning of each end step, if you've cast both a creature
 //! spell and a noncreature spell this turn, create a Clue token, a

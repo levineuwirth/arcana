@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carrion Locust — `{2}{B}` 2/1 Insect Horror.
 //! Flying.
 //! When this creature enters, exile target card from an opponent's

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Callaphe, Beloved of the Sea — `{1}{U}{U}` */3 Legendary Enchantment
 //! Creature — Demigod.
 //! Callaphe's power is equal to your devotion to blue.

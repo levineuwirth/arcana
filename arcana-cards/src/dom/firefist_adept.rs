@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firefist Adept — `{4}{R}` 3/3 red Human Wizard.
 //! "When this creature enters, it deals X damage to target creature an
 //! opponent controls, where X is the number of Wizards you control."

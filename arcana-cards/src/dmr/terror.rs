@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terror — `{1}{B}` instant. "Destroy target nonartifact, nonblack
 //! creature. It can't be regenerated."
 //!

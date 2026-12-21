@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Resolute Archangel — `{5}{W}{W}` 4/4 Angel with Flying.
 //!
 //! Oracle:

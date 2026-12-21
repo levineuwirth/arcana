@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cavalier of Night — `{2}{B}{B}{B}` 4/5 Elemental Knight with Lifelink.
 //! "When this creature enters, you may sacrifice another creature. When you do,
 //!  destroy target creature an opponent controls.

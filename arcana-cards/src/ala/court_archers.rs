@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Court Archers — `{2}{G}` 1/3 Human Archer with Reach and Exalted.
 //!
 //! Both abilities are evergreen keyword abilities parsed by Scryfall:

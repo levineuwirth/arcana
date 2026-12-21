@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Hatchling — `{4}{B}{B}` 3/3 black Horror.
 //! Flying.
 //! When this creature enters, destroy target nonblack creature. It

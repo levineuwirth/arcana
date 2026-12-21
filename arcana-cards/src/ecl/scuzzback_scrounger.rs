@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scuzzback Scrounger — `{1}{R}` 3/2 red Goblin Warrior. "At the beginning of
 //! your first main phase, you may blight 1. If you do, create a Treasure token."
 //!

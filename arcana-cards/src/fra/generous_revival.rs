@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Generous Revival — `{2}{W}` Sorcery.
 //! "Return target creature card with mana value 3 or less from your
 //! graveyard to the battlefield with an additional +1/+1 counter on it.

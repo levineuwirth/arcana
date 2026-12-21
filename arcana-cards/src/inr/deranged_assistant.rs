@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deranged Assistant — `{1}{U}` 1/1 Human Wizard.
 //! `{T}, Mill a card:` Add {C}.
 //! GAP: "Mill a card" as an activation cost — no mill-self activation cost

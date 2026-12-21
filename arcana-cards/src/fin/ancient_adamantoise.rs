@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Adamantoise — `{5}{G}{G}{G}` 8/20 Turtle with Vigilance and Ward {3}.
 //! "Damage isn't removed from this creature during cleanup steps." (static)
 //! "All damage that would be dealt to you and other permanents you control is

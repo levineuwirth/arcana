@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uglúk of the White Hand — `{2}{B}{R}` 3/3 legendary black/red Orc Soldier creature.
 //! "Whenever another creature you control dies, put a +1/+1 counter on Uglúk.
 //! If that creature was a Goblin or Orc, put two +1/+1 counters on Uglúk instead."

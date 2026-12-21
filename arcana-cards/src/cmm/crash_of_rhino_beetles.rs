@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crash of Rhino Beetles — `{4}{G}` 5/5 Insect with Trample.
 //! "This creature gets +10/+10 as long as you control ten or more lands."
 //!

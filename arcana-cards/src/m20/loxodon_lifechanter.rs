@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loxodon Lifechanter — `{5}{W}` 4/6 Elephant Cleric.
 //! "When this creature enters, you may have your life total become the
 //!  total toughness of creatures you control."

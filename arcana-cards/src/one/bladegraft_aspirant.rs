@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bladegraft Aspirant — `{2}{R}` 2/3 Phyrexian Warrior with Menace.
 //! Menace.
 //! Equipment spells you cast cost {1} less to cast.

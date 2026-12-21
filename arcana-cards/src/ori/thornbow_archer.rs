@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thornbow Archer — `{B}` 1/2 black Elf Archer.
 //! "Whenever this creature attacks, each opponent who doesn't control an Elf
 //! loses 1 life."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monologue Tax — `{2}{W}` enchantment (Streets of New Capenna Commander,
 //! 2022). "Whenever an opponent casts their second spell each turn, you
 //! create a Treasure token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aladdin's Ring — `{8}` artifact (Arabian Nights, 1993).
 //! "{8}, {T}: This artifact deals 4 damage to any target."
 

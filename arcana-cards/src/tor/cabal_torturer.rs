@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabal Torturer — `{1}{B}{B}` 1/1 Human Minion.
 //! "{B}, {T}: Target creature gets -1/-1 until end of turn."
 //! "Threshold — {3}{B}{B}, {T}: Target creature gets -2/-2 until end of

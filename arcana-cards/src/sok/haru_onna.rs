@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haru-Onna — `{3}{G}` 2/1 green Spirit.
 //!
 //! When this creature enters, draw a card.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lagonna-Band Elder — `{2}{W}` 3/2 white Centaur Advisor.
 //! "When this creature enters, if you control an enchantment, you gain 3 life."
 //! Intervening-if "if you control an enchantment" modeled via

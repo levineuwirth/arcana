@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Komodo Rhino — `{3}{R}` 5/2 Lizard Rhino with Trample.
 //!
 //! # Rules references

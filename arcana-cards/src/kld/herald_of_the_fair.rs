@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herald of the Fair — `{2}{W}` 3/2 white Human creature. "When this
 //! creature enters, target creature you control gets +1/+1 until end of
 //! turn."

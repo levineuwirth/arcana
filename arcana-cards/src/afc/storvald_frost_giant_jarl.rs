@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storvald, Frost Giant Jarl — `{4}{G}{W}{U}` 7/7 Legendary Giant with Ward {3}.
 //!
 //! Oracle:

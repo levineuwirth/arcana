@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phelddagrif — `{1}{G}{W}{U}` 4/4 Legendary Phelddagrif.
 //!
 //! Oracle (three activated abilities):

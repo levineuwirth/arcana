@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zalto, Fire Giant Duke — `{3}{R}{R}` 7/3 Legendary Giant Barbarian.
 //! Trample.
 //! Whenever Zalto is dealt damage, venture into the dungeon.

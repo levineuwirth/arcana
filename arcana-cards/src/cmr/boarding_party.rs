@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boarding Party — `{5}{R}` 6/3 Human Pirate with Haste.
 //!
 //! Oracle:

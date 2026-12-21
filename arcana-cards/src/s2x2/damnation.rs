@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Damnation — `{2}{B}{B}` sorcery. "Destroy all creatures. They
 //! can't be regenerated." GAP: 'can't be regenerated' modifier not in
 //! catalog; emit the wipe.

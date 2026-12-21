@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Triumph of Cruelty — `{2}{B}` enchantment.
 //! "At the beginning of your upkeep, target opponent discards a card
 //! if you control the creature with the greatest power or tied for

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timber Gorge — nonbasic land (Core Set 2019).
 //! "This land enters tapped." and "{T}: Add {R} or {G}."
 

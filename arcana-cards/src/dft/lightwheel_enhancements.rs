@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightwheel Enhancements — `{W}` enchantment — Aura.
 //! "Enchant creature or Vehicle. Start your engines! Enchanted permanent
 //!  gets +1/+1 and has vigilance. Max speed — You may cast this card

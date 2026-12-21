@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serra the Benevolent — `{2}{W}{W}` Legendary Planeswalker — Serra, starting loyalty 4.
 //! +2: Creatures you control with flying get +1/+1 until end of turn (sweep via ids_matching + Pump each).
 //! -3: Create a 4/4 white Angel token with flying and vigilance.

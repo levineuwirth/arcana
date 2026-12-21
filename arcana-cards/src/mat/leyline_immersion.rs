@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leyline Immersion — `{3}{G}` enchantment — Aura.
 //! "Enchant legendary creature. Enchanted creature has ward {2} and
 //!  \"{T}: Add five mana in any combination of colors. Spend this mana only

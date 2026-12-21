@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! City of Brass — nonbasic land.
 //! "Whenever this land becomes tapped, it deals 1 damage to you."
 //! "{T}: Add one mana of any color."

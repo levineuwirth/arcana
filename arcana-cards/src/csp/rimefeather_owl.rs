@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rimefeather Owl — `{5}{U}{U}` Snow Creature — Bird with Flying.
 //! P/T are each equal to the number of snow permanents on the battlefield.
 //! "{1}{S}: Put an ice counter on target permanent."

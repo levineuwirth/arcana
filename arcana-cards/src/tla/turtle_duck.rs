@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Turtle-Duck — `{G}` 0/4 green Turtle Bird.
 //! `{3}: Until end of turn, this creature has base power 4 and gains
 //! trample.`

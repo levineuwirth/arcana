@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashroot Animist — `{2}{R}{G}` 4/4 Lizard Druid with Trample.
 //!
 //! Oracle:

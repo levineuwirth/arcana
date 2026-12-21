@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skull Prophet — `{B}{G}` 3/1 Creature — Human Druid. B/G.
 //!
 //! Oracle text:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scion of Shiv — `{2}{R}{R}` 3/3 Dragon with Flying.
 //!
 //! Oracle:

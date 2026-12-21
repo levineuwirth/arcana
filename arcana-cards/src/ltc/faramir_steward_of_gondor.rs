@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faramir, Steward of Gondor — `{1}{W}{U}` 2/2 Legendary Human Noble.
 //! Whenever a legendary creature you control with mana value 4 or greater
 //! enters, you become the monarch. At the beginning of your end step, if

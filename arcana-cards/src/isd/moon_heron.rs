@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moon Heron — `{3}{U}` 3/2 Spirit Bird with Flying.
 //!
 //! # Rules references

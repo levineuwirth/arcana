@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Life Finds a Way — `{2}{G}` enchantment (Jurassic World).
 //! "Whenever a nontoken creature you control with power 4 or greater
 //! enters, populate. (Create a token that's a copy of a creature

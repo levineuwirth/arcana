@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of Old Stone — vanilla 1/7 white creature for `{3}{W}`.
 //! No abilities; pure stats.
 

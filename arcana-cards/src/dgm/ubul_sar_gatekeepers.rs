@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ubul Sar Gatekeepers — `{3}{B}` 2/4 black Creature — Zombie Soldier.
 //! "When this creature enters, if you control two or more Gates, target
 //! creature an opponent controls gets -2/-2 until end of turn."

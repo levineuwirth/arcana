@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rubblebelt Maverick — `{G}` 1/1 Creature — Human Detective.
 //!
 //! Oracle:

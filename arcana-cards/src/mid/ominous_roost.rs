@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ominous Roost — `{2}{U}` enchantment.
 //! "When this enchantment enters and whenever you cast a spell from
 //! your graveyard, create a 1/1 blue Bird creature token with flying

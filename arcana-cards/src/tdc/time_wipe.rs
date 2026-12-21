@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Time Wipe — `{2}{W}{W}{U}` sorcery. "Return a creature you control
 //! to its owner's hand, then destroy all creatures." The bounce step
 //! is a controller-chosen creature you control; we GAP the chooser

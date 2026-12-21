@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teferi, Timeless Voyager — `{4}{U}{U}` legendary planeswalker, starting loyalty 5.
 //!
 //! +1: Draw a card.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sylvan Safekeeper — `{G}` 1/1 green Human Wizard.
 //! "Sacrifice a land: Target creature you control gains shroud until end of turn."
 //! GAP: "Sacrifice a land" (not self) as activation cost not modeled in ActivationCost.

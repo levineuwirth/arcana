@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rabid Gnaw — `{1}{R}` instant. "Target creature you control gets +1/+0
 //! until end of turn. Then it deals damage equal to its power to target
 //! creature you don't control."

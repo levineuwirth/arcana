@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treebeard, Gracious Host — `{2}{G}{W}` 0/5 Legendary Treefolk.
 //! Trample, ward {2}. When Treebeard enters, create two Food tokens.
 //! "Whenever you gain life, put that many +1/+1 counters on target

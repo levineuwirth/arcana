@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rimefur Reindeer — `{3}{W}` 3/4 white Elk.
 //! "Whenever an enchantment you control enters, tap target creature an opponent controls."
 

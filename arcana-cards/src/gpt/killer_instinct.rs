@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Killer Instinct — `{4}{R}{G}` enchantment. "At the beginning of
 //! your upkeep, reveal the top card of your library. If it's a
 //! creature card, put it onto the battlefield. That creature gains

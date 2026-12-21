@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seeker of Skybreak — `{1}{G}` 2/1 green Creature — Elf.
 //! {T}: Untap target creature.
 

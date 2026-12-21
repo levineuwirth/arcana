@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radiant Scrollwielder — `{2}{R}{W}` 2/4 Creature — Dwarf Cleric.
 //! Instant and sorcery spells you control have lifelink.
 //! At the beginning of your upkeep, exile an instant or sorcery card at random

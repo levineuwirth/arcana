@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timin, Youthful Geist — `{4}{U}` Legendary 3/4 blue Spirit.
 //!
 //! Rules text:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sengir Vampire — `{3}{B}{B}` 4/4 Vampire with Flying.
 //!
 //! "Whenever a creature dealt damage by this creature this turn dies,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Belbe, Corrupted Observer — `{B}{G}` black/green Legendary Creature—Phyrexian
 //! Zombie Elf. 2/2.
 //! "At the beginning of each postcombat main phase, the active player adds

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sapling of Colfenor — `{3}{B/G}{B/G}` 2/5 legendary Treefolk Shaman
 //! with Indestructible.
 //! "Whenever Sapling of Colfenor attacks, reveal the top card of your

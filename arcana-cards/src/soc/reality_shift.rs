@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reality Shift — `{1}{U}` instant. "Exile target creature. Its
 //! controller manifests the top card of their library." The manifest
 //! (face-down 2/2) mechanic isn't in the catalog — best effort: exile

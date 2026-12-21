@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani Unyielding — `{4}{G}{W}` Legendary Planeswalker — Ajani, starting
 //! loyalty 4. Colors G, W.
 //!

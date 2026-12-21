@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunhome, Fortress of the Legion — nonbasic land (Ravnica: City of
 //! Guilds, 2005). "{T}: Add {C}." and "{2}{R}{W}, {T}: Target creature
 //! gains double strike until end of turn."

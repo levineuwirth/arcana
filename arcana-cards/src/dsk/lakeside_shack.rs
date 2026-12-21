@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lakeside Shack — nonbasic land (Wilds of Eldraine).
 //! "This land enters tapped unless a player has 13 or less life." and
 //! "{T}: Add {G} or {U}."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deploy to the Front — `{5}{W}{W}` sorcery. "Create X 1/1 white
 //! Soldier creature tokens, where X is the number of creatures on the
 //! battlefield."

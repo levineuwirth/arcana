@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wily Goblin — `{R}{R}` 1/1 Goblin Pirate. "When this creature enters,
 //! create a Treasure token."
 //!

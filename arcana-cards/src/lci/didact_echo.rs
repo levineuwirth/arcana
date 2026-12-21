@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Didact Echo — `{4}{U}` 3/2 blue Spirit Cleric.
 //!
 //! Oracle:

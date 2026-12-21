@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Concerted Defense — `{U}` instant. "Counter target noncreature
 //! spell unless its controller pays {1} plus an additional {1} for each
 //! creature in your party."

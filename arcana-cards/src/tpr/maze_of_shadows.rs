@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maze of Shadows — nonbasic land (Tempest, 1997).
 //! "{T}: Add {C}." and "{T}: Untap target attacking creature with
 //! shadow. Prevent all combat damage that would be dealt to and dealt

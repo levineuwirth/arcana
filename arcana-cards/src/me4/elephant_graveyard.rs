@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elephant Graveyard — nonbasic land (Arabian Nights, 1993).
 //! "{T}: Add {C}." and "{T}: Regenerate target Elephant."
 //! Faithful: a colorless mana ability plus a tap activation that

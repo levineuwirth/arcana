@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lim-Dûl the Necromancer — `{5}{B}{B}` 4/4 legendary Human Wizard.
 //! "Whenever a creature an opponent controls dies, you may pay {1}{B}.
 //! If you do, return that card to the battlefield under your control.

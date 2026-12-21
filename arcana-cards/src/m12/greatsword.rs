@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greatsword — {3} artifact — Equipment. "Equipped creature gets
 //! +3/+0. Equip {3}" The canonical Equipment pattern: equip builder +
 //! an ETB-installed attached +3/+0 continuous effect.

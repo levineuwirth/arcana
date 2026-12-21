@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spontaneous Flight — `{2}{W}` instant. "Target creature gets +2/+2
 //! until end of turn. Put a flying counter on it."
 //!

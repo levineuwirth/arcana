@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonehewer Giant — `{3}{W}{W}` 4/4 Giant Warrior.
 //! Vigilance.
 //! {1}{W}, {T}: Search your library for an Equipment card, put it onto the

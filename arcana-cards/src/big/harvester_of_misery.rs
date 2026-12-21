@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harvester of Misery — `{3}{B}{B}` 5/4 Spirit with Menace.
 //! "When this creature enters, other creatures get -2/-2 until end of
 //!  turn."

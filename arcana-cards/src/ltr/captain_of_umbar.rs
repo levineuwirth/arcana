@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captain of Umbar — `{2}{U}` 2/3 blue Human Pirate.
 //! "{1}, {T}: Draw a card, then discard a card."
 

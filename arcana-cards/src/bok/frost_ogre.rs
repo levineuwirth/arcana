@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frost Ogre — vanilla 5/3 red creature for `{3}{R}{R}`. No
 //! abilities; pure stats as an Ogre Warrior.
 

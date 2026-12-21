@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ureni, the Song Unending — `{5}{G}{U}{R}` 10/10 Legendary Creature —
 //! Spirit Dragon.
 //!

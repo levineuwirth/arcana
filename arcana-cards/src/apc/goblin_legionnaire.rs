@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Legionnaire — `{R}{W}` 2/2 Goblin Soldier.
 //!
 //! `{R}, Sacrifice this creature: It deals 2 damage to any target.`

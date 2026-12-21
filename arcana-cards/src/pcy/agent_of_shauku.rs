@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agent of Shauku — `{1}{B}` 1/1 black Human Mercenary.
 //! "{1}{B}, Sacrifice a land: Target creature gets +2/+0 until end of turn."
 //! GAP: "Sacrifice a land" (not self) as cost not modeled.

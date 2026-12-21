@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keen Sense — `{G}` enchantment — Aura.
 //! "Enchant creature.
 //! Whenever enchanted creature deals damage to an opponent, you may draw a card."

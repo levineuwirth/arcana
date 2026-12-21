@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frost Giant — `{3}{R}{R}{R}` 4/4 Creature — Giant with Rampage 2.
 //! Legends uncommon (1994); a mono-red Giant that grows significantly
 //! larger when blocked by multiple creatures.

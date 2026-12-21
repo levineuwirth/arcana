@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Indentured Djinn — `{1}{U}{U}` 4/4 Djinn with Flying.
 //! "When this creature enters, each other player may draw up to three cards."
 //!

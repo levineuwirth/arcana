@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spitfire Lagac — `{3}{R}` 3/4 Lizard.
 //! "Landfall — Whenever a land you control enters, this creature deals 1
 //! damage to each opponent."

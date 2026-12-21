@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Done for the Day — `{2}{G}` enchantment (Unfinity).
 //! "At the beginning of your end step, if you control an Employee, a
 //! Performer, or a Robot, you may get {TK} or create a Treasure token. If

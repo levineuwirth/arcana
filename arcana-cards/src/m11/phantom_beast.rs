@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantom Beast — `{3}{U}` 4/5 blue creature (Illusion Beast).
 //! "When this creature becomes the target of a spell or ability,
 //! sacrifice it."

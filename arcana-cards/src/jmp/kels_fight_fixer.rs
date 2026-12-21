@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kels, Fight Fixer — `{2}{B}{B}` 4/3 Legendary Azra Warlock.
 //! Menace.
 //! Whenever you sacrifice a creature, you may pay {U/B}. If you do, draw a card.

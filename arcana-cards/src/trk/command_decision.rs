@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Command Decision — `{1}{W}` sorcery.
 //! "Choose one —
 //! • Destroy target creature with power 4 or greater.

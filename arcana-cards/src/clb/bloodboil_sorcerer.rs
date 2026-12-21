@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodboil Sorcerer — `{3}{R}` 3/3 Human Shaman Sorcerer.
 //! "When this creature enters, you take the initiative."
 //! "Crown of Madness — {1}{R}, Sacrifice an artifact or creature: Goad

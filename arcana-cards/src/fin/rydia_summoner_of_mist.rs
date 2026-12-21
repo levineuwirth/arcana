@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rydia, Summoner of Mist — `{R}{G}` 1/2 Legendary Human Shaman.
 //! Landfall — Whenever a land you control enters, you may discard a card. If
 //! you do, draw a card.

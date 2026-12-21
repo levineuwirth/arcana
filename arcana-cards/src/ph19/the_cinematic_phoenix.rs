@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Cinematic Phoenix — `{3}{B}{R}` 4/4 Legendary Phoenix with Flying, Haste.
 //! "Flying, haste, protection from red"
 //! "{1}, {T}: Return target legendary creature card from your graveyard to the

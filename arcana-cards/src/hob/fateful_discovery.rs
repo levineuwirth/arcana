@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fateful Discovery — `{3}{U}{U}` Enchantment.
 //! "Whenever an artifact you control enters, draw a card."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Shandalar // Leyline Surge — `{3}{G}{G}` Battle — Siege.
 //! Enters with defense counters. When this Siege enters, return up to three target permanent
 //! cards from your graveyard to your hand.

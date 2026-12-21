@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carnival of Souls — `{1}{B}` enchantment.
 //! "Whenever a creature enters, you lose 1 life and add {B}."
 

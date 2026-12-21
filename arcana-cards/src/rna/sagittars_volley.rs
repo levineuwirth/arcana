@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sagittars' Volley — `{2}{G}` instant. Destroy target creature with
 //! flying. Deals 1 damage to each creature with flying your opponents
 //! control.

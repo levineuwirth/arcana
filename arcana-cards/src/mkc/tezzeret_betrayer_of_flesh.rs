@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tezzeret, Betrayer of Flesh — `{2}{U}{U}` Legendary Planeswalker — Tezzeret, starting loyalty 5.
 //!
 //! Static (not a loyalty ability): "The first activated ability of an

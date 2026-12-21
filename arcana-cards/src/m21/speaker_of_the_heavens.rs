@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Speaker of the Heavens — `{W}` 1/1 Human Cleric with Vigilance and Lifelink.
 //! "{T}: Create a 4/4 white Angel creature token with flying. Activate only
 //!  if you have at least 7 life more than your starting life total and only

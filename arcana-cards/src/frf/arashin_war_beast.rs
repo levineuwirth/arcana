@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arashin War Beast — `{5}{G}{G}` 6/6 green Beast. "Whenever this creature deals
 //! combat damage to one or more blocking creatures, manifest the top card of your
 //! library." Keywords: Manifest.

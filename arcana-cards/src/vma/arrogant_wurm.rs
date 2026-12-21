@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arrogant Wurm — `{3}{G}{G}` 4/4 Wurm with Trample.
 //! "Madness {2}{G}."
 //!

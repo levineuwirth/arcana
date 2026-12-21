@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inferno Project — `{6}{R}` 0/0 Elemental with Trample.
 //! "Enters with X +1/+1 counters, where X is the total mana value of instant
 //! and sorcery cards in your graveyard." — no script helper for summed mana

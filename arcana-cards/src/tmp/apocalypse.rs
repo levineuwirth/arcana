@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Apocalypse — `{2}{R}{R}{R}` sorcery. "Exile all permanents. You discard
 //! your hand."
 

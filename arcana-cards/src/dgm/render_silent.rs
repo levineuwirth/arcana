@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Render Silent — `{W}{U}{U}` instant. Counter target spell; its
 //! controller can't cast spells this turn (rider is a gap).
 

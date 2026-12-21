@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hurloon Minotaur — vanilla 2/3 red creature for `{1}{R}{R}`.
 //! Minotaur with no abilities; pure stats.
 

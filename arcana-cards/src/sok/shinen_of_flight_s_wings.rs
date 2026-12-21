@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shinen of Flight's Wings — `{4}{U}` 3/3 Creature — Spirit.
 //!
 //! Oracle:

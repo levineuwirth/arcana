@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spinerock Tyrant — `{3}{R}{R}` 6/6 Dragon with Flying and Wither.
 //! "Whenever you cast an instant or sorcery spell with a single target,
 //!  you may copy it. If you do, those spells gain wither. You may choose

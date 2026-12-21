@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos Guildgate — nonbasic land, subtype Gate (Return to Ravnica,
 //! 2012). "This land enters tapped." and "{T}: Add {B} or {R}."
 //! The Gate tapland archetype: `EntersWithSpec::Tapped` plus the

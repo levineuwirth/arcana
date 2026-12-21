@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sting-Slinger — `{2}{R}` 3/3 red Goblin Warrior.
 //! "{1}{R}, {T}, Blight 1: This creature deals 2 damage to each opponent."
 //! GAP: Blight mechanic (put a -1/-1 counter on a creature you control as

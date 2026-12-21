@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shaleskin Bruiser — `{6}{R}` 4/4 red Beast with Trample. Whenever it
 //! attacks, it gets +3/+0 until end of turn for each OTHER attacking Beast.
 

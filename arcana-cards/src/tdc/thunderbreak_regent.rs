@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunderbreak Regent — `{2}{R}{R}` 4/4 Dragon.
 //! - Flying.
 //! - Whenever a Dragon you control becomes the target of a spell or

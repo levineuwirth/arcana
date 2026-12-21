@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toadstool Admirer — `{G}` 1/1 Ouphe with Ward {2}.
 //! "{3}{G}: Put a +1/+1 counter on this creature."
 

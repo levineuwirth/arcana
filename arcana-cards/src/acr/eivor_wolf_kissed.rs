@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eivor, Wolf-Kissed — `{3}{R}{G}{W}` Legendary 7/6 Human Assassin
 //! Warrior with Trample and Haste.
 //!

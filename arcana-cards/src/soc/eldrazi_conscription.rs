@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eldrazi Conscription — `{8}` Kindred Enchantment — Eldrazi Aura.
 //! "Enchant creature. Enchanted creature gets +10/+10 and has trample and
 //!  annihilator 2."

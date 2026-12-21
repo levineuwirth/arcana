@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ob Nixilis of the Black Oath — `{3}{B}{B}` Legendary Planeswalker — Nixilis,
 //! starting loyalty 5. Mono-black. (Can be your commander — no rules effect.)
 //!

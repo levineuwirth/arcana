@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Last-Ditch Effort — `{R}` instant. "Sacrifice any number of
 //! creatures. Last-Ditch Effort deals that much damage to any target."
 //! The variable sacrifice is modeled via a player-chosen any-number

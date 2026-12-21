@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magic 2014 (M14) — July 2013 core set. Canonical printing for
 //! Young Pyromancer, the seed's touchstone for cast-triggered token
 //! creation ("Whenever you cast an instant or sorcery spell, create

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauthi Cutthroat — `{1}{B}` 1/1 Dauthi Minion with Shadow.
 //! "{1}{B}, {T}: Destroy target creature with shadow."
 

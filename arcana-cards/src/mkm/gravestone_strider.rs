@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gravestone Strider — `{2}` 1/3 Artifact Creature — Golem.
 //! "{1}: Add one mana of any color. Activate only once each turn."
 //! "{2}, Exile this card from your graveyard: Exile target card from a

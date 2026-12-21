@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crystal Seer — `{4}{U}` 2/2 Vedalken Wizard.
 //! "When this creature enters, look at the top four cards of your library,
 //! then put them back in any order. {4}{U}: Return this creature to its

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jwari Scuttler — vanilla 2/3 blue creature for `{2}{U}`.
 //! No abilities; pure stats.
 

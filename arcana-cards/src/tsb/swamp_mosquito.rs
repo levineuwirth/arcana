@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swamp Mosquito — `{1}{B}` 0/1 Insect.
 //! Flying.
 //! "Whenever this creature attacks and isn't blocked, defending player

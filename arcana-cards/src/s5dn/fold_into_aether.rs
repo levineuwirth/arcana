@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fold into Aether — `{2}{U}{U}` instant. "Counter target spell. If
 //! that spell is countered this way, its controller may put a
 //! creature card from their hand onto the battlefield." The rider is

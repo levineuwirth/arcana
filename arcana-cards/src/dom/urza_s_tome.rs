@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza's Tome — `{2}` artifact — Book.
 //! "{3}, {T}: Draw a card. Then discard a card unless you exile a
 //! historic card from your graveyard."

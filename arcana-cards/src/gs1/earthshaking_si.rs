@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earthshaking Si — `{5}{G}` 5/5 Beast with Trample.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zephyr Sprite — `{U}` 1/1 Faerie with Flying.
 //! A cheap blue evasive creature; the quintessential one-drop flier
 //! that can only be blocked by creatures with Flying or Reach.

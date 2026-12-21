@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tivash, Gloom Summoner — `{4}{B}` 4/4 Legendary Human Warlock with
 //! Lifelink.
 //!

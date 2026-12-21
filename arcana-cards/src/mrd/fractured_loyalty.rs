@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fractured Loyalty — `{1}{R}` enchantment — Aura.
 //! "Enchant creature. Whenever enchanted creature becomes the target of a
 //!  spell or ability, that spell or ability's controller gains control of that

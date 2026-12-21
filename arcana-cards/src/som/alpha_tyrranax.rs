@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alpha Tyrranax — vanilla 6/5 green creature for `{4}{G}{G}`. A
 //! Dinosaur Beast with no abilities; a massive predator representing
 //! the apex of the Tyrranax species.

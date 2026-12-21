@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra's Phoenix — `{1}{R}{R}` 2/2 red Phoenix.
 //! Flying, Haste.
 //! Whenever an opponent is dealt damage by a red instant or sorcery spell you

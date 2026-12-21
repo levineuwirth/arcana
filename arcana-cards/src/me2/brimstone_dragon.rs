@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brimstone Dragon — `{6}{R}{R}` 6/6 Dragon with Flying and Haste.
 //! Can only be blocked by creatures with flying or reach; can attack the
 //! turn it enters the battlefield.

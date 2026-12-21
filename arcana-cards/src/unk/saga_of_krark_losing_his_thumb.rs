@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saga of Krark Losing His Thumb — `{3}{U}{R}` blue/red Enchantment — Saga.
 //! "Flip Ahead" mechanic (not modeled).
 //! I — Add {U}{R}.

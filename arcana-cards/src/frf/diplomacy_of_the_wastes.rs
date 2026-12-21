@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diplomacy of the Wastes — `{2}{B}` sorcery. "Target opponent
 //! reveals their hand. You choose a nonland card from it. That player
 //! discards that card. If you control a Warrior, that player loses 2

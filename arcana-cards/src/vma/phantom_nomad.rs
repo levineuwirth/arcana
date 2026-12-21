@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantom Nomad — `{1}{W}` 0/0 white Spirit Nomad.
 //! Enters with two +1/+1 counters. "If damage would be dealt to this
 //! creature, prevent that damage. Remove a +1/+1 counter from it."

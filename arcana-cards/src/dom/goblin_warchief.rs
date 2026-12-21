@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Warchief — `{1}{R}{R}` 2/2 Goblin Warrior.
 //! "Goblin spells you cast cost {1} less to cast. Goblins you control
 //! have haste." Two printed static abilities, a cost reduction and a

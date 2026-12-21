@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krang, Utrom Warlord — `{9}` 9/9 Legendary Artifact Creature — Utrom Robot.
 //! Flying, trample, indestructible, haste.
 //! "Other artifact creatures you control have flying, trample, indestructible,

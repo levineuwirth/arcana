@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aeromoeba — `{3}{U}` 2/4 blue Elemental Beast with Flying.
 //!
 //! * Flying (keyword line).

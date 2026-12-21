@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pale Rider of Trostad — `{1}{B}` 3/3 Spirit.
 //! Skulk (can't be blocked by creatures with greater power).
 //! "When this creature enters, discard a card."

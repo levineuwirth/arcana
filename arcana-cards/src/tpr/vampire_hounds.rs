@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Hounds — `{2}{B}` 2/2 Creature — Vampire Dog.
 //! Discard a creature card: This creature gets +2/+2 until end of turn.
 //! "Discard a creature card" cost modeled via `discard_other` (creature

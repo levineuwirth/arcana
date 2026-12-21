@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormscape Familiar — `{1}{U}` 1/1 Bird.
 //! Flying.
 //! White spells and black spells you cast cost {1} less to cast.

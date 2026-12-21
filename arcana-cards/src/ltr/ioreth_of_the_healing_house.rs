@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ioreth of the Healing House — `{2}{U}` 1/4 Legendary Creature —
 //! Human Cleric. "{T}: Untap another target permanent." and "{T}: Untap
 //! two other target legendary creatures."

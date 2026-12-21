@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gallia, the Merrymaker — `{1}{R}` 2/1 Legendary Creature — Satyr.
 //! Haste. Each other creature you control with a +1/+1 counter on it has haste.
 //! `{1}{R}`, `{T}`: Put a +1/+1 counter on target creature that entered this

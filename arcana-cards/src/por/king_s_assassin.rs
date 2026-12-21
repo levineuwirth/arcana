@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! King's Assassin — `{1}{B}{B}` 1/1 black Human Assassin.
 //! `{T}: Destroy target tapped creature. Activate only during your turn, before attackers are declared.`
 

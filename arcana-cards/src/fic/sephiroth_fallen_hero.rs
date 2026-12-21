@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sephiroth, Fallen Hero — `{3}{R}{W}` 7/5 Legendary Human Avatar Soldier.
 //! Jenova Cells — Whenever Sephiroth attacks, you may put a cell counter on
 //! target creature; (the "each modified creature has base 7/5" rider is a

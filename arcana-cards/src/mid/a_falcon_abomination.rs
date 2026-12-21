@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Falcon Abomination — `{2}{U}` 2/2 blue Creature — Zombie Bird.
 //! Flash, Flying.
 //! When Falcon Abomination enters, create a 2/2 black Zombie creature

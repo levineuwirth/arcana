@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gruul Keyrune — `{3}` artifact.
 //! "{T}: Add {R} or {G}." and "{R}{G}: This artifact becomes a 3/2 red
 //! and green Beast artifact creature with trample until end of turn."

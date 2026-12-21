@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bramble Sovereign — `{2}{G}{G}` 4/4 green Dryad.
 //! "Whenever another nontoken creature enters, you may pay {1}{G}. If you do,
 //! that creature's controller creates a token that's a copy of that creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Sovereign — `{3}{B}{B}` 3/4 Vampire Noble with Flying.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hovel Hurler — `{3}{R/W}{R/W}` 6/7 Giant Warrior (R/W).
 //! Enters with two -1/-1 counters (ETB self-counter trigger). Activated:
 //! "{R/W}{R/W}, Remove a counter from this creature: Another target creature

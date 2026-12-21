@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Den — artifact land (Mirrodin).
 //! "{T}: Add {W}." An artifact land: `TypeLine(TypeLine::ARTIFACT |
 //! TypeLine::LAND)`, no mana cost (lands are played, not cast), one white

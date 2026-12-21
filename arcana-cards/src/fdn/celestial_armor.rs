@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celestial Armor — `{2}{W}` artifact — Equipment (Foundations).
 //! "Flash.
 //! When this Equipment enters, attach it to target creature you control. That

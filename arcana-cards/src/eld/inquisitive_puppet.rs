@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inquisitive Puppet — `{1}` 0/2 Artifact Creature — Construct.
 //!
 //! Oracle:

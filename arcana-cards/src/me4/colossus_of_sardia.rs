@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colossus of Sardia — `{9}` 9/9 Artifact Creature — Golem with Trample.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Resculpt — `{1}{U}` instant. "Exile target artifact or creature. Its
 //! controller creates a 4/4 blue and red Elemental creature token."
 

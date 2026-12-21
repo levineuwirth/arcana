@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gruul Spellbreaker — `{1}{R}{G}` 3/3 Ogre Warrior with Riot and
 //! Trample.
 //! "During your turn, you and this creature have hexproof."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jade Avenger — `{1}{G}` 2/2 Frog Samurai with Bushido 2.
 //! Kamigawa: Neon Dynasty common; gets +2/+2 whenever it blocks or
 //! becomes blocked.

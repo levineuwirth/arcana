@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ivy Dancer — `{2}{G}` 1/2 green Dryad Shaman.
 //! "{T}: Target creature gains forestwalk until end of turn."
 

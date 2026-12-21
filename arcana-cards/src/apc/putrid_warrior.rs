@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Putrid Warrior — `{W}{B}` 2/2 Zombie Soldier Warrior.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Splash Lasher — `{3}{U}` 3/3 Frog Wizard.
 //! Offspring {1}{U} (additional-cost token rider — not a usable keyword, GAP).
 //! "When this creature enters, tap up to one target creature and put a stun

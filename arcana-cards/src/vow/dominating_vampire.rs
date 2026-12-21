@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dominating Vampire — `{1}{R}{R}` 3/3 red Vampire. "When this
 //! creature enters, gain control of target creature with mana value
 //! less than or equal to the number of Vampires you control until end

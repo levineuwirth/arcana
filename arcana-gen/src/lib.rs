@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agentic card generation pipeline:
 //!   - parses Scryfall bulk data
 //!   - generates Rust source for each card

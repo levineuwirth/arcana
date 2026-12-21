@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noble Stand — `{4}{W}` enchantment.
 //! "Whenever a creature you control blocks, you gain 2 life."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obelisk of Undoing — `{1}` artifact (Limited Edition Alpha, 1993).
 //! "{6}, {T}: Return target permanent you both own and control to your
 //! hand."

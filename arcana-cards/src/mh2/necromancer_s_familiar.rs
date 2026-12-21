@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necromancer's Familiar — `{3}{B}` 3/1 Bird Spirit.
 //! "Flying. Hellbent — This creature has lifelink as long as you have no
 //! cards in hand. {B}, Discard a card: This creature gains indestructible

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pentarch Ward — `{2}{W}` enchantment — Aura (Time Spiral).
 //! "Enchant creature. As this Aura enters, choose a color. When this Aura
 //!  enters, draw a card. Enchanted creature has protection from the chosen

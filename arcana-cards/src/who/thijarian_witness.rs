@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thijarian Witness — `{1}{G}` 0/4 Alien Cleric with Flash.
 //! "Bear Witness — Whenever another creature dies, if it was attacking or
 //! blocking alone, exile it and investigate."

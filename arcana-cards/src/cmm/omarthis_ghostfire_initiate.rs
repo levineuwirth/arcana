@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Omarthis, Ghostfire Initiate — `{X}{X}` 0/0 Legendary Spirit Snake with
 //! Manifest.
 //!

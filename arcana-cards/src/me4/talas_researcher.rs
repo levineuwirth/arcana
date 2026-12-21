@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talas Researcher — `{4}{U}` 1/1 Human Pirate Wizard.
 //! `{T}: Draw a card. Activate only during your turn, before attackers are declared.`
 //! Note: The timing restriction "activate only during your turn, before attackers are declared"

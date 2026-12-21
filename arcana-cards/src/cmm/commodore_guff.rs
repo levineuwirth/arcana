@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Commodore Guff — `{1}{U}{R}{W}` Legendary Planeswalker — Guff, loyalty 5.
 //!
 //! Triggered: At the beginning of your end step, put a loyalty counter on

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bite of the Black Rose — `{3}{B}` sorcery. "Will of the council —
 //! Starting with you, each player votes for sickness or psychosis. If
 //! sickness gets more votes, creatures your opponents control get

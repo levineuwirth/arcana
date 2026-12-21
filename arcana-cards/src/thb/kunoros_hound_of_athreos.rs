@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kunoros, Hound of Athreos — `{1}{W}{B}` 3/3 Legendary Dog.
 //! Vigilance, menace, lifelink. Two static rule-altering abilities ("Creature
 //! cards in graveyards can't enter the battlefield" / "Players can't cast spells

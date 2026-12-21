@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raffine's Informant — `{1}{W}` 2/1 white Human Wizard.
 //! "When this creature enters, it connives." (Draw a card, then discard a
 //! card. If you discarded a nonland card, put a +1/+1 counter on this

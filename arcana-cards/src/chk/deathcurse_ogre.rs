@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathcurse Ogre — `{5}{B}` 3/3 black creature (Ogre Warrior).
 //! "When this creature dies, each player loses 3 life."
 

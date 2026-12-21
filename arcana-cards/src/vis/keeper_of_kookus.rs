@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keeper of Kookus — `{R}` 1/1 Creature — Goblin.
 //! `{R}: This creature gains protection from red until end of turn.`
 //! GAP: KeywordAbility::Protection with a color argument not in the catalog.

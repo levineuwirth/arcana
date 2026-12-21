@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrapwork Cohort — `{4}` 3/1 Artifact Creature — Soldier.
 //! "When this creature enters, create a 1/1 colorless Soldier artifact creature
 //! token."

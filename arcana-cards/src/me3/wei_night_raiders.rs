@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wei Night Raiders — `{2}{B}{B}` 2/2 Human Soldier.
 //! Horsemanship.
 //! "Whenever this creature deals damage to an opponent, that player

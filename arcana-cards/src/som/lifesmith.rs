@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lifesmith — `{1}{G}` 2/1 green Creature — Human Artificer.
 //! "Whenever you cast an artifact spell, you may pay {1}. If you do, you gain
 //! 3 life."

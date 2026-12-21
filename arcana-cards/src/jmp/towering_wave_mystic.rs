@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Towering-Wave Mystic — `{1}{U}` 2/1 blue Merfolk Wizard.
 //! "Whenever this creature deals damage, target player mills that many cards."
 

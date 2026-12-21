@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Souls of the Lost — `{1}{B}` */*+1 Spirit.
 //! "As an additional cost to cast this spell, discard a card or sacrifice a
 //!  permanent. Fathomless descent — Souls of the Lost's power is equal to the

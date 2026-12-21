@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Priority Avenger — `{3}{W}` 3/4 Creature — Bird Wizard with Flying.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fangren Firstborn — `{1}{G}{G}{G}` 4/2 green Beast.
 //! "Whenever this creature attacks, put a +1/+1 counter on each attacking
 //! creature."

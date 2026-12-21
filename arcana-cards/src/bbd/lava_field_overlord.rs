@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lava-Field Overlord — `{7}{R}{R}` 5/4 Dragon.
 //! Assist (GAP'd — Assist is not a usable KeywordAbility / cost-payment
 //! mechanic).

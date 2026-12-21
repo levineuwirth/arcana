@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Snake — `{4}{R}` 3/1 red Snake. "When this creature dies, destroy target land."
 
 use arcana_core::effects::Effect;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charmbreaker Devils — `{5}{R}` 4/4 Devil (red).
 //!
 //! * "At the beginning of your upkeep, return an instant or sorcery card at

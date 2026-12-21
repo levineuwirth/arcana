@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Briarberry Cohort — `{1}{U}` 1/1 blue Faerie Soldier.
 //! Flying.
 //! This creature gets +1/+1 as long as you control another blue creature.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alabaster Host Sanctifier — `{1}{W}` 2/2 Phyrexian Cleric with Lifelink.
 //! A white Phyrexian cleric that gains life equal to the damage it deals.
 //!

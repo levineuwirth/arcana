@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angrath's Rampage — `{B}{R}` sorcery.
 //! "Choose one —
 //! • Target player sacrifices an artifact of their choice.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Plaguelord — `{3}{B}{B}` 4/4 Creature — Phyrexian Carrier.
 //!
 //! Oracle:

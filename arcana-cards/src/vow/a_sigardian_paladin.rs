@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Sigardian Paladin — `{1}{G}{W}` 4/3 Creature — Human Knight (G/W).
 //!
 //! GAP: "As long as you've put one or more +1/+1 counters on a creature

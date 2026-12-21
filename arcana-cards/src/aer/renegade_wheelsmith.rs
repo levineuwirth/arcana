@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Renegade Wheelsmith — `{1}{R}{W}` 3/2 red/white Dwarf Pilot.
 //! "Whenever this creature becomes tapped, target creature can't block this turn."
 

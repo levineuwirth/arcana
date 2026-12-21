@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squidnapper — `{3}{U}{U}` 3/4 blue Squid Pirate.
 //! When it enters, gain control of target creature an opponent controls
 //! (best-effort permanent control gain). The "until Squidnapper leaves or

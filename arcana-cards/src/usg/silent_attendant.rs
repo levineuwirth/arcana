@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silent Attendant — `{2}{W}` 0/2 Creature — Human Cleric.
 //! `{T}: You gain 1 life.`
 

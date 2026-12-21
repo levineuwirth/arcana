@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furyborn Hellkite — `{4}{R}{R}{R}` 6/6 Dragon.
 //!
 //! * Bloodthirst 6 (if an opponent was dealt damage this turn, this

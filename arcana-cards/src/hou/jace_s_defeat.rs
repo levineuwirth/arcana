@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jace's Defeat — `{1}{U}` instant. "Counter target blue spell. If
 //! it was a Jace planeswalker spell, scry 2."
 

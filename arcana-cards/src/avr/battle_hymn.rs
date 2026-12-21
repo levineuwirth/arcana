@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battle Hymn — `{1}{R}` instant. "Add {R} for each creature you
 //! control." Dynamic N = creatures-you-control.
 

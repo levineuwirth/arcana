@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vigilant Baloth — `{3}{G}{G}` 5/5 Beast with Vigilance.
 //!
 //! # Rules references

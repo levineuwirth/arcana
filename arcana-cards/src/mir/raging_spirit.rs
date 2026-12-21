@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raging Spirit — `{3}{R}` 3/3 Spirit.
 //! `{2}: This creature becomes colorless until end of turn.`
 //! GAP: "becomes colorless until end of turn" — no Effect for color-change; emitting Vec::new().

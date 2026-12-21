@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grey Knight Paragon — `{4}{W}` 4/4 Astartes Knight with Flash.
 //! "Rites of Banishment — When this creature enters, destroy target
 //! attacking creature. If that creature is a Demon, exile it instead."

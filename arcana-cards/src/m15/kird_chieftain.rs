@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kird Chieftain — `{3}{R}` 3/3 Creature — Ape.
 //!
 //! Oracle:

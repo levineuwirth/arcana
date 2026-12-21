@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vexing Shusher — `{R/G}{R/G}` 2/2 Goblin Shaman.
 //! "This spell can't be countered" (a static cast-replacement) is GAP'd.
 //! "{R/G}: Target spell can't be countered." — the cost + spell target are

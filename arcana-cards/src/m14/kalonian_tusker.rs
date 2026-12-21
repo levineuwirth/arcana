@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kalonian Tusker — vanilla 3/3 green creature for `{G}{G}`.
 //! A Beast with no abilities; pure stats.
 

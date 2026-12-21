@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crushing Disappointment — `{3}{B}` instant. "Each player loses 2
 //! life. You draw two cards."
 

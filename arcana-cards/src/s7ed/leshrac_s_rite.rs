@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leshrac's Rite — `{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has swampwalk."
 //!

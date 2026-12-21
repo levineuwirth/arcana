@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Squirrel — `{B/G}` 1/1 Squirrel.
 //! Whenever you sacrifice an artifact or creature, put a +1/+1 counter on it.
 //! {1}{B}{G}, Sacrifice an artifact or creature: You gain 1 life and draw a card.

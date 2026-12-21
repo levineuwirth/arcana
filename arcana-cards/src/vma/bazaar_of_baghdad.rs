@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bazaar of Baghdad — nonbasic land (Arabian Nights).
 //! "{T}: Draw two cards, then discard three cards." Produces no mana —
 //! its only ability is a non-mana tap activation.

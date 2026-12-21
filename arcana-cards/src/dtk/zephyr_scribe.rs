@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zephyr Scribe — `{2}{U}` 2/1 Human Monk.
 //! {U}, {T}: Draw a card, then discard a card.
 //! Whenever you cast a noncreature spell, untap this creature.

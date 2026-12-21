@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Momentum Rumbler — `{3}{R}` 3/3 Dinosaur.
 //! "Whenever this creature attacks, if it doesn't have first strike, put a first
 //!  strike counter on it."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Throne of Geth — `{2}` artifact (Scars of Mirrodin).
 //! "{T}, Sacrifice an artifact: Proliferate."
 //!

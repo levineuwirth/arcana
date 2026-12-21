@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Transmogrant Altar — `{3}` artifact.
 //! "{B}, {T}, Sacrifice a creature: Add {C}{C}{C}." and "{2}, {T},
 //! Sacrifice a creature: Create a 3/3 colorless Zombie artifact

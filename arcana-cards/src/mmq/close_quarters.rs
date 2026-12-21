@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Close Quarters — `{2}{R}{R}` enchantment.
 //! "Whenever a creature you control becomes blocked, this enchantment
 //! deals 1 damage to any target."

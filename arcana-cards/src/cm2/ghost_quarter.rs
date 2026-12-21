@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghost Quarter — nonbasic land.
 //! "{T}: Add {C}." and "{T}, Sacrifice this land: Destroy target land. Its
 //! controller may search their library for a basic land card, put it onto

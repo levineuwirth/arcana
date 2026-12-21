@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rain of Salt — `{4}{R}{R}` sorcery. "Destroy two target lands."
 
 use arcana_core::effects::Effect;

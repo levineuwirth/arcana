@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leaping Ambush — `{G}` instant. "Target creature gets +1/+3 and
 //! gains reach until end of turn. Untap it."
 

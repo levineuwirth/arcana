@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabal Slaver — `{2}{B}` 2/1 Human Cleric.
 //! "Whenever a Goblin deals combat damage to a player, that player
 //! discards a card."

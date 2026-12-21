@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Esix, Fractal Bloom — `{4}{G}{U}` 4/4 Legendary Fractal with Flying.
 //! "Flying"
 //! "The first time you would create one or more tokens during each of your

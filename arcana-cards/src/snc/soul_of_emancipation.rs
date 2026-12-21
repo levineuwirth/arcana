@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul of Emancipation — `{4}{G}{W}{U}` 5/7 green-white-blue Avatar. "When
 //! this creature enters, destroy up to three other target nonland permanents.
 //! For each of those permanents, its controller creates a 3/3 white Angel

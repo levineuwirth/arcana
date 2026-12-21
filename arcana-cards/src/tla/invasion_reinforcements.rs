@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion Reinforcements — `{1}{W}` 1/1 Human Warrior Ally with Flash.
 //! "When this creature enters, create a 1/1 white Ally creature token."
 

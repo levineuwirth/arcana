@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bring Low — `{3}{R}` instant. Deals 3 damage to target creature.
 //! If that creature has a +1/+1 counter on it, deals 5 instead.
 

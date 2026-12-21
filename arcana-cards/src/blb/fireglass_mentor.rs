@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fireglass Mentor — `{B}{R}` 2/1 Lizard Warlock.
 //! "At the beginning of your second main phase, if an opponent lost life
 //!  this turn, exile the top two cards of your library. Choose one of

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serra's Blessing — `{1}{W}` enchantment. "Creatures you control
 //! have vigilance."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ballynock Cohort — `{2}{W}` 2/2 Kithkin Soldier with First strike.
 //!
 //! Oracle:

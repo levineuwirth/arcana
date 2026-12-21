@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hunted Troll — `{2}{G}{G}` 8/4 green Troll Warrior.
 //! When this creature enters, target opponent creates four 1/1 blue Faerie
 //! creature tokens with flying.

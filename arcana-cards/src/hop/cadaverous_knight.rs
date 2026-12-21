@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cadaverous Knight — `{2}{B}` 2/2 Zombie Knight with Flanking.
 //!
 //! Oracle:

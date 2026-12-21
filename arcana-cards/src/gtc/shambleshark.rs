@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shambleshark — `{G}{U}` 2/1 Shark Crab with Flash and Evolve.
 //! Both Flash and Evolve are evergreen keyword abilities; the parenthetical
 //! reminder text is the entirety of the non-keyword oracle text, so this card

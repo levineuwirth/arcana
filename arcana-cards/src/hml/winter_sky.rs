@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Winter Sky — `{R}` sorcery. "Flip a coin. If you win the flip,
 //! Winter Sky deals 1 damage to each creature and each player. If you
 //! lose the flip, each player draws a card."

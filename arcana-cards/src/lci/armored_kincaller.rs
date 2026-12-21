@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armored Kincaller — `{2}{G}` 3/3 green Dinosaur. "When this
 //! creature enters, you may reveal a Dinosaur card from your hand.
 //! If you do or if you control another Dinosaur, you gain 3 life."

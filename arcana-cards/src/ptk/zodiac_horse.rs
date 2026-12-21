@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zodiac Horse — `{3}{G}` 3/3 Horse with Islandwalk.
 //! Portal Three Kingdoms common; part of the Zodiac cycle. This green
 //! Horse threatens blue-mana Island-controlling opponents.

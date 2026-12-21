@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savage Firecat — `{3}{R}{R}` 0/0 red Elemental Cat with Trample.
 //! Enters with seven +1/+1 counters; whenever you tap a land for mana,
 //! remove a +1/+1 counter from it.

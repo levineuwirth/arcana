@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra, Dressed to Kill — `{1}{R}{R}` Legendary Planeswalker — Chandra, starting loyalty 4.
 //!
 //! +1: Add {R}. Chandra deals 1 damage to up to one target player or

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Narset Transcendent — `{2}{W}{U}` Legendary Planeswalker — Narset, starting loyalty 6.
 //! +1: Look at top card; if noncreature/nonland, may reveal + put in hand — GAP (no look-at-top primitive).
 //! -2: Next instant/sorcery you cast gains rebound — GAP (rebound rider not buildable).

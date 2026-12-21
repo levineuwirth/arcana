@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daybreak Ranger // Nightfall Predator
 //!
 //! Front face: `{2}{G}` Human Archer Ranger Werewolf 2/2.

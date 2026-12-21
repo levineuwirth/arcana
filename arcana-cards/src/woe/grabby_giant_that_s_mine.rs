@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grabby Giant // That's Mine — `{3}{R}` // `{1}{R}` red Adventure creature.
 //! Creature: 4/3 Giant. Reach. {2}{R}, Sacrifice an artifact or land: Draw a card.
 //! Adventure (That's Mine — Instant): Create a Treasure token.

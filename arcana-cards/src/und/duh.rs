@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duh — `{B}` instant. "Destroy target creature with reminder text."
 
 use arcana_core::effects::Effect;

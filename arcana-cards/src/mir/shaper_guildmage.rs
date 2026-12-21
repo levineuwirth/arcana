@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shaper Guildmage — `{U}` 1/1 Creature — Human Wizard.
 //!
 //! Oracle:

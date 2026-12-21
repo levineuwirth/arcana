@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Worldsoul Colossus — `{X}{G}{W}` 0/0 Creature — Elemental.
 //!
 //! Oracle:

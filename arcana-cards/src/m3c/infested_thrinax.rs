@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infested Thrinax — `{3}{B}{G}` 4/4 Lizard. Flash.
 //! "When this creature enters, until end of turn, whenever a nontoken creature you
 //!  control dies, create a number of 1/1 green Saproling creature tokens equal to

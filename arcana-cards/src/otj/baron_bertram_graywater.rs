@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baron Bertram Graywater — `{2}{W}{B}` 3/4 Legendary Vampire Noble.
 //! "Whenever one or more tokens you control enter, create a 1/1 black
 //! Vampire Rogue creature token with lifelink. This ability triggers

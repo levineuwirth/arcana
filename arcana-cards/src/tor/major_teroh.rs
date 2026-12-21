@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Major Teroh — `{3}{W}` 2/3 Legendary Bird Soldier.
 //!
 //! * Flying.

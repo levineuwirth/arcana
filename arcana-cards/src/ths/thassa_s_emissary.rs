@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thassa's Emissary — `{3}{U}` 3/3 blue Enchantment Creature — Crab.
 //!
 //! GAP (keyword): Bestow {5}{U} — Bestow is not in the usable KeywordAbility

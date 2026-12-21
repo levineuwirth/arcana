@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodhunter Bat — `{3}{B}` 2/2 Bat with Flying.
 //! "When this creature enters, target player loses 2 life and you gain 2 life."
 

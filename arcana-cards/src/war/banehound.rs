@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Banehound — `{B}` 1/1 Nightmare Dog with Lifelink and Haste.
 //! Lifelink means damage it deals causes its controller to gain that much
 //! life; haste means it can attack the turn it enters.

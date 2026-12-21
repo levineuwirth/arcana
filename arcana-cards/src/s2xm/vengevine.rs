@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vengevine — `{2}{G}{G}` 4/3 Elemental with Haste.
 //! "Whenever you cast a spell, if it's the second creature spell you cast this
 //! turn, you may return this card from your graveyard to the battlefield."

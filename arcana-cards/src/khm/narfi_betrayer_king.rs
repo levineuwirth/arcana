@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Narfi, Betrayer King — `{3}{U}{B}` 4/3 Legendary Snow Zombie Wizard.
 //! "Other snow and Zombie creatures you control get +1/+1."
 //! "{S}{S}{S}: Return this card from your graveyard to the battlefield tapped.

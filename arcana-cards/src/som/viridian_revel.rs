@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viridian Revel — `{1}{G}{G}` enchantment.
 //! "Whenever an artifact is put into an opponent's graveyard from the
 //! battlefield, you may draw a card."

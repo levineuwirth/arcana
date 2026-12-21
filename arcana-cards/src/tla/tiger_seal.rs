@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tiger-Seal — `{U}` 3/3 blue Cat Seal.
 //! Vigilance.
 //! At the beginning of your upkeep, tap this creature.

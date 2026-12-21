@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Green Goblin, Nemesis — `{2}{B}{R}` 3/3 Legendary Goblin Human
 //! Villain (B/R) with Flying.
 //!

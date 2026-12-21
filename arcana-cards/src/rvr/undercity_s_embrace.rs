@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undercity's Embrace — `{2}{B}` instant.
 //! "Target opponent sacrifices a creature of their choice. If you control a
 //! creature with power 4 or greater, you gain 4 life."

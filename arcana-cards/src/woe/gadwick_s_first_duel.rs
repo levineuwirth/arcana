@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gadwick's First Duel — `{1}{U}` blue Enchantment — Saga.
 //! I — Create a Cursed Role token attached to up to one target creature.
 //! II — Scry 2.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ojutai, Soul of Winter — `{5}{W}{U}` 5/6 Legendary Dragon.
 //!
 //! * Flying, vigilance.

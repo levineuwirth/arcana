@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Legion Conquistador — `{2}{W}` 2/2 white creature. "When this creature
 //! enters, you may search your library for any number of cards named Legion
 //! Conquistador, reveal them, put them into your hand, then shuffle."

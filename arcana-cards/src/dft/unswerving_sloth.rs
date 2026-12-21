@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unswerving Sloth — `{3}{W}{W}` 5/5 white Sloth Mount.
 //! "Whenever this creature attacks while saddled, it gains indestructible
 //!  until end of turn. Untap all creatures you control."

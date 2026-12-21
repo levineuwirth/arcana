@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treasure Dredger — `{1}{B}` 2/2 black Human Rogue.
 //! "{1}, {T}, Pay 1 life: Create a Treasure token."
 

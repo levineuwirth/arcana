@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ornate Kanzashi — `{5}` artifact.
 //! "{2}, {T}: Target opponent exiles the top card of their library.
 //! You may play that card this turn."

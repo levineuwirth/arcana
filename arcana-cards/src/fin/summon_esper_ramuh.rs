@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Esper Ramuh — `{2}{R}{R}` Enchantment Creature — Saga Wizard (3/3)
 //!
 //! I — Judgment Bolt — Deals damage equal to the number of noncreature,

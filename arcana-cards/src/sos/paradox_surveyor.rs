@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paradox Surveyor — `{G}{G/U}{U}` 3/3 Elf Druid with Reach.
 //!
 //! Reach.

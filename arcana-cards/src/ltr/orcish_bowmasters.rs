@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orcish Bowmasters — `{1}{B}` 1/1 black Orc Archer with Flash.
 //! "When this creature enters and whenever an opponent draws a card except the
 //! first one they draw in each of their draw steps, this creature deals 1

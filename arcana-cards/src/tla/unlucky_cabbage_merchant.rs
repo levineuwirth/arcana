@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unlucky Cabbage Merchant — `{1}{G}` 2/2 Human Citizen.
 //! When this creature enters, create a Food token.
 //! Whenever you sacrifice a Food, you may search your library for a basic land

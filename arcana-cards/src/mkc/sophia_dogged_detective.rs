@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sophia, Dogged Detective — `{1}{G}{W}{U}` 3/4 Legendary Human Detective.
 //! When Sophia enters, create Tiny, a legendary 2/2 green Dog Detective
 //! token with trample.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sire of Insanity — `{4}{B}{R}` 6/4 black/red Demon. "At the beginning of each end
 //! step, each player discards their hand."
 

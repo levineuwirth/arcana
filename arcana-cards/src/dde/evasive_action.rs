@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evasive Action — `{1}{U}` instant. "Domain — Counter target spell
 //! unless its controller pays {1} for each basic land type among
 //! lands you control." We need a tax that varies with Domain. The

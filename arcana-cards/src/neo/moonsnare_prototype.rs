@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonsnare Prototype — `{U}` artifact.
 //! "{T}, Tap an untapped artifact or creature you control: Add {C}."
 //! and "Channel — {4}{U}, Discard this card: The owner of target

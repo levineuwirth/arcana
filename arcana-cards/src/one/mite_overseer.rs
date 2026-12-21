@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mite Overseer — `{3}{W}` 4/2 Phyrexian Soldier with First strike.
 //! "During your turn, creature tokens you control get +1/+0 and have
 //! first strike." (static — GAP)

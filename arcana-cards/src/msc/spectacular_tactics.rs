@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectacular Tactics — `{1}{W}` instant.
 //! "Choose one —
 //! • Put a +1/+1 counter on target creature you control. It gains hexproof until end of turn.

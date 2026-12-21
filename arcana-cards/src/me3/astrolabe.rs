@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Astrolabe — `{3}` artifact (Visions).
 //! "{1}, {T}, Sacrifice this artifact: Add two mana of any one color.
 //! Draw a card at the beginning of the next turn's upkeep." The

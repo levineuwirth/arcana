@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cinder Barrens — nonbasic land.
 //! "This land enters tapped." and "{T}: Add {B} or {R}."
 //! The tapland archetype: `EntersWithSpec::Tapped` plus a two-color

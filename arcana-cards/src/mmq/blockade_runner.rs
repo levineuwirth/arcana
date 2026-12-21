@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blockade Runner — `{3}{U}` 2/2 blue Merfolk.
 //! "{U}: This creature can't be blocked this turn."
 //! GAP: "can't be blocked" — no Effect variant for granting unblockability; only

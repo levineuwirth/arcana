@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avatar Roku, Firebender — `{3}{R}{R}{R}` 6/6 Legendary Human Avatar.
 //! "Whenever a player attacks, add six {R}. Until end of combat, you don't
 //! lose this mana as steps end. {R}{R}{R}: Target creature gets +3/+0 until

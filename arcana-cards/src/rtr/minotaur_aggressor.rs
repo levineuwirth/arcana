@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minotaur Aggressor — `{6}{R}` 6/2 Minotaur Berserker with First Strike
 //! and Haste.
 

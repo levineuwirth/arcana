@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rose, Cutthroat Raider — `{2}{R}{R}` 3/2 Legendary Artifact Creature — Robot.
 //! First strike.
 //! Raid — At end of combat on your turn, if you attacked this turn, create a

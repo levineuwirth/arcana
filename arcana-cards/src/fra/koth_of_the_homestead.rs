@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Koth of the Homestead — `{2}{W}` 2/3 legendary white Human Citizen.
 //! Landfall — Whenever a land you control enters, you gain 1 life.
 //! Whenever a Plains you control enters, put a +1/+1 counter on target creature.

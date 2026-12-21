@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Commune with the Gods — `{1}{G}` sorcery.
 //! "Reveal the top five cards of your library. You may put a creature or
 //! enchantment card from among them into your hand. Put the rest into your

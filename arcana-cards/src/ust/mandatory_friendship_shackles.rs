@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mandatory Friendship Shackles — Artifact — Contraption (Unstable).
 //! "Whenever you crank this Contraption, target creature gets -1/-1
 //! until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battle of Frost and Fire — `{3}{U}{R}` Enchantment — Saga
 //!
 //! I — This Saga deals 4 damage to each non-Giant creature and each

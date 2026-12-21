@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benthic Infiltrator — `{2}{U}` 1/4 colorless (Devoid) Eldrazi Drone.
 //! Ingest (combat damage to a player → that player exiles the top card of
 //! their library) and "This creature can't be blocked."

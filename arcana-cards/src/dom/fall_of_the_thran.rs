@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fall of the Thran — `{5}{W}` Enchantment — Saga
 //!
 //! I — Destroy all lands.

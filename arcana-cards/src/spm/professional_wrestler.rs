@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Professional Wrestler — `{3}{G}` 4/4 Human Warrior Performer.
 //! When this creature enters, create a Treasure token.
 //! This creature can't be blocked by more than one creature. (GAP — no

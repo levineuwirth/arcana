@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skirsdag Flayer — `{1}{B}` 1/1 black Human Cleric.
 //! "{3}{B}, {T}, Sacrifice a Human: Destroy target creature."
 //! GAP: "Sacrifice a Human" (typed sacrifice, not self) not in ActivationCost.

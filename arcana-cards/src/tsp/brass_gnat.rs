@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brass Gnat — `{1}` 1/1 colorless Artifact Creature — Insect with Flying.
 //! "This creature doesn't untap during your untap step."
 //! "At the beginning of your upkeep, you may pay {1}. If you do, untap this

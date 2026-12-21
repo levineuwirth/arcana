@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kestia, the Cultivator — `{1}{G}{W}{U}` Legendary 4/4 Enchantment
 //! Creature — Nymph.
 //! "Bestow {3}{G}{W}{U}" (aura-cast mechanic — not a supported keyword;

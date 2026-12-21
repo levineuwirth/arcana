@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Halvar, God of Battle // Sword of the Realms — `{2}{W}{W}` white MDFC.
 //! Front: Legendary Creature — God 4/4, white.
 //!   "Creatures you control that are enchanted or equipped have double strike."

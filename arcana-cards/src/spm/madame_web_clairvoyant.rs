@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Madame Web, Clairvoyant — `{4}{U}{U}` 4/4 Legendary Mutant Advisor.
 //! Look at the top card of your library any time (static — unmodeled).
 //! Cast Spider spells and noncreature spells from the top of your library

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pathmaker Initiate — `{1}{R}` 2/1 red Human Wizard.
 //! `{T}: Target creature with power 2 or less can't be blocked this turn.`
 //! GAP: "Can't be blocked this turn" effect not modeled in engine effect catalog.

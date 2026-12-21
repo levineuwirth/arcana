@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Needlebug — `{4}` 2/2 Artifact Creature — Insect.
 //! Flash. "Protection from artifacts."
 //!

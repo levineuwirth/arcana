@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slash of Light — `{1}{W}` instant. "Slash of Light deals damage equal
 //! to the number of creatures you control plus the number of Equipment you
 //! control to target creature."

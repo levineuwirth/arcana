@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire // Ice — Apocalypse common split card. Fire is `{1}{R}`
 //! instant, "deal 2 damage"; Ice is `{1}{U}` instant, "tap target
 //! permanent". The seed's touchstone for CR 711 Split cards — two

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beast Whisperer — `{2}{G}{G}` 2/3 green Elf Druid.
 //! "Whenever you cast a creature spell, draw a card."
 

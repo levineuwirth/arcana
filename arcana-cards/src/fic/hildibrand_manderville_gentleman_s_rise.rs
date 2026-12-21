@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hildibrand Manderville // Gentleman's Rise
 //!
 //! Front: {1}{W} Legendary Creature — Human Detective 2/2.

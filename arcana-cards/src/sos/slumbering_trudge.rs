@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slumbering Trudge — `{X}{G}` 6/6 Plant Beast. Enters with (3 − X)
 //! stun counters; if X is 2 or less it enters tapped.
 

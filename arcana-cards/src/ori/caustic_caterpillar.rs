@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caustic Caterpillar — `{G}` 1/1 green Insect.
 //! "{1}{G}, Sacrifice this creature: Destroy target artifact or enchantment."
 

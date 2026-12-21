@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mass Hysteria — `{R}` enchantment. "All creatures have haste."
 //!
 //! Implementation: the ETB trigger installs an UNSCOPED filtered

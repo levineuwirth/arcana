@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathrite Shaman — `{B/G}` 1/2 Elf Shaman.
 //!
 //! * `{T}: Exile target land card from a graveyard. Add one mana of any color.` We

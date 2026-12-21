@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flameblade Angel — `{4}{R}{R}` 4/4 Angel with Flying.
 //!
 //! Oracle:

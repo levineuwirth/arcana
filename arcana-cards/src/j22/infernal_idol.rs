@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infernal Idol — `{3}` artifact.
 //! "{T}: Add {B}." and "{1}{B}{B}, {T}, Sacrifice this artifact: You
 //! draw two cards and you lose 2 life." A black mana rock plus a

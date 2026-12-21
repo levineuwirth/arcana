@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Lacerator — `{B}` 2/2 black Vampire Warrior creature.
 //! "At the beginning of your upkeep, you lose 1 life unless an opponent has 10 or less life."
 //! GAP: "unless an opponent has 10 or less life" conditional based on opponent life total

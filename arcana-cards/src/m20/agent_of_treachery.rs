@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agent of Treachery — `{5}{U}{U}` 2/3 Creature — Human Rogue.
 //!
 //! * When this creature enters, gain control of target permanent.

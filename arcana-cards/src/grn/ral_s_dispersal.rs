@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ral's Dispersal — `{3}{U}{U}` instant. "Return target creature to
 //! its owner's hand. You may search your library and/or graveyard for
 //! a card named Ral, Caller of Storms, reveal it, and put it into your

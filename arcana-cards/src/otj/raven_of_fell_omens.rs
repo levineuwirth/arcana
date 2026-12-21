@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raven of Fell Omens — `{1}{B}` 1/2 Bird with Flying.
 //!
 //! Oracle:

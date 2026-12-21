@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liberated Dwarf — `{R}` 1/1 red Dwarf. "{R}, Sacrifice this creature:
 //! Target green creature gets +1/+0 and gains first strike until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mausoleum Wanderer — `{U}` 1/1 Spirit with Flying.
 //!
 //! * Flying — base keyword.

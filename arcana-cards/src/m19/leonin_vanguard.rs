@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonin Vanguard — `{W}` 1/1 white Cat Soldier. "At the beginning of combat on your
 //! turn, if you control three or more creatures, this creature gets +1/+1 until end
 //! of turn and you gain 1 life."

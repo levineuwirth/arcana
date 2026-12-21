@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Locust Swarm — `{3}{G}` 1/1 Insect.
 //!
 //! * Flying.

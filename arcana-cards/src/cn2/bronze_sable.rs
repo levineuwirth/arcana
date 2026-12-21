@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bronze Sable — vanilla 2/1 colorless artifact creature for `{2}`.
 //! A Sable with no abilities — generic colorless beater.
 

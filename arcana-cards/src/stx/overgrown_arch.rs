@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overgrown Arch — `{1}{G}` 0/4 Plant Wall with Defender.
 //! "{T}: You gain 1 life."
 //! "{2}, Sacrifice this creature: Learn."

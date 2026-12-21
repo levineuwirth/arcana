@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodrage Brawler — `{1}{R}` 4/3 red Minotaur Warrior.
 //! "When this creature enters, discard a card."
 

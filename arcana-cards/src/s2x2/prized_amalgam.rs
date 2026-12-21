@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prized Amalgam — `{1}{U}{B}` 3/3 blue-black Zombie. "Whenever a creature
 //! enters, if it entered from your graveyard or you cast it from your
 //! graveyard, return this card from your graveyard to the battlefield tapped

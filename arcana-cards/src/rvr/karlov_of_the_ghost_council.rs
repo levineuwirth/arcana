@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karlov of the Ghost Council — `{W}{B}` 2/2 Legendary Spirit Advisor (W/B).
 //! Whenever you gain life, put two +1/+1 counters on Karlov.
 //! {W}{B}, Remove six +1/+1 counters from Karlov: Exile target creature.

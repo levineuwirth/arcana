@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sparring Mummy — `{3}{W}` 3/3 white Zombie.
 //! "When this creature enters, untap target creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skulking Killer — `{3}{B}` 4/2 black Vampire Assassin. "When this creature
 //! enters, target creature an opponent controls gets -2/-2 until end of turn if that
 //! opponent controls no other creatures."

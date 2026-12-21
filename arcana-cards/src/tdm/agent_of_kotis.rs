@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agent of Kotis — `{1}{U}` 2/1 Creature — Human Rogue.
 //! Renew — `{3}{U}`, Exile this card from your graveyard: Put two +1/+1 counters on target
 //! creature. Activate only as a sorcery.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psionic Sliver — `{4}{U}` 2/2 blue Sliver. "All Sliver creatures have '{T}:
 //! This creature deals 2 damage to any target and 3 damage to itself.'"
 //!

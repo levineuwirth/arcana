@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Recross the Paths — `{2}{G}` sorcery. "Reveal cards from the top
 //! of your library until you reveal a land card. Put that card onto
 //! the battlefield and the rest on the bottom of your library in any

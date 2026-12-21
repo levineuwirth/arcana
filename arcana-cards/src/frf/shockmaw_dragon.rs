@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shockmaw Dragon — `{4}{R}{R}` 4/4 Dragon with Flying.
 //! "Whenever this creature deals combat damage to a player, it deals 1
 //! damage to each creature that player controls."

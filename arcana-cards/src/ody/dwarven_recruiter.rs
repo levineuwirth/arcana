@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Recruiter — `{2}{R}` 2/2 red Creature — Dwarf.
 //! "When this creature enters, search your library for any number of Dwarf
 //! cards, reveal them, then shuffle and put those cards on top in any order."

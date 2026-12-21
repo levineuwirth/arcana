@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghirapur Guide — `{2}{G}` 3/2 Elf Scout.
 //! `{2}{G}:` Target creature you control can't be blocked by creatures with
 //! power 2 or less this turn.

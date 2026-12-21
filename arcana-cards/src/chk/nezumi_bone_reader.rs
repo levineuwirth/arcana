@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nezumi Bone-Reader — `{1}{B}` 1/1 black Rat Shaman.
 //! "{B}, Sacrifice a creature: Target player discards a card. Activate only as a sorcery."
 //! GAP: "Sacrifice a creature" (not self) — using sacrifice: true as approximation.

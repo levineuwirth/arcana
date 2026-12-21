@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anurid Swarmsnapper — `{2}{G}` 1/4 green Frog Beast with Reach.
 //!
 //! * Reach.

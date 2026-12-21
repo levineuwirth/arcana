@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woolly Razorback — `{2}{W}{W}` 7/7 Boar Beast.
 //!
 //! "This creature enters with three ice counters on it." — ETB trigger

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Villagers of Estwald // Howlpack of Estwald — `{2}{G}` green Creature — Human Werewolf // Creature — Werewolf.
 //! Front: 2/3.
 //!   At the beginning of each upkeep, if no spells were cast last turn, transform.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunset Strikemaster — `{1}{R}` 3/1 Human Monk.
 //! {T}: Add {R}.
 //! {2}{R}, {T}, Sacrifice this creature: It deals 6 damage to target

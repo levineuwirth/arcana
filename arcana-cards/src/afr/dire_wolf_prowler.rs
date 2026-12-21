@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dire Wolf Prowler — `{2}{G}` 2/2 green Wolf.
 //! "{1}{G}: This creature gets +2/+2 and gains haste until end of turn.
 //! Activate only once each turn."

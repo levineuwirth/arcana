@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Scarab God — `{3}{U}{B}` 5/5 Legendary God.
 //! At the beginning of your upkeep, each opponent loses X life and you
 //! scry X, where X = the number of Zombies you control.

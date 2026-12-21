@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feed the Swarm — `{1}{B}` sorcery. "Destroy target creature or
 //! enchantment an opponent controls. You lose life equal to that
 //! permanent's mana value."

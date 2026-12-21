@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadshot — `{3}{R}` sorcery. "Tap target creature. It deals damage
 //! equal to its power to another target creature."
 

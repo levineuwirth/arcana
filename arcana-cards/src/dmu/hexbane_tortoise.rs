@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hexbane Tortoise — `{2}{G}` 3/2 Turtle with Ward {2} and Enlist.
 //! Ward {2}.
 //! Enlist.

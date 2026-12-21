@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avatar Enthusiasts — `{2}{W}` 2/2 white Human Peasant Ally. "Whenever another
 //! Ally you control enters, put a +1/+1 counter on this creature."
 //! ZoneChange trigger filtered to creatures controlled by you.

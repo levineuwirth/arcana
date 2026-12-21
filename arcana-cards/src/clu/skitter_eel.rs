@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skitter Eel — `{3}{U}` 3/3 Fish Crab.
 //! `{2}{U}: Adapt 2.`
 //! GAP: Adapt keyword not in the keyword catalog; emitting AddCounters with a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kraul Stinger — `{2}{G}` 2/2 Insect Assassin with Deathtouch.
 //!
 //! # Rules references

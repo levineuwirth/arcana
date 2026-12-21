@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Altar — `{3}` artifact (Invasion).
 //! "Sacrifice a creature: Add one mana of any color."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spore Frog — `{G}` 1/1 green Frog. "Sacrifice this creature: Prevent
 //! all combat damage that would be dealt this turn."
 //!

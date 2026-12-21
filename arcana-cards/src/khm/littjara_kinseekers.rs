@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Littjara Kinseekers — `{3}{U}` 2/4 Shapeshifter with Changeling.
 //!
 //! Oracle text:

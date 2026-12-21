@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fierce Witchstalker — `{2}{G}{G}` 4/4 Wolf with Trample.
 //!
 //! * Trample (keyword).

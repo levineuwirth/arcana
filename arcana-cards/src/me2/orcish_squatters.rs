@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orcish Squatters — `{4}{R}` 2/3 red creature. "Whenever this creature attacks
 //! and isn't blocked, you may gain control of target land defending player
 //! controls for as long as you control this creature. If you do, this creature

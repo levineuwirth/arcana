@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akal Pakal, First Among Equals — `{2}{U}` 1/5 blue legendary creature
 //! (Human Advisor).
 //! "At the beginning of each player's end step, if an artifact entered the

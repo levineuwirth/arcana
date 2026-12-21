@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Parting Thoughts — `{2}{B}` sorcery. "Destroy target creature. You
 //! draw X cards and you lose X life, where X is the number of counters
 //! on that creature."

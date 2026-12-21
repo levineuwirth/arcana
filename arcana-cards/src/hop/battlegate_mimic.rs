@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battlegate Mimic — `{1}{R/W}` 2/1 red-white creature (Shapeshifter).
 //! "Whenever you cast a spell that's both red and white, this creature
 //! has base power and toughness 4/2 until end of turn and gains first

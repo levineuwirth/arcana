@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """a2_3_train.py — A2.3 PyTorch AdamW trainer & AWGT v1 exporter.
 
 Implements the fixed training recipe registered in

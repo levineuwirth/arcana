@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tolarian Serpent — `{5}{U}{U}` 7/7 blue Serpent. "At the beginning of
 //! your upkeep, mill seven cards."
 

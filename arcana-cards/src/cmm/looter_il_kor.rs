@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Looter il-Kor — `{1}{U}` 1/1 Kor Rogue with Shadow.
 //! "Whenever this creature deals damage to an opponent, draw a card, then
 //! discard a card."

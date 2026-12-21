@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crystacean — `{3}{U}` 1/6 Crab with Flash.
 //! Ikoria: Lair of Behemoths common; a defensive blue crab that can be
 //! cast at instant speed to surprise opponents.

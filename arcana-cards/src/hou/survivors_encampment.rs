@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Survivors' Encampment — nonbasic land, subtype Desert (Hour of
 //! Devastation, 2017). "{T}: Add {C}." and "{T}, Tap an untapped
 //! creature you control: Add one mana of any color." The second

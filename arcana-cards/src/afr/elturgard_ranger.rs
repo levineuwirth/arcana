@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elturgard Ranger — `{4}{G}` 4/1 Human Elf Ranger with Reach.
 //! "When this creature enters, create a 2/2 green Wolf creature token."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psionic Snoop — `{2}{U}` 0/3 Human Rogue with Flash.
 //! "When this creature enters, it connives." (Draw a card, then discard a
 //! card. If you discarded a nonland card, put a +1/+1 counter on this

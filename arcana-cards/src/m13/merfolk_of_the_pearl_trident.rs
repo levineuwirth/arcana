@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk of the Pearl Trident — vanilla 1/1 blue creature for `{U}`.
 //! No abilities; pure stats. Creature type: Merfolk.
 

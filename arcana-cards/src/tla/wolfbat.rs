@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wolfbat — `{2}{B}` 2/2 Creature — Wolf Bat.
 //! Flying.
 //! Whenever you draw your second card each turn, you may pay {B}. If you

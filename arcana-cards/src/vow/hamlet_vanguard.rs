@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hamlet Vanguard — `{2}{G}` 1/1 Human Warrior with Ward {2}.
 //! "This creature enters with two +1/+1 counters on it for each other nontoken
 //! Human you control."

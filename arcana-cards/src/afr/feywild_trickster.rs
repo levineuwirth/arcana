@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feywild Trickster — `{2}{U}` 2/2 blue Gnome Warlock.
 //! `Whenever you roll one or more dice, create a 1/1 blue Faerie Dragon creature
 //! token with flying.`

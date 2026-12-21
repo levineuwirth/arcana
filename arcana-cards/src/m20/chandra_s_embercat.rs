@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra's Embercat — `{1}{R}` 2/2 red Elemental Cat.
 //! "{T}: Add {R}. Spend this mana only to cast an Elemental spell or a
 //! Chandra planeswalker spell."

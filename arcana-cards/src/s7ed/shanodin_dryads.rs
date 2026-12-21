@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shanodin Dryads — `{G}` 1/1 Nymph Dryad with Forestwalk.
 //! Alpha common; a cheap green creature that can't be blocked as
 //! long as the defending player controls a Forest.

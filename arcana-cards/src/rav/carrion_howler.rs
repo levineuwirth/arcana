@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carrion Howler — `{3}{B}` 2/2 Zombie Wolf.
 //! `Pay 1 life:` This creature gets +2/-1 until end of turn.
 

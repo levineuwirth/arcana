@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sea Hag // Aquatic Ingress — `{4}{U}` // `{2}{U}` blue Adventure creature.
 //! Creature: 3/5 Hag. When this creature enters, creatures opponents control get -4/-0 until end of turn.
 //! Adventure (Aquatic Ingress — Instant): Up to two target creatures each get +1/+0 until end of turn and can't be blocked this turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silvergill Peddler — `{2}{U}` 2/3 blue creature. "Whenever this creature
 //! becomes tapped, draw a card, then discard a card."
 

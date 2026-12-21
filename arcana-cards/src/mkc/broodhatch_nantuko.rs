@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Broodhatch Nantuko — `{1}{G}` 1/1 Insect Druid.
 //! Whenever this creature is dealt damage, you may create that many 1/1 green Insect
 //! creature tokens.

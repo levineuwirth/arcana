@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spellscorn Coven // Take It Back — `{3}{B}` Faerie Warlock creature 2/3 with Flying.
 //! When this creature enters, each opponent discards a card.
 //! Adventure face "Take It Back" `{2}{U}` instant: Return target spell to its owner's hand.

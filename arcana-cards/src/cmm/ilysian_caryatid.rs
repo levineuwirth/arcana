@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ilysian Caryatid — `{1}{G}` 1/1 Plant.
 //! `{T}: Add one mana of any color. If you control a creature with power 4 or greater,
 //! add two mana of any one color instead.`

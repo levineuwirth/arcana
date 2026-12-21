@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Konda, Lord of Eiganjo — `{5}{W}{W}` 3/3 Legendary Human Samurai with
 //! Vigilance, Indestructible, and Bushido 5.
 

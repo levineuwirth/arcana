@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chaos Defiler — `{3}{B}{R}` 5/4 Artifact Creature — Demon Construct
 //! with Trample. "Battle Cannon — When this creature enters or dies,
 //! for each opponent, choose a nonland permanent that player controls.

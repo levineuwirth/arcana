@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Apothecary Stomper — `{4}{G}{G}` 4/4 Elephant with Vigilance.
 //!
 //! "When this creature enters, choose one —

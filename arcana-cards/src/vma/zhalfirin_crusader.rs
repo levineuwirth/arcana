@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zhalfirin Crusader — `{1}{W}{W}` 2/2 Human Knight with Flanking.
 //! "{1}{W}: The next 1 damage that would be dealt to this creature this
 //! turn is dealt to any target instead." (Damage redirection from this

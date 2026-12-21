@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adorned Pouncer — `{1}{W}` 1/1 Creature — Cat.
 //! Double strike.
 //! Eternalize {3}{W}{W} ({3}{W}{W}, Exile this card from your graveyard: Create

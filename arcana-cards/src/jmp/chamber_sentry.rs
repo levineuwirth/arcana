@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chamber Sentry — `{X}` 0/0 Artifact Creature — Construct.
 //! "This creature enters with a +1/+1 counter on it for each color of mana spent to cast it." (GAP — colors-spent ETB counters)
 //! "{X}, {T}, Remove X +1/+1 counters from this creature: It deals X damage to any target." (GAP — X-scaled +1/+1 counter removal not expressible)

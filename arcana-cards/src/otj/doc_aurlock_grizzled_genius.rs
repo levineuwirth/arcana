@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doc Aurlock, Grizzled Genius — `{G}{U}` 2/3 Legendary Bear Druid.
 //! Spells you cast from your graveyard or from exile cost {2} less to cast.
 //! Plotting cards from your hand costs {2} less.

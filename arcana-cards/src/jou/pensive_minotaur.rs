@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pensive Minotaur — vanilla 2/3 red creature for `{2}{R}`.
 //! No abilities; pure stats.
 

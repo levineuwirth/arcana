@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inspired Inventor — `{2}{W}` 2/2 Human Artificer.
 //! "When this creature enters, choose one —
 //!   • You get {E}{E}{E} (three energy counters).

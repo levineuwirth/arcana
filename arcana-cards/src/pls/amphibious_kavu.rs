@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amphibious Kavu — `{2}{G}` 2/2 green Kavu.
 //! "Whenever this creature blocks or becomes blocked by one or more blue and/or
 //! black creatures, this creature gets +3/+3 until end of turn."

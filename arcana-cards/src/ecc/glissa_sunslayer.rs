@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glissa Sunslayer — `{1}{B}{G}` 3/3 Legendary Phyrexian Zombie Elf with
 //! First strike and Deathtouch.
 //! "Whenever Glissa Sunslayer deals combat damage to a player, choose one —

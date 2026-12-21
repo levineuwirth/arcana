@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Concert Kaboomist — `{1}{R}{R}` 4/2 Goblin Artificer (red).
 //!
 //! * Trample — keyword line.

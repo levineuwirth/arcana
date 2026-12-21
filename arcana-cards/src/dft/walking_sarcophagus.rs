@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Walking Sarcophagus — `{2}` 2/1 colorless Artifact Creature — Zombie Cat.
 //!
 //! GAP: "Start your engines!" / "Max speed" — the speed mechanic

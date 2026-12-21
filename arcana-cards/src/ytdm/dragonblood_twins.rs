@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragonblood Twins — `{1}{R}` 2/2 Human Monk.
 //! Double team. (GAP — not an expressible keyword.)
 //! Flurry — Whenever you cast your second spell each turn, until end of

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gogo, Master of Mimicry — `{2}{U}` 2/4 legendary blue Wizard.
 //! "{X}{X}, {T}: Copy target activated or triggered ability you control X
 //! times. You may choose new targets for the copies."

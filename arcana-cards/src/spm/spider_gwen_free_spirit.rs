@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider-Gwen, Free Spirit — `{2}{R}` 2/3 Legendary Spider Human Hero
 //! with Reach.
 //!

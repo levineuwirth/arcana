@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pippin's Bravery — `{G}` instant. "You may sacrifice a Food. If
 //! you do, target creature gets +4/+4 until end of turn. Otherwise,
 //! that creature gets +2/+2 until end of turn." GAP: optional cost

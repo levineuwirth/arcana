@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torpid Moloch — `{R}` 3/2 Lizard with Defender.
 //! "Sacrifice three lands: This creature loses defender until end of turn."
 //!

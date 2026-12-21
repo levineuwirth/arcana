@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Singularity Rupture — `{3}{U}{B}{B}` sorcery. "Destroy all
 //! creatures, then any number of target players each mill half their
 //! library, rounded down." We emit board-wipe + mill of the chosen

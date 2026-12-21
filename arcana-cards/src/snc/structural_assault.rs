@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Structural Assault — `{3}{R}{R}` sorcery. "Destroy all artifacts,
 //! then Structural Assault deals damage to each creature equal to
 //! the number of artifacts that were put into graveyards from the

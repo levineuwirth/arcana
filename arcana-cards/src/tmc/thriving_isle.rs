@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thriving Isle — nonbasic land.
 //! "This land enters tapped. As it enters, choose a color other than
 //! blue." and "{T}: Add {U} or one mana of the chosen color."

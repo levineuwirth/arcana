@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Rock Sled — `{1}{R}` 3/1 Goblin with Trample.
 //!
 //! * Trample.

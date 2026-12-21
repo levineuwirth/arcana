@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Favorable Winds — `{1}{U}` enchantment. "Creatures you control
 //! with flying get +1/+1."
 //!

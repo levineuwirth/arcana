@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar
 //!
 //! Front: Legendary Creature — Moonfolk Wizard {U}, 0/3

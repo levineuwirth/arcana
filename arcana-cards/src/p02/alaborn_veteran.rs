@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alaborn Veteran — `{2}{W}` 2/2 Human Knight.
 //! `{T}: Target creature gets +2/+2 until end of turn. Activate only during your turn, before attackers are declared.`
 //! The "during your turn, before attackers are declared" window is

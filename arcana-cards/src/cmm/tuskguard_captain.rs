@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tuskguard Captain — `{2}{G}` 2/3 Creature — Human Warrior.
 //! Outlast {G} ({G}, {T}: Put a +1/+1 counter on this creature. Outlast only
 //! as a sorcery.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burst of Strength — `{G}` instant. Put a +1/+1 counter on target
 //! creature and untap it.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chomping Changeling — `{2}{G}` 1/2 Shapeshifter with Changeling.
 //!
 //! Oracle:

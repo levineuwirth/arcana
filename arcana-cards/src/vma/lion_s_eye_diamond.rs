@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lion's Eye Diamond — `{0}` artifact.
 //! "Discard your hand, Sacrifice this artifact: Add three mana of any
 //! one color. Activate only as an instant."

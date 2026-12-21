@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lavinia of the Tenth — `{3}{W}{U}` 4/4 Legendary Creature — Human Soldier.
 //! Protection from red. When Lavinia enters, detain each nonland permanent
 //! your opponents control with mana value 4 or less.

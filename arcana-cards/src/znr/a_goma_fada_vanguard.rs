@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Goma Fada Vanguard — `{1}{R}` 2/2 red Human Warrior. "Whenever
 //! Goma Fada Vanguard attacks, target creature an opponent controls
 //! with power less than or equal to the number of Warriors and

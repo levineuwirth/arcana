@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashnod's Altar — `{3}` artifact (Antiquities).
 //! "Sacrifice a creature: Add {C}{C}." A sacrifice-a-chosen-creature
 //! mana ability producing two colorless mana.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arc Mage — `{2}{R}` 2/2 red Human Spellshaper. "{2}{R}, {T}, Discard
 //! a card: This creature deals 2 damage divided as you choose among one
 //! or two targets."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coerced Confession — `{4}{U/B}` sorcery, "Target player mills four
 //! cards. You draw a card for each creature card put into their
 //! graveyard this way."

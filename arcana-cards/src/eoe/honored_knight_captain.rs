@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Honored Knight-Captain — `{1}{W}` 1/1 white Human Advisor Knight.
 //!
 //! * When this creature enters, create a 1/1 white Human Soldier creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nahiri, the Harbinger — `{2}{R}{W}` Legendary Planeswalker — Nahiri,
 //! starting loyalty 3.
 //!

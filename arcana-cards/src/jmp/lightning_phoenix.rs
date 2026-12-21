@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Phoenix — `{2}{R}` 2/2 Phoenix.
 //! Flying, haste.
 //! This creature can't block. (static — GAP'd below)

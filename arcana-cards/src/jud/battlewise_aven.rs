@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battlewise Aven — `{3}{W}` 2/2 Bird Soldier with Flying.
 //!
 //! GAP: "Threshold — As long as there are seven or more cards in your graveyard,

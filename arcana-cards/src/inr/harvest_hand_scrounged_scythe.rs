@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harvest Hand // Scrounged Scythe — `{3}` Artifact Creature — Scarecrow 2/2.
 //! When this creature dies, return it to the battlefield transformed under your control.
 //! Back face "Scrounged Scythe": Artifact — Equipment.

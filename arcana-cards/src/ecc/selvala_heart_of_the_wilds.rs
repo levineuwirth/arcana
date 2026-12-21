@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selvala, Heart of the Wilds — `{1}{G}{G}` 2/3 legendary Elf Scout.
 //! "Whenever another creature enters, its controller may draw a card if
 //!  its power is greater than each other creature's power." (the

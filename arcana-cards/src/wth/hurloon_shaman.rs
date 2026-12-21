@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hurloon Shaman — `{1}{R}{R}` 2/3 red creature. "When this creature dies, each
 //! player sacrifices a land."
 

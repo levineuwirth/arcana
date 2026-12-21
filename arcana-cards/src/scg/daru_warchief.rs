@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daru Warchief — `{2}{W}{W}` 1/1 Human Soldier.
 //! "Soldier spells you cast cost {1} less to cast." and "Soldier
 //! creatures you control get +1/+2."

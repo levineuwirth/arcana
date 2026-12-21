@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frost Titan — `{4}{U}{U}` 6/6 blue Giant.
 //! "Whenever this creature becomes the target of a spell or ability an
 //!  opponent controls, counter that spell or ability unless its controller

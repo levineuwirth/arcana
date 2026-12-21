@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Qutrub Forayer — `{2}{B}` 3/2 Zombie Horror.
 //! "When this creature enters, choose one —
 //!  • Destroy target creature that was dealt damage this turn.

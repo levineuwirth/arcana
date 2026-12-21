@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wu Longbowman — `{2}{U}` 1/1 blue Human Soldier Archer. "{T}: This creature
 //! deals 1 damage to any target. Activate only during your turn, before
 //! attackers are declared."

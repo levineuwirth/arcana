@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carnifex Demon — `{4}{B}{B}` 6/6 Phyrexian Demon.
 //! Flying.
 //! This creature enters with two -1/-1 counters on it.

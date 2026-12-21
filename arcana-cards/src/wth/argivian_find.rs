@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Argivian Find — `{W}` instant. Return target artifact or enchantment
 //! card from your graveyard to your hand.
 

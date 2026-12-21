@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devoted Druid — `{1}{G}` 0/2 green Elf Druid.
 //!
 //! Oracle:

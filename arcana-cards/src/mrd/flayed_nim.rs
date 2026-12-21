@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flayed Nim — `{3}{B}` 2/2 black Skeleton.
 //! "Whenever this creature deals combat damage to a creature, that
 //! creature's controller loses that much life.

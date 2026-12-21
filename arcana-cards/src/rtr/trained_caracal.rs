@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trained Caracal — `{W}` 1/1 Cat with Lifelink.
 //! A cheap white cat that gains life equal to the damage it deals.
 //!

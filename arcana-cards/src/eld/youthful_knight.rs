@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Youthful Knight — `{1}{W}` 2/1 Human Knight with First Strike.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Victory of the Pyrohammer — `{3}{R}{R}` Enchantment — Saga
 //!
 //! I — Deals 4 damage to each creature and each planeswalker. Gains "Damage

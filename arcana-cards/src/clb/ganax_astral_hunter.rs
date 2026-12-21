@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ganax, Astral Hunter — `{4}{R}` 3/4 Legendary Dragon.
 //!
 //! Flying

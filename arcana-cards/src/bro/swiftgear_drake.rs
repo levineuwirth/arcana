@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swiftgear Drake — `{5}` 2/4 Artifact Creature — Drake with Flying and Haste.
 //!
 //! Oracle:

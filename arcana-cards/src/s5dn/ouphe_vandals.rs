@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ouphe Vandals — `{2}{G}` 2/2 green Ouphe Rogue.
 //! "{G}, Sacrifice this creature: Counter target activated ability from an artifact source
 //! and destroy that artifact if it's on the battlefield."

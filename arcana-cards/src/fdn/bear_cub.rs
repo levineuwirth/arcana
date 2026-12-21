@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bear Cub — vanilla 2/2 green creature for `{1}{G}`. No abilities;
 //! pure stats as a Bear.
 

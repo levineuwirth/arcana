@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Centaur Courser — vanilla 3/3 green creature for `{2}{G}`.
 //! Centaur Warrior with no abilities; pure stats.
 

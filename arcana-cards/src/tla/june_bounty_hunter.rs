@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! June, Bounty Hunter — `{1}{B}` 2/2 Legendary Human Mercenary.
 //! "June can't be blocked as long as you've drawn two or more cards this turn.
 //!  (conditional static — GAP'd)

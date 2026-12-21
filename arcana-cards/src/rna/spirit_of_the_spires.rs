@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirit of the Spires — `{3}{W}` 2/4 Spirit.
 //! "Flying. Other creatures you control with flying get +0/+1."
 //!

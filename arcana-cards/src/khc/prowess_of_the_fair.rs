@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prowess of the Fair — `{1}{B}` Kindred Enchantment — Elf.
 //! "Whenever another nontoken Elf is put into your graveyard from the
 //! battlefield, you may create a 1/1 green Elf Warrior creature token."

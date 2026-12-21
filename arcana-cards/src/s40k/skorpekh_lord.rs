@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skorpekh Lord — `{2}{B}` 3/2 black Artifact Creature — Necron Noble
 //! with Menace. "Command Protocols — Other artifact creatures you
 //! control get +1/+0 and have menace." is a static anthem (filtered

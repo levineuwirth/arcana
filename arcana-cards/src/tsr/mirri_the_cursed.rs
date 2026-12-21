@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirri the Cursed — `{2}{B}{B}` 3/2 Legendary Vampire Cat.
 //! "Flying, first strike, haste.
 //!  Whenever Mirri deals combat damage to a creature, put a +1/+1 counter on

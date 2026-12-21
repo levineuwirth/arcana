@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sky Weaver — `{1}{U}` 2/1 blue Metathran Wizard.
 //! "{2}: Target white or black creature gains flying until end of turn."
 

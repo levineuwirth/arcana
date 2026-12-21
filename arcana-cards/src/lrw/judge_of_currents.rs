@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Judge of Currents — `{1}{W}` 1/1 Creature — Merfolk Wizard.
 //! "Whenever a Merfolk you control becomes tapped, you may gain 1 life."
 //! GAP: merfolk-becomes-tapped not in TriggerCondition catalog; using SelfBecomesTapped as closest.

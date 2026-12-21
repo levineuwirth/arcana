@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Automated Artificer — `{2}` 1/3 colorless Artifact Creature — Artificer.
 //! "{T}: Add {C}. Spend this mana only to activate an ability or cast an artifact spell."
 //! GAP: The restriction "spend this mana only to activate an ability or cast an

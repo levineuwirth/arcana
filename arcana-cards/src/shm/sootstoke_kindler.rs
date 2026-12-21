@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sootstoke Kindler — `{1}{B/R}` 1/1 Elemental Shaman with Haste.
 //! "{T}: Target black or red creature gains haste until end of turn."
 //!

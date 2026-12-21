@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tapestry Warden — `{3}{G}` 3/4 Artifact Creature — Robot Soldier.
 //!
 //! Oracle text:

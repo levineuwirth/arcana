@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Erkenbrand, Lord of Westfold — `{3}{R}` 3/3 legendary red Human Soldier. "Whenever
 //! Erkenbrand or another Human you control enters, creatures you control get +1/+0
 //! until end of turn."

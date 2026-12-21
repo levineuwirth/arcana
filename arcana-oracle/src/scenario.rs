@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Finding, reading and parsing scenario files.
 //!
 //! Parsing is also where the adapter says what it cannot do: a scenario with

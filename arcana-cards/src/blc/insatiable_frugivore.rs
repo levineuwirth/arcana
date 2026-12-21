@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Insatiable Frugivore — `{3}{B}` 2/4 black Rat Berserker.
 //!
 //! When this creature enters, create a Food token, then you may exile

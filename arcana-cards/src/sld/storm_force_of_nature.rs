@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm, Force of Nature — `{1}{G}{U}{R}` 3/4 Legendary Mutant Hero
 //! with Flying and Vigilance.
 //! "Ceaseless Tempest — Whenever Storm deals combat damage to a player,

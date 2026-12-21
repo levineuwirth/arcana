@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Easterling Vanguard — `{1}{B}` 2/1 black Human Warrior. "When
 //! this creature dies, amass Orcs 1." Dies-trigger that grows (or
 //! mints) an Orc Army you control by one +1/+1 counter (CR 701.46).

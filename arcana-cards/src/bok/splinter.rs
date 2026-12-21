@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Splinter — `{2}{G}{G}` sorcery. "Exile target artifact. Search its
 //! controller's graveyard, hand, and library for all cards with the same name
 //! as that artifact and exile them. Then that player shuffles."

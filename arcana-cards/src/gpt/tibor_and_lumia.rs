@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tibor and Lumia — `{2}{U}{R}` 3/3 Legendary Creature — Human Wizard.
 //!
 //! "Whenever you cast a blue spell, target creature gains flying until end of

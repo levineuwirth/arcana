@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iron Giant — `{7}` 6/6 Artifact Creature — Demon with Vigilance, Reach,
 //! and Trample. A colorless artifact creature with three keywords covering
 //! offense, defense, and aerial blocking.

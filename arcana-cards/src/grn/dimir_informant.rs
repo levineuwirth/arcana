@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dimir Informant — `{2}{U}` 1/4 blue creature. "When this creature enters,
 //! surveil 2."
 

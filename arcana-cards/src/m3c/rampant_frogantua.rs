@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rampant Frogantua — `{2}{G}` 3/3 green Frog with Trample.
 //! "Whenever this creature deals combat damage to a player, you may mill
 //! that many cards. Put any number of land cards from among them onto the

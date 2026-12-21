@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rith, the Awakener — `{3}{R}{G}{W}` 6/6 Legendary Dragon with Flying.
 //! "Whenever Rith deals combat damage to a player, you may pay {2}{G}. If
 //! you do, choose a color, then create a 1/1 green Saproling creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archive Arbiter — `{6}` 4/4 Artifact Creature — Sphinx.
 //! "Flying
 //! When this creature enters, choose one —

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smuggler's Share — `{2}{W}` enchantment (Commander Legends: Battle
 //! for Baldur's Gate, 2022). "At the beginning of each end step, draw
 //! a card for each opponent who drew two or more cards this turn, then

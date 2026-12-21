@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dromar, the Banisher — `{3}{W}{U}{B}` 6/6 Legendary Creature — Dragon.
 //!
 //! * Flying.

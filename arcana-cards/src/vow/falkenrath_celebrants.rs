@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Falkenrath Celebrants — `{4}{R}` 4/4 red Vampire with Menace.
 //! "When this creature enters, create two Blood tokens."
 

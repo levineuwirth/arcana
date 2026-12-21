@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Game objects: `ObjectId`, `ObjectArena`, `GameObject`, `Characteristics`.
 //!
 //! Addendum Section 4.2 / Listing 2, Phase 1 Task #4. Depends on tasks 1–3

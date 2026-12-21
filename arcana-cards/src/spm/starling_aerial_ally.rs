@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Starling, Aerial Ally — `{4}{W}` 3/4 Legendary Human Hero with Flying.
 //! "When Starling enters, another target creature you control gains flying
 //! until end of turn."

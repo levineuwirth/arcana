@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carrion Screecher — `{3}{B}` 3/1 Zombie Bird with Flying.
 //!
 //! # Rules references

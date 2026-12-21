@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruthless Predation — `{1}{G}` sorcery, "Target creature you
 //! control gets +1/+2 until end of turn. It fights target creature
 //! you don't control."

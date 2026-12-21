@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caustic Rain — `{2}{B}{B}` sorcery. "Exile target land."
 
 use arcana_core::effects::Effect;

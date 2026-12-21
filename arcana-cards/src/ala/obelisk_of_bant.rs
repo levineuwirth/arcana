@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obelisk of Bant — `{3}` artifact (Shards of Alara).
 //! "{T}: Add {G}, {W}, or {U}."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keeper of the Nine Gales — `{2}{U}` 1/2 Bird Wizard with Flying.
 //! "{T}, Tap two untapped Birds you control: Return target permanent to
 //! its owner's hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bogbrew Witch — `{3}{B}` 1/3 black Human Wizard.
 //! "{2}, {T}: Search your library for a card named Festering Newt or
 //! Bubbling Cauldron, put it onto the battlefield tapped, then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aspect of Mongoose — `{1}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has shroud.
 //!  When this Aura is put into a graveyard from the battlefield, return it

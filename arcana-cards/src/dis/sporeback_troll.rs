@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sporeback Troll — `{3}{G}` 0/0 Troll Mutant with Graft 2.
 //! "{1}{G}: Regenerate target creature with a +1/+1 counter on it."
 

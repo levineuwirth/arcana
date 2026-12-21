@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merchant of Many Hats — `{1}{B}` 2/2 black Human Peasant Ally.
 //! "{2}{B}: Return this card from your graveyard to your hand."
 

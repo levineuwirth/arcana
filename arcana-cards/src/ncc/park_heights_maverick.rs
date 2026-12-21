@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Park Heights Maverick — `{2}{G}` 2/2 green Human Soldier with Dethrone.
 //!
 //! * Dethrone (keyword line). (Proliferate here is an effect, not a

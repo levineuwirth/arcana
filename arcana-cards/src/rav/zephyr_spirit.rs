@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zephyr Spirit — `{5}{U}` 0/6 blue Creature — Spirit.
 //! "When this creature blocks, return it to its owner's hand."
 

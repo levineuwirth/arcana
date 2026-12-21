@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ethrimik, Imagined Fiend — `{1}{W}{W}` 4/4 Legendary Illusion Beast.
 //! "When Ethrimik enters, manifest dread.
 //!  Other creatures you control get +1/+1.

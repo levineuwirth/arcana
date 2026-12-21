@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minotaur de Force — `{1}{R}` 2/1 Minotaur Performer. Haste.
 //! "When this creature enters, you get {TK}, then you may put a sticker on a
 //!  nonland permanent you own." — tickets ({TK}) and stickers are Un-set / Acorn

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Play with Fire — `{R}` instant. Deals 2 damage to any target. (If a
 //! player was dealt damage this way, scry 1 — conditional scry not
 //! modeled.)

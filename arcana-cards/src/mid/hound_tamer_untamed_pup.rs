@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hound Tamer // Untamed Pup (transforming DFC, layout "transform")
 //!
 //! Front face: Hound Tamer — {2}{G} Creature — Human Werewolf, 3/3.

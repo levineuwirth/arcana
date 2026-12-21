@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bogardan Dragonheart — `{2}{R}` 2/2 red Human Shaman.
 //! "Sacrifice another creature: Until end of turn, this creature becomes a
 //! Dragon with base power and toughness 4/4, flying, and haste."

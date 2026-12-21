@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Progenitus — `{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}` 10/10 Legendary Hydra Avatar.
 //! "Protection from everything. (keyword not in catalog — GAP'd)
 //!  If Progenitus would be put into a graveyard from anywhere, reveal

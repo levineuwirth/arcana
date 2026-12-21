@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grismold, the Dreadsower — `{1}{B}{G}` 3/3 Legendary Troll Shaman.
 //! Trample.
 //! At the beginning of your end step, each player creates a 1/1 green Plant

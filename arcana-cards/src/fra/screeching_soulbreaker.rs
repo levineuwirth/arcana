@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Screeching Soulbreaker — `{2}{B}` 1/4 Siren Bard with Flying.
 //! "Flying
 //! Whenever this creature attacks, it deals 1 damage to each opponent and you gain 1 life."

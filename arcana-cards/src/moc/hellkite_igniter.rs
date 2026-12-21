@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hellkite Igniter — `{5}{R}{R}` 5/5 Dragon with Flying and Haste.
 //! "{1}{R}: This creature gets +X/+0 until end of turn, where X is the
 //!  number of artifacts you control."

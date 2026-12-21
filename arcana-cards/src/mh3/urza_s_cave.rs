@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza's Cave — Land — Urza's Cave (Modern Horizons 3).
 //! "{T}: Add {C}." and "{3}, {T}, Sacrifice this land: Search your
 //! library for a land card, put it onto the battlefield tapped, then

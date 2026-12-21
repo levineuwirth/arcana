@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eldrazi Linebreaker — `{1}{C}{R}` 3/3 Eldrazi with Devoid (colorless) and
 //! Trample. At the beginning of combat on your turn, target creature you control
 //! gains haste and gets +X/+0 until end of turn, where X is the number of Eldrazi

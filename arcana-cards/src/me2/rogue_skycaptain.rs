@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rogue Skycaptain — `{2}{R}` 3/4 Human Rogue Mercenary with Flying.
 //!
 //! Oracle:

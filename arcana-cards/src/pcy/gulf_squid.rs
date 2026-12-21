@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gulf Squid — `{3}{U}` 2/2 blue Squid Beast.
 //! "When this creature enters, tap all lands target player controls."
 

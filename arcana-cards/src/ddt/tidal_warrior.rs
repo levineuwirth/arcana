@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tidal Warrior — `{U}` 1/1 blue Merfolk Warrior. "{T}: Target land becomes
 //! an Island until end of turn."
 //!

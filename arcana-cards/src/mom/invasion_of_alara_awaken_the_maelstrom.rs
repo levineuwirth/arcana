@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Alara // Awaken the Maelstrom — `{W}{U}{B}{R}{G}` Battle — Siege.
 //! Front (Siege, 6 defense counters): When this Siege enters, exile cards from
 //! the top of your library until you exile two nonland cards with mana value 4

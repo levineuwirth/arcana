@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lluwen, Imperfect Naturalist — `{B/G}{B/G}` 1/3 Legendary Creature — Elf Druid.
 //! When Lluwen enters, mill four cards, then you may put a creature or land card
 //!   from among the milled cards on top of your library. (Mill is expressible;

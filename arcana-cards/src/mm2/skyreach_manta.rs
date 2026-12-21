@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyreach Manta — `{5}` 0/0 Artifact Creature — Fish with Sunburst and Flying.
 //! "Sunburst (This creature enters with a +1/+1 counter on it for each color of mana
 //!  spent to cast it.)

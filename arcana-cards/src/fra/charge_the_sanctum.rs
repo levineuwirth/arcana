@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charge the Sanctum — `{2}{R/W}` Instant.
 //! "Choose one —
 //! • Creatures you control get +2/+0 until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Watcher of the Spheres — `{W}{U}` 2/2 Creature — Bird Wizard with
 //! Flying.
 //! "Flying

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guild Thief — `{1}{U}` 1/1 Orc Rogue.
 //!
 //! * Whenever this creature deals combat damage to a player, put a

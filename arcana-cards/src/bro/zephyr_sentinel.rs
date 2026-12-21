@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zephyr Sentinel — `{1}{U}` 2/1 Creature — Human Soldier.
 //! Flash, flying.
 //! When this creature enters, return up to one other target creature you

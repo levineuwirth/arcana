@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Baloth — `{2}{G}{G}` 4/4 green Beast. "Sacrifice a Beast: You gain
 //! 4 life."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Godtoucher — `{3}{G}` 2/2 green Elf Cleric. "{1}{W}, {T}: Prevent all
 //! damage that would be dealt to target creature with power 5 or greater
 //! this turn."

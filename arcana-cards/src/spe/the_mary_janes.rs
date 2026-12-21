@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Mary Janes — `{3}{R}` 3/3 Legendary Human Bard Performer with Menace.
 //! "This spell costs {1} less to cast for each creature that attacked this
 //!  turn." (cost reduction — GAP)

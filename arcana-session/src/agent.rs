@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Per-player decision surface.
 //!
 //! Every [`PlayerAgent`] variant answers the same question: given the

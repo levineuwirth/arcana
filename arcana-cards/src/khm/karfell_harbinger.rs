@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karfell Harbinger — `{1}{U}` 1/3 Zombie Wizard.
 //! `{T}:` Add {U}. Spend this mana only to foretell a card from your hand
 //! or cast an instant or sorcery spell.

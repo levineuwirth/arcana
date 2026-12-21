@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pooling Venom — `{1}{B}` enchantment — Aura.
 //! "Enchant land. Whenever enchanted land becomes tapped, its controller
 //! loses 2 life. {3}{B}: Destroy enchanted land."

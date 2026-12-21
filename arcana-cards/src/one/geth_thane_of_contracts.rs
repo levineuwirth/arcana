@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geth, Thane of Contracts — `{1}{B}{B}` 3/4 Legendary Phyrexian Zombie.
 //!
 //! Other creatures you control get -1/-1. (GAP — static continuous

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Essence Burn — `{1}{R}` instant, "Essence Burn deals 5 damage to target black
 //! or green creature or planeswalker. If that permanent would die this turn,
 //! exile it instead."

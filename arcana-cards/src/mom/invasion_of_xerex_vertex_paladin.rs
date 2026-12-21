@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Xerex // Vertex Paladin
 //!
 //! Battle — Siege (4 defense counters).

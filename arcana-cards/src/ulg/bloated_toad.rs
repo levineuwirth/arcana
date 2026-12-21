@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloated Toad — `{2}{G}` 2/2 Frog.
 //! Protection from blue (GAP — Protection is not in the usable keyword surface).
 //! Cycling {2} (engine synthesizes the "{2}, discard: draw a card" ability).

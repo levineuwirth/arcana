@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Watertrap Weaver — `{2}{U}` 2/2 blue Merfolk Wizard.
 //! "When this creature enters, tap target creature an opponent
 //! controls. That creature doesn't untap during its controller's

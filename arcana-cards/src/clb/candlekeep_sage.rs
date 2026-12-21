@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Candlekeep Sage — `{2}{U}` Legendary Enchantment — Background.
 //! "Commander creatures you own have 'When this creature enters or
 //! leaves the battlefield, draw a card.'"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ticking Gnomes — `{3}` 3/3 Artifact Creature — Gnome.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Staff of Zegon — `{4}` artifact (Antiquities, 1994).
 //! "{3}, {T}: Target creature gets -2/-0 until end of turn."
 

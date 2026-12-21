@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eshki Dragonclaw — `{1}{G}{U}{R}` 4/4 Legendary Human Warrior with
 //! Vigilance, Trample, and Ward {1}.
 //! "At the beginning of combat on your turn, if you've cast both a

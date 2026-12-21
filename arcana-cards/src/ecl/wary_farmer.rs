@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wary Farmer — `{1}{G/W}{G/W}` 3/3 Kithkin Citizen.
 //! Keywords: Surveil
 //! "At the beginning of your end step, if another creature entered

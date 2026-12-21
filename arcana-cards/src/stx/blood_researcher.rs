@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood Researcher — `{1}{B}{G}` 2/2 Creature — Vampire Druid with Menace.
 //!
 //! Oracle:

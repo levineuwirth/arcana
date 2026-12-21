@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golem's Heart — `{2}` artifact (Scars of Mirrodin, 2010).
 //! "Whenever a player casts an artifact spell, you may gain 1 life."
 

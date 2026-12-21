@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strip Mine — nonbasic land.
 //! "{T}: Add {C}." and "{T}, Sacrifice this land: Destroy target
 //! land." A colorless mana ability plus the classic sacrifice-to-

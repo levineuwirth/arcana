@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nether Traitor — `{B}{B}` 1/1 black Spirit with Haste and Shadow.
 //! "Whenever another creature is put into your graveyard from the
 //! battlefield, you may pay {B}. If you do, return this card from your

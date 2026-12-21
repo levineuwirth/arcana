@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Legolas Greenleaf — `{2}{G}` 2/2 Legendary Elf Archer with Reach.
 //! "Legolas can't be blocked by creatures with power 2 or less." plus "Whenever
 //! another legendary creature you control enters, put a +1/+1 counter on

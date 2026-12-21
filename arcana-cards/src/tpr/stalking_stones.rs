@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stalking Stones — Land.
 //! "{T}: Add {C}." and "{6}: This land becomes a 3/3 Elemental
 //! artifact creature that's still a land. (This effect lasts

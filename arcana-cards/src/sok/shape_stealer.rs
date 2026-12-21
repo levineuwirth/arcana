@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shape Stealer — `{U}{U}` 1/1 blue Shapeshifter Spirit.
 //! "Whenever this creature blocks or becomes blocked by a creature, change this
 //! creature's base power and toughness to that creature's power and toughness until

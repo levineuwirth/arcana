@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightfoot Technique — `{1}{W}` instant. +1/+1 counter on target creature;
 //! it gains flying and indestructible until end of turn.
 

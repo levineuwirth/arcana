@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boros Reckoner — `{R/W}{R/W}{R/W}` 3/3 Minotaur Wizard.
 //! Whenever this creature is dealt damage, it deals that much damage to any
 //! target.

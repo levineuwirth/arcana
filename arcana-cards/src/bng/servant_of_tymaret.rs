@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Servant of Tymaret — `{2}{B}` 1/3 Zombie.
 //! Inspired — Whenever this creature becomes untapped, each opponent loses
 //! 1 life and you gain that much life. `{2}{B}: Regenerate this creature.`

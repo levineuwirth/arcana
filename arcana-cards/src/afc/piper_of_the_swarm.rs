@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Piper of the Swarm — `{1}{B}` 1/3 Human Warlock.
 //! "Rats you control have menace.
 //!  {1}{B}, {T}: Create a 1/1 black Rat creature token.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daybreak Charger — `{1}{W}` 3/1 white creature (Unicorn).
 //! "When this creature enters, target creature gets +2/+0 until end of turn."
 

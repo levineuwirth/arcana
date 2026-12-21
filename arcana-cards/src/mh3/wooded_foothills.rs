@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wooded Foothills — nonbasic land (fetch land).
 //! "{T}, Pay 1 life, Sacrifice this land: Search your library for a
 //! Mountain or Forest card, put it onto the battlefield, then

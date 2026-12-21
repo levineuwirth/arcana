@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volatile Wanderglyph — `{1}{R}` 2/2 red Artifact Creature — Golem.
 //! "Whenever this creature becomes tapped, you may discard a card. If you do, draw a card."
 

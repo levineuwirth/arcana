@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riftsweeper — `{1}{G}` 2/2 green Elf Shaman. "When this creature enters, choose
 //! target face-up exiled card. Its owner shuffles it into their library."
 //!

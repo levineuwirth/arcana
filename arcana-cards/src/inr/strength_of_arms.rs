@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strength of Arms — `{W}` instant. Target creature gets +2/+2 until
 //! end of turn. If you control an Equipment, create a 1/1 white Human
 //! Soldier creature token.

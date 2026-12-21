@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirit en-Kor — `{3}{W}` 2/2 Creature — Kor Spirit with Flying.
 //!
 //! * Flying.

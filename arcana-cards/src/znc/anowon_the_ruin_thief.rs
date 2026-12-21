@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anowon, the Ruin Thief — `{2}{U}{B}` 2/4 Legendary Vampire Rogue.
 //! "Other Rogues you control get +1/+1. Whenever one or more Rogues you
 //! control deal combat damage to a player, that player mills a card for

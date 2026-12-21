@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radiant Purge — `{1}{W}` instant. "Exile target multicolored
 //! creature or multicolored enchantment."
 //!

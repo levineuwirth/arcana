@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Famine — `{3}{B}{B}` sorcery. "Famine deals 3 damage to each
 //! creature and each player."
 

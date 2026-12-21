@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shimian Night Stalker — `{3}{B}{B}` 4/4 black Nightstalker.
 //! "{B}, {T}: All damage that would be dealt to you this turn by target attacking
 //! creature is dealt to this creature instead."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Klement, Death Acolyte — `{1}{W}{B}` 3/3 white-black Legendary Tiefling Cleric.
 //! "When this creature specializes, create two 2/2 black Zombie creature tokens."
 //! GAP: "specializes" trigger not in catalog; SelfEntersBattlefield used as proxy.

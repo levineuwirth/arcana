@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lily Bowen, Raging Grandma — `{3}{G}` 0/0 Legendary Creature —
 //! Mutant Warrior.
 //! Vigilance.

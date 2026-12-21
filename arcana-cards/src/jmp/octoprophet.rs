@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Octoprophet — `{3}{U}` 3/3 blue Octopus creature. "When this
 //! creature enters, scry 2." Canonical ETB scry trigger.
 

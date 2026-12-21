@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin War Strike — `{R}` sorcery. "Goblin War Strike deals damage
 //! to target player or planeswalker equal to the number of Goblins
 //! you control."

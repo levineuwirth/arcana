@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrun, the Last Troll — `{2}{G}{G}` 4/4 Legendary Creature — Troll Shaman.
 //!
 //! Oracle:

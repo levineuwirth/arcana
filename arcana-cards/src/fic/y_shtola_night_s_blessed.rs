@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Y'shtola, Night's Blessed — `{1}{W}{U}{B}` 2/4 Legendary Cat Warlock.
 //! Vigilance.
 //! At the beginning of each end step, if a player lost 4 or more life this turn,

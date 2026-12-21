@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garruk's Packleader — `{4}{G}` 4/4 green Creature — Beast.
 //! "Whenever another creature you control with power 3 or greater enters, you
 //! may draw a card."

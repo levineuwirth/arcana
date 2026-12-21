@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rottenmouth Viper — `{5}{B}` 6/6 Elemental Snake.
 //! "Whenever this creature enters or attacks, put a blight counter on it.
 //! Then for each blight counter on it, each opponent loses 4 life unless

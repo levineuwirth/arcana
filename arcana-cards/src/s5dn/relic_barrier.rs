@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Relic Barrier — `{2}` artifact (Legends, 1994).
 //! "{T}: Tap target artifact." One targeted tap activation.
 

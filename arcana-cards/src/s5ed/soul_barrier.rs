@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Barrier — `{2}{U}` enchantment.
 //! "Whenever an opponent casts a creature spell, this enchantment deals 2
 //! damage to that player unless they pay {2}."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cenn's Tactician — `{W}` 1/1 Kithkin Soldier.
 //! `{W}, {T}: Put a +1/+1 counter on target Soldier creature.`
 //! Static: "Each creature you control with a +1/+1 counter on it can

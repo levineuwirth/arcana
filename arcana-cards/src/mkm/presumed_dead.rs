@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Presumed Dead — `{1}{B}` instant. "Until end of turn, target creature
 //! gets +2/+0 and gains 'When this creature dies, return it to the
 //! battlefield under its owner's control and suspect it.'" The

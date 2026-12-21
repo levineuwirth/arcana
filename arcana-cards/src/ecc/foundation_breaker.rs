@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foundation Breaker — `{3}{G}` 2/2 Elemental.
 //! "When this creature enters, you may destroy target artifact or
 //! enchantment." Evoke {1}{G} is not in the supported keyword surface —

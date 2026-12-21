@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seifer Almasy — `{3}{R}` 3/4 Legendary Human Knight.
 //!
 //! * Whenever a creature you control attacks alone, it gains double strike

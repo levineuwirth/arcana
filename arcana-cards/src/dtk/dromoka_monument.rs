@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dromoka Monument — {3} artifact (Dragons of Tarkir, 2015).
 //! "{T}: Add {G} or {W}." and "{4}{G}{W}: This artifact becomes a 4/4
 //! green and white Dragon artifact creature with flying until end of

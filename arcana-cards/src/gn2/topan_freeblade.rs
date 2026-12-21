@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Topan Freeblade — `{1}{W}` 2/2 Human Soldier with Vigilance and Renown 1.
 //! Renown 1: "When this creature deals combat damage to a player, if it isn't
 //! renowned, put a +1/+1 counter on it and it becomes renowned." — both

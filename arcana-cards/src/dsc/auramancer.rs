@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auramancer — `{2}{W}` 2/2 white Human Wizard. "When this creature enters, you may
 //! return target enchantment card from your graveyard to your hand."
 

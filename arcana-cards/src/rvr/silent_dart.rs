@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silent Dart — `{1}` artifact.
 //! "{4}, {T}, Sacrifice this artifact: It deals 3 damage to target
 //! creature."

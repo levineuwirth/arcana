@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Statute of Denial — `{2}{U}{U}` instant. Counter target spell. If you
 //! control a blue creature, draw a card, discard a card.
 

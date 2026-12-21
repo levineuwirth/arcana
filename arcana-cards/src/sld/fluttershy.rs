@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fluttershy — `{1}{G}{W}` 0/4 Legendary Pegasus with Defender and Flying.
 //! "{1}, {T}: Put a +1/+1 counter on each creature with a tail target player
 //!  controls. Stare down up to one target creature until end of turn. (It can't

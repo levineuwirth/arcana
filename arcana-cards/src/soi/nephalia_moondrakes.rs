@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nephalia Moondrakes — `{5}{U}{U}` 5/5 blue Drake.
 //! Flying.
 //! When this creature enters, target creature gains flying until end of turn.

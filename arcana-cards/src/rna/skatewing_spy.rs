@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skatewing Spy — `{3}{U}` 2/3 Creature — Vedalken Rogue Mutant.
 //!
 //! * `{5}{U}: Adapt 2.` (If this creature has no +1/+1 counters on it, put two

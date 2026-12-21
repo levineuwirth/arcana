@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terminal Criticism — `{1}{B}` instant, "Destroy target creature or
 //! planeswalker that's blue or red. You gain 1 life."
 

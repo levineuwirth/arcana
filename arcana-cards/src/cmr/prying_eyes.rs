@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prying Eyes — `{4}{U}{U}` instant. "Draw four cards, then discard
 //! two cards."
 

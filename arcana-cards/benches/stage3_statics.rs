@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fixed registered-card workload for stage 3. Run unchanged before/after.
 //! Setup and cloning are excluded from the timed regions. No policy or RNG
 //! choices change with machine speed; each row uses exactly 100 iterations.

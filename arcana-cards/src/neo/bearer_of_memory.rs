@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bearer of Memory — `{2}{G}` 3/2 green Enchantment Creature — Human Monk.
 //! "{5}{G}: Put a +1/+1 counter on target enchantment creature. It gains trample until end of turn."
 

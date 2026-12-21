@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drowner of Hope — `{5}{U}` 5/5 Eldrazi (Devoid → colorless).
 //! 1. "When this creature enters, create two 1/1 colorless Eldrazi Scion
 //!    creature tokens. They have 'Sacrifice this token: Add {C}.'"

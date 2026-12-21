@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cystbearer — `{2}{G}` 2/3 Phyrexian Beast with Infect.
 //! Scars of Mirrodin common; a green Infect creature at 3 mana.
 //!

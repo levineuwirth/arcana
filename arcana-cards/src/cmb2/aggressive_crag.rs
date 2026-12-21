@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aggressive Crag — nonbasic land (Mystery Booster playtest card).
 //! "At the beginning of your combat step, tap Aggressive Crag." and
 //! "{T}: Add {R} or {W}." The self-tap is a begin-combat trigger; the

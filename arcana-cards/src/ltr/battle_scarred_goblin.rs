@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battle-Scarred Goblin — `{1}{R}` 2/2 red Goblin Warrior.
 //! "Whenever this creature becomes blocked, it deals 1 damage to each creature blocking it."
 //! "Each creature blocking it" is enumerated via `script::blockers_of`.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lu Su, Wu Advisor — `{3}{U}{U}` 1/2 Legendary Creature — Human Advisor.
 //! `{T}: Draw a card. Activate only during your turn, before attackers are declared.`
 

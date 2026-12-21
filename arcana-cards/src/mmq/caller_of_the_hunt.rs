@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caller of the Hunt — `{2}{G}` */* Human. "As an additional cost to
 //! cast this spell, choose a creature type. Caller of the Hunt's power
 //! and toughness are each equal to the number of creatures of the

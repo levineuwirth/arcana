@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ogre Geargrabber — `{4}{R}{R}` 4/4 red Ogre Warrior. "Whenever this creature
 //! attacks, gain control of target Equipment an opponent controls until end of turn.
 //! Attach it to this creature. When you lose control of that Equipment, unattach it."

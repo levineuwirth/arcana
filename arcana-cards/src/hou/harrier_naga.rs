@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harrier Naga — vanilla 3/3 green creature for `{2}{G}`. No
 //! abilities; pure stats as a Snake Warrior.
 

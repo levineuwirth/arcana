@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soldevi Steam Beast — `{5}` 4/2 Artifact Creature — Beast.
 //! Whenever this creature becomes tapped, target opponent gains 2 life.
 //! {2}: Regenerate this creature.

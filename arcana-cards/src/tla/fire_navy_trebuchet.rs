@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Navy Trebuchet — `{2}{B}` 0/4 Artifact Creature — Wall with
 //! Defender and Reach.
 //! "Whenever you attack, create a 2/1 colorless Construct artifact

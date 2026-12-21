@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphinx of Enlightenment — `{4}{U}{U}` 5/5 Creature — Sphinx. Blue.
 //! Flying.
 //! "When this creature enters, target opponent draws a card and you draw

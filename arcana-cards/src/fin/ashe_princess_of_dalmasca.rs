@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashe, Princess of Dalmasca — `{2}{W}` 3/2 white Legendary Creature — Human Rebel Noble.
 //! "Whenever Ashe attacks, look at the top five cards of your library. You may reveal an
 //! artifact card from among them and put it into your hand. Put the rest on the bottom of

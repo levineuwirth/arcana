@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fateshaper Aspirant — `{4}{W}` 3/4 Creature — Rhino Cleric.
 //! When this creature enters, choose one —
 //! • Return target legendary card from your graveyard to your hand.

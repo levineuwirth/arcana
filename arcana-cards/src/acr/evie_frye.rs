@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evie Frye — `{1}{U}` 2/1 Legendary Human Assassin.
 //!
 //! * Partner with Jacob Frye (When this creature enters, target player

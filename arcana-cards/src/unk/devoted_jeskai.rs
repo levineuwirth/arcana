@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devoted Jeskai — `{3}{U}` 3/4 Bird Monk with Flying.
 //!
 //! * Flying (keyword).

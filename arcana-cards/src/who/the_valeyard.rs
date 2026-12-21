@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Valeyard — `{2}{U}{B}{R}` 4/5 Legendary Creature — Time Lord Noble.
 //!
 //! Both printed lines are static abilities affecting the villainous-choice

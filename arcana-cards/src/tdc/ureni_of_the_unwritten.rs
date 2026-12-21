@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ureni of the Unwritten — `{4}{G}{U}{R}` 7/7 Legendary Spirit Dragon (G/U/R).
 //! Flying, trample.
 //! Whenever Ureni enters or attacks, look at the top eight cards of your

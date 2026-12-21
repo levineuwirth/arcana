@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sylvan Advocate — `{1}{G}` 2/3 Elf Druid Ally with Vigilance.
 //! "As long as you control six or more lands, this creature and land
 //! creatures you control get +2/+2."

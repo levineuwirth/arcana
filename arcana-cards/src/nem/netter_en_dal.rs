@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Netter en-Dal — `{W}` 1/1 Human Spellshaper.
 //! `{W}, {T}, Discard a card: Target creature can't attack this turn.`
 //! GAP: ActivationCost has no "discard a card" field; also no Effect for "can't attack this turn".

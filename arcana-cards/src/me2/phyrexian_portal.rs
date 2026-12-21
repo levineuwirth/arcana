@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Portal — `{3}` Artifact.
 //! "{3}: If your library has ten or more cards in it, target opponent
 //! looks at the top ten cards of your library and separates them into

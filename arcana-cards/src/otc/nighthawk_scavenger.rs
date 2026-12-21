@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nighthawk Scavenger — `{1}{B}{B}` 1+*/3 black Vampire Rogue with
 //! Flying, Deathtouch, Lifelink.
 //!

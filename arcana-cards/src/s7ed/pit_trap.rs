@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pit Trap — {2} artifact. "{2}, {T}, Sacrifice this artifact:
 //! Destroy target attacking creature without flying. It can't be
 //! regenerated."

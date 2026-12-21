@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enduring Victory — `{4}{W}` instant. "Destroy target attacking or
 //! blocking creature. Bolster 1." The combat-state restriction is
 //! enforced via `ObjectFilter::creature().attacking_or_blocking_only()`;

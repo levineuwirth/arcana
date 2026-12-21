@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yoke of the Damned — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. When a creature dies, destroy enchanted creature."
 //!

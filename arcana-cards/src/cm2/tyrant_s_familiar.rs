@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyrant's Familiar — `{5}{R}{R}` 5/5 Dragon with Flying and Haste.
 //! "Flying, haste.
 //!  Lieutenant — As long as you control your commander, this creature gets

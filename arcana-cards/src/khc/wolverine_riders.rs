@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wolverine Riders — `{4}{G}{G}` 4/4 green Elf Warrior.
 //! "At the beginning of each upkeep, create a 1/1 green Elf Warrior
 //! creature token. Whenever another Elf you control enters, you gain

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mishra's Groundbreaker — {4} artifact (Antiquities, 1994).
 //! "{T}, Sacrifice this artifact: Target land becomes a 3/3 artifact
 //! creature that's still a land. (This effect lasts indefinitely.)"

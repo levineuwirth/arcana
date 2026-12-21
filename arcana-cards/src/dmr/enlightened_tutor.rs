@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enlightened Tutor — `{W}` instant. "Search your library for an
 //! artifact or enchantment card, reveal it, then shuffle and put that
 //! card on top."

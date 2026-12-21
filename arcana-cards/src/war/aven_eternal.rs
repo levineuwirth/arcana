@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Eternal — `{2}{U}` 2/2 Zombie Bird Warrior with Flying.
 //! "When this creature enters, amass Zombies 1."
 //!

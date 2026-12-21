@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rousing of Souls — `{2}{W}` sorcery. "Parley — Each player reveals the top
 //! card of their library. For each nonland card revealed this way, you create
 //! a 1/1 white Spirit creature token with flying. Then each player draws a

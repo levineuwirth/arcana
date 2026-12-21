@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mosstodon — `{4}{G}` 5/3 green Plant Elephant. "{1}: Target creature with
 //! power 5 or greater gains trample until end of turn."
 

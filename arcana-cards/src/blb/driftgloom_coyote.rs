@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Driftgloom Coyote — `{3}{W}{W}` 3/4 white Elemental Coyote.
 //! "When this creature enters, exile target creature an opponent controls until
 //! this creature leaves the battlefield. If that creature had power 2 or less,

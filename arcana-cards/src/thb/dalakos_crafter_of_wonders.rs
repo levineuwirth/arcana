@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dalakos, Crafter of Wonders — `{1}{U}{R}` 2/4 Legendary Merfolk
 //! Artificer.
 //! "{T}: Add {C}{C}. Spend this mana only to cast artifact spells or

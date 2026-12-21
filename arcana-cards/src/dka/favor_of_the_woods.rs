@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Favor of the Woods — `{2}{G}` enchantment — Aura.
 //! "Enchant creature. Whenever enchanted creature blocks, you gain 3 life."
 //!

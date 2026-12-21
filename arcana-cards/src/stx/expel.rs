@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Expel — `{2}{W}` instant. "Exile target tapped creature."
 
 use arcana_core::effects::Effect;

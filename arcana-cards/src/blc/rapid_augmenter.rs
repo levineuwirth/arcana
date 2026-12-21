@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rapid Augmenter — `{1}{U}{R}` 1/3 Otter Artificer.
 //!
 //! Rules text:

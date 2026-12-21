@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabaretti Initiate — `{G}` 1/2 green Raccoon Citizen.
 //! "{2}{R/W}: This creature gains double strike until end of turn."
 

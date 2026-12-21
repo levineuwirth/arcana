@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spinewoods Paladin — `{4}{G}` 5/4 Human Knight with Trample.
 //! "When this creature enters, you gain 3 life."
 //! Plot {3}{G}.

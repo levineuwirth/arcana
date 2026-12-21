@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seasoned Dungeoneer — `{3}{W}` 3/4 Human Warrior.
 //!
 //! "When this creature enters, you take the initiative." (GAP — no

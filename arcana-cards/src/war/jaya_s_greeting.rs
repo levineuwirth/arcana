@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jaya's Greeting — `{1}{R}` instant. "Jaya's Greeting deals 3
 //! damage to target creature. Scry 1."
 

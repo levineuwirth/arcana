@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Safehold Elite — `{1}{G/W}` 2/2 Elf Scout with Persist.
 //! When Safehold Elite dies, if it had no -1/-1 counters on it, return
 //! it to the battlefield under its owner's control with a -1/-1 counter.

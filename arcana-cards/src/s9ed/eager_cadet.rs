@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eager Cadet — vanilla 1/1 white creature for `{W}`.
 //! No abilities; a Human Soldier with minimal stats for one white mana.
 

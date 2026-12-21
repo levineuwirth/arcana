@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warchief Giant — `{3}{R}{R}` 5/3 Giant Warrior.
 //! "Haste"
 //! "Myriad (Whenever this creature attacks, for each opponent other than defending

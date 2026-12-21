@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cinder Elemental — `{3}{R}` 2/2 red Elemental. "{X}{R}, {T},
 //! Sacrifice this creature: It deals X damage to any target."
 

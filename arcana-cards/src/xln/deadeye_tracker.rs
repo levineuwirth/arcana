@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadeye Tracker — `{B}` 1/1 black Human Pirate.
 //! "{1}{B}, {T}: Exile two target cards from an opponent's graveyard. This creature explores."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigarda's Summons — `{4}{W}{W}` enchantment. "Creatures you
 //! control with +1/+1 counters on them have base power and toughness
 //! 4/4, have flying, and are Angels in addition to their other types."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diviner Spirit — `{4}{U}` 2/4 blue Creature — Spirit.
 //! "Whenever this creature deals combat damage to a player, you and that player
 //! each draw that many cards."

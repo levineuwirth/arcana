@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mystic Skyfish — `{2}{U}` 3/1 blue Fish.
 //! "Whenever you draw your second card each turn, this creature gains
 //! flying until end of turn."

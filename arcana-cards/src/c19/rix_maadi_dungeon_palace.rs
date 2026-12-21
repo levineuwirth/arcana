@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rix Maadi, Dungeon Palace — nonbasic land.
 //! "{T}: Add {C}." and "{1}{B}{R}, {T}: Each player discards a card.
 //! Activate only as a sorcery." The symmetric discard enumerates all

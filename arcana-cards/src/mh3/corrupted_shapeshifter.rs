@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corrupted Shapeshifter — `{3}{U}` */* Eldrazi Shapeshifter, Devoid
 //! (colorless). "As this creature enters, it becomes your choice of a 3/3 with
 //! flying, a 2/5 with vigilance, or a 0/12 with defender." (as-enters

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gray Ogre — vanilla 2/2 red creature for `{2}{R}`.
 //! An Ogre with no abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Al Bhed Salvagers — `{2}{B}` 2/3 black creature (Human Artificer Warrior).
 //! "Whenever this creature or another creature or artifact you control dies,
 //! target opponent loses 1 life and you gain 1 life."

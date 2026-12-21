@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vronos, Masked Inquisitor — `{3}{U}{U}` Legendary Planeswalker — Vronos,
 //! starting loyalty 5 (printed). Mono-blue.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skullport Merchant — `{2}{B}` 1/4 black Dwarf Citizen.
 //! "When this creature enters, create a Treasure token." /
 //! "{1}{B}, Sacrifice another creature or a Treasure: Draw a card."

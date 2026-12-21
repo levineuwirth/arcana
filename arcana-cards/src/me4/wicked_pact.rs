@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wicked Pact — `{1}{B}{B}` sorcery. "Destroy two target nonblack
 //! creatures. You lose 5 life."
 

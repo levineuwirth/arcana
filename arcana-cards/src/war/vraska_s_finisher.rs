@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vraska's Finisher — `{2}{B}` 3/2 Gorgon Assassin.
 //! "When this creature enters, destroy target creature or planeswalker
 //! an opponent controls that was dealt damage this turn."

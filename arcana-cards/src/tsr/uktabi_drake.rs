@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uktabi Drake — `{G}` 2/1 Creature — Drake.
 //!
 //! * Flying, haste.

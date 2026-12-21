@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stamps the commit the server is built from into `ARCANA_COMMIT`, which a
 //! saved game records: a game replays only on an engine that plays it the same
 //! way. Uncommitted changes are not seen, and a build outside git says

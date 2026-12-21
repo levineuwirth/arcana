@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hag of Dark Duress — `{2}{B}` 2/2 Black Creature — Hag Warlock.
 //! "At the beginning of your upkeep, each opponent discards a card."
 

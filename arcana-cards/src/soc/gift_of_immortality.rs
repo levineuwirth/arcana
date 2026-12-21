@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gift of Immortality — `{2}{W}` white Enchantment—Aura.
 //! "Enchant creature. When enchanted creature dies, return that card to the
 //! battlefield under its owner's control. Return this card to the battlefield

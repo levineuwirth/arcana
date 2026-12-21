@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overwhelmed Archivist // Archive Haunt — {2}{U} Creature — Human Wizard (3/2),
 //! transforming DFC.
 //!

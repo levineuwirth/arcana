@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bearer of Silence — `{1}{B}` 2/1 Eldrazi with Flying.
 //!
 //! Devoid (the card is colorless).

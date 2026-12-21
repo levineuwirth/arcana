@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Bloodsky Massacre — `{1}{B}{R}` Enchantment — Saga.
 //! (As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)
 //! I — Create a 2/3 red Demon Berserker creature token with menace.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tarnished Citadel — nonbasic land (Odyssey, 2001).
 //! "{T}: Add {C}." and "{T}: Add one mana of any color. This land
 //! deals 3 damage to you." The any-color ability is five mana

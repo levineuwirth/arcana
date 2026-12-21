@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kraum, Ludevic's Opus — `{3}{U}{R}` Legendary 4/4 Zombie Horror with
 //! Flying and Haste.
 //! Whenever an opponent casts their second spell each turn, draw a card.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tilonalli's Summoner — `{1}{R}` 1/1 red Human Shaman.
 //! "Ascend. Whenever this creature attacks, you may pay {X}{R}. If you do,
 //! create X 1/1 red Elemental creature tokens that are tapped and attacking.

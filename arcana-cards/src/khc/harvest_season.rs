@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harvest Season — `{2}{G}` sorcery. "Search your library for up to X
 //! basic land cards, where X is the number of tapped creatures you
 //! control, put those cards onto the battlefield tapped, then

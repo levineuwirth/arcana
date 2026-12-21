@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rosecot Knight — `{4}{W}` 3/4 Human Knight with Vigilance.
 //! ETB: look at the top six cards; you may put an artifact or enchantment
 //! card into your hand; rest on bottom in random order.

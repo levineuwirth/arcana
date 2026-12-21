@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Consulate Crackdown — `{3}{W}{W}` enchantment.
 //! "When this enchantment enters, exile all artifacts your opponents
 //! control until this enchantment leaves the battlefield."

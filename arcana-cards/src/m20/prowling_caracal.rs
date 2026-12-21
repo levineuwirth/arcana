@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prowling Caracal — vanilla 3/1 white creature for `{1}{W}`.
 //! No abilities; a Cat with power-skewed stats for two mana.
 

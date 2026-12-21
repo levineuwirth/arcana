@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twinblade Assassins — `{3}{B}{G}` 5/4 black-green Elf Assassin creature.
 //! "At the beginning of your end step, if a creature died this turn, draw a card."
 //! The intervening-if is checked via `conditions::a_creature_died_this_turn`.

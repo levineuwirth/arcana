@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wulfgar of Icewind Dale — `{3}{R}{G}` 4/4 Legendary Human Barbarian.
 //! Melee; attacking-trigger doubler (a creature you control attacking causes a
 //! triggered ability of a permanent you control to trigger an additional time).

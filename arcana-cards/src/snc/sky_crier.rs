@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sky Crier — `{1}{W}` 1/1 Bird Citizen.
 //!
 //! Oracle:

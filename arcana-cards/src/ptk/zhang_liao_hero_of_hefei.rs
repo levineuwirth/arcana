@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zhang Liao, Hero of Hefei — `{4}{B}{B}` 3/3 black Legendary Human Soldier.
 //! "Whenever Zhang Liao deals damage to an opponent, that opponent discards a card."
 

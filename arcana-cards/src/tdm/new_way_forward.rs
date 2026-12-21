@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! New Way Forward — `{2}{U}{R}{W}` instant. "The next time a source
 //! of your choice would deal damage to you this turn, prevent that
 //! damage. When damage is prevented this way, New Way Forward deals

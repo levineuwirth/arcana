@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ophidian — `{2}{U}` 1/3 blue Snake.
 //! "Whenever this creature attacks and isn't blocked, you may draw a card. If you do,
 //! this creature assigns no combat damage this turn."

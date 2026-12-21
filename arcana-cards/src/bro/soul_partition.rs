@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Partition — `{1}{W}` instant. "Exile target nonland
 //! permanent. For as long as that card remains exiled, its owner may
 //! play it. A spell cast by an opponent this way costs {2} more."

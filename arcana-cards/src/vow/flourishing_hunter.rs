@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flourishing Hunter — `{4}{G}{G}` 6/6 green Wolf Spirit creature.
 //! "When this creature enters, you gain life equal to the greatest toughness
 //! among other creatures you control."

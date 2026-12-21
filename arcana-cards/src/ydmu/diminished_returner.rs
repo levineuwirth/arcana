@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diminished Returner — `{1}{B}{B}` 4/3 Creature — Phyrexian Skeleton.
 //!
 //! * Diminished Returner enters tapped. — GAP: no enters-tapped primitive in

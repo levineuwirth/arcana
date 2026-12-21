@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreadbore — `{B}{R}` sorcery. "Destroy target creature or
 //! planeswalker."
 

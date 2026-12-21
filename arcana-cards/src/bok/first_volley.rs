@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! First Volley — `{1}{R}` instant — Arcane. "First Volley deals 1
 //! damage to target creature and 1 damage to that creature's
 //! controller."

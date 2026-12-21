@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tributary Vaulter — `{2}{W}` 1/3 white Merfolk Warrior.
 //!
 //! Flying.

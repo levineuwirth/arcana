@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Midnight Tilling — `{1}{G}` instant. "Mill four cards, then you
 //! may return a permanent card from among them to your hand."
 //! Express the mill; GAP the 'return one from among' (no

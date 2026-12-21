@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sliver Overlord — `{W}{U}{B}{R}{G}` 7/7 Legendary Creature — Sliver Mutant.
 //!
 //! * `{3}: Search your library for a Sliver card, reveal that card, put it

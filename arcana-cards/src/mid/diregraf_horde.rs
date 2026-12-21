@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diregraf Horde — `{4}{B}` 3/4 Zombie. "When this creature enters, create
 //! two 2/2 black Zombie creature tokens with decayed. When you do, exile up
 //! to two target cards from graveyards."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Berserker — `{3}{R}` 2/2 Goblin Berserker with First Strike and
 //! Haste.
 //!

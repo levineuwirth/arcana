@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fyndhorn Elves — `{G}` 1/1 green Elf Druid.
 //! "{T}: Add {G}."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Song of Eärendil — `{3}{G}{U}` green/blue Enchantment — Saga.
 //! I — Scry 2, then draw two cards.
 //! II — Create a Treasure token and a 2/2 blue Bird creature token with flying.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thassa, Deep-Dwelling — `{3}{U}` 6/5 Legendary Enchantment Creature — God.
 //! Indestructible; "As long as your devotion to blue is less than five, Thassa
 //!  isn't a creature."; "At the beginning of your end step, exile up to one other

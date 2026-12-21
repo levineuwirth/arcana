@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balduvian Barbarians — vanilla 3/2 red creature for `{1}{R}{R}`.
 //! Human Barbarian from the Ice Age block; no abilities, pure stats.
 

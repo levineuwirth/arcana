@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bhaal's Invoker — `{2}{R}` 4/2 red Dragon Shaman.
 //! "Scorching Ray — {8}: This creature deals 4 damage to each opponent."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ragnar — `{G}{W}{U}` 2/2 Legendary green/white/blue Human Cleric.
 //! `{G}{W}{U}, {T}: Regenerate target creature.`
 

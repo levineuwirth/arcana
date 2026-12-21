@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treetop Ambusher — `{1}{G}` 2/1 Elf Berserker.
 //!
 //! Oracle:

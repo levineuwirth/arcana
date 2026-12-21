@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abandon Attachments — `{1}{U/R}` instant — Lesson. "You may
 //! discard a card. If you do, draw two cards."
 

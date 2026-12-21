@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aggressive Negotiations — `{2}{B}` sorcery. "Target opponent
 //! reveals their hand. You choose a nonland card from it and exile
 //! that card. Put a +1/+1 counter on up to one target creature you

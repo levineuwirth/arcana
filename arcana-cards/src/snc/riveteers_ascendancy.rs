@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riveteers Ascendancy — `{B}{R}{G}` enchantment (Streets of New Capenna).
 //! "Whenever you sacrifice a creature, you may return target creature card
 //! with lesser mana value from your graveyard to the battlefield tapped.

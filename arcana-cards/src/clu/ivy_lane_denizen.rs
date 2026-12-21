@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ivy Lane Denizen — `{3}{G}` 2/3 Creature — Elf Warrior.
 //! "Whenever another green creature you control enters, put a +1/+1 counter on target creature."
 

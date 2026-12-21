@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cathar's Companion — `{2}{W}` 3/1 white creature (Dog).
 //! "Whenever you cast a noncreature spell, this creature gains indestructible
 //! until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon-Scarred Bear — `{2}{G}` 3/2 Creature — Bear.
 //! Formidable — `{1}{G}: Regenerate this creature. Activate only if creatures you control have total power 8 or greater.`
 

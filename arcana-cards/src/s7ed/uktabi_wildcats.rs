@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uktabi Wildcats — `{4}{G}` */* green Cat.
 //! "Uktabi Wildcats's power and toughness are each equal to the number of
 //!  Forests you control." (A characteristic-defining ability — bones emitted as

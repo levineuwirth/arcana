@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unbender Tine — `{2}{W}{U}` artifact.
 //! "{T}: Untap another target permanent." The "another"
 //! self-exclusion is a GAP.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Crew — `{3}{R}` sorcery. "Create X 2/1 red Dwarf Berserker
 //! creature tokens, where X is the number of Vehicles you control plus
 //! the number of Equipment you control. For each of those tokens, you

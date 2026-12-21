@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unwind — `{2}{U}` instant. "Counter target noncreature spell.
 //! Untap up to three lands." Untap-up-to-three on a target-filter we
 //! don't get to pick (no second target slot for the lands here in this

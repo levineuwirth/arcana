@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Explosive Apparatus — `{1}` artifact (Innistrad: Midnight Hunt,
 //! 2021). "{3}, {T}, Sacrifice this artifact: It deals 2 damage to
 //! any target."

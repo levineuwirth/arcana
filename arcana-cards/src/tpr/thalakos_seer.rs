@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thalakos Seer — `{U}{U}` 1/1 Thalakos Wizard with Shadow.
 //! "When this creature leaves the battlefield, draw a card."
 

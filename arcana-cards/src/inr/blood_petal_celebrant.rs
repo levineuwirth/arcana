@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood Petal Celebrant — `{1}{R}` 2/1 red Vampire.
 //!
 //! * "This creature has first strike as long as it's attacking." — a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voja, Jaws of the Conclave — `{2}{R}{G}{W}` 5/5 Legendary Creature — Wolf.
 //! Vigilance, trample, ward {3}.
 //! Whenever Voja attacks, put X +1/+1 counters on each creature you control,

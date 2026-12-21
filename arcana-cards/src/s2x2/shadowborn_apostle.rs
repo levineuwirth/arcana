@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadowborn Apostle — `{B}` 1/1 black Human Cleric.
 //! "A deck can have any number of cards named Shadowborn Apostle.
 //!  {B}, Sacrifice six creatures named Shadowborn Apostle: Search your library

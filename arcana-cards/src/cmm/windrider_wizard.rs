@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Windrider Wizard — `{2}{U}` 2/2 Human Wizard with Flying.
 //! "Whenever you cast an instant, sorcery, or Wizard spell, you may draw a
 //! card. If you do, discard a card."

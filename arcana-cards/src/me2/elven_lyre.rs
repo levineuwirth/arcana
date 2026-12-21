@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elven Lyre — `{2}` artifact (Fallen Empires).
 //! "{1}, {T}, Sacrifice this artifact: Target creature gets +2/+2 until
 //! end of turn."

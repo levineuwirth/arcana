@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightshell Duo — `{3}{U}` 3/4 Rat Otter.
 //!
 //! Prowess. (GAP — Prowess is not in the usable KeywordAbility surface

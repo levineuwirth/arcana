@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightblade Brigade — `{2}{B}` 1/3 Goblin Soldier with Deathtouch.
 //! "Mobilize 1 (Whenever this creature attacks, create a tapped and
 //!  attacking 1/1 red Warrior creature token. Sacrifice it at the

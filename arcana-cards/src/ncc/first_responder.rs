@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! First Responder — `{3}{G}` 3/3 Ogre Citizen with Vigilance.
 //! "At the beginning of your end step, you may return another creature
 //! you control to its owner's hand, then put a number of +1/+1 counters

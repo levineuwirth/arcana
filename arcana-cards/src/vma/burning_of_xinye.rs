@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burning of Xinye — `{4}{R}{R}` sorcery. "You destroy four lands you
 //! control, then target opponent destroys four lands they control.
 //! Then Burning of Xinye deals 4 damage to each creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Copper Gnomes — `{2}` 1/1 colorless Artifact Creature — Gnome.
 //! "{4}, Sacrifice this creature: You may put an artifact card from your hand onto the battlefield."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glyph Elemental — `{1}{W}` 2/2 Enchantment Creature — Elemental.
 //!
 //! Oracle:

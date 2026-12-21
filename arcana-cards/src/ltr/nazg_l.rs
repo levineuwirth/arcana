@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nazgûl — `{2}{B}` 1/2 Wraith Knight with Deathtouch.
 //! When this creature enters, the Ring tempts you.
 //! Whenever the Ring tempts you, put a +1/+1 counter on each Wraith you control.

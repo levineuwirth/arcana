@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jor Kadeen, the Prevailer — `{3}{R}{W}` 5/4 Legendary Human Warrior.
 //!
 //! Oracle:

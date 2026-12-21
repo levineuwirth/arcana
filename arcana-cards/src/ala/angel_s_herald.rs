@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel's Herald — `{W}` 1/1 white Human Cleric.
 //! "{2}{W}, {T}, Sacrifice a green creature, a white creature, and a blue
 //! creature: Search your library for a card named Empyrial Archangel, put it

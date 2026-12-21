@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krang, the All-Powerful — `{4}{U}` Legendary 3/3 Utrom Robot artifact
 //! creature.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Predatory Impetus — `{4}{G}` enchantment — Aura (Commander 2017).
 //! "Enchant creature. Enchanted creature gets +3/+3, must be blocked if
 //!  able, and is goaded."

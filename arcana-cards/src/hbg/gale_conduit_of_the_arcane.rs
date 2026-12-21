@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gale, Conduit of the Arcane — `{3}{U}` 2/3 Legendary Human Wizard
 //! (U).
 //!

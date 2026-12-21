@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rot Shambler — `{1}{G}` 1/1 green creature. "Whenever another creature you
 //! control dies, put a +1/+1 counter on this creature."
 

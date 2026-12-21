@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lin Sivvi, Defiant Hero — `{1}{W}{W}` 1/3 Legendary Human Rebel.
 //! "{X}, {T}: Search your library for a Rebel permanent card with mana
 //! value X or less, put it onto the battlefield, then shuffle."

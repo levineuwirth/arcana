@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian of the Ages — `{7}` 7/7 Artifact Creature — Golem with Defender.
 //! "When a creature attacks you or a planeswalker you control, if this creature
 //! has defender, it loses defender and gains trample."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirkwood Pathmaker — `{2}{G}` */* Elf Ranger.
 //! "Mirkwood Pathmaker's power and toughness are each equal to the number of
 //! lands you control."

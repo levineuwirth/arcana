@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Multani, Maro-Sorcerer — `{4}{G}{G}` */* Legendary Elemental Sorcerer
 //! with Shroud. Its power and toughness are each equal to the total number
 //! of cards in all players' hands — a self-CDA wired at Layer 7a via

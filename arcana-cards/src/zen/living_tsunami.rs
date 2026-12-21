@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Living Tsunami — {2}{U}{U} 4/4 Elemental.
 //! Flying. At the beginning of your upkeep, sacrifice this creature unless you
 //! return a land you control to its owner's hand.

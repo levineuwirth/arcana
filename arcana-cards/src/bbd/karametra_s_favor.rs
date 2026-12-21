@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karametra's Favor — `{1}{G}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw a card. Enchanted
 //! creature has \"{T}: Add one mana of any color.\""

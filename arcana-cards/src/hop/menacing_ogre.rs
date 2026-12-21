@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Menacing Ogre — `{3}{R}{R}` 3/3 Ogre with Trample and Haste.
 //! "When this creature enters, each player secretly chooses a number. Then those
 //! numbers are revealed. Each player with the highest number loses that much

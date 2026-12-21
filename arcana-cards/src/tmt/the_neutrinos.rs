@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Neutrinos — `{2}{R}{W}` 2/4 Legendary Elf Rebel with Flying.
 //! "Alliance — Whenever another creature you control enters, The
 //! Neutrinos get +1/+0 until end of turn."

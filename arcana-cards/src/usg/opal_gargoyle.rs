@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Opal Gargoyle — `{1}{W}` enchantment (Urza's Saga, 1998).
 //! "When an opponent casts a creature spell, if this permanent is an
 //! enchantment, it becomes a 2/2 Gargoyle creature with flying."

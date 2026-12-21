@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctum of Ugin — nonbasic land (Battle for Zendikar, 2015).
 //! "{T}: Add {C}." and "Whenever you cast a colorless spell with mana
 //! value 7 or greater, you may sacrifice this land. If you do, search

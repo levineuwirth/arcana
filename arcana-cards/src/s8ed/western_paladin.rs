@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Western Paladin — `{2}{B}{B}` 3/3 black Phyrexian Zombie Knight.
 //! "{B}{B}, {T}: Destroy target white creature."
 

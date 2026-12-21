@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armor of Thorns — `{1}{G}` enchantment — Aura.
 //! "Enchant nonblack creature. Enchanted creature gets +2/+2."
 //! (Also a flash-with-cleanup-sacrifice cast modifier, not modeled here.)

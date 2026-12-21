@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Optimus Prime, Hero // Optimus Prime, Autobot Leader — transforming ("convert") DFC
 //!
 //! Front: {3}{U}{R}{W} Legendary Artifact Creature — Robot 4/8, Trample

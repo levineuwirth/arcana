@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noctis, Heir Apparent — `{W}{U}{B}` 2/3 Legendary Human Noble.
 //!
 //! * Whenever a creature you control enters during combat, you may attach

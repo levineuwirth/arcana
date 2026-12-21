@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shepherd of the Cosmos — `{4}{W}{W}` 3/3 Angel Warrior.
 //! Flying.
 //! When this creature enters, return target permanent card with mana

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! On the Job — `{2}{W}{W}` instant. "Creatures you control get +2/+1
 //! until end of turn. Investigate." 'Investigate' (Clue token with
 //! activated draw ability) isn't modelable — token activated abilities

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyshroud War Beast — `{1}{G}` */* Beast with Trample.
 //!
 //! * Trample.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brightglass Gearhulk — `{G}{G}{W}{W}` 4/4 Artifact Creature — Construct.
 //! First strike, trample.
 //! When this creature enters, you may search your library for up to two artifact,

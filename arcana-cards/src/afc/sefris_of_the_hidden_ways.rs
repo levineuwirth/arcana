@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sefris of the Hidden Ways — {W}{U}{B} 2/3 Legendary Creature — Human Wizard.
 //! Whenever one or more creature cards are put into your graveyard from
 //! anywhere, venture into the dungeon. This ability triggers only once each

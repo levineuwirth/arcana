@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illusion Spinners — `{4}{U}` 4/3 Faerie Wizard with Flying.
 //! GAP: "may cast as though it had flash if you control a Faerie" —
 //! conditional alternate-timing static, not expressible.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scaled Behemoth — `{4}{G}{G}` 6/7 Crocodile with Hexproof.
 //! This creature can't be the target of spells or abilities your
 //! opponents control.

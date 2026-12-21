@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Portal of Sanctuary — `{2}{U}` artifact (M20 class).
 //! "{1}, {T}: Return target creature you control and each Aura
 //! attached to it to their owners' hands. Activate only during your

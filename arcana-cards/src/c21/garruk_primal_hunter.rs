@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garruk, Primal Hunter — `{2}{G}{G}{G}` Legendary Planeswalker — Garruk,
 //! starting loyalty 3.
 //!

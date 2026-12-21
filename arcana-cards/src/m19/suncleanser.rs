@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suncleanser — `{1}{W}` 1/4 Human Cleric.
 //! "When this creature enters, choose one —
 //!  • Remove all counters from target creature. It can't have counters put

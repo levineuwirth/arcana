@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Centaur Garden — nonbasic land (Odyssey, 2001).
 //! "{T}: Add {G}. This land deals 1 damage to you." and
 //! "Threshold — {G}, {T}, Sacrifice this land: Target creature gets

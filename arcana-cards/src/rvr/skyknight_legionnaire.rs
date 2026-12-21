@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyknight Legionnaire — `{1}{R}{W}` 2/2 Human Knight with Flying and Haste.
 //!
 //! # Rules references

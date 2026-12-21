@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harried Spearguard — `{R}` 1/1 red Human Soldier.
 //! Haste.
 //! When this creature dies, create a 1/1 black Rat creature token with

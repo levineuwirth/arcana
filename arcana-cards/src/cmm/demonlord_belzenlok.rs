@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demonlord Belzenlok — `{4}{B}{B}` 6/6 Legendary Elder Demon with
 //! Flying and Trample.
 //! "When Demonlord Belzenlok enters, exile cards from the top of your

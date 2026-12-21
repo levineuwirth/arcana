@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Neheb, the Eternal — `{3}{R}{R}` 4/6 Legendary Zombie Minotaur Warrior.
 //! "Afflict 3 (Whenever this creature becomes blocked, defending player loses 3 life.)"
 //! "At the beginning of each of your postcombat main phases, add {R} for each 1

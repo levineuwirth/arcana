@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeskai Elder — `{1}{U}` 1/2 Human Monk.
 //!
 //! * Prowess — GAP: not in the available KeywordAbility surface.

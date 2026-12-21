@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rotting Fensnake — vanilla 5/1 black creature for `{3}{B}`.
 //! A Zombie Snake with no abilities; pure stats.
 

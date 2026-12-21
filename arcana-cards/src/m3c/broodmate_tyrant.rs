@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Broodmate Tyrant — `{4}{B}{R}{G}` 5/5 Dragon with Flying.
 //! "When this creature enters, create a 5/5 red Dragon creature token with flying."
 //! Encore {5}{B}{R}{G}.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cast Out — `{3}{W}` enchantment.
 //! "Flash. When this enchantment enters, exile target nonland permanent an
 //! opponent controls until this enchantment leaves the battlefield.

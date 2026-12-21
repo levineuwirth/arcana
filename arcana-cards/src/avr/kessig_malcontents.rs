@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kessig Malcontents — `{2}{R}` 3/1 Human Warrior.
 //! "When this creature enters, it deals damage to target player or
 //! planeswalker equal to the number of Humans you control."

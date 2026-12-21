@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surtr, Fiery Jötun — `{3}{R}{R}` 5/5 legendary Giant God Warrior with Trample.
 //! Whenever you cast a historic spell (artifact, legendary, or Saga), Surtr
 //! deals 3 damage to any target.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodstone Goblin — `{1}{R}` 2/2 red Goblin Warrior. "Whenever you cast a
 //! spell, if that spell was kicked, this creature gets +1/+1 and gains menace
 //! until end of turn."

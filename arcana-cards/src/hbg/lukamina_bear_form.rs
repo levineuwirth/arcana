@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lukamina, Bear Form — `{2}{G}{G}` 4/4 Legendary Creature — Bear Druid with Trample.
 //! "Other creatures you control get +1/+1 and have trample.
 //!  When Lukamina, Bear Form dies, it unspecializes. If it unspecializes this way,

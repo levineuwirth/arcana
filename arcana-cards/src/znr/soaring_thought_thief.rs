@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soaring Thought-Thief — `{U}{B}` 1/3 Human Rogue with Flash and Flying.
 //!
 //! Oracle:

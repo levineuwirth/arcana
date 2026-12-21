@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! How to Keep an Izzet Mage Busy — `{U/R}` sorcery. "Return How to Keep an
 //! Izzet Mage Busy to its owner's hand." Self-bounce — we know the source id
 //! is `entry.source` so we can ReturnToHand it directly.

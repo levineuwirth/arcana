@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glimmerbell — `{1}{U}` 1/3 Elemental Jellyfish with Flying.
 //! "{1}{U}: Untap this creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! March from the Tomb — `{3}{W}{B}` sorcery. "Return any number of
 //! target Ally creature cards with total mana value 8 or less from your
 //! graveyard to the battlefield."

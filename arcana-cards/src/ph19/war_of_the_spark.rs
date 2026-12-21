@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! War of the Spark — `{3}{B}` Enchantment — Saga
 //!
 //! I — Each player may put a planeswalker or Zombie card from War of the Spark

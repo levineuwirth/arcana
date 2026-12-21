@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brinebarrow Intruder — `{U}` 1/2 Human Rogue.
 //! Flash.
 //! When this creature enters, target creature an opponent controls gets

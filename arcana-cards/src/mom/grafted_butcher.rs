@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grafted Butcher — `{1}{B}` 2/2 Phyrexian Samurai.
 //! When this creature enters, Phyrexians you control gain menace until end of turn.
 //! Other Phyrexians you control get +1/+1. (static — GAP'd)

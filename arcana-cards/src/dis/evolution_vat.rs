@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evolution Vat — `{3}` artifact.
 //! "{3}, {T}: Tap target creature and put a +1/+1 counter on it. Until
 //! end of turn, that creature gains \"{2}{G}{U}: Double the number of

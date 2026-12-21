@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambling Stormshell — `{3}{U}{U}` 5/9 Turtle with Ward {2}.
 //! "Whenever this creature attacks, put three stun counters on it and
 //! draw three cards."

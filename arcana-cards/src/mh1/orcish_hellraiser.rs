@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orcish Hellraiser — `{1}{R}` 3/2 red Orc Warrior.
 //! Echo {R}.
 //! "When this creature dies, it deals 2 damage to target player or

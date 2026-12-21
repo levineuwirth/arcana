@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunderhead Gunner — `{4}{R}` 4/5 Shark Pirate with Reach.
 //!
 //! Reach.

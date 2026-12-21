@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steelgaze Griffin — `{4}{U}` 2/4 Griffin with Flying.
 //!
 //! Oracle:

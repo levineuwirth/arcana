@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nesting Dovehawk — `{3}{W}` 2/2 white Bird with Flying.
 //! "At the beginning of combat on your turn, populate." — GAP: there is
 //! no Populate primitive (it requires choosing among creature tokens you

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kashi-Tribe Elite — `{1}{G}{G}` 2/3 Snake Warrior.
 //! Legendary Snakes you control have shroud (GAP — static grant to other
 //! permanents). Whenever it deals combat damage to a creature, tap that

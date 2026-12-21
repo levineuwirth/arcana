@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coffin Queen — `{2}{B}` 1/1 Zombie Wizard.
 //! You may choose not to untap this creature during your untap step. (static — GAP)
 //! {2}{B}, {T}: Put target creature card from a graveyard onto the

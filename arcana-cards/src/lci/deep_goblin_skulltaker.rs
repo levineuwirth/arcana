@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deep Goblin Skulltaker — `{2}{B}` 2/2 Goblin Warrior.
 //!
 //! Oracle:

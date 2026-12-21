@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Martyr for the Cause — `{1}{W}` 2/2 Human Soldier.
 //! Keywords: Proliferate
 //! "When this creature dies, proliferate."

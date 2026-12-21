@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raiyuu, Storm's Edge — `{2}{R}{W}` 3/3 Legendary Creature — Human Samurai.
 //!
 //! Oracle:

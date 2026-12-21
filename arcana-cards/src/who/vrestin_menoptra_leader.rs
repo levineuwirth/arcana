@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vrestin, Menoptra Leader — `{X}{G}{G}{W}` 0/0 Legendary Alien Insect Scout
 //! with Flying.
 //!

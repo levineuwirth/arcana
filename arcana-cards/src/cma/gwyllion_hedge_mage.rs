@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gwyllion Hedge-Mage — `{2}{W/B}` 2/2 Hag Wizard.
 //! "When this creature enters, if you control two or more Plains, you may
 //! create a 1/1 white Kithkin Soldier creature token."

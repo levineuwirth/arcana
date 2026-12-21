@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whippoorwill — `{G}` 1/1 green Bird.
 //! `{G}{G}, {T}: Target creature can't be regenerated this turn.
 //! Damage that would be dealt to that creature this turn can't be

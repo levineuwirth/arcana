@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scorpion's Sting — `{1}{B}` instant. "Target creature gets -3/-3
 //! until end of turn." Pump with negative deltas.
 

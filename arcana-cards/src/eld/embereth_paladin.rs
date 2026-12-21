@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Embereth Paladin — `{3}{R}` 4/1 Human Knight.
 //! Haste.
 //! Adamant — If at least three red mana was spent to cast this spell, this

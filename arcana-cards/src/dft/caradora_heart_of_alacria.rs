@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caradora, Heart of Alacria — `{2}{G}{W}` 4/2 Legendary Human Knight.
 //! ETB: search your library for a Mount or Vehicle card, reveal, to hand, shuffle.
 //! Counter-doubling replacement static (+1/+1 counters on your creatures/Vehicles).

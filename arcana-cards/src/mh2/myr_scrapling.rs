@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myr Scrapling — `{1}` 1/1 colorless Artifact Creature — Myr.
 //! "Sacrifice this creature: Put a +1/+1 counter on target creature."
 

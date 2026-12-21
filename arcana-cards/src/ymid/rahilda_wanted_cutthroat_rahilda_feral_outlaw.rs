@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rahilda, Wanted Cutthroat // Rahilda, Feral Outlaw
 //! Front: `{1}{R}` Legendary Creature — Human Werewolf 2/2
 //!   First strike

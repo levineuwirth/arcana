@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hellfire Mongrel — `{2}{R}` 2/2 red Elemental Dog creature.
 //! "At the beginning of each opponent's upkeep, if that player has two or fewer cards in
 //! hand, this creature deals 2 damage to that player."

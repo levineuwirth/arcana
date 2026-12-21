@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thundercloud Shaman — `{3}{R}{R}` 4/4 red Giant Shaman.
 //! "When this creature enters, it deals damage equal to the number of
 //! Giants you control to each non-Giant creature."

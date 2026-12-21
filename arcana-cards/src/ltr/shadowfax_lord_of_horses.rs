@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadowfax, Lord of Horses — `{3}{R}{W}` Legendary 4/4 Horse.
 //!
 //! Oracle:

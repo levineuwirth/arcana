@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suq'Ata Assassin — `{1}{B}{B}` 1/1 Human Assassin with Fear.
 //! "Whenever this creature attacks and isn't blocked, defending player gets a
 //! poison counter."

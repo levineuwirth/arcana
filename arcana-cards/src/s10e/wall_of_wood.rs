@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Wood — `{G}` 0/3 Wall with Defender.
 //! Can't attack.
 //!

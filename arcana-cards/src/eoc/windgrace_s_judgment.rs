@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Windgrace's Judgment — `{3}{B}{G}` instant. "For any number of
 //! opponents, destroy target nonland permanent that player controls."
 //!

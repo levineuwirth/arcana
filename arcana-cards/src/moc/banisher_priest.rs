@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Banisher Priest — `{1}{W}{W}` 2/2 white Human Cleric creature.
 //! "When this creature enters, exile target creature an opponent controls until this
 //! creature leaves the battlefield."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pink Horror — `{3}{U}{R}` 4/4 Demon Horror.
 //!
 //! * Coruscating Flames — Whenever you cast an instant or sorcery

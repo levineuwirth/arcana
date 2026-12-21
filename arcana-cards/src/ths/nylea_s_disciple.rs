@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nylea's Disciple — `{2}{G}{G}` 3/3 green creature. "When this creature
 //! enters, you gain life equal to your devotion to green."
 

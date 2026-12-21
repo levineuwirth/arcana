@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ogre Savant — `{4}{R}` 3/2 red Ogre Wizard.
 //! "When this creature enters the battlefield, if {U} was spent to cast it, return target
 //! creature to its owner's hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frost Fair Lure Fish — `{5}{U}{R}` 7/7 Fish.
 //! "When this creature enters, create two 1/1 blue Fish creature tokens
 //! and create two tapped Treasure tokens." "Fish you control have haste

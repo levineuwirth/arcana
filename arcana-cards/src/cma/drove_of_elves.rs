@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drove of Elves — `{3}{G}` */* Elf with Hexproof.
 //!
 //! Oracle:

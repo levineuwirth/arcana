@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marcus, Mutant Mayor — `{3}{G}{U}` 4/4 Legendary Mutant Advisor.
 //! Vigilance, trample.
 //! Whenever a creature you control deals combat damage to a player, draw a

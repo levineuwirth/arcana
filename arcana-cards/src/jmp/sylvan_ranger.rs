@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sylvan Ranger — `{1}{G}` 1/1 green Creature — Elf Scout Ranger.
 //! "When this creature enters, you may search your library for a
 //! basic land card, reveal it, put it into your hand, then shuffle."

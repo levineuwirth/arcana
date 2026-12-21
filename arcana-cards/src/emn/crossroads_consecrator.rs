@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crossroads Consecrator — `{G}` 1/2 Human Cleric.
 //! `{G}, {T}: Target attacking Human gets +1/+1 until end of turn.`
 //! Note: "attacking Human" = Human subtype filter; no "attacking only" ObjectFilter method.

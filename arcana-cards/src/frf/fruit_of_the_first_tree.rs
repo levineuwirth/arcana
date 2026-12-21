@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fruit of the First Tree — `{3}{G}` enchantment — Aura.
 //! "Enchant creature. When enchanted creature dies, you gain X life and
 //!  draw X cards, where X is its toughness."

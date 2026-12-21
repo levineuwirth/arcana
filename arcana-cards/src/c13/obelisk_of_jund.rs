@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obelisk of Jund — `{3}` artifact (Shards of Alara, 2008).
 //! "{T}: Add {B}, {R}, or {G}." The three-color mana choice is three
 //! separate mana abilities.

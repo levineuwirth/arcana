@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peppersmoke — `{B}` Kindred Instant — Faerie. "Target creature
 //! gets -1/-1 until end of turn. If you control a Faerie, draw a
 //! card."

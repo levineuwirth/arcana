@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruthless Winnower — `{3}{B}{B}` 4/4 black Elf Rogue. "At the beginning of each
 //! player's upkeep, that player sacrifices a non-Elf creature of their choice."
 //! StepBegins(Upkeep, Any); "that player" is the upkeep owner — the active

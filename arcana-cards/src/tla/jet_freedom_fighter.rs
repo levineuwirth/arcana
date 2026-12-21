@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jet, Freedom Fighter — `{2}{R/W}{R/W}{R/W}` 3/1 Legendary Human Rebel Ally.
 //!
 //! * When Jet enters, he deals damage equal to the number of creatures you control to

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Decadent Dragon // Expensive Taste — `{2}{R}{R}` red Dragon creature 4/4.
 //! Flying, trample. Whenever this creature attacks, create a Treasure token.
 //! Adventure face "Expensive Taste" (`{2}{B}` Instant):

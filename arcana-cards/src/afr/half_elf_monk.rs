@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Half-Elf Monk — `{3}{W}` 1/4 Human Elf Monk with Vigilance.
 //! Stunning Strike — {1}{W}, {T}: Tap target creature.
 

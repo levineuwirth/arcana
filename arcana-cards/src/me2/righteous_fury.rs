@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Righteous Fury — `{4}{W}{W}` sorcery. "Destroy all tapped
 //! creatures. You gain 2 life for each creature destroyed this way."
 

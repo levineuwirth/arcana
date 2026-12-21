@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mogg Toady — `{1}{R}` 2/2 Goblin.
 //! This creature can't attack unless you control more creatures than defending player.
 //! This creature can't block unless you control more creatures than attacking player.

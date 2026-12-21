@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Calibrating the heuristic [`crate::search::value`] into a win PROBABILITY.
 //!
 //! The cockpit's eval bar shows a win% derived from the material heuristic

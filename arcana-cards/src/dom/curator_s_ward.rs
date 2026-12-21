@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Curator's Ward — `{2}{U}` enchantment — Aura.
 //! "Enchant permanent. Enchanted permanent has hexproof. When enchanted
 //! permanent leaves the battlefield, if it was historic, draw two cards."

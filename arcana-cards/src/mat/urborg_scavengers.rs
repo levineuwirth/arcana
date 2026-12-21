@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urborg Scavengers — `{2}{B}` 2/2 Spirit.
 //! Whenever it enters or attacks, exile target card from a graveyard and
 //! put a +1/+1 counter on it. It has flying / first strike / etc. as long

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Immerwolf — `{1}{R}{G}` 2/2 Creature — Wolf. R/G.
 //!
 //! Intimidate.

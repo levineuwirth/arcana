@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonglove Winnower — `{3}{B}` 2/3 Elf Rogue with Deathtouch.
 //!
 //! # Rules references

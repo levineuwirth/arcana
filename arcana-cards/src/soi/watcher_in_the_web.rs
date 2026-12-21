@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Watcher in the Web — `{4}{G}` 2/5 Spider with Reach.
 //! "This creature can block an additional seven creatures each combat"
 //! is a static combat-rule modifier with no triggered/activated/keyword

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos Cackler — `{B/R}` 1/1 Devil with Unleash.
 //! A cackling Rakdos devil who fights harder when given free rein.
 //!

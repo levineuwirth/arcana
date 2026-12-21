@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage of the Fang — `{2}{G}` 2/2 Human Druid.
 //!
 //! * ETB: put a +1/+1 counter on target creature.

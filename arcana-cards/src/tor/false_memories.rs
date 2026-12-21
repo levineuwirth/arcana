@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! False Memories — `{1}{U}` instant. "Mill seven cards. At the
 //! beginning of the next end step, exile seven cards from your
 //! graveyard."

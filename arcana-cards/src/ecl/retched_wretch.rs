@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Retched Wretch — `{2}{B}` 4/2 Creature — Goblin.
 //! "When this creature dies, if it had a -1/-1 counter on it, return it to
 //! the battlefield under its owner's control and it loses all abilities."

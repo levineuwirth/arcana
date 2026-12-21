@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elite Skirmisher — `{2}{W}` 3/1 Human Soldier.
 //! "Heroic — Whenever you cast a spell that targets this creature, you may tap
 //! target creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Junk Diver — `{3}` 1/1 Artifact Creature — Bird with Flying.
 //! When this creature dies, return another target artifact card from your
 //! graveyard to your hand.

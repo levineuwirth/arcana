@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Black Hole — `{3}{B}` sorcery. "Destroy target creature and up to X
 //! other target creatures, where X is the number of Attractions you've
 //! visited this turn."

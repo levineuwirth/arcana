@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Polluted Dead — `{4}{B}` 3/3 black Zombie. "When this creature dies,
 //! destroy target land." Dies trigger; destroy a target land.
 

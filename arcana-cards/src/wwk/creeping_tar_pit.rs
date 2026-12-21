@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Creeping Tar Pit — Worldwake-style creature-land. "This land enters tapped." Taps for
 //! its colors, and "{1}{U}{B}: until end of turn this land becomes a 3/2
 //! creature. It's still a land." ("can't be blocked this turn" is GAP'd.) Animation reuses the

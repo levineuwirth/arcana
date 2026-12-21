@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slinking Skirge — `{3}{B}` 2/1 Phyrexian Imp.
 //! Flying.
 //! {2}, Sacrifice this creature: Draw a card.

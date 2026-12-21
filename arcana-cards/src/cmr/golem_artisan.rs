@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golem Artisan — `{5}` 3/3 Artifact Creature — Golem.
 //!
 //! * `{2}: Target artifact creature gets +1/+1 until end of turn.`

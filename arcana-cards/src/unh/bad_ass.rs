@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bad Ass — `{2}{B}{B}` 3.5/1 Donkey Zombie.
 //! `{1}{B}, Growl: Regenerate this creature.`
 //! Note: Power 3.5 — PtValue::Fixed is integer; using 3 as best approximation.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! End the Festivities — `{R}` sorcery. "End the Festivities deals 1
 //! damage to each opponent and each creature and planeswalker they
 //! control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Intruding Soulrager — `{U}{R}` 2/2 Spirit (red/blue) with Vigilance.
 //! "{T}, Sacrifice a Room: This creature deals 2 damage to each opponent.
 //!  Draw a card."

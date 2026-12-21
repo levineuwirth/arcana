@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boros Guildmage — `{R/W}{R/W}` 2/2 red/white Human Wizard.
 //! "{1}{R}: Target creature gains haste until end of turn."
 //! "{1}{W}: Target creature gains first strike until end of turn."

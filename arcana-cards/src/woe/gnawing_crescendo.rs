@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnawing Crescendo — `{2}{R}` instant. "Creatures you control get
 //! +2/+0 until end of turn. Whenever a nontoken creature you control
 //! dies this turn, create a 1/1 black Rat creature token with 'This

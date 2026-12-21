@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mundungu — `{1}{U}{B}` 1/1 blue/black Human Wizard. "{T}: Counter target
 //! spell unless its controller pays {1} and 1 life."
 //!

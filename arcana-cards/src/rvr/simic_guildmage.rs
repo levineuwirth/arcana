@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Simic Guildmage — `{G/U}{G/U}` 2/2 Elf Wizard.
 //! {1}{G}: Move a +1/+1 counter from target creature onto another
 //!         target creature with the same controller.

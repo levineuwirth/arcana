@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paradise Druid — `{1}{G}` 2/1 Elf Druid.
 //!
 //! This creature has hexproof as long as it's untapped. (GAP — conditional

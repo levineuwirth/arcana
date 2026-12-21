@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hoverguard Observer — `{2}{U}{U}` 3/3 blue Drone.
 //!
 //! Oracle:

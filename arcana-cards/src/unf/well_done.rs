@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Well Done — `{2}{R}{R}` sorcery. "Well Done deals 5 damage to
 //! target creature. If that creature is rare or mythic rare, Well
 //! Done deals 3 damage to that creature's controller." Rarity is not

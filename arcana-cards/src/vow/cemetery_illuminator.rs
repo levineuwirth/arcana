@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cemetery Illuminator — `{1}{U}{U}` 2/3 Spirit with Flying.
 //! "Whenever this creature enters or attacks, exile a card from a graveyard."
 //! "You may look at the top card of your library any time." (informational

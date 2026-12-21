@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nori, Teller of Tales — `{1}{R/W}` 2/2 Legendary Dwarf Bard.
 //! "Whenever Nori attacks, target attacking creature gains first strike until
 //! end of turn."

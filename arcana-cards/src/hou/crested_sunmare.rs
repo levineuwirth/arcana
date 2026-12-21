@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crested Sunmare — `{3}{W}{W}` 5/5 Horse.
 //! Other Horses you control have indestructible. (static — GAP)
 //! At the beginning of each end step, if you gained life this turn, create a 5/5

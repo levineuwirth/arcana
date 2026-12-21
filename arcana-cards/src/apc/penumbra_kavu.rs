@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Penumbra Kavu — `{4}{G}` 3/3 Kavu.
 //! "When this creature dies, create a 3/3 black Kavu creature token."
 

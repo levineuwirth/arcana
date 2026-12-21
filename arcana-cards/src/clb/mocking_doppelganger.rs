@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mocking Doppelganger — `{3}{U}` 0/0 blue Shapeshifter.
 //! Flash.
 //! You may have this creature enter as a copy of a creature an opponent

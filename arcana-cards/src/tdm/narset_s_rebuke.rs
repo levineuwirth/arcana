@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Narset's Rebuke — `{4}{R}` instant. "Narset's Rebuke deals 5
 //! damage to target creature. Add {U}{R}{W}. If that creature would
 //! die this turn, exile it instead." 'Exile-instead-of-dying'

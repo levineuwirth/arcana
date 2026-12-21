@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enfeeblement — `{B}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -2/-2."
 //!

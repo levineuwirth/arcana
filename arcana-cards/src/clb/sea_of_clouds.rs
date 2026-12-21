@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sea of Clouds — Land (Battlebond).
 //! "This land enters tapped unless you have two or more opponents."
 //! and "{T}: Add {W} or {U}." Modeled as always entering tapped (the

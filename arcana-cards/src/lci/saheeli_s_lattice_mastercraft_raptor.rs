@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saheeli's Lattice // Mastercraft Raptor — transforming double-faced card.
 //!
 //! Front (Saheeli's Lattice, {1}{R} Artifact):

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fyndhorn Elder — `{2}{G}` 1/1 Elf Druid.
 //! `{T}: Add {G}{G}.`
 

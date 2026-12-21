@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Scrapper — `{G}` 1/1 green Elf.
 //! `{G}, {T}, Sacrifice this creature: Destroy target artifact.`
 

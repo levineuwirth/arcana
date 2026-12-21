@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ixalli's Keeper — `{1}{G}` 2/2 Human Shaman.
 //! `{7}{G}, {T}, Sacrifice this creature:` Target creature gets +5/+5 and
 //! gains trample until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Havoc Demon — `{5}{B}{B}` 5/5 Creature — Demon.
 //! Flying.
 //! When this creature dies, all creatures get -5/-5 until end of turn.

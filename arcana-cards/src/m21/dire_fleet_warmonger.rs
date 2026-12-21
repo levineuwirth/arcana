@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dire Fleet Warmonger — `{1}{B}{R}` 3/3 black/red Orc Pirate.
 //! "At the beginning of combat on your turn, you may sacrifice another creature. If you do,
 //! this creature gets +2/+2 and gains trample until end of turn."

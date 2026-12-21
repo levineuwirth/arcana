@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razor Golem — `{6}` 3/4 Artifact Creature — Golem.
 //!
 //! * Affinity for Plains (this spell costs {1} less to cast for each Plains you

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sixth Sense — `{G}` enchantment — Aura.
 //! "Enchant creature.
 //! Enchanted creature has \"Whenever this creature deals combat damage to a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maritime Guard — vanilla 1/3 blue creature for `{1}{U}`.
 //! No abilities; a Merfolk Soldier with toughness-skewed stats at two mana.
 

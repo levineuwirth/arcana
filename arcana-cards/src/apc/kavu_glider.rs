@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kavu Glider — `{2}{R}` 2/1 Kavu.
 //!
 //! `{W}: This creature gets +0/+1 until end of turn.`

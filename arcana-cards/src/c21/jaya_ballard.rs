@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jaya Ballard — `{2}{R}{R}{R}` Legendary Planeswalker — Jaya, starting loyalty 5.
 //!
 //! +1: Add {R}{R}{R} (spend only to cast instant or sorcery spells).

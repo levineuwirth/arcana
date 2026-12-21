@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Denethor, Ruling Steward — `{1}{W}{B}` 2/4 Legendary Human Noble.
 //!
 //! "At the beginning of your end step, if a creature died under your

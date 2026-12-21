@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! CR 309 / 701.49 — Venture into the Dungeon.
 //!
 //! A dungeon is a room graph the player advances through one room at a

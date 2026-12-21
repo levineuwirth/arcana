@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Self-Assembler — `{5}` 4/4 colorless Artifact Creature — Assembly-Worker.
 //! "When this creature enters, you may search your library for an
 //! Assembly-Worker creature card, reveal it, put it into your hand, then

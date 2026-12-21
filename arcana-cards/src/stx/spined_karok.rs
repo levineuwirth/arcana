@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spined Karok — vanilla 2/4 green creature for `{2}{G}`.
 //! A Crocodile with no abilities — sturdy defensive body.
 

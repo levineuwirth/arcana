@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thoughtbound Primoc — `{2}{R}` 2/3 Bird Beast with Flying.
 //! At the beginning of your upkeep, if a player controls more Wizards than
 //! each other player, that player gains control of this creature.

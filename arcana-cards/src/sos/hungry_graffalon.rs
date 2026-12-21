@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hungry Graffalon — `{3}{G}` 3/4 green Giraffe.
 //!
 //! * Reach (keyword).

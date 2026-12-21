@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beledros Witherbloom — `{5}{B}{G}` 4/4 Legendary Creature — Elder Dragon. Flying.
 //! At the beginning of each upkeep, create a 1/1 black and green Pest creature
 //! token with "When this token dies, you gain 1 life."

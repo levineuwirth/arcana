@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cid, Timeless Artificer — `{2}{W}{U}` 4/4 Legendary Human Artificer.
 //! A filtered dynamic anthem ("Artifact creatures and Heroes you
 //! control get +1/+1 for each Artificer you control and each Artificer

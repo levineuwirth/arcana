@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Argothian Enchantress — `{1}{G}` 0/1 Human Druid (G).
 //!
 //! * Shroud.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Great Hart — vanilla 2/4 white creature for `{3}{W}`. An Elk with no
 //! abilities; a solid defensive body at four mana.
 

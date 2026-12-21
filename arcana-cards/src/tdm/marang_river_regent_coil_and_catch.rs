@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marang River Regent // Coil and Catch — `{4}{U}{U}` Dragon creature 6/7 with Flying (front) /
 //! `{3}{U}` Instant — Omen Adventure (back).
 //!

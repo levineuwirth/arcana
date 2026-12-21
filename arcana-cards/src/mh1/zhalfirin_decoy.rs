@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zhalfirin Decoy — `{1}{W}` 1/3 Human Soldier.
 //! `{T}: Tap target creature. Activate only if you had a creature enter the battlefield under your control this turn.`
 //! GAP: "Activate only if you had a creature enter the battlefield under your control this turn" — activation precondition not modeled.

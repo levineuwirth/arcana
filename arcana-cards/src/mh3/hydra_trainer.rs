@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hydra Trainer — `{1}{G}` 1/1 Human Warrior.
 //! You may exert this creature as it attacks. When you do, target
 //! creature gets +X/+X until end of turn, where X is the number of

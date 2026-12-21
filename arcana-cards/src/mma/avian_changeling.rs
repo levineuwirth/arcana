@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avian Changeling — `{2}{W}` 2/2 Shapeshifter with Changeling and Flying.
 
 use arcana_core::effects::KeywordAbility;

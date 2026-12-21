@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Tanglecord — `{2}` 0/6 Artifact Creature — Wall with Defender.
 //! "{G}: This creature gains reach until end of turn."
 

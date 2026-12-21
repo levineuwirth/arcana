@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana's Triumph — `{1}{B}` instant. "Each opponent sacrifices a
 //! creature of their choice. If you control a Liliana planeswalker,
 //! each opponent also discards a card."

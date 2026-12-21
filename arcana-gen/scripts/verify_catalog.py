@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """Belt-and-suspenders verifier for the *landed* arcana-cards catalog.
 
 `verify_dir` grades candidate sources in a cardgen run dir. This tool

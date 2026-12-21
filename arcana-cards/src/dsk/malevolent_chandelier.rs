@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malevolent Chandelier — `{6}` 4/4 colorless Artifact Creature — Construct
 //! with Flying.
 //! "{2}: Put target card from a graveyard on the bottom of its owner's

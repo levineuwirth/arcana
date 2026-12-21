@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kick in the Door — `{R}` sorcery. "Put a +1/+1 counter on target
 //! creature. That creature gains haste until end of turn and can't be
 //! blocked by Walls this turn. Venture into the dungeon."

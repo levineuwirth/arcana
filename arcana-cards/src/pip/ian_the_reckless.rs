@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ian the Reckless — `{1}{R}` 2/1 red Legendary Human Warrior.
 //! "Whenever Ian the Reckless attacks, if it's modified, you may have it deal
 //! damage equal to its power to you and any target."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Last Ronin — `{4}{B}{G}` black/green Enchantment — Saga.
 //! I — Destroy all creatures.
 //! II — Mill four cards. When you do, return target creature card from your

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dimir Cluestone — `{3}` artifact (Dragon's Maze, 2013).
 //! "{T}: Add {U} or {B}." and "{U}{B}, {T}, Sacrifice this artifact:
 //! Draw a card." A two-color mana rock with a sacrifice-for-value

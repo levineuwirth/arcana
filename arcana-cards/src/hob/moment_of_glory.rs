@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moment of Glory — `{W}` sorcery.
 //! "Put a +1/+1 counter on target creature you control. If this spell was cast from
 //! a graveyard, also put a +1/+1 counter on each other creature you control.

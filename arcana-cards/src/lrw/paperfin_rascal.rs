@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paperfin Rascal — `{2}{U}` 2/2 blue Merfolk Rogue.
 //! "When this creature enters, clash with an opponent. If you win, put a +1/+1
 //! counter on this creature."

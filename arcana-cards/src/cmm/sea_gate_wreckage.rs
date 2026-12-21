@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sea Gate Wreckage — nonbasic land.
 //! "{T}: Add {C}." and "{2}{C}, {T}: Draw a card. Activate only if
 //! you have no cards in hand."

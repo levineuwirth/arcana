@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crystal Slipper — `{1}{R}` artifact — Equipment (Eldraine).
 //! "Equipped creature gets +1/+0 and has haste. Equip {1}."
 //!

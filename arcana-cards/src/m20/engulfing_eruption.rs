@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Engulfing Eruption — `{2}{R}{R}` sorcery. Deals 5 damage to target creature.
 
 use arcana_core::effects::Effect;

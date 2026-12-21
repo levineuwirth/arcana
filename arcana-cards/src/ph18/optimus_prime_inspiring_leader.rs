@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Optimus Prime, Inspiring Leader — `{3}{R}{W}` 4/5 Legendary Artifact
 //! Creature — Autobot.
 //!

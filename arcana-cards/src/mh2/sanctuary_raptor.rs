@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctuary Raptor — `{3}` 2/1 Artifact Creature — Bird.
 //! Flying.
 //! Whenever this creature attacks, if you control three or more tokens, this

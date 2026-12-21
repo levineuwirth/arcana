@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampires' Vengeance — `{2}{R}` instant. "Vampires' Vengeance deals 2
 //! damage to each non-Vampire creature. Create a Blood token."
 

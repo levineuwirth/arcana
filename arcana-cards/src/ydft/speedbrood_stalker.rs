@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Speedbrood Stalker — `{3}{B}{B}` 3/4 Insect Assassin.
 //!
 //! Flying, Lifelink.

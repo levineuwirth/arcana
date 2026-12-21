@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vona, Butcher of Magan — `{3}{W}{B}` 4/4 Legendary Vampire Knight
 //! with Vigilance and Lifelink.
 //! "{T}, Pay 7 life: Destroy target nonland permanent. Activate only

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emerald Dragonfly — `{1}{G}` 1/1 Insect with Flying.
 //! Flying.
 //! {G}{G}: This creature gains first strike until end of turn.

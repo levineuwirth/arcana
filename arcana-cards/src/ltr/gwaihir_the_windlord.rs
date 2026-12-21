@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gwaihir the Windlord — `{4}{W}{U}` Legendary 4/4 Bird Noble with Flying and
 //! Vigilance.
 //!

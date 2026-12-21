@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diamond Lion — `{2}` 2/2 Artifact Creature — Cat. Colorless.
 //! `{T}, Discard your hand, Sacrifice this creature: Add three mana of any one color.`
 //! GAP: "Discard your hand" — no discard-all-hand ActivationCost field.

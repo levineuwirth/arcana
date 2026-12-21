@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Blessing — `{2}{W}` sorcery. Target creature gets +3/+3 and
 //! gains flying until end of turn.
 

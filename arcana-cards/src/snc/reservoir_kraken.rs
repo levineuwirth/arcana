@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reservoir Kraken — `{2}{U}{U}` 6/6 Kraken with Trample and Ward {2}.
 //!
 //! Rules text:

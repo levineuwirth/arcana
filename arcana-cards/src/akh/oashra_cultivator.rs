@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oashra Cultivator — `{G}` 0/3 green Human Druid. "{2}{G}, {T}, Sacrifice
 //! this creature: Search your library for a basic land card, put it onto
 //! the battlefield tapped, then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eternal Thirst — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has lifelink and 'Whenever a
 //!  creature an opponent controls dies, put a +1/+1 counter on this

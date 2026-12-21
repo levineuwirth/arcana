@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Penumbra Bobcat — `{2}{G}` 2/1 green Cat.
 //! "When this creature dies, create a 2/1 black Cat creature token."
 

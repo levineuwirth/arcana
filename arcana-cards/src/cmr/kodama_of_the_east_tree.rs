@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kodama of the East Tree — `{4}{G}{G}` 6/6 Legendary Creature — Spirit.
 //!
 //! * Reach — evergreen keyword.

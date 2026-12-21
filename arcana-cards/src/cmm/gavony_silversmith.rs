@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gavony Silversmith — `{3}{W}` 2/3 white Human Soldier creature.
 //! "When this creature enters, put a +1/+1 counter on each of up to two target creatures."
 

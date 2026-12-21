@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battlefield Thaumaturge — `{1}{U}` 2/1 Human Wizard.
 //! Heroic — "Each instant and sorcery spell you cast costs {1} less
 //! to cast for each creature it targets." and "Whenever you cast a

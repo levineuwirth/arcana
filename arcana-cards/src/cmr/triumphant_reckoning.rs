@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Triumphant Reckoning — `{6}{W}{W}{W}` sorcery, "Return all artifact, enchantment, and
 //! planeswalker cards from your graveyard to the battlefield."
 

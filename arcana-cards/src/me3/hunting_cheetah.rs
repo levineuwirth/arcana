@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hunting Cheetah — `{2}{G}` 2/3 green creature. "Whenever this creature deals
 //! damage to an opponent, you may search your library for a Forest card, reveal
 //! it, put it in hand, then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Stirrings — `{G}` sorcery. "Look at the top five cards of
 //! your library. You may reveal a colorless card from among them and
 //! put it into your hand. Then put the rest on the bottom of your

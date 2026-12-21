@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prismari Pianist — `{1}{R}{R}` 2/1 red Creature — Djinn Bard.
 //! "Whenever you cast an instant or sorcery spell, create a 1/1 blue and
 //! red Elemental creature token. If that spell's mana value is 5 or greater,

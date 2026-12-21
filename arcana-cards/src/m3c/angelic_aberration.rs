@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Aberration — `{5}{W}` 4/4 Eldrazi Angel with Flying and
 //! Vigilance. Devoid (this card has no color).
 //! "When this creature enters, sacrifice any number of creatures each

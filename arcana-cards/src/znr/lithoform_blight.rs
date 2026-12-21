@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lithoform Blight — `{1}{B}` enchantment — Aura.
 //! "Enchant land. When this Aura enters, draw a card. Enchanted land loses
 //!  all land types and abilities and has '{T}: Add {C}' and '{T}, Pay 1

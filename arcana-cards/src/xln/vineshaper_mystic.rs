@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vineshaper Mystic — `{2}{G}` 1/3 Creature — Merfolk Shaman.
 //! "When this creature enters, put a +1/+1 counter on each of up to two target Merfolk you control."
 

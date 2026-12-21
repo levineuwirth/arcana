@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! War-Spike Changeling — `{3}{R}` 3/3 Shapeshifter (red).
 //! Changeling (this card is every creature type).
 //! {R}: This creature gains first strike until end of turn.

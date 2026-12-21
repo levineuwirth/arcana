@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreadmaw's Ire — `{R}` instant. "Until end of turn, target
 //! attacking creature gets +2/+2 and gains trample and 'Whenever
 //! this creature deals combat damage to a player, destroy target

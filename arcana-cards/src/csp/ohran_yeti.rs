@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ohran Yeti — `{3}{R}` 3/3 Snow Creature — Yeti.
 //! `{2}{S}: Target snow creature gains first strike until end of turn.`
 

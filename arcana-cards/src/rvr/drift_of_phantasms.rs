@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drift of Phantasms — `{2}{U}` 0/5 blue Spirit with Flying and Defender.
 //! Transmute {1}{U}{U} lets you discard it to search for a card with the
 //! same mana value. Transmute is not in the engine keyword surface, so it

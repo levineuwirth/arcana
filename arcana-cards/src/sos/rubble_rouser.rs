@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rubble Rouser — `{2}{R}` 1/4 Dwarf Sorcerer.
 //! "When this creature enters, you may discard a card. If you do, draw a card."
 //! "{T}, Exile a card from your graveyard: Add {R}. When you do, this

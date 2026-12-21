@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anathemancer — `{1}{B}{R}` 2/2 Zombie Wizard.
 //! When it enters, it deals damage to target player equal to the number of
 //! nonbasic lands that player controls. Unearth {5}{B}{R} (GAP — Unearth not

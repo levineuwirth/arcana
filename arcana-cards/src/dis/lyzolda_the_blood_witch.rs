@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lyzolda, the Blood Witch — `{1}{B}{R}` 3/1 black/red Legendary Human
 //! Cleric. "{2}, Sacrifice a creature: Lyzolda deals 2 damage to any target
 //! if the sacrificed creature was red. Draw a card if the sacrificed creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauthi Trapper — `{2}{B}` 1/1 Dauthi Minion.
 //! `{T}: Target creature gains shadow until end of turn.`
 

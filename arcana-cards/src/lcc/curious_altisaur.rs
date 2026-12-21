@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Curious Altisaur — `{3}{G}` 2/5 Dinosaur.
 //!
 //! Vigilance, reach.

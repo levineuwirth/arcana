@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hissing Quagmire — nonbasic land (Oath of the Gatewatch, 2016).
 //! "This land enters tapped."
 //! "{T}: Add {B} or {G}."

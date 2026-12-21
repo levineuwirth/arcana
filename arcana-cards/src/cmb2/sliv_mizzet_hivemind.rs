@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sliv-Mizzet, Hivemind — `{2}{U}{U}{R}{R}` 4/4 Legendary blue/red
 //! Dragon Sliver. "Slivers you control have flying and 'Whenever you
 //! draw a card, this creature deals 1 damage to any target' and

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ticked Off — `{1}{R}` sorcery. "Target creature gains double strike until
 //! end of turn."
 

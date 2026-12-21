@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darksteel Colossus — `{11}` 11/11 Artifact Creature — Golem with
 //! Trample and Indestructible. "If Darksteel Colossus would be put
 //! into a graveyard from anywhere, reveal it and shuffle it into its

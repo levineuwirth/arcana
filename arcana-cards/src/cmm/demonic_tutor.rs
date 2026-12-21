@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demonic Tutor — `{1}{B}` sorcery. "Search your library for a card,
 //! put that card into your hand, then shuffle."
 

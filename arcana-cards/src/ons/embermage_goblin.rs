@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Embermage Goblin — `{3}{R}` 1/1 Goblin Wizard.
 //! "When this creature enters, you may search your library for a card named
 //! Embermage Goblin, reveal it, put it into your hand, then shuffle." and

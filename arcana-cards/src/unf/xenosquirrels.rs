@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xenosquirrels — `{1}{B}` 0/0 Creature — Alien Squirrel.
 //! This creature enters with two +1/+1 counters on it.
 //! After you roll a die, you may remove a +1/+1 counter from this creature. If

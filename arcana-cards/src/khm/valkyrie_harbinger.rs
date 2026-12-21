@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valkyrie Harbinger — `{4}{W}{W}` 4/5 Angel Cleric with Flying and Lifelink.
 //! At each end step, if you gained 4 or more life this turn, create a 4/4
 //! white Angel with flying and vigilance.

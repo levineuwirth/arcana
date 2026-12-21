@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blitz of the Thunder-Raptor — `{1}{R}` instant. Deals damage to
 //! target creature or planeswalker equal to instants and sorceries in
 //! your graveyard; exile-if-dies rider is a gap.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cancel — `{1}{U}{U}` instant. "Counter target spell."
 
 use arcana_core::effects::Effect;

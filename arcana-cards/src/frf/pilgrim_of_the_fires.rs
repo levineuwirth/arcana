@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pilgrim of the Fires — `{7}` 6/4 Artifact Creature — Golem with First
 //! Strike and Trample. Colorless (no color).
 

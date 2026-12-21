@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whirlwind Adept — `{4}{U}` 4/2 Djinn Monk with Hexproof.
 //! Prowess (Whenever you cast a noncreature spell, this creature gets
 //!  +1/+1 until end of turn) — wired as the reminder-text triggered

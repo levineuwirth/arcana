@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skulduggery — `{B}` instant. "Until end of turn, target creature
 //! you control gets +1/+1 and target creature an opponent controls
 //! gets -1/-1."

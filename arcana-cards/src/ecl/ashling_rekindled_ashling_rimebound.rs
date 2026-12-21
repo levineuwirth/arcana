@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashling, Rekindled // Ashling, Rimebound
 //!
 //! Front: `{1}{R}` Legendary Creature — Elemental Sorcerer 1/3.

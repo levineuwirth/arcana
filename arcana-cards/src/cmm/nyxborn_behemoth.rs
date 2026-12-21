@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nyxborn Behemoth — `{10}{G}{G}` 10/10 Enchantment Creature — Beast with
 //! Trample.
 //! "This spell costs {X} less to cast, where X is the total mana value of

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disciple of Kangee — `{2}{W}` 2/2 white Human Wizard.
 //! `{U}, {T}: Target creature gains flying and becomes blue until end
 //! of turn.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witch's Clinic — nonbasic land (Wilds of Eldraine commander,
 //! 2023). "{T}: Add {C}." and "{2}, {T}: Target commander gains
 //! lifelink until end of turn."

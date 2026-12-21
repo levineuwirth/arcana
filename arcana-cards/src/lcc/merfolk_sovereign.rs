@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk Sovereign — `{1}{U}{U}` 2/2 Merfolk Noble.
 //!
 //! * Other Merfolk creatures you control get +1/+1. — GAP'd: a static

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aminatou, Veil Piercer — `{1}{W}{U}{B}` 2/4 Legendary Creature — Human Wizard.
 //! "At the beginning of your upkeep, surveil 2.
 //!  Each enchantment card in your hand has miracle. Its miracle cost is equal to its

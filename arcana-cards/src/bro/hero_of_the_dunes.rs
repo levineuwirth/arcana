@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hero of the Dunes — `{3}{W}{B}` 3/2 Human Soldier.
 //! "When this creature enters, return target artifact or creature card
 //!  with mana value 3 or less from your graveyard to the battlefield.

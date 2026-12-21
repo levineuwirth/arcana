@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Norwood Priestess — `{2}{G}{G}` 1/1 Elf Druid.
 //! `{T}: You may put a green creature card from your hand onto the battlefield.
 //! Activate only during your turn, before attackers are declared.`

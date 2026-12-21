@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yorvo, Lord of Garenbrig — `{G}{G}{G}` 0/0 Legendary Giant Noble.
 //! "Yorvo enters with four +1/+1 counters on it."; "Whenever another
 //! green creature you control enters, put a +1/+1 counter on Yorvo.

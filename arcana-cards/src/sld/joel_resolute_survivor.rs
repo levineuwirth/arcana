@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Joel, Resolute Survivor — `{3}{B}{G}` 4/4 Legendary Creature — Human Survivor.
 //! Menace.
 //! Whenever a creature token dies, put a +1/+1 counter on Joel and draw a card.

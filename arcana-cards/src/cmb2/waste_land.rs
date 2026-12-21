@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Waste Land — nonbasic land (Mystery Booster playtest / Strip Mine
 //! variant). "{T}: Add {C}." and "{T}, Sacrifice Waste Land: Destroy
 //! target nonbasic land. That land's controller creates a Wastes token.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bone Devourer — `{3}{B}` 2/2 black Dragon with Flash and Flying.
 //! Enters with a number of +1/+1 counters equal to the number of
 //! creatures that died this turn. When it dies, you draw X cards and

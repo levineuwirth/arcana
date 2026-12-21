@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodhusk Ritualist — `{2}{B}` 2/2 Creature — Vampire Shaman.
 //! Multikicker {B} — not in the usable keyword surface; GAP'd.
 //! "When this creature enters, target opponent discards a card for each time

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rabid Wombat — `{2}{G}{G}` 0/1 Wombat.
 //! "Vigilance. This creature gets +2/+2 for each Aura attached to it."
 //!

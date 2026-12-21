@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Planar Collapse — `{1}{W}` enchantment (Urza's Legacy, 1999).
 //! "At the beginning of your upkeep, if there are four or more creatures on
 //! the battlefield, sacrifice this enchantment and destroy all creatures.

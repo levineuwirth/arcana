@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ludevic, Necrogenius // Olag, Ludevic's Hubris — `{U}{B}` Legendary
 //! Creature — Human Wizard 2/3.
 //!

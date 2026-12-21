@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tetsuo Umezawa — `{U}{B}{R}` 3/3 Legendary Human Archer.
 //!
 //! Oracle:

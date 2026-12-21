@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ramosian Revivalist — `{3}{W}` 2/2 white Human Rebel Cleric.
 //! "{6}, {T}: Return target Rebel permanent card with mana value 5 or less from your graveyard
 //! to the battlefield."

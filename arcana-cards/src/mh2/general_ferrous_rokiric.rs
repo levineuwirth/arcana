@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! General Ferrous Rokiric — `{1}{R}{W}` 3/1 Legendary Human Soldier.
 //!
 //! Hexproof from monocolored.

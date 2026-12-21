@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reliquary Monk — `{2}{W}` 2/2 white Creature — Human Monk Cleric.
 //! "When this creature dies, destroy target artifact or enchantment."
 

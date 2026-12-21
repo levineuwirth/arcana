@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Standing Troops — `{2}{W}` 1/4 Human Soldier with Vigilance.
 //! Common from Portal Second Age (1998); a defensive white soldier
 //! that can attack without tapping, holding the line simultaneously.

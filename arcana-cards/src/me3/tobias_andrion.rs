@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tobias Andrion — vanilla 4/4 legendary white-blue creature for `{3}{W}{U}`.
 //! No abilities; a Legendary Human Advisor with balanced stats.
 

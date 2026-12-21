@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swooping Talon — `{4}{W}{W}` 2/6 Bird Soldier with Flying and Provoke.
 //! {1}: This creature loses flying until end of turn (GAP — no single-keyword
 //! removal effect in the usable surface).

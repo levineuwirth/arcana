@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scepter of Empires — `{3}` artifact (Magic 2012 Empires cycle).
 //! "{T}: This artifact deals 1 damage to target player or
 //! planeswalker. It deals 3 damage instead if you control artifacts

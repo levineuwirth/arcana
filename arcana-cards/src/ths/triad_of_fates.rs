@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Triad of Fates — `{2}{W}{B}` 3/3 Legendary Human Wizard.
 //!
 //! Oracle:

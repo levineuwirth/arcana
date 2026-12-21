@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treetop Snarespinner — `{3}{G}` 1/4 green Spider with Reach and
 //! Deathtouch.
 //!

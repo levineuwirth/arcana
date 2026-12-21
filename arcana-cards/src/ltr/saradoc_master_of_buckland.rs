@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saradoc, Master of Buckland — `{3}{W}` 2/4 Legendary Creature — Halfling
 //! Citizen.
 //!

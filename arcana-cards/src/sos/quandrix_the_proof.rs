@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quandrix, the Proof — `{4}{G}{U}` 6/6 Legendary Creature — Elder Dragon.
 //! Flying, trample.
 //! Cascade.

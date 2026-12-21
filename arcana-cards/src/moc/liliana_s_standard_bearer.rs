@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana's Standard Bearer — `{2}{B}` 3/1 Zombie Knight with Flash.
 //! "When this creature enters, draw X cards, where X is the number of creatures
 //! that died under your control this turn."

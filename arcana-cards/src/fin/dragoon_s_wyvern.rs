@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragoon's Wyvern — `{2}{U}` 2/1 Drake with Flying.
 //! "When this creature enters, create a 1/1 colorless Hero creature token."
 

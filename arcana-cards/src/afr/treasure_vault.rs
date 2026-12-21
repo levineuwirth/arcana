@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treasure Vault — artifact land (Adventures in the Forgotten Realms,
 //! 2021). "{T}: Add {C}." and "{X}{X}, {T}, Sacrifice this land:
 //! Create X Treasure tokens." An artifact land (no mana cost) whose

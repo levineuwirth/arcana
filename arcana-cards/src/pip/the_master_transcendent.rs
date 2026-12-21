@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Master, Transcendent — `{1}{B}{G}{U}` 2/4 Legendary Artifact Creature — Mutant.
 //!
 //! Oracle:

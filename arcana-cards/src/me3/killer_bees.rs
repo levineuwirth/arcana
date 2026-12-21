@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Killer Bees — `{1}{G}{G}` 0/1 Insect with Flying.
 //!
 //! * Flying (keyword).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Siege Wurm — `{5}{G}{G}` 5/5 Wurm with Trample (and Convoke).
 
 use arcana_core::effects::KeywordAbility;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aragorn, Company Leader — `{1}{G}{W}` 3/3 Legendary Human Ranger with
 //! Vigilance and Deathtouch.
 //!

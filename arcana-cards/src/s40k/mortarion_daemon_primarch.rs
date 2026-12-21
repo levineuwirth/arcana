@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mortarion, Daemon Primarch — `{5}{B}` 5/6 Legendary Demon Primarch
 //! with Flying.
 //!

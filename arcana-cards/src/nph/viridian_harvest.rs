@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viridian Harvest — `{G}` enchantment — Aura.
 //! "Enchant artifact. When enchanted artifact is put into a graveyard, you
 //!  gain 6 life."

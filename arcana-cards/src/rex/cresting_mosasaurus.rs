@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cresting Mosasaurus — `{6}{U}{U}` 4/8 Dinosaur.
 //! Emerge {6}{U}.
 //! When this creature enters, if you cast it, return each non-Dinosaur creature

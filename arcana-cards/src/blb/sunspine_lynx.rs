@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunspine Lynx — `{2}{R}{R}` 5/4 Elemental Cat.
 //!
 //! Oracle:

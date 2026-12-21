@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caustic Tar — `{4}{B}{B}` enchantment — Aura.
 //! "Enchant land. Enchanted land has '{T}: Target player loses 3 life.'"
 //!

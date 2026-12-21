@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Writhing Chrysalis — `{2}{R}{G}` 2/3 colorless (Devoid) Eldrazi
 //! Drone with Reach.
 //!

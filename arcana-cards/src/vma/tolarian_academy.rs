@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tolarian Academy — Legendary Land (Urza's Saga).
 //! "{T}: Add {U} for each artifact you control."
 

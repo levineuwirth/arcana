@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Complex Automaton — `{4}` 4/4 colorless Artifact Creature — Golem.
 //! "At the beginning of your upkeep, if you control seven or more
 //! permanents, return this creature to its owner's hand."

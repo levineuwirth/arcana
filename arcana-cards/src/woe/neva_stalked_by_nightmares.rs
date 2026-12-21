@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Neva, Stalked by Nightmares — `{2}{W}{B}` 2/2 Legendary Human Noble (white/black).
 //!
 //! * Menace.

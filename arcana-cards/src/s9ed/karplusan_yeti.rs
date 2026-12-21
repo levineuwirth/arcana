@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karplusan Yeti — `{3}{R}{R}` 3/3 red Yeti. "{T}: This creature deals damage
 //! equal to its power to target creature. That creature deals damage equal to its
 //! power to this creature."

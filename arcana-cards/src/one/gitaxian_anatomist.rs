@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gitaxian Anatomist — `{3}{U}` 2/5 blue Phyrexian Wizard creature. "When
 //! this creature enters, you may tap it. If you do, proliferate. (Choose any
 //! number of permanents and/or players, then give each another counter of

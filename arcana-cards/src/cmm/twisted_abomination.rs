@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twisted Abomination — `{5}{B}` 5/3 Zombie Mutant.
 //! "{B}: Regenerate this creature."; Swampcycling {2}.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celestial Regulator — `{1}{W}{U}` 2/3 Angel Advisor.
 //! Flying.
 //! When this creature enters, choose target creature you don't control and tap

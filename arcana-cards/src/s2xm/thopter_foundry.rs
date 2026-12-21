@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thopter Foundry — `{W/B}{U}` artifact (Alara Reborn, 2009).
 //! "{1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter
 //! artifact creature token with flying. You gain 1 life."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wave of Rats — `{3}{B}` 4/2 Rat.
 //! Trample.
 //! When this creature dies, if it dealt combat damage to a player this

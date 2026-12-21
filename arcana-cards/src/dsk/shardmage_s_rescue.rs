@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shardmage's Rescue — `{W}` enchantment — Aura.
 //! "Flash. Enchant creature you control. As long as this Aura entered this
 //!  turn, enchanted creature has hexproof. Enchanted creature gets +1/+1."

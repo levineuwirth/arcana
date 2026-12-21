@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ingenious Smith — `{1}{W}` 1/1 Human Artificer.
 //!
 //! Oracle:

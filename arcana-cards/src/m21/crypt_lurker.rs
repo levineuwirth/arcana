@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crypt Lurker — `{3}{B}` 3/4 black Horror creature.
 //! "When this creature enters, you may sacrifice a creature or discard a creature card.
 //! If you do, draw a card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Ankheg — `{6}{G}{G}` 8/8 Insect with Trample and Ward {2}.
 //!
 //! "Other creatures you control have trample and ward {2}." is a static

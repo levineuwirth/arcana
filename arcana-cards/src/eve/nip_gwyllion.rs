@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nip Gwyllion — `{W/B}` 1/1 Hag with Lifelink. A hybrid white-black
 //! creature from Eventide; uses a hybrid mana symbol but is both
 //! white and black.

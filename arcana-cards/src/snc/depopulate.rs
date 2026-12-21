@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Depopulate — `{2}{W}{W}` sorcery. Each player who controls a
 //! multicolored creature draws a card; then destroy all creatures.
 

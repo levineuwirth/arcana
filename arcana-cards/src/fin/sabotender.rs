@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sabotender — `{1}{R}` 2/1 Plant.
 //!
 //! * Reach.

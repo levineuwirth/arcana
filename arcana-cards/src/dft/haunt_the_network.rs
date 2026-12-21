@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haunt the Network — `{3}{U}{B}` sorcery. "Choose target opponent.
 //! Create two 1/1 colorless Thopter artifact creature tokens with
 //! flying. Then the chosen player loses X life and you gain X life,

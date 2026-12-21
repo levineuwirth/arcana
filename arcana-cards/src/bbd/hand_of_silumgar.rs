@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hand of Silumgar — `{1}{B}` 2/1 Human Warrior with Deathtouch.
 //!
 //! # Rules references

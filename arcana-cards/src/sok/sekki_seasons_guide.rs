@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sekki, Seasons' Guide — `{5}{G}{G}{G}` 0/0 Legendary Spirit.
 //! Enters with eight +1/+1 counters. If damage would be dealt to Sekki,
 //! prevent it, remove that many +1/+1 counters, and create that many 1/1

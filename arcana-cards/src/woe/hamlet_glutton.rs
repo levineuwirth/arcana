@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hamlet Glutton — `{5}{G}{G}` 6/6 Giant with Trample.
 //! "Bargain. This spell costs {2} less to cast if it's bargained. Trample.
 //! When this creature enters, you gain 3 life."

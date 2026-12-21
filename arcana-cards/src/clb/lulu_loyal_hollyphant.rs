@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lulu, Loyal Hollyphant — `{3}{W}` 3/2 Legendary Elephant Angel.
 //! Flying.
 //! "At the beginning of your end step, if a permanent you controlled

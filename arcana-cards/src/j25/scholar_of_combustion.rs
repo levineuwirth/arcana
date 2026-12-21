@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scholar of Combustion — `{3}{R}` 3/2 red creature. "When this creature
 //! enters, exile up to one target instant or sorcery card from your graveyard.
 //! You may cast that card until the end of your next turn."

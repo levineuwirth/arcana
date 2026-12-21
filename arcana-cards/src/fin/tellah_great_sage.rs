@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tellah, Great Sage — `{3}{U}{R}` 3/3 legendary red-blue Human Wizard.
 //! "Whenever you cast a noncreature spell, create a 1/1 colorless Hero
 //! creature token. If four or more mana was spent to cast that spell,

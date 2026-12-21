@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Headless Rider — `{2}{B}` 3/1 black Zombie. "Whenever this creature or
 //! another nontoken Zombie you control dies, create a 2/2 black Zombie creature
 //! token."

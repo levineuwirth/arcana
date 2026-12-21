@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cenote Scout — `{G}` 1/1 green Merfolk Scout.
 //! "When this creature enters, it explores."
 

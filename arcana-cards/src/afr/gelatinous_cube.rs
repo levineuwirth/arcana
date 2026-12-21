@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gelatinous Cube — `{2}{B}{B}` 4/3 black Ooze.
 //!
 //! * Engulf — When this creature enters, exile target non-Ooze creature an

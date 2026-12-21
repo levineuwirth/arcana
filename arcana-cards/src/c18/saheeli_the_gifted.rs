@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saheeli, the Gifted — `{2}{U}{R}` Legendary Planeswalker — Saheeli,
 //! starting loyalty 5.
 //!

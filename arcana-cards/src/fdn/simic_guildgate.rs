@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Simic Guildgate — nonbasic land, subtype Gate.
 //! "This land enters tapped." and "{T}: Add {G} or {U}." The two-color mana
 //! choice is modeled as TWO separately activatable mana abilities.

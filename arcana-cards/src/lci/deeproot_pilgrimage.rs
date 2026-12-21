@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deeproot Pilgrimage — `{1}{U}` enchantment (Lost Caverns of Ixalan).
 //! "Whenever one or more nontoken Merfolk you control become tapped,
 //! create a 1/1 blue Merfolk creature token with hexproof."

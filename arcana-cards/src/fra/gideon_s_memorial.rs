@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gideon's Memorial — `{1}{W}` Legendary Artifact.
 //! "Creature tokens you control get +1/+0 and have vigilance.
 //! {T}: Add one mana of any color. Spend this mana only to cast a

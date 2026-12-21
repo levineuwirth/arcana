@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avatar of Might — `{6}{G}{G}` 8/8 green Avatar with Trample.
 //! "If an opponent controls at least four more creatures than you, this spell
 //! costs {6} less to cast." (GAP — cost-reduction static, no primitive.)

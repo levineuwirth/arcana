@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devout Decree — `{1}{W}` sorcery. "Exile target creature or
 //! planeswalker that's black or red. Scry 1."
 

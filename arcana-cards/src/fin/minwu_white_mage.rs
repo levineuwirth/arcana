@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minwu, White Mage — `{3}{W}{W}` 3/3 legendary Human Cleric with
 //! Vigilance, Lifelink. "Whenever you gain life, put a +1/+1 counter on
 //! each Cleric you control."

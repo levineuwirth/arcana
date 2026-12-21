@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silverback Shaman — `{3}{G}{G}` 5/4 Ape Shaman. Trample.
 //! "When this creature dies, draw a card."
 

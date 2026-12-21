@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Second Little Pig — `{1}{W/B}` 2/3 white/black Boar.
 //! "{2}{W/B}{W/B}: Second Little Pig perpetually becomes a Boar Spirit with base power
 //! and toughness 4/4 and gains flying. Activate only if Second Little Pig isn't a Spirit."

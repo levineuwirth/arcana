@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azorius Locket — `{3}` artifact.
 //! "{T}: Add {W} or {U}." and "{W/U}{W/U}{W/U}{W/U}, {T}, Sacrifice this
 //! artifact: Draw two cards." A guild-locket mana rock: the two-color mana

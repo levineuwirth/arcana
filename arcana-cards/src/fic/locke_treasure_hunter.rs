@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Locke, Treasure Hunter — `{1}{B}{R}` Legendary 2/3 Human Rogue.
 //! Locke can't be blocked by creatures with greater power.
 //! Mug — Whenever Locke attacks, each player mills a card. If a land card

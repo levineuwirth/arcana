@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jace, Memory Adept — `{3}{U}{U}` Legendary Planeswalker — Jace, loyalty 4.
 //!
 //! +1: Draw a card. Target player mills a card.

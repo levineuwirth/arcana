@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dryad of the Ilysian Grove — `{2}{G}` 2/4 Enchantment Creature —
 //! Nymph Dryad. Both abilities are static and have no expressible
 //! primitive, so this is bones-only.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghoulsteed — `{4}{B}` 4/4 black Zombie Horse.
 //! `{2}{B}, Discard two cards: Return this card from your graveyard to the battlefield tapped.`
 //! GAP: ActivationCost has no "discard N cards" field; using mana only.

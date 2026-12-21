@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jukai Trainee — `{1}{G}` 2/2 green Creature — Human Samurai.
 //! "Whenever this creature blocks or becomes blocked, it gets +1/+1 until end
 //! of turn."

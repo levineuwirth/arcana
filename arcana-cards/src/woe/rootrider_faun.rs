@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rootrider Faun — `{1}{G}` 1/3 Satyr Scout.
 //! {T}: Add {G}.
 //! {1}, {T}: Add one mana of any color.

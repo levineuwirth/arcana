@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Incurable Ogre — vanilla 5/1 red creature for `{3}{R}`.
 //! An Ogre Mutant with no abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wandering Tombshell — vanilla 1/6 black creature for `{3}{B}`. A Zombie
 //! Turtle with no abilities; an exceptionally tough defensive body.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vildin-Pack Outcast // Dronepack Kindred — `{4}{R}` red transform creature.
 //! Front: Werewolf Horror 4/4, Trample.
 //!   "{R}: This creature gets +1/-1 until end of turn."

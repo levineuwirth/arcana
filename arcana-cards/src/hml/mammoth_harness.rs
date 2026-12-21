@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mammoth Harness — `{3}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature loses flying. Whenever enchanted
 //!  creature blocks or becomes blocked by a creature, the other creature

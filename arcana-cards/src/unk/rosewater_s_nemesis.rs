@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rosewater's Nemesis — `{3}{W}{W}` 4/6 Monkey Cleric with Vigilance.
 //! Protection from Phyrexians is not a usable keyword (gapped), and
 //! "Poison Tolerance +3" is a static with no primitive (gapped).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patagia Golem — `{4}` 2/3 colorless Artifact Creature — Golem.
 //! "{3}: This creature gains flying until end of turn."
 

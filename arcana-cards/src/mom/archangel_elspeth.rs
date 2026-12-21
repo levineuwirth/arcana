@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archangel Elspeth — `{2}{W}{W}` legendary planeswalker, starting loyalty 5.
 //!
 //! +1: Create a 1/1 white Soldier creature token with lifelink.

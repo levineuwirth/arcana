@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terra Stomper — `{3}{G}{G}{G}` 8/8 Beast.
 //! "This spell can't be countered." Trample.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindwrack Demon — `{2}{B}{B}` 4/5 Demon with Flying and Trample.
 //! "When this creature enters, mill four cards."
 //! "Delirium — At the beginning of your upkeep, you lose 4 life

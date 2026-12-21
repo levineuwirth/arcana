@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saruman of Many Colors — `{3}{W}{U}{B}` 5/4 Legendary Avatar Wizard.
 //!
 //! Oracle: "Ward—Discard an enchantment, instant, or sorcery card.

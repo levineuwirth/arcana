@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magma Sliver — `{3}{R}` 3/3 red Sliver.
 //! "All Slivers have '{T}: Target Sliver creature gets +X/+0 until end of
 //! turn, where X is the number of Slivers on the battlefield.'"

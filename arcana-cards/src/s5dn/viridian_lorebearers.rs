@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viridian Lorebearers — `{3}{G}` 3/3 green Elf Shaman.
 //! "{3}{G}, {T}: Target creature gets +X/+X until end of turn, where X
 //! is the number of artifacts your opponents control."

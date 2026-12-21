@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duplicant — `{6}` 2/4 Artifact Creature — Shapeshifter with Imprint.
 //!
 //! Imprint is not in the usable KeywordAbility surface, so it's omitted from the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vintara Elephant — `{4}{G}` 4/3 Elephant.
 //! Trample.
 //! {3}: This creature loses trample until end of turn. Any player may activate

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gryffwing Cavalry — `{3}{W}` 2/2 Human Knight with Flying.
 //! Training (not in the usable keyword surface — GAP'd).
 //! "Whenever this creature attacks, you may pay {1}{W}. If you do,

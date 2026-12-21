@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mwonvuli Acid-Moss — `{2}{G}{G}` sorcery. "Destroy target land.
 //! Search your library for a Forest card, put that card onto the
 //! battlefield tapped, then shuffle."

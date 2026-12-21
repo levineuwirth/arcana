@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of Jealous Thirst — `{2}{B}` 1/3 Spirit with Deathtouch.
 //! `{4}{B}: Each opponent loses 2 life and you gain 2 life. This ability
 //! costs {4}{B} less to activate if you've drawn three or more cards this

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shrieking Mogg — `{1}{R}` 1/1 Goblin with Haste.
 //! "When this creature enters, tap all other creatures."
 

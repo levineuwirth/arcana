@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duskrider Peregrine — `{5}{W}` 3/3 Creature — Bird with Flying.
 //! "Flying, protection from black
 //!  Suspend 3—{1}{W}"

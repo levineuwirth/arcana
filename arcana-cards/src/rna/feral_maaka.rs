@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feral Maaka — vanilla 2/2 red creature for `{1}{R}`.
 //! No abilities; pure stats.
 

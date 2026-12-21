@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The web client's vendored assets, embedded so the binary stays
 //! self-contained, and served under `/assets/`.
 //!

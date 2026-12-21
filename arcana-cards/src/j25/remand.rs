@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Remand — `{1}{U}` Instant (Foundations Jumpstart).
 //! "Counter target spell. If that spell is countered this way, put it into its
 //! owner's hand instead of into that player's graveyard.

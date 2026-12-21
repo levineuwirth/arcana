@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vedalken Mastermind — `{U}{U}` 1/2 blue Vedalken Wizard.
 //! "{U}, {T}: Return target permanent you control to its owner's hand."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lucky Offering — `{W}` sorcery. Destroy target artifact with mana
 //! value 3 or less. You gain 3 life.
 

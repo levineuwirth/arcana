@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silhana Wayfinder — `{1}{G}` 2/1 green Elf Scout creature.
 //! "When this creature enters, look at the top four cards of your library. You may reveal a
 //! creature or land card from among them and put it on top of your library. Put the rest on

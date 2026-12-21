@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Legion Angel — `{2}{W}{W}` 4/3 Angel Warrior with Flying.
 //!
 //! Oracle:

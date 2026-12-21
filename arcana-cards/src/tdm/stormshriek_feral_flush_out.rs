@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormshriek Feral // Flush Out — `{4}{R}` // `{1}{R}` red Adventure creature.
 //! Creature: 3/3 Dragon. Flying, haste. {1}{R}: gets +1/+0 until end of turn.
 //! Adventure (Flush Out — Sorcery): Discard a card. If you do, draw two cards.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Casey Jones, Vigilante — `{1}{R}{R}` 4/3 red Legendary Creature — Human Berserker.
 //! "When Casey Jones enters, draw three cards. At the beginning of your next upkeep,
 //! discard three cards at random."

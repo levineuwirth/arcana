@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Purify — `{3}{W}{W}` sorcery. "Destroy all artifacts and
 //! enchantments."
 

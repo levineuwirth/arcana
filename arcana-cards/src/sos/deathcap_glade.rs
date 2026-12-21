@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathcap Glade — nonbasic land (Innistrad: Crimson Vow, 2021).
 //! "This land enters tapped unless you control two or more other lands."
 //! / "{T}: Add {B} or {G}."

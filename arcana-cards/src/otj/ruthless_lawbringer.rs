@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruthless Lawbringer — `{1}{W}{B}` 3/2 white/black Vampire Assassin.
 //! "When this creature enters, you may sacrifice another creature. When you do,
 //! destroy target nonland permanent."

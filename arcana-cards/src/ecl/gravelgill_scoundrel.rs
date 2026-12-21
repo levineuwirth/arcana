@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gravelgill Scoundrel — `{1}{U}` 1/3 Merfolk Rogue with Vigilance.
 //! "Whenever this creature attacks, you may tap another untapped creature you
 //! control. If you do, this creature can't be blocked this turn."

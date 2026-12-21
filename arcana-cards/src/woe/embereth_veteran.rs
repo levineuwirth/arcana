@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Embereth Veteran — `{R}` 2/1 red Human Knight.
 //! "{1}, Sacrifice this creature: Create a Young Hero Role token attached to another
 //! target creature."

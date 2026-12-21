@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unchained Berserker — `{1}{R}` 1/1 Human Berserker.
 //! "Protection from white. This creature gets +2/+0 as long as it's
 //! attacking."

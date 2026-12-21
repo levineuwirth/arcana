@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seismic Monstrosaur — `{4}{R}{R}` 6/5 red Dinosaur.
 //! Trample.
 //! {2}{R}, Sacrifice a land: Draw a card.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thermokarst — `{1}{G}{G}` sorcery. "Destroy target land. If that
 //! land was a snow land, you gain 1 life." Snow supertype isn't in
 //! the catalog — best effort: destroy the land.

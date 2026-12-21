@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampirism — `{1}{B}` black Enchantment—Aura.
 //! "Enchant creature. When this Aura enters, draw a card at the beginning of
 //! the next turn's upkeep. Enchanted creature gets +1/+1 for each other

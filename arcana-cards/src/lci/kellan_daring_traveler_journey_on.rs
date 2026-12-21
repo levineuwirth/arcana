@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kellan, Daring Traveler // Journey On — `{1}{W}` Legendary Human Faerie
 //! Scout 2/3 creature with an Adventure face "Journey On" (`{G}` Sorcery).
 //!

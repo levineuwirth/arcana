@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silver Raven — `{U}` 1/1 Artifact Creature — Bird with Flying.
 //! "When this creature enters, scry 1."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ob Nixilis Reignited — `{3}{B}{B}` Legendary Planeswalker — Nixilis,
 //! starting loyalty 5.
 //!

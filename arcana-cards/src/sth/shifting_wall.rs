@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shifting Wall — `{X}` 0/0 Artifact Creature — Wall with Defender.
 //! "This creature enters with X +1/+1 counters on it."
 //!

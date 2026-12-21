@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyre Charger — `{R}{R}` 1/1 Creature — Elemental Warrior with Haste.
 //!
 //! Oracle:

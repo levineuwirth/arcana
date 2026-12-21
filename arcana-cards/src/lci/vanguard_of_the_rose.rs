@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vanguard of the Rose — `{1}{W}` 3/1 white Vampire Knight.
 //! `{1}, Sacrifice another creature or artifact: This creature gains indestructible until end of turn. Tap it.`
 //! GAP: ActivationCost has no "sacrifice another creature or artifact" cost field.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elder Druid — `{3}{G}` 2/2 green Elf Cleric Druid.
 //! `{3}{G}, {T}: You may tap or untap target artifact, creature, or
 //! land.`

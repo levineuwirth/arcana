@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Egg — `{2}{R}` 0/2 Dragon Egg with Defender.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flames of the Raze-Boar — `{5}{R}` instant. Deals 4 damage to target
 //! creature an opponent controls. Then deals 2 damage to each other
 //! creature that player controls if you control a creature with power 4

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiketail Drake — `{3}{U}{U}` 3/3 blue Drake with Flying.
 //!
 //! Oracle:

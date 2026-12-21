@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mana Drain — `{U}{U}` instant. "Counter target spell. At the
 //! beginning of your next main phase, add an amount of {C} equal to that
 //! spell's mana value."

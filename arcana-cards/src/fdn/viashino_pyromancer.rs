@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Pyromancer — `{1}{R}` 2/1 red creature. "When this creature
 //! enters, it deals 2 damage to target player or planeswalker."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master Splicer — `{3}{W}` 1/1 Phyrexian Human Artificer.
 //!
 //! Oracle:

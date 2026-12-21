@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Security Blockade — `{2}{W}` enchantment — Aura.
 //! "Enchant land. When this Aura enters, create a 2/2 white Knight
 //! creature token with vigilance. Enchanted land has \"{T}: Prevent the

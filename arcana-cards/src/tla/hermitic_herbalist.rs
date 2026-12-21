@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hermitic Herbalist — `{G}{U}` 2/3 Human Druid Ally.
 //! `{T}: Add one mana of any color.`
 //! `{T}: Add two mana in any combination of colors. Spend this mana only to

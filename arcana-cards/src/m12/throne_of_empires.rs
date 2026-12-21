@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Throne of Empires — `{4}` artifact (Magic 2012, 2011).
 //! "{1}, {T}: Create a 1/1 white Soldier creature token. Create five
 //! of those tokens instead if you control artifacts named Crown of

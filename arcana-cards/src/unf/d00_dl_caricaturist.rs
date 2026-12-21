@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! D00-DL, Caricaturist — `{6}` 1/1 colorless Legendary Artifact Creature — Robot.
 //! "When D00-DL, Caricaturist enters, create a 4/4 colorless Sketch creature token,
 //! which you have fifteen seconds to draw. The token has flying if it has wings in

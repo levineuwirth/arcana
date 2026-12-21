@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Renowned Weaver — `{G}` 1/1 green Human Shaman.
 //! `{1}{G}, Sacrifice this creature: Create a 1/3 green Spider enchantment creature token with reach.`
 

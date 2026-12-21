@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Druid's Familiar — `{3}{G}` 2/2 Bear.
 //!
 //! Soulbond (You may pair this creature with another unpaired creature when

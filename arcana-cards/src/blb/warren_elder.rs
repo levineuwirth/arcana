@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warren Elder — `{1}{W}` 2/2 white Rabbit Cleric.
 //! "{3}{W}: Creatures you control get +1/+1 until end of turn."
 

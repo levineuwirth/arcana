@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goro-Goro, Disciple of Ryusei — `{1}{R}` legendary 2/2 Goblin Samurai.
 //! {R}: Creatures you control gain haste until end of turn.
 //! {3}{R}{R}: Create a 5/5 red Dragon Spirit creature token with flying.

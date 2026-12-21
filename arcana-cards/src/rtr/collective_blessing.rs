@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Collective Blessing — `{3}{G}{G}{W}` enchantment. "Creatures you
 //! control get +3/+3."
 //!

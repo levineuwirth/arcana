@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rustspore Ram — `{4}` (colorless) 1/3 Artifact Creature — Sheep.
 //! "When this creature enters, destroy target Equipment."
 

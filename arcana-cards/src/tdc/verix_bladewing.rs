@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Verix Bladewing — `{2}{R}{R}` 4/4 Legendary Dragon with Flying.
 //! "Kicker {3}" — GAP: Kicker is not in the usable keyword surface and there is
 //!   no additional-cost field; omitted.

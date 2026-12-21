@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Where Ancients Tread — `{4}{R}` enchantment (Shards of Alara).
 //! "Whenever a creature you control with power 5 or greater enters,
 //! you may have this enchantment deal 5 damage to any target."

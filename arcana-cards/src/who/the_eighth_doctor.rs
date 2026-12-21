@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Eighth Doctor — `{4}{W}{U}` 4/4 Legendary Creature — Time Lord
 //! Doctor.
 //! "When The Eighth Doctor enters, mill three cards."

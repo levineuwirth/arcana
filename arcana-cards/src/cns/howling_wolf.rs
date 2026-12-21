@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Howling Wolf — `{2}{G}{G}` 2/2 green Creature — Wolf.
 //! "When this creature enters, you may search your library for up to three
 //! cards named Howling Wolf, reveal them, put them into your hand, then shuffle."

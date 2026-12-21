@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nantuko Tracer — `{1}{G}` 2/1 green Insect Druid. "When this creature
 //! enters, you may put target card from a graveyard on the bottom of its
 //! owner's library."

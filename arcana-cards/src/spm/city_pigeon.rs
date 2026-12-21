@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! City Pigeon — `{W}` 1/1 Bird with Flying.
 //!
 //! * Flying.

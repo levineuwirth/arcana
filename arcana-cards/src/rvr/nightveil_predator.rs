@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightveil Predator — `{U}{U}{B}{B}` 3/3 Creature — Vampire. U/B.
 //! Flying, deathtouch, hexproof — all three are evergreen keyword abilities.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hulking Bugbear — `{1}{R}{R}` 3/3 Goblin with Haste.
 //! A red Goblin that can attack immediately upon entering the
 //! battlefield.

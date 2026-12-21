@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarkhan, Soul Aflame — `{1}{U}{R}` 2/4 Legendary Human Shaman.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Purging Stormbrood // Absorb Essence — `{4}{B}` Dragon 4/4 with Adventure
 //! face "Absorb Essence" (`{1}{W}` Instant — Omen).
 //!

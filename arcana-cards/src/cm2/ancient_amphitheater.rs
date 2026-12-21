@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Amphitheater — Land (Lorwyn).
 //! "As this land enters, you may reveal a Giant card from your hand.
 //! If you don't, this land enters tapped." and "{T}: Add {R} or {W}."

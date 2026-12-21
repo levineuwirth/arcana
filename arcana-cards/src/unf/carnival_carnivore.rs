@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carnival Carnivore — `{5}{B}` 4/6 Alien Crab Horror with Deathtouch.
 //!
 //! Oracle:

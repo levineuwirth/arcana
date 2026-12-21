@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kazarov, Sengir Pureblood — `{5}{B}{B}` 4/4 Legendary Vampire with Flying.
 //! "Whenever a creature an opponent controls is dealt damage, put a +1/+1
 //!  counter on Kazarov.

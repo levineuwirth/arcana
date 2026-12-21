@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archaeomender — `{2}{U}` 2/3 blue Human Wizard creature.
 //! "When this creature enters, return target artifact card from your graveyard to your hand."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terminal Moraine — nonbasic land (Planeshift, 2001). "{T}: Add
 //! {C}." and "{2}, {T}, Sacrifice this land: Search your library for a
 //! basic land card, put that card onto the battlefield tapped, then

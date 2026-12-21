@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witness of the Ages — `{6}` 4/4 Artifact Creature — Golem with Morph.
 //!
 //! Morph {5} is not expressible with the current demonstrated API

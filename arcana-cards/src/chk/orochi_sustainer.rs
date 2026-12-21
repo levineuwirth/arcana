@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orochi Sustainer — `{1}{G}` 1/2 Snake Shaman.
 //! `{T}: Add {G}.`
 

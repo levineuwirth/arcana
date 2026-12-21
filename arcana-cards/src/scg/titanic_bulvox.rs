@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Titanic Bulvox — `{6}{G}{G}` 7/4 Beast with Trample.
 //! Trample.
 //! Morph {4}{G}{G}{G}.

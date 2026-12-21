@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flaming Fist — `{2}{W}` Legendary Enchantment — Background.
 //! "Commander creatures you own have 'Whenever this creature attacks,
 //! it gains double strike until end of turn.'"

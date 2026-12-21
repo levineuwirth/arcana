@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zhentarim Bandit — `{1}{B}` 2/1 black creature. "Whenever this creature
 //! attacks, you may pay 1 life. If you do, create a Treasure token."
 //!

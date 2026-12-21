@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ironclaw Curse — `{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -0/-1. Enchanted creature can't
 //!  block creatures with power equal to or greater than the enchanted

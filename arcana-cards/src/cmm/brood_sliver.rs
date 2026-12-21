@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brood Sliver — `{4}{G}` 3/3 green creature. "Whenever a Sliver deals combat
 //! damage to a player, its controller may create a 1/1 colorless Sliver creature
 //! token."

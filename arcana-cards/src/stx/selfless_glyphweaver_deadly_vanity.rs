@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selfless Glyphweaver // Deadly Vanity
 //!
 //! Front: Creature — Human Cleric {2}{W} 2/3 (white)

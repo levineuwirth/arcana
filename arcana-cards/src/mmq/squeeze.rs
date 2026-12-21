@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squeeze — `{3}{U}` enchantment. "Sorcery spells cost {3} more to
 //! cast."
 //!

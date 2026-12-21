@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roxi, Publicist to the Stars — `{2}{U}{R}` */4 Legendary Human Employee
 //! with Flying. Power equals art-sticker counts; ETB distributes art stickers.
 //! GAP: art stickers are an Unfinity / paper-only mechanic — neither the

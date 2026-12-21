@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kavu Howler — `{4}{G}{G}` 4/5 green Creature — Kavu.
 //! "When this creature enters, reveal the top four cards of your library.
 //! Put all Kavu cards revealed this way into your hand and the rest on the

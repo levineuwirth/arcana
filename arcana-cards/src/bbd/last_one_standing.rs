@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Last One Standing — `{1}{B}{R}` sorcery. "Choose a creature at random,
 //! then destroy the rest."
 //!

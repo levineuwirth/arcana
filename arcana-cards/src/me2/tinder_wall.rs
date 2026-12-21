@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tinder Wall — `{G}` 0/3 Plant Wall with Defender.
 //! - Sacrifice this creature: Add {R}{R}. (mana ability)
 //! - {R}, Sacrifice this creature: It deals 2 damage to target creature

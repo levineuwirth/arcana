@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Thaumaturgist — `{2}{R}` 1/2 red Dwarf Shaman.
 //! "{T}: Switch target creature's power and toughness until end of turn."
 //! GAP: No Effect::SwitchPowerToughness variant exists in the catalog.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inspirit — `{2}{W}` instant. "Untap target creature. It gets +2/+4
 //! until end of turn."
 

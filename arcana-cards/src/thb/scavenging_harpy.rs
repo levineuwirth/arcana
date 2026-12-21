@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scavenging Harpy — `{2}{B}` 2/1 Harpy with Flying.
 //! When this creature enters, exile target card from an opponent's graveyard.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Restock — `{3}{G}{G}` sorcery. Return two target cards from your
 //! graveyard to your hand. Exile Restock. (Self-exile-on-resolve not
 //! modeled.)

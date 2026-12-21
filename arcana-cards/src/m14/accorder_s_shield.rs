@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Accorder's Shield — `{0}` artifact — Equipment.
 //! "Equipped creature gets +0/+3 and has vigilance. Equip `{3}`."
 //! The +0/+3 half installs an `attached_pt` continuous effect; the

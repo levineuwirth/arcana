@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Augur of Autumn — `{1}{G}{G}` 2/3 Human Druid.
 //! "You may look at the top card of your library any time."
 //! "You may play lands from the top of your library."

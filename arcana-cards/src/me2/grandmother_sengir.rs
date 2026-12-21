@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grandmother Sengir — `{4}{B}` 3/3 black Legendary Human Wizard.
 //! "{1}{B}, {T}: Target creature gets -1/-1 until end of turn."
 

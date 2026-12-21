@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiders-Man, Heroic Horde — `{1}{G}` 2/3 Legendary Spider Hero.
 //! Web-slinging {4}{G}{G} (alternate cast: return a tapped creature you control
 //! to its owner's hand). "When Spiders-Man enters, if they were cast using

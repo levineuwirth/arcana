@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tainted Sigil — `{1}{W}{B}` artifact (Shadowmoor, 2008).
 //! "{T}, Sacrifice this artifact: You gain life equal to the total life
 //! lost by all players this turn."

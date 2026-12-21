@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Entish Restoration — `{2}{G}` instant. "Sacrifice a land. Search your
 //! library for up to two basic land cards, put them onto the battlefield
 //! tapped, then shuffle. If you control a creature with power 4 or

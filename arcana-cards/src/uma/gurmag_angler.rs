@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gurmag Angler — `{6}{B}` 5/5 Zombie Fish with Delve.
 //! Delve is not expressible with the current demonstrated KeywordAbility API;
 //! the verify pipeline should flag this for manual wiring.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nemesis of Reason — `{3}{U}{B}` 3/7 blue-black Leviathan Horror.
 //! "Whenever this creature attacks, defending player mills ten cards."
 //! GAP: "defending player" not accessible via trig; using opponents as proxy.

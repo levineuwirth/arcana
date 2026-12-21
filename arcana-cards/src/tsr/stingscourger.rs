@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stingscourger — `{1}{R}` 2/2 Goblin Warrior.
 //! Echo {3}{R} (GAP: Echo keyword not in the usable surface).
 //! "When this creature enters, return target creature an opponent

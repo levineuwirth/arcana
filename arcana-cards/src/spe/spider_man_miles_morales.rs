@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider-Man, Miles Morales — `{4}{G}{G}` 5/5 Legendary Creature —
 //! Spider Human Hero.
 //!

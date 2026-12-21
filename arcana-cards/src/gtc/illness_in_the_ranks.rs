@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illness in the Ranks — `{B}` enchantment. "Creature tokens get
 //! -1/-1."
 //!

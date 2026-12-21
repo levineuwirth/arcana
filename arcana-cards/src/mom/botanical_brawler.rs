@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Botanical Brawler — `{G}{W}` 0/0 Creature — Elemental Warrior. G/W.
 //! Trample.
 //! "This creature enters with two +1/+1 counters on it." —

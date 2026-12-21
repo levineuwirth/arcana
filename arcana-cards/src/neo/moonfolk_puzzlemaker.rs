@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonfolk Puzzlemaker — `{2}{U}` 1/4 Artifact Creature — Moonfolk Wizard.
 //!
 //! * Flying.

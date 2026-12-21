@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trapeze Artist — `{W}` 2/1 Human Performer with Flying.
 //! The "enters by being flipped from a height…" clause is an Un-set
 //! physical-dexterity rule and is not modeled.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tamiyo, Collector of Tales — `{2}{G}{U}` Legendary Planeswalker — Tamiyo.
 //! Starting loyalty inferred 4.
 //! Static: Spells and abilities your opponents control can't cause you to

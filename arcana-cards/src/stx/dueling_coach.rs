@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dueling Coach — `{3}{W}` 2/2 Human Monk.
 //! When this creature enters, put a +1/+1 counter on target creature.
 //! {4}{W}, {T}: Put a +1/+1 counter on each creature you control with a

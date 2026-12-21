@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skeleton Crew — `{3}{B}` 3/3 black Skeleton Pirate.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steam Vines — `{1}{R}{R}` enchantment — Aura.
 //! "Enchant land. When enchanted land becomes tapped, destroy it and
 //! this Aura deals 1 damage to that land's controller. That player

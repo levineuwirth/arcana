@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venomous Hierophant — `{3}{B}` 3/3 Creature — Gorgon Cleric.
 //!
 //! Oracle:

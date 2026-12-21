@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shrike Force — `{2}{W}` 1/3 Bird Knight with Flying, Double Strike, and Vigilance.
 //!
 //! # Rules references

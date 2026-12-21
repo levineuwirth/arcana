@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Workhorse — `{6}` 0/0 Artifact Creature — Horse.
 //! Enters with four +1/+1 counters on it (modeled as an ETB counter add).
 //! Remove a +1/+1 counter from this creature: Add {C}.

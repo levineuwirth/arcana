@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skanos, Red Dragon Vassal — `{4}{R}{G}` 5/5 Legendary Dragon Ranger
 //! with First strike. "Whenever Skanos attacks, another target
 //! attacking creature gains first strike and gets +X/+0 until end of

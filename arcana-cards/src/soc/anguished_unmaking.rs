@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anguished Unmaking — `{1}{W}{B}` instant. "Exile target nonland permanent.
 //! You lose 3 life."
 

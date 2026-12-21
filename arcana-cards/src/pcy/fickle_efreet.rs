@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fickle Efreet — `{3}{R}` 5/2 red Efreet.
 //! "Whenever this creature attacks or blocks, flip a coin at end of
 //! combat. If you lose the flip, an opponent gains control of this

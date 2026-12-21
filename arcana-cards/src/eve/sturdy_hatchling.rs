@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sturdy Hatchling — `{3}{G/U}` 6/6 green/blue Elemental.
 //! "This creature enters with four -1/-1 counters on it."
 //! "{G/U}: This creature gains shroud until end of turn."

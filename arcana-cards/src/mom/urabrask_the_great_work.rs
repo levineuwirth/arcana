@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urabrask // The Great Work — `{2}{R}{R}` Legendary Creature — Phyrexian Praetor 4/4.
 //!
 //! Front face — Urabrask:

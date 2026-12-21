@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Miasma Demon — `{4}{B}{B}` 5/4 Demon with Flying.
 //! "When this creature enters, you may discard any number of cards.
 //! When you do, up to that many target creatures each get -2/-2 until

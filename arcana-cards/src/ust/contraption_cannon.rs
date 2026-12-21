@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Contraption Cannon — `{4}` artifact (Unstable).
 //! "{2}, Sacrifice this artifact: It deals damage to any target equal
 //! to the number of Contraptions you control." Sacrifice activation

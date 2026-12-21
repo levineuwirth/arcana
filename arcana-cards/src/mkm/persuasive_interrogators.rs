@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Persuasive Interrogators — `{4}{B}{B}` 5/6 Gorgon Detective. ETB:
 //! investigate. Whenever you sacrifice a Clue, target opponent gets two poison
 //! counters.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Chief Warg — `{2}{B}{G}` 3/3 Legendary Wolf.
 //! Menace.
 //! "Ferocious — Whenever you attack while you control a creature with power 4

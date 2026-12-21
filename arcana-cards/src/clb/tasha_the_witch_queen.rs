@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tasha, the Witch Queen — `{3}{U}{B}` Legendary Planeswalker — Tasha, loyalty 5.
 //!
 //! Triggered: Whenever you cast a spell you don't own, create a 3/3 black Demon

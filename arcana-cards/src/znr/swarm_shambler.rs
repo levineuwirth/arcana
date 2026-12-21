@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swarm Shambler — `{G}` 0/0 Fungus Beast.
 //!
 //! This creature enters with a +1/+1 counter on it.

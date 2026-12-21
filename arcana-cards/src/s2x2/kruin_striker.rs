@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kruin Striker — `{1}{R}` 2/1 red Human Warrior.
 //! "Whenever another creature enters the battlefield under your control, this creature gets
 //! +1/+0 and gains trample until end of turn."

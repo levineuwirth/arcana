@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Angel — `{1}{U}{R}{W}` 3/4 Angel with Flying, Vigilance,
 //! and Haste. A three-color (R/U/W) creature from Apocalypse.
 //!

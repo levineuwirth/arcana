@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greater Harvester — `{2}{B}{B}{B}` 5/6 Horror.
 //! "At the beginning of your upkeep, sacrifice a permanent."
 //! "Whenever this creature deals combat damage to a player, that player

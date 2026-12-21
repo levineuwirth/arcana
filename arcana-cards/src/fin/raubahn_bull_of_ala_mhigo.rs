@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raubahn, Bull of Ala Mhigo — `{1}{R}` 2/2 Legendary Human Warrior.
 //! "Ward—Pay life equal to Raubahn's power." (GAP — non-mana, dynamic ward cost
 //!  is not expressible; KeywordAbility::Ward takes a fixed ManaCost only.)

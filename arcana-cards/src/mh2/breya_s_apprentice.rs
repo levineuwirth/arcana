@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Breya's Apprentice — `{2}{R}` 2/3 Artifact Creature — Human Artificer.
 //! When this creature enters, create a 1/1 colorless Thopter artifact creature
 //! token with flying.

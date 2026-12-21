@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nadier's Nightblade — `{2}{B}` 1/3 Creature — Elf Warrior.
 //! "Whenever a token you control leaves the battlefield, each opponent loses 1 life and you gain 1 life."
 

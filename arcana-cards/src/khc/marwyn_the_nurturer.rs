@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marwyn, the Nurturer — `{2}{G}` 1/1 Legendary Elf Druid.
 //!
 //! * Whenever another Elf you control enters, put a +1/+1 counter on

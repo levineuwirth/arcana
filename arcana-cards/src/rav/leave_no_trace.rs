@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leave No Trace — `{1}{W}` instant. "Radiance — Destroy target
 //! enchantment and each other enchantment that shares a color with
 //! it."

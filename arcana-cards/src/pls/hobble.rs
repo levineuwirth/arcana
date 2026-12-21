@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hobble — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw a card. Enchanted creature
 //!  can't attack. Enchanted creature can't block if it's black."

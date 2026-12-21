@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Reaper — `{4}{B}` 3/3 black Creature — Phyrexian Zombie.
 //! "Whenever this creature becomes blocked by a green creature, destroy that creature.
 //! It can't be regenerated."

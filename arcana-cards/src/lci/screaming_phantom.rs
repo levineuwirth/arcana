@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Screaming Phantom — `{2}{B}` 2/2 Spirit with Flying.
 //! "Whenever this creature attacks, mill a card."
 

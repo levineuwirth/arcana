@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Sleuth — `{2}{W}` 2/3 Angel Advisor with Flying.
 //! "Whenever another permanent you control leaves the battlefield, if it
 //! had counters on it, investigate."

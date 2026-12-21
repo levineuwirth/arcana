@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eye of Ugin — legendary nonbasic land (Worldwake, 2010).
 //! "Colorless Eldrazi spells you cast cost {2} less to cast."
 //! "{7}, {T}: Search your library for a colorless creature card, reveal it,

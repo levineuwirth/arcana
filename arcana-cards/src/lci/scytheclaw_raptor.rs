@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scytheclaw Raptor — `{2}{R}` 4/3 red creature. "Whenever a player casts a
 //! spell, if it's not their turn, this creature deals 4 damage to them."
 //!

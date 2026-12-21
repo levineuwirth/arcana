@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos Augermage — `{B}{B}{R}` 3/2 Human Wizard with First strike.
 //! "{T}: Reveal your hand and discard a card of target opponent's choice.
 //! Then that player reveals their hand and discards a card of your choice.

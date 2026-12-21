@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chitinous Cloak — {3} artifact — Equipment. "Equipped creature
 //! gets +2/+2 and has menace. Equip {3}"
 //!

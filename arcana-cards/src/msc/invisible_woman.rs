@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invisible Woman — `{2}{W}` 3/3 legendary Human Hero.
 //! "At the beginning of combat on your turn, if you've cast a
 //! noncreature spell this turn, create a 0/3 colorless Wall creature

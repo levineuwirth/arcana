@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prismwake Merrow — `{2}{U}` 2/1 Creature — Merfolk Wizard.
 //! Flash.
 //! "When this creature enters, target permanent becomes the color or

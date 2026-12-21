@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cave Tiger — `{2}{G}` 2/2 green Cat. "Whenever this creature
 //! becomes blocked by a creature, this creature gets +1/+1 until
 //! end of turn." Self-blocked trigger granting a temporary pump

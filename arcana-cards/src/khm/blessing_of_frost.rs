@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blessing of Frost — `{3}{G}` Snow Sorcery. "Distribute X +1/+1 counters
 //! among any number of creatures you control, where X is the amount of {S}
 //! spent to cast this spell. Then draw a card for each creature you control

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darkslick Drake — `{2}{U}{U}` 2/4 Phyrexian Drake with Flying.
 //! "When this creature dies, draw a card."
 

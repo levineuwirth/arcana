@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toralf's Disciple — `{2}{R}` 3/3 Human Warrior with Haste.
 //! "Whenever Toralf's Disciple attacks, conjure four cards named
 //! Lightning Bolt into your library, then shuffle." The conjure

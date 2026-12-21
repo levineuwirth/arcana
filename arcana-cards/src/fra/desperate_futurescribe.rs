@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desperate Futurescribe — `{2}{W}{U}` 3/4 Creature — Kor Scout.
 //! Flying. At the beginning of combat on your turn, another target creature you
 //! control gets +1/+1 until end of turn. If you've scried or surveilled this

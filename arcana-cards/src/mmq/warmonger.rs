@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warmonger — `{3}{R}` 3/3 red Minotaur Monger.
 //! "{2}: This creature deals 1 damage to each creature without flying and each player.
 //! Any player may activate this ability."

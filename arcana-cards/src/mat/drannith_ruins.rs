@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drannith Ruins — nonbasic land.
 //! "{T}: Add {C}." and "{2}, {T}: Put two +1/+1 counters on target
 //! non-Human creature that entered this turn." The counters activation is

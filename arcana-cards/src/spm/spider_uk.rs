@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider-UK — `{3}{W}` 3/4 Legendary Creature — Spider Human Hero.
 //!
 //! Oracle:

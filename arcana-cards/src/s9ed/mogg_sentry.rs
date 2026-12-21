@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mogg Sentry — `{R}` 1/1 Goblin Warrior. "Whenever an opponent
 //! casts a spell, this creature gets +2/+2 until end of turn."
 //! Opponent-cast trigger pumping the source until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thornling — `{3}{G}{G}` 4/4 Elemental Shapeshifter (green).
 //!
 //! * "{G}: This creature gains haste until end of turn." → activated ability.

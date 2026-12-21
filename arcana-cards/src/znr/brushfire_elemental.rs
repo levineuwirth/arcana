@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brushfire Elemental — `{R}{G}` 1/1 Elemental.
 //!
 //! Oracle:

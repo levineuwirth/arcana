@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flameshadow Conjuring — `{3}{R}` enchantment.
 //! "Whenever a nontoken creature you control enters, you may pay {R}.
 //! If you do, create a token that's a copy of that creature. That token

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spire Phantasm — `{2}{U}{U}` 3/2 blue Gargoyle Illusion with Flying.
 //! Draft-matters reveal line (not a gameplay mechanic — omitted).
 //! "When this creature enters, if you guessed correctly for a card named Spire

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coiling Oracle — `{G}{U}` 1/1 green/blue Snake Elf Druid.
 //! "When this creature enters, reveal the top card of your library. If it's a land card,
 //! put it onto the battlefield. Otherwise, put that card into your hand."

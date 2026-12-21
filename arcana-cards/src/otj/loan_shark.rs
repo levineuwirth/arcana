@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loan Shark — `{3}{U}` 3/4 Shark Rogue.
 //!
 //! Oracle:

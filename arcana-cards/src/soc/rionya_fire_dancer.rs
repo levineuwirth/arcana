@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rionya, Fire Dancer — `{3}{R}{R}` 3/4 legendary red Human Wizard.
 //! "At the beginning of combat on your turn, create X tokens that are copies
 //! of another target creature you control, where X is one plus the number of

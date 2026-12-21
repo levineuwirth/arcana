@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kindle — `{1}{R}` instant. "Kindle deals X damage to any target,
 //! where X is 2 plus the number of cards named Kindle in all
 //! graveyards." A burn spell whose damage scales with how many copies

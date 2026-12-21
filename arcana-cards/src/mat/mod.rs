@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! MAT — set module. Auto-created by land_cards.py; add a proper set summary when curating.
 pub mod campus_renovation;
 pub mod reckless_handling;

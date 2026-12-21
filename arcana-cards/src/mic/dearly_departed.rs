@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dearly Departed — `{4}{W}{W}` 5/5 Spirit with Flying.
 //! The graveyard-static "each Human creature you control enters with an
 //! additional +1/+1 counter" is a continuous replacement effect and is

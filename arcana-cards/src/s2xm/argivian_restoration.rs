@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Argivian Restoration — `{2}{U}{U}` sorcery. "Return target
 //! artifact card from your graveyard to the battlefield."
 

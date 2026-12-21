@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fly — `{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has flying and \"Whenever this
 //!  creature deals combat damage to a player, venture into the dungeon.\""

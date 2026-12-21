@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakalite — `{6}` artifact (Antiquities).
 //! "{2}: Prevent the next 1 damage that would be dealt to any target
 //! this turn. Return this artifact to its owner's hand at the

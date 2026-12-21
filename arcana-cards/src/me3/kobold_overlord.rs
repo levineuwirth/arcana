@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kobold Overlord — `{1}{R}` 1/2 Kobold with First strike.
 //!
 //! "Other Kobold creatures you control have first strike." — GAP: a

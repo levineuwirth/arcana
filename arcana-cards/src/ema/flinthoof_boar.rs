@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flinthoof Boar — `{1}{G}` 2/2 Creature — Boar.
 //! "This creature gets +1/+1 as long as you control a Mountain."
 //! "{R}: This creature gains haste until end of turn."

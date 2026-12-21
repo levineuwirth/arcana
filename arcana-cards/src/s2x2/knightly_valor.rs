@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knightly Valor — `{4}{W}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, create a 2/2 white Knight
 //!  creature token with vigilance. Enchanted creature gets +2/+2 and has

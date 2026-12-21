@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Antiquities War — `{3}{U}` Enchantment — Saga
 //!
 //! I, II — Look at top five cards, may reveal an artifact card and put it in

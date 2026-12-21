@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Masako the Humorless — `{2}{W}` 2/1 Legendary Creature — Human Advisor with Flash.
 //!
 //! * Flash (keyword).

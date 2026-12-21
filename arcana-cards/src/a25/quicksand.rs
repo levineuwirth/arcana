@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quicksand — Land (Visions).
 //! "{T}: Add {C}." and "{T}, Sacrifice this land: Target attacking
 //! creature without flying gets -1/-2 until end of turn." The

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rotting Mastodon — vanilla 2/8 black creature for `{4}{B}`. A
 //! Zombie Elephant with no abilities, pure stats.
 

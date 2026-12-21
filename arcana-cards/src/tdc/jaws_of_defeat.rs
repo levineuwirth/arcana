@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jaws of Defeat — `{3}{B}` enchantment (Mystery Booster playtest
 //! card). "Whenever a creature you control enters, target opponent
 //! loses life equal to the difference between that creature's power

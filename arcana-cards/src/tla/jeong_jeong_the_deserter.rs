@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeong Jeong, the Deserter — `{2}{R}` 2/3 Legendary Creature — Human Rebel
 //! Ally.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Library Larcenist — `{2}{U}` 1/2 blue creature. "Whenever this creature
 //! attacks, draw a card."
 

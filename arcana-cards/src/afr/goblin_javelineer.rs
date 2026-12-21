@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Javelineer — `{R}` 1/1 red Goblin Warrior with Haste.
 //! "Whenever this creature becomes blocked, it deals 1 damage to
 //! target creature blocking it."

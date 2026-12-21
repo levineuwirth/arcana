@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gravedigger — `{3}{B}` 2/2 Creature — Zombie.
 //! "When this creature enters, you may return target creature card from your graveyard to your hand."
 

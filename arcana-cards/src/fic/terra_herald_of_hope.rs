@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terra, Herald of Hope — `{R}{W}{B}` 3/3 Legendary Creature — Human Wizard Warrior.
 //! Mill / Trance — not in the usable keyword surface; their effects are wired as
 //! abilities below.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightfire Giant — `{4}{B}` 4/3 Zombie Giant.
 //!
 //! Oracle:

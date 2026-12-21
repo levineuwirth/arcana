@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rampaging Rendhorn — `{4}{G}` 4/4 Creature — Beast with Riot.
 //!
 //! Ravnica Allegiance (2019). Riot gives a choice on entry: a +1/+1 counter

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Starport Security — `{W}` 1/1 white Artifact Creature — Robot Soldier.
 //! "{3}{W}, {T}: Tap another target creature. This ability costs {2} less
 //! to activate if you control a creature with a +1/+1 counter on it."

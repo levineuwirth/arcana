@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taught by Serra — `{2}{W}` enchantment — Aura (Commander enchantment).
 //! "When you cast Taught by Serra, draw a card. Enchanted creature has
 //! flying and vigilance."

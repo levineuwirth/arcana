@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormclaw Rager — `{1}{B}{R}` 2/2 Creature — Ogre Warrior.
 //! `{1}, Sacrifice another creature or artifact: Put a +1/+1 counter on this creature
 //!  and draw a card. Activate only as a sorcery.`

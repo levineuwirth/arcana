@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Ninth Doctor — `{1}{U}{R}` 2/4 Legendary Time Lord Doctor with Haste.
 //!
 //! Oracle:

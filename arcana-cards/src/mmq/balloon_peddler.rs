@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balloon Peddler — `{2}{U}` 2/2 Human Spellshaper.
 //! `{U}, {T}, Discard a card: Target creature gains flying until end of turn.`
 //! GAP: "Discard a card" (not self) as cost — discard_self used as approximation.

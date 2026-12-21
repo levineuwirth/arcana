@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tidewalker — {2}{U} */* Elemental.
 //! Enters with a time counter for each Island you control. Vanishing.
 //! Power and toughness each equal the number of time counters on it.

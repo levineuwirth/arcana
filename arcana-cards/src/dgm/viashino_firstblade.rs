@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Firstblade — `{1}{R}{W}` 2/2 Lizard Soldier with Haste.
 //! "When this creature enters, it gets +2/+2 until end of turn."
 //!

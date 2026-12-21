@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Octopus — vanilla 3/3 blue creature for `{3}{U}`.
 //! Creature — Octopus. No abilities, pure stats.
 

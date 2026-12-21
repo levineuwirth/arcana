@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Revelsong Horn — `{2}` artifact (Eldraine).
 //! "{1}, {T}, Tap an untapped creature you control: Target creature
 //! gets +1/+1 until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crowned Ceratok — `{3}{G}` 4/3 Rhino with Trample.
 //!
 //! * Trample (keyword).

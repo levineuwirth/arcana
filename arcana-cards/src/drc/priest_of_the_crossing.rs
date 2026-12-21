@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Priest of the Crossing — `{3}{W}` 3/3 Zombie Bird Cleric with Flying.
 //! "At the beginning of each end step, put X +1/+1 counters on each creature
 //! you control, where X is the number of creatures that died under your

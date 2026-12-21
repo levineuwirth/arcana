@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Farbog Boneflinger — {4}{B} 2/2 black Zombie creature.
 //! "When this creature enters, target creature gets -2/-2 until end of turn."
 

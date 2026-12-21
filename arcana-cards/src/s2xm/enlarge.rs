@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enlarge — `{3}{G}{G}` sorcery. "Target creature gets +7/+7 and
 //! gains trample until end of turn. It must be blocked this turn if
 //! able." GAP: 'must be blocked' rider not in catalog.

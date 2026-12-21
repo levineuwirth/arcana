@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rassilon, the War President — `{3}{U}{B}` 3/4 Legendary Time Lord
 //! Noble. "At the beginning of your upkeep, you lose 2 life and exile the
 //! top card of your library. You may play that card for as long as it

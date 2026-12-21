@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barret, Avalanche Leader — `{2}{R}{G}` 4/4 Legendary Human Rebel.
 //!
 //! Oracle:

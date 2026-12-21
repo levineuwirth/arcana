@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Land Aid '04 — `{G}{G}` sorcery. "Search your library for a basic
 //! land card, put that card onto the battlefield tapped, then
 //! shuffle. If you sang a song..., you may untap that land." The

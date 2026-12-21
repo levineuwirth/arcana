@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liberating Combustion — `{4}{R}` sorcery. "Liberating Combustion
 //! deals 6 damage to target creature. You may search your library
 //! and/or graveyard for a card named Chandra, Pyrogenius, reveal it,

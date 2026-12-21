@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infernal Pet — `{2}{B}` 2/2 black Imp. "Whenever you cast your second spell
 //! each turn, put a +1/+1 counter on this creature and it gains flying until end
 //! of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urban Evolution — `{3}{G}{U}` sorcery. "Draw three cards. You may
 //! play an additional land this turn." 'Play an additional land' has
 //! no catalog primitive — only the draw is modeled.

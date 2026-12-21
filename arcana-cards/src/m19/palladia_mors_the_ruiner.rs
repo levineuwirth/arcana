@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Palladia-Mors, the Ruiner — `{3}{R}{G}{W}` 6/6 Legendary Elder
 //! Dragon with Flying, Vigilance, and Trample.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unyaro Bees — `{G}{G}{G}` 0/1 Creature — Insect.
 //! Flying.
 //! "{G}: This creature gets +1/+1 until end of turn.

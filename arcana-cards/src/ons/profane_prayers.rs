@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Profane Prayers — `{2}{B}{B}` sorcery. Deals X damage to any target
 //! and you gain X life, X = Clerics on the battlefield.
 

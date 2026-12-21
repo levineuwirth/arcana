@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Test of Talents — `{1}{U}` instant. "Counter target instant or
 //! sorcery spell. Search its controller's graveyard, hand, and library
 //! for any number of cards with the same name as that spell and exile

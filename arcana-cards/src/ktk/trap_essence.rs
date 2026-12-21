@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trap Essence — `{G}{U}{R}` instant. "Counter target creature
 //! spell. Put two +1/+1 counters on up to one target creature."
 

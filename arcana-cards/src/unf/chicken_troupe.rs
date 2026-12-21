@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chicken Troupe — `{1}{G}` 2/2 Creature — Bird Performer.
 //! Ward {2}.
 //! When Chicken Troupe enters, you get {TK}, then you may put a sticker on a

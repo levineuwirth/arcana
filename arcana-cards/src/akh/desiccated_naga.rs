@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desiccated Naga — `{2}{B}` 3/2 Zombie Snake.
 //! `{3}{B}: Target opponent loses 2 life and you gain 2 life. Activate only if you control a Liliana planeswalker.`
 //! "Activate only if you control a Liliana planeswalker" modeled via

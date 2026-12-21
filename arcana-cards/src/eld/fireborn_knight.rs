@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fireborn Knight — `{R/W}{R/W}{R/W}{R/W}` 2/3 Human Knight with Double
 //! strike.
 //! "{R/W}{R/W}{R/W}{R/W}: This creature gets +1/+1 until end of turn."

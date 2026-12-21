@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kolaghan, the Storm's Fury — `{3}{B}{R}` 4/5 Legendary Dragon with Flying.
 //! "Whenever a Dragon you control attacks, creatures you control get +1/+0 until
 //! end of turn. Dash {3}{B}{R}."

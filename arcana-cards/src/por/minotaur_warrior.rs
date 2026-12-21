@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minotaur Warrior — vanilla 2/3 red creature for `{2}{R}`.
 //! Minotaur Warrior with no abilities; pure stats.
 

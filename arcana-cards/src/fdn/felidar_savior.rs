@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Felidar Savior — `{3}{W}` 2/3 Cat Beast with Lifelink.
 //!
 //! Lifelink.

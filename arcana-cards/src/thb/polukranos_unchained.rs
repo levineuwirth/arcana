@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Polukranos, Unchained — `{2}{B}{G}` 0/0 Legendary Creature — Zombie Hydra.
 //! Enters with six +1/+1 counters on it. (Escape-with-twelve variant
 //! GAP'd — no escape-aware enters-with spec.)

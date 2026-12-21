@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disemvowel — `{3}{B}{B}` sorcery. "Destroy target creature. That
 //! creature's controller loses 1 life for each unique vowel in the
 //! creature's name. (The vowels are A, E, I, O, U, and Y.)"

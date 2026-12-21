@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teyo, Aegis Adept — `{2}{W}{W}` Legendary Planeswalker — Teyo, starting
 //! loyalty 5. Mono-white.
 //!

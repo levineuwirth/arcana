@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skinrender — `{2}{B}{B}` 3/3 Phyrexian Zombie. "When this creature
 //! enters, put three -1/-1 counters on target creature."
 

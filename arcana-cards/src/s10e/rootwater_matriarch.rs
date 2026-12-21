@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rootwater Matriarch — `{2}{U}{U}` 2/3 blue Merfolk. "{T}: Gain control of
 //! target creature for as long as that creature is enchanted."
 //!

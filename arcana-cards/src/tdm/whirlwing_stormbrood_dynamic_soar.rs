@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whirlwing Stormbrood // Dynamic Soar — `{4}{U}` // `{2}{G}` blue Adventure creature.
 //! Creature: 4/3 Dragon. Flash, flying. "You may cast sorcery spells and Dragon spells as though they had flash."
 //! Adventure (Dynamic Soar — Sorcery): Put three +1/+1 counters on target creature you control.

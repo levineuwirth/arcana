@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reenact the Crime — `{1}{U}{U}{U}` instant. "Exile target nonland
 //! card in a graveyard that was put there from anywhere this turn.
 //! Copy it. You may cast the copy without paying its mana cost."

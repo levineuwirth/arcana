@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambush Wolf — `{2}{G}` 4/2 Wolf.
 //! Flash.
 //! "When this creature enters, exile up to one target card from a

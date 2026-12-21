@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eldrazi Displacer — `{2}{W}` 3/3 Eldrazi. Devoid (colorless).
 //!
 //! * Devoid — the card has no color (modeled by `ColorSet::colorless()`; Devoid

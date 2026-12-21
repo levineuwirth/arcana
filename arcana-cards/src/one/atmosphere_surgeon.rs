@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atmosphere Surgeon — `{1}{U}` 2/1 Phyrexian Wizard.
 //! "Whenever you cast a noncreature spell, put an oil counter on this creature."
 //! "Remove an oil counter from this creature: Target creature gains flying until

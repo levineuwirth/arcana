@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warriors of Tiamat — `{4}{R}` 4/2 Dragon Warrior with Haste and Double Team.
 //!
 //! Haste is expressible. Double team and Conjure are not expressible with the

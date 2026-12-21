@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sorin, Lord of Innistrad — `{2}{W}{B}` Legendary Planeswalker — Sorin, starting loyalty 4.
 //!
 //! +1: Create a 1/1 black Vampire creature token with lifelink. (CreateToken.)

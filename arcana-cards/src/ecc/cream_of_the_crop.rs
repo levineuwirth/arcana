@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cream of the Crop — `{1}{G}` enchantment.
 //! "Whenever a creature you control enters, you may look at the top X
 //! cards of your library, where X is that creature's power. If you do,

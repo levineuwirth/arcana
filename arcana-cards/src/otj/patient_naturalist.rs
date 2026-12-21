@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patient Naturalist — `{2}{G}` 2/3 green Creature — Human Scout.
 //! "When this creature enters, mill three cards. Put a land card from among
 //! the milled cards into your hand. If you can't, create a Treasure token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Halo Scarab — `{2}` 2/1 colorless Artifact Creature — Insect.
 //! `{2}, Exile this card from your graveyard: Create a Treasure token.`
 

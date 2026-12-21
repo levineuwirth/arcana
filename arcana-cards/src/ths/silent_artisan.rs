@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silent Artisan — vanilla 3/5 white creature for `{3}{W}{W}`.
 //! Giant with no abilities; pure stats.
 

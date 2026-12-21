@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emissary of Soulfire — `{1}{W}{U}` 1/4 Djinn Monk.
 //! "When this creature enters, you get {E}{E}{E} (three energy
 //! counters)." plus an energy-cost activated ability (see GAP).

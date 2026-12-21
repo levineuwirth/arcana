@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arachnoform — `{1}{G}` enchantment — Aura.
 //! "Enchant creature.
 //!  Enchanted creature gets +2/+2, has reach, and is every creature

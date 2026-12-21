@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kessig Forgemaster // Flameheart Werewolf — `{1}{R}` Human Shaman Werewolf 2/1.
 //!
 //! Front face (Kessig Forgemaster):

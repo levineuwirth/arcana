@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloud Sprite — `{U}` 1/1 Faerie with Flying.
 //! "This creature can block only creatures with flying."
 //!

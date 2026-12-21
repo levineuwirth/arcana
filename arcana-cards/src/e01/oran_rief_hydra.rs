@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oran-Rief Hydra — `{4}{G}{G}` 5/5 Hydra with Trample.
 //! "Landfall — Whenever a land you control enters, put a +1/+1 counter on this
 //! creature. If that land is a Forest, put two +1/+1 counters on this creature

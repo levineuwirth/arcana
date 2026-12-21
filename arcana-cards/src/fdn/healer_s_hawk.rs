@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Healer's Hawk — `{W}` 1/1 Bird with Flying and Lifelink.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glacial Fortress — nonbasic land (Magic 2010, 2009).
 //! "This land enters tapped unless you control a Plains or an Island."
 //! / "{T}: Add {W} or {U}."

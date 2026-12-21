@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Mamba — `{3}{G}` 0/0 Artifact Creature — Snake with Deathtouch
 //! and Poison Modular 2.
 

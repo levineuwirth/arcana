@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drogskol Reinforcements — `{3}{W}` 2/2 Spirit Soldier.
 //! Melee.
 //! Other Spirits you control have melee.

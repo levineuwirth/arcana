@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lost in the Mist — `{3}{U}{U}` instant. Counter target spell.
 //! Return target permanent to its owner's hand.
 

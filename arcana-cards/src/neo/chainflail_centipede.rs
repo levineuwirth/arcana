@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chainflail Centipede — `{2}{B}` 2/2 Artifact Creature — Equipment Insect.
 //!
 //! * "Whenever this creature or equipped creature attacks, it gets +2/+0

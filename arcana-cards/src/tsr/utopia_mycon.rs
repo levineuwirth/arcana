@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Utopia Mycon — `{G}` 0/2 Fungus.
 //! "At the beginning of your upkeep, put a spore counter on this creature."
 //! "Remove three spore counters from this creature: Create a 1/1 green

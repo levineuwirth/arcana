@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hagra Diabolist — `{4}{B}` 3/2 black Creature — Ogre Shaman Ally.
 //! "Whenever this creature or another Ally you control enters, you may have
 //! target player lose life equal to the number of Allies you control."

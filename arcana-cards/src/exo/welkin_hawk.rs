@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Welkin Hawk — `{1}{W}` 1/1 Creature — Bird.
 //! Flying. When it dies, you may search your library for a card named
 //! Welkin Hawk, reveal it, put it into your hand, then shuffle.

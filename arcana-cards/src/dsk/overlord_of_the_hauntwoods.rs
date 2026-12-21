@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overlord of the Hauntwoods — `{3}{G}{G}` 6/5 Enchantment Creature — Avatar
 //! Horror. Impending 4.
 //! "Whenever this permanent enters or attacks, create a tapped colorless land

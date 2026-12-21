@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hansk, Slayer Zealot — `{2}{R}{G}` 4/4 Legendary Human Archer.
 //! - At the beginning of your upkeep, target opponent creates three
 //!   2/2 black Zombie ("Walker") tokens.

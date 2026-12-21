@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Centaur Rootcaster — `{3}{G}` 2/2 Centaur Druid.
 //! "Whenever this creature deals combat damage to a player, you may
 //! search your library for a basic land card, put that card onto the

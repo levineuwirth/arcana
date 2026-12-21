@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aura Mutation — `{G}{W}` instant. "Destroy target enchantment.
 //! Create X 1/1 green Saproling creature tokens, where X is that
 //! enchantment's mana value."

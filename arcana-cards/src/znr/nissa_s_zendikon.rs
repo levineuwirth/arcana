@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nissa's Zendikon — `{3}{G}` enchantment — Aura.
 //! "Enchant land. Enchanted land is a 4/4 Elemental creature with reach
 //! and haste. It's still a land. When enchanted land dies, return that

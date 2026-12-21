@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Searslicer Goblin — `{1}{R}` 2/1 Goblin Warrior.
 //! "Raid — At the beginning of your end step, if you attacked this turn,
 //! create a 1/1 red Goblin creature token."

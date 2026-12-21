@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Damping Field — `{2}{W}` enchantment. "Players can't untap more
 //! than one artifact during their untap steps."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Child of the Volcano — `{3}{R}` 3/3 Elemental with Trample.
 //! "At the beginning of your end step, if you descended this turn,
 //! put a +1/+1 counter on this creature."

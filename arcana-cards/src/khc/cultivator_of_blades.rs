@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cultivator of Blades — `{3}{G}{G}` 1/1 Elf Artificer.
 //! Fabricate 2 (ETB: put two +1/+1 counters on it OR create two 1/1 Servo
 //! tokens). "Whenever this creature attacks, you may have other attacking

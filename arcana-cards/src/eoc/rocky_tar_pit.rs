@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rocky Tar Pit — nonbasic land.
 //! "This land enters tapped." and "{T}, Sacrifice this land: Search
 //! your library for a Swamp or Mountain card, put it onto the

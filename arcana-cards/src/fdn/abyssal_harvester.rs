@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abyssal Harvester — `{1}{B}{B}` 3/2 black Demon Warlock. "{T}: Exile target
 //! creature card from a graveyard that was put there this turn. Create a token
 //! that's a copy of it, except it's a Nightmare in addition to its other types.

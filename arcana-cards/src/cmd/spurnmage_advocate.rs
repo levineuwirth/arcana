@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spurnmage Advocate — `{W}` 1/1 white Human Nomad.
 //! "{T}: Return two target cards from an opponent's graveyard to their hand.
 //! Destroy target attacking creature."

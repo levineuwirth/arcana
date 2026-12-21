@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chiss-Goria, Forge Tyrant — `{6}{R}{R}{R}` 5/4 legendary Dragon with
 //! Flying, Haste. (Affinity for artifacts is a cost-reduction static — GAP'd;
 //! "Affinity" is not in the usable keyword surface.)

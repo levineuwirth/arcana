@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timber Paladin — `{1}{G}` 1/1 Artifact Creature — Knight.
 //!
 //! All three lines are pure static continuous abilities (conditional

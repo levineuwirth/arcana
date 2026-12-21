@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rictus Robber — `{3}{B}` 4/3 Zombie Rogue.
 //! ETB: if a creature died this turn, create a 2/2 blue and black Zombie
 //! Rogue creature token.

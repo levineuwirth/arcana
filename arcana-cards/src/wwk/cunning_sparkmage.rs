@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cunning Sparkmage — `{2}{R}` 0/1 Human Shaman with Haste.
 //! "{T}: This creature deals 1 damage to any target." The Prodigal
 //! Sorcerer pinger archetype with Haste so it can ping the turn it

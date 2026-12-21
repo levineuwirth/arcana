@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Confluencer — `{2}{R}` 1/1 red Dwarf.
 //! `{T}: Destroy target nontoken land. Its controller creates a Mana Confluence token.`
 //! GAP: "create Mana Confluence token" (land token) not modeled in engine effect catalog.

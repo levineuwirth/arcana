@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syncopate — `{X}{U}` instant. "Counter target spell unless its controller
 //! pays {X}." (The "if countered this way, exile it" rider is GAP'd —
 //! `CounterUnlessPays` routes the countered spell to the graveyard.)

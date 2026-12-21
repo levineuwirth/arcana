@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Llanowar Sentinel — `{2}{G}` 2/3 green Elf. "When this creature enters, you may
 //! pay {1}{G}. If you do, search your library for a card named Llanowar Sentinel,
 //! put that card onto the battlefield, then shuffle."

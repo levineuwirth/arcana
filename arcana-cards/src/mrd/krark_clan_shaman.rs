@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krark-Clan Shaman — `{R}` 1/1 red Goblin Shaman.
 //! `Sacrifice an artifact: This creature deals 1 damage to each
 //! creature without flying.`

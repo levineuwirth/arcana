@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chainbreaker — `{2}` 3/3 colorless Artifact Creature — Scarecrow.
 //! Enters with two -1/-1 counters (ETB self-counter trigger).
 //! "{3}, {T}: Remove a -1/-1 counter from target creature."

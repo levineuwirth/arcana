@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skeletal Grimace — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 and has
 //!  \"{B}: Regenerate this creature.\""

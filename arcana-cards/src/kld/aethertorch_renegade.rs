@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aethertorch Renegade — `{2}{R}` 1/2 Human Rogue.
 //!
 //! * When this creature enters, you get {E}{E}{E}{E} (four energy

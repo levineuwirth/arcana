@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadeye Duelist — `{1}{R}` 1/3 Human Assassin with Reach.
 //!
 //! * Reach (keyword).

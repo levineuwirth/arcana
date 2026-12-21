@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tranquil Expanse — Land.
 //! "This land enters tapped." and "{T}: Add {G} or {W}."
 //! Tapland: `EntersWithSpec::Tapped` plus two mana abilities (one per

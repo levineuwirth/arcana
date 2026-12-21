@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eye of Ramos — `{3}` artifact (Mercadian Masques, 1999).
 //! "{T}: Add {U}." and "Sacrifice this artifact: Add {U}."
 

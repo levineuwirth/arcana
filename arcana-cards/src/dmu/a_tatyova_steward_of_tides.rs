@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Tatyova, Steward of Tides — `{G}{G}{U}` 4/4 Legendary Merfolk Druid.
 //! "Land creatures you control have flying." (static — GAP'd below.)
 //! "Whenever a land enters under your control, if you control seven or

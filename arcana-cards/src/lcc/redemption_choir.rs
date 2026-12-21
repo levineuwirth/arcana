@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Redemption Choir — `{2}{W}{W}` 3/3 Vampire Cleric.
 //! Lifelink.
 //! Coven — Whenever this creature enters or attacks, if you control three or

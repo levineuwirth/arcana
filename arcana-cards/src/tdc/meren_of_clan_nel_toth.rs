@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meren of Clan Nel Toth — `{2}{B}{G}` 3/4 Legendary Human Shaman.
 //! Another creature you control dies: get an experience counter.
 //! End step: target creature card in your graveyard returns to battlefield

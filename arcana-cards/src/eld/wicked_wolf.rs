@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wicked Wolf — `{2}{G}{G}` 3/3 green Wolf.
 //!
 //! "When this creature enters, it fights up to one target creature you don't

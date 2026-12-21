@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forbidden Lore — `{2}{G}` enchantment — Aura.
 //! "Enchant land. Enchanted land has '{T}: Target creature gets +2/+1
 //!  until end of turn.'"

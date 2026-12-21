@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Homarid Shaman — `{2}{U}{U}` 2/1 Creature — Homarid Shaman.
 //! `{U}: Tap target green creature.`
 

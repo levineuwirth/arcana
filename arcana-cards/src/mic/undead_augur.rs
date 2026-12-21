@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undead Augur — `{B}{B}` 2/2 black Zombie Wizard. "Whenever this creature
 //! or another Zombie you control dies, you draw a card and you lose 1 life."
 //!

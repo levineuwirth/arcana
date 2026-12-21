@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Origin of the Hidden Ones
 //!
 //! {3}{R} Enchantment — Saga. Three chapters.

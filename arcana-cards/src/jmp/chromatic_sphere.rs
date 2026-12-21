@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chromatic Sphere — `{1}` artifact.
 //! "{1}, {T}, Sacrifice this artifact: Add one mana of any color. Draw a
 //! card." Modeled as FIVE separately activatable abilities, one per WUBRG

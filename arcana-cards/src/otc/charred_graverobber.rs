@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charred Graverobber — `{2}{B}` 3/1 Skeleton Mercenary.
 //! "When this creature enters, return target outlaw card from your graveyard to
 //! your hand." (outlaw = Assassin/Mercenary/Pirate/Rogue/Warlock subtype batch)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silverflame Squire // On Alert — `{1}{W}` Human Soldier 2/1 creature /
 //! `{2}{W}` Instant — Adventure
 //!

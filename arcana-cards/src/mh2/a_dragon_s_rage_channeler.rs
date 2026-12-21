@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Dragon's Rage Channeler — `{R}` 1/1 Human Shaman.
 //!
 //! 1. "Whenever you cast a noncreature spell, surveil 1." — triggered,

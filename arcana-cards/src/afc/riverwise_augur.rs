@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riverwise Augur — `{3}{U}` 2/2 blue Merfolk Wizard.
 //! "When this creature enters, draw three cards, then put two cards from your
 //! hand on top of your library in any order."

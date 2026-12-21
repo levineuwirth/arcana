@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shared Summons — `{3}{G}{G}` instant. Search your library for up to two
 //! creature cards with different names, reveal them, put them into your
 //! hand, then shuffle.

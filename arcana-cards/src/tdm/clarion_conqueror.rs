@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clarion Conqueror — `{2}{W}` 3/3 Dragon with Flying.
 //! "Activated abilities of artifacts, creatures, and planeswalkers
 //! can't be activated."

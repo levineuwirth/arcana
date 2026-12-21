@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lunarch Veteran // Luminous Phantom
 //! Front: `{W}` Creature — Human Cleric 1/1.
 //! Whenever another creature you control enters, you gain 1 life.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrun, Breaker of Silence — `{3}{G}{G}` 5/5 Legendary Troll Shaman with
 //! Trample. Can't be countered; can't be targeted by nongreen spells/abilities
 //! opponents control; has indestructible during your turn.

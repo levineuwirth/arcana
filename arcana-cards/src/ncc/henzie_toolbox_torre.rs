@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Henzie "Toolbox" Torre — `{B}{R}{G}` 3/3 Legendary Devil Rogue.
 //!
 //! Oracle:

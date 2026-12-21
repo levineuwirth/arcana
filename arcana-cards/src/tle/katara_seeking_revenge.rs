@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Katara, Seeking Revenge — `{3}{U/B}` 3/3 Legendary Human Warrior Ally.
 //! Waterbend additional cost is GAP'd (no waterbend cost field). When she
 //! enters, draw a card (the "then discard unless waterbend was paid" rider

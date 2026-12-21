@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! End-to-end behavioral and CR-edge-case tests for the A3 high-leverage
 //! staple engine batch:
 //! - Collected Company (`Effect::DigTopNTo`, `DigDest::Battlefield`, multi-pick view)

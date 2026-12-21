@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armored Guardian — `{3}{W}{U}` 2/5 Cat Soldier.
 //!
 //! * `{1}{W}{W}: Target creature you control gains protection from the

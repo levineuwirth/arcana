@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obelisk of Grixis — `{3}` artifact.
 //! "{T}: Add {U}, {B}, or {R}." Modeled as three separately activatable mana
 //! abilities — choosing which to activate IS the color choice.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Verdurous Gearhulk — `{3}{G}{G}` 4/4 Artifact Creature — Construct.
 //! Trample.
 //! "When this creature enters, distribute four +1/+1 counters among any number

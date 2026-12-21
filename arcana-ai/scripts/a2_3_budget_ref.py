@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """a2_3_budget_ref.py — Paired 16/160 vs. 32/320 budget-agreement reference for A2.3.
 
     python3 -I arcana-ai/scripts/a2_3_budget_ref.py --self-test

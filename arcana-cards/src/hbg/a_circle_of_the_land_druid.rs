@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Circle of the Land Druid — `{1}{G}` 2/1 green Gnome Druid.
 //!
 //! When this creature enters, you may mill four cards.

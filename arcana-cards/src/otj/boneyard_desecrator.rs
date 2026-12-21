@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boneyard Desecrator — `{3}{B}` 3/4 Zombie Mercenary with Menace.
 //! "{1}{B}, Sacrifice another creature: Put a +1/+1 counter on this
 //!  creature. If an outlaw was sacrificed this way, create a Treasure

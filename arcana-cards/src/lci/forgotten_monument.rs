@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forgotten Monument — nonbasic land, subtype Cave (Lost Caverns of
 //! Ixalan, 2023). "{T}: Add {C}." and "Other Caves you control have
 //! \"{T}, Pay 1 life: Add one mana of any color.\""

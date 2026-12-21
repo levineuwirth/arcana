@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of the Mists — `{2}{U}` 2/2 Human Knight with Flanking.
 //! When this creature enters, you may pay {U}. If you don't, destroy
 //! target Knight and it can't be regenerated.

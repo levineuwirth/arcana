@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Rift — `{1}{R}` enchantment.
 //! "Whenever a player cycles a card, you may pay {1}. If you do, this
 //! enchantment deals 2 damage to any target."

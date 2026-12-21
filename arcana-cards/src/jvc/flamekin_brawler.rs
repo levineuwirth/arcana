@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flamekin Brawler — `{R}` 0/2 Elemental Warrior.
 //! `{R}: This creature gets +1/+0 until end of turn.`
 

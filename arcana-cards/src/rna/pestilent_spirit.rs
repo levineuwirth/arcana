@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pestilent Spirit — `{2}{B}` 3/2 black Spirit.
 //! Menace, deathtouch.
 //! GAP: "Instant and sorcery spells you control have deathtouch." — a static

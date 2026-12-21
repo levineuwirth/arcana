@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Regisaur Alpha — `{3}{R}{G}` 4/4 Dinosaur.
 //! "Other Dinosaurs you control have haste." (static — GAP'd)
 //! "When this creature enters, create a 3/3 green Dinosaur creature token

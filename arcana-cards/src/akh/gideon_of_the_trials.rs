@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gideon of the Trials — `{1}{W}{W}` Legendary Planeswalker — Gideon,
 //! starting loyalty 3.
 //!

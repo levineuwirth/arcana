@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beacon of Creation — `{3}{G}` sorcery. Create a 1/1 green Insect creature
 //! token for each Forest you control. Shuffle Beacon of Creation into its
 //! owner's library.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shessra, Death's Whisper — `{2}{B}{G}` 1/3 Legendary Creature — Human Elf Warlock.
 //! "Bewitching Whispers — When Shessra enters, target creature blocks this turn if able."
 //! "Whispers of the Grave — At the beginning of your end step, if a creature died this

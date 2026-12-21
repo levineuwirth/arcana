@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Huatli's Final Strike — `{2}{G}` instant. "Target creature you
 //! control gets +1/+0 until end of turn. It deals damage equal to its
 //! power to target creature an opponent controls."

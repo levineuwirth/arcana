@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyshroud Poacher — `{2}{G}{G}` 2/2 green Human Rebel. "{3}, {T}: Search
 //! your library for an Elf permanent card, put it onto the battlefield, then
 //! shuffle."

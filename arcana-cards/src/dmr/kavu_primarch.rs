@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kavu Primarch — `{3}{G}` 3/3 Kavu. Kicker {4}, Convoke.
 //! "If this creature was kicked, it enters with four +1/+1 counters on it."
 //! Kicker and Convoke are not in the usable KeywordAbility surface, and the

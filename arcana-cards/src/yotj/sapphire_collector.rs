@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sapphire Collector — `{2}{R}` 3/3 Human Mercenary.
 //!
 //! Oracle:

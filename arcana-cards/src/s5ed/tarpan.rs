@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tarpan — `{G}` 1/1 green creature. "When this creature dies, you gain 1 life."
 
 use arcana_core::effects::Effect;

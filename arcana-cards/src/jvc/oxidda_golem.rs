@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oxidda Golem — `{6}` 3/2 Artifact Creature — Golem with Haste.
 //! Affinity for Mountains is a cost-reduction keyword not in the
 //! KeywordAbility surface (GAP).

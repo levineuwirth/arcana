@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rocksteady, Mutant Marauder — `{2}{G}` 3/3 Legendary Rhino Mutant with
 //! Trample. Partner with Bebop (ETB tutor, GAP). "Whenever another nontoken
 //! creature you control enters, put a +1/+1 counter on target creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fetid Pools — Land — Island Swamp (Amonkhet).
 //! "({T}: Add {U} or {B}.)" / "This land enters tapped." /
 //! "Cycling {2}"

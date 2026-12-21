@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Basilisk Gate — Land — Gate (CLB).
 //! "{T}: Add {C}." and "{2}, {T}: Target creature gets +X/+X until end of
 //! turn, where X is the number of Gates you control. Activate only as a

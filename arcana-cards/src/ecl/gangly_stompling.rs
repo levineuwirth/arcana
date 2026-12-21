@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gangly Stompling — `{2}{R/G}` 4/2 Shapeshifter with Changeling and Trample.
 //! "Changeling (This card is every creature type.)
 //!  Trample."

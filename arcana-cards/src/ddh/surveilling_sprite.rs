@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surveilling Sprite — `{1}{U}` 1/1 Faerie Rogue with Flying.
 //! "When this creature dies, you may draw a card."
 //!

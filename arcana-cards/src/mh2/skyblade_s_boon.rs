@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyblade's Boon — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 and has flying.
 //!  {2}{W}: Return Skyblade's Boon to its owner's hand. Activate only if

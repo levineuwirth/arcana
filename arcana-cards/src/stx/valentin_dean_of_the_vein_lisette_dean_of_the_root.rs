@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valentin, Dean of the Vein // Lisette, Dean of the Root
 //!
 //! Front: Legendary Creature — Vampire Warlock {B} 1/1 (black)

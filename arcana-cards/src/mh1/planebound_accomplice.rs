@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Planebound Accomplice — `{2}{R}` 1/3 red Human Wizard.
 //! "{R}: You may put a planeswalker card from your hand onto the battlefield. Sacrifice
 //! it at the beginning of the next end step."

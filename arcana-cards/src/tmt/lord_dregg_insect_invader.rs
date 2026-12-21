@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lord Dregg, Insect Invader — `{3}{B}` 3/2 Legendary Insect Warrior
 //! with Flying.
 //! "Flying

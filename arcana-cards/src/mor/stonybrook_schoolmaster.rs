@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonybrook Schoolmaster — `{2}{W}` 1/2 white creature. "Whenever this
 //! creature becomes tapped, you may create a 1/1 blue Merfolk Wizard creature
 //! token."

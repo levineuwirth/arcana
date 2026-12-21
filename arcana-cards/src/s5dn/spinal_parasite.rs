@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spinal Parasite — `{5}` -1/-1 Artifact Creature — Insect with Sunburst.
 //!
 //! Sunburst (enters with a +1/+1 counter per color of mana spent to cast it)

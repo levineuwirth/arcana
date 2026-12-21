@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avatar of Growth — `{4}{G}{G}` 4/4 Elemental Avatar with Trample.
 //!
 //! This spell costs {1} less to cast for each opponent you have.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seeker of the Way — `{1}{W}` 2/2 Human Warrior.
 //! Prowess (GAP — Prowess is not an expressible keyword for this class).
 //! "Whenever you cast a noncreature spell, this creature gains lifelink

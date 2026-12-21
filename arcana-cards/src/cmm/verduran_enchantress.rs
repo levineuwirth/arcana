@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Verduran Enchantress — `{1}{G}{G}` 0/2 green Human Druid creature.
 //! "Whenever you cast an enchantment spell, you may draw a card."
 

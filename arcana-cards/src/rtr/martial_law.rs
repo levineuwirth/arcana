@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Martial Law — `{2}{W}{W}` enchantment.
 //! "At the beginning of your upkeep, detain target creature an opponent
 //! controls. (Until your next turn, that creature can't attack or block

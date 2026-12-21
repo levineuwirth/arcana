@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tomakul Scrapsmith — `{2}{R}` 2/1 red Human Artificer.
 //! "When this creature enters, mill three cards. You may put an artifact card from
 //! among the cards milled this way into your hand. If you don't, put a +1/+1 counter

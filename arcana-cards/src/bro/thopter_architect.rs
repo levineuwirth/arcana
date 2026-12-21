@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thopter Architect — `{3}{W}` 2/3 white Human Artificer.
 //! "Whenever an artifact you control enters, target creature gains
 //! flying until end of turn."

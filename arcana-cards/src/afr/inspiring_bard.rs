@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inspiring Bard — `{3}{G}` 3/3 Elf Bard.
 //! When this creature enters, choose one —
 //!   • Bardic Inspiration — Target creature gets +2/+2 until end of turn.

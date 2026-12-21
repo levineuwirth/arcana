@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agency Outfitter — `{4}{U}{U}` 4/3 Creature — Sphinx Detective. Flying.
 //! "When this creature enters, you may search your graveyard, hand and/or
 //! library for a card named Magnifying Glass and/or a card named Thinking Cap

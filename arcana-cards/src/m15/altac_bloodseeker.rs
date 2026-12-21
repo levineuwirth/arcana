@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Altac Bloodseeker — `{1}{R}` 2/1 red Creature — Human Berserker.
 //! "Whenever a creature an opponent controls dies, this creature gets +2/+0
 //! and gains first strike and haste until end of turn."

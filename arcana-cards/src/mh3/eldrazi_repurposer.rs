@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eldrazi Repurposer — `{2}{G}` 3/3 colorless (Devoid) Eldrazi Drone.
 //! "When you cast this spell and when this creature dies, create a 0/1
 //! colorless Eldrazi Spawn creature token with 'Sacrifice this token:

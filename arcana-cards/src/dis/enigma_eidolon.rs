@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enigma Eidolon — `{3}{U}` 2/2 blue Spirit.
 //!
 //! * "{U}, Sacrifice this creature: Target player mills three cards." — an

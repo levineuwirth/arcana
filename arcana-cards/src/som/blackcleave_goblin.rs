@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blackcleave Goblin — `{3}{B}` 2/1 Phyrexian Goblin Zombie with Haste and Infect.
 
 use arcana_core::effects::KeywordAbility;

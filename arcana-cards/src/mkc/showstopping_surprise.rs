@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Showstopping Surprise — `{3}{R}{R}` instant. "Choose target
 //! creature you control. Turn it face up if it's face down. Then it
 //! deals damage equal to its power to each other creature." GAP:

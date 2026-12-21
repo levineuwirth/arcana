@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flameblade Adept — `{R}` 1/2 Jackal Warrior.
 //! Menace.
 //! Whenever you cycle or discard a card, this creature gets +1/+0 until end of turn.

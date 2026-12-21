@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tormented Hero — `{B}` 2/1 Human Warrior.
 //! "This creature enters tapped. Heroic — Whenever you cast a spell that
 //! targets this creature, each opponent loses 1 life. You gain life equal to

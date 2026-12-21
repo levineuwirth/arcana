@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Callidus Assassin — `{4}{U}{B}` 3/3 Human Shapeshifter Assassin.
 //!
 //! * Flash.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodripper — `{3}{G}{G}` 4/6 Beast.
 //!
 //! * Fading 3 (enters with three fade counters; remove one each upkeep

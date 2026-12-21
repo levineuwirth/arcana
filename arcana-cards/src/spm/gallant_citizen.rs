@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gallant Citizen — `{G/W}{G/W}` 1/1 green/white Human Citizen. "When
 //! this creature enters, draw a card."
 

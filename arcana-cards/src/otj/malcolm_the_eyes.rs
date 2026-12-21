@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malcolm, the Eyes — `{U}{R}` 2/2 red-blue Legendary Siren Pirate.
 //!
 //! Flying, haste.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cathedral Acolyte — `{1}{G}` 1/2 Human Cleric.
 //! Static: each creature you control with a counter on it has ward {1} (GAP).
 //! "{T}: Put a +1/+1 counter on target creature that entered this turn."

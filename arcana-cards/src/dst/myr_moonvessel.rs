@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myr Moonvessel — `{1}` 1/1 colorless Artifact Creature Myr. "When this
 //! creature dies, add {C}." Dies trigger; add one colorless mana.
 

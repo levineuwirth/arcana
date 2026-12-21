@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarkhan's Triumph — `{2}{R}` instant. "Search your library for a
 //! Dragon creature card, reveal it, put it into your hand, then
 //! shuffle."

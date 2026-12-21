@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heckling Fiends — `{2}{R}` 2/2 red Devil.
 //! `{2}{R}: Target creature attacks this turn if able.`
 //! Wired as a must-attack requirement (CR 508.1a) installed on the target

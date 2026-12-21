@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chain of Acid — `{3}{G}` sorcery. "Destroy target noncreature
 //! permanent. Then that permanent's controller may copy this spell
 //! and may choose a new target for that copy." Optional copy is not

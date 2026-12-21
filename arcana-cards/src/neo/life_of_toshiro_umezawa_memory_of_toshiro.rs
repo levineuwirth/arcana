@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Life of Toshiro Umezawa // Memory of Toshiro — `{1}{B}` Enchantment — Saga
 //! that transforms into Memory of Toshiro (Enchantment Creature — Human Samurai).
 //! (As this Saga enters and after your draw step, add a lore counter.)

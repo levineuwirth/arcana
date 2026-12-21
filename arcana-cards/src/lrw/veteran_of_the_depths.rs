@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veteran of the Depths — `{3}{W}` 2/2 white Creature — Merfolk Soldier.
 //! "Whenever this creature becomes tapped, you may put a +1/+1 counter on it."
 

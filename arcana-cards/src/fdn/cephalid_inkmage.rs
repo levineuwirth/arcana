@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cephalid Inkmage — `{2}{U}` 2/2 Octopus Wizard.
 //!
 //! * "When this creature enters, surveil 3." → ETB triggered ability emitting

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sungold Barrage — `{2}{W}` instant. "Destroy target creature with
 //! toughness 4 or greater."
 //!

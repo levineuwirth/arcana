@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Relentless Raptor — `{R}{W}` 3/3 Creature — Dinosaur. Vigilance.
 //!
 //! Oracle: "Vigilance. This creature attacks or blocks each combat if able."

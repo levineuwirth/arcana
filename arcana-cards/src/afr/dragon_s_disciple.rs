@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon's Disciple — `{1}{W}` 1/3 Human Monk.
 //!
 //! Rules text (both abilities are statics with no expressible

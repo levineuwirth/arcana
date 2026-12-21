@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grizzled Leotau — vanilla 1/5 green/white creature for `{G}{W}`.
 //! Cat with no abilities; a high-toughness two-drop used to stress hybrid-color
 //! identity and multicolor parsing in the seed set.

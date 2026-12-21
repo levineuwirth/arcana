@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abzan Beastmaster — `{2}{G}` 2/1 green Dog Shaman.
 //! "At the beginning of your upkeep, draw a card if you control the creature with the
 //! greatest toughness or tied for the greatest toughness."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raphael, the Muscle — `{4}{R}` 4/4 Legendary Mutant Ninja Turtle.
 //!
 //! Oracle:

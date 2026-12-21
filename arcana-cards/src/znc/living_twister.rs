@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Living Twister — `{R}{R}{G}` 2/5 Elemental.
 //! "{1}{R}, Discard a land card: This creature deals 2 damage to any target."
 //! "{G}: Return a tapped land you control to its owner's hand." (modeled

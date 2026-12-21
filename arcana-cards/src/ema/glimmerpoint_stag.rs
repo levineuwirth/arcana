@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glimmerpoint Stag — `{2}{W}{W}` 3/3 Elk with Vigilance.
 //!
 //! "When this creature enters, exile another target permanent. Return

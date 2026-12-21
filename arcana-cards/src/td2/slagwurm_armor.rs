@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slagwurm Armor — `{1}` artifact — Equipment.
 //! "Equipped creature gets +0/+6. Equip {3}." Bonesplitter pattern:
 //! `with_equip({3})` plus an ETB trigger installing an

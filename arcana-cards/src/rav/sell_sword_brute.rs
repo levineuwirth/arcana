@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sell-Sword Brute — `{1}{R}` 2/2 red Human Mercenary. "When this
 //! creature dies, it deals 2 damage to you."
 

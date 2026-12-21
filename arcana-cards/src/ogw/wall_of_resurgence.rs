@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Resurgence — `{2}{W}` 0/6 Wall with Defender.
 //! "When this creature enters, you may put three +1/+1 counters on target
 //!  land you control. If you do, that land becomes a 0/0 Elemental creature

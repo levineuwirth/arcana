@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tablet of Epityr — `{1}` artifact.
 //! "Whenever an artifact you control is put into a graveyard from the
 //! battlefield, you may pay {1}. If you do, you gain 1 life."

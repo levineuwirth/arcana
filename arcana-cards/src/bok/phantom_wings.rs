@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantom Wings — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has flying. Sacrifice this Aura:
 //!  Return enchanted creature to its owner's hand."

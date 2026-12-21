@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Legions to Ashes — `{1}{W}{B}` sorcery. "Exile target nonland
 //! permanent an opponent controls and all tokens that player controls
 //! with the same name as that permanent." 'All tokens with the same

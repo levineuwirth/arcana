@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master Transmuter — `{3}{U}` 1/2 blue Artifact Creature — Human Artificer.
 //! "{U}, {T}, Return an artifact you control to its owner's hand: You may put an artifact card
 //! from your hand onto the battlefield."

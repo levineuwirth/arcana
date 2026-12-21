@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razortooth Rats — `{2}{B}` 2/1 Rat with Fear.
 //! Ninth Edition common; a black rat that can't be blocked except
 //! by artifact creatures and/or black creatures.

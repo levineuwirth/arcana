@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eclipsed Flamekin — `{1}{U/R}{U/R}` 1/4 blue/red Elemental Scout.
 //! "When this creature enters, look at the top four cards of your library.
 //! You may reveal an Elemental, Island, or Mountain card from among them

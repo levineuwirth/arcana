@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stromgald Crusader — `{B}{B}` 2/1 Zombie Knight.
 //! "Protection from white. {B}: This creature gains flying until end of turn.
 //! {B}{B}: This creature gets +1/+0 until end of turn."

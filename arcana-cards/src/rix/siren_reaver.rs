@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Siren Reaver — `{3}{U}` 3/2 Siren Pirate with Flying.
 //! "Raid — This spell costs {1} less to cast if you attacked this turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tenth District Guard — `{1}{W}` 2/2 Human Soldier. "When this
 //! creature enters, target creature gets +0/+1 until end of turn."
 

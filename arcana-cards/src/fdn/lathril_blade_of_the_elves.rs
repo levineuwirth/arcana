@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lathril, Blade of the Elves — `{2}{B}{G}` 2/3 Legendary Elf Noble.
 //! Menace.
 //! Whenever Lathril deals combat damage to a player, create that many

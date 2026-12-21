@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defender en-Vec — `{3}{W}` 2/4 Human Cleric with Fading 4.
 //! "Fading 4 (This creature enters with four fade counters on it. At the
 //!  beginning of your upkeep, remove a fade counter from it. If you can't,

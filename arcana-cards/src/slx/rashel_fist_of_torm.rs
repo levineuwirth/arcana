@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rashel, Fist of Torm — `{2}{W}{W}` 2/4 Legendary Creature — Human Knight.
 //! Double strike.
 //! Auras you control have exalted.

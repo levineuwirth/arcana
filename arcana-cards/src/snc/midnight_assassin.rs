@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Midnight Assassin — `{2}{B}` 1/2 Vampire Assassin with Flying and Deathtouch.
 
 use arcana_core::effects::KeywordAbility;

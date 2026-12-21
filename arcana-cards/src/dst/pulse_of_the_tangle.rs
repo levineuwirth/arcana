@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pulse of the Tangle — `{1}{G}{G}` sorcery. "Create a 3/3 green
 //! Beast creature token. Then if an opponent controls more creatures
 //! than you, return Pulse of the Tangle to its owner's hand."

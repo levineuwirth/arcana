@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Launch — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has flying. When this Aura is put
 //!  into a graveyard from the battlefield, return it to its owner's hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grand Master of Flowers — `{2}{W}{W}` Legendary Planeswalker — Bahamut,
 //! starting loyalty 5 — colors W.
 //!

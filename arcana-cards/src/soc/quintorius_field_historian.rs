@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quintorius, Field Historian — `{3}{R}{W}` 2/4 Legendary Elephant Cleric.
 //! "Spirits you control get +1/+0. (static — GAP'd)
 //!  Whenever one or more cards leave your graveyard, create a 3/2 red and

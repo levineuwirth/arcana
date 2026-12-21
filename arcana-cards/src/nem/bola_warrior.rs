@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bola Warrior — `{1}{R}` 1/1 Human Spellshaper Warrior.
 //! `{R}, {T}, Discard a card: Target creature can't block this turn.`
 //! GAP: ActivationCost has no "discard a card" field (non-self discard cost);

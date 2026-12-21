@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dina, Soul Steeper — `{B}{G}` 1/3 Legendary Dryad Druid.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloudgoat Ranger — `{3}{W}{W}` 3/3 Giant Warrior Ranger.
 //! "When this creature enters, create three 1/1 white Kithkin Soldier creature tokens."
 //! "Tap three untapped Kithkin you control: This creature gets +2/+0 and gains flying until end of turn."

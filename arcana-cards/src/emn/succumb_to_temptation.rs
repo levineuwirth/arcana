@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Succumb to Temptation — `{1}{B}{B}` instant. "You draw two cards and you
 //! lose 2 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kenrith, the Returned King — `{4}{W}` 5/5 Legendary Human Noble.
 //!
 //! Oracle (five activated abilities):

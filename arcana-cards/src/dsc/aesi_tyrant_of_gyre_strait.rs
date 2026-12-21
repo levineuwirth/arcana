@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aesi, Tyrant of Gyre Strait — `{4}{G}{U}` 5/5 Legendary Serpent.
 //! "You may play an additional land on each of your turns. (static — GAP'd)
 //!  Landfall — Whenever a land you control enters, you may draw a card."

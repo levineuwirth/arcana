@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heartwood Storyteller — `{1}{G}{G}` 2/3 green Treefolk creature.
 //! "Whenever a player casts a noncreature spell, each of that player's opponents may draw a card."
 

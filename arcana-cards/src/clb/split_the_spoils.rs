@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Split the Spoils — `{2}{G}` sorcery. "Exile up to five target
 //! permanent cards from your graveyard and separate them into two
 //! piles. An opponent chooses one of those piles. Put that pile into

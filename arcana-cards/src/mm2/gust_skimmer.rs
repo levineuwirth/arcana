@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gust-Skimmer — `{2}` 2/1 Artifact Creature — Insect.
 //! `{U}: This creature gains flying until end of turn.`
 

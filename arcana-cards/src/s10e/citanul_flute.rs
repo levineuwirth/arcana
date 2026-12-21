@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Citanul Flute — `{5}` artifact.
 //! "{X}, {T}: Search your library for a creature card with mana value
 //! X or less, reveal it, put it into your hand, then shuffle."

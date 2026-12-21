@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pillarfield Ox — vanilla 2/4 white creature for `{3}{W}`.
 //! Ox with no abilities; pure stats.
 

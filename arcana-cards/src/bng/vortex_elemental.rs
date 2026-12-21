@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vortex Elemental — `{U}` 0/1 blue Elemental.
 //! {U}: Put this creature and each creature blocking or blocked by it on top of
 //!      their owners' libraries, then those players shuffle.

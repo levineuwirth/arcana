@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blastoderm — `{2}{G}{G}` 5/5 green Beast with Shroud and Fading 3.
 //! Both keywords are engine-handled (Shroud as a targeting restriction; Fading 3
 //! seeds three fade counters and the upkeep remove-or-sacrifice loop).

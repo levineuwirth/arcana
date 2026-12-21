@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mischievous Catgeist // Catlike Curiosity
 //!
 //! Front (Creature — Cat Spirit 1/1, {1}{U}):

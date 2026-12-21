@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colossal Rattlewurm — `{2}{G}{G}` 6/5 Creature — Wurm.
 //!
 //! * Colossal Rattlewurm has flash as long as you control a Desert. (GAP:

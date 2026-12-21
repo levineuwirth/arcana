@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cheer — `{3}{R}{W}` 4/4 Elemental Incarnation with Lifelink and Haste.
 //! "When this creature enters, create two tokens that are copies of target token."
 //! Evoke (here a non-mana "celebrate an opponent" social cost) is not an

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keldon Raider — `{2}{R}{R}` 4/3 red Human Warrior.
 //! "When this creature enters, you may discard a card. If you do, draw a card."
 

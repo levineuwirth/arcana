@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """Arcana Engine — Python bindings.
 
 Build the native module with `maturin develop` from the

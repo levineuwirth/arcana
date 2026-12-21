@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rat of God — `{3}{B}{B}` kindred sorcery (Rat). Destroy all non-Rat
 //! creatures; each player amasses Rats X = #Rats they control.
 

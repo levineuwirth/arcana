@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inquisitive Glimmer — `{W}{U}` 2/3 Enchantment Creature — Fox Glimmer.
 //!
 //! Enchantment spells you cast cost {1} less to cast.

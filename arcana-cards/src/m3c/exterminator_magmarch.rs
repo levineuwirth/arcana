@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exterminator Magmarch — `{2}{B}{R}` 5/3 Artifact Creature — Phyrexian Construct (B/R).
 //! Whenever you cast an instant or sorcery spell that targets only a
 //!   single nonland permanent an opponent controls, if another opponent

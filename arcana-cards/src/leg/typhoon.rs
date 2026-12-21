@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Typhoon — `{2}{G}` sorcery. "Typhoon deals damage to each opponent
 //! equal to the number of Islands that player controls." Per-opponent
 //! variable damage where N depends on that opponent's Islands. We use

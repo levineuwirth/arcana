@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carry Away — `{U}{U}` enchantment — Aura.
 //! "Enchant Equipment. When this Aura enters, unattach enchanted
 //!  Equipment. You control enchanted Equipment."

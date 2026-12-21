@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clay Pigeon — `{3}` 1/1 Artifact Creature — Bird with Flying.
 //! `{1}, Throw this creature into the air … : If you catch …, prevent all
 //! damage a source of your choice would deal to you this turn and tap this

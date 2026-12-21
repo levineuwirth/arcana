@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ludevic, Necro-Alchemist — `{1}{U}{R}` 1/4 Legendary Human Wizard.
 //! "At the beginning of each player's end step, that player may draw a card if
 //! a player other than you lost life this turn."

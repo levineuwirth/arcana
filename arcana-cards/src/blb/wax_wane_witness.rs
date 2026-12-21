@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wax-Wane Witness — `{3}{W}` 2/4 Bat Cleric with Flying and Vigilance.
 //!
 //! "Whenever you gain or lose life during your turn, this creature gets

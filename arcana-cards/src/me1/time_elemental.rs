@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Time Elemental — `{2}{U}` 0/2 Elemental.
 //! "When this creature attacks or blocks, at end of combat, sacrifice it
 //! and it deals 5 damage to you."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azorius Aethermage — `{1}{W}{U}` 1/1 Human Wizard.
 //! "Whenever a permanent is returned to your hand, you may pay {1}.
 //! If you do, draw a card."

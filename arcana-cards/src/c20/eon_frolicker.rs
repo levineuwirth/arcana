@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eon Frolicker — `{2}{U}{U}` 5/5 Elemental Otter.
 //! Flying.
 //! When this creature enters, if you cast it, target opponent takes an

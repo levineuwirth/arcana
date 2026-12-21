@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torchling — `{3}{R}{R}` 3/3 Shapeshifter.
 //! "{R}: Untap this creature.
 //! {R}: Target creature blocks this creature this turn if able.

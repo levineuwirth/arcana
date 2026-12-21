@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minamo's Meddling — `{2}{U}{U}` instant. "Counter target spell.
 //! That spell's controller reveals their hand, then discards each
 //! card with the same name as a card spliced onto that spell."

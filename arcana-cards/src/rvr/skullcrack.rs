@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skullcrack — `{1}{R}` instant. "Players can't gain life this turn.
 //! Damage can't be prevented this turn. Skullcrack deals 3 damage to
 //! target player or planeswalker."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ulrich's Kindred — `{2}{R}` 3/2 Wolf with Trample.
 //! "{3}{G}: Target attacking Wolf or Werewolf gains indestructible
 //! until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sungrass Egg — `{1}` artifact (Odyssey).
 //! "{2}, {T}, Sacrifice this artifact: Add {G}{W}. Draw a card."
 //!

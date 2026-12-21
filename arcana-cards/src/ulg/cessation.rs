@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cessation — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack. When this Aura is
 //!  put into a graveyard from the battlefield, return it to its owner's

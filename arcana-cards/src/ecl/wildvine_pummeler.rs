@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wildvine Pummeler — `{6}{G}` 6/5 Giant Berserker with Reach and Trample.
 //! "Vivid — This spell costs {1} less to cast for each color among permanents
 //!  you control.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kalastria Highborn — `{B}{B}` 2/2 black creature. "Whenever this creature or
 //! another Vampire you control dies, you may pay {B}. If you do, target player
 //! loses 2 life and you gain 2 life."

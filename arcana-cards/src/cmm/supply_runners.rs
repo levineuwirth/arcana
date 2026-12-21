@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Supply Runners — `{4}{W}` 2/2 white Dog.
 //! "When this creature enters, put a +1/+1 counter on each other creature
 //! you control."

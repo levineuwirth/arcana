@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nissa, Ascended Animist — `{3}{G}{G}{G/P}{G/P}` Legendary Planeswalker —
 //! Nissa, starting loyalty 7 — colors G.
 //!

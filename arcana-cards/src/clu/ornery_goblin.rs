@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ornery Goblin — `{1}{R}` 2/1 red Creature — Goblin Warrior.
 //! "Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage
 //! to that creature."

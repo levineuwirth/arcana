@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aerith, Last Ancient — `{2}{G}{W}` 3/5 Legendary Human Cleric Druid
 //! with Lifelink.
 //! "Raise — At the beginning of your end step, if you gained life this

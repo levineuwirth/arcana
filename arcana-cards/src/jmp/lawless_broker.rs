@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lawless Broker — `{2}{B}` 3/2 Aetherborn Rogue.
 //! "When this creature dies, put a +1/+1 counter on target creature
 //! you control."

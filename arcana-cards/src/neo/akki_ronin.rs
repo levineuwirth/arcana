@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akki Ronin — `{1}{R}` 1/3 red Goblin Samurai.
 //! "Whenever a Samurai or Warrior you control attacks alone, you may discard a card.
 //! If you do, draw a card."

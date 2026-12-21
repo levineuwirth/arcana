@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fresh Start — `{1}{U}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets -5/-0 and loses all
 //!  abilities."

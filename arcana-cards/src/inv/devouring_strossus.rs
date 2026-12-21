@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devouring Strossus — `{5}{B}{B}{B}` 9/9 Phyrexian Horror with Flying
 //! and Trample.
 //!

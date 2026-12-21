@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Damage prevented "to you" is prevented to its controller only, not to
 //! every player (A1.5et). A shield that a spell or an ability sets up is
 //! its controller's, also when that is not player 0.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oathsworn Knight — `{1}{B}{B}` 0/0 Human Knight.
 //!
 //! Oracle:

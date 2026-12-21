@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spined Wurm — vanilla 5/4 green creature for `{4}{G}`.
 //! No abilities; pure stats.
 

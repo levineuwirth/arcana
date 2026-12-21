@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dimir Doppelganger — `{1}{U}{B}` 0/2 blue/black Shapeshifter.
 //! "{1}{U}{B}: Exile target creature card from a graveyard. This creature
 //! becomes a copy of that card, except it has this ability."

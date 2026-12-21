@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Fangs — `{1}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 and has trample.
 //!  When a creature with mana value 6 or greater enters, you may return this

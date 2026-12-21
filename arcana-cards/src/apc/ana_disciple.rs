@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ana Disciple — `{G}` 1/1 Human Wizard (green).
 //! `{U}, {T}: Target creature gains flying until end of turn.`
 //! `{B}, {T}: Target creature gets -2/-0 until end of turn.`

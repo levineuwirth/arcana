@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Ascension — `{1}{W}` instant. "Exile target creature or
 //! planeswalker. Its controller creates a 4/4 white Angel creature
 //! token with flying."

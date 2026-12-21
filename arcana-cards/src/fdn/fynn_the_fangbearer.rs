@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fynn, the Fangbearer — `{1}{G}` 1/3 Legendary Human Warrior.
 //! Deathtouch.
 //! Whenever a creature you control with deathtouch deals combat damage to a

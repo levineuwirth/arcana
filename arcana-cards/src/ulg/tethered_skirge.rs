@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tethered Skirge — `{2}{B}` 2/2 Phyrexian Imp with Flying.
 //! Whenever this creature becomes the target of a spell or ability, you lose 1 life.
 

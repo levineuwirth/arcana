@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beacon of Destiny — `{1}{W}` 1/3 white Human Cleric.
 //! `{T}: The next time a source of your choice would deal damage to you this turn, that damage is dealt to this creature instead.`
 //! GAP: Damage redirection replacement effect not modeled in engine effect catalog.

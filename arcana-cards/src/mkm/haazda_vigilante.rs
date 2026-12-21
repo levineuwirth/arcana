@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haazda Vigilante — `{4}{W}` 4/4 white Giant Soldier.
 //! "Whenever this creature enters or attacks, put a +1/+1 counter on target
 //! creature you control with power 2 or less."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quicksilver Dagger — `{1}{U}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has '{T}: This creature deals 1
 //!  damage to target player or planeswalker. You draw a card.'"

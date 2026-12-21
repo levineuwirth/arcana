@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alela, Cunning Conqueror — `{2}{U}{B}` 2/4 Legendary Faerie Warlock.
 //! * Flying (keyword)
 //! * "Whenever you cast your first spell during each opponent's turn, create a

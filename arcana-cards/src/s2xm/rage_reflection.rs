@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rage Reflection — `{4}{R}{R}` enchantment. "Creatures you control
 //! have double strike."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Succumb to the Cold — `{2}{U}` instant. "Tap one or two target
 //! creatures an opponent controls. Put a stun counter on each of
 //! them."

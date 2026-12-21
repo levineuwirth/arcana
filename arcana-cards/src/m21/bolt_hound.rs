@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bolt Hound — `{2}{R}` 2/2 Creature — Elemental Dog.
 //! Haste.
 //! "Whenever this creature attacks, other creatures you control get +1/+0

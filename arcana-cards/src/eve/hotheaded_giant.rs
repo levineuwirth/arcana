@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hotheaded Giant — `{3}{R}` 4/4 Giant Warrior with Haste.
 //!
 //! Oracle:

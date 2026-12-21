@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maned Serval — `{1}{W}` 1/4 Cat with Vigilance.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grotesque Mutation — `{1}{B}` instant. "Target creature gets +3/+1
 //! and gains lifelink until end of turn."
 

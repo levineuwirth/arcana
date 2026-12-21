@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Locke Cole — `{1}{U}{B}` 2/3 Legendary Human Rogue with Deathtouch
 //! and Lifelink.
 //!

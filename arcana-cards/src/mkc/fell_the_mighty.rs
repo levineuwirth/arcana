@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fell the Mighty — `{4}{W}` sorcery, "Destroy all creatures with
 //! power greater than target creature's power."
 

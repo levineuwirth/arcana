@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Icatian Infantry — `{W}` 1/1 Creature — Human Soldier.
 //!
 //! Oracle:

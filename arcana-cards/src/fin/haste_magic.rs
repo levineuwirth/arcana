@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haste Magic — `{1}{R}` instant. "Target creature gets +3/+1 and
 //! gains haste until end of turn. Exile the top card of your library.
 //! You may play it until your next end step." The play-from-exile

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mesa Cavalier — `{2}{W}` 2/1 Human Knight with Flying.
 //!
 //! Oracle:

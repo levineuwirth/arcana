@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leering Emblem — `{2}` artifact — Equipment. "Whenever you cast a
 //! spell, equipped creature gets +2/+2 until end of turn. Equip {2}"
 //!

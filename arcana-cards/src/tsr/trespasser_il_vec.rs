@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trespasser il-Vec — `{2}{B}` 3/1 Creature — Human Rogue.
 //! Discard a card: This creature gains shadow until end of turn.
 

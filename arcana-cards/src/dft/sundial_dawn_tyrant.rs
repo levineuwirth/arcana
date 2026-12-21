@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sundial, Dawn Tyrant — vanilla 3/3 legendary white artifact creature for `{1}{W}`.
 //! Legendary Artifact Creature — Construct. No abilities, pure stats.
 

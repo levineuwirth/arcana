@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balmor, Battlemage Captain — `{U}{R}` 1/3 Legendary Bird Wizard with Flying.
 //! Whenever you cast an instant or sorcery spell, creatures you control get
 //! +1/+0 and gain trample until end of turn.

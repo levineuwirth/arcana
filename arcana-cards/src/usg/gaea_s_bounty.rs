@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gaea's Bounty — `{2}{G}` sorcery. "Search your library for up to two
 //! Forest cards, reveal those cards, put them into your hand, then
 //! shuffle."

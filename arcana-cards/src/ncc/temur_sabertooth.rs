@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temur Sabertooth — `{2}{G}{G}` 4/3 green Cat.
 //! "{1}{G}: You may return another creature you control to its owner's hand.
 //! If you do, this creature gains indestructible until end of turn."

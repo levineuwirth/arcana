@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torch Fiend — `{1}{R}` 2/1 red Devil.
 //! `{R}, Sacrifice this creature: Destroy target artifact.`
 

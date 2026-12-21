@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Supreme Exemplar — `{6}{U}` 10/10 Elemental with Flying.
 //! Champion an Elemental.
 //!

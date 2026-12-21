@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captain Howler, Sea Scourge — `{2}{U}{R}` 5/4 Legendary Creature — Shark Pirate.
 //! Ward—{2}, Pay 2 life.
 //! Whenever you discard one or more cards, target creature gets +2/+0 until

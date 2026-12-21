@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Priest of Forgotten Gods — `{1}{B}` 1/2 black Human Cleric.
 //! "{T}, Sacrifice two other creatures: Any number of target players each
 //! lose 2 life and sacrifice a creature of their choice. You add {B}{B} and

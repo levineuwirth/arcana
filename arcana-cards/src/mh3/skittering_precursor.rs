@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skittering Precursor — `{2}{R}` 3/3 Creature — Eldrazi Drone.
 //!
 //! * Devoid (this card is colorless).

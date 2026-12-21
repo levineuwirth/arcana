@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nissa, Vital Force — `{3}{G}{G}` Legendary Planeswalker — Nissa, starting loyalty 5.
 //!
 //! +1: Untap target land you control. Until your next turn, it becomes a 5/5

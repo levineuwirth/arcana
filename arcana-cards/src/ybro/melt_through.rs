@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Melt Through — `{R}` instant. Deals 2 damage to any target. If it's
 //! a creature, it perpetually gains "damage isn't removed during
 //! cleanup". (Perpetual effect not modeled.)

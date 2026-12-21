@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hold for Ransom — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack or block and has
 //!  \"{7}: Hold for Ransom's controller sacrifices it and draws a card.

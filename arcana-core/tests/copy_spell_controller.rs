@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! CR 707.10 / CR 112.2 / CR 115.5: `Effect::CopySpell` creates the copy
 //! under the resolving spell or ability's controller (and owner), prompts that
 //! controller for new targets only when legal targets exist, and never offers

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vendilion Clique — `{1}{U}{U}` 3/1 Legendary Faerie Wizard with Flash and
 //! Flying. "When Vendilion Clique enters, look at target player's hand. You may
 //! choose a nonland card from it. If you do, that player reveals the chosen

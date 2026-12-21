@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Judge of Height — `{3}{R}{W}` 0/6 Legendary Giant Wizard with Trample.
 //! "The Judge of Height gets +1/+0 for each creature on the battlefield that
 //!  it's taller than. (A creature's height = its toughness plus its mana value.)"

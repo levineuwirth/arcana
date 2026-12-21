@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Embersmith — `{1}{R}` 2/1 red Human Artificer.
 //! "Whenever you cast an artifact spell, you may pay {1}. If you do,
 //! this creature deals 1 damage to any target."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coal Golem — `{5}` 3/3 colorless Artifact Creature — Golem.
 //! "{3}, Sacrifice this creature: Add {R}{R}{R}."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Apostle — `{3}{R}` 3/3 red Astartes Warlock.
 //! Gift of Chaos — `{3}, {T}: The next noncreature spell you cast this
 //! turn has cascade.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pheres-Band Warchief — `{3}{G}` 3/3 Centaur Warrior with Vigilance
 //! and Trample.
 //!

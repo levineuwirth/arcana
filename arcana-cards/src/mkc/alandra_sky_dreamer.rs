@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alandra, Sky Dreamer — `{2}{U}{U}` 2/4 Legendary Merfolk Wizard (blue).
 //! "Whenever you draw your second card each turn, create a 2/2 blue Drake
 //! creature token with flying."

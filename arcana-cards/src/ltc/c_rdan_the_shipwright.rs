@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Círdan the Shipwright — `{3}{G}{U}` 3/4 Legendary Elf Noble.
 //! Vigilance.
 //! Secret council — Whenever Círdan enters or attacks, each player

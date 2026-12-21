@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Master of Winds — `{2}{U}{U}` 1/5 Sphinx Wizard with Flying.
 //!
 //! Oracle:

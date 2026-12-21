@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rendclaw Trow — `{2}{B/G}` 2/2 Troll with Wither and Persist.
 //!
 //! * Wither

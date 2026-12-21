@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nantuko Shade — `{B}{B}` 2/1 black Insect Shade.
 //! "{B}: This creature gets +1/+1 until end of turn."
 

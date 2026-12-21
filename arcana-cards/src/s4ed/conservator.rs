@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conservator — `{4}` artifact (Mirage, 1996).
 //! "{3}, {T}: Prevent the next 2 damage that would be dealt to you this
 //! turn."

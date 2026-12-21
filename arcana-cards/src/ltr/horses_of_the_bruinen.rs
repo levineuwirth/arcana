@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horses of the Bruinen — `{3}{U}{U}` sorcery. "Return up to two
 //! target creatures to their owners' hands. Scry 1. The Ring tempts
 //! you." Ring isn't catalog; emit bounces (up to 2 targets) + Scry.

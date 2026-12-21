@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loxodon Sergeant — `{3}{W}` 3/3 Elephant Soldier with Vigilance.
 //! "Vigilance
 //!  When this creature enters, other creatures you control gain vigilance

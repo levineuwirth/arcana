@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atraxa, Grand Unifier — `{3}{G}{W}{U}{B}` 7/7 Legendary Phyrexian Angel.
 //! Flying, vigilance, deathtouch, lifelink.
 //! "When Atraxa enters, reveal the top ten cards of your library. For each

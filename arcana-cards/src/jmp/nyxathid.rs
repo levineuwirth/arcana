@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nyxathid — `{1}{B}{B}` 7/7 Elemental.
 //!
 //! Oracle:

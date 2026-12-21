@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seismic Shift — `{3}{R}` sorcery. "Destroy target land. Up to two
 //! target creatures can't block this turn." Can't-block-this-turn
 //! grant is not in catalog; emit only the land destroy.

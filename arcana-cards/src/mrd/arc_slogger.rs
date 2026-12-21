@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arc-Slogger — `{3}{R}{R}` 4/5 red Beast.
 //! "{R}, Exile the top ten cards of your library: This creature deals 2 damage to any target."
 //!

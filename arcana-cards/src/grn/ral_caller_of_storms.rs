@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ral, Caller of Storms — `{4}{U}{R}` Legendary Planeswalker — Ral,
 //! starting loyalty 5.
 //!

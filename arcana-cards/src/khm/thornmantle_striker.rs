@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thornmantle Striker — `{4}{B}` 4/3 Elf Rogue.
 //!
 //! Oracle (ETB, "choose one"):

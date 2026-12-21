@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steady Aim — `{1}{G}` instant. "Untap target creature. It gets
 //! +1/+4 and gains reach until end of turn."
 

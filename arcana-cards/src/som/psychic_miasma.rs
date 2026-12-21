@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psychic Miasma — `{1}{B}` sorcery. Target player discards a card.
 //! If a land card is discarded this way, return Psychic Miasma to its
 //! owner's hand.

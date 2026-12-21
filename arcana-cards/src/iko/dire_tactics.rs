@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dire Tactics — `{W}{B}` instant. "Exile target creature. If you don't
 //! control a Human, you lose life equal to that creature's toughness." The
 //! conditional life loss reads the exiled creature's toughness; toughness

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Curiosity Crafter — `{3}{U}` 3/3 Bird Wizard with Flying.
 //! "You have no maximum hand size" (a static) is GAP'd.
 //! "Whenever a creature token you control deals combat damage to a player,

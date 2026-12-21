@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desert of the Indomitable — nonbasic land, subtype Desert.
 //! "This land enters tapped."
 //! "{T}: Add {G}."

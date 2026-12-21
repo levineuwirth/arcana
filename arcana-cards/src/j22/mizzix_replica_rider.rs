@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mizzix, Replica Rider — `{4}{R}` 4/5 Legendary Goblin Wizard with Flying.
 //! "Whenever you cast a spell from anywhere other than your hand, you may
 //! pay {1}{U/R}. If you do, copy that spell and you may choose new targets

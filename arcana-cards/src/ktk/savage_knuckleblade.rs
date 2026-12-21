@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savage Knuckleblade — `{G}{U}{R}` 4/4 Ogre Warrior.
 //!
 //! Oracle:

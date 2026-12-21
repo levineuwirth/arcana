@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Groundling Pouncer — `{1}{G/U}` 2/1 green/blue Faerie.
 //! "{G/U}: This creature gets +1/+3 and gains flying until end of turn.
 //! Activate only once each turn and only if an opponent controls a creature with flying."

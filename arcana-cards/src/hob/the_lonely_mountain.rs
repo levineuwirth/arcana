@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Lonely Mountain — Land — Mountain.
 //! "({T}: Add {R}.)"
 //! "This land enters tapped unless you control an Equipment."

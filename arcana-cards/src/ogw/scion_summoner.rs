@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scion Summoner — `{2}{G}` 2/2 Eldrazi Drone (Devoid → colorless).
 //!
 //! Oracle:

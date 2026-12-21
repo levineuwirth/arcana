@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geralf's Messenger — `{B}{B}{B}` 3/2 Zombie with Undying.
 //!
 //! Oracle:

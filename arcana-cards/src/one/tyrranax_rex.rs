@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyrranax Rex — `{4}{G}{G}{G}` 8/8 green Phyrexian Dinosaur.
 //!
 //! GAP (static): "This spell can't be countered." — uncounterable static is

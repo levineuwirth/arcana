@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Day's Undoing — `{2}{U}` sorcery. "Each player shuffles their
 //! hand and graveyard into their library, then draws seven cards. If
 //! it's your turn, end the turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burn Away — `{4}{R}` instant. "Burn Away deals 6 damage to target
 //! creature. When that creature dies this turn, exile its
 //! controller's graveyard."

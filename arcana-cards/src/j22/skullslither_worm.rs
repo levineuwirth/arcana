@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skullslither Worm — `{3}{B}` 3/3 black creature (Worm).
 //! "When this creature enters, each opponent discards a card. For each
 //! opponent who can't, put two +1/+1 counters on this creature."

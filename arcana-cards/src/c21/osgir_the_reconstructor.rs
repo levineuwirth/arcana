@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Osgir, the Reconstructor — `{2}{R}{W}` 4/4 Legendary Giant
 //! Artificer with Vigilance.
 //! "{1}, Sacrifice an artifact: Target creature you control gets

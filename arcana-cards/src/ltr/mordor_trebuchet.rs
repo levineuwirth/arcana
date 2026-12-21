@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mordor Trebuchet — `{2}{B}` 1/4 Artifact Creature — Wall.
 //!
 //! "Defender

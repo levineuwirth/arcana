@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Gargantua — `{4}{B}{B}` 4/4 Phyrexian Horror. "When this
 //! creature enters, you draw two cards and you lose 2 life."
 

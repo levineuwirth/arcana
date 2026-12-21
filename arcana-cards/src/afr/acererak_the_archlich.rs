@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Acererak the Archlich — `{2}{B}` 5/5 Legendary Zombie Wizard.
 //! When Acererak enters, if you haven't completed Tomb of Annihilation,
 //! return it to hand and venture into the dungeon.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veldrane of Sengir — `{5}{B}{B}` 5/5 black Legendary Human Rogue.
 //! "{1}{B}{B}: Veldrane gets -3/-0 and gains forestwalk until end of turn."
 

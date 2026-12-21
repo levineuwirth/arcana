@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trickster's Talisman — `{U}` artifact — Equipment (blue).
 //! "Invoke Duplicity — Equipped creature gets +1/+1 and has 'Whenever
 //! this creature deals combat damage to a player, you may sacrifice

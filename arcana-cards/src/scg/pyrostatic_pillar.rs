@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyrostatic Pillar — `{1}{R}` enchantment.
 //! "Whenever a player casts a spell with mana value 3 or less, this
 //! enchantment deals 2 damage to that player."

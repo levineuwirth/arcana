@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diamond Mare — `{2}` 1/3 Artifact Creature — Horse.
 //! "As this creature enters, choose a color.
 //!  Whenever you cast a spell of the chosen color, you gain 1 life."

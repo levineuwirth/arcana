@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seeds of Innocence — `{1}{G}{G}` sorcery. "Destroy all artifacts.
 //! They can't be regenerated. The controller of each of those
 //! artifacts gains life equal to its mana value."

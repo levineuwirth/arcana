@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Basim Ibn Ishaq — `{U}{B}` 2/2 Legendary Human Assassin.
 //! Whenever you cast a historic spell, draw a card and Basim can't be blocked
 //!   this turn. Triggers only once each turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Cabbage Merchant — `{2}{G}` 2/2 Legendary Human Citizen.
 //! * "Whenever an opponent casts a noncreature spell, create a Food token." —
 //!   wired as a SpellCast (opponent, noncreature) trigger minting a Food

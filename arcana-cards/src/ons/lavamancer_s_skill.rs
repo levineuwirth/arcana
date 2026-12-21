@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lavamancer's Skill — `{1}{R}` enchantment — Aura.
 //! "Enchant creature
 //!  Enchanted creature has \"{T}: This creature deals 1 damage to target

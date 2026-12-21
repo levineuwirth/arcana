@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mutagen Connoisseur — `{1}{G}{U}` 0/5 Vedalken Mutant with Flying and
 //! Vigilance. "This creature gets +1/+0 for each transformed permanent
 //! you control." (Static continuous self-pump — GAP'd below.)

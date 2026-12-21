@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Felothar, Dawn of the Abzan — `{W}{B}{G}` 3/3 Legendary Human Warrior with
 //! Trample.
 //! Whenever Felothar enters or attacks, you may sacrifice a nonland permanent.

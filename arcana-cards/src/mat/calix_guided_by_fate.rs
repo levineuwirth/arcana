@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Calix, Guided by Fate — `{1}{G}{W}` 2/2 Legendary Enchantment Creature —
 //! Human Druid.
 //! Constellation — Whenever Calix or another enchantment you control enters,

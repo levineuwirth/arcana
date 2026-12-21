@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reaping Willow — `{1}{W/B}{W/B}{W/B}` 3/6 Treefolk Cleric with Lifelink.
 //!
 //! Oracle:

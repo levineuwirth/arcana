@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corrupting Licid — `{2}{B}` 2/2 Licid.
 //!
 //! * `{B}, {T}: This creature loses this ability and becomes an Aura

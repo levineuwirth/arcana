@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taken by Nightmares — `{2}{B}{B}` instant. "Exile target creature.
 //! If you control an enchantment, scry 2."
 

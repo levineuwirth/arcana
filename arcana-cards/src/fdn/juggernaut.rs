@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Juggernaut — `{4}` 5/3 colorless Artifact Creature — Juggernaut.
 //!
 //!  * "This creature attacks each combat if able" — wired as a SELF

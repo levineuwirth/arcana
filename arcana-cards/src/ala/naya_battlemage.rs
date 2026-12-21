@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Naya Battlemage — `{2}{G}` 2/2 Human Shaman.
 //! "{R}, {T}: Target creature gets +2/+0 until end of turn."
 //! "{W}, {T}: Tap target creature."

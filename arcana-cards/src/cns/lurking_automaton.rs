@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lurking Automaton — `{5}` 0/0 Artifact Creature — Construct.
 //! "Reveal this card as you draft it and note how many cards you've drafted
 //!  this draft round, including this card. This creature enters with X +1/+1

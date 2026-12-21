@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Star Charter — `{3}{W}` 3/1 Bat Cleric with Flying.
 //!
 //! Oracle:

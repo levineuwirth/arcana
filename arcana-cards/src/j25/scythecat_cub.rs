@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scythecat Cub — `{1}{G}` 2/2 Cat (G) with Trample.
 //! Landfall: whenever a land you control enters, put a +1/+1 counter on target
 //! creature you control. The "if this is the second resolution this turn, double the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spy Kit — `{2}` artifact — Equipment.
 //! "Equipped creature gets +1/+1 and has all names of nonlegendary
 //! creature cards in addition to its name. Equip {2}." The +1/+1 half is

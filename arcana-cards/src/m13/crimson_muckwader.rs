@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crimson Muckwader — `{1}{R}` 2/1 Creature — Lizard.
 //! This creature gets +1/+1 as long as you control a Swamp.
 //!   GAP: a conditional continuous static buff is not a triggered/activated ability.

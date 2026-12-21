@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Danitha, Benalia's Hope — `{4}{W}` 4/4 Legendary Human Knight with
 //! First strike, Vigilance, and Lifelink. "When Danitha enters, you may
 //! put an Aura or Equipment card from your hand or graveyard onto the

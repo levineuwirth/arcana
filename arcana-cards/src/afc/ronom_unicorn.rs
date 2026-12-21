@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ronom Unicorn — `{1}{W}` 2/2 Unicorn.
 //! `Sacrifice this creature: Destroy target enchantment.`
 

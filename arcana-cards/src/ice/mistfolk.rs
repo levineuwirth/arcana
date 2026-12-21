@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistfolk — `{U}{U}` 1/2 Illusion.
 //! `{U}: Counter target spell that targets this creature.`
 //! GAP (narrowed): the "targets this creature" restriction can't be expressed in

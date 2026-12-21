@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cephalid Coliseum — nonbasic land (Odyssey, 2001).
 //! "{T}: Add {U}. This land deals 1 damage to you." and
 //! "Threshold — {U}, {T}, Sacrifice this land: Target player draws

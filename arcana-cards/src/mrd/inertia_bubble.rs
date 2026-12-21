@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inertia Bubble — `{1}{U}` enchantment — Aura.
 //! "Enchant artifact. Enchanted artifact doesn't untap during its
 //!  controller's untap step."

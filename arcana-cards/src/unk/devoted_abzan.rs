@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devoted Abzan — `{B}` 1/1 black Dog Cleric. "{5}, {T}: You draw a card and lose
 //! 1 life. This ability costs X less to activate, where X is your devotion to Abzan."
 //! The devotion-based reduction (W/B/G mana symbols among the mana costs of

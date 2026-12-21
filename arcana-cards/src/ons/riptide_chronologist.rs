@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riptide Chronologist — `{3}{U}{U}` 1/3 Human Wizard.
 //! `{U}, Sacrifice this creature: Untap all creatures of the creature type of your choice.`
 //! GAP: "choose a creature type" — no Effect for player-chosen subtype + ForEach untap.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avaricious Dragon — `{2}{R}{R}` 4/4 Dragon with Flying.
 //! "At the beginning of your draw step, draw an additional card.
 //!  At the beginning of your end step, discard your hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twilight Diviner — `{2}{B}` 3/3 black Elf Cleric.
 //!
 //! * "When this creature enters, surveil 2." → `SelfEntersBattlefield`

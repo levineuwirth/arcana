@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maze Glider — `{5}{U}` 3/5 Elemental with Flying.
 //! "Multicolored creatures you control have flying."
 //!

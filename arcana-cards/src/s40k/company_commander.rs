@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Company Commander — `{2}{W}{B}` 2/4 white/black Human Soldier.
 //! "Command Section — When this creature enters, create a number of 1/1 white Soldier
 //! creature tokens equal to the number of opponents you have."

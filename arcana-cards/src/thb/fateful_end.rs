@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fateful End — `{2}{R}` instant. "Fateful End deals 3 damage to any
 //! target. Scry 1."
 

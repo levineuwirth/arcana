@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vindicate — `{1}{W}{B}` sorcery. "Destroy target permanent."
 
 use arcana_core::effects::Effect;

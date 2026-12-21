@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Electrozoa — `{2}{U}` 3/1 Jellyfish with Flash and Flying.
 //! "When this creature enters, you get {E}{E} (two energy counters)."
 //! "At the beginning of your first main phase, tap this creature unless you

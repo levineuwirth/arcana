@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Accursed Centaur — `{B}` 2/2 Creature — Zombie Centaur.
 //! "When this creature enters, sacrifice a creature."
 

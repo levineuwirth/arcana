@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vodalian Mindsinger — `{1}{U}{U}` 2/2 Creature — Merfolk Wizard.
 //!
 //! * Kicker {1}{R} and/or {1}{G} — Kicker is not an expressible keyword

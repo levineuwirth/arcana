@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stealer of Secrets — `{2}{U}` 2/2 blue Human Rogue.
 //! "Whenever this creature deals combat damage to a player, draw a card."
 

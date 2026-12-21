@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaya, Bane of the Dead — `{3}{W/B}{W/B}{W/B}` Legendary Planeswalker — Kaya, starting loyalty 5.
 //!
 //! Static: "Your opponents and permanents your opponents control with hexproof

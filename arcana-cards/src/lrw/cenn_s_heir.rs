@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cenn's Heir — `{1}{W}` 1/1 white creature. "Whenever this creature
 //! attacks, it gets +1/+1 until end of turn for each other attacking
 //! Kithkin."

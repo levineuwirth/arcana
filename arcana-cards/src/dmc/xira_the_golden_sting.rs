@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xira, the Golden Sting — `{1}{B}{R}{G}` 3/3 Legendary Insect Assassin.
 //! Flying, haste.
 //! "Whenever Xira attacks, put an egg counter on another target creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul of Shandalar — `{4}{R}{R}` 6/6 Avatar with First strike.
 //!
 //! Oracle:

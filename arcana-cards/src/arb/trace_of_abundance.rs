@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trace of Abundance — `{R/W}{G}` enchantment — Aura.
 //! "Enchant land.
 //!  Enchanted land has shroud.

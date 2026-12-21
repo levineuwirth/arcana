@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Destructive Revelry — `{R}{G}` instant. Destroy target artifact or
 //! enchantment. Deals 2 damage to that permanent's controller.
 

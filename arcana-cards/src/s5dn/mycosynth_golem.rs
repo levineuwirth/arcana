@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mycosynth Golem — `{11}` 4/5 Artifact Creature — Golem.
 //!
 //! Oracle:

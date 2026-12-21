@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reputable Merchant — `{2/W}{2/B}{2/G}` 2/2 white-black-green Creature —
 //! Human Citizen.
 //! "When this creature enters or dies, put a +1/+1 counter on target creature

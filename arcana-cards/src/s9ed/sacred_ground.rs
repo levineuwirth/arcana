@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sacred Ground — `{1}{W}` enchantment.
 //! "Whenever a spell or ability an opponent controls causes a land to
 //! be put into your graveyard from the battlefield, return that card to

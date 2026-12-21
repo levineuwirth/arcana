@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Session-layer integration tests.
 //!
 //! These exercise `GameSession` end-to-end against a real seed

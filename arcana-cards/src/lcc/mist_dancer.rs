@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mist Dancer — `{4}{U}` 3/3 Merfolk Wizard with Flying.
 //! "Flying. Other Merfolk you control get +1/+0 and have flying. Encore
 //! {5}{U}{U}."

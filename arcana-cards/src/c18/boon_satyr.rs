@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boon Satyr — `{1}{G}{G}` 4/2 Enchantment Creature — Satyr, with Flash.
 //! "Flash. Bestow {3}{G}{G}. Enchanted creature gets +4/+2."
 //!

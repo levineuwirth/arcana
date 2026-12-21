@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gornog, the Red Reaper — `{2}{R}` 2/3 Legendary Minotaur Warrior with Haste.
 //! Cowards can't block Warriors (GAP: static combat restriction).
 //! Whenever one or more Warriors you control attack a player, target creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Butcher's Glee — `{2}{B}` instant. "Target creature gets +3/+0
 //! and gains lifelink until end of turn. Regenerate it."
 

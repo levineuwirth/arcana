@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nature's Spiral — `{1}{G}` sorcery. "Return target permanent card from
 //! your graveyard to your hand."
 

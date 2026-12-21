@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shielded Aether Thief — `{1}{U}` 0/4 Vedalken Rogue with Flash.
 //! "Whenever this creature blocks, you get {E} (an energy counter)." and
 //! "{T}, Pay {E}{E}{E}: Draw a card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sawblade Skinripper — `{1}{B}{R}` 3/2 Human Assassin with Menace.
 //! "{2}, Sacrifice another creature or enchantment: Put a +1/+1 counter on this
 //! creature. At the beginning of your end step, if you sacrificed one or more

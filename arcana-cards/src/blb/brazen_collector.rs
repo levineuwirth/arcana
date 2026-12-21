@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brazen Collector — `{1}{R}` 2/1 Raccoon Rogue with First strike.
 //! Whenever it attacks, add {R}. (The "you don't lose this mana as steps
 //! and phases end" persistence rider is GAP'd.)

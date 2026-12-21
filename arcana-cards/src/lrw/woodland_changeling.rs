@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodland Changeling — `{1}{G}` 2/2 Shapeshifter with Changeling.
 //! Lorwyn common; a green Shapeshifter that is every creature type
 //! simultaneously due to the Changeling ability.

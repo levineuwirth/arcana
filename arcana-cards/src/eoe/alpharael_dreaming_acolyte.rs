@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alpharael, Dreaming Acolyte — `{1}{U}{B}` 2/3 Legendary Human Cleric.
 //!
 //! When Alpharael enters, draw two cards. Then discard two cards unless

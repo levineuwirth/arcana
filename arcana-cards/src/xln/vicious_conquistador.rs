@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vicious Conquistador — `{B}` 1/2 black Vampire Soldier. "Whenever this
 //! creature attacks, each opponent loses 1 life." Attack trigger; each opponent
 //! loses 1 life.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aurora Awakener — `{6}{G}` 7/7 Giant Druid. Trample.
 //! "Vivid — When this creature enters, reveal cards from the top of your library
 //! until you reveal X permanent cards, where X is the number of colors among

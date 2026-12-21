@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amalia Benavides Aguirre — `{W}{B}` 2/2 Legendary Vampire Scout.
 //! Ward—Pay 3 life. "Whenever you gain life, Amalia explores. Then
 //! destroy all other creatures if its power is exactly 20."

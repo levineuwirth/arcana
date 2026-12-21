@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duskborne Skymarcher — `{W}` 1/1 Vampire Cleric.
 //! Flying.
 //! `{W}, {T}: Target attacking Vampire gets +1/+1 until end of turn.`

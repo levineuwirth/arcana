@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magebane Lizard — `{1}{R}` 1/4 red Lizard.
 //! "Whenever a player casts a noncreature spell, this creature deals
 //! damage to that player equal to the number of noncreature spells

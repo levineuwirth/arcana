@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mechanical Mobster — `{3}` 2/1 colorless Artifact Creature — Human Robot Villain.
 //! Keywords: Connive (not in engine keyword list; omitted).
 //! "When this creature enters, exile up to one target card from a graveyard.

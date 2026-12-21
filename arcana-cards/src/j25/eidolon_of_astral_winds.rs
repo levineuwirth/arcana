@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eidolon of Astral Winds — `{2}{W}` 2/4 Enchantment Creature — Spirit.
 //! Vigilance.
 //! Constellation — Whenever this creature or another enchantment you

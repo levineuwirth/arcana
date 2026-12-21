@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! MagicConsecrated Sphinx — `{4}{U}{U}` 4/6 Sphinx with Flying.
 //! Whenever an opponent draws a card, choose one that hasn't been chosen:
 //! make a Gamer token / Investigate / make a Treasure / exile-and-return.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blink of an Eye — `{1}{U}` instant, "Kicker {1}{U}. Return target nonland
 //! permanent to its owner's hand. If this spell was kicked, draw a card."
 

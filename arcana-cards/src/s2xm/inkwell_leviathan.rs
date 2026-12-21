@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inkwell Leviathan — `{7}{U}{U}` 7/11 Artifact Creature — Leviathan.
 //!
 //! * Trample (keyword).

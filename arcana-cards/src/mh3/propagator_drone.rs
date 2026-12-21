@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Propagator Drone — `{1}{G}` 2/2 colorless (Devoid) Eldrazi Drone.
 //! "Creature tokens you control have evolve." (static — GAP'd)
 //! "{3}{G}: Create a 0/1 colorless Eldrazi Spawn creature token with 'Sacrifice

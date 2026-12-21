@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Umara Entangler — `{1}{U}` 2/1 Merfolk Rogue Ally with Prowess.
 //! A blue merfolk rogue whose Prowess keyword is not yet representable
 //! in the engine's demonstrated API; the keyword list is left empty

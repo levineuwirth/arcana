@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mystic Penitent — {W} 1/1 Human Nomad Mystic.
 //! Vigilance. Threshold — while 7+ cards are in your graveyard, it gets
 //! +1/+1 and has flying.

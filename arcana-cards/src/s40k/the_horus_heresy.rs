@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Horus Heresy — `{3}{U}{B}{R}` blue/black/red Enchantment — Saga.
 //! I — For each opponent, gain control of up to one target nonlegendary creature that player controls
 //!   for as long as this Saga remains on the battlefield.

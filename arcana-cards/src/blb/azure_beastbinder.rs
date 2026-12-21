@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azure Beastbinder — `{1}{U}` 1/3 blue Rat Rogue with Vigilance.
 //! "This creature can't be blocked by creatures with power 2 or greater.
 //!  Whenever this creature attacks, up to one target artifact, creature, or

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inspiring Unicorn — `{2}{W}{W}` 2/2 white Unicorn.
 //! "Whenever this creature attacks, creatures you control get +1/+1
 //! until end of turn."

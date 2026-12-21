@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skoa, Embermage — `{4}{R}{R}` 4/4 Legendary Goblin Wizard.
 //! "When Skoa enters, it deals 4 damage to any target."
 //! "Grandeur — Discard another card named Skoa, Embermage, Sacrifice two

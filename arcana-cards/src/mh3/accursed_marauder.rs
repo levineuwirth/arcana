@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Accursed Marauder — `{1}{B}` 2/1 black Zombie Warrior. "When this creature
 //! enters, each player sacrifices a nontoken creature of their choice."
 

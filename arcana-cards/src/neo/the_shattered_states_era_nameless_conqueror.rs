@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Shattered States Era // Nameless Conqueror — transforming Saga // creature DFC.
 //!
 //! Front (The Shattered States Era): {4}{R} Enchantment — Saga.

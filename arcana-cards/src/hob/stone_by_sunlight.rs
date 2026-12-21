@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stone by Sunlight — `{1}{W}` instant.
 //! "Choose one —
 //! • Destroy target creature with power 4 or greater.

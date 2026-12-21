@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! On Serra's Wings — `{3}{W}` legendary enchantment — Aura.
 //! "Enchant creature.
 //!  Enchanted creature is legendary, gets +1/+1, and has flying, vigilance, and

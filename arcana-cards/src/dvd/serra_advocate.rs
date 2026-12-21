@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serra Advocate — `{3}{W}` 2/2 Angel with Flying.
 //! "{T}: Target attacking or blocking creature gets +2/+2 until end of turn."
 //!

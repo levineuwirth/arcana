@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bleeding Woods — nonbasic land (Innistrad Remastered, 2025).
 //! "This land enters tapped unless a player has 13 or less life." and
 //! "{T}: Add {R} or {G}."

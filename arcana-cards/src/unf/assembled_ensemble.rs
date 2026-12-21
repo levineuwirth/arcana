@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Assembled Ensemble — `{4}{W}` */6 Artifact Creature — Clown Robot Bard.
 //! Vigilance.
 //! Assembled Ensemble's power is equal to the number of Robots you control.

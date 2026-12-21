@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tolarian Terror — `{6}{U}` 5/5 blue Serpent with Ward {2}.
 //! "This spell costs {1} less to cast for each instant and sorcery card
 //! in your graveyard."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Indebted Spirit — `{W}` 1/1 Enchantment Creature — Spirit with
 //! Afterlife 1.
 //!

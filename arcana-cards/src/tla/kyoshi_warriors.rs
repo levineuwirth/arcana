@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kyoshi Warriors — `{3}{W}` 3/3 white Creature — Human Warrior Ally.
 //! "When this creature enters, create a 1/1 white Ally creature token."
 

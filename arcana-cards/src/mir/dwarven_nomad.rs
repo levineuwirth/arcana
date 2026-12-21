@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Nomad — `{2}{R}` 1/1 Dwarf Nomad.
 //! `{T}: Target creature with power 2 or less can't be blocked this turn.`
 //! GAP: No Effect variant for "can't be blocked this turn".

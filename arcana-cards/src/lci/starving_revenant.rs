@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Starving Revenant — `{2}{B}{B}` 4/4 Spirit Horror.
 //! ETB surveil 2 (the "for each card put on top, draw and lose 3 life"
 //! rider is GAP'd — there is no accessor for how many cards surveil sent

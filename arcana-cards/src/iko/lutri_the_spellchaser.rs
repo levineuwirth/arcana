@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lutri, the Spellchaser — `{1}{U/R}{U/R}` 3/2 Legendary Elemental Otter.
 //! Companion (deckbuilding restriction — not a KeywordAbility; GAP).
 //! Flash.

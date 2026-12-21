@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crovax the Cursed — `{2}{B}{B}` 0/0 Legendary Vampire Noble.
 //! "Crovax enters with four +1/+1 counters on it."
 //! "At the beginning of your upkeep, you may sacrifice a creature. If you do,

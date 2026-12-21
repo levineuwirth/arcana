@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guul Draz Mucklord — `{2}{B}` 2/3 Crocodile.
 //! "When this creature dies, put a +1/+1 counter on target creature
 //! you control."

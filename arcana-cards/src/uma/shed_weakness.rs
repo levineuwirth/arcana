@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shed Weakness — `{G}` instant. "Target creature gets +2/+2 until end of
 //! turn. You may remove a -1/-1 counter from it."
 

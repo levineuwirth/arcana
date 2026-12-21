@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Romana II — `{3}{W}` 3/3 Legendary Time Lord Scientist with Vigilance.
 //! "{1}, {T}: Create a tapped token that's a copy of target token that entered
 //!  this turn. Doctor's companion."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nissa, Worldwaker — `{3}{G}{G}` Legendary Planeswalker — Nissa, starting loyalty 3.
 //!
 //! +1: Target land you control becomes a 4/4 Elemental creature with

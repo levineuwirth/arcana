@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veko, Death's Doorkeeper — `{W}{B}` 1/3 Legendary Spirit Cleric.
 //!
 //! Extort

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serra Avatar — `{4}{W}{W}{W}` */* Avatar.
 //! "Serra Avatar's power and toughness are each equal to your life
 //! total." (CDA — Layer 7a self-CDA, installed on ETB.)

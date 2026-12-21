@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kraven's Cats — `{1}{G}` 2/2 green Cat Villain.
 //! "{2}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serene Heart — `{1}{G}` instant. "Destroy all Auras."
 
 use arcana_core::effects::Effect;

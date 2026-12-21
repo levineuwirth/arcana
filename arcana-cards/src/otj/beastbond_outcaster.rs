@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beastbond Outcaster — `{2}{G}` 3/3 Human Druid.
 //! "When this creature enters, if you control a creature with power 4 or
 //! greater, draw a card."

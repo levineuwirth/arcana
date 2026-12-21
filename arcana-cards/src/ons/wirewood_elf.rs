@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wirewood Elf — `{1}{G}` 1/2 Creature — Elf Druid.
 //! `{T}: Add {G}.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disciple of Freyalise // Garden of Freyalise
 //!
 //! Front face: {3}{G}{G}{G} Creature — Elf Druid 3/3

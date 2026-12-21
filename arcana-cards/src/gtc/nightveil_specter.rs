@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightveil Specter — `{U/B}{U/B}{U/B}` 2/3 Specter with Flying.
 //! Whenever this creature deals combat damage to a player, that player
 //! exiles the top card of their library.

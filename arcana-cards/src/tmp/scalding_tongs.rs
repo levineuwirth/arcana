@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scalding Tongs — `{2}` artifact (Tempest).
 //! "At the beginning of your upkeep, if you have three or fewer cards
 //! in hand, this artifact deals 1 damage to target opponent or

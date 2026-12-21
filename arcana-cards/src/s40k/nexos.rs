@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nexos — `{1}{G}` 2/2 green Human Tyranid Advisor.
 //! "Strategic Coordinator — Basic lands you control have '{T}: Add {C}{C}.
 //! Spend this mana only on costs that contain {X}.'"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Konda's Hatamoto — `{1}{W}` 1/2 Human Samurai with Bushido 1.
 //!
 //! "As long as you control a legendary Samurai, this creature gets

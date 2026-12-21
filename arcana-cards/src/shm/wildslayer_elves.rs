@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wildslayer Elves — `{3}{G}` 3/3 Elf Warrior with Wither.
 //! Eventide common; a green Wither creature at 4 mana.
 //!

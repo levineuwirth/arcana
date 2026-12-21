@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Windswift Slice — `{2}{G}` instant. "Target creature you control
 //! deals damage equal to its power to target creature you don't
 //! control. Create a number of 1/1 green Elf Warrior creature tokens

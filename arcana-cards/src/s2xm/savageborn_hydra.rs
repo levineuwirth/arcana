@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savageborn Hydra — `{X}{R}{G}` 0/0 Hydra with Double strike.
 //! "This creature enters with X +1/+1 counters on it.
 //!  {1}{R/G}: Put a +1/+1 counter on this creature. Activate only as a

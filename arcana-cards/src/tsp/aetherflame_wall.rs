@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aetherflame Wall — `{1}{R}` 0/4 Wall with Defender.
 //! "{R}: This creature gets +1/+0 until end of turn."
 //! The shadow-blocking static is not expressible and is GAP'd.

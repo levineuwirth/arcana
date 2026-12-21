@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malakir Blood-Priest — `{1}{B}` 2/1 Vampire Cleric. "When this
 //! creature enters, each opponent loses X life and you gain X life,
 //! where X is the number of creatures in your party. (Your party

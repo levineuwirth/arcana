@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aurelia, Exemplar of Justice — `{2}{R}{W}` 2/5 Legendary Angel with Flying
 //! and Mentor.
 //! "At the beginning of combat on your turn, choose up to one target creature

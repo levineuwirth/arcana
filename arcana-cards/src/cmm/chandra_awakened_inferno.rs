@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra, Awakened Inferno gives each opponent an upkeep-damage emblem.
 //! GAP: −X needs damage-dependent exile support.
 

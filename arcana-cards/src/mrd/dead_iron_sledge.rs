@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dead-Iron Sledge — `{1}` artifact — Equipment.
 //! "Whenever equipped creature blocks or becomes blocked by a creature,
 //! destroy both creatures. Equip {2}"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chancellor of the Tangle — `{4}{G}{G}{G}` 6/7 Phyrexian Beast.
 //!
 //! * Vigilance, Reach.

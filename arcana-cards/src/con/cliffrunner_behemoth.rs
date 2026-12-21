@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cliffrunner Behemoth — `{3}{G}` 5/3 Rhino Beast.
 //! "This creature has haste as long as you control a red permanent.
 //!  This creature has lifelink as long as you control a white permanent."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sawtooth Loon — `{2}{W}{U}` 2/2 Creature — Bird with Flying.
 //!
 //! Oracle:

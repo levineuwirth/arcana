@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silkenfist Fighter — `{1}{W}` 1/3 white Kor Soldier.
 //! "Whenever this creature becomes blocked, untap it."
 

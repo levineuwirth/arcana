@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Curious Homunculus // Voracious Reader
 //!
 //! Front (Curious Homunculus, {1}{U}, 1/1 Homunculus):

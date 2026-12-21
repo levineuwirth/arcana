@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ral and the Implicit Maze — `{3}{R}{R}` red Enchantment — Saga.
 //! I — Deal 2 damage to each creature and planeswalker opponents control.
 //! II — You may discard a card. If you do, exile top two cards of your library. You may play them until end of your next turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brokers Ascendancy — `{G}{W}{U}` enchantment.
 //! "At the beginning of your end step, put a +1/+1 counter on each
 //! creature you control and a loyalty counter on each planeswalker you

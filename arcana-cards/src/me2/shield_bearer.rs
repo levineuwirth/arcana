@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shield Bearer — `{1}{W}` 0/3 Human Soldier with Banding.
 //! A defensive soldier whose shield arm anchors any formation.
 //!

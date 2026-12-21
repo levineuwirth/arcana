@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rathi Assassin — `{2}{B}{B}` 2/2 Creature — Phyrexian Zombie Mercenary Assassin.
 //! "{1}{B}{B}, {T}: Destroy target tapped nonblack creature."
 //! "{3}, {T}: Search your library for a Mercenary permanent card with mana

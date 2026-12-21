@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seymour Flux — `{4}{B}` 5/5 Legendary Spirit Avatar.
 //! "At the beginning of your upkeep, you may pay 1 life. If you do,
 //! draw a card and put a +1/+1 counter on Seymour Flux."

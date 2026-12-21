@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Innistrad // Deluge of the Dead — `{2}{B}{B}` Battle — Siege.
 //!
 //! Front (Battle): Flash; when this Siege enters, target creature an opponent

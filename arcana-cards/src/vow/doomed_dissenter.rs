@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doomed Dissenter — `{1}{B}` 1/1 black Human.
 //! "When this creature dies, create a 2/2 black Zombie creature token."
 

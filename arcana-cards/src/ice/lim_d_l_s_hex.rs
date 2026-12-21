@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lim-Dûl's Hex — `{1}{B}` enchantment (Ice Age, 1995).
 //! "At the beginning of your upkeep, for each player, this enchantment
 //! deals 1 damage to that player unless they pay {B} or {3}."

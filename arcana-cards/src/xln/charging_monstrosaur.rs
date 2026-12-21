@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charging Monstrosaur — `{4}{R}` 5/5 Dinosaur with Haste and Trample.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undergrowth Leopard — `{1}{G}` 2/2 Cat with Vigilance.
 //! `{1}, Sacrifice this creature: Destroy target artifact or
 //! enchantment.`

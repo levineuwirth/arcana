@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drake Haven — `{2}{U}` enchantment.
 //! "Whenever you cycle or discard a card, you may pay {1}. If you do,
 //! create a 2/2 blue Drake creature token with flying."

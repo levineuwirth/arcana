@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abzan Devotee — `{1}{B}` 2/1 Dog Cleric.
 //! "{1}: Add {W}, {B}, or {G}. Activate only once each turn."
 //! "{2}{B}: Return this card from your graveyard to your hand."

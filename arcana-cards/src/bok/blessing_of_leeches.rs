@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blessing of Leeches — `{2}{B}` enchantment — Aura.
 //! "Flash. Enchant creature. At the beginning of your upkeep, you lose 1
 //!  life. {0}: Regenerate enchanted creature."

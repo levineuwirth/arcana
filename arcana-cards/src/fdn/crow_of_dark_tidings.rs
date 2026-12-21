@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crow of Dark Tidings — `{2}{B}` 2/1 Zombie Bird with Flying.
 //! "When this creature enters or dies, mill two cards."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Consuming Ashes — `{2}{B}{B}` instant. "Exile target creature. If
 //! it had mana value 3 or less, surveil 2." The conditional read of the
 //! exiled card's CMC is not exposed by script::; emit the exile and the

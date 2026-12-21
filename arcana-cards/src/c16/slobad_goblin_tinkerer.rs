@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slobad, Goblin Tinkerer — `{1}{R}` 1/2 Legendary red Goblin Artificer.
 //! `Sacrifice an artifact: Target artifact gains indestructible until
 //! end of turn.`

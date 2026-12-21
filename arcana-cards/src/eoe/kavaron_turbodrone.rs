@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kavaron Turbodrone — `{2}{R}` 2/3 Artifact Creature — Robot Scout.
 //! `{T}: Target creature you control gets +1/+1 and gains haste until end of turn.
 //!  Activate only as a sorcery.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ellyn Harbreeze, Busybody — `{3}{W}` 2/4 Legendary white Human Peasant.
 //!
 //! Oracle text:

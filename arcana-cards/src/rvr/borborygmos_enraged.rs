@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Borborygmos Enraged — `{4}{R}{R}{G}{G}` 7/6 Legendary Cyclops (G/R).
 //! Trample.
 //! "Whenever Borborygmos Enraged deals combat damage to a player, reveal the

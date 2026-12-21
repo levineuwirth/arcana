@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exquisite Huntmaster — `{3}{B}` 4/2 Creature — Elf Warrior.
 //!
 //! * "When this creature dies, create a 1/1 green Elf Warrior creature token."

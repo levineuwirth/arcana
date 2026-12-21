@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Wonder — `{2}{U}{U}` 1/5 blue Wall with Defender.
 //! {2}{U}{U}: This creature gets +4/-4 until end of turn and can attack this
 //! turn as though it didn't have defender (the defender-ignore rider is GAP'd).

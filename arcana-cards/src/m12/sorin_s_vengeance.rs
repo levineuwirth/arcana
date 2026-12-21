@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sorin's Vengeance — `{4}{B}{B}{B}` sorcery. "Sorin's Vengeance
 //! deals 10 damage to target player or planeswalker and you gain 10
 //! life."

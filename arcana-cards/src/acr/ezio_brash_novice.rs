@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ezio, Brash Novice — `{1}{R/W}` 1/1 Legendary Creature — Human.
 //! "Whenever Ezio attacks, put a +1/+1 counter on it.
 //!  As long as Ezio has two or more counters on it, it has first strike and is an

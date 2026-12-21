@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chatterfang, Squirrel General — `{2}{G}` 3/3 Legendary Squirrel Warrior.
 //! Forestwalk.
 //! If one or more tokens would be created under your control, those

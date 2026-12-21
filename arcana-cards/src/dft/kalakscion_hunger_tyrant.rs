@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kalakscion, Hunger Tyrant — legendary vanilla 7/2 black creature for
 //! `{1}{B}{B}`. A Legendary Crocodile with no abilities, pure stats.
 

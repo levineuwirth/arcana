@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surrak Dragonclaw — `{2}{G}{U}{R}` 6/6 Legendary Human Warrior with Flash.
 //! "This spell can't be countered." (static — GAP)
 //! "Creature spells you control can't be countered." (static — GAP)

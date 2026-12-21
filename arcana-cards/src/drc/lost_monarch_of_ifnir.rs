@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lost Monarch of Ifnir — `{3}{B}` 4/4 Zombie Noble.
 //! "Afflict 3." (keyword not in usable surface — GAP)
 //! "Other Zombies you control have afflict 3." (static — GAP)

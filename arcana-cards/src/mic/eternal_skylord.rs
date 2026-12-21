@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eternal Skylord — `{4}{U}` 3/3 Zombie Wizard.
 //! "When this creature enters, amass Zombies 2."
 

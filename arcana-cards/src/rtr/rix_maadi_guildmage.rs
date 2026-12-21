@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rix Maadi Guildmage — `{B}{R}` 2/2 Human Shaman.
 //! `{B}{R}: Target blocking creature gets -1/-1 until end of turn.`
 //! `{B}{R}: Target player who lost life this turn loses 1 life.`

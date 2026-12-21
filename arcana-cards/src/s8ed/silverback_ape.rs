@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silverback Ape — vanilla 5/5 green creature for `{3}{G}{G}`. No abilities;
 //! pure stats. A large, expensive beater used as a high-power combat
 //! test-case in the seed set.

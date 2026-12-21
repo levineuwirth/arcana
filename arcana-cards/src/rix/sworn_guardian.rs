@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sworn Guardian — vanilla 1/3 blue creature for `{1}{U}`.
 //! Merfolk Warrior with no abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Matopi Golem — `{5}` 3/3 Artifact Creature Golem.
 //! `{1}: Regenerate this creature. When it regenerates this way, put a -1/-1 counter on it.`
 //! GAP: The "when it regenerates this way, put a -1/-1 counter on it" part requires a

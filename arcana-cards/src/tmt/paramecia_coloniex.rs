@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paramecia Coloniex — `{1}{B}` 2/2 Zombie Worm.
 //! "When this creature enters, mill three cards."
 //! "When this creature dies, you may exile it. When you do, put target

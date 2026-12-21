@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Runes — `{U}` 0/4 blue Wall with Defender.
 //! "When this creature enters, scry 1."
 //!

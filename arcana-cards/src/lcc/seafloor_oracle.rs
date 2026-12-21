@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seafloor Oracle — `{2}{U}{U}` 2/3 blue Merfolk Wizard.
 //! "Whenever a Merfolk you control deals combat damage to a player, draw a card."
 

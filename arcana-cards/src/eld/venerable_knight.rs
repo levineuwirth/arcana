@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venerable Knight — `{W}` 2/1 white Creature — Human Knight.
 //! "When this creature dies, put a +1/+1 counter on target Knight you control."
 

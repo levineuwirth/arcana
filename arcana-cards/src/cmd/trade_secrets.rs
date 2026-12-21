@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trade Secrets — `{1}{U}{U}` sorcery. "Target opponent draws two
 //! cards, then you draw up to four cards. That opponent may repeat
 //! this process as many times as they choose."

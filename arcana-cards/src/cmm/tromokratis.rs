@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tromokratis — `{5}{U}{U}` 8/8 Legendary Kraken.
 //! Tromokratis has hexproof unless it's attacking or blocking.
 //! Tromokratis can't be blocked unless all creatures defending player controls

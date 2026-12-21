@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Ruinblaster — `{2}{R}` 2/1 red Goblin Shaman with Haste.
 //!
 //! * Kicker {R}.  (Kicker is not an expressible keyword; omitted.)

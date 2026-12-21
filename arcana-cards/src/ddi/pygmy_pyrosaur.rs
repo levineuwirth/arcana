@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pygmy Pyrosaur — `{1}{R}` 1/1 Creature — Lizard.
 //! "This creature can't block.
 //!  {R}: This creature gets +1/+0 until end of turn."

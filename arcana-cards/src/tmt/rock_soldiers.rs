@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rock Soldiers — `{3}{R}` 4/3 red Artifact Creature — Elemental Soldier.
 //! "When this creature enters, destroy up to one target noncreature artifact."
 

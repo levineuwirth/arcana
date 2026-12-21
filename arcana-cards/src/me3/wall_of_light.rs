@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Light — `{2}{W}` 1/5 Wall with Defender.
 //! Protection from black — GAP'd (Protection is not in the usable keyword surface).
 

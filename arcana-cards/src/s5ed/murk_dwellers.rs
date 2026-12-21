@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murk Dwellers — `{3}{B}` 2/2 black Creature — Zombie.
 //! "Whenever this creature attacks and isn't blocked, it gets +2/+0 until end
 //! of combat."

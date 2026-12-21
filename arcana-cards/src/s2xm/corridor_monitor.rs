@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corridor Monitor — `{1}{U}` 1/4 blue Artifact Creature — Construct.
 //! "When this creature enters, untap target artifact or creature you control."
 

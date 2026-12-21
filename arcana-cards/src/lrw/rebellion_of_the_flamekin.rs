@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rebellion of the Flamekin — `{3}{R}` Kindred Enchantment —
 //! Elemental (Morningtide, 2008). "Whenever you clash, you may pay
 //! {1}. If you do, create a 3/1 red Elemental Shaman creature token.

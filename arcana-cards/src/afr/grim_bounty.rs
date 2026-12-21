@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grim Bounty — `{2}{B}{B}` sorcery. "Destroy target creature or
 //! planeswalker. Create a Treasure token." The Treasure token's
 //! activated ability ({T},sac→add one mana of any color) is not

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Cruelty of Gix — `{3}{B}{B}` black Enchantment — Saga. Read Ahead variant.
 //! I — Target opponent reveals hand. You choose a creature or planeswalker card. That player discards it.
 //! II — Search your library for a card, put to hand, shuffle. You lose 3 life.

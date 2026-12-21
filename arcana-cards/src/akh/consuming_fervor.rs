@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Consuming Fervor — `{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+3 and has 'At the
 //!  beginning of your upkeep, put a -1/-1 counter on this creature.'"

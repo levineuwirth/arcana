@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myrel, Shield of Argive — `{3}{W}` 3/4 Legendary Human Soldier.
 //! "During your turn, your opponents can't cast spells or activate
 //! abilities of artifacts, creatures, or enchantments."

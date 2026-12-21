@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flitterstep Eidolon — `{1}{U}` 1/1 Enchantment Creature — Spirit.
 //! "This creature can't be blocked." (modeled as a self-targeting
 //! continuous effect installed on entry).

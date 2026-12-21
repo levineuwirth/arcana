@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beastmaster Ascension — `{2}{G}` enchantment.
 //! "Whenever a creature you control attacks, you may put a quest counter on this enchantment."
 //! "As long as this enchantment has seven or more quest counters on it, creatures you control get +5/+5."

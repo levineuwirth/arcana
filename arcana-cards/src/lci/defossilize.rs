@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defossilize — `{4}{B}` sorcery. "Return target creature card from
 //! your graveyard to the battlefield. That creature explores, then it
 //! explores again." Explore (reveal-top, conditional draw or +1/+1

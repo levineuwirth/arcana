@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Denial — `{1}{W}{U}` 0/8 Wall with Defender, Flying, Shroud.
 
 use arcana_core::effects::KeywordAbility;

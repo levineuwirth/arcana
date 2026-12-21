@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shardless Outlander — `{7}` 6/5 colorless Artifact Creature — Construct Scout.
 //! Trample.
 //! Basic landcycling {2}.

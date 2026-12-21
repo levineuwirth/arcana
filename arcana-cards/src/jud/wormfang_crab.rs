@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wormfang Crab — `{3}{U}` 3/6 Nightmare Crab.
 //! "This creature can't be blocked." (self-static, modeled on ETB.)
 //! "When this creature enters, an opponent chooses a permanent you

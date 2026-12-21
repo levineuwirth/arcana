@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hunting Drake — `{4}{U}` 2/2 Drake with Flying.
 //! When this creature enters, put target red or green creature on top
 //! of its owner's library.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rediscover the Way — `{U}{R}{W}` Enchantment — Saga
 //!
 //! I, II — Look at top three cards, put one into hand, rest on bottom.

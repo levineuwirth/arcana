@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Engine — `{3}` 1/3 colorless Artifact Creature — Construct.
 //! "{2}: This creature gets +1/+0 until end of turn."
 

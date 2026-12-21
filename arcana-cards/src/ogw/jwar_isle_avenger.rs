@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jwar Isle Avenger — `{4}{U}` 3/3 Sphinx with Flying.
 //! "Surge {2}{U} (...)
 //!  Flying"

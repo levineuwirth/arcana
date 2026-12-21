@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tireless Hauler // Dire-Strain Brawler — {4}{G} Creature — Human Werewolf (4/5)
 //! transforming DFC (werewolf). Front: Vigilance, Daybound. Back (Dire-Strain Brawler):
 //! Creature — Werewolf (4/5), Vigilance, Nightbound.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyshroud Archer — `{G}` 1/1 green Elf Archer.
 //! "{T}: Target creature with flying gets -1/-1 until end of turn."
 

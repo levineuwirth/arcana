@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gerrard and Hanna — `{3}{W}` 3/4 Legendary Human Soldier Artificer.
 //! "Whenever Gerrard and Hanna attacks, you gain 1 life for each card in target
 //!  opponent's hand. Then, choose one —

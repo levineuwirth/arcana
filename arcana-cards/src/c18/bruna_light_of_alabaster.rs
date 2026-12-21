@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bruna, Light of Alabaster — `{3}{W}{W}{U}` 5/5 Legendary Angel.
 //! Flying, vigilance. When she attacks or blocks, attach any number of
 //! Auras (on the battlefield, in your graveyard, and/or hand) to her.

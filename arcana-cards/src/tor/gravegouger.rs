@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gravegouger — `{2}{B}` 2/2 Nightmare Horror.
 //! When this creature enters, exile up to two target cards from a
 //! single graveyard.

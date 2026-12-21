@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Polymorph — `{3}{U}` sorcery. "Destroy target creature. It can't
 //! be regenerated. Its controller reveals cards from the top of their
 //! library until they reveal a creature card. The player puts that

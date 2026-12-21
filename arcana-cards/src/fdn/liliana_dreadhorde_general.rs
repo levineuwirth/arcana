@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana, Dreadhorde General — `{4}{B}{B}` Legendary Planeswalker — Liliana,
 //! starting loyalty 6.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glistener Elf — `{G}` 1/1 Phyrexian Elf Warrior with Infect.
 //! New Phyrexia common; the iconic one-drop Infect creature.
 //!

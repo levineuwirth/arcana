@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rust Elemental — `{4}` 4/4 Artifact Creature — Elemental with Flying.
 //! At the beginning of your upkeep, sacrifice another artifact. If you
 //! can't, tap this creature and you lose 4 life.

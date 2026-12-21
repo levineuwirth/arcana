@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Sniper — `{G}` 1/1 Human Archer with Vigilance, Reach, and
 //! Deathtouch.
 //! A precision hunter that can block flyers, does not tap when

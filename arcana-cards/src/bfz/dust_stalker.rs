@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dust Stalker — `{2}{B}{R}` 5/3 Eldrazi with Haste (Devoid — has no
 //! color).
 //! "At the beginning of each end step, if you control no other

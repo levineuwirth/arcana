@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orcish Lumberjack — `{R}` 1/1 Creature — Orc.
 //! `{T}, Sacrifice a Forest: Add three mana in any combination of {R} and/or {G}.`
 //! NOTE: "Sacrifice a Forest" as cost — ActivationCost.sacrifice = true sacrifices SELF.

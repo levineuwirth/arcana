@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quilled Sliver — `{1}{W}` 1/1 white Sliver.
 //! "All Slivers have '{T}: This permanent deals 1 damage to target attacking
 //! or blocking creature.'"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wanderbrine Preacher — `{1}{W}` 2/2 white Merfolk Cleric. "Whenever
 //! this creature becomes tapped, you gain 2 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Otter-Penguin — `{1}{U}` 2/1 blue Otter Bird creature.
 //! "Whenever you draw your second card each turn, this creature gets
 //! +1/+2 until end of turn and can't be blocked this turn."

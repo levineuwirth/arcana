@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Innistrad (ISD) — 2011. Canonical home for horror/Gothic-era cards.
 
 pub mod murder;

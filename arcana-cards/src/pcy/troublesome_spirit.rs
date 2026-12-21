@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Troublesome Spirit — `{2}{U}{U}` 3/4 Spirit (U) with Flying.
 //!
 //! * Flying

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Binding Agony — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Whenever enchanted creature is dealt damage, this Aura
 //!  deals that much damage to that creature's controller."

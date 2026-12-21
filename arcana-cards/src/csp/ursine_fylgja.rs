@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ursine Fylgja — `{4}{W}` 3/3 white Spirit Bear.
 //!
 //! Oracle text:

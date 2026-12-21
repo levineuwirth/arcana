@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The GUI keystone path: drive a `Session`, project its view to a serializable
 //! `ViewState`, and confirm it round-trips through JSON. This is exactly what a
 //! web server (JSON over the wire) or a native egui app would consume.

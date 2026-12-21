@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Order of the White Shield — `{W}{W}` 2/1 Creature — Human Knight.
 //! "Protection from black"
 //! "{W}: This creature gains first strike until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Umara Raptor — `{2}{U}` 1/1 Bird Ally with Flying.
 //! "Whenever this creature or another Ally you control enters, you may put a
 //! +1/+1 counter on this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skirk Prospector — `{R}` 1/1 red Goblin.
 //! "Sacrifice a Goblin: Add {R}."
 //! "Sacrifice a Goblin" cost modeled via `sacrifice_other` (Goblin subtype

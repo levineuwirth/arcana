@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nullify — `{U}{U}` instant. "Counter target creature or Aura
 //! spell." Aura is a subtype of Enchantment, not separately filterable
 //! in ObjectFilter without a subtype helper for arbitrary subtypes;

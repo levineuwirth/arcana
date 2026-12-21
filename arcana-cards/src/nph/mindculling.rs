@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindculling — `{5}{U}` sorcery. You draw two cards and target
 //! opponent discards two cards.
 

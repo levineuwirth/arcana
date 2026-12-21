@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clan Guildmage — `{R}{G}` 2/2 Human Shaman.
 //! {1}{R}, {T}: Target creature can't block this turn.
 //! {2}{G}, {T}: Target land you control becomes a 4/4 Elemental creature

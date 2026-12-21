@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Brute — `{2}{R}` 3/1 Ogre Warrior with Haste.
 //! "This creature attacks each combat if able" — a SELF must-attack
 //! requirement (CR 508.1a), installed on ETB.

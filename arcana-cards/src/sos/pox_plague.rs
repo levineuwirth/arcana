@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pox Plague — `{B}{B}{B}{B}{B}` sorcery. Each player loses half their
 //! life, discards half their hand, sacrifices half their permanents.
 

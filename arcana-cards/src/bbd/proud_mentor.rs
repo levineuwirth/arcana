@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Proud Mentor — `{2}{W}` 1/1 Human Warrior.
 //! Partner with Impetuous Protege — when this enters, target player may put
 //! Impetuous Protege into their hand from their library, then shuffle.

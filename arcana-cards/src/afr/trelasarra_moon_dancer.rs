@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trelasarra, Moon Dancer — `{G}{W}` 2/2 legendary green/white Elf Cleric
 //! creature. "Whenever you gain life, put a +1/+1 counter on Trelasarra and
 //! scry 1."

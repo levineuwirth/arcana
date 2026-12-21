@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meanders Guide — `{2}{W}` 3/2 white creature (Merfolk Scout).
 //! "Whenever this creature attacks, you may tap another untapped Merfolk you
 //! control. When you do, return target creature card with mana value 3 or

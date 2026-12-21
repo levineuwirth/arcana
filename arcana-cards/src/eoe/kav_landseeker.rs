@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kav Landseeker — `{3}{R}` 4/3 Kavu Soldier with Menace.
 //!
 //! * Menace (keyword).

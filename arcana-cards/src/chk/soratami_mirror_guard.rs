@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soratami Mirror-Guard — `{3}{U}` 3/1 Moonfolk Wizard with Flying.
 //! "{2}, Return a land you control to its owner's hand: Target creature with
 //! power 2 or less can't be blocked this turn."

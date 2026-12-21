@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syphon Fuel — `{4}{B}` instant. "Target creature gets -6/-6 until
 //! end of turn. You gain 2 life."
 

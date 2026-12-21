@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iron-Fist Pulverizer — `{4}{R}` 4/5 Giant Warrior with Reach.
 //!
 //! * Reach.

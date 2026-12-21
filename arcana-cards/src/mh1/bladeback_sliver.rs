@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bladeback Sliver — `{1}{R}` 2/2 Sliver.
 //! "Hellbent — As long as you have no cards in hand, Sliver creatures you control have '{T}: This creature deals 1 damage to target player or planeswalker.'"
 //! GAP: "Hellbent — as long as you have no cards in hand" conditional static ability grant — no static layer effect supported for conditional grant-to-all-Slivers; emitting Vec::new().

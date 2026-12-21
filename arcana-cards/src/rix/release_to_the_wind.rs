@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Release to the Wind — `{2}{U}` instant. "Exile target nonland
 //! permanent. For as long as that card remains exiled, its owner
 //! may cast it without paying its mana cost."

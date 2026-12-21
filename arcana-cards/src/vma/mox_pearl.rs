@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mox Pearl — `{0}` artifact (Limited Edition Alpha, 1993).
 //! "{T}: Add {W}."
 

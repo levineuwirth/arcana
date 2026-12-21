@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Headless Horseman — vanilla 2/2 black creature for `{2}{B}`.
 //! A Zombie Knight with no abilities — baseline vanilla body.
 

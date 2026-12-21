@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blacker Lotus — `{0}` artifact (Unglued).
 //! "{T}: Tear this artifact into pieces. Add four mana of any one
 //! color. Remove the pieces from the game."

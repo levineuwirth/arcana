@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jace, Vryn's Prodigy // Jace, Telepath Unbound — `{1}{U}` Legendary Creature
 //! — Human Wizard 0/2 (front). Activated ability: `{T}: Draw a card, then
 //! discard a card. If there are five or more cards in your graveyard, exile

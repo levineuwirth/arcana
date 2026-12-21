@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quirion Sentinel — `{1}{G}` 2/1 green Elf Druid. "When this creature enters,
 //! add one mana of any color." ETB trigger; add one mana of any color.
 //! GAP: this is a triggered-ability (ETB) effect, so the per-color

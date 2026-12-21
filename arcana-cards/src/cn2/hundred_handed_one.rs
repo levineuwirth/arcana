@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hundred-Handed One — `{2}{W}{W}` 3/5 white Giant with Vigilance.
 //!
 //! Oracle text:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carrion Ants — `{2}{B}{B}` 0/1 Insect.
 //! `{1}:` This creature gets +1/+1 until end of turn.
 

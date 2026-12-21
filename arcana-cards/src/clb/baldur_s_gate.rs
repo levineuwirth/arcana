@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baldur's Gate — Legendary Land — Gate (CLB).
 //! "{T}: Add {C}." and "{2}, {T}: Add X mana of any one color, where X is
 //! the number of other Gates you control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Omni-Changeling — `{3}{U}{U}` 0/0 blue Shapeshifter.
 //!
 //! * Changeling (keyword). Convoke is not in the usable keyword surface; GAP'd.

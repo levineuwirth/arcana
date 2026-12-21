@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ultra Magnus, Tactician // Ultra Magnus, Armored Carrier (transforming DFC, layout "transform")
 //!
 //! Front face: Ultra Magnus, Tactician — {4}{R}{G}{W} Legendary Artifact Creature — Robot, 7/7 (G/R/W).

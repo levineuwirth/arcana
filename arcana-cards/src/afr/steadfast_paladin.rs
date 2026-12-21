@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steadfast Paladin — `{1}{W}` 2/2 Dwarf Knight with Lifelink.
 //! A white Dwarf Knight with Lifelink.
 //!

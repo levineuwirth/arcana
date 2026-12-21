@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anger — `{3}{R}` 2/2 Incarnation with Haste.
 //! "As long as this card is in your graveyard and you control a
 //! Mountain, creatures you control have haste."

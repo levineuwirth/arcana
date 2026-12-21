@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kor Firewalker — `{W}{W}` 2/2 Kor Soldier.
 //! "Protection from red. Whenever a player casts a red spell, you may gain
 //!  1 life."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gathering Throng — `{2}{W}` 3/1 white Human Citizen.
 //! "When this creature enters, you may search your library for any number of cards
 //! named Gathering Throng, reveal them, put them into your hand, then shuffle."

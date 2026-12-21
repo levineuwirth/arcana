@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mephitic Ooze — `{4}{B}` 0/5 black Ooze.
 //! This creature gets +1/+0 for each artifact you control.
 //! Whenever this creature deals combat damage to a creature, destroy that

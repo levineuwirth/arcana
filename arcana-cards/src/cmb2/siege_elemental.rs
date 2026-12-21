@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Siege Elemental — `{4}{R}{R}` 6/6 Creature — Elemental with Trample.
 //! "Untapped creatures can't block."
 //! "Tapped creatures can block."

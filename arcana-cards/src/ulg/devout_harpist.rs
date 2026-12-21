@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devout Harpist — `{W}` 1/1 white Human.
 //! "{T}: Destroy target Aura attached to a creature."
 //! GAP: "target Aura attached to a creature" — no ObjectFilter for Aura subtype attached state.

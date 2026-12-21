@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hobgoblin Bandit Lord — `{1}{R}{R}` 2/3 Creature — Goblin Rogue.
 //!
 //! Oracle:

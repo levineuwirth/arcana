@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Markov Waltzer — `{2}{R}{W}` 1/3 Vampire with Flying and Haste.
 //! "At the beginning of combat on your turn, up to two target
 //!  creatures you control each get +1/+0 until end of turn."

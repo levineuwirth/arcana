@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mouse Trapper — `{2}{W}` 3/2 Mouse Soldier with Flash.
 //! "Valiant — Whenever this creature becomes the target of a spell or
 //! ability you control for the first time each turn, tap target

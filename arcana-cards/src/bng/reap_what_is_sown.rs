@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reap What Is Sown — `{1}{G}{W}` instant. "Put a +1/+1 counter on
 //! each of up to three target creatures."
 

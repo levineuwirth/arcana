@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Territorial Witchstalker — `{1}{G}` 2/3 Creature — Wolf. Green.
 //! Defender.
 //! "At the beginning of combat on your turn, if you control a creature

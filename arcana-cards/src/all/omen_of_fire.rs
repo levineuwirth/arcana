@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Omen of Fire — `{3}{R}{R}` instant. "Return all Islands to their
 //! owners' hands. Each player sacrifices a Plains or a white
 //! permanent of their choice for each white permanent they control."

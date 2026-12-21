@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lae'zel, Blessed Warrior — `{3}{W}{W}` 3/6 Legendary Gith Warrior
 //! with Double strike.
 //! "When this creature enters or specializes, seek a nonland permanent

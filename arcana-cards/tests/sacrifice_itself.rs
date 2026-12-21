@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! "Sacrifice a creature" and "tap an untapped creature you control" can be
 //! paid with the card itself; "sacrifice another creature" cannot. The lists
 //! were taken from the printed text.

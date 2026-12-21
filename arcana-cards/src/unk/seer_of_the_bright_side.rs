@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seer of the Bright Side — `{1}{B}` 4/4 Human Assassin.
 //! "This creature enters with two cage counters on it.
 //!  This creature can't attack or block as long as it has a cage counter on it.

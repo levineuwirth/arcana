@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snarling Gorehound — `{B}` 1/1 Dog (B). Menace.
 //! "Whenever another creature you control with power 2 or less enters,
 //! surveil 1."

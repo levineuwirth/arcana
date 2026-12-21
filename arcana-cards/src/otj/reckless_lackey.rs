@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Lackey — `{R}` 1/2 Goblin Pirate with First strike and Haste.
 //!
 //! Oracle:

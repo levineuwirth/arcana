@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Black Oak of Odunos — `{2}{B}` 0/5 black Zombie Treefolk with
 //! Defender.
 //! "{B}, Tap another untapped creature you control: This creature gets

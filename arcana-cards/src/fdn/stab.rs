@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stab — `{B}` instant. "Target creature gets -2/-2 until end of
 //! turn."
 

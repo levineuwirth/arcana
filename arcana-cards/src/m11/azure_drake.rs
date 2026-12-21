@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azure Drake — `{3}{U}` 2/4 Drake with Flying.
 //! Portal Second Age common (1998); a solid blue flying creature with
 //! above-average toughness, representing the archetypal mid-cost

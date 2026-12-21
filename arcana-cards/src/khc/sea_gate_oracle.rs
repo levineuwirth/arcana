@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sea Gate Oracle — `{2}{U}` 1/3 Human Wizard. "When this creature enters,
 //! look at the top two cards of your library. Put one of them into your hand
 //! and the other on the bottom of your library."

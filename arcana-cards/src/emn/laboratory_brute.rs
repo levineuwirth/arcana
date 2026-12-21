@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Laboratory Brute — `{3}{U}` 3/3 blue Zombie Horror. "When this creature
 //! enters, mill four cards." ETB trigger; mill 4.
 

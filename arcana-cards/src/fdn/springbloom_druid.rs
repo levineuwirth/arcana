@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Springbloom Druid — `{2}{G}` 1/1 green Elf Druid.
 //! "When this creature enters, you may sacrifice a land. If you do, search your library
 //! for up to two basic land cards, put them onto the battlefield tapped, then shuffle."

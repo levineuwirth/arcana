@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana, Death's Majesty — `{3}{B}{B}` Legendary Planeswalker — Liliana, starting loyalty 5.
 //!
 //! (The Scryfall "Mill" keyword is the +1's "Mill two cards" action, not

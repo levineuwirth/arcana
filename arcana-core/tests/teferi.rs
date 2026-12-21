@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5aa (D24): Teferi, Time Raveler. "Each opponent can cast spells only
 //! any time they could cast a sorcery" holds on every cast path, Spell
 //! Queller's free cast and the effects that cast a card mid-resolution

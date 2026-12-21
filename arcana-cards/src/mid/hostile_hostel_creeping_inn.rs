@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hostile Hostel // Creeping Inn — transforming DFC (CR 712).
 //!
 //! Front face (Hostile Hostel): Land.

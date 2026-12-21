@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slagdrill Scrapper — `{R}` 1/2 red Artifact Creature — Robot Scout.
 //! "{2}, {T}, Sacrifice another artifact or land: Draw a card."
 //!

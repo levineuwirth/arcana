@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sporogenic Infection — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, target player sacrifices a
 //! creature of their choice other than enchanted creature. When

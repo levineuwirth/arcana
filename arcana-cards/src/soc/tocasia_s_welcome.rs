@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tocasia's Welcome — `{2}{W}` enchantment.
 //! "Whenever one or more creatures you control with mana value 3 or less
 //! enter, draw a card. This ability triggers only once each turn."

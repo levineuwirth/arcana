@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magmaroth — `{3}{R}` 5/5 Elemental.
 //! "At the beginning of your upkeep, put a -1/-1 counter on this creature.
 //!  Whenever you cast a noncreature spell, remove a -1/-1 counter from this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selfie Preservation — `{1}{G}` sorcery. "Search your library for
 //! a basic land card and reveal it. If there's a tree in its art,
 //! put it onto the battlefield tapped. Otherwise, put it into your

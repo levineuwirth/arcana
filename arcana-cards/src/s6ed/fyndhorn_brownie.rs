@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fyndhorn Brownie — `{2}{G}` 1/1 green Ouphe.
 //! "{2}{G}, {T}: Untap target creature."
 

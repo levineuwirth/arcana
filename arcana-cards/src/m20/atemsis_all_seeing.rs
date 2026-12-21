@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atemsis, All-Seeing — `{3}{U}{U}{U}` 4/5 Legendary Sphinx with Flying.
 //! "{2}{U}, {T}: Draw two cards, then discard a card.
 //! Whenever Atemsis deals damage to an opponent, you may reveal your hand. If cards

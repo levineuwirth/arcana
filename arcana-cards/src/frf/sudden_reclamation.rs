@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sudden Reclamation — `{3}{G}` instant. "Mill four cards, then
 //! return a creature card and a land card from your graveyard to
 //! your hand."

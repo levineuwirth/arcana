@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wizard Mentor — `{2}{U}` 2/2 Creature — Human Wizard.
 //! `{T}: Return this creature and target creature you control to their owner's hand.`
 

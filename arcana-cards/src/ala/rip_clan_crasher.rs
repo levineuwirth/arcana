@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rip-Clan Crasher — `{R}{G}` 2/2 red-green Human Warrior with Haste.
 //! Hybrid mana cost; colors are both R and G per spec.
 //!

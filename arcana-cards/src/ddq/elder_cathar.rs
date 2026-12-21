@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elder Cathar — `{2}{W}` 2/2 white creature (Human Soldier).
 //! "When this creature dies, put a +1/+1 counter on target creature you
 //! control. If that creature is a Human, put two +1/+1 counters on it

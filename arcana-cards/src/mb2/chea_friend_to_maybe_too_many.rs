@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chea, Friend to Maybe Too Many — `{1}{W}{B}{G}` 2/4 Legendary Human Wizard.
 //! "Familiar spells you cast have flash." (GAP — no cost/permission-granting
 //! static for a card-subset.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taigam, Sidisi's Hand — `{3}{U}{B}` 3/4 Legendary Human Wizard.
 //! "Skip your draw step.
 //!  At the beginning of your upkeep, look at the top three cards of your

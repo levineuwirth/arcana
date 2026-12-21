@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sauron, the Lidless Eye — `{3}{B}{R}` 4/4 Legendary Avatar Horror (B/R).
 //! "When Sauron enters, gain control of target creature an opponent controls
 //! until end of turn. Untap it. It gains haste until end of turn."

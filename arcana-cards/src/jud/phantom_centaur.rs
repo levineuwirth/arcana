@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantom Centaur — `{2}{G}{G}` 2/0 Centaur Spirit.
 //! "Protection from black."
 //! "This creature enters with three +1/+1 counters on it."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fan Favorite — `{3}{B}` 2/2 Human Rogue.
 //! Assist. {2}: This creature gets +1/+1 until end of turn. Any player may
 //! activate this ability.

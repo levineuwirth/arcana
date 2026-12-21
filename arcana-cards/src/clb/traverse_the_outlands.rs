@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Traverse the Outlands — `{4}{G}` sorcery.
 //! "Search your library for up to X basic land cards, where X is the greatest
 //! power among creatures you control. Put those cards onto the battlefield

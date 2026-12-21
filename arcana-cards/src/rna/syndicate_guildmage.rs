@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syndicate Guildmage — `{W}{B}` 2/2 Human Cleric.
 //!
 //! * "{1}{W}, {T}: Tap target creature with power 4 or greater."

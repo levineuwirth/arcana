@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectral Searchlight — `{3}` artifact (Ravnica: City of Guilds, 2005).
 //! "{T}: Choose a player. That player adds one mana of any color they
 //! choose." Modeled as five mana abilities (one per WUBRG color); each

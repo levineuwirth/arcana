@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uktabi Orangutan — `{2}{G}` 2/2 Creature — Ape.
 //! "When this creature enters, destroy target artifact."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timmerian Fiends — `{1}{B}{B}` 1/1 Horror.
 //! "Remove this card from your deck before playing if you're not
 //! playing for ante."

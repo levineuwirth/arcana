@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cragganwick Cremator — `{2}{R}{R}` 5/4 red creature. "When this creature
 //! enters, discard a card at random. If you discard a creature card this way,
 //! this creature deals damage equal to that card's power to target player or

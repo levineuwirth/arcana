@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syr Cadian, Knight Owl — `{3}{W}{W}` 4/4 Legendary Creature — Bird Knight.
 //!
 //! * Knightlifelink — a bespoke static lifelink-for-Knights ability; no

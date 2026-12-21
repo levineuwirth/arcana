@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Freyalise, Llanowar's Fury — `{3}{G}{G}` Legendary Planeswalker — Freyalise,
 //! starting loyalty 3. Mono-green.
 //!

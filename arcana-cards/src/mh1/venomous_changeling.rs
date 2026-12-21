@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venomous Changeling — `{2}{B}` 1/3 Shapeshifter with Changeling and
 //! Deathtouch. Both abilities are base keyword characteristics.
 

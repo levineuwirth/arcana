@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunder Brute — `{4}{R}{R}` 5/5 Cyclops.
 //! Trample; Tribute 3; "When this creature enters, if tribute wasn't
 //! paid, it gains haste until end of turn."

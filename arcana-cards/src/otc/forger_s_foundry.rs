@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forger's Foundry — `{2}{U}` artifact (Murders at Karlov Manor /
 //! Clue Edition). "{T}: Add {U}. When you spend this mana to cast an
 //! instant or sorcery spell with mana value 3 or less, you may exile

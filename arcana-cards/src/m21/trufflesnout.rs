@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trufflesnout — `{2}{G}` 2/2 Boar.
 //! When this creature enters, choose one —
 //! • Put a +1/+1 counter on this creature.

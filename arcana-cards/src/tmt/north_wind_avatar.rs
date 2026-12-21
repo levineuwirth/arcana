@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! North Wind Avatar — `{2}{U}{U}{R}` 5/5 Dragon Spirit Avatar with
 //! Flying. "When this creature enters, if you cast it, you may put a card
 //! you own from outside the game into your hand."

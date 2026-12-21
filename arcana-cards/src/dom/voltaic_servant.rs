@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voltaic Servant — `{2}` 1/3 colorless Artifact Creature. "At the beginning
 //! of your end step, untap target artifact."
 

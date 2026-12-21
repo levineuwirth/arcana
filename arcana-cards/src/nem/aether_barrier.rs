@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Barrier — `{2}{U}` enchantment.
 //! "Whenever a player casts a creature spell, that player sacrifices a
 //! permanent of their choice unless they pay {1}."

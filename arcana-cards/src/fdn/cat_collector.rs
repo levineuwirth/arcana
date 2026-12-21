@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cat Collector — `{2}{W}` 3/2 Human Citizen.
 //! "When this creature enters, create a Food token.
 //!  Whenever you gain life for the first time during each of your turns, create

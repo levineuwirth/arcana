@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saddle of the Cavalier — `{2}{G}` artifact — Equipment.
 //! "Equipped creature gets +3/+3 and can't be blocked by creatures with
 //! power 3 or less. Equip {3}"

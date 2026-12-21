@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defender of Law — `{2}{W}` 2/1 Human Knight with Flash.
 //! "Protection from red."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of Whispered Hopes — `{2}{G}` 1/1 Spirit.
 //! Replacement: +1/+1 counters put on permanents you control get +1 extra.
 //! `{T}: Add X mana of any one color, where X is this creature's power.`

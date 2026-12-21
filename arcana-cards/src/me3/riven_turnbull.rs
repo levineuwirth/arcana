@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riven Turnbull — `{5}{U}{B}` 5/7 blue/black Legendary Human Advisor.
 //! "{T}: Add {B}."
 

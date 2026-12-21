@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wakeroot Elemental — `{4}{G}{G}` 5/5 green Elemental.
 //! "{G}{G}{G}{G}{G}: Untap target land you control. It becomes a 5/5 Elemental creature with
 //! haste. It's still a land."

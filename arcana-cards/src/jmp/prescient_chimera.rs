@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prescient Chimera — `{3}{U}{U}` 3/4 Chimera with Flying.
 //! "Whenever you cast an instant or sorcery spell, scry 1."
 

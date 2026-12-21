@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pako, Arcane Retriever — `{3}{R}{G}` 3/3 Legendary Creature —
 //! Elemental Dog with Haste.
 //! "Partner with Haldan, Avid Arcanist."

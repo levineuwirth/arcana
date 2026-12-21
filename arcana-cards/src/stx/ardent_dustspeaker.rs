@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ardent Dustspeaker — `{4}{R}` 3/4 Minotaur Shaman. "Whenever this
 //! creature attacks, you may put an instant or sorcery card from your
 //! graveyard on the bottom of your library. If you do, exile the top two

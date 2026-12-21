@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dungeon Master — `{2}{W}{U}` Legendary Planeswalker — Dungeon Master,
 //! starting loyalty 5. White-blue.
 //!

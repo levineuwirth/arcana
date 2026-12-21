@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stirring Hopesinger — `{2}{W}` 1/3 Bird Bard with Flying, Lifelink.
 //! Repartee — Whenever you cast an instant or sorcery spell that targets a
 //! creature, put a +1/+1 counter on each creature you control.

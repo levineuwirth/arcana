@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gift of Granite — `{W}` enchantment — Aura. Flash.
 //! "Enchant creature. Enchanted creature gets +0/+2."
 //!

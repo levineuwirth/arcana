@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sandstone Warrior — `{2}{R}{R}` 1/3 Human Soldier Warrior. First strike.
 //! "{R}: This creature gets +1/+0 until end of turn."
 

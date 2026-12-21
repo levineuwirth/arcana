@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forbidden Ritual — `{2}{B}{B}` sorcery. "Sacrifice a nontoken
 //! permanent. If you do, target opponent loses 2 life unless that
 //! player sacrifices a permanent of their choice or discards a card.

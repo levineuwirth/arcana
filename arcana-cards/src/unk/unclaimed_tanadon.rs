@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unclaimed Tanadon — `{5}{G}{G}` 8/6 artifact Beast.
 //! Both abilities are team-based cost/payment modifications (Mirran cost
 //! reduction; Phyrexian-mana colored pips) with no expressible primitive —

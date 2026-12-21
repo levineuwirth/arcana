@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alabaster Host Intercessor — `{5}{W}` 3/4 Phyrexian Samurai.
 //! Plainscycling {2} (modeled as generic Cycling {2}).
 //! When this creature enters, exile target creature an opponent controls until

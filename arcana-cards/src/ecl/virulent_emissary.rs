@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Virulent Emissary — `{G}` 1/1 Elf Assassin with Deathtouch.
 //!
 //! Oracle:

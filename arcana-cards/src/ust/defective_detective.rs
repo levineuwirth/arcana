@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defective Detective — `{2}{U}` 2/1 Human Spy.
 //! This creature can't be blocked. (Wired as a self-applied CantBeBlocked
 //! while it's on the battlefield, via its ETB.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scarecrow Guide — `{2}` 2/1 Artifact Creature — Scarecrow with Reach.
 //! {1}: Add one mana of any color. Activate only once each turn.
 //!

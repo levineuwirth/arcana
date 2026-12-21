@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frenetic Sliver — `{1}{U}{R}` 2/2 red/blue Sliver.
 //! "All Slivers have '{0}: If this permanent is on the battlefield, flip a coin.
 //! If you win the flip, exile this permanent and return it to the battlefield.

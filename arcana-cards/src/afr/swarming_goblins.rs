@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swarming Goblins — `{4}{R}` 4/3 Goblin.
 //! When this creature enters, roll a d20.
 //!   1—9  | Create a 1/1 red Goblin creature token.

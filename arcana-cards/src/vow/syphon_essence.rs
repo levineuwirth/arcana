@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syphon Essence — `{2}{U}` instant. "Counter target creature or
 //! planeswalker spell. Create a Blood token." GAP: predefined Blood
 //! token (artifact with cycling activated ability) not in catalog;

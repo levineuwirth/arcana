@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Relic Ward — `{1}{W}` enchantment — Aura.
 //! "Enchant artifact. Enchanted artifact has shroud."
 //!

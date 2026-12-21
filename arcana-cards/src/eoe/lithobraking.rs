@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lithobraking — `{2}{R}` instant. Create a Lander token. Then you may
 //! sacrifice an artifact. When you do, Lithobraking deals 2 damage to
 //! each creature. (Lander token activated tutor not modeled;

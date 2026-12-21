@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Indulging Patrician — `{1}{W}{B}` 1/4 Vampire Noble.
 //! Flying, lifelink.
 //! "At the beginning of your end step, if you gained 3 or more life this

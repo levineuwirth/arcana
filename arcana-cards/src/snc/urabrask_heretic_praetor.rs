@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urabrask, Heretic Praetor — `{3}{R}{R}` Legendary 4/4 Phyrexian Praetor
 //! with Haste.
 //! At the beginning of your upkeep, exile the top card of your library. You

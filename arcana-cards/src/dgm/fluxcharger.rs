@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fluxcharger — `{2}{U}{R}` 1/5 Weird with Flying.
 //! "Whenever you cast an instant or sorcery spell, you may switch this
 //! creature's power and toughness until end of turn."

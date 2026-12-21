@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wardens of the Cycle — `{1}{B}{G}{G}` 3/4 Elf Warlock.
 //! "Morbid — At the beginning of your end step, if a creature died this
 //! turn, choose one — • You gain 2 life. • You draw a card and you lose

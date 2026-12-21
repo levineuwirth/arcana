@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burning-Yard Trainer — `{4}{R}` 3/3 Creature — Human Knight (red).
 //!
 //! * Trample, haste.

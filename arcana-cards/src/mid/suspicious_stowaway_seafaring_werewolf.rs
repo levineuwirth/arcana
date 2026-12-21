@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suspicious Stowaway // Seafaring Werewolf (transforming DFC, layout "transform")
 //!
 //! Front face: Suspicious Stowaway — {1}{U} Creature — Human Rogue Werewolf, 1/1.

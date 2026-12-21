@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dennick, Pious Apprentice // Dennick, Pious Apparition
 //!
 //! FRONT: {W}{U} — Legendary Creature — Human Soldier (2/3)

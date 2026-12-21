@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Underworld Connections — `{1}{B}{B}` enchantment — Aura.
 //! "Enchant land. Enchanted land has \"{T}, Pay 1 life: Draw a card.\""
 //!

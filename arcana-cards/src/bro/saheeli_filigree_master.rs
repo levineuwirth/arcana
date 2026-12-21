@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saheeli, Filigree Master — `{2}{U}{R}` Legendary Planeswalker — Saheeli, starting loyalty 5.
 //!
 //! +1: Scry 1. You may tap an untapped artifact you control. If you do, draw a card.

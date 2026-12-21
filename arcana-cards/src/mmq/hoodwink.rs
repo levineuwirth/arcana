@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hoodwink — `{1}{U}` instant. "Return target artifact, enchantment,
 //! or land to its owner's hand."
 

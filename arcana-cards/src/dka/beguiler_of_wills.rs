@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beguiler of Wills — `{3}{U}{U}` 1/1 Human Wizard.
 //! `{T}: Gain control of target creature with power less than or equal to the number of creatures you control.`
 

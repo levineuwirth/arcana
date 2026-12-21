@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mighty Mutanimals — `{2}{W}{W}` 2/1 Creature — Mutant Rebel.
 //!
 //! * When this creature enters, create a 2/2 red Mutant creature token.

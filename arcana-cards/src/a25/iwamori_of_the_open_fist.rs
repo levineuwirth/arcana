@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iwamori of the Open Fist — `{2}{G}{G}` 5/5 Legendary Human Monk with Trample.
 //! ETB: each opponent may put a legendary creature card from their hand onto
 //! the battlefield.

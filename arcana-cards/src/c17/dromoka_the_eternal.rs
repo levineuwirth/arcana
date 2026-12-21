@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dromoka, the Eternal — `{3}{G}{W}` 5/5 Legendary Dragon with Flying.
 //! "Whenever a Dragon you control attacks, bolster 2."
 

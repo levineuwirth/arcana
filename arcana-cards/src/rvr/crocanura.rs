@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crocanura — `{2}{G}` 1/3 Crocodile Frog with Reach and Evolve.
 
 use arcana_core::effects::KeywordAbility;

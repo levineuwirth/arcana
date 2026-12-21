@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider Manifestation — `{1}{R/G}` 2/2 Creature — Spider Avatar with Reach.
 //!
 //! Reach.

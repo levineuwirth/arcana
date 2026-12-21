@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avacynian Missionaries // Lunarch Inquisitors
 //!
 //! Front face: Creature — Human Cleric, {3}{W}, 3/3.

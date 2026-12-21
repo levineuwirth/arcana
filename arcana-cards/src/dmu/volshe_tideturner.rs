@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volshe Tideturner — `{1}{U}` 1/3 blue Merfolk Wizard.
 //! "{T}: Add {U}. Spend this mana only to cast an instant or sorcery spell
 //! or a kicked spell."

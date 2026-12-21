@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bjorna, Nightfall Alchemist — `{U}{R}` 1/3 Legendary Human.
 //! {T}, Sacrifice an artifact: Bjorna deals 1 damage to target creature. Goad
 //! that creature.

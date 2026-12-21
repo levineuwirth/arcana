@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inner-Chamber Guard — `{1}{W}` 0/2 Human Samurai with Bushido 2.
 //! Saviors of Kamigawa common; a defensive samurai that surges to
 //! +2/+2 whenever it blocks or becomes blocked.

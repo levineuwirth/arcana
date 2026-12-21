@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moradin's Disciples — `{3}{W}` 2/3 Dwarf Cleric. Double team
 //! (GAP — keyword + Conjure not supported). "Whenever Moradin's
 //! Disciples attacks, tap target creature defending player controls."

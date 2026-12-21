@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vodalian Illusionist — `{2}{U}` 2/2 blue Merfolk Wizard.
 //! "{U}{U}, {T}: Target creature phases out."
 //! GAP: Phasing mechanic not in Effect catalog.

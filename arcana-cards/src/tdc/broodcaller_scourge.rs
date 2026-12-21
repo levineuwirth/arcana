@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Broodcaller Scourge — `{5}{G}{G}` 5/7 green Dragon.
 //! Flying.
 //! Whenever one or more Dragons you control deal combat damage to a

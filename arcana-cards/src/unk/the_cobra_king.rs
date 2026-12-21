@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Cobra King — `{4}{G}{U}` 5/2 Legendary Creature — Snake Hawk Warrior.
 //! At the beginning of each player's upkeep, create a 1/1 blue Serpent creature
 //! token named Cobra Coil. When you do, if you control five or more Snakes

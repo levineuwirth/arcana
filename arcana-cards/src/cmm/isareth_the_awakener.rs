@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Isareth the Awakener — `{1}{B}{B}` Legendary 3/3 Human Wizard with
 //! Deathtouch.
 //!

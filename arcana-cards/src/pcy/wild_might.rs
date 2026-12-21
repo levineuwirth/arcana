@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Might — `{1}{G}` instant. "Target creature gets +1/+1 until
 //! end of turn. That creature gets an additional +4/+4 until end of
 //! turn unless any player pays {2}." The 'unless any player pays' rider

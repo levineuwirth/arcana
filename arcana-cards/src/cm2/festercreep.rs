@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Festercreep — `{1}{B}` 0/0 Elemental.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ogre Slumlord — `{3}{B}{B}` 3/3 Creature — Ogre Rogue.
 //! Whenever another nontoken creature dies, you may create a 1/1 black Rat
 //! creature token.

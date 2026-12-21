@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Westgate Regent — `{3}{B}{B}` 4/4 black Vampire. Flying.
 //! "Ward—Discard a card.
 //!  Whenever this creature deals combat damage to a player, put that

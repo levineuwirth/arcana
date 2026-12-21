@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unbridled Growth — `{G}` enchantment — Aura.
 //! "Enchant land.
 //!  Enchanted land has \"{T}: Add one mana of any color.\"

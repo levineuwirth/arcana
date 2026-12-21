@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Requiem Angel — `{5}{W}` 5/5 Angel with Flying.
 //! Whenever another non-Spirit creature you control dies, create a 1/1 white
 //! Spirit creature token with flying. (GAP: the filter takes in Spirits.)

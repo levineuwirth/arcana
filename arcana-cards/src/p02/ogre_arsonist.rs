@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ogre Arsonist — `{4}{R}` 3/3 red Ogre creature.
 //! "When this creature enters, destroy target land."
 

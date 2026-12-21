@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pigment Storm — `{3}{R}{R}` sorcery. "Pigment Storm deals 5
 //! damage to target creature. Excess damage is dealt to that
 //! creature's controller instead." GAP: excess-damage-to-controller

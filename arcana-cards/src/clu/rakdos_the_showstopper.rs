@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos, the Showstopper — `{4}{B}{R}` 6/6 Legendary Demon with Flying and
 //! Trample.
 //! "When Rakdos enters, flip a coin for each creature that isn't a Demon,

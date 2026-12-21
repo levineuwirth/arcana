@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steppe Lynx — `{W}` 0/1 Cat. "Landfall — Whenever a land you control
 //! enters, this creature gets +2/+2 until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Painful Bond — `{1}{B}` instant. Draw two; perpetual rider on MV≥3
 //! cards in hand.
 

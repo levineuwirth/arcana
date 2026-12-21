@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tarkir Duneshaper // Burnished Dunestomper
 //!
 //! Front: {W} Creature — Dog Warrior 1/2.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darling of the Masses — `{2}{G}{W}` 2/4 Elf Citizen.
 //! "Other Citizens you control get +1/+0." "Whenever this creature
 //! attacks, create a 1/1 green and white Citizen creature token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blighted Agent — `{1}{U}` 1/1 Phyrexian Human Rogue with Infect.
 //! "This creature can't be blocked." Modeled as an ETB trigger that applies
 //! CantBeBlocked to itself for as long as it's on the battlefield.

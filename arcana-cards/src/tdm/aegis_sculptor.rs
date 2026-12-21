@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aegis Sculptor — `{3}{U}` 2/3 Bird Wizard creature with Flying and
 //! Ward `{2}`.
 //! "At the beginning of your upkeep, you may exile two cards from your

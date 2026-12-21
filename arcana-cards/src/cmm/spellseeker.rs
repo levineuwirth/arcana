@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spellseeker — `{2}{U}` 1/1 blue Human Wizard. "When this creature enters,
 //! you may search your library for an instant or sorcery card with mana value
 //! 2 or less, reveal it, put it into your hand, then shuffle."

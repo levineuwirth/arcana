@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balduvian Conjurer — `{1}{U}` 0/2 blue Human Wizard.
 //! "{T}: Target snow land becomes a 2/2 creature until end of turn. It's
 //! still a land."

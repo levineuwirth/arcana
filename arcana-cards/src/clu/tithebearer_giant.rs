@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tithebearer Giant — `{5}{B}` 4/5 Giant Warrior.
 //! "When this creature enters, you draw a card and you lose 1 life."
 

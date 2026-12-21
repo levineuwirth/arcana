@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ethersworn Shieldmage — `{1}{W}{U}` 2/2 white/blue Artifact Creature —
 //! Vedalken Wizard.
 //!

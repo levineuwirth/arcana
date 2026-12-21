@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chant of the Skifsang — `{2}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -13/-0."
 //!

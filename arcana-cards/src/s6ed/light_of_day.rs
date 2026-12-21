@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Light of Day — `{3}{W}` enchantment. "Black creatures can't attack
 //! or block."
 //!

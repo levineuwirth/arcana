@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grave Exchange — `{4}{B}{B}` sorcery. Return target creature card
 //! from your graveyard to your hand. Target player sacrifices a
 //! creature of their choice.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nezahal, Primal Tide — `{5}{U}{U}` 7/7 Legendary Elder Dinosaur (U).
 //! "Can't be countered" and "no maximum hand size" are statics — GAP'd.
 //! Whenever an opponent casts a noncreature spell, draw a card.

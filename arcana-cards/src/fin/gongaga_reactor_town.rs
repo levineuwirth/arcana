@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gongaga, Reactor Town — nonbasic land, subtype Town.
 //! "This land enters tapped." and "{T}: Add {R} or {G}." The tapland
 //! archetype: `EntersWithSpec::Tapped` plus a two-color mana choice

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atsushi, the Blazing Sky — `{2}{R}{R}` 4/4 Legendary Dragon Spirit.
 //! Flying, trample.
 //! When Atsushi dies, choose one —

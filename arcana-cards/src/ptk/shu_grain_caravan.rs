@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shu Grain Caravan — `{2}{W}` 2/2 white Human Soldier creature.
 //! "When this creature enters, you gain 2 life."
 

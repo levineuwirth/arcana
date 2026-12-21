@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana, the Last Hope — `{1}{B}{B}` Legendary Planeswalker — Liliana,
 //! starting loyalty 3. Colors B.
 //!

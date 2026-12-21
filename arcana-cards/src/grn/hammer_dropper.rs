@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hammer Dropper — `{2}{R}{W}` 5/2 Giant Soldier with Mentor.
 //! Guilds of Ravnica common; a four-mana Boros creature with high power
 //! that places +1/+1 counters on weaker attackers via Mentor.

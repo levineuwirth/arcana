@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unstable Experiment — `{1}{U}` instant. "Target player draws a
 //! card, then up to one target creature you control connives."
 

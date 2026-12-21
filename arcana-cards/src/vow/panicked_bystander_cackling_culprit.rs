@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Panicked Bystander // Cackling Culprit — `{1}{W}` Human Peasant 2/2 (front) /
 //! Human Rogue (back). Transform card.
 //!

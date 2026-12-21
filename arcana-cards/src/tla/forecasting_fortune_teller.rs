@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forecasting Fortune Teller — `{1}{U}` 1/3 blue Human Advisor Ally.
 //! "When this creature enters, create a Clue token."
 

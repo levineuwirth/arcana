@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Katara, Bending Prodigy — `{2}{U}` Legendary 2/3 Human Warrior Ally.
 //! "At the beginning of your end step, if Katara is tapped, put a +1/+1 counter
 //! on her." Waterbend {6}: Draw a card.

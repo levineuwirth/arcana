@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mazirek, Kraul Death Priest — `{3}{B}{G}` 2/2 Legendary Insect Shaman.
 //! "Flying
 //!  Whenever a player sacrifices another permanent, put a +1/+1 counter on

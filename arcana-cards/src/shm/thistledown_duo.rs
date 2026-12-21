@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thistledown Duo — `{2}{W/U}` 2/2 Kithkin Soldier Wizard (white/blue).
 //!
 //! Oracle:

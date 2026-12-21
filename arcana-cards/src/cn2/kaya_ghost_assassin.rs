@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaya, Ghost Assassin — `{2}{W}{B}` Legendary Planeswalker — Kaya,
 //! starting loyalty 5.
 //!

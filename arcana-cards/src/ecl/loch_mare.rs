@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loch Mare — `{1}{U}` 4/5 Horse Serpent.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fable of Wolf and Owl — `{3}{G/U}{G/U}{G/U}` enchantment.
 //! "Whenever you cast a green spell, you may create a 2/2 green Wolf creature
 //! token."

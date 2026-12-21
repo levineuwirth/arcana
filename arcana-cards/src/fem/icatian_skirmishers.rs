@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Icatian Skirmishers — `{3}{W}` 1/1 Human Soldier.
 //! First strike, Banding.
 //! "Whenever this creature attacks, all creatures banded with it gain first

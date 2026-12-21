@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirror Golem — `{6}` 3/4 Artifact Creature — Golem.
 //! "Imprint — When this creature enters, you may exile target card from
 //!  a graveyard.

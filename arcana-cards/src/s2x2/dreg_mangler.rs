@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreg Mangler — `{1}{B}{G}` 3/3 Plant Zombie with Haste.
 //! "Scavenge {3}{B}{G}" — the engine synthesizes the graveyard activated
 //! ability from the keyword.

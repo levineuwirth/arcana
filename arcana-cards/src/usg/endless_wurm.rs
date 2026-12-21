@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Endless Wurm — `{3}{G}{G}` 9/9 Creature — Wurm.
 //!
 //! Oracle:

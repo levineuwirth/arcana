@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oblivion's Hunger — `{1}{B}` instant. "Target creature you control
 //! gains indestructible until end of turn. Draw a card if that
 //! creature has a +1/+1 counter on it." The +1/+1-counter conditional

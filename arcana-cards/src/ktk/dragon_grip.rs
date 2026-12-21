@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Grip — `{2}{R}` enchantment — Aura.
 //! "Ferocious — If you control a creature with power 4 or greater, you may
 //!  cast this spell as though it had flash. Enchant creature. Enchanted

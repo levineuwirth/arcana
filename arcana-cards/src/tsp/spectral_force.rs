@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectral Force — `{3}{G}{G}` 8/8 green Elemental Spirit with Trample.
 //!
 //! * Trample — keyword.

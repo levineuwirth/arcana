@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thundering Spineback — `{5}{G}{G}` 5/5 Dinosaur.
 //! "Other Dinosaurs you control get +1/+1." (static anthem — GAP)
 //! "{5}{G}: Create a 3/3 green Dinosaur creature token with trample."

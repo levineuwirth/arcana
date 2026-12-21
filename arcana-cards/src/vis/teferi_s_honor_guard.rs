@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teferi's Honor Guard — `{2}{W}` 2/2 Human Knight with Flanking.
 //! "{U}{U}: This creature phases out."
 //!

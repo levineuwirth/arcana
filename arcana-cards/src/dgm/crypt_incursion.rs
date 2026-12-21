@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crypt Incursion — `{2}{B}` instant. "Exile all creature cards from
 //! target player's graveyard. You gain 3 life for each card exiled
 //! this way."

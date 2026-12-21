@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peregrin Took — `{2}{G}` 2/3 Legendary Halfling Citizen.
 //!
 //! "If one or more tokens would be created under your control, those tokens

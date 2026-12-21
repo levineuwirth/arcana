@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archpriest of Iona — `{W}` */2 Creature — Human Cleric (white).
 //!
 //! * "Archpriest of Iona's power is equal to the number of creatures in your

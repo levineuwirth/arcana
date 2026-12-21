@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elixir of Immortality — `{1}` artifact (Magic 2011, 2010).
 //! "{2}, {T}: You gain 5 life. Shuffle this artifact and your graveyard
 //! into their owner's library." The life gain is wired; GAP: shuffling

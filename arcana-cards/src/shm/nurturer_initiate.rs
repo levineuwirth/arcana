@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nurturer Initiate — `{G}` 1/1 green Elf Shaman creature.
 //! "Whenever a player casts a green spell, you may pay {1}. If you do, target creature
 //! gets +1/+1 until end of turn."

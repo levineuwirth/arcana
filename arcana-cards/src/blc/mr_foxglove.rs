@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mr. Foxglove — `{2}{G}{W}{U}` 3/5 Legendary Fox Rogue with Lifelink.
 //!
 //! Oracle:

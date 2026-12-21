@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chillbringer — `{4}{U}` 3/3 Elemental with Flying.
 //! "When this creature enters, tap target creature an opponent controls. It
 //! doesn't untap during its controller's next untap step."

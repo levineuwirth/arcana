@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodtithe Harvester — `{B}{R}` 3/2 black/red Vampire.
 //!
 //! * "When this creature enters, create a Blood token." — a

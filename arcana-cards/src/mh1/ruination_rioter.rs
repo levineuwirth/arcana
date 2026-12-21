@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruination Rioter — `{R}{G}` 2/2 green/red Human Berserker.
 //! "When this creature dies, you may have it deal damage to any target equal to the number of
 //! land cards in your graveyard."

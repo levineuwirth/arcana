@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deepfire Elemental — `{4}{B}{R}` 4/4 Elemental.
 //! `{X}{X}{1}: Destroy target artifact or creature with mana value X.`
 //! GAP: "target artifact or creature with mana value X" — dynamic CMC-based targeting not supported; emitting best-effort with any artifact-or-creature target.

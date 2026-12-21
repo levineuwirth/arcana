@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thalia's Lieutenant — `{1}{W}` 1/1 Human Soldier (W).
 //!
 //! * "When this creature enters, put a +1/+1 counter on each other Human you

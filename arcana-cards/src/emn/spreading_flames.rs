@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spreading Flames — `{6}{R}` instant. "Spreading Flames deals 6
 //! damage divided as you choose among any number of target
 //! creatures."

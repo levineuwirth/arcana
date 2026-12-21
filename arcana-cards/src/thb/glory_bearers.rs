@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glory Bearers — `{3}{W}` 3/4 white enchantment creature (Human Cleric).
 //! "Whenever another creature you control attacks, it gets +0/+1 until
 //! end of turn."

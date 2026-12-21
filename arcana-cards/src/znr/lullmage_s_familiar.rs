@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lullmage's Familiar — `{1}{G}{U}` 2/4 Creature — Beast.
 //! {T}: Add {G} or {U}.
 //! Whenever you cast a kicked spell, you gain 2 life.

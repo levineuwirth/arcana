@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Chieftain — `{1}{R}{R}` 2/2 Goblin with Haste.
 //!
 //! Oracle:

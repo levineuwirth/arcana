@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mad Prophet — `{3}{R}` 2/2 Human Shaman with Haste.
 //! `{T}, Discard a card: Draw a card.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Depths of Desire — `{2}{U}` instant. "Return target creature to its
 //! owner's hand. Create a Treasure token." Treasure token's activated
 //! ability (any-color mana from sacrifice) isn't modelable on a token

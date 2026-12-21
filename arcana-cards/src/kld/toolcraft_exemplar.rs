@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toolcraft Exemplar — `{W}` 1/1 white creature. "At the beginning of combat
 //! on your turn, if you control an artifact, this creature gets +2/+1 until end
 //! of turn. If you control three or more artifacts, it also gains first strike

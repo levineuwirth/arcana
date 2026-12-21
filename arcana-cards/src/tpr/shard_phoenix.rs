@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shard Phoenix — `{4}{R}` 2/2 Phoenix with Flying.
 //! Sacrifice this creature: it deals 2 damage to each creature without flying.
 //! {R}{R}{R}: Return this card from your graveyard to your hand (activate only

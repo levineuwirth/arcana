@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leitmotif Composer — `{2}{U}` 2/2 Human Bard.
 //!
 //! Oracle:

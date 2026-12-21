@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dogged Hunter — `{2}{W}` 1/1 Human Nomad.
 //! `{T}: Destroy target creature token.`
 

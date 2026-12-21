@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jaya's Firenado — `{4}{R}` sorcery. "Jaya's Firenado deals 5
 //! damage to target creature or planeswalker. Scry 1."
 

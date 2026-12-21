@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bladetusk Boar — `{3}{R}` 3/2 Boar with Intimidate.
 //!
 //! # Rules references

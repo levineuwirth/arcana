@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scribe of the Mindful — `{2}{U}` 2/2 blue Human Cleric. "{1}, {T}, Sacrifice
 //! this creature: Return target instant or sorcery card from your graveyard to
 //! your hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Molder Beast — `{4}{G}` 5/3 Beast with Trample.
 //! Whenever an artifact is put into a graveyard from the battlefield, this
 //! creature gets +2/+0 until end of turn.

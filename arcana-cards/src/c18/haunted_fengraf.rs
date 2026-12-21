@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haunted Fengraf — nonbasic land.
 //! "{T}: Add {C}." and "{3}, {T}, Sacrifice this land: Return a
 //! creature card at random from your graveyard to your hand."

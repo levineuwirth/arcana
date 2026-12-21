@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daru Encampment — nonbasic land (Onslaught).
 //! "{T}: Add {C}." and "{W}, {T}: Target Soldier creature gets +1/+1
 //! until end of turn." The pump activation targets a Soldier via a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crack Open — `{2}{G}` sorcery. "Destroy target artifact or enchantment.
 //! Create a Treasure token." The Treasure token's mana ability cannot be
 //! attached to a TokenDefinition; the token is created as a bare artifact.

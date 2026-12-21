@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Experimental Confectioner — `{2}{B}` 2/3 Human Peasant.
 //! "When this creature enters, create a Food token."
 //! "Whenever you sacrifice a Food, create a 1/1 black Rat creature

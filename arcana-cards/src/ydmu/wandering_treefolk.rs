@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wandering Treefolk — `{1}{G}` 2/3 Creature — Treefolk with Vigilance.
 //!
 //! Oracle:

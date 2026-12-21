@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Portal Manipulator — `{2}{W/U}{W/U}` 3/2 Human Wizard.
 //!
 //! * Flash.

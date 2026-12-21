@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undersimplify — `{1}{U}` instant. "Choose target spell. If it's a
 //! creature spell, it perpetually gets -2/-0. Counter that spell unless
 //! its controller pays {2}." 'Perpetual' modifications aren't in the

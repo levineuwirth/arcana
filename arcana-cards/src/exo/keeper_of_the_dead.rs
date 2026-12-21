@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keeper of the Dead — `{B}{B}` 1/2 Creature — Human Wizard.
 //! `{B}, {T}: Choose target opponent who has at least two fewer creature cards in their
 //!  graveyard than you do as you activate this ability. Destroy target nonblack creature

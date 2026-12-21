@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk Skyscout — `{2}{U}{U}` 2/3 Merfolk Scout with Flying.
 //!
 //! "Whenever this creature attacks or blocks, untap target permanent."

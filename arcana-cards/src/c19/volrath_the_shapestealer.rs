@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volrath, the Shapestealer — `{2}{B}{G}{U}` 7/5 Legendary Phyrexian Shapeshifter.
 //!
 //! * At the beginning of combat on your turn, put a -1/-1 counter on up to one

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mudbutton Cursetosser — `{B}` 2/1 Creature — Goblin Warlock.
 //! As an additional cost to cast this spell, behold a Goblin or pay {2}.
 //! This creature can't block.

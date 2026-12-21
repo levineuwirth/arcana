@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grotag Siege-Runner — `{1}{R}` 2/1 red Goblin Rogue. "{R}, Sacrifice this
 //! creature: Destroy target creature with defender. This creature deals 2
 //! damage to that creature's controller."

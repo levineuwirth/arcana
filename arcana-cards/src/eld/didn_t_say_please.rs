@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Didn't Say Please — `{1}{U}{U}` instant. "Counter target spell. Its
 //! controller mills three cards."
 

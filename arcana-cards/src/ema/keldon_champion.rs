@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keldon Champion — `{2}{R}{R}` 3/2 Human Barbarian with Haste.
 //!
 //! Haste.

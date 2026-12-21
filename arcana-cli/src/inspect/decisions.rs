@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! What a labeled decision's candidates were, and which one the game took.
 //!
 //! The corpus names a play (taps, then the cast they pay for) only by its

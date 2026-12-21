@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! King Crab — `{4}{U}{U}` 4/5 blue Crab.
 //! "{1}{U}, {T}: Put target green creature on top of its owner's library."
 

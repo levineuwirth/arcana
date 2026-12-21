@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Putrid Imp — `{B}` 1/1 Zombie Imp (B).
 //!
 //! * "Discard a card: This creature gains flying until end of turn."

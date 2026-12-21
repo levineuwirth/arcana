@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Olivia, Mobilized for War — `{1}{B}{R}` 3/3 Legendary Vampire Knight. Flying.
 //! Whenever another creature you control enters, you may discard a card. If you
 //! do, put a +1/+1 counter on that creature, it gains haste until end of turn,

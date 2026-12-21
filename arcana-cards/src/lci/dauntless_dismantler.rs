@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauntless Dismantler — `{1}{W}` 1/4 Human Artificer.
 //! "{X}{X}{W}, Sacrifice this creature: Destroy each artifact with mana
 //! value X."

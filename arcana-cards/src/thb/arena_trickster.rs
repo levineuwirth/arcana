@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arena Trickster — `{3}{R}` 3/3 red Human Shaman.
 //! "Whenever you cast your first spell during each opponent's turn, put a
 //! +1/+1 counter on this creature."

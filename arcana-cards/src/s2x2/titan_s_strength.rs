@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Titan's Strength — `{R}` instant. "Target creature gets +3/+1 until
 //! end of turn. Scry 1."
 

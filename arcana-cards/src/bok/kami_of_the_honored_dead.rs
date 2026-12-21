@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of the Honored Dead — `{5}{W}{W}` 3/5 Spirit with Flying and
 //! Soulshift 6.
 //! "Whenever this creature is dealt damage, you gain that much life."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Onyx Goblet — `{2}{B}` artifact.
 //! "{T}: Target player loses 1 life." A single tap activation
 //! targeting a player.

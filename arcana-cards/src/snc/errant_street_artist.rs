@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Errant, Street Artist — `{U}` 0/3 Legendary Human Rogue with Flash,
 //! Defender, and Haste.
 //! "{1}{U}, {T}: Copy target spell you control that wasn't cast. You

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feast on the Fallen — `{2}{B}` enchantment.
 //! "At the beginning of each upkeep, if an opponent lost life last turn,
 //! put a +1/+1 counter on target creature you control."

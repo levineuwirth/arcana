@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armada Wurm — `{2}{G}{G}{W}{W}` 5/5 Wurm with Trample.
 //! When this creature enters, create a 5/5 green Wurm creature token with trample.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ferrovore — `{2}{R}` 2/2 red Beast.
 //! `{R}, Sacrifice an artifact: This creature gets +3/+0 until end of turn.`
 //! GAP: ActivationCost has no "sacrifice an artifact (not self)" cost field.

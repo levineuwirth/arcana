@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dakkon, Shadow Slayer — `{W}{U}{B}` Legendary Planeswalker — Dakkon.
 //! Colors B, U, W.
 //!

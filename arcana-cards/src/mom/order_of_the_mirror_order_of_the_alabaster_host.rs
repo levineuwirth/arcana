@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Order of the Mirror // Order of the Alabaster Host — `{1}{U}` Human Knight 2/1 (front).
 //! Front face:
 //!   {3}{W/P}: Transform this creature. Activate only as a sorcery.

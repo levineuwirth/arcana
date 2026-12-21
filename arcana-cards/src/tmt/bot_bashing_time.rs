@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bot Bashing Time — `{3}{R}` sorcery. "Bot Bashing Time deals 6 damage
 //! to target creature. If that creature would die this turn, exile it
 //! instead."

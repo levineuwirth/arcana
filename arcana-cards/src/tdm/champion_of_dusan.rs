@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Champion of Dusan — `{2}{G}` 4/2 Human Warrior with Trample.
 //! "Renew — {1}{G}, Exile this card from your graveyard: Put a +1/+1
 //! counter and a trample counter on target creature. Activate only as a

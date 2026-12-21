@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mountain Yeti — `{2}{R}{R}` 3/3 Yeti with Mountainwalk and Protection from white.
 //! Mountainwalk maps to KeywordAbility::Landwalk("Mountain").
 //! Protection is not in the usable keyword surface — GAP'd.

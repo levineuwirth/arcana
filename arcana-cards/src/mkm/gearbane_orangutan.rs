@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gearbane Orangutan — `{2}{R}` 2/2 Creature — Ape with Reach.
 //!
 //! * "When this creature enters, choose one — • Destroy up to one target

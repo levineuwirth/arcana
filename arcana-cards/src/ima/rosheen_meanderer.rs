@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rosheen Meanderer — `{3}{R/G}` 4/4 red/green Legendary Giant Shaman.
 //! "{T}: Add {C}{C}{C}{C}. Spend this mana only on costs that contain {X}."
 //!

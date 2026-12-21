@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5be: a sacrifice paid as a cost is a sacrifice, so "whenever you
 //! sacrifice" watchers see it. Before, only sacrifices made by effects and
 //! state-based actions emitted the event, so cracking a Clue never grew a

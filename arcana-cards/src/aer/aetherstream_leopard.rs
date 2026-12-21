@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aetherstream Leopard — `{2}{G}` 2/3 Cat. Trample.
 //! When this creature enters, you get {E} (an energy counter).
 //! Whenever this creature attacks, you may pay {E}. If you do, it gets +2/+0

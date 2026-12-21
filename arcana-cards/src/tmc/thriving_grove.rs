@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thriving Grove — nonbasic land (Jumpstart, 2020).
 //! "This land enters tapped. As it enters, choose a color other than
 //! green." and "{T}: Add {G} or one mana of the chosen color."

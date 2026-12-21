@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vivien, Arkbow Ranger — `{1}{G}{G}{G}` Legendary Planeswalker — Vivien,
 //! starting loyalty 4.
 //!

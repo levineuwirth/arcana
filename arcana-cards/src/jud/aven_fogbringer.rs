@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Fogbringer — `{3}{U}` 2/1 blue Bird Wizard with Flying.
 //!
 //! Oracle text:

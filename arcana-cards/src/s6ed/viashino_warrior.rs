@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Warrior — vanilla 4/2 red creature for `{3}{R}`.
 //! No abilities; a Lizard Warrior with aggressive power-skewed stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moorland Rescuer — `{5}{W}` 4/4 white Human Knight. "When this
 //! creature dies, return any number of other creature cards with total
 //! power X or less from your graveyard to the battlefield, where X is

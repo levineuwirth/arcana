@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moriok Scavenger — `{3}{B}` 2/3 Creature — Human Rogue.
 //! "When this creature enters, you may return target artifact creature card from your graveyard to your hand."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brittle Effigy — `{1}` artifact (Magic 2011).
 //! "{4}, {T}, Exile this artifact: Exile target creature."
 //!

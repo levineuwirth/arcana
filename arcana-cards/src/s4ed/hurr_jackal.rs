@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hurr Jackal — `{R}` 1/1 red Jackal.
 //! "{T}: Target creature can't be regenerated this turn."
 //! GAP: "can't be regenerated this turn" — no Effect variant for preventing

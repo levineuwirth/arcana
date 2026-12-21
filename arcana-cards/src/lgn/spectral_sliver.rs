@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectral Sliver — `{2}{B}` 2/2 black Sliver Spirit.
 //! "All Sliver creatures have `{2}: This creature gets +1/+1 until
 //! end of turn.`"

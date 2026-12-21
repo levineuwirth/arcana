@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Robots — `{1}{R}` 2/1 Artifact Creature — Robot.
 //! "Whenever you cast an artifact spell, create a 1/1 colorless Robot artifact
 //! creature token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Odylic Wraith — `{3}{B}` 2/2 Wraith with Swampwalk.
 //! Whenever this creature deals damage to a player, that player discards a card.
 

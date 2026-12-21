@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunderdrum Soloist — `{1}{R}` 1/3 Dwarf Bard with Reach.
 //! "Opus — Whenever you cast an instant or sorcery spell, this creature deals 1
 //! damage to each opponent. If five or more mana was spent to cast that spell,

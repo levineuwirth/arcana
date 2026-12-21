@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trapfinder's Trick — `{1}{U}` sorcery.
 //! "Target player reveals their hand and discards all Trap cards."
 //!

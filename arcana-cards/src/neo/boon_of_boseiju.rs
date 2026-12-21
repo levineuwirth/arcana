@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boon of Boseiju — `{1}{G}` instant. "Target creature gets +X/+X
 //! until end of turn, where X is the greatest mana value among
 //! permanents you control. Untap it."

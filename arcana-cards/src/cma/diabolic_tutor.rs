@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diabolic Tutor — `{2}{B}{B}` sorcery. "Search your library for a
 //! card, put that card into your hand, then shuffle."
 

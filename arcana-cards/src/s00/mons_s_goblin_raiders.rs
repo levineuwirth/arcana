@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mons's Goblin Raiders — vanilla 1/1 red creature for `{R}`. Creature — Goblin.
 //! No abilities; pure stats.
 

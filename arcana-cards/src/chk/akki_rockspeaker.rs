@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akki Rockspeaker — `{1}{R}` 1/1 red creature. "When this creature enters,
 //! add {R}."
 

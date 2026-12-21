@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conjurer's Closet — `{5}` artifact.
 //! "At the beginning of your end step, you may exile target creature
 //! you control, then return that card to the battlefield under your

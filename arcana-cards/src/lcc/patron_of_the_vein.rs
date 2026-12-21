@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patron of the Vein — `{4}{B}{B}` 4/4 black Vampire Shaman with
 //! Flying.
 //! "When this creature enters, destroy target creature an opponent

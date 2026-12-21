@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Druid Class — `{1}{G}` green Enchantment — Class.
 //! Level 1: Landfall — Whenever a land enters under your control, you gain 1 life.
 //! Level 2 ({2}{G}): You may play an additional land on each of your turns.

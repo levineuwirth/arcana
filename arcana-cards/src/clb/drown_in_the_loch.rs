@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drown in the Loch — `{U}{B}` instant, "Choose one — Counter target spell
 //! with mana value less than or equal to the number of cards in its
 //! controller's graveyard; or destroy target creature with mana value less than

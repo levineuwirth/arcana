@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kyoshi Warrior Guard — vanilla 2/3 white creature for `{1}{W}`.
 //! Human Warrior Ally with no abilities; pure stats.
 

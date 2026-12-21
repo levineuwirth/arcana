@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Centaur Chieftain — `{3}{G}` 3/3 Creature — Centaur with Haste.
 //!
 //! Oracle:

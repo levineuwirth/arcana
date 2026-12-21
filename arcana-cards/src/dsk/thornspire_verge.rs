@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thornspire Verge — nonbasic land (Duskmourn, 2024).
 //! "{T}: Add {R}." and "{T}: Add {G}. Activate only if you control a
 //! Mountain or a Forest."

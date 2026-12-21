@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctum Guardian — `{1}{W}{W}` 1/4 white Human Cleric.
 //! "Sacrifice this creature: The next time a source of your choice would deal damage
 //! to any target this turn, prevent that damage."

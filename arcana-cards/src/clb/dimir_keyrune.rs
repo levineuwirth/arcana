@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dimir Keyrune — {3} artifact (Return to Ravnica, 2012).
 //! "{T}: Add {U} or {B}." and "{U}{B}: This artifact becomes a 2/2
 //! blue and black Horror artifact creature until end of turn and

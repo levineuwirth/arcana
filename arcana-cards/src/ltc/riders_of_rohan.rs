@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riders of Rohan — `{3}{R}{W}` 4/4 Human Knight.
 //! "When this creature enters, create two 2/2 red Human Knight creature
 //! tokens with trample and haste."

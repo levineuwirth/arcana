@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphere of Safety — `{4}{W}` enchantment. "Creatures can't attack
 //! you or planeswalkers you control unless their controller pays {X}
 //! for each of those creatures, where X is the number of enchantments

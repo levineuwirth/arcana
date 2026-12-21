@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Impassioned Orator — `{1}{W}` 2/2 white Human Cleric.
 //! "Whenever another creature you control enters, you gain 1 life."
 

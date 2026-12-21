@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minotaur Illusionist — `{3}{U}{R}` 3/4 Minotaur Wizard.
 //!
 //! * {1}{U}: This creature gains shroud until end of turn.

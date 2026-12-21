@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphinx's Revelation — `{X}{W}{U}{U}` instant. "You gain X life and draw X
 //! cards." Reads the cast's announced X (`entry.x_value`).
 

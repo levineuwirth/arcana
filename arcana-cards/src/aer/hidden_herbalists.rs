@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hidden Herbalists — `{1}{G}` 2/2 Human Druid.
 //! "Revolt — When this creature enters, if a permanent left the battlefield
 //! under your control this turn, add {G}{G}."

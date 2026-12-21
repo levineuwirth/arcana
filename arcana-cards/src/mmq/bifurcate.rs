@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bifurcate — `{3}{G}` sorcery. "Search your library for a permanent card
 //! with the same name as target nontoken creature, put that card onto the
 //! battlefield, then shuffle."

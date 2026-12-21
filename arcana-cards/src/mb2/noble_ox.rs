@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noble Ox — `{3}{W}` 2/4 Noble Ox with Flash.
 //!
 //! * Flash.

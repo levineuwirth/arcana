@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eshki, Temur's Roar — `{G}{U}{R}` 2/2 Legendary Human Warrior.
 //! "Whenever you cast a creature spell, put a +1/+1 counter on Eshki.
 //! If that spell's power is 4 or greater, draw a card. If that spell's

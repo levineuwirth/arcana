@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rootwater Thief — `{1}{U}` 1/2 Merfolk Rogue.
 //! "{U}: This creature gains flying until end of turn."
 //! "Whenever this creature deals combat damage to a player, you may pay

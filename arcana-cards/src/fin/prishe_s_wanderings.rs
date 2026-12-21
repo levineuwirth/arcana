@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prishe's Wanderings — `{2}{G}` instant. "Search your library for a
 //! basic land card or Town card, put it onto the battlefield tapped,
 //! then shuffle." Plus a +1/+1 counter rider on a creature you control.

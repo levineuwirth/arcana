@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Lashclaw — `{1}{R}` 2/2 Creature — Lizard Warrior.
 //! `{T}, Discard a card: Creatures you control gain haste until end of turn.`
 //! GAP: "Discard a card" as cost component — no discard-a-card ActivationCost field.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keskit, the Flesh Sculptor — `{2}{B}` 1/3 Legendary Creature —
 //! Phyrexian Human Artificer.
 //! {T}, Sacrifice three other artifacts and/or creatures: Look at the top

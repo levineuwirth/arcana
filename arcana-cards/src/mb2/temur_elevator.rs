@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temur Elevator — nonbasic land (Unknown Event class).
 //! "Ascend (If you control ten or more permanents, you get the city's
 //! blessing for the rest of the game.)" and "{T}: Add {G}, {U}, or

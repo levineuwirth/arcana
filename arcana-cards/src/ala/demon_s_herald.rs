@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demon's Herald — `{B}` 1/1 black Human Wizard.
 //! `{2}{B}, {T}, Sacrifice a blue creature, a black creature, and a
 //! red creature: Search your library for a card named Prince of

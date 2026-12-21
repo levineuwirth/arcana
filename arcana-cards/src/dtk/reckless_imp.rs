@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Imp — `{2}{B}` 2/2 Imp with Flying.
 //!
 //! GAP: "This creature can't block." is a pure self static restriction with

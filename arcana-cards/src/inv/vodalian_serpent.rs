@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vodalian Serpent — `{3}{U}` 2/2 Serpent.
 //! Kicker {2}. "This creature can't attack unless defending player
 //! controls an Island." "If this creature was kicked, it enters with

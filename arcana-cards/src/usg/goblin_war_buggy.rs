@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin War Buggy — `{1}{R}` 2/2 red Goblin with Haste.
 //!
 //! Oracle text:

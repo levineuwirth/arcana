@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Satyr Wayfinder — `{1}{G}` 1/1 green Satyr. "When this creature enters,
 //! reveal the top four cards of your library. You may put a land card from
 //! among them into your hand. Put the rest into your graveyard."

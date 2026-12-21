@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhystic Study — `{2}{U}` enchantment (Prophecy, 2000).
 //! "Whenever an opponent casts a spell, you may draw a card unless
 //! that player pays {1}."

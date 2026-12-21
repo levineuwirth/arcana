@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeskai Baller — `{2}{W}` 2/3 Human Athlete.
 //! When you cast this spell, create a 1/1 white Athlete creature token.
 //! Rebound — GAP (keyword not in the usable surface; the cast-from-exile

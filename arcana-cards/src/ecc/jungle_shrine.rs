@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jungle Shrine — Land.
 //! "This land enters tapped." and "{T}: Add {R}, {G}, or {W}."
 //! Tri-land: `EntersWithSpec::Tapped` plus three mana abilities (one

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arbalest Elite — `{2}{W}{W}` 2/3 white Human Archer.
 //! "{2}{W}, {T}: This creature deals 3 damage to target attacking or
 //! blocking creature. This creature doesn't untap during your next

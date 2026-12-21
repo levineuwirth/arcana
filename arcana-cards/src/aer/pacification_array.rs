@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pacification Array — `{1}` artifact (Aether Revolt, 2017).
 //! "{2}, {T}: Tap target artifact or creature."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lowland Giant — vanilla 4/3 red creature for `{2}{R}{R}`.
 //! No abilities; pure stats.
 

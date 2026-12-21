@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scour the Desert — `{3}{W}{W}` sorcery. "Exile target creature
 //! card from your graveyard. Create X 1/1 white Bird creature tokens
 //! with flying, where X is the exiled card's toughness."

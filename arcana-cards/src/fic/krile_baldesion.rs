@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krile Baldesion — `{W}{U}` 2/1 Legendary Dwarf Wizard.
 //!
 //! Lifelink.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primal Order — `{2}{G}{G}` enchantment.
 //! "At the beginning of each player's upkeep, this enchantment deals
 //! damage to that player equal to the number of nonbasic lands they

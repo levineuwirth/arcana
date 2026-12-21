@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! End-to-end integration tests for Wave 8 (`Effect::May` harvest):
 //! - Merrow Reejerey (`.with_static` lord pump + Merfolk cast `May` tap/untap)
 //! - Emeria, the Sky Ruin (Changeling exclusion on Plains count + upkeep `May` reanimate)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primeval Titan — `{4}{G}{G}` 6/6 Creature — Giant with Trample.
 //!
 //! Oracle:

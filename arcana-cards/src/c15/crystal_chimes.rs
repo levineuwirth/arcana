@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crystal Chimes — `{3}` artifact.
 //! "{3}, {T}, Sacrifice this artifact: Return all enchantment cards
 //! from your graveyard to your hand."

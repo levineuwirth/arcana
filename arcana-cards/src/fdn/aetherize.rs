@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aetherize — `{3}{U}` instant. "Return all attacking creatures to
 //! their owner's hand."
 

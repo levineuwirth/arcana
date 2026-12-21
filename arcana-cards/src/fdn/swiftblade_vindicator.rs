@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swiftblade Vindicator — `{R}{W}` 1/1 Human Soldier with Double
 //! strike, Vigilance, and Trample.
 //!

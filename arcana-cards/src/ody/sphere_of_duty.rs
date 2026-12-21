@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphere of Duty — `{3}{W}` enchantment. "If a green source would
 //! deal damage to you, prevent 2 of that damage."
 //!

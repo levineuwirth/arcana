@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Refurbish — `{3}{W}` sorcery. "Return target artifact card from
 //! your graveyard to the battlefield."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eagle of the Watch — `{2}{W}` 2/1 Bird with Flying and Vigilance.
 //!
 //! # Rules references

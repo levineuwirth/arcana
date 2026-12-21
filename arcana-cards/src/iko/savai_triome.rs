@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savai Triome — nonbasic land, subtypes Mountain Plains Swamp
 //! (Ikoria: Lair of Behemoths, 2020). "({T}: Add {R}, {W}, or {B}.)
 //! This land enters tapped. Cycling {3}." Enters tapped, three mana

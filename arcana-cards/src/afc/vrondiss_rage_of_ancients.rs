@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vrondiss, Rage of Ancients — `{3}{R}{G}` 5/4 Legendary Dragon Barbarian.
 //! "Enrage — Whenever Vrondiss is dealt damage, you may create a 5/4 red
 //!  and green Dragon Spirit creature token with 'When this token deals

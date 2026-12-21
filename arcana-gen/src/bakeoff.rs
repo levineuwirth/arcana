@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bake-off driver: sample cards, call models, verify, record.
 //!
 //! Given a [`ScryfallPool`] and a list of [`LlmClient`]s, walks a

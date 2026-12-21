@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kolaghan Forerunners — `{2}{R}` */3 Human Berserker with Trample.
 //!
 //! Oracle:

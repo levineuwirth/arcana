@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Confessor — `{W}` 1/1 white Human Cleric. "Whenever a player discards a card, you
 //! may gain 1 life."
 //! CardDiscarded trigger (any player).

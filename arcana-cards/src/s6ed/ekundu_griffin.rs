@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ekundu Griffin — `{3}{W}` 2/2 Griffin with Flying and First Strike.
 //! A white aerial creature that strikes before most blockers can respond,
 //! combining evasion with combat tempo advantage.

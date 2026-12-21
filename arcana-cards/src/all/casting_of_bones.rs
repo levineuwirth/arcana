@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Casting of Bones — `{2}{B}` enchantment — Aura.
 //! "Enchant creature. When enchanted creature dies, draw three cards,
 //! then discard one of them."

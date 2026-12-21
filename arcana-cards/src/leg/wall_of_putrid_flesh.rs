@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Putrid Flesh — `{2}{B}` 2/4 Wall with Defender.
 //! "Protection from white" — GAP (Protection keyword not modeled).
 //! "Prevent all damage that would be dealt to this creature by

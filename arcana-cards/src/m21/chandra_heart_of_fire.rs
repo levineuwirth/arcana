@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra, Heart of Fire — `{3}{R}{R}` Legendary Planeswalker — Chandra, loyalty 5.
 //!
 //! +1: Discard your hand, then exile the top three cards of your library. Until

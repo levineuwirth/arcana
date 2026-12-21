@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Three Tree Rootweaver — `{1}{G}` 1/3 Creature — Mole Druid.
 //! `{T}: Add one mana of any color.`
 

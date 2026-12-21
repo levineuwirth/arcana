@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oversimplify — `{3}{G}{U}` sorcery. "Exile all creatures. Each
 //! player creates a 0/0 green and blue Fractal creature token and
 //! puts a number of +1/+1 counters on it equal to the total power of

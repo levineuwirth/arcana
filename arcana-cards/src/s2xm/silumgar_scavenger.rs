@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silumgar Scavenger — `{4}{B}` 2/3 Creature — Zombie Bird with Flying.
 //!
 //! * "Exploit (When this creature enters, you may sacrifice a creature.)" —

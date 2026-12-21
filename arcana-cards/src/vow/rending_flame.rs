@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rending Flame — `{2}{R}` instant. "Rending Flame deals 5 damage
 //! to target creature or planeswalker. If that permanent is a Spirit,
 //! Rending Flame also deals 2 damage to that permanent's controller."

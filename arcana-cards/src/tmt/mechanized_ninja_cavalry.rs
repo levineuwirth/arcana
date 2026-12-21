@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mechanized Ninja Cavalry — `{1}{R/W}` 1/1 red-white artifact creature
 //! (Robot Ninja). "When this creature enters, create a 1/1 colorless
 //! Robot artifact creature token."

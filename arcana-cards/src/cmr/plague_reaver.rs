@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plague Reaver — `{2}{B}` 6/5 Beast.
 //! "At the beginning of your end step, sacrifice each other creature you
 //! control."

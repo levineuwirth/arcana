@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crackling Cyclops — `{2}{R}` 0/4 red Creature — Cyclops Wizard.
 //! "Whenever you cast a noncreature spell, this creature gets +3/+0 until end of turn."
 

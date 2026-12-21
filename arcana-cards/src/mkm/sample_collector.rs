@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sample Collector — `{2}{G}` 2/3 Troll Detective. "Whenever this
 //! creature attacks, you may collect evidence 3. When you do, put a
 //! +1/+1 counter on target creature you control."

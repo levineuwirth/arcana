@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battlefield Butcher — `{2}{B}` 1/4 black Human Soldier.
 //! "{5}, {T}: Each opponent loses 2 life. This ability costs {1} less to activate
 //! for each creature card in your graveyard."

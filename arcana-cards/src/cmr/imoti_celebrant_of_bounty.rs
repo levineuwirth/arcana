@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imoti, Celebrant of Bounty — `{3}{G}{U}` 3/1 Legendary Snake Druid.
 //! Cascade.
 //! Spells you cast with mana value 6 or greater have cascade. — GAP: granting

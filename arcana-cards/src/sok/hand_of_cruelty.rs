@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hand of Cruelty — `{B}{B}` 2/2 Human Samurai.
 //! "Protection from white" (not in the supported keyword surface — GAP'd).
 //! "Bushido 1" (parametrized keyword, supported).

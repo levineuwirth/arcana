@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scourge of Skola Vale — `{2}{G}` 0/0 Hydra.
 //!
 //! Oracle:

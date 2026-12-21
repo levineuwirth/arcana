@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ms. Bumbleflower — `{1}{G}{W}{U}` 1/5 Legendary Rabbit Citizen with Vigilance.
 //! "Whenever you cast a spell, target opponent draws a card. Put a +1/+1 counter
 //!  on target creature. It gains flying until end of turn. If this is the second

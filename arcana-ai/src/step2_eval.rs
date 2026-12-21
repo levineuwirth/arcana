@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A2.3 step 2 (descriptive): fixed-candidate top-1 label agreement and
 //! rollout-end distribution shift diagnostic.
 //!

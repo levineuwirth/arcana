@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spinewoods Armadillo — `{4}{G}{G}` 7/7 Armadillo.
 //! "Reach
 //!  Ward {3}

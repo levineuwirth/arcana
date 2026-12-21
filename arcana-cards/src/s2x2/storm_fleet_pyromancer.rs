@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm Fleet Pyromancer — `{4}{R}` 3/2 Human Pirate Wizard.
 //! "Raid — When this creature enters, if you attacked this turn, this creature
 //! deals 2 damage to any target."

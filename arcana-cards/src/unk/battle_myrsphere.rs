@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battle Myrsphere — `{7}` 4/7 Artifact Creature — Phyrexian Myr.
 //!
 //! When Battle Myrsphere enters the battlefield, reveal cards from the

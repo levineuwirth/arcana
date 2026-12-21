@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightshade Assassin — `{2}{B}{B}` 2/1 black Human Assassin with First strike.
 //!
 //! * First strike.

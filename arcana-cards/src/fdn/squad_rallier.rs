@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squad Rallier — `{3}{W}` 3/4 white Human Scout.
 //! `{2}{W}: Look at the top four cards of your library. You may reveal a creature card with power 2 or less from among them and put it into your hand. Put the rest on the bottom of your library in a random order.`
 //! GAP: "look at top 4, take one creature with power ≤ 2, bottom rest" not fully modeled; using TutorToHand.

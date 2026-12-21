@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veyran, Voice of Duality — `{1}{U}{R}` 2/2 Legendary Efreet Wizard.
 //! "Magecraft — Whenever you cast or copy an instant or sorcery spell,
 //! Veyran gets +1/+1 until end of turn."

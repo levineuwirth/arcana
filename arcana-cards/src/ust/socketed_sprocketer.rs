@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Socketed Sprocketer — `{U}` 1/1 Artifact Creature — Cyborg Knight.
 //! {T}: Uninstall all results, then roll a six-sided die and install the
 //! result on this creature.

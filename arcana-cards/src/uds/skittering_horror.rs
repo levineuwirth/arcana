@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skittering Horror — `{2}{B}` 4/3 black Phyrexian Horror.
 //! "When you cast a creature spell, sacrifice this creature."
 

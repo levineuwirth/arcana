@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loyal Sentry — `{W}` 1/1 Human Soldier.
 //! "When Loyal Sentry blocks a creature, destroy that creature and
 //! Loyal Sentry."

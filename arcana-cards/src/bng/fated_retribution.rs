@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fated Retribution — `{4}{W}{W}{W}` instant. "Destroy all creatures
 //! and planeswalkers. If it's your turn, scry 2."
 

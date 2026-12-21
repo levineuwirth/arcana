@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kiora of Fire and Ashes — `{4}{R}{R}` 2/2 legendary red Merfolk Noble.
 //! When Kiora enters, create a 5/5 red Dragon creature token with flying.
 //! {8}: Create a 5/5 red Dragon creature token with flying.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radha's Firebrand — `{1}{R}` 3/1 red Human Warrior.
 //! "Whenever this creature attacks, target creature defending player
 //! controls with power less than this creature's power can't block this

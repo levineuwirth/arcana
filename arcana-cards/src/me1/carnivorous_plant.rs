@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carnivorous Plant — `{3}{G}` 4/5 Plant Wall with Defender.
 //! A green plant wall that cannot attack; it is a powerful blocker
 //! that guards the battlefield.

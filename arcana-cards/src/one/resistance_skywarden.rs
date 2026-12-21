@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Resistance Skywarden — `{3}{R}{R}` 5/5 Ogre Rebel with Menace and Reach.
 //! A pure keyword creature: both abilities are base characteristics.
 

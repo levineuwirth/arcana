@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zof Shade — `{3}{B}` 2/2 black Shade.
 //! "{2}{B}: This creature gets +2/+2 until end of turn."
 

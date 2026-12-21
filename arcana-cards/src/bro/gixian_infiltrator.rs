@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gixian Infiltrator — `{1}{B}` 2/1 black Phyrexian Human.
 //! "Whenever you sacrifice another permanent, put a +1/+1 counter on this creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jabari's Banner — `{2}` artifact (Mirage, 1996).
 //! "{1}, {T}: Target creature gains flanking until end of turn."
 //! Flanking is a fully implemented `KeywordAbility`; the grant is a

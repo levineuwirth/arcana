@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyrant of Valakut — `{5}{R}{R}` 5/4 Dragon with Flying.
 //!
 //! Oracle:

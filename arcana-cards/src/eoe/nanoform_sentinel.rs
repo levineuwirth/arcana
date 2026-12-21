@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nanoform Sentinel — `{2}{U}` 3/2 blue Artifact Creature — Robot.
 //! "Whenever this creature becomes tapped, untap another target permanent.
 //! This ability triggers only once each turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scarab of the Unseen — `{2}` artifact (Antiquities, 1994).
 //! "{T}, Sacrifice this artifact: Return all Auras attached to target
 //! permanent you own to their owners' hands. Draw a card at the

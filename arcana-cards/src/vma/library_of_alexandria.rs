@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Library of Alexandria — nonbasic land.
 //! "{T}: Add {C}." and "{T}: Draw a card. Activate only if you have exactly
 //! seven cards in hand." The activation restriction is not expressible as a

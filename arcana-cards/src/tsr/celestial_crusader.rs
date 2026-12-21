@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celestial Crusader — `{2}{W}{W}` 2/2 Spirit with Flash and Flying.
 //! "Split second"; "Other white creatures get +1/+1."
 //!

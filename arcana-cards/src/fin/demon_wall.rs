@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demon Wall — `{1}{B}` 3/3 Artifact Creature — Demon Wall.
 //! Defender, Menace.
 //! "As long as this creature has a counter on it, it can attack as though

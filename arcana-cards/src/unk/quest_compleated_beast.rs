@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quest Compleated Beast — `{2}{B}{B}` 4/4 Legendary Creature — Phyrexian
 //! Beast. B. Menace, Lifelink, Toxic 2.
 //! "Can't be blocked by tokens." — GAP: no self-static "can't be blocked by

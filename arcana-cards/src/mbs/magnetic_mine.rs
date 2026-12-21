@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magnetic Mine — `{4}` artifact.
 //! "Whenever another artifact is put into a graveyard from the
 //! battlefield, this artifact deals 2 damage to that artifact's

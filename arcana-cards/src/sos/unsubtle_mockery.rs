@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unsubtle Mockery — `{2}{R}` instant. "Unsubtle Mockery deals 4
 //! damage to target creature. Surveil 1."
 

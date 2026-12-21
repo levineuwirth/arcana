@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Howlsquad Heavy — `{2}{R}` 2/3 Creature — Goblin Mercenary.
 //! Start your engines!
 //! Other Goblins you control have haste.

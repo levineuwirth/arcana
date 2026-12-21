@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imoen, Honorable Trickster — `{1}{W}{U}` 3/2 Legendary Human Rogue Wizard.
 //!
 //! * "Imoen, Honorable Trickster can't be blocked." — modeled as an ETB

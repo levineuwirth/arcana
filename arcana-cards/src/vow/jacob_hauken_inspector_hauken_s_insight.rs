@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jacob Hauken, Inspector // Hauken's Insight
 //!
 //! Front (Jacob Hauken, Inspector, {1}{U}, Legendary 0/2 Human Advisor):

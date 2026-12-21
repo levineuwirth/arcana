@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Cookout Creator — `{W}{B}{G}` 3/3 Legendary Human Gamer
 //! (white/black/green).
 //!

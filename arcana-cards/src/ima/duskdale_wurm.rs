@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duskdale Wurm — `{5}{G}{G}` 7/7 Wurm with Trample.
 //! A large green trampler; any excess combat damage is
 //! dealt to the defending player or planeswalker.

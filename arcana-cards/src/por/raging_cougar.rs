@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raging Cougar — `{2}{R}` 2/2 Cat with Haste.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fury — `{3}{R}{R}` 3/3 Elemental Incarnation with Double strike.
 //! ETB: deals 4 damage divided as you choose among any number of target
 //! creatures and/or planeswalkers.

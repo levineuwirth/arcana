@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Nacatl — `{G}` 1/1 Cat Warrior.
 //! "This creature gets +1/+1 as long as you control a Mountain."
 //! "This creature gets +1/+1 as long as you control a Plains."

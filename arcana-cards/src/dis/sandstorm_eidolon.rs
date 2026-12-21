@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sandstorm Eidolon — `{3}{R}` 2/2 Spirit.
 //! "{R}, Sacrifice this creature: Target creature can't block this turn."
 //! "Whenever you cast a multicolored spell, you may return this card from

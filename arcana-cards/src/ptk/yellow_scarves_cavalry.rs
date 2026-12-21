@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yellow Scarves Cavalry — `{1}{R}` 1/1 Human Soldier with Horsemanship.
 //! "This creature can't block." (static — GAP)
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadly Tempest — `{4}{B}{B}` sorcery. "Destroy all creatures. Each
 //! player loses life equal to the number of creatures they controlled
 //! that were destroyed this way."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thieves' Auction — `{4}{R}{R}{R}` sorcery. "Exile all nontoken
 //! permanents. Starting with you, each player chooses one of the
 //! exiled cards and puts it onto the battlefield tapped under their

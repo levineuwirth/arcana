@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Oran-Rief Ooze — `{2}{G}` 2/2 Ooze.
 //!
 //! Oracle:

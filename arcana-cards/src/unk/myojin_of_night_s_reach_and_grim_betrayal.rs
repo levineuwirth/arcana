@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myojin of Night's Reach and Grim Betrayal — `{5}{B}{B}{B}` 10/4 Legendary
 //! Spirit.
 //! "Myojin ... enters the battlefield with an indestructible counter on it if

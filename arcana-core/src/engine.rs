@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Core engine: [`step`], [`new_game`], phase/step progression,
 //! mulligan, stack resolution.
 //!

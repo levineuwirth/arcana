@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quicksilver Dragon — `{4}{U}{U}` 5/5 Creature — Dragon with Flying.
 //!
 //! Oracle:

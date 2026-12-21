@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Power Armor — `{4}` artifact (Fallen Empires).
 //! "Domain — {3}, {T}: Target creature gets +1/+1 until end of turn
 //! for each basic land type among lands you control." The domain

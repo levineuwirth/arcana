@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Watcher in the Mist — `{3}{U}{U}` 3/4 Creature — Spirit.
 //! Flying.
 //! When this creature enters, surveil 2.

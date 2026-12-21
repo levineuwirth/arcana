@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atreus, Impulsive Son — `{1}{U}{R}` 2/4 Legendary God Archer (U/R).
 //! Reach.
 //! {3}, {T}: Draw a card for each experience counter you have, then

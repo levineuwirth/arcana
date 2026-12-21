@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tattered Mummy — `{1}{B}` 1/2 black Creature — Zombie Jackal.
 //! "When this creature dies, each opponent loses 2 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tekuthal, Inquiry Dominus — `{2}{U}{U}` 3/5 Legendary Phyrexian Horror.
 //!
 //! Oracle:

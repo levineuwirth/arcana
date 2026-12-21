@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Long Reach of Night // Animus of Night's Reach — {3}{B} Enchantment — Saga
 //! (transforming DFC saga; back face is a creature).
 //!

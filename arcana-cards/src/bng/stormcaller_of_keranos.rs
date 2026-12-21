@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormcaller of Keranos — `{2}{R}` 2/2 Human Shaman with Haste.
 //! "{1}{U}: Scry 1."
 

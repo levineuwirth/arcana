@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skophos Reaver — `{2}{R}` 2/3 red Minotaur Warrior.
 //! "During your turn, this creature gets +2/+0."
 //! Madness {1}{R}.

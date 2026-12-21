@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Canoptek Scarab Swarm — `{4}` 1/1 Artifact Creature — Insect.
 //! Flying.
 //! Feeder Mandibles — When this creature enters, exile target player's

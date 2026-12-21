@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kindly Ancestor // Ancestor's Embrace
 //!
 //! FRONT: {2}{W} — Creature — Spirit (2/3)

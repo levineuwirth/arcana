@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Catharsis — `{4}{R/W}{R/W}` 3/4 red/white Elemental Incarnation.
 //!
 //! * ETB: if {W}{W} was spent to cast it, create two 1/1 G/W Kithkin.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lydia Frye — `{2}{U/B}` 3/2 Legendary Human Assassin.
 //!
 //! * "Lydia Frye can't be blocked by creatures with power 3 or greater." —

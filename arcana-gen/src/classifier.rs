@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Card complexity tier classifier.
 //!
 //! Routes a [`Card`] into one of five tiers that drive the Phase-3

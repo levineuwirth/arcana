@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tangle Mantis — `{2}{G}{G}` 3/4 Insect with Trample.
 //! A green insect that tramples over blockers, dealing
 //! excess combat damage to the defending player or planeswalker.

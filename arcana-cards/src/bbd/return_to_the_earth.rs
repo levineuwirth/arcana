@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Return to the Earth — `{3}{G}` instant. "Destroy target artifact,
 //! enchantment, or creature with flying." The "creature with flying"
 //! disjunct cannot be expressed alongside artifact/enchantment in one

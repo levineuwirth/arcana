@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atog — `{1}{R}` 1/2 red Atog.
 //! "Sacrifice an artifact: This creature gets +2/+2 until end of turn."
 //!

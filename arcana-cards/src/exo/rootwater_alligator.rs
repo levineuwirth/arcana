@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rootwater Alligator — `{3}{G}` 3/2 Crocodile.
 //! `Sacrifice a Forest: Regenerate this creature.`
 //! Note: "sacrifice a Forest" = sacrifice a specific subtype of land; using sacrifice: true as approx.

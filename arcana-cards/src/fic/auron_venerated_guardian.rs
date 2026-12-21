@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auron, Venerated Guardian — `{3}{W}` 2/5 Legendary Creature —
 //! Human Spirit Samurai with Vigilance.
 //!

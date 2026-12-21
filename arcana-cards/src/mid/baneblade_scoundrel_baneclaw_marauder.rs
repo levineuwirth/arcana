@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baneblade Scoundrel // Baneclaw Marauder — `{3}{B}` Human Rogue Werewolf 4/3.
 //! Front: Whenever this creature becomes blocked, each creature blocking it gets -1/-1 until end of turn.
 //! Front: Daybound (day/night cycle — GAP: not modeled).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torture — `{B}` enchantment — Aura.
 //! "Enchant creature. {1}{B}: Put a -1/-1 counter on enchanted creature."
 //!

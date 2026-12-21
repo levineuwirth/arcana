@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Companion of the Trials — `{2}{W}` 2/2 Bird Soldier with Flying.
 //! {1}{W}: Untap target creature. Activate only if you control a Gideon
 //! planeswalker.

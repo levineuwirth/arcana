@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barbarian Class — `{R}` Enchantment — Class.
 //!
 //! Level 1 (base): If you would roll one or more dice, instead roll that many

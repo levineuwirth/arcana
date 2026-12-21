@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Order of the Stars — `{W}` 0/1 Human Cleric with Defender.
 //! "As this creature enters, choose a color. This creature has
 //! protection from the chosen color."

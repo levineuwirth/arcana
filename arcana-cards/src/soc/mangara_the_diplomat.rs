@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mangara, the Diplomat — `{3}{W}` 2/4 Legendary Human Cleric with Lifelink.
 //! "Whenever an opponent attacks with creatures, if two or more of those
 //!  creatures are attacking you and/or planeswalkers you control, draw a

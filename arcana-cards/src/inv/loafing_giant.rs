@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loafing Giant — `{4}{R}` 4/6 red Creature — Giant.
 //! "Whenever this creature attacks or blocks, mill a card. If a land
 //! card was milled this way, prevent all combat damage this creature

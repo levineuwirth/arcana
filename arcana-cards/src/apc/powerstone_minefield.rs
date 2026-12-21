@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Powerstone Minefield — `{2}{R}{W}` enchantment.
 //! "Whenever a creature attacks or blocks, this enchantment deals 2 damage
 //! to it."

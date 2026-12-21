@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nazar, the Velvet Fang — `{3}{B}` 3/3 legendary Vampire Warlock with
 //! Menace.
 //! "Whenever you gain life, put a feeding counter on Nazar."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Domestication — `{2}{U}{U}` enchantment — Aura.
 //! "Enchant creature. You control enchanted creature. At the beginning of
 //!  your end step, if enchanted creature's power is 4 or greater, sacrifice

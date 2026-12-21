@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darksteel Gargoyle — `{7}` 3/3 Artifact Creature — Gargoyle.
 //!
 //! Both lines are evergreen keywords (Flying, Indestructible); nothing beyond

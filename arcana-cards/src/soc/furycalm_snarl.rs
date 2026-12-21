@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furycalm Snarl — nonbasic land (Strixhaven snarl cycle).
 //! "As this land enters, you may reveal a Mountain or Plains card
 //! from your hand. If you don't, this land enters tapped." and

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orcish Veteran — `{2}{R}` 2/2 Orc.
 //! "This creature can't block white creatures with power 2 or greater.
 //!  {R}: This creature gains first strike until end of turn."

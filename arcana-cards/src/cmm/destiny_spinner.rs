@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Destiny Spinner — `{1}{G}` 2/3 Enchantment Creature — Human.
 //! Creature and enchantment spells you control can't be countered (static —
 //! GAP).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloombrute — `{2}{G}{W}` 4/4 Creature — Plant Elemental.
 //! "Whenever you gain life, draw a card. This ability triggers only once
 //! each turn.

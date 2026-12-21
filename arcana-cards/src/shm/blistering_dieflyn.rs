@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blistering Dieflyn — `{3}{R}` 0/1 red Imp with Flying.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul of Ravnica — `{4}{U}{U}` 6/6 Avatar.
 //! Flying.
 //! {5}{U}{U}: Draw a card for each color among permanents you control.

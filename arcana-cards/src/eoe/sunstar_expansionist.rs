@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunstar Expansionist — `{1}{W}` 2/3 Human Knight.
 //!
 //! * When this creature enters, if an opponent controls more lands than

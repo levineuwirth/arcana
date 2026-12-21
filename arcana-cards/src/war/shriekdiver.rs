@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shriekdiver — `{2}{B}` 2/1 Creature — Zombie Bird Warrior.
 //! Flying.
 //! {1}: This creature gains haste until end of turn.

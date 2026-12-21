@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duergar Hedge-Mage — `{2}{R/W}` 2/2 Dwarf Shaman.
 //! "When this creature enters, if you control two or more Mountains, you may
 //! destroy target artifact."

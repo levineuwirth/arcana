@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Denouncer — `{1}{B}` 1/1 black Phyrexian Carrier. "{T}, Sacrifice
 //! this creature: Target creature gets -1/-1 until end of turn."
 

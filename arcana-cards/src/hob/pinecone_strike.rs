@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pinecone Strike — `{1}{R}` instant.
 //! "Choose one or both —
 //! • Pinecone Strike deals 3 damage to target creature. If that creature would die

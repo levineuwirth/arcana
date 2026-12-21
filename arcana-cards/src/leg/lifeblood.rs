@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lifeblood — `{2}{W}{W}` enchantment (Limited Edition Alpha, 1993).
 //! "Whenever a Mountain an opponent controls becomes tapped, you gain
 //! 1 life."

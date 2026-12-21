@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Behemoth of Vault 0 — `{6}` 6/6 Artifact Creature — Robot with Trample.
 //!
 //! Oracle:

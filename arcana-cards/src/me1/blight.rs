@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blight — `{B}{B}` enchantment — Aura.
 //! "Enchant land. When enchanted land becomes tapped, destroy it."
 //!

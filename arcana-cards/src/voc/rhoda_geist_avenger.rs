@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhoda, Geist Avenger — `{3}{W}` 3/3 Legendary Human Soldier.
 //! Partner with Timin, Youthful Geist (GAP — partner ETB tutor).
 //! Vigilance.

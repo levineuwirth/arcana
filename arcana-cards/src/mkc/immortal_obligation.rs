@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Immortal Obligation — `{1}{W}` instant. "Return target creature card
 //! from an opponent's graveyard to the battlefield under their control
 //! with a duty counter on it. For as long as that creature has a duty

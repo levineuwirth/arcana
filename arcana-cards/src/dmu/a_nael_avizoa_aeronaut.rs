@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Nael, Avizoa Aeronaut — `{G}{U}` 2/2 Legendary Elf Scout with Flying.
 //! Domain combat-damage trigger (Domain-scaled library look + conditional
 //! draw) is unexpressible; only Flying is emitted.

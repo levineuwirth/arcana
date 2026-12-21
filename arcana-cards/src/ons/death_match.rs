@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Death Match — `{3}{B}` enchantment.
 //! "Whenever a creature enters, that creature's controller may have target
 //! creature of their choice get -3/-3 until end of turn."

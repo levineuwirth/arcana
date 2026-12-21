@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boseiju, Who Endures — Legendary Land.
 //! "{T}: Add {G}." and "Channel — {1}{G}, Discard this card: Destroy
 //! target artifact, enchantment, or nonbasic land an opponent controls.

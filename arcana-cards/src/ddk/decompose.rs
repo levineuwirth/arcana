@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Decompose — `{1}{B}` sorcery. "Exile up to three target cards from a
 //! single graveyard." 'From a single graveyard' is a target constraint
 //! we cannot enforce — emit three card-in-graveyard targets and exile

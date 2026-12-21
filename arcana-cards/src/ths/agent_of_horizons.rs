@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agent of Horizons — `{2}{G}` 3/2 Human Rogue.
 //! `{2}{U}: This creature can't be blocked this turn.`
 //! GAP: No Effect variant for "can't be blocked this turn".

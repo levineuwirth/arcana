@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blinkmoth Nexus — nonbasic land (Darksteel, 2004).
 //! "{T}: Add {C}."
 //! "{1}: This land becomes a 1/1 Blinkmoth artifact creature with flying until

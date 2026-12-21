@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bard the Bowman — `{1}{W}{U}` 1/3 Legendary Human Archer with Reach.
 //! Whenever you draw your second card each turn, put a +1/+1 counter on target
 //! creature. It gains lifelink until end of turn.

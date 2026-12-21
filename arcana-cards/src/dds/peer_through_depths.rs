@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peer Through Depths — `{1}{U}` instant — Arcane.
 //! "Look at the top five cards of your library. You may reveal an instant or
 //!  sorcery card from among them and put it into your hand. Put the rest on

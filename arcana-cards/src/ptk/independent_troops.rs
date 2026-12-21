@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Independent Troops — vanilla 2/1 red creature for `{1}{R}`. Creature — Human Soldier.
 //! No abilities; pure stats.
 

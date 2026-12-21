@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leechridden Swamp — Land — Swamp (Shadowmoor, 2008).
 //! "({T}: Add {B}.)", "This land enters tapped.", and "{B}, {T}: Each
 //! opponent loses 1 life. Activate only if you control two or more black

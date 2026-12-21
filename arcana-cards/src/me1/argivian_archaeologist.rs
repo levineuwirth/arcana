@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Argivian Archaeologist — `{1}{W}{W}` 1/1 white Human Artificer.
 //! "{W}{W}, {T}: Return target artifact card from your graveyard to your hand."
 

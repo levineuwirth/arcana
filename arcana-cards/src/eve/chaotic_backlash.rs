@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chaotic Backlash — `{4}{R}` instant. Deals damage to target player
 //! equal to twice the number of white and/or blue permanents they
 //! control.

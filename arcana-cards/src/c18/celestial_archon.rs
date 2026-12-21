@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celestial Archon — `{3}{W}{W}` 4/4 Enchantment Creature — Archon.
 //! Flying, first strike. Bestow {5}{W}{W}; while attached, the enchanted
 //! creature gets +4/+4 and has flying and first strike.

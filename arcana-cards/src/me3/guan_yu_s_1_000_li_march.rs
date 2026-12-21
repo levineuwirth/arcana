@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guan Yu's 1,000-Li March — `{4}{W}{W}` sorcery. "Destroy all tapped
 //! creatures."
 

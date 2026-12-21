@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Wandering Emperor — `{2}{W}{W}` Legendary Planeswalker, loyalty 3.
 //!
 //! Flash.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knotvine Mystic — `{R}{G}{W}` 2/2 red/green/white Elf Druid.
 //! "{1}, {T}: Add {R}{G}{W}."
 

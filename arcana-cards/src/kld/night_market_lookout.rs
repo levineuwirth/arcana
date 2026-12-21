@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Night Market Lookout — `{B}` 1/1 black Human Rogue.
 //! "Whenever this creature becomes tapped, each opponent loses 1 life and you gain 1 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murder Investigation — `{1}{W}` enchantment — Aura.
 //! "Enchant creature you control. When enchanted creature dies, create X
 //!  1/1 white Soldier creature tokens, where X is its power."

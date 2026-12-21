@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tunnel Rats — `{1}{B}` 2/2 black Rat.
 //! "{4}{B}: Return this card from your graveyard to the battlefield tapped."
 //! GAP: "return this card from your graveyard to the battlefield tapped" as an

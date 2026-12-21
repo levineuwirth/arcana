@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coastal Bulwark — `{2}` 1/3 Artifact Creature — Wall.
 //! Defender.
 //! This creature gets +2/+0 as long as you control an Island. (static — GAP)

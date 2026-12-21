@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celestial Mantle — `{3}{W}{W}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+3. Whenever enchanted
 //!  creature deals combat damage to a player, double its controller's

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Preeminent Captain — `{2}{W}` 2/2 Kithkin Soldier with First strike.
 //! "Whenever this creature attacks, you may put a Soldier creature card from
 //! your hand onto the battlefield tapped and attacking."

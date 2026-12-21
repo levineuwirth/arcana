@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auto-pass controls.
 //!
 //! By default a [`GameSession`] auto-passes priority on a player's

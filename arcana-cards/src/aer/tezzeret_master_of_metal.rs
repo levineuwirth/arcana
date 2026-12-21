@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tezzeret, Master of Metal — `{4}{U}{B}` Legendary Planeswalker —
 //! Tezzeret, starting loyalty 5.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunblast Angel — `{4}{W}{W}` 4/5 white Angel with Flying.
 //!
 //! Flying

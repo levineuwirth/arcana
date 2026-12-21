@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elfhame Druid — `{1}{G}` 0/2 green Elf Druid.
 //!
 //! * "{T}: Add {G}." — a tap mana ability.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Black Waltz No. 3 — `{2}{B}{R}` 2/2 Legendary black-red Wizard.
 //!
 //! Oracle:

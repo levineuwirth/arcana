@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Rage — `{R}` instant. "Reckless Rage deals 4 damage to
 //! target creature you don't control and 2 damage to target creature
 //! you control."

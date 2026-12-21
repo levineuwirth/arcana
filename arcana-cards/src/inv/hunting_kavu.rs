@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hunting Kavu — `{1}{R}{G}` 2/3 Kavu.
 //! `{1}{R}{G}, {T}: Exile this creature and target creature without flying that's attacking you.`
 //! "that's attacking you" enforced via `ObjectFilter::attacking_you_only()`.

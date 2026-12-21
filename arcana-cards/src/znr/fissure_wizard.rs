@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fissure Wizard — `{1}{R}` 2/1 red Goblin Wizard.
 //! "When this creature enters, you may discard a card. If you do, draw a card."
 //!

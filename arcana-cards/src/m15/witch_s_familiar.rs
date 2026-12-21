@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witch's Familiar — vanilla 2/3 black creature for `{2}{B}`.
 //! Frog with no abilities; a slightly above-average-toughness common used as
 //! a basic black creature test-case in the seed set.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyship Stalker — `{2}{R}{R}` 3/3 Cat Dragon with Flying.
 //!
 //! Oracle:

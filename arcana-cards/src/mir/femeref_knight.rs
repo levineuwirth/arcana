@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Femeref Knight — `{2}{W}` 2/2 Human Knight with Flanking.
 //!
 //! "{W}: This creature gains vigilance until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lavastep Raider — `{R}` 1/2 red Goblin Warrior.
 //! "{2}{R}: This creature gets +2/+0 until end of turn."
 

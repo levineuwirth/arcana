@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disdainful Stroke — `{1}{U}` instant. "Counter target spell with
 //! mana value 4 or greater."
 

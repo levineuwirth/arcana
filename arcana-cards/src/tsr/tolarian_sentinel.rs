@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tolarian Sentinel — `{3}{U}` 1/3 Human Spellshaper (blue).
 //!
 //! Oracle:

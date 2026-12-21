@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firemane Angel — `{3}{R}{W}{W}` 4/3 Creature — Angel.
 //! Flying, first strike.
 //! At the beginning of your upkeep, if Firemane Angel is in your graveyard

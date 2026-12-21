@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Padeem, Consul of Innovation — `{3}{U}` 1/4 Legendary Vedalken Artificer.
 //!
 //! Oracle:

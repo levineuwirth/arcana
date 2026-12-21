@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foratog — `{2}{G}` 1/2 green Atog.
 //! `{G}, Sacrifice a Forest: This creature gets +2/+2 until end of turn.`
 //! GAP: ActivationCost has no "sacrifice a permanent matching filter" field (sacrifice_filter);

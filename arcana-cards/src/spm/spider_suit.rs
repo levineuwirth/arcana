@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider-Suit — `{1}` artifact — Equipment (Marvel's Spider-Man).
 //! "Equipped creature gets +2/+2 and is a Spider Hero in addition to
 //! its other types. Equip {3}"

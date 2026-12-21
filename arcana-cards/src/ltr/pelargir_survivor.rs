@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pelargir Survivor — `{1}{U}` 1/3 Human Peasant.
 //! {T}: Add one mana of any color. Spend this mana only to cast an instant or
 //! sorcery spell. (GAP — no any-color mana primitive / spend restriction.)

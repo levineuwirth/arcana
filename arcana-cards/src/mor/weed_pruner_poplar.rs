@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weed-Pruner Poplar — `{4}{B}` 3/3 black Treefolk Assassin.
 //! "At the beginning of your upkeep, target creature other than this
 //! creature gets -1/-1 until end of turn."

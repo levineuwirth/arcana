@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Vryn // Overloaded Mage-Ring — `{3}{U}` Battle — Siege (U),
 //! transforming DFC.
 //!

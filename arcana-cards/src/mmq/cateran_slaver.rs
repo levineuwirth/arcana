@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cateran Slaver — `{4}{B}{B}` 5/5 Horror Mercenary with Swampwalk.
 //! "{5}, {T}: Search your library for a Mercenary permanent card with mana value
 //! 5 or less, put it onto the battlefield, then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cinder Pyromancer — `{2}{R}` 0/1 Elemental Shaman.
 //! "{T}: This creature deals 1 damage to target player or planeswalker."
 //!   (modeled with any_target; the creature-exclusion is a minor fidelity GAP.)

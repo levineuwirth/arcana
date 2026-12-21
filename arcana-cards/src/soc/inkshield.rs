@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inkshield — `{3}{W}{B}` instant. "Prevent all combat damage that would
 //! be dealt to you this turn. For each 1 damage prevented this way, create a
 //! 2/1 white and black Inkling creature token with flying."

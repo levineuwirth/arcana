@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gixian Puppeteer — `{3}{B}` 4/3 Creature — Phyrexian Warlock.
 //!
 //! * Whenever you draw your second card each turn, each opponent loses 2 life

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skarrg Goliath — `{6}{G}{G}` 9/9 Creature — Beast.
 //! Trample.
 //! Bloodrush — {5}{G}{G}, Discard this card: Target attacking creature

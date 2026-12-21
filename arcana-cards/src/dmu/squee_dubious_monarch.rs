@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squee, Dubious Monarch — `{2}{R}` 2/2 Legendary Creature — Goblin Noble.
 //! Haste.
 //! Whenever Squee attacks, create a 1/1 red Goblin creature token that's

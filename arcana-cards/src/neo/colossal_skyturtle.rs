@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colossal Skyturtle — `{4}{G}{G}{U}` 6/5 Enchantment Creature — Turtle.
 //! Flying, ward {2}.
 //! Channel — {2}{G}, Discard this card: Return target card from your graveyard

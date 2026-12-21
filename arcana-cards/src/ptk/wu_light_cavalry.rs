@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wu Light Cavalry — `{1}{U}` 1/2 Human Soldier with Horsemanship.
 //! Portal Three Kingdoms common; a cheap blue creature with the
 //! Portal-exclusive horsemanship evasion, representing the mobile

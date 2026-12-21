@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aggravate — `{3}{R}{R}` instant. "Aggravate deals 1 damage to each
 //! creature target player controls. Each creature dealt damage this
 //! way attacks this turn if able." Emits the damage and installs an

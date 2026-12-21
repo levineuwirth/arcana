@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sandsteppe Outcast — `{2}{W}` 2/1 Human Warrior.
 //! When this creature enters, choose one —
 //! • Put a +1/+1 counter on this creature.

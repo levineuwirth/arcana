@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Scholar — `{2}{U}` 2/1 blue Human Wizard.
 //! `{T}: Target player draws a card, then discards a card.`
 

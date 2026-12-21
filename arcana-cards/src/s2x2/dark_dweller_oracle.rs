@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark-Dweller Oracle — `{1}{R}` 2/2 red Goblin Shaman.
 //! "{1}, Sacrifice a creature: Exile the top card of your library. You may play that
 //! card this turn."

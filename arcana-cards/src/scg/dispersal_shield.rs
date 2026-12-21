@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dispersal Shield — `{1}{U}` instant. Counter target spell if its MV ≤
 //! greatest MV among your permanents.
 

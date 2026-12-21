@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Deal — `{2}{B}` sorcery. "Each player discards all the cards
 //! in their hand, then draws that many cards minus one."
 

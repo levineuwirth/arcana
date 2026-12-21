@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fervent Champion — `{R}` 1/1 red Human Knight with First strike and Haste.
 //! "Whenever this creature attacks, another target attacking Knight you control
 //!  gets +1/+0 until end of turn." (Fidelity note: the "another" / "attacking"

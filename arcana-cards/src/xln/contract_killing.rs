@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Contract Killing — `{3}{B}{B}` sorcery. "Destroy target creature.
 //! Create two Treasure tokens." Treasure token has a tap-sac-for-mana
 //! activated ability we can't synthesise; we emit the token shell

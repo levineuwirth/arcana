@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foraging Wickermaw — `{2}` 1/3 Artifact Creature — Scarecrow (colorless).
 //!
 //! Oracle text:

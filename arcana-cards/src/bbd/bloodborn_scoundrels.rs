@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodborn Scoundrels — `{5}{B}` 4/4 Vampire Rogue.
 //! Assist (cost-payment helper keyword — not modeled as an ability).
 //! "When this creature enters, target opponent loses 2 life and you

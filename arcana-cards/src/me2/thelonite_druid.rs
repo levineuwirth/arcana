@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thelonite Druid — `{2}{G}` 1/1 green Human Cleric Druid.
 //! "{1}{G}, {T}, Sacrifice a creature: Forests you control become 2/3
 //! creatures until end of turn. They're still lands."

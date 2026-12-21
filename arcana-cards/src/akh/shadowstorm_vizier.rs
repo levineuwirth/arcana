@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadowstorm Vizier — `{U}{B}` 1/3 Human Cleric with Flying.
 //! "Whenever you cycle or discard a card, this creature gets +1/+1 until end
 //! of turn."

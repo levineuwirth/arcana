@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Canopy Stalker — `{3}{G}` 4/2 green Cat.
 //! This creature must be blocked if able.
 //! When this creature dies, you gain 1 life for each creature that died

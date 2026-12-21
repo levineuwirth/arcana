@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Filter Out — `{1}{U}{U}` instant. "Return all noncreature, nonland
 //! permanents to their owners' hands."
 

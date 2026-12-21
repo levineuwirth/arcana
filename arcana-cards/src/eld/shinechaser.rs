@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shinechaser — `{1}{W}{U}` 1/1 white-blue Faerie.
 //!
 //! Flying, vigilance.

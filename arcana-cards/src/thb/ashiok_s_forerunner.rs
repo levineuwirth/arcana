@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashiok's Forerunner — `{3}{U}{B}` 3/3 Human Wizard with Flash.
 //!
 //! Oracle:

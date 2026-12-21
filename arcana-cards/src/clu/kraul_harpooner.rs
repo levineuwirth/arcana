@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kraul Harpooner — `{1}{G}` 3/2 Insect Warrior with Reach.
 //! "Undergrowth — When this creature enters, choose up to one target creature
 //! you don't control with flying. This creature gets +X/+0 until end of turn,

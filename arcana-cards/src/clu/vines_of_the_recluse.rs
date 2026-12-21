@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vines of the Recluse — `{G}` instant. Target creature gets +1/+2 and
 //! gains reach until end of turn. Untap it.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Shrine Keeper — `{R}` 1/1 Elemental with Menace.
 //! {7}{R}, {T}, Sacrifice this creature: it deals 3 damage to each of up to two
 //! target creatures.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Buxton, Decorated Host — `{3}{G}{G}{W}` 4/4 Legendary Rabbit Noble.
 //! "Convoke"
 //! "At the beginning of your end step, if you control a tapped creature,

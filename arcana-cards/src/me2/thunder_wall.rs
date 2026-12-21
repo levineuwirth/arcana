@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunder Wall — `{1}{U}{U}` 0/2 Wall with Defender and Flying.
 //!
 //! Oracle: "Defender. Flying. {U}: This creature gets +1/+1 until end of

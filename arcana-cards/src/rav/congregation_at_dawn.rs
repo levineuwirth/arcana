@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Congregation at Dawn — `{G}{G}{W}` instant. "Search your library
 //! for up to three creature cards, reveal them, then shuffle and put
 //! those cards on top in any order."

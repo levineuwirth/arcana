@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tangleclaw Werewolf // Fibrous Entangler (transforming DFC, layout "transform")
 //!
 //! Front face: Tangleclaw Werewolf — {2}{G}{G} Creature — Werewolf Horror, 2/4 (G).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venomous Vines — `{2}{G}{G}` sorcery. "Destroy target enchanted
 //! permanent."
 

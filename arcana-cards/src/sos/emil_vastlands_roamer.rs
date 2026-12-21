@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emil, Vastlands Roamer — `{2}{G}` 3/3 Legendary Elf Druid.
 //! Static: creatures you control with +1/+1 counters have trample. (GAP)
 //! {4}{G}, {T}: Create a 0/0 green-and-blue Fractal token, put X +1/+1

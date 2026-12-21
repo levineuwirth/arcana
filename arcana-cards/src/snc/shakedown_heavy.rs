@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shakedown Heavy — `{2}{B}` 6/4 Ogre Warrior with Menace.
 //! "Whenever this creature attacks, defending player may have you draw a
 //! card. If they do, untap this creature and remove it from combat." (GAP —

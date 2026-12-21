@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ophiomancer — `{2}{B}` 2/2 black Human Shaman. "At the beginning of each upkeep,
 //! if you control no Snakes, create a 1/1 black Snake creature token with deathtouch."
 

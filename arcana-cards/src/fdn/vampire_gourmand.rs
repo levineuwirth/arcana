@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Gourmand — `{1}{B}` 2/2 black creature. "Whenever this creature
 //! attacks, you may sacrifice another creature. If you do, draw a card and this
 //! creature can't be blocked this turn."

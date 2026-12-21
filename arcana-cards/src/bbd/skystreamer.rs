@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skystreamer — `{4}{W}` 3/2 Griffin with Flying. "When this creature
 //! enters, target player gains 4 life." (Assist is not a supported
 //! KeywordAbility variant.)

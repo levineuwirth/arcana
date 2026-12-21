@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Afterthought Sentry — `{2}` 2/2 Artifact Creature — Gargoyle.
 //! "{2}: This creature gains flying until end of turn.
 //! Whenever this creature attacks, exile up to one target card from a

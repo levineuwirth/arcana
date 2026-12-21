@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plagued Rusalka — `{B}` 1/1 Creature — Spirit.
 //! `{B}, Sacrifice a creature: Target creature gets -1/-1 until end of turn.`
 //! NOTE: "Sacrifice a creature" as cost — ActivationCost.sacrifice = true sacrifices SELF.

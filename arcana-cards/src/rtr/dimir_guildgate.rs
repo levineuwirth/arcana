@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dimir Guildgate — nonbasic land, subtype Gate (Return to Ravnica,
 //! 2012). "Dimir Guildgate enters the battlefield tapped." and
 //! "{T}: Add {U} or {B}." The seed touchstone for the tapland half

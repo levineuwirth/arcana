@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Now for Wrath, Now for Ruin! — `{3}{W}` sorcery. "Put a +1/+1
 //! counter on each creature you control. They gain vigilance until end
 //! of turn. The Ring tempts you." Ring-tempts effect isn't modeled.

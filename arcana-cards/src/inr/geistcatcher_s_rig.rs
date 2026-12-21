@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geistcatcher's Rig — `{6}` 4/5 colorless Artifact Creature — Construct. "When this
 //! creature enters, you may have it deal 4 damage to target creature with flying."
 

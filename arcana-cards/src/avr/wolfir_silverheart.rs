@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wolfir Silverheart — `{3}{G}{G}` 4/4 Wolf Warrior.
 //! "Soulbond"
 //! "As long as this creature is paired with another creature, each of

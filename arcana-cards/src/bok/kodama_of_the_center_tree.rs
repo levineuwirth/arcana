@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kodama of the Center Tree — `{4}{G}` */* Legendary Spirit.
 //!
 //! Oracle:

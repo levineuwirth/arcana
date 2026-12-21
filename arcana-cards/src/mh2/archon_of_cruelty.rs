@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archon of Cruelty — `{6}{B}{B}` 6/6 Archon with Flying.
 //!
 //! Flying

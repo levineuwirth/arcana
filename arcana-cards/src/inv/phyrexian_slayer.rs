@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Slayer — `{3}{B}` 2/2 black Phyrexian Minion.
 //! "Flying
 //! Whenever this creature becomes blocked by a white creature, destroy that

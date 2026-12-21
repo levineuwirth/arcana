@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauntless Escort — `{1}{G}{W}` 3/3 Creature — Rhino Soldier.
 //! `Sacrifice this creature: Creatures you control gain indestructible until end of turn.`
 

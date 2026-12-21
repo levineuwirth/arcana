@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lictor — `{3}{G}` 3/3 Tyranid with Flash.
 //! "Pheromone Trail — When this creature enters, if a creature entered the
 //! battlefield under an opponent's control this turn, create a 3/3 green

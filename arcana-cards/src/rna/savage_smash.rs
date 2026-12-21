@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savage Smash — `{1}{R}{G}` sorcery. "Target creature you control
 //! gets +2/+2 until end of turn. It fights target creature you don't
 //! control." A pump-then-fight spell with two targets.

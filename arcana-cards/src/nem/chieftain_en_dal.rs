@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chieftain en-Dal — `{1}{W}{W}` 2/2 white Human Knight.
 //! "Whenever this creature attacks, attacking creatures gain first strike until
 //! end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Homunculus Horde — `{3}{U}` 2/2 blue creature (Homunculus).
 //! "Whenever you draw your second card each turn, create a token that's a
 //! copy of this creature."

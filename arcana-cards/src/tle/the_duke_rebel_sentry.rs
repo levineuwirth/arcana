@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Duke, Rebel Sentry — `{W}` 0/1 Legendary Human Rebel Ally.
 //!
 //! Oracle:

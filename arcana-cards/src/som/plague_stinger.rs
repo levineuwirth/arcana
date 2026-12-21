@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plague Stinger — `{1}{B}` 1/1 Phyrexian Insect Horror with Flying and
 //! Infect.
 

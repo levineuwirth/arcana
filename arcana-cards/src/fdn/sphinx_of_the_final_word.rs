@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphinx of the Final Word — `{5}{U}{U}` 5/5 Sphinx with Flying and Hexproof.
 //! This spell can't be countered. Instant and sorcery spells you control
 //! can't be countered.

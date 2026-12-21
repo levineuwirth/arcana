@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Back for More — `{4}{B}{G}` instant. "Return target creature card
 //! from your graveyard to the battlefield. When you do, it fights up to
 //! one target creature you don't control. (Each deals damage equal to

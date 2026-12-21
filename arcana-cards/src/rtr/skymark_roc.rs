@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skymark Roc — `{2}{W}{U}` 3/3 Bird with Flying.
 //! "Whenever this creature attacks, you may return target creature
 //! defending player controls with toughness 2 or less to its owner's

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Famished Ghoul — `{3}{B}` 3/2 black Zombie.
 //! `{1}{B}, Sacrifice this creature: Exile up to two target cards from
 //! a single graveyard.`

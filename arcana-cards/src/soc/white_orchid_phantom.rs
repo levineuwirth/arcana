@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! White Orchid Phantom — `{W}{W}` 2/2 Spirit Knight with Flying and First strike.
 //! When it enters, destroy up to one target nonbasic land; its controller may
 //! search their library for a basic land, put it onto the battlefield tapped,

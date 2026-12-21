@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manaweft Sliver — `{1}{G}` 1/1 green Sliver.
 //! "Sliver creatures you control have '{T}: Add one mana of any color.'"
 //! GAP: "Sliver creatures you control have [ability]" — global ability grant to other

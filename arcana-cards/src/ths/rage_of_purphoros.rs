@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rage of Purphoros — `{4}{R}` sorcery. "Rage of Purphoros deals 4
 //! damage to target creature. It can't be regenerated this turn.
 //! Scry 1."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Culling Sun — `{2}{W}{W}{B}` sorcery. "Destroy each creature with
 //! mana value 3 or less."
 

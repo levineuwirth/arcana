@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Black Widow, Natasha Romanoff — `{1}{R}` legendary 2/2 red Human Assassin Hero creature (vanilla).
 
 use arcana_core::mana::ManaCost;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindwhip Sliver — `{2}{B}` 2/2 black Sliver.
 //! "All Slivers have '{2}, Sacrifice this permanent: Target player discards a card at
 //! random. Activate only as a sorcery.'"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Willow Dryad — `{G}` 1/1 Dryad with Forestwalk.
 //! Legends common; a cheap green dryad that can't be blocked as
 //! long as the defending player controls a Forest.

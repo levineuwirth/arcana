@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Delina, Wild Mage — `{3}{R}` 3/2 Legendary Elf Shaman.
 //! "Whenever Delina attacks, choose target creature you control, then roll a d20.
 //!  1—14 | Create a tapped and attacking token that's a copy of that creature,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boing! — `{1}{U}` instant. "Return target creature to its owner's
 //! hand, then roll a six-sided die. If the result is 3 or less, scry
 //! a number of cards equal to the result." Dice-roll primitive isn't

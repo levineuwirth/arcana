@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steer Clear — `{W}` instant. "Steer Clear deals 2 damage to target
 //! attacking or blocking creature. Steer Clear deals 4 damage to that
 //! creature instead if you controlled a Mount as you cast this

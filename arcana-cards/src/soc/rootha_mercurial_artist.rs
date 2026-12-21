@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rootha, Mercurial Artist — `{1}{U}{R}` 1/4 blue/red Legendary Orc Shaman.
 //! `{2}, Return Rootha to its owner's hand: Copy target instant or sorcery spell you control. You may choose new targets for the copy.`
 

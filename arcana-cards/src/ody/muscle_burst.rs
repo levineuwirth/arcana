@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Muscle Burst — `{1}{G}` instant. "Target creature gets +X/+X until
 //! end of turn, where X is 3 plus the number of cards named Muscle
 //! Burst in all graveyards."

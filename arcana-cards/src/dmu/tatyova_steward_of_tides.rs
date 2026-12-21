@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tatyova, Steward of Tides — `{G}{G}{U}` 3/3 Legendary Creature — Merfolk Druid.
 //! Land creatures you control have flying.
 //! Whenever a land you control enters, if you control seven or more

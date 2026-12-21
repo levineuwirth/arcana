@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sharae of Numbing Depths — `{2}{W}{U}` 2/3 Legendary Merfolk Wizard.
 //! ETB: tap target creature an opponent controls and put a stun counter on it.
 //! Whenever you tap one or more untapped creatures your opponents control,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razzle-Dazzler — `{1}{U}` 1/2 blue creature. "Whenever you cast your second
 //! spell each turn, put a +1/+1 counter on this creature. It can't be blocked
 //! this turn."

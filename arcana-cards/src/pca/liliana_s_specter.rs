@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana's Specter — `{1}{B}{B}` 2/1 Specter.
 //! "Flying. When this creature enters, each opponent discards a card."
 

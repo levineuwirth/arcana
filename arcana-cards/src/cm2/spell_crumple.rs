@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spell Crumple — `{1}{U}{U}` instant. "Counter target spell. If
 //! that spell is countered this way, put it on the bottom of its
 //! owner's library instead of into that player's graveyard. Put Spell

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sizzling Changeling — `{2}{R}` 3/2 red Shapeshifter with Changeling.
 //! "When this creature dies, exile the top card of your library. Until the
 //! end of your next turn, you may play that card."

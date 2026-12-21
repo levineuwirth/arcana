@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bristlebane Battler — `{1}{G}` 6/6 Kithkin Soldier.
 //! "Trample, ward {2}.
 //!  This creature enters with five -1/-1 counters on it.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crossroads Watcher — `{2}{G}` 3/3 green Creature — Kithkin Ranger.
 //! Trample.
 //! Whenever another creature you control enters, this creature gets +1/+0

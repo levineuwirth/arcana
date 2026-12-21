@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shriekmaw — `{4}{B}` 3/2 black Elemental.
 //!
 //! * Fear.

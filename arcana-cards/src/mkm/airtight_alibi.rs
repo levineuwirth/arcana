@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Airtight Alibi — `{2}{G}` enchantment — Aura.
 //! "Flash. Enchant creature. When this Aura enters, untap enchanted creature.
 //!  It gains hexproof until end of turn. If it's suspected, it's no longer

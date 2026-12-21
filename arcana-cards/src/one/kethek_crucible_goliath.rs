@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kethek, Crucible Goliath — `{2}{B}{R}` 4/4 legendary black/red
 //! Phyrexian Beast. "At the beginning of your end step, you may
 //! sacrifice another creature. If you do, reveal cards from the top of

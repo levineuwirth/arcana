@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! False Prophet — `{2}{W}{W}` 2/2 white creature. "When this creature dies,
 //! exile all creatures."
 

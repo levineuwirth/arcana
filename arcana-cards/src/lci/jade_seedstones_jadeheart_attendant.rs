@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jade Seedstones // Jadeheart Attendant ({3}{G}, green Artifact // Artifact Creature — Golem).
 //!
 //! Front (Artifact):

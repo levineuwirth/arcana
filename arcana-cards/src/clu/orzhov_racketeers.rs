@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orzhov Racketeers — `{4}{B}` 3/2 Human Rogue with Afterlife 2.
 //! "Whenever this creature deals combat damage to a player, that player
 //!  discards a card."

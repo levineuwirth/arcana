@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forge Devil — `{R}` 1/1 red Devil.
 //! "When this creature enters, it deals 1 damage to target creature and 1 damage to you."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bone Saw — `{0}` artifact — Equipment (Battle for Zendikar).
 //! "Equipped creature gets +1/+0. Equip {1}". The canonical Equip
 //! builder plus an ETB-installed layer-7c attached +1/+0 pump.

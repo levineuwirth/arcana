@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Damia, Sage of Stone — `{4}{B}{G}{U}` 4/4 Legendary Gorgon Wizard
 //! with Deathtouch.
 //! "Skip your draw step."

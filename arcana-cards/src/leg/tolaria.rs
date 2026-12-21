@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tolaria — legendary land (Legends, 1994).
 //! "{T}: Add {U}." and "{T}: Target creature loses banding and all
 //! \"bands with other\" abilities until end of turn. Activate only

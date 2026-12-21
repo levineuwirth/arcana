@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balduvian Warlord — `{3}{R}` 3/2 Human Barbarian.
 //! `{T}: Remove target blocking creature from combat. Creatures it was blocking that hadn't become blocked by another creature this combat become unblocked, then it blocks an attacking creature of your choice. Activate only during the declare blockers step.`
 //! GAP: "remove from combat / reassign blockers" — no Effect for combat manipulation; emitting Vec::new().

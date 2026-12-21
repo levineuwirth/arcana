@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Predatory Hunger — `{G}` enchantment — Aura.
 //! "Enchant creature. Whenever an opponent casts a creature spell, put a +1/+1
 //!  counter on enchanted creature."

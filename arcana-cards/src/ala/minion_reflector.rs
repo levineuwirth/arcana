@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minion Reflector — `{5}` artifact (Onslaught, 2002).
 //! "Whenever a nontoken creature you control enters, you may pay {2}.
 //! If you do, create a token that's a copy of that creature, except it

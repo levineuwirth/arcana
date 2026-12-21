@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wei Elite Companions — `{4}{B}` 3/3 Human Soldier with Horsemanship.
 //! Portal Three Kingdoms common; elite mounted soldiers of the Wei kingdom.
 //!

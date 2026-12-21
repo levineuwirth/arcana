@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Startled Relic Sloth — `{2}{R}{W}` 4/4 Sloth Beast with Trample and Lifelink.
 //! "At the beginning of combat on your turn, exile up to one target card from a
 //! graveyard."

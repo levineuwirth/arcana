@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barbtooth Wurm — vanilla 6/4 green creature for `{5}{G}`. A
 //! Wurm with no abilities, pure stats.
 

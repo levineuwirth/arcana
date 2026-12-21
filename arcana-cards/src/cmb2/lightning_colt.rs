@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Colt — `{3}{R}{R}` 3/3 red Instant Creature — Horse. "When
 //! Lightning Colt enters, it deals 3 damage to any target."
 

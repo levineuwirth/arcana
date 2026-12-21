@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unburied Earthcarver — `{1}{B}` 2/2 black Human Warrior.
 //! "{2}, Sacrifice another creature: Put a +1/+1 counter on this creature."
 

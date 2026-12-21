@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forced Worship — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack.
 //!  {2}{W}: Return this Aura to its owner's hand."

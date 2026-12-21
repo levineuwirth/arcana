@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodland Wanderer — `{3}{G}` 2/2 Elemental.
 //! Vigilance, trample.
 //! Converge — enters with a +1/+1 counter for each color of mana spent

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodthirsty Blade — `{2}` artifact — Equipment.
 //! "Equipped creature gets +2/+0 and is goaded. {1}: Attach this Equipment
 //! to target creature an opponent controls. Activate only as a sorcery."

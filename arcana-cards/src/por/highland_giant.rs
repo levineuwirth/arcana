@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Highland Giant — vanilla 3/4 red creature for `{2}{R}{R}`.
 //! No abilities; a Giant with toughness-skewed stats at double-red cost.
 

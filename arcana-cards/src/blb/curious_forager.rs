@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Curious Forager — `{2}{G}` 3/2 green creature. "When this creature enters,
 //! you may forage. When you do, return target permanent card from your
 //! graveyard to your hand."

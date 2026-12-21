@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Navigation Orb — {3} artifact (March of the Machine Commander,
 //! 2023). "{2}, {T}, Sacrifice this artifact: Search your library for
 //! up to two basic land cards and/or Gate cards, reveal those cards,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghost Council of Orzhova — `{W}{W}{B}{B}` 4/4 Legendary Spirit.
 //! "When Ghost Council of Orzhova enters, target opponent loses 1 life and you
 //! gain 1 life."

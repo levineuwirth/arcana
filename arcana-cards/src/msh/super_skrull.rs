@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Super-Skrull — `{1}{B}{B}{B}` 4/5 Legendary Skrull Shapeshifter Villain.
 //! Flying.
 //! {2}{W}: Create a 0/4 colorless Wall creature token with defender.

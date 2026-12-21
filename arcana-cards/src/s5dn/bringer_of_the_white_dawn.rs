@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bringer of the White Dawn — `{7}{W}{W}` 5/5 Bringer.
 //! * "You may pay {W}{U}{B}{R}{G} rather than pay this spell's mana cost."
 //!   (alternative cost; GAP)

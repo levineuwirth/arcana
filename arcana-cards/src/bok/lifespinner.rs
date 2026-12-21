@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lifespinner — `{3}{G}` 3/3 Spirit.
 //! `{T}, Sacrifice three Spirits: Search your library for a legendary Spirit permanent card,
 //! put it onto the battlefield, then shuffle.`

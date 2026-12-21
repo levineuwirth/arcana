@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider-Man No More — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature is a Citizen with base power and
 //!  toughness 1/1. It has defender and loses all other abilities. (It also

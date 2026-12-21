@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nettle Drone — `{2}{R}` 3/1 Eldrazi Drone, Devoid (colorless).
 //! "{T}: This creature deals 1 damage to each opponent.
 //!  Whenever you cast a colorless spell, untap this creature."

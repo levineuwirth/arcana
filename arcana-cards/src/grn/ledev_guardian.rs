@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ledev Guardian — `{3}{W}` 2/4 Human Knight with Convoke.
 //! Convoke is not expressible with the current demonstrated KeywordAbility API;
 //! the verify pipeline should flag this for manual wiring.

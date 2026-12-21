@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadowfeed — `{B}` instant. "Exile target card from a graveyard. You
 //! gain 3 life."
 

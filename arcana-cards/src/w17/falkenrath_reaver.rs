@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Falkenrath Reaver — vanilla 2/2 red creature for `{1}{R}`. A
 //! Vampire with no abilities, pure stats.
 

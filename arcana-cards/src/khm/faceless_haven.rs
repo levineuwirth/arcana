@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faceless Haven — Snow Land (Kaldheim).
 //! "{T}: Add {C}." and "{S}{S}{S}: This land becomes a 4/3 creature
 //! with vigilance and all creature types until end of turn. It's

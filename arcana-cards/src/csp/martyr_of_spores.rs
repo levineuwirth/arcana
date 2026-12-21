@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Martyr of Spores — `{G}` 1/1 green Human Shaman. "{1}, Reveal X green
 //! cards from your hand, Sacrifice this creature: Target creature gets +X/+X
 //! until end of turn."

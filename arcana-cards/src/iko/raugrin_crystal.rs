@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raugrin Crystal — `{3}` artifact (Ikoria: Lair of Behemoths, 2020).
 //! "{T}: Add {U}, {R}, or {W}." and "Cycling {2}". The three-color mana
 //! choice is three separate mana abilities; Cycling is the parametrized

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raving Oni-Slave — `{1}{B}` 3/3 black Ogre Warrior creature.
 //! "When this creature enters or leaves the battlefield, you lose 3 life if you don't
 //! control a Demon."

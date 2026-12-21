@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tangle Spider — `{4}{G}{G}` 3/4 Spider with Flash and Reach.
 
 use arcana_core::effects::KeywordAbility;

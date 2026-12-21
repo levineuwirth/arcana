@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bedlam — `{2}{R}{R}` enchantment. "Creatures can't block."
 //!
 //! Implementation: an ETB trigger installs a

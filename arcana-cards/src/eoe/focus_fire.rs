@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Focus Fire — `{W}` instant. "Focus Fire deals X damage to target
 //! attacking or blocking creature, where X is 2 plus the number of
 //! creatures and/or Spacecraft you control." Treats Spacecraft as

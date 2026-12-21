@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana's Scorn — `{3}{B}{B}` sorcery. "Destroy target creature.
 //! You may search your library and/or graveyard for a card named
 //! Liliana, Death Mage, reveal it, and put it into your hand. If you

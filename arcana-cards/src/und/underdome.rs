@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Underdome — nonbasic land (Unfinity, 2022).
 //! "{T}: Add {C}." and "{T}: Add one mana of any color. Spend this
 //! mana only to pay Un-costs."

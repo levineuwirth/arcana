@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kithkin Harbinger — `{2}{W}` 1/3 white Kithkin Wizard.
 //! "When this creature enters, you may search your library for a Kithkin card,
 //! reveal it, then shuffle and put that card on top."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pirate's Landing — `{R}` sorcery. "Draw a card. If mana from a Treasure
 //! was spent to cast this spell, seek a Pirate card instead." The
 //! Treasure-mana check and the seek mechanic have no catalog Effect, so

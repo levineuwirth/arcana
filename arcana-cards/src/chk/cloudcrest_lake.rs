@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloudcrest Lake — nonbasic land.
 //! "{T}: Add {C}." and "{T}: Add {W} or {U}. This land doesn't untap
 //! during your next untap step." Three mana abilities (colorless plus

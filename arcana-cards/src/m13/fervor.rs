@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fervor — `{2}{R}` enchantment. "Creatures you control have haste."
 //!
 //! Implementation: the ETB trigger installs a Haste keyword anthem with

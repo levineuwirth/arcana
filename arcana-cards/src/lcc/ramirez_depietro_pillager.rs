@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ramirez DePietro, Pillager — `{2}{U}{B}` 4/3 Legendary Creature — Human Pirate.
 //!
 //! * When Ramirez DePietro enters, you lose 2 life and create two Treasure tokens.

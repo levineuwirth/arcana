@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Dokuchi Silencer — `{1}{B}` 2/1 Human Ninja.
 //! Ninjutsu {1}{B}. "Whenever Dokuchi Silencer deals combat damage to a
 //! player, you may discard a card. When you do, destroy target creature

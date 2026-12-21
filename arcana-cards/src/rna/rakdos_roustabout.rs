@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos Roustabout — `{1}{B}{R}` 3/2 black-red Creature — Ogre Warrior.
 //! "Whenever this creature becomes blocked, it deals 1 damage to the player
 //! or planeswalker it's attacking."

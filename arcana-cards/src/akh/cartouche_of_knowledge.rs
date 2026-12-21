@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cartouche of Knowledge — `{1}{U}` enchantment — Aura Cartouche.
 //! "Enchant creature you control. When this Aura enters, draw a card.
 //!  Enchanted creature gets +1/+1 and has flying."

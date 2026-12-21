@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chromanticore — `{W}{U}{B}{R}{G}` 4/4 Enchantment Creature — Manticore.
 //! Flying, first strike, vigilance, trample, lifelink. Bestow {2}{W}{U}{B}{R}{G}
 //! and the "Enchanted creature gets +4/+4 and has ..." aura static are GAP'd —

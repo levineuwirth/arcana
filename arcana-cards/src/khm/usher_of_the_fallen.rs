@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Usher of the Fallen — `{W}` 2/1 white Spirit Warrior. Boast — `{1}{W}`: Create
 //! a 1/1 white Human Warrior creature token. (Activate only if this creature attacked
 //! this turn and only once each turn.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Rejuvenator — `{2}{G}` 1/1 green Creature — Elf Druid.
 //! "When this creature enters, look at the top five cards of your library.
 //! You may put a land card from among them onto the battlefield tapped.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loyal Subordinate — `{2}{B}` 3/1 Zombie.
 //!
 //! * Menace.

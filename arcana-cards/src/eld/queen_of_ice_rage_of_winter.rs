@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Queen of Ice // Rage of Winter — `{2}{U}` // `{1}{U}` blue Adventure creature.
 //! Creature: 2/3 Human Noble Wizard. "Whenever this creature deals combat damage to a creature, tap that creature. It doesn't untap during its controller's next untap step."
 //! Adventure (Rage of Winter — Sorcery): Tap target creature. It doesn't untap during its controller's next untap step.

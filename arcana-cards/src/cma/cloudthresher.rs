@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloudthresher — `{2}{G}{G}{G}{G}` 7/7 Elemental with Flash and Reach.
 //! Evoke {2}{G}{G} (no KeywordAbility variant; GAP'd).
 //! "When this creature enters, it deals 2 damage to each creature with flying

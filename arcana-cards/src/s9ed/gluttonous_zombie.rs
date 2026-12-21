@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gluttonous Zombie — `{4}{B}` 3/3 Zombie with Fear.
 //! Onslaught common; a mid-range black beater whose Fear makes
 //! it difficult to block outside of artifact and black creatures.

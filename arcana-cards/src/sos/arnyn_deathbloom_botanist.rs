@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arnyn, Deathbloom Botanist — `{2}{B}` 2/2 Legendary Vampire Druid
 //! with Deathtouch.
 //!

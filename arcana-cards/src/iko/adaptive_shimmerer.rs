@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adaptive Shimmerer — `{5}` 0/0 Insect with Flash.
 //! "This creature enters with three +1/+1 counters on it."
 

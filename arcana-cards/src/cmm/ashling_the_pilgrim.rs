@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashling the Pilgrim — `{1}{R}` 1/1 red Legendary Elemental Shaman.
 //! "{1}{R}: Put a +1/+1 counter on Ashling. If this is the third time this
 //! ability has resolved this turn, remove all +1/+1 counters from Ashling,

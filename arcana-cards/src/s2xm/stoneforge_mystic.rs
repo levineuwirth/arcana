@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stoneforge Mystic — `{1}{W}` 1/2 Creature — Kor Artificer.
 //!
 //! Oracle:

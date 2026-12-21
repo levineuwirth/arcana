@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Addle — `{1}{B}` sorcery. "Choose a color. Target player reveals
 //! their hand and you choose a card of that color from it. That player
 //! discards that card." Color choice + reveal + you-choose-a-card is

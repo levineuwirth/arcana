@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunbird Standard // Sunbird Effigy — {3} Artifact (transforming DFC, layout "transform").
 //!
 //! Front (Sunbird Standard):

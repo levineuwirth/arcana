@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Salvager of Secrets — `{3}{U}{U}` 2/2 blue Creature — Merfolk Wizard.
 //! "When this creature enters, return target instant or sorcery card from your
 //! graveyard to your hand."

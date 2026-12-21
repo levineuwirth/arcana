@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Behold the Sinister Six! — `{6}{B}` sorcery. Return up to six target
 //! creature cards with different names from your graveyard to the
 //! battlefield.

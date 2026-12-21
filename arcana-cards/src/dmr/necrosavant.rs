@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necrosavant — `{3}{B}{B}{B}` 5/5 Zombie Giant.
 //! `{3}{B}{B}, Sacrifice a creature: Return this card from your graveyard to the battlefield.
 //! Activate only during your upkeep.`

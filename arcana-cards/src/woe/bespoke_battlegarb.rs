@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bespoke Battlegarb — `{1}{R}` artifact — Equipment.
 //! "Equipped creature gets +2/+0.
 //! Celebration — At the beginning of combat on your turn, if two or more

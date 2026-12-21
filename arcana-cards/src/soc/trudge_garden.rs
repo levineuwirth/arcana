@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trudge Garden — `{2}{G}` enchantment.
 //! "Whenever you gain life, you may pay {2}. If you do, create a 4/4
 //! green Fungus Beast creature token with trample."

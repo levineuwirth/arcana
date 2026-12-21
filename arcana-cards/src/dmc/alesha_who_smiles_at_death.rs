@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alesha, Who Smiles at Death — `{2}{R}` 3/2 Legendary Human Warrior
 //! with First strike. "Whenever Alesha attacks, you may pay {W/B}{W/B}.
 //! If you do, return target creature card with power 2 or less from your

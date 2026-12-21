@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illusionary Servant — `{1}{U}{U}` 3/4 Illusion with Flying.
 //! "When this creature becomes the target of a spell or ability, sacrifice
 //! it."

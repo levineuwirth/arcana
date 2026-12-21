@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unstable Frontier — nonbasic land.
 //! "{T}: Add {C}." and "{T}: Target land you control becomes the basic land
 //! type of your choice until end of turn." The land-type change is a GAP

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fissure — `{3}{R}{R}` instant. "Destroy target creature or land.
 //! It can't be regenerated." Regen rider isn't catalog-modeled.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A2.3's teacher corpus: `vmc-material` games labeled by PIMC.
 //!
 //! Plays `vmc-material` 6/25/10 in both seats (arm F's policy; with

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dismissive Pyromancer — `{1}{R}` 2/2 Human Wizard.
 //! "{R}, {T}, Discard a card: Draw a card."
 //! "{2}{R}, {T}, Sacrifice this creature: It deals 4 damage to target

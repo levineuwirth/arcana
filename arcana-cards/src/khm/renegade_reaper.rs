@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Renegade Reaper — `{2}{B}` 2/3 Angel Berserker with Flying.
 //! "When this creature enters, mill four cards. If at least one Angel card
 //! is milled this way, you gain 4 life."

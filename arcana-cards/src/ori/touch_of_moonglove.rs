@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Touch of Moonglove — `{B}` instant. Target creature you control gets
 //! +1/+0 and gains deathtouch; whenever a creature dealt damage by it dies
 //! this turn, its controller loses 2 life.

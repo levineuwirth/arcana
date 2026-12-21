@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Accessories to Murder — artifact — Contraption (Un-set, no mana
 //! cost). "Whenever you crank this Contraption, target creature gets
 //! +X/+0 until end of turn, where X is the number of creatures you

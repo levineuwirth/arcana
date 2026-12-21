@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thought Vessel — `{2}` artifact.
 //! "You have no maximum hand size." and "{T}: Add {C}."
 //!

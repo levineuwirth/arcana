@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squadron Hawk — `{1}{W}` 1/1 white Bird.
 //! Flying.
 //! When this creature enters, you may search your library for up to three

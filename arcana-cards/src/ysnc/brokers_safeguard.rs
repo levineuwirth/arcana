@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brokers' Safeguard — `{W}{U}` instant. "Exile target nonartifact
 //! creature you control. It perpetually gains '...'. Then return
 //! that card to the battlefield under its owner's control."

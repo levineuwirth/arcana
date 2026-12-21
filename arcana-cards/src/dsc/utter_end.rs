@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Utter End — `{2}{W}{B}` instant. "Exile target nonland permanent."
 
 use arcana_core::effects::Effect;

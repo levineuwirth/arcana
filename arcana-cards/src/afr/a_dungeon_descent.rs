@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Dungeon Descent — nonbasic land.
 //! "{T}: Add {C}." and "{1}, {T}, Tap an untapped legendary creature
 //! you control: Venture into the dungeon. Activate only as a sorcery."

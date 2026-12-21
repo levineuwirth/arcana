@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desecrated Tomb — {3} artifact (Core Set 2019, 2018).
 //! "Whenever one or more creature cards leave your graveyard, create
 //! a 1/1 black Bat creature token with flying." Approximated as a

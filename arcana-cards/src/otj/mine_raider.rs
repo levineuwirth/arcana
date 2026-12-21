@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mine Raider — `{2}{R}` 3/2 red Human Rogue with Trample.
 //!
 //! Oracle:

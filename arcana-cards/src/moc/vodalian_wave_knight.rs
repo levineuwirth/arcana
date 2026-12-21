@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vodalian Wave-Knight — `{2}{W}{U}` 3/3 blue-white creature (Merfolk
 //! Knight). "Whenever you draw a card, put a +1/+1 counter on each
 //! other Merfolk and/or Knight you control."

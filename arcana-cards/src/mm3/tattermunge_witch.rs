@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tattermunge Witch — `{1}{R/G}` 2/1 Goblin Shaman.
 //! `{R}{G}:` Each blocked creature gets +1/+0 and gains trample until end
 //! of turn.

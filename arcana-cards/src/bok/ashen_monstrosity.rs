@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashen Monstrosity — `{5}{R}{R}` 7/4 Spirit with Haste.
 //! This creature attacks each combat if able. (ETB-installed `must_attack`
 //! continuous effect, CR 508.1a.)

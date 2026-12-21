@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rashka the Slayer — `{3}{W}{W}` Legendary 3/3 Human Archer with Reach.
 //!
 //! Oracle:

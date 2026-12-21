@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summoning Station — `{7}` artifact.
 //! "{T}: Create a 2/2 colorless Pincher creature token."
 //! "Whenever an artifact is put into a graveyard from the battlefield, you may untap this artifact."

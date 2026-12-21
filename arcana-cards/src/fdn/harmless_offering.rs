@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harmless Offering — `{2}{R}` sorcery, "Target opponent gains control of
 //! target permanent you control."
 

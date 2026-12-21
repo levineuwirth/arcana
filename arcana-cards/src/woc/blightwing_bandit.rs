@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blightwing Bandit — `{3}{B}` 2/2 Creature — Faerie Rogue.
 //! Flying, deathtouch. "Whenever you cast your first spell during each
 //! opponent's turn, look at the top card of that player's library, then exile

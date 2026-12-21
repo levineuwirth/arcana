@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roving Harper — `{2}{W}` 2/2 Elf Scout. "When this creature enters,
 //! draw a card."
 

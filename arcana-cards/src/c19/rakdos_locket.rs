@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos Locket — `{3}` artifact (Ravnica Allegiance, 2019).
 //! "{T}: Add {B} or {R}." and "{B/R}{B/R}{B/R}{B/R}, {T}, Sacrifice
 //! this artifact: Draw two cards."

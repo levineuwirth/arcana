@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heart of Kiran — `{2}` Legendary Artifact — Vehicle, 4/4, Flying,
 //! Vigilance, Crew 3. (GAP: "you may remove a loyalty counter from a
 //! planeswalker you control rather than pay the crew cost" — the alternate

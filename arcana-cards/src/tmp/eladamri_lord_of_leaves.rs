@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eladamri, Lord of Leaves — `{G}{G}` 2/2 Legendary Elf Warrior (green).
 //!
 //! Oracle (both lines are static continuous abilities, neither expressible on

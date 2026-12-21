@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of the White Orchid — `{W}{W}` 2/2 Human Knight with First
 //! strike.
 //! "When this creature enters, if an opponent controls more lands than

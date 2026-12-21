@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathspore Thallid — `{1}{B}` 1/1 black Zombie Fungus.
 //!
 //! * "At the beginning of your upkeep, put a spore counter on this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duergar Cave-Guard — `{3}{R}` 1/3 Dwarf Warrior with Wither.
 //! "{R/W}: This creature gets +1/+0 until end of turn."
 

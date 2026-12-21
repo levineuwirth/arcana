@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Forge-Chanter — `{1}{R}` 1/3 red Dwarf Wizard.
 //! Ward—Pay 2 life. Prowess.
 //!

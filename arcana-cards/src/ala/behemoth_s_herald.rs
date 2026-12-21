@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Behemoth's Herald — `{G}` 1/1 green Elf Shaman. "{2}{G}, {T}, Sacrifice a
 //! red creature, a green creature, and a white creature: Search your library
 //! for a card named Godsire, put it onto the battlefield, then shuffle."

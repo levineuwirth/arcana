@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Mask — {3} artifact. "{3}, {T}: Target creature you control
 //! gets +2/+2 until end of turn. Return it to its owner's hand at the
 //! beginning of the next end step."

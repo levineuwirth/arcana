@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lava Storm — `{3}{R}{R}` instant. "Lava Storm deals 2 damage to each attacking creature or Lava Storm deals 2 damage to each blocking creature."
 
 use arcana_core::effects::Effect;

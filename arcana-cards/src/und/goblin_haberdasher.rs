@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Haberdasher — `{2}{R}` 2/2 Goblin Hatificer with Menace.
 //! "Other creatures you control wearing hats in their art have menace."
 //!

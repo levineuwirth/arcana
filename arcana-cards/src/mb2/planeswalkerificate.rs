@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Planeswalkerificate — `{2}{R}{R}` enchantment — Aura.
 //! "Enchant creature you control. Enchanted creature is a planeswalker
 //! in addition to its other types. Its toughness becomes its loyalty.

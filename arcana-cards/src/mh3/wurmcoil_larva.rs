@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wurmcoil Larva — `{3}{B}{B}` 3/3 Artifact Creature — Phyrexian Wurm
 //! with Deathtouch and Lifelink.
 //!

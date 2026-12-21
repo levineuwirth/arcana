@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frog Butler — `{1}{G}` 1/1 Frog Spirit with Deathtouch.
 //! "{T}: Add one mana of any color.
 //!  {2}: This creature gains reach until end of turn."

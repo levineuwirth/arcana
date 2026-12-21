@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Qumulox — `{6}{U}{U}` 5/4 Beast with Affinity for artifacts and
 //! Flying.
 

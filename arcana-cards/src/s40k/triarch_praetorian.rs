@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Triarch Praetorian — `{1}{B}` 2/1 Artifact Creature — Necron.
 //!
 //! Flying.

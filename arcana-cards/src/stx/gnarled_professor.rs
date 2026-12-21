@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnarled Professor — `{2}{G}{G}` 5/4 green Treefolk Druid.
 //!
 //! Trample.

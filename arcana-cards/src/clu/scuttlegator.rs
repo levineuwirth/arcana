@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scuttlegator — `{4}{G/U}{G/U}` 6/6 Crab Turtle Crocodile with Defender.
 //! `{6}{G/U}{G/U}: Adapt 3.`
 //! "As long as this creature has a +1/+1 counter on it, it can attack as

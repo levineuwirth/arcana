@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Turncoat Kunoichi — `{2}{W}` 3/2 Mutant Ninja Fox.
 //!
 //! Sneak {2}{W}{B} — an alternative cast cost; `Sneak` is not a usable

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trickster Mage — `{U}` 1/1 blue Human Spellshaper.
 //! `{U}, {T}, Discard a card: You may tap or untap target artifact,
 //! creature, or land.`

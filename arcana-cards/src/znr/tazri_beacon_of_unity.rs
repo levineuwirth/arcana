@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tazri, Beacon of Unity — `{4}{W}` 4/6 Legendary Human Warrior.
 //! "This spell costs {1} less to cast for each creature in your party.
 //! {2/U}{2/B}{2/R}{2/G}: Look at the top six cards of your library. You may reveal

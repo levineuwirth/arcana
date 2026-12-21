@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Creeping Dread — `{3}{B}` enchantment.
 //! "At the beginning of your upkeep, each player discards a card. Each
 //! opponent who discarded a card that shares a card type with the card

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wanderer's Strike — `{4}{W}` sorcery. Exile target creature, then
 //! proliferate.
 

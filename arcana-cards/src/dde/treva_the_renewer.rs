@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treva, the Renewer — `{3}{G}{W}{U}` 6/6 Legendary Dragon with Flying.
 //! Whenever Treva deals combat damage to a player, you may pay {2}{W}. If you
 //! do, choose a color, then you gain 1 life for each permanent of that color.

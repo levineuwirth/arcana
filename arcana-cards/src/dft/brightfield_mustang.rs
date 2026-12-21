@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brightfield Mustang — `{3}{W}` 3/3 Horse Mount.
 //! Whenever this creature attacks while saddled, untap it and put a
 //! +1/+1 counter on it. The "while saddled" gate is GAP (no saddled

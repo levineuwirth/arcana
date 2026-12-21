@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yavimaya Elder — `{1}{G}{G}` 2/1 Human Druid.
 //! When this creature dies, you may search your library for up to two basic
 //! land cards, reveal them, put them into your hand, then shuffle.

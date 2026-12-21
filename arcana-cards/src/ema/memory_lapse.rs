@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Memory Lapse — `{1}{U}` instant. "Counter target spell. If that
 //! spell is countered this way, put it on top of its owner's library
 //! instead of into that player's graveyard." Expressible part is the

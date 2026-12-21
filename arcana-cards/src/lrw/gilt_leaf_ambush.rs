@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilt-Leaf Ambush — `{2}{G}` kindred instant — Elf. "Create two
 //! 1/1 green Elf Warrior creature tokens. Clash with an opponent. If
 //! you win, those creatures gain deathtouch until end of turn." GAP:

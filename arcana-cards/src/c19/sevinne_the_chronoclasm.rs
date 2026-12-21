@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sevinne, the Chronoclasm — `{2}{U}{R}{W}` 2/2 Legendary Human Wizard.
 //! Prevent all damage that would be dealt to Sevinne.
 //! Whenever you cast your first instant or sorcery spell from your graveyard

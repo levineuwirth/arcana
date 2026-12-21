@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Purity — `{3}{W}{W}{W}` 6/6 Elemental Incarnation with Flying.
 //! "If noncombat damage would be dealt to you, prevent that damage; you gain
 //! life equal to the damage prevented." (replacement static — GAP)

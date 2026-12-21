@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skilled Animator — `{2}{U}` 1/3 blue Human Artificer.
 //! "When this creature enters, target artifact you control becomes an artifact
 //! creature with base power and toughness 5/5 for as long as this creature remains

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inner Demons Gangsters — `{3}{B}` 3/4 black Human Rogue Villain.
 //! "Discard a card: This creature gets +1/+0 and gains menace until end of turn.
 //! Activate only as a sorcery."

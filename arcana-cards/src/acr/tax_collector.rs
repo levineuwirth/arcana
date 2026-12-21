@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tax Collector — `{1}{W}` 2/2 white Human Advisor.
 //!
 //! Oracle:

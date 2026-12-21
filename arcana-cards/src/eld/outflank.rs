@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Outflank — `{W}` instant. "Outflank deals damage to target
 //! attacking or blocking creature equal to the number of creatures
 //! you control." The combat-state restriction is enforced via

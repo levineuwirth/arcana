@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fortifying Draught — `{G}` instant. "You gain 2 life. Target creature
 //! gets +X/+X until end of turn, where X is the amount of life you
 //! gained this turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jolrael's Favor — `{1}{G}` enchantment — Aura.
 //! "Flash. Enchant creature. {1}{G}: Regenerate enchanted creature."
 //!

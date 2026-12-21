@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sustaining Spirit — `{1}{W}` 0/3 Angel Spirit.
 //! "Cumulative upkeep {1}{W}." (not an expressible keyword — GAP)
 //! "Damage that would reduce your life total to less than 1 reduces it to 1

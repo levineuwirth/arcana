@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flanking Troops — `{2}{W}{W}` 2/2 white creature (Human Soldier).
 //! "Whenever this creature attacks, you may tap target creature."
 

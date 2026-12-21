@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Branchbender — `{2}{G}` 2/2 Elf Druid.
 //! `{T}: Until end of turn, target Forest becomes an X/X Treefolk creature in addition to its
 //! other types, where X is the number of Elves you control.`

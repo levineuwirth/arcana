@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk Observer — `{1}{U}` 2/1 blue Merfolk Rogue.
 //! "When this creature enters, look at the top card of target player's library."
 //! GAP: "look at top card" (scry-1-like reveal without moving) not modeled; using Scry 1 as approximation.

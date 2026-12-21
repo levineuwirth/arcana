@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benthic Behemoth — `{5}{U}{U}{U}` 7/6 Serpent with Islandwalk.
 //! Visions rare; a massive blue sea serpent that can't be blocked
 //! as long as the defending player controls an Island.

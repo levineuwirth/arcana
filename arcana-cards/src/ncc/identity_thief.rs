@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Identity Thief — `{2}{U}{U}` 0/3 blue Shapeshifter creature. "Whenever
 //! this creature attacks, you may exile another target nontoken creature. If
 //! you do, this creature becomes a copy of that creature until end of turn.

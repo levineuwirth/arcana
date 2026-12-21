@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruin Processor — `{7}` 7/8 colorless Eldrazi Processor.
 //! "When you cast this spell, you may put a card an opponent owns from exile into
 //! that player's graveyard. If you do, you gain 5 life."

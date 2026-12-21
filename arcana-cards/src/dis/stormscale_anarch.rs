@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormscale Anarch — `{2}{R}{R}` 2/2 red Lizard Shaman.
 //! "{2}{R}, Discard a card at random: This creature deals 2 damage to
 //! any target. If the discarded card was multicolored, this creature

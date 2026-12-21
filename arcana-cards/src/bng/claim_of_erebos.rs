@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Claim of Erebos — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has '{1}{B}, {T}: Target player
 //!  loses 2 life.'"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crown-Hunter Hireling — `{4}{R}` 4/4 Ogre Mercenary.
 //!
 //! Oracle:

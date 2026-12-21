@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Basilica Shepherd — `{3}{W}{W}` 3/3 white Phyrexian Angel with Flying.
 //! "When this creature enters, create two 1/1 colorless Phyrexian Mite artifact
 //! creature tokens with toxic 1 and 'This token can't block.'"

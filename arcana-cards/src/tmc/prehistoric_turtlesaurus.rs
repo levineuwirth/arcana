@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prehistoric Turtlesaurus — `{4}{G}` 4/5 Creature — Mutant Ninja Turtle
 //! Dinosaur. Vigilance.
 //! "This spell costs {1} less to cast if you control a creature with a +1/+1

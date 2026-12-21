@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ratcatcher Trainee // Pest Problem — `{1}{R}` 2/1 red Human Peasant.
 //! "During your turn, this creature has first strike." (static — GAP)
 //! Adventure face "Pest Problem" (`{2}{R}` Instant):

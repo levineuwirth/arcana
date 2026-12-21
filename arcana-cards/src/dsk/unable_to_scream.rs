@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unable to Scream — `{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature loses all abilities and is a Toy
 //!  artifact creature with base power and toughness 0/2 in addition to its

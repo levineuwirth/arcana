@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnarled Sage — `{3}{G}{G}` 4/4 Treefolk Druid with Reach.
 //! "As long as you've drawn two or more cards this turn, this creature
 //! gets +0/+2 and has vigilance." — a conditional static buff with no

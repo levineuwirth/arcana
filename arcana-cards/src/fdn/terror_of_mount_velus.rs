@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terror of Mount Velus — `{5}{R}{R}` 5/5 Creature — Dragon with Flying and
 //! Double strike.
 //!

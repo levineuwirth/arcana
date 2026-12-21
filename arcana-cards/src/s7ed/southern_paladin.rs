@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Southern Paladin — `{2}{W}{W}` 3/3 white Human Knight.
 //! "{W}{W}, {T}: Destroy target red permanent."
 

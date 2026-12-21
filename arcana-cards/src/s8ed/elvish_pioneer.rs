@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Pioneer — `{G}` 1/1 green creature. "When this creature enters, you
 //! may put a basic land card from your hand onto the battlefield tapped."
 //!

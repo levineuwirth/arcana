@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shield Dancer — `{2}{W}` 1/3 white Human Rebel.
 //! `{2}{W}: The next time target attacking creature would deal combat damage to this creature this turn, that creature deals that damage to itself instead.`
 //! GAP: Damage redirection replacement effect not modeled in engine effect catalog.

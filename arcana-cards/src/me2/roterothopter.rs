@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roterothopter — `{1}` 0/2 Artifact Creature — Thopter with Flying.
 //! "{2}: This creature gets +1/+0 until end of turn. Activate no more
 //! than twice each turn."

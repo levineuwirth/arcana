@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gibbering Fiend — `{1}{R}` 2/1 Devil.
 //!
 //! "When this creature enters, it deals 1 damage to each opponent.

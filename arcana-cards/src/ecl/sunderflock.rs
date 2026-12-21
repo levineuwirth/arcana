@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunderflock — `{7}{U}{U}` 5/5 blue Elemental with Flying.
 //!
 //! Oracle text:

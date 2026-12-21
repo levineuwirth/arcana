@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonglove Changeling — `{2}{B}` 2/2 Shapeshifter with Changeling.
 //! "{B}: This creature gains deathtouch until end of turn."
 

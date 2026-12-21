@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mournful Zombie — `{2}{B}` 2/1 black Zombie. "{W}, {T}: Target player
 //! gains 1 life."
 

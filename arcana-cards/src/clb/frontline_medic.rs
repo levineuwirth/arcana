@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frontline Medic — `{2}{W}` 3/3 white Human Cleric.
 //!
 //! * Battalion — Whenever this creature and at least two other creatures

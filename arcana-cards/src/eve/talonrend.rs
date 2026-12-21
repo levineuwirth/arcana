@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talonrend — `{4}{U}` 0/5 Elemental with Flying.
 //! "{U/R}: This creature gets +1/-1 until end of turn."
 

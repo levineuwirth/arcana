@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloomvine Regent // Claim Territory — `{3}{G}{G}` 4/5 green Dragon.
 //! Flying. "Whenever this creature or another Dragon you control enters,
 //! you gain 3 life."

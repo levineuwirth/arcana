@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avenging Arrow — `{2}{W}` instant. "Destroy target creature that
 //! dealt damage this turn." 'Dealt damage this turn' isn't an
 //! ObjectFilter primitive — best-effort: target a creature; GAP the

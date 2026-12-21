@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deepchannel Duelist — `{W}{U}` 2/2 Creature — Merfolk Soldier.
 //! At the beginning of your end step, untap target Merfolk you control.
 //! Other Merfolk you control get +1/+1.

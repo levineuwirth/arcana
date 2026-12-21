@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Genasi Rabble-Rouser — `{1}{R}` 1/3 Creature — Elemental Shaman.
 //! Double team (Alchemy — conjure a duplicate on attack).
 //! {1}{R}: Creatures you control named Genasi Rabble-Rouser get +1/+0 until

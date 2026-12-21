@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiteful Motives — `{3}{R}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets +3/+0 and has first
 //! strike."

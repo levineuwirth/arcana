@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blessed Spirits — `{2}{W}` 2/2 Creature — Spirit.
 //!
 //! * Flying.

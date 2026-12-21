@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! General Leo Cristophe — `{4}{W}` 2/2 white Legendary Creature — Human Soldier.
 //! "When General Leo Cristophe enters, return up to one target creature card with mana value
 //! 3 or less from your graveyard to the battlefield. Then put a +1/+1 counter on General Leo

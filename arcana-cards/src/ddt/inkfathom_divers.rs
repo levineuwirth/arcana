@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inkfathom Divers — `{3}{U}{U}` 3/3 Merfolk Soldier.
 //! Islandwalk.
 //! "When this creature enters, look at the top four cards of your library, then

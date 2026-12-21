@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flying Dolphin-Fish — `{1}{U}` 1/3 Whale Fish with Flying.
 //! Can only be blocked by creatures with flying or reach.
 //!

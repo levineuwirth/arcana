@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Graaz, Unstoppable Juggernaut — `{8}` 7/5 Legendary Artifact Creature —
 //! Juggernaut.
 //! "Juggernauts you control attack each combat if able.

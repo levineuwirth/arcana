@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shrine of the Forsaken Gods — nonbasic land.
 //! "{T}: Add {C}." and "{T}: Add {C}{C}. Spend this mana only to cast
 //! colorless spells. Activate only if you control seven or more lands."

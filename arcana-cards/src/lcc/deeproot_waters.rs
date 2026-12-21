@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deeproot Waters — `{2}{U}` enchantment (Ixalan, 2017).
 //! "Whenever you cast a Merfolk spell, create a 1/1 blue Merfolk creature
 //! token with hexproof."

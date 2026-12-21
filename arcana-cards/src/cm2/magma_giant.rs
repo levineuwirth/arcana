@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magma Giant — `{5}{R}{R}` 5/5 red Giant creature. "When this creature
 //! enters, it deals 2 damage to each creature and each player."
 

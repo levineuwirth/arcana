@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pirate's Cutlass — `{3}` artifact — Equipment (Foundations).
 //! "When this Equipment enters, attach it to target Pirate you control.
 //! Equipped creature gets +2/+1.

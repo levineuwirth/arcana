@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shimmercreep — `{4}{B}` 3/5 Elemental with Menace.
 //! "Vivid — When this creature enters, each opponent loses X life and you
 //! gain X life, where X is the number of colors among permanents you

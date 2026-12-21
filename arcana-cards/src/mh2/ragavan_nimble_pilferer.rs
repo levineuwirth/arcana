@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ragavan, Nimble Pilferer — `{R}` 2/1 Legendary Creature — Monkey Pirate.
 //! Whenever Ragavan deals combat damage to a player, create a Treasure token
 //! and exile the top card of that player's library. Until end of turn, you may

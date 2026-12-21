@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Puppeteer Clique — `{3}{B}{B}` 3/2 Faerie Wizard with Flying and
 //! Persist. "When this creature enters, put target creature card from
 //! an opponent's graveyard onto the battlefield under your control. It

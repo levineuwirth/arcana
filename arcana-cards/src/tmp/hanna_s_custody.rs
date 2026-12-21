@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hanna's Custody — `{2}{W}` enchantment. "All artifacts have shroud.
 //! (They can't be the targets of spells or abilities.)"
 //!

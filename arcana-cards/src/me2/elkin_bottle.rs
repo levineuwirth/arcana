@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elkin Bottle — `{3}` artifact (Ice Age, 1995).
 //! "{3}, {T}: Exile the top card of your library. Until the beginning
 //! of your next upkeep, you may play that card."

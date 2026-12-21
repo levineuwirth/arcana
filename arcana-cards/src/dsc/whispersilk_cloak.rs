@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whispersilk Cloak — `{3}` artifact — Equipment.
 //! "Equipped creature can't be blocked and has shroud. Equip {2}"
 //! Keyword/restriction-only static: there is no P/T component, so the ETB

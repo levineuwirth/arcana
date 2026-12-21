@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loyal Warhound — `{1}{W}` 3/1 Dog with Vigilance.
 //! "When this creature enters, if an opponent controls more lands than
 //! you, search your library for a basic Plains card, put it onto the

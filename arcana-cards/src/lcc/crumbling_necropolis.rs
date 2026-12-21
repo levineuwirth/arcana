@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crumbling Necropolis — nonbasic land (Shards of Alara, 2008).
 //! "This land enters tapped." and "{T}: Add {U}, {B}, or {R}."
 //! The tri-land archetype: `EntersWithSpec::Tapped` plus the

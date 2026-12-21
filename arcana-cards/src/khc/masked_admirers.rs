@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Masked Admirers — `{2}{G}{G}` 3/2 Elf Shaman.
 //!
 //! Oracle:

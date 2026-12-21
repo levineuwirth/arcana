@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigardian Savior — `{3}{W}{W}` 3/3 Angel with Flying.
 //! When it enters, return up to two target creature cards with mana value
 //! 2 or less from your graveyard to the battlefield. (The "if you cast it"

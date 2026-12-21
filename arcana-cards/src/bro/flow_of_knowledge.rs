@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flow of Knowledge — `{4}{U}` instant. "Draw a card for each Island you
 //! control, then discard two cards."
 

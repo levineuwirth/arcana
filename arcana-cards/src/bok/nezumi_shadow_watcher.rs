@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nezumi Shadow-Watcher — `{B}` 1/1 Creature — Rat Warrior.
 //! Sacrifice this creature: Destroy target Ninja.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battle for Bretagard — {1}{G}{W} Enchantment — Saga
 //!
 //! I — Create a 1/1 white Human Warrior creature token.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Portcullis Vine — `{G}` 0/3 Plant Wall with Defender.
 //!
 //! Oracle:

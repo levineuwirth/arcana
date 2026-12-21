@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Cyber-Controller — `{X}{U}{U}{B}` 3/3 Legendary Artifact Creature — Cyberman.
 //!
 //! When The Cyber-Controller enters, each opponent mills X cards. Put

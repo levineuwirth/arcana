@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Waker of Waves — `{5}{U}{U}` 7/7 Whale (U).
 //!
 //! Oracle:

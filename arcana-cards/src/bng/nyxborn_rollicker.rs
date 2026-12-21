@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nyxborn Rollicker — `{R}` 1/1 Enchantment Creature — Satyr.
 //! Bestow {1}{R}; "Enchanted creature gets +1/+1."
 //!

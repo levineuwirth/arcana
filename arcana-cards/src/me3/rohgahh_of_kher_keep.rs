@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rohgahh of Kher Keep — `{2}{B}{B}{R}{R}` 5/5 legendary Kobold.
 //! "At the beginning of your upkeep, you may pay {R}{R}{R}. If you
 //! don't, tap Rohgahh and all creatures named Kobolds of Kher Keep, then

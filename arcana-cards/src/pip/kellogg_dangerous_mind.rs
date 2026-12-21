@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kellogg, Dangerous Mind — `{1}{B}{R}` 3/2 Legendary Human Mercenary
 //! with First strike and Haste.
 //! "Whenever Kellogg attacks, create a Treasure token."

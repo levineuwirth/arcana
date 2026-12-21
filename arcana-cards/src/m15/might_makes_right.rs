@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Might Makes Right — `{5}{R}` enchantment.
 //! "At the beginning of combat on your turn, if you control each
 //! creature on the battlefield with the greatest power, gain control

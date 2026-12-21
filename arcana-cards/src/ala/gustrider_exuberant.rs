@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gustrider Exuberant — `{2}{W}` 1/2 Human Wizard with Flying.
 //!
 //! Flying

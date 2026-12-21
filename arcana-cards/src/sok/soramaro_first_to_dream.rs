@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soramaro, First to Dream — `{4}{U}{U}` */* Legendary Creature — Spirit with Flying.
 //!
 //! Oracle:

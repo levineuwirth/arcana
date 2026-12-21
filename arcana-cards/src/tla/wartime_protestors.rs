@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wartime Protestors — `{3}{R}` 4/4 Human Rebel Ally with Haste.
 //!
 //! Oracle:

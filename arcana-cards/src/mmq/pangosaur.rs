@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pangosaur — `{2}{G}{G}` 6/6 green Dinosaur.
 //! "Whenever a player plays a land, return this creature to its owner's hand."
 

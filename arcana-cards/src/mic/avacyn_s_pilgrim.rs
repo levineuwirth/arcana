@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avacyn's Pilgrim — `{G}` 1/1 Human Monk.
 //! `{T}: Add {W}.`
 

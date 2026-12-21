@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stone Haven Medic — `{1}{W}` 1/3 white Kor Cleric. "{W}, {T}: You gain 1 life."
 
 use arcana_core::effects::Effect;

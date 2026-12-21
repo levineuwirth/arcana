@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeskai Sage — `{1}{U}` 1/1 Human Monk.
 //! Prowess (GAP: unsupported keyword variant).
 //! When this creature dies, draw a card.

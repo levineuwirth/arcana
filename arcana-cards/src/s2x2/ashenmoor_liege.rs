@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashenmoor Liege — `{1}{B/R}{B/R}{B/R}` 4/1 Elemental Knight (B/R).
 //!
 //! "Other black creatures you control get +1/+1.

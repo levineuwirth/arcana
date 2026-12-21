@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Symbiote Spider-Man — `{2}{U/B}` 2/4 Legendary Symbiote Spider Hero.
 //! Combat damage to a player: look at that many cards, one to hand, rest to GY.
 //! Find New Host — {2}{U/B}, Exile this from your graveyard: +1/+1 counter on

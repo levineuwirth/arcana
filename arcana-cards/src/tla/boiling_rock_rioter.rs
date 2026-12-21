@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boiling Rock Rioter — `{2}{B}` 3/3 Human Rogue Ally.
 //! Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts
 //! until end of combat — the "lasts until end of combat" rider is a

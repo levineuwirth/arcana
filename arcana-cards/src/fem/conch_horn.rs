@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conch Horn — `{2}` artifact.
 //! "{1}, {T}, Sacrifice this artifact: Draw two cards, then put a card
 //! from your hand on top of your library."

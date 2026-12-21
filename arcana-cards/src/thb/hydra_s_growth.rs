@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hydra's Growth — `{2}{G}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, put a +1/+1 counter on
 //! enchanted creature. At the beginning of your upkeep, double the

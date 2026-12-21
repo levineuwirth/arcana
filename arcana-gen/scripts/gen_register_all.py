@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """Regenerate `arcana-cards/src/register_all.rs`.
 
 C1 standing-attestation support. The catalog is ~3,300 `register`

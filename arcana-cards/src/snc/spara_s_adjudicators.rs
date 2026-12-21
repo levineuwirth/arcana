@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spara's Adjudicators — `{2}{G}{W}{U}` 4/4 Cat Citizen.
 //!
 //! Oracle:

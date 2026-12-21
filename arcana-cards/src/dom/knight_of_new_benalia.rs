@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of New Benalia — vanilla 3/1 white creature for `{1}{W}`. A
 //! Human Knight with no abilities, pure stats.
 

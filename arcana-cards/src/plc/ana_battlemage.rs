@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ana Battlemage — `{2}{G}` 2/2 Human Wizard.
 //! Kicker {2}{U} and/or {1}{B}. (GAP — Kicker is not an expressible keyword
 //! and the "if it was kicked with its … kicker" intervening-if has no

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Mycotyrant — `{1}{B}{G}` */* Legendary Elder Fungus with Trample.
 //! "The Mycotyrant's power and toughness are each equal to the number of
 //! creatures you control that are Fungi and/or Saprolings." — installed as a

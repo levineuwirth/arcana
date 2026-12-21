@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Severance Priest — `{W}{B}{G}` 3/3 Djinn Cleric with Deathtouch.
 //! ETB: target opponent reveals hand; you may exile a nonland card from it.
 //! LTB: the exiled card's owner creates an X/X white Spirit, X = its mana value.

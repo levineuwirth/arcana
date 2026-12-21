@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Consign to the Pit — `{5}{B}` sorcery. Destroy target creature; deals 2
 //! damage to that creature's controller.
 

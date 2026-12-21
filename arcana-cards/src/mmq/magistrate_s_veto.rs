@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magistrate's Veto — `{2}{R}` enchantment. "White creatures and
 //! blue creatures can't block."
 //!

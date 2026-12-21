@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jibbirik Omnivore — vanilla 3/2 green creature for `{1}{G}`. No abilities;
 //! pure stats. An aggressive Beast used as a combat test-case in the seed set.
 

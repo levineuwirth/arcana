@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tolsimir Wolfblood — `{4}{G}{W}` 3/4 Legendary Elf Warrior.
 //! "Other green creatures you control get +1/+1."
 //! "Other white creatures you control get +1/+1."

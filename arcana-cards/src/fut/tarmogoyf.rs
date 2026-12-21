@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tarmogoyf — `{1}{G}` Creature — Lhurgoyf. Printed P/T is `*/1+*`, where `*`
 //! is the number of card types among all graveyards (a characteristic-defining
 //! ability, CR 604.3 / Layer 7a).

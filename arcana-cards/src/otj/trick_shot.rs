@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trick Shot — `{4}{R}` instant. "Trick Shot deals 6 damage to
 //! target creature and 2 damage to up to one other target creature
 //! token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon Undead — `{4}{B}` sorcery. "You may mill three cards. Then return a
 //! creature card from your graveyard to the battlefield."
 

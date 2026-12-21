@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilgamesh, Master-at-Arms — `{4}{R}{R}` 6/6 red Legendary Creature —
 //! Human Samurai.
 //! "Whenever Gilgamesh enters or attacks, look at the top six cards of your

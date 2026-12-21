@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyswirl Harrier — `{4}{W}` 3/4 Bird with Flying.
 //!
 //! # Rules references

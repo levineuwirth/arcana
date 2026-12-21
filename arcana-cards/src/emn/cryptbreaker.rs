@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cryptbreaker — `{B}` 1/1 Zombie.
 //!
 //! Oracle:

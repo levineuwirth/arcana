@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vv'viza, Orbital Overseer — `{1}{G}{W}{U}` 4/4 Legendary Jellyfish Advisor.
 //! Flying, Vigilance.
 //! When Vv'viza enters, conjure a card of your choice from the Planets

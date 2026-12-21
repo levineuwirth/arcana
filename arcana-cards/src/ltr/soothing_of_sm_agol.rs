@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soothing of Sméagol — `{1}{U}` instant. "Return target nontoken
 //! creature to its owner's hand. The Ring tempts you."
 

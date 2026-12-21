@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thoughtcutter Agent — `{U}{B}` 1/1 blue/black Artifact Creature — Human Rogue.
 //! `{U}{B}, {T}: Target player loses 1 life and reveals their hand.`
 //! GAP: "reveals their hand" effect not modeled in engine effect catalog.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sun Warriors — `{2}{R}{W}` 3/5 Human Warrior Ally.
 //! "Firebending X, where X is the number of creatures you control.
 //!  (Whenever this creature attacks, add X {R}. This mana lasts until

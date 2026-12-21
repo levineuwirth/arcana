@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spitebellows — `{5}{R}` 6/1 Elemental.
 //!
 //! * "When this creature leaves the battlefield, it deals 6 damage to

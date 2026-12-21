@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Imperiosaur — `{5}{G}{G}` 6/6 Dinosaur with Trample and
 //! Ward {2}.
 //!

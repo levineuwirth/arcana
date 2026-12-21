@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Scuta — `{3}{B}` 3/3 Phyrexian Zombie.
 //! "Kicker—Pay 3 life."
 //! "If this creature was kicked, it enters with two +1/+1 counters on it."

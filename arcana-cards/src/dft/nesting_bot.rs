@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nesting Bot — `{W}` 1/1 Robot Artifact Creature.
 //! "Start your engines!"
 //! "When this creature dies, create a 1/1 colorless Servo artifact creature token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Befoul — `{2}{B}{B}` sorcery. "Destroy target land or nonblack
 //! creature. It can't be regenerated."
 

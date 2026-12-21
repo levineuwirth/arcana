@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Wall — `{1}{W}` 0/4 Wall (white) with Defender and Flying.
 //!
 //! Both lines are evergreen keywords (Defender, Flying); nothing beyond listing

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rumbling Rockslide — `{3}{R}` sorcery. "Rumbling Rockslide deals
 //! damage to target creature equal to the number of lands you
 //! control."

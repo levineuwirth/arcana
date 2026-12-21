@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Generous Patron — `{2}{G}` 1/4 Elf Advisor. "When this creature enters,
 //! support 2." "Whenever you put one or more counters on a creature you
 //! don't control, draw a card."

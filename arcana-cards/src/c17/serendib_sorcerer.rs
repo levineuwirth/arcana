@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serendib Sorcerer — `{1}{U}{U}` 1/1 blue Human Wizard Sorcerer.
 //! "{T}: Target creature other than this creature has base power and
 //! toughness 0/2 until end of turn."

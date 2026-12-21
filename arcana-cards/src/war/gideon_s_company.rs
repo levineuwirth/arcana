@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gideon's Company — `{3}{W}` 3/3 Human Soldier.
 //!
 //! Oracle:

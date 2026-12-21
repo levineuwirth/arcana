@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Well of Discovery — `{6}` artifact.
 //! "At the beginning of your end step, if you control no untapped
 //! lands, draw a card." The if-clause is a CR 603.4 intervening-if,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Flectomancer — `{U}{R}{R}` 2/2 red/blue Goblin Wizard.
 //! "Sacrifice this creature: You may change the targets of target instant
 //! or sorcery spell."

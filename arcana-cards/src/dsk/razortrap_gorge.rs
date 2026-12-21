@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razortrap Gorge — nonbasic land.
 //! "This land enters tapped unless a player has 13 or less life."
 //! and "{T}: Add {B} or {R}." The conditional enters-tapped ("unless a

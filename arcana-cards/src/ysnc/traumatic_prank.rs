@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Traumatic Prank — `{2}{R}` sorcery. "Gain control of target
 //! creature until end of turn. Untap that creature. It perpetually
 //! gains haste, ..."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geyserfield Stalker — `{4}{B}` 3/2 Elemental with Menace.
 //! "Landfall — Whenever a land you control enters, this creature gets
 //! +2/+2 until end of turn."

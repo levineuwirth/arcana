@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Joraga Bard — `{3}{G}` 1/4 green Elf Rogue Bard Ally.
 //! "Whenever this creature or another Ally you control enters, you may have
 //! Ally creatures you control gain vigilance until end of turn."

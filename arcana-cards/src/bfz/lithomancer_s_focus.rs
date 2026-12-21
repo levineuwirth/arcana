@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lithomancer's Focus — `{W}` instant. "Target creature gets +2/+2
 //! until end of turn. Prevent all damage that would be dealt to that
 //! creature this turn by colorless sources."

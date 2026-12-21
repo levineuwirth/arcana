@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ember-Fist Zubera — `{1}{R}` 1/2 red Zubera Spirit.
 //! "When this creature dies, it deals damage to any target equal to the
 //! number of Zubera that died this turn."

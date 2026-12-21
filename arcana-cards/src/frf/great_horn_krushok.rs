@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Great-Horn Krushok — vanilla 3/5 white creature for `{4}{W}`. A
 //! Beast with no abilities, pure stats.
 

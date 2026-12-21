@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toluz, Clever Conductor — `{W/U}{U}{U/B}` 3/1 Legendary Human Rogue.
 //! When Toluz enters, it connives.
 //! Whenever you discard one or more cards, exile them from your

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invoke the Ancients — `{1}{G}{G}{G}{G}` sorcery, "Create two 4/5
 //! green Spirit creature tokens. For each of them, put your choice of a
 //! vigilance counter, a reach counter, or a trample counter on it."

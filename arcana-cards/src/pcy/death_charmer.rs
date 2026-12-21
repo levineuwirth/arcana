@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Death Charmer — `{2}{B}` 2/2 black Worm Mercenary.
 //! "Whenever this creature deals combat damage to a creature, that creature's controller
 //! loses 2 life unless they pay {2}."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moira, Urborg Haunt — `{2}{B}` 3/2 Legendary Spirit Wizard.
 //! Menace. "Whenever Moira deals combat damage to a player, return to
 //! the battlefield target creature card in your graveyard that was put

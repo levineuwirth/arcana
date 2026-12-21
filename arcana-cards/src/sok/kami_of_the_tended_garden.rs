@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of the Tended Garden — `{3}{G}` 4/4 Creature — Spirit.
 //!
 //! Oracle:

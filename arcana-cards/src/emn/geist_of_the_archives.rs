@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geist of the Archives — `{2}{U}` 0/4 Creature — Spirit.
 //! Defender.
 //! At the beginning of your upkeep, scry 1.

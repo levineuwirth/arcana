@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silent Assassin — `{B}{B}` 2/1 black Human Mercenary Assassin. "{3}{B}:
 //! Destroy target blocking creature at end of combat."
 //!

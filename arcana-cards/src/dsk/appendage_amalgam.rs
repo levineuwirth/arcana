@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Appendage Amalgam — `{2}{B}` 3/2 Enchantment Creature — Horror.
 //! "Flash. Whenever this creature attacks, surveil 1."
 //!

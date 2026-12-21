@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Katilda, Dawnhart Martyr // Katilda's Rising Dawn
 //!
 //! Front face: `{1}{W}{W}` Legendary Creature — Spirit Warlock

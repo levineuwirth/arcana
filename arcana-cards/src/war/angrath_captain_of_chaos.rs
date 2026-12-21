@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angrath, Captain of Chaos — `{2}{B/R}{B/R}` Legendary Planeswalker —
 //! Angrath, starting loyalty 5. Colors B, R.
 //!

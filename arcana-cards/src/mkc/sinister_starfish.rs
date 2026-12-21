@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sinister Starfish — `{1}{B}` 0/3 Starfish.
 //! `{T}:` Surveil 1.
 

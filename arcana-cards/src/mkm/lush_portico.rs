@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lush Portico — nonbasic land — Forest Plains (Murders at Karlov
 //! Manor, 2024). "({T}: Add {G} or {W}.)", "This land enters tapped."
 //! and "When this land enters, surveil 1."

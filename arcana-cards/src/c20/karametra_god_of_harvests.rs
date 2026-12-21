@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karametra, God of Harvests — `{3}{G}{W}` 6/7 Legendary Enchantment
 //! Creature — God. Indestructible.
 //! "As long as your devotion to green and white is less than seven,

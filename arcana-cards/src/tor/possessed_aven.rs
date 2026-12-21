@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Possessed Aven — {2}{U}{U} 3/3 Creature — Bird Soldier Horror.
 //! Flying.
 //! Threshold — As long as there are seven or more cards in your graveyard,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tivit, Seller of Secrets — `{3}{W}{U}{B}` 6/6 Legendary Sphinx Rogue.
 //!
 //! * Flying, ward {3} — keywords.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vestige of Emrakul — `{3}{R}` 3/4 Eldrazi Drone with Trample.
 //! Devoid (this card has no color); Trample.
 //!

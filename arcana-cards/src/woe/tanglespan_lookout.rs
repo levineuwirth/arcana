@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tanglespan Lookout — `{2}{G}` 2/3 green Satyr.
 //! "Whenever an Aura you control enters, draw a card."
 //! GAP: ZoneChange filter cannot restrict to "Aura" subtype; using Enchantment type as proxy.

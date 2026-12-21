@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magar of the Magic Strings — `{1}{B}{R}` 3/3 Legendary Creature — Minotaur Performer.
 //! `{1}{B}{R}: Note the name of target instant or sorcery card in your graveyard and put it
 //! onto the battlefield face down as a 3/3 creature with triggered copy-cast ability.`

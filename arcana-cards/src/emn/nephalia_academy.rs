@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nephalia Academy — nonbasic land (Eldritch Moon, 2016).
 //! "If a spell or ability an opponent controls causes you to discard a
 //! card, you may reveal that card and put it on top of your library

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tombstalker — `{6}{B}{B}` 5/5 Creature — Demon.
 //!
 //! Oracle:

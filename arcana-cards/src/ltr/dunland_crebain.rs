@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dunland Crebain — `{2}{B}` 1/1 Bird Horror with Flying.
 //! "When this creature enters, amass Orcs 2."
 //!

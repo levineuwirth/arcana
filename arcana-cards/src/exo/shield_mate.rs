@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shield Mate — `{W}` 1/1 white Human Soldier.
 //! "Sacrifice this creature: Target creature gets +0/+4 until end of turn."
 

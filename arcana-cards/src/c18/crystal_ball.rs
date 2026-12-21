@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crystal Ball — `{3}` artifact.
 //! "{1}, {T}: Scry 2."
 

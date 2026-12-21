@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forlorn Pseudamma — `{3}{B}` 2/1 Zombie (black) with Intimidate.
 //! "Intimidate
 //!  Inspired — Whenever this creature becomes untapped, you may pay {2}{B}.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aclazotz, Deepest Betrayal // Temple of the Dead — `{3}{B}{B}` Legendary Creature — Bat God
 //! 4/4 with Flying, Lifelink (front).
 //!

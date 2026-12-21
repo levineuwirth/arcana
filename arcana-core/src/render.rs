@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Human-readable [`GameState`] rendering — a compact text view of the board,
 //! for self-play debugging, the CLI replay tool, and (later) human play /
 //! multiplayer UIs. Read-only; reads card names from the registry's interner

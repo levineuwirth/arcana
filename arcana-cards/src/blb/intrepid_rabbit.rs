@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Intrepid Rabbit — `{2}{W}` 3/2 Creature — Rabbit Soldier.
 //! Offspring {1} — not in the usable keyword surface; GAP'd.
 //! "When this creature enters, target creature you control gets +1/+1 until end

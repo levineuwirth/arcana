@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hero of Oxid Ridge — `{2}{R}{R}` 4/2 Creature — Human Knight.
 //! Haste.
 //! Battle cry (Whenever this creature attacks, each other attacking

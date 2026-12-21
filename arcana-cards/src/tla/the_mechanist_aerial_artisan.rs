@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Mechanist, Aerial Artisan — `{2}{U}` 1/3 Legendary Human Artificer Ally.
 //! "Whenever you cast a noncreature spell, create a Clue token."
 //! "{T}: Until end of turn, target artifact token you control becomes a 3/1

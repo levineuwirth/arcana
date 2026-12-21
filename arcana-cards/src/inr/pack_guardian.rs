@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pack Guardian — `{2}{G}{G}` 4/3 green Wolf Spirit with Flash.
 //! "When this creature enters, you may discard a land card. If you do,
 //! create a 2/2 green Wolf creature token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boros Cluestone — `{3}` artifact (Dragon's Maze).
 //! "{T}: Add {R} or {W}." and "{R}{W}, {T}, Sacrifice this artifact:
 //! Draw a card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood-Chin Fanatic — `{1}{B}{B}` 3/3 black Orc Warrior.
 //! "{1}{B}, Sacrifice another Warrior creature: Target player loses X life
 //! and you gain X life, where X is the sacrificed creature's power."

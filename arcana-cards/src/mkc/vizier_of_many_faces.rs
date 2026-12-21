@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vizier of Many Faces — `{2}{U}{U}` 0/0 Shapeshifter Cleric.
 //!
 //! * You may have this creature enter as a copy of any creature on the

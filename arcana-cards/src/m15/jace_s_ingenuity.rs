@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jace's Ingenuity — `{3}{U}{U}` instant. "Draw three cards."
 
 use arcana_core::effects::Effect;

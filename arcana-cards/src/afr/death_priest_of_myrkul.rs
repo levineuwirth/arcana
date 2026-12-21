@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Death-Priest of Myrkul — `{2}{B}{B}` 2/2 Tiefling Cleric.
 //! Skeletons, Vampires, and Zombies you control get +1/+1 (static,
 //! GAP'd — not a triggered/activated ability). At the beginning of your

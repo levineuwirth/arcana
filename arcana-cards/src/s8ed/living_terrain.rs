@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Living Terrain — `{2}{G}{G}` enchantment — Aura.
 //! "Enchant land. Enchanted land is a 5/6 green Treefolk creature that's
 //! still a land."

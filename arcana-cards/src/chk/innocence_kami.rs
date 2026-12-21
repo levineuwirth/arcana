@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Innocence Kami — `{3}{W}{W}` 2/3 Spirit.
 //! "{W}, {T}: Tap target creature.
 //!  Whenever you cast a Spirit or Arcane spell, untap this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riptide Chimera — `{2}{U}` 3/4 Enchantment Creature — Chimera.
 //!
 //! * Flying.

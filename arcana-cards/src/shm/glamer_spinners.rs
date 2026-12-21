@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glamer Spinners — `{4}{W/U}` 2/4 Faerie Wizard with Flash and Flying.
 //!
 //! * When this enters, attach all Auras enchanting target permanent to another

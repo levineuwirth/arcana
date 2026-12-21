@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Catacomb Sifter — `{1}{B}{G}` 2/3 Eldrazi Drone (Devoid → colorless).
 //! "When this creature enters, create a 1/1 colorless Eldrazi Scion creature
 //!  token (with 'Sacrifice this token: Add {C}.' — GAP'd inner ability).

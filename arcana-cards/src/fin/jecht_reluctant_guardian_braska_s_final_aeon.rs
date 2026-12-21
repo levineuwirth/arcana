@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jecht, Reluctant Guardian // Braska's Final Aeon
 //!
 //! Front face: {3}{B} Legendary Creature — Human Warrior 4/3

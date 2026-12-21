@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lambholt Elder // Silverpelt Werewolf — `{2}{G}` Human Werewolf 1/2.
 //! Front face: At the beginning of each upkeep, if no spells were cast last
 //! turn, transform this creature.

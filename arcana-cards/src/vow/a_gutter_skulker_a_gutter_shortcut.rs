@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Gutter Skulker // A-Gutter Shortcut
 //!
 //! Front (Creature — Spirit 3/3, {2}{U}):

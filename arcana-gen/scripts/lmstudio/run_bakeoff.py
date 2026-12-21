@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """Read config.yaml and invoke the arcana bake-off binary against LMStudio.
 
 Thin orchestrator over the Rust binary. Replication is the user's

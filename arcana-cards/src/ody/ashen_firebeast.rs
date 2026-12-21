@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashen Firebeast — `{6}{R}{R}` 6/6 red Elemental Beast.
 //! "{1}{R}: This creature deals 1 damage to each creature without flying."
 

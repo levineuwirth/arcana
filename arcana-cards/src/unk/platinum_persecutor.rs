@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Platinum Persecutor — `{5}` 5/5 Artifact Creature — Angel Demon with Flying.
 //!
 //! Oracle:

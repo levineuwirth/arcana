@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ninja Teen — `{2}{B}` black Enchantment — Class.
 //!
 //! Level 1 (base): Whenever a creature you control leaves the battlefield,

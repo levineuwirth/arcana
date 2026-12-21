@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dedicated Dollmaker — `{1}{W}` 2/2 Dwarf Artificer (white).
 //! When Dedicated Dollmaker enters, exile up to one other target nonland,
 //! nontoken permanent. Its controller creates a token that's a copy of it,

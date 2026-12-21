@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Howling Giant — `{5}{G}{G}` 5/5 Giant Druid with Reach.
 //! "When this creature enters, create two 2/2 green Wolf creature tokens."
 

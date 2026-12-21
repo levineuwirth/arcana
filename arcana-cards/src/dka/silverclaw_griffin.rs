@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silverclaw Griffin — `{3}{W}{W}` 3/2 Griffin with Flying and First Strike.
 //!
 //! # Rules references

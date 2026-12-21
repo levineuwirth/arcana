@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Whip — `{1}{R}` enchantment — Aura.
 //! "Enchant creature you control
 //!  Enchanted creature has \"{T}: This creature deals 1 damage to any

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xira Arien — `{B}{R}{G}` 1/2 Legendary Creature — Insect Wizard.
 //!
 //! * Flying.

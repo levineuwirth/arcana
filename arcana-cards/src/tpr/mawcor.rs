@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mawcor — `{3}{U}{U}` 3/3 blue Beast with Flying.
 //! "{T}: This creature deals 1 damage to any target."
 

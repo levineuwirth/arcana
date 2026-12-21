@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Harbinger — `{4}{R}` 3/4 red Giant Shaman.
 //! "When this creature enters, you may search your library for a
 //! Giant card, reveal it, then shuffle and put that card on top."

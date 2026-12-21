@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carrion Call — `{3}{G}` instant. "Create two 1/1 green Phyrexian
 //! Insect creature tokens with infect."
 

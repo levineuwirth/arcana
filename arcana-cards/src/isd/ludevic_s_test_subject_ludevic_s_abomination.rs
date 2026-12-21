@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ludevic's Test Subject // Ludevic's Abomination
 //!
 //! Front: {1}{U} Creature — Lizard Egg 0/3, Defender.

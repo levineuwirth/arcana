@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gaea's Anthem — `{1}{G}{G}` enchantment. "Creatures you control get
 //! +1/+1." Green Glorious Anthem from Planar Chaos.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Piper Wright, Publick Reporter — `{1}{U}` 1/2 Legendary Human Detective.
 //! "Whenever Piper Wright deals combat damage to a player, investigate
 //! that many times." (Create that many Clue tokens.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duel for Dominance — `{1}{G}` instant. Coven — Choose target
 //! creature you control and target creature you don't control. If you
 //! control three or more creatures with different powers, put a +1/+1

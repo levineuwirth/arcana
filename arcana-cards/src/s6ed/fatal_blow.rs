@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fatal Blow — `{B}` instant. "Destroy target creature that was
 //! dealt damage this turn. It can't be regenerated." Damage-this-turn
 //! predicate not in ObjectFilter; we target any creature and GAP it.

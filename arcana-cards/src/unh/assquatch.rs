@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Assquatch — `{4}{R}` 3½/3½ Donkey (Un-set; the half P/T is recorded as
 //! the nearest integer, PtValue having no fractional variant).
 //! "Each other Donkey gets +1½/+1½." (static anthem — GAP)

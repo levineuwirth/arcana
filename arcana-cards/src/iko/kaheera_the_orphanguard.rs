@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaheera, the Orphanguard — `{1}{G/W}{G/W}` 3/2 Legendary Creature —
 //! Cat Beast. Colors G/W (hybrid pips).
 //!

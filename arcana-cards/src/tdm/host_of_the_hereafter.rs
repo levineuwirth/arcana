@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Host of the Hereafter — `{2}{B}{G}` 2/2 Zombie Warlock (black/green).
 //! This creature enters with two +1/+1 counters on it.
 //! Whenever this creature or another creature you control dies, if it had

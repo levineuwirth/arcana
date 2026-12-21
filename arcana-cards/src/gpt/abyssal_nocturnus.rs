@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abyssal Nocturnus — `{1}{B}{B}` 2/2 black Horror. "Whenever an opponent
 //! discards a card, this creature gets +2/+2 and gains fear until end of
 //! turn." Discard trigger (opponent); pump self +2/+2 and grant Fear.

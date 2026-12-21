@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Changeling Hero — `{4}{W}` 4/4 white Shapeshifter with Lifelink and
 //! Changeling.
 //!

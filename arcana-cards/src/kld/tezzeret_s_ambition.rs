@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tezzeret's Ambition — `{3}{U}{U}` sorcery. "Draw three cards. If
 //! you control no artifacts, discard a card."
 

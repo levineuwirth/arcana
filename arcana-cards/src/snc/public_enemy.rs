@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Public Enemy — `{2}{U}` enchantment — Aura.
 //! "Enchant creature.
 //!  All creatures attack enchanted creature's controller each combat if able.

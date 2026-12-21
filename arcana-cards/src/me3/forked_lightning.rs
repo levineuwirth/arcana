@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forked Lightning — `{3}{R}` sorcery. Deals 4 damage divided as you
 //! choose among one, two, or three target creatures.
 

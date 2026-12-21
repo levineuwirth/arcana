@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fishing Gear — `{3}` artifact — Equipment (Bloomburrow).
 //! "Whenever equipped creature deals combat damage to a player, exile
 //! the top card of that player's library. If it's a permanent card,

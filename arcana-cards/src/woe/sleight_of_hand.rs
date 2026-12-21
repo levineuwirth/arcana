@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sleight of Hand — `{U}` sorcery. "Look at the top two cards of your
 //! library. Put one of them into your hand and the other on the bottom
 //! of your library."

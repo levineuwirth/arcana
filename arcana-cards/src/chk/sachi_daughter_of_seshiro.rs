@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sachi, Daughter of Seshiro — `{2}{G}{G}` 1/3 Legendary Snake Shaman.
 //!
 //! * Other Snake creatures you control get +0/+1.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hill Giant Herdgorger — `{4}{G}{G}` 7/6 green Giant creature.
 //! "When this creature enters, you gain 3 life."
 

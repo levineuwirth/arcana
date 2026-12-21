@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enduring Angel // Angelic Enforcer — `{2}{W}{W}{W}` Creature — Angel 3/3 (transform TDFC).
 //!
 //! Front face (Enduring Angel):

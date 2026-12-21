@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yukora, the Prisoner — `{2}{B}{B}` 5/5 Legendary black Demon Spirit.
 //! "When Yukora leaves the battlefield, sacrifice all non-Ogre creatures you control."
 //! GAP: "leaves the battlefield" trigger — only SelfDies is available; no general

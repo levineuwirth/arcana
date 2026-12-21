@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nine-Ringed Bo — `{3}` artifact.
 //! "{T}: This artifact deals 1 damage to target Spirit creature. If that
 //! creature would die this turn, exile it instead."

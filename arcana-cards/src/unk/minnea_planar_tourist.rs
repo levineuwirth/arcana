@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minnea, Planar Tourist — `{3}{G}` 3/4 Legendary Human Scout.
 //! * "As Minnea, Planar Tourist enters the battlefield, choose a plane."
 //!   — an as-enters replacement choice with no engine notion of a

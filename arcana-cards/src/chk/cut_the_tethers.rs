@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cut the Tethers — `{2}{U}{U}` sorcery. "For each Spirit, return it
 //! to its owner's hand unless that player pays {3}." Unless-pays is
 //! not a battlefield-effect primitive (only CounterUnlessPays exists

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boggart Loggers — `{2}{B}` 2/1 Creature — Goblin Rogue. B.
 //! Forestwalk.
 //! "{2}{B}, Sacrifice this creature: Destroy target Treefolk or Forest." —

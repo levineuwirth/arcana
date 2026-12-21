@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boughside Wanderers — `{4}{G}{G}` 4/4 Elf Scout.
 //! "When this creature enters, look at the top four cards of your library.
 //! You may reveal a permanent card from among them and put it into your hand.

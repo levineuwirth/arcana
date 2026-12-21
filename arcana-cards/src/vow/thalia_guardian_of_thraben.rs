@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thalia, Guardian of Thraben — `{1}{W}` 2/1 Legendary Human Soldier.
 //!
 //! * First strike — base keyword line (`KeywordAbility::FirstStrike`).

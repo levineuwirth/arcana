@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reconstructed Thopter — `{3}` 2/1 Artifact Creature — Thopter with Flying.
 //!
 //! * Flying — base keyword.

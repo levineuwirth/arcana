@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iizuka the Ruthless — `{3}{R}{R}` 3/3 Legendary Human Samurai.
 //! "Bushido 2. {2}{R}, Sacrifice a Samurai: Samurai creatures you control
 //! gain double strike until end of turn."

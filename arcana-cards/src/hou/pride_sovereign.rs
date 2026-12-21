@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pride Sovereign — `{2}{G}` 2/2 Cat.
 //!
 //! This creature gets +1/+1 for each other Cat you control (static — see GAP).

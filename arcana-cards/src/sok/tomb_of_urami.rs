@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tomb of Urami — legendary land (Saviors of Kamigawa, 2005).
 //! "{T}: Add {B}. Tomb of Urami deals 1 damage to you if you don't
 //! control an Ogre." and "{2}{B}{B}, {T}, Sacrifice all lands you

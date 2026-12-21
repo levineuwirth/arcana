@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Somberwald Spider — `{4}{G}` 2/4 Spider with Reach.
 //! Morbid — This creature enters with two +1/+1 counters on it if a creature
 //! died this turn.

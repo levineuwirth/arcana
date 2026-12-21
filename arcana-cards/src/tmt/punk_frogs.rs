@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Punk Frogs — `{3}{G/U}{G/U}` 4/5 Frog Mutant Rebel with Ward {3}.
 //! A green-blue hybrid creature with three creature subtypes and Ward {3},
 //! taxing opponents who target it with spells or abilities.

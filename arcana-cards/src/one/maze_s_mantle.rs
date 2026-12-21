@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maze's Mantle — `{2}{G}` enchantment — Aura.
 //! "Flash. Enchant creature. When this Aura enters, if enchanted creature has
 //!  toxic, that creature gains hexproof until end of turn. Enchanted creature

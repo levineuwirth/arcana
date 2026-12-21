@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Diffusion — `{1}{R}` 0/5 Wall with Defender.
 //!
 //! "This creature can block creatures with shadow as though it had

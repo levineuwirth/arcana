@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dromoka Warrior — vanilla 3/1 white creature for `{1}{W}`.
 //! Human Warrior; no abilities, pure stats.
 

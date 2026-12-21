@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Appetite for the Unnatural — `{2}{G}` instant. "Destroy target
 //! artifact or enchantment. You gain 2 life."
 

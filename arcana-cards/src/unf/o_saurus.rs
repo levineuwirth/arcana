@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! _____-o-saurus — `{4}{G}{G}` 3/3 Alien Dinosaur with Trample.
 //! "When this creature enters, you may put a name sticker on it. Put a
 //! +1/+1 counter on it for each unique vowel on that sticker."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goatnap — `{2}{R}` sorcery. "Gain control of target creature until
 //! end of turn. Untap that creature. It gains haste until end of turn.
 //! If that creature is a Goat, it also gets +3/+0 until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mardu Hateblade — `{W}` 1/1 white Human Warrior.
 //! "{B}: This creature gains deathtouch until end of turn."
 

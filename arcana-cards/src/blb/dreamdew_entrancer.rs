@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreamdew Entrancer — `{2}{G}{U}` 3/4 Frog Wizard with Reach.
 //!
 //! Oracle:

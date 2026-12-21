@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oliphaunt — `{5}{R}` 6/4 Elephant.
 //! Trample. Mountaincycling {1} (modeled as generic Cycling {1}).
 //! "Whenever this creature attacks, another target creature you control gets

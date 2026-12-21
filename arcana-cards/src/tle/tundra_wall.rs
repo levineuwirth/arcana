@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tundra Wall — `{1}{W}` 0/4 Wall with Defender.
 //!
 //! # Rules references

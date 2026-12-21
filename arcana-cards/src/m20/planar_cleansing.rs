@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Planar Cleansing — `{3}{W}{W}{W}` sorcery. "Destroy all nonland
 //! permanents."
 

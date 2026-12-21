@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Tolvada // The Broken Sky — `{3}{W}{B}` Battle — Siege.
 //! Front (Siege, 4 defense counters): When this Siege enters, return target
 //! nonbattle permanent card from your graveyard to the battlefield.

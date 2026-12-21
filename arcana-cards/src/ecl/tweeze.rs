@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tweeze — `{2}{R}` instant. "Tweeze deals 3 damage to any target. You
 //! may discard a card. If you do, draw a card." 'Optional' /
 //! 'if-you-do' chaining isn't a Conditional primitive over a player

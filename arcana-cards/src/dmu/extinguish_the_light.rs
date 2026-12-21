@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Extinguish the Light — `{2}{B}{B}` instant. "Destroy target
 //! creature or planeswalker. If its mana value was 3 or less, you
 //! gain 3 life." GAP: branch on destroyed target's mana value not

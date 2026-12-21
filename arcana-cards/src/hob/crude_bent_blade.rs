@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crude Bent Blade — `{2}{B}` Artifact — Equipment.
 //! When this Equipment enters, target opponent sacrifices a creature of their
 //! choice. Equipped creature gets +2/+1. Equip `{2}`.

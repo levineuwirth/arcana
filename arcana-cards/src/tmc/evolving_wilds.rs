@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evolving Wilds — nonbasic land (Rise of the Eldrazi, 2010).
 //! "{T}, Sacrifice this land: Search your library for a basic land
 //! card, put it onto the battlefield tapped, then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nakaya Shade — `{1}{B}` 1/1 black Shade.
 //! "{B}: This creature gets +1/+1 until end of turn unless any player pays
 //! {2}."

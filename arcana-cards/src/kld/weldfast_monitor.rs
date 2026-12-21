@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weldfast Monitor — `{3}` 3/2 Artifact Creature — Lizard.
 //! `{R}: This creature gains menace until end of turn.`
 

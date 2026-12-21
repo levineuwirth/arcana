@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Ice Dancer — `{R}{W}{U}` 2/2 Legendary Creature — Human Athlete (R/U/W).
 //!
 //! Oracle text:

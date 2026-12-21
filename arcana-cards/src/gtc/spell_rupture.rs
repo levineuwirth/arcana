@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spell Rupture — `{1}{U}` instant. "Counter target spell unless its
 //! controller pays {X}, where X is the greatest power among creatures
 //! you control." We approximate X with the greatest power among

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enigma Drake — `{1}{U}{R}` */4 Drake.
 //!
 //! Oracle:

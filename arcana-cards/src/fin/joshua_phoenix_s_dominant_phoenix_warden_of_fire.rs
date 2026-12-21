@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Joshua, Phoenix's Dominant // Phoenix, Warden of Fire
 //!
 //! Front: {1}{R}{W} Legendary Creature — Human Noble Wizard 3/4

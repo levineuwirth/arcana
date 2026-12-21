@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skeleton Scavengers — `{2}{B}` 0/0 Skeleton.
 //! "This creature enters with a +1/+1 counter on it." (modeled)
 //! "Pay {1} for each +1/+1 counter on this creature: Regenerate this

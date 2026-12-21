@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prompt templates for Phase-3 card generation.
 //!
 //! Shape: `(Card, Tier) -> Result<Prompt, Unsupported>`. The *system*

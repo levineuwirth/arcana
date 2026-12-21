@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zenos yae Galvus // Shinryu, Transcendent Rival
 //!
 //! Front (Legendary Creature — Human Noble Warrior 4/4, {3}{B}{B}):

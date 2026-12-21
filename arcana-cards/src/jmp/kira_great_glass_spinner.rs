@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kira, Great Glass-Spinner — `{1}{U}{U}` 2/2 Legendary Spirit with Flying.
 //! Creatures you control have "Whenever this creature becomes the target of a
 //! spell or ability for the first time each turn, counter that spell or ability."

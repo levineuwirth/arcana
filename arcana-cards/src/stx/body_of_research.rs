@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Body of Research — `{G}{G}{G}{U}{U}{U}` sorcery.
 //! "Create a 0/0 green and blue Fractal creature token. Put X +1/+1 counters on it,
 //! where X is the number of cards in your library."

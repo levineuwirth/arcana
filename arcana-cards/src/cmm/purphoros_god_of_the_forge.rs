@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Purphoros, God of the Forge — `{3}{R}` 6/5 Legendary Enchantment
 //! Creature — God with Indestructible.
 //! "As long as your devotion to red is less than five, Purphoros isn't a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Passwall Adept — `{1}{U}` 1/3 blue Human Wizard. "{2}{U}: Target creature
 //! can't be blocked this turn."
 //!

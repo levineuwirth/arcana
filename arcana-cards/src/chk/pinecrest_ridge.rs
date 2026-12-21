@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pinecrest Ridge — nonbasic land (Champions of Kamigawa, 2004).
 //! "{T}: Add {C}." and "{T}: Add {R} or {G}. This land doesn't untap
 //! during your next untap step."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blaster Hulk — `{6}{R}{R}` 8/8 Artifact Creature — Pirate (red).
 //!
 //! * "This spell costs {1} less to cast for each {E} you've paid or lost this

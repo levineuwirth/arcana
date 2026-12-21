@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tuktuk Grunts — `{4}{R}` 2/2 red Goblin Warrior Ally.
 //!
 //! Oracle:

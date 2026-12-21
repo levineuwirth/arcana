@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skywing Aven — `{2}{U}` 2/1 Bird Soldier with Flying.
 //! "Discard a card: Return this creature to its owner's hand."
 

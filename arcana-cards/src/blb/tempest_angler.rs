@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempest Angler — `{1}{U/R}{U/R}` 2/2 Otter Wizard. "Whenever you
 //! cast a noncreature spell, put a +1/+1 counter on this creature."
 

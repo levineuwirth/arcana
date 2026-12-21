@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Siani, Eye of the Storm — `{3}{U}` 3/2 Legendary Djinn Monk with Flying.
 //! "Whenever Siani attacks, scry X, where X is the number of attacking creatures
 //! with flying. Partner."

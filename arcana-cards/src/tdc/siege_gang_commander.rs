@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Siege-Gang Commander — `{3}{R}{R}` 2/2 Goblin.
 //! "When this creature enters, create three 1/1 red Goblin creature tokens."
 //! "{1}{R}, Sacrifice a Goblin: This creature deals 2 damage to any target."

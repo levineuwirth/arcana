@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Salvation — `{X}{X}{B}` sorcery.
 //! "Target player creates X 2/2 black Zombie creature tokens, then up to one
 //! target creature gets -1/-1 until end of turn for each Zombie that player

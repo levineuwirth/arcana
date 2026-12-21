@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vectis Gloves — `{2}` artifact — Equipment.
 //! "Equipped creature gets +2/+0 and has artifact landwalk. Equip {2}."
 //! The +2/+0 static is installed via an ETB

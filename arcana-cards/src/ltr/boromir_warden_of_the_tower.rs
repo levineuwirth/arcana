@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boromir, Warden of the Tower — `{2}{W}` Legendary 3/3 Human Soldier.
 //!
 //! Rules text:

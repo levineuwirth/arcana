@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eidolon of Obstruction — `{1}{W}` 2/1 Enchantment Creature — Spirit. First strike.
 //! "Loyalty abilities of planeswalkers your opponents control cost {1} more to
 //! activate." (static — GAP)

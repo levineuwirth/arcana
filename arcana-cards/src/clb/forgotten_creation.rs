@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forgotten Creation — `{3}{U}` 3/3 Creature — Zombie Horror.
 //!
 //! * Skulk (can't be blocked by creatures with greater power).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daring Apprentice — `{1}{U}{U}` 1/1 Human Wizard.
 //! `{T}, Sacrifice this creature:` Counter target spell.
 

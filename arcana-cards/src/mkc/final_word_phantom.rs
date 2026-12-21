@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Final-Word Phantom — `{2}{U}` 1/4 Spirit Detective with Flash and Flying.
 //! During each opponent's end step, you may cast spells as though they had
 //! flash.

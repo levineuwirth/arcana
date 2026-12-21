@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vraska's Contempt — `{2}{B}{B}` instant. "Exile target creature or
 //! planeswalker. You gain 2 life."
 

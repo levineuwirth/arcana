@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oboro, Palace in the Clouds — legendary land.
 //! "{T}: Add {U}." and "{1}: Return Oboro to its owner's hand."
 

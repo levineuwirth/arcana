@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! God-Eternal Kefnet — `{2}{U}{U}` 4/5 Legendary Zombie God with Flying.
 //!
 //! Oracle:

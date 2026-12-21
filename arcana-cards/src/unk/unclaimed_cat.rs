@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unclaimed Cat — `{2}{W}` 3/3 Cat. Both abilities are
 //! team-membership-conditional statics (Mirran → lifelink, Phyrexian →
 //! Toxic 1); the team-affiliation game-state is not modeled, so both

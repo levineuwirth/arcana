@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cunning — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+3. When enchanted
 //!  creature attacks or blocks, sacrifice this Aura at the beginning of

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elite Vanguard — vanilla 2/1 white creature for `{W}`.
 //! Human Soldier with no abilities; pure stats.
 

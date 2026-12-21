@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Denizen of the Deep — `{6}{U}{U}` 11/11 blue Serpent.
 //! "When this creature enters, return each other creature you control to its
 //! owner's hand."

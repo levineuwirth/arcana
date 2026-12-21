@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempest Trapper — `{2}{U}` 2/4 Creature — Otter Wizard.
 //!
 //! * {T}: Add two mana in any combination of colors. Spend this mana only to

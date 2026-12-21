@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Memory Theft — `{2}{B}` sorcery. "Target opponent reveals their hand. You
 //! choose a nonland card from it. That player discards that card. You may put
 //! a card that has an Adventure that player owns from exile into that player's

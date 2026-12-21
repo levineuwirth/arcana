@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frontier Seeker — `{1}{W}` 2/1 white Human Scout. "When this creature enters,
 //! look at the top five cards of your library. You may reveal a Mount creature card
 //! or a Plains card from among them and put it into your hand. Put the rest on the

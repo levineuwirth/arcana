@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Groundskeeper — `{G}` 1/1 green Human Druid.
 //! "{1}{G}: Return target basic land card from your graveyard to your hand."
 

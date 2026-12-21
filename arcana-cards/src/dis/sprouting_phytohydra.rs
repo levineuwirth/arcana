@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sprouting Phytohydra — `{4}{G}` 0/2 Plant Hydra with Defender.
 //! Whenever it is dealt damage, you may create a token that's a copy of it.
 

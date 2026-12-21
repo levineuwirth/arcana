@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Winds of Rebuke — `{1}{U}` instant. "Return target nonland
 //! permanent to its owner's hand. Each player mills two cards."
 

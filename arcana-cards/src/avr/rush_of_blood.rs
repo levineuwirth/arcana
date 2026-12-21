@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rush of Blood — `{2}{R}` instant. "Target creature gets +X/+0 until
 //! end of turn, where X is its power."
 

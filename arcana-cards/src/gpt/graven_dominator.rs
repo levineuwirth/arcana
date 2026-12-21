@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Graven Dominator — `{4}{W}{W}` 4/4 Gargoyle with Flying.
 //! "Flying. Haunt. When this creature enters or the creature it haunts dies,
 //!  each other creature has base power and toughness 1/1 until end of turn."

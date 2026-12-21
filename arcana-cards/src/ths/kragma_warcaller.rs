@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kragma Warcaller — `{3}{B}{R}` 2/3 Minotaur Warrior.
 //!
 //! * Minotaur creatures you control have haste. (GAP — static anthem-keyword)

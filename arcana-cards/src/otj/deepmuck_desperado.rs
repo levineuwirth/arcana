@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deepmuck Desperado — `{2}{U}` 2/4 blue Homarid Mercenary. "Whenever you
 //! commit a crime, each opponent mills three cards. This ability triggers
 //! only once each turn."

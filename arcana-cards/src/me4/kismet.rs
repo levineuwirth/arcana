@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kismet — `{3}{W}` enchantment. "Artifacts, creatures, and lands
 //! your opponents control enter tapped."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Practical Research — `{3}{U}{R}` instant. "Draw four cards. Then discard
 //! two cards unless you discard an instant or sorcery card."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ragefire — `{1}{R}` sorcery. "Ragefire deals 3 damage to target
 //! creature."
 

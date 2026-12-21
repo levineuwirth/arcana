@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Legion Guildmage — `{R}{W}` 2/2 Human Wizard.
 //!
 //! * "{5}{R}, {T}: This creature deals 3 damage to each opponent."

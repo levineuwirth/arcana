@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brazen Scourge — `{1}{R}{R}` 3/3 Gremlin with Haste.
 //! Uncommon from Kaladesh (2016); an aggressive red three-drop that
 //! can attack immediately upon entering the battlefield.

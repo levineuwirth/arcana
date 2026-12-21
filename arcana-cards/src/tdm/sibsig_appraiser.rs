@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sibsig Appraiser — `{2}{U}` 2/1 blue Zombie Advisor. "When this creature
 //! enters, look at the top two cards of your library. Put one of them into
 //! your hand and the other into your graveyard."

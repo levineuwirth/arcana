@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blighted Woodland — nonbasic land.
 //! "{T}: Add {C}." and "{3}{G}, {T}, Sacrifice this land: Search your
 //! library for up to two basic land cards, put them onto the battlefield

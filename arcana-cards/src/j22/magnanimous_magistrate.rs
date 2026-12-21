@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magnanimous Magistrate — `{5}{W}` 3/4 Creature — Human Advisor (white).
 //!
 //! * "This creature enters with five reprieve counters on it." — modeled as a

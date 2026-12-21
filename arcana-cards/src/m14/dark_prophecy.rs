@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Prophecy — `{B}{B}{B}` enchantment.
 //! "Whenever a creature you control dies, you draw a card and you lose 1
 //! life."

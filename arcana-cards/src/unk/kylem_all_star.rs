@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kylem All-Star — `{3}{W}` 2/2 Creature — Human Warrior.
 //! When Kylem All-Star enters the battlefield, create a token copy of All that
 //!   Glitters and attach it to this creature.

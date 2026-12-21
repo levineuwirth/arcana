@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Everbark Shaman — `{4}{G}` 3/5 green Treefolk Shaman.
 //! "{T}, Exile a Treefolk card from your graveyard: Search your library for
 //! up to two Forest cards, put them onto the battlefield tapped, then shuffle."

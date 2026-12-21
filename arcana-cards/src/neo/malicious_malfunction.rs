@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malicious Malfunction — `{1}{B}{B}` sorcery. "All creatures get
 //! -2/-2 until end of turn. If a creature would die this turn, exile
 //! it instead." The -X/-X to all creatures is a Pump on each creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyromancer's Assault — `{3}{R}` enchantment.
 //! "Whenever you cast your second spell each turn, this enchantment
 //! deals 2 damage to any target."

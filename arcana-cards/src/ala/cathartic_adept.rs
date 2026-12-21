@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cathartic Adept — `{U}` 1/1 Human Wizard.
 //! `{T}: Target player mills a card.`
 

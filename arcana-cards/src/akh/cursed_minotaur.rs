@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cursed Minotaur — `{2}{B}` 3/2 Zombie Minotaur with Menace.
 //!
 //! # Rules references

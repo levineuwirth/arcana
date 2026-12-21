@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coeurl — `{1}{W}` 2/2 white Cat Beast. "{1}{W}, {T}: Tap target
 //! nonenchantment creature."
 

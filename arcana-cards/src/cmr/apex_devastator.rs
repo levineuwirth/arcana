@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Apex Devastator — `{8}{G}{G}` 10/10 Chimera Hydra with Cascade (x4).
 //!
 //! # Rules references

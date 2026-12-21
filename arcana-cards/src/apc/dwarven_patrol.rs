@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Patrol — `{2}{R}` 4/2 Creature — Dwarf.
 //! This creature doesn't untap during your untap step. (static — GAP)
 //! Whenever you cast a nonred spell, untap this creature.

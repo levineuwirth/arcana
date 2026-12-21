@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geology Enthusiast — `{3}{U}{U}` 2/5 Human Artificer.
 //! "At the beginning of your end step, create a tapped Powerstone token."
 //! "{6}: Draw a card and put a +1/+1 counter on this creature."

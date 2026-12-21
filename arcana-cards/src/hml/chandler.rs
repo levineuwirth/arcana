@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandler — `{4}{R}` 3/3 Legendary Human Rogue.
 //! `{R}{R}{R}, {T}:` Destroy target artifact creature.
 

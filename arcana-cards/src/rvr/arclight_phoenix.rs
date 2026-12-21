@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arclight Phoenix — `{3}{R}` 3/2 Phoenix.
 //! Flying, haste.
 //! At the beginning of combat on your turn, if you've cast three or more

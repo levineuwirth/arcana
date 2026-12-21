@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desecration Plague — `{3}{G}` sorcery. "Destroy target enchantment
 //! or land."
 

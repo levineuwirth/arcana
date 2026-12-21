@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orator of Ojutai — `{1}{W}` 0/4 Creature — Bird Monk.
 //! As an additional cost to cast this spell, you may reveal a Dragon
 //! card from your hand. (Additional optional cast cost — GAP'd: not

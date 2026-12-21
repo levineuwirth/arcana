@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glóin, Dwarf Emissary — `{2}{R}` 3/3 Legendary Dwarf Advisor.
 //! "Whenever you cast a historic spell, create a Treasure token. This
 //!  ability triggers only once each turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Not on My Watch — `{1}{W}` instant. "Exile target attacking
 //! creature."
 

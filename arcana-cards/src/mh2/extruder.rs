@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Extruder — `{4}` 4/3 Artifact Creature — Juggernaut.
 //!
 //! Echo {4}.

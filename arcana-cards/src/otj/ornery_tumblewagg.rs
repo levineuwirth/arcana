@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ornery Tumblewagg — `{2}{G}` 2/2 green Brushwagg Mount.
 //!
 //! Oracle:

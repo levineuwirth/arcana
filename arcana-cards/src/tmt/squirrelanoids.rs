@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squirrelanoids — `{B}` 1/1 Squirrel Mutant with Deathtouch.
 //! A black creature with two unusual creature subtypes and the
 //! Deathtouch keyword, meaning any damage it deals is lethal.

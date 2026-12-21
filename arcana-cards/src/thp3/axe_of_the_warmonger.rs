@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Axe of the Warmonger — Hero Artifact — Equipment. "Equipped
 //! creature gets +2/+1 and has haste. Equip {2}"
 //!

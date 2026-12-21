@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hurkyl's Prodigy — `{2}{U}` 1/4 Human Soldier.
 //!
 //! * When this enters, create a tapped Powerstone token. (commodity token; the

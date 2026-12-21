@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Rise of Sozin // Fire Lord Sozin — `{4}{B}{B}` Enchantment — Saga.
 //!
 //! Front face (The Rise of Sozin — Enchantment — Saga):

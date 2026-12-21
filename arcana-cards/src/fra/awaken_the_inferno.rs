@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Awaken the Inferno — `{4}{R}` Sorcery.
 //! "Awaken the Inferno deals 6 damage to target creature or planeswalker
 //! an opponent controls. Put a +1/+1 counter on up to one target creature

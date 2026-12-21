@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mongrel Pack — `{3}{G}` 4/1 green Creature — Dog.
 //! "When this creature dies during combat, create four 1/1 green Dog creature
 //! tokens."

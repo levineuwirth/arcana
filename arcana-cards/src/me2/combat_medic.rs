@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Combat Medic — `{2}{W}` 0/2 white Human Cleric Soldier. "{1}{W}: Prevent the
 //! next 1 damage that would be dealt to any target this turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nimble Innovator — `{3}{U}` 2/2 blue Vedalken Artificer. "When this
 //! creature enters, draw a card." ETB trigger; draw a card.
 

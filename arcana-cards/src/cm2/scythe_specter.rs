@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scythe Specter — `{4}{B}{B}` 4/4 Specter with Flying.
 //!
 //! "Whenever this creature deals combat damage to a player, each opponent

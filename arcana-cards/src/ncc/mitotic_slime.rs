@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mitotic Slime — `{4}{G}` 4/4 green Ooze.
 //! "When Mitotic Slime dies, create two 2/2 green Ooze creature tokens.
 //! Each of those tokens has 'When this creature dies, create two 1/1 green

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fanatic of Xenagos — `{1}{R}{G}` 3/3 Centaur Warrior with Trample.
 //! Tribute 1 (an ETB choice that isn't in the keyword surface) and its
 //! "if tribute wasn't paid" conditional ETB pump are GAP'd — the tribute

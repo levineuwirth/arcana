@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noble Purpose — `{3}{W}{W}` enchantment (Mirage, 1996).
 //! "Whenever a creature you control deals combat damage, you gain that
 //! much life."

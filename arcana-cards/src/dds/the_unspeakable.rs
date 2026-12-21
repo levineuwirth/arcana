@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Unspeakable — `{6}{U}{U}{U}` 6/7 Legendary Creature — Spirit.
 //! Flying, trample.
 //! Whenever The Unspeakable deals combat damage to a player, you may

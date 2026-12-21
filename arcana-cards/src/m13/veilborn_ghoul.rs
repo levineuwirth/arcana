@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veilborn Ghoul — `{4}{B}` 4/1 Zombie.
 //!
 //! "This creature can't block." — GAP: a static combat restriction with

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Growing Detective — `{2}{G}` 3/3 Dryad Detective.
 //! "At the beginning of your upkeep, if all your commanders have
 //! been revealed, put a +1/+1 counter on Growing Detective."

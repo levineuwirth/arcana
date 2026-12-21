@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chronozoa — `{3}{U}` 3/3 blue Illusion with Flying and Vanishing 3.
 //! When it dies, if it had no time counters on it, create two tokens that
 //! are copies of it.

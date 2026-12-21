@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hazardous Blast — `{3}{R}` sorcery. Deals 1 damage to each creature
 //! your opponents control. Creatures your opponents control can't block
 //! this turn (filtered can't-block static until end of turn).

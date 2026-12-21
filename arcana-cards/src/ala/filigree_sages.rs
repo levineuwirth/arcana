@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Filigree Sages — `{3}{U}` 2/3 Artifact Creature Vedalken Wizard.
 //! `{2}{U}: Untap target artifact.`
 

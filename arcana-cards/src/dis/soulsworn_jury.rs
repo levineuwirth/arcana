@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulsworn Jury — `{2}{W}` 1/4 Spirit with Defender.
 //! "{1}{U}, Sacrifice this creature: Counter target creature spell."
 //!

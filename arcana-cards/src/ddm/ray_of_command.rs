@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ray of Command — `{3}{U}` instant. "Untap target creature an
 //! opponent controls and gain control of it until end of turn. That
 //! creature gains haste until end of turn. When you lose control of

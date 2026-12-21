@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teardrop Kami — `{U}` 1/1 blue Spirit.
 //! "Sacrifice this creature: You may tap or untap target creature."
 //! GAP: "You may tap OR untap" — a controller-choice between Tap and Untap effects

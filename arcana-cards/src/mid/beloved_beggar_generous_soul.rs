@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beloved Beggar // Generous Soul — `{1}{W}` Creature — Human Peasant 0/4.
 //!
 //! Disturb {4}{W}{W} (You may cast this card from your graveyard transformed

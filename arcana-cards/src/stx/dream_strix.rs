@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dream Strix — `{2}{U}` 3/2 blue Bird Illusion.
 //! Flying.
 //! When this creature becomes the target of a spell, sacrifice it.

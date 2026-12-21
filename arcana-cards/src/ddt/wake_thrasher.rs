@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wake Thrasher — `{2}{U}` 1/1 blue Merfolk Soldier.
 //! "Whenever a permanent you control becomes untapped, this creature gets +1/+1
 //! until end of turn."

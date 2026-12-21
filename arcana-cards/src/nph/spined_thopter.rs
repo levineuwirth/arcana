@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spined Thopter — `{2}{U/P}` 2/1 Phyrexian Thopter Artifact Creature
 //! with Flying. ({U/P} can be paid with either {U} or 2 life.)
 

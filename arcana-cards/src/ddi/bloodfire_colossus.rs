@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodfire Colossus — `{6}{R}{R}` 6/6 Giant.
 //! `{R}, Sacrifice this creature: It deals 6 damage to each creature and each player.`
 

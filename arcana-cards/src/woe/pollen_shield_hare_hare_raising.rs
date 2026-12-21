@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pollen-Shield Hare // Hare Raising — `{1}{W}` // `{G}` white Adventure creature.
 //! Creature: 2/2 Rabbit. "Creature tokens you control get +1/+1." (continuous effect)
 //! Adventure (Hare Raising — Sorcery): Target creature you control gains vigilance and gets +X/+X until end of turn,

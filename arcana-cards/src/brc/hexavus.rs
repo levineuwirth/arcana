@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hexavus — `{6}` 0/0 Artifact Creature — Construct with Flying.
 //! "This creature enters with six +1/+1 counters on it."
 //! "{1}, Remove a +1/+1 counter from this creature: Put a flying counter

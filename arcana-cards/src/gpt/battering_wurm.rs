@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battering Wurm — `{6}{G}` 4/3 Wurm with Bloodthirst 1.
 //! "Creatures with power less than this creature's power can't block it."
 

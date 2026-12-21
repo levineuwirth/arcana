@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Outland Liberator // Frenzied Trapbreaker (transforming DFC, layout "transform").
 //! Front (Outland Liberator — {1}{G} Creature — Human Werewolf, 2/2):
 //!   {1}, Sacrifice this creature: Destroy target artifact or enchantment.

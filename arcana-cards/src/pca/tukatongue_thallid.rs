@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tukatongue Thallid — `{G}` 1/1 Creature — Fungus.
 //! "When this creature dies, create a 1/1 green Saproling creature token."
 

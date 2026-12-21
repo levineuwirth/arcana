@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Niblis of Dusk — `{2}{U}` 2/1 Creature — Spirit.
 //! Flying.
 //! Prowess — GAP: Prowess is not an expressible KeywordAbility variant.

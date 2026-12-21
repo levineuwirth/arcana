@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saprazzan Skerry — nonbasic land (Mercadian Masques, 1999).
 //! "This land enters tapped with two depletion counters on it." / "{T},
 //! Remove a depletion counter from this land: Add {U}{U}. If there are no

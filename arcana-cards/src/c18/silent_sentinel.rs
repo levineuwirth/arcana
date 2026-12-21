@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silent Sentinel — `{5}{W}{W}` 4/6 Creature — Archon.
 //!
 //! Oracle:

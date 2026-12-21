@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inspirited Vanguard — `{4}{G}` 3/2 green Human Soldier.
 //! Keywords: Endure (not in keyword list).
 //! "Whenever this creature enters or attacks, it endures 2."

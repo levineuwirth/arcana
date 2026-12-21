@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcane Melee — `{4}{U}` enchantment. "Instant and sorcery spells
 //! cost {2} less to cast."
 //!

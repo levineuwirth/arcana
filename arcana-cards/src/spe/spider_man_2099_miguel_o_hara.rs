@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider-Man 2099, Miguel O'Hara — `{4}{U}` 4/4 Legendary Spider Human Hero (U).
 //! ETB: return up to one target creature to its owner's hand.
 //! Whenever one or more creatures you control deal combat damage to a player, draw a card.

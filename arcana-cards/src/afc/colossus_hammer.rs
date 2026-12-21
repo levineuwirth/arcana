@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colossus Hammer — `{1}` artifact — Equipment.
 //! "Equipped creature gets +10/+10 and loses flying. Equip {8}." The
 //! +10/+10 is installed as an attached-PT continuous effect; the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lazav, the Multifarious — `{U}{B}` 1/3 Legendary Shapeshifter with Surveil.
 //! "When Lazav enters, surveil 1."
 //! "{X}: Lazav becomes a copy of target creature card in your graveyard

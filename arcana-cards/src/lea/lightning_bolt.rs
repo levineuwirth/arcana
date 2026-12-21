@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Bolt — `{R}` instant, "Lightning Bolt deals 3 damage to
 //! any target." The archetypal targeted burn spell.
 

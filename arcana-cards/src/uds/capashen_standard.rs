@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Capashen Standard — `{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1. {2}, Sacrifice this Aura:
 //!  Draw a card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5dx: what the game remembers of the spells cast this turn.
 //!
 //! A spell that has left the stack was still cast this turn. Before, the count

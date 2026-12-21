@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm Herd — `{8}{W}{W}` sorcery. "Create X 1/1 white Pegasus
 //! creature tokens with flying, where X is your life total."
 

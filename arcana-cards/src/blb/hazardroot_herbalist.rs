@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hazardroot Herbalist — `{2}{G}` 1/4 green Rabbit Druid.
 //! "Whenever you attack, target creature you control gets +1/+0 until end of
 //! turn. If that creature is a token, it also gains deathtouch until end of

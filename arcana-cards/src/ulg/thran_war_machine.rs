@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thran War Machine — `{4}` 4/5 Artifact Creature — Construct.
 //! "Echo {4}" (keyword not in the usable surface — GAP)
 //! "This creature attacks each combat if able." (SELF must_attack, ETB-installed)

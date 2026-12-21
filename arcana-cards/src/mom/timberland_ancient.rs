@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timberland Ancient — `{4}{G}{G}` 6/5 Treefolk with Reach, Trample.
 //!
 //! Oracle:

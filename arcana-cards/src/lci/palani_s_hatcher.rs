@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Palani's Hatcher — `{3}{R}{G}` 5/3 Dinosaur (G/R).
 //!
 //! * Other Dinosaurs you control have haste. (static — GAP)

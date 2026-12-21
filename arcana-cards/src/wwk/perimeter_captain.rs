@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Perimeter Captain — `{W}` 0/4 Human Soldier with Defender.
 //! "Whenever a creature you control with defender blocks, you may gain 2 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clockwork Drawbridge — `{W}` 0/3 Artifact Creature — Wall with Defender.
 //! {2}{W}, {T}: Tap target creature.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gauntlets of Chaos — `{5}` artifact.
 //! "{5}, Sacrifice this artifact: Exchange control of target artifact,
 //! creature, or land you control and target permanent an opponent controls

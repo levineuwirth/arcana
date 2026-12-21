@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ukud Cobra — `{3}{B}` 2/5 Snake with Deathtouch.
 //! A large black Snake; any damage it deals destroys the blocker.
 //!

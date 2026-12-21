@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gorgon Recluse — `{3}{B}{B}` 2/4 Gorgon.
 //!
 //! Oracle:

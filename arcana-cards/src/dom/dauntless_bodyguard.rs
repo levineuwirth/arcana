@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauntless Bodyguard — `{W}` 2/1 Creature — Human Knight.
 //!
 //! As this creature enters, choose another creature you control.

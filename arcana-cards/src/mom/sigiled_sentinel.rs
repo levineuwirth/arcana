@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigiled Sentinel — `{2}{W}` 2/2 white Human Knight with Vigilance.
 //!
 //! Oracle:

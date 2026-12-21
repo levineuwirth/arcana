@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Circuitous Route — `{3}{G}` sorcery. "Search your library for up
 //! to two basic land cards and/or Gate cards, put them onto the
 //! battlefield tapped, then shuffle." Catalog has a single-tutor

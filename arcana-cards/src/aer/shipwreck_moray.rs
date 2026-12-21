@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shipwreck Moray — `{3}{U}` 0/5 blue Fish.
 //!
 //! Oracle:

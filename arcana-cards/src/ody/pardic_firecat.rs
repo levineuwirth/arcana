@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pardic Firecat — `{3}{R}` 2/3 Creature — Elemental Cat with Haste.
 //!
 //! * Haste (keyword).

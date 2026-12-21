@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jungleborn Pioneer — `{2}{G}` 2/2 green Merfolk Scout. "When this creature
 //! enters, create a 1/1 blue Merfolk creature token with hexproof."
 //! ETB trigger; create a 1/1 blue Merfolk token with Hexproof.

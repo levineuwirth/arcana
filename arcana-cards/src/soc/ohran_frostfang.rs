@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ohran Frostfang — `{3}{G}{G}` 2/6 Snow Creature — Snake (G).
 //! "Attacking creatures you control have deathtouch" is a continuous granting static
 //! — GAP'd. Whenever a creature you control deals combat damage to a player, draw a card.

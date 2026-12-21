@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ryusei, the Falling Star — `{5}{R}` 5/5 Legendary Creature — Dragon
 //! Spirit.
 //!

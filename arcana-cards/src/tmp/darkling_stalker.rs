@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darkling Stalker — `{3}{B}` 1/1 Shade Spirit.
 //!
 //! {B}: Regenerate this creature.

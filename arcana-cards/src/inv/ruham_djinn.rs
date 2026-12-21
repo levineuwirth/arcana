@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruham Djinn — `{5}{W}` 5/5 Djinn with First strike.
 //! "This creature gets -2/-2 as long as white is the most common color among all
 //! permanents or is tied for most common."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magmatic Insight — `{R}` sorcery.
 //! "As an additional cost to cast this spell, discard a land card.
 //! Draw two cards."

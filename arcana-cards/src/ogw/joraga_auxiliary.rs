@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Joraga Auxiliary — `{1}{G}{W}` 2/3 green/white Elf Soldier Ally.
 //! "{4}{G}{W}: Support 2. (Put a +1/+1 counter on each of up to two other target creatures.)"
 

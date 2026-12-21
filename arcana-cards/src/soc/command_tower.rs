@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Command Tower — nonbasic land (Commander, 2011).
 //! "{T}: Add one mana of any color in your commander's color identity."
 //! Modeled as five mana abilities, one per WUBRG color.

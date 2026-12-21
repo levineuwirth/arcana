@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Railway Brawler — `{3}{G}{G}` 5/5 Rhino Warrior with Reach and
 //! Trample. "Whenever another creature you control enters, put X
 //! +1/+1 counters on it, where X is its power." Plot {3}{G}.

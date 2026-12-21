@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanwell, Avenger Ace — `{1}{W}` 3/1 Legendary white Human Pilot.
 //! As long as an artifact creature you control is attacking, prevent all
 //! damage that would be dealt to Sanwell.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kolvori, God of Kinship // The Ringhart Crest
 //!
 //! Front: Legendary Creature — God {2}{G}{G} 2/4 (green)

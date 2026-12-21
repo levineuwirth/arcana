@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barbed-Back Wurm — `{4}{B}` 4/3 black Wurm.
 //! `{B}: Target green creature blocking this creature gets -1/-1 until
 //! end of turn.`

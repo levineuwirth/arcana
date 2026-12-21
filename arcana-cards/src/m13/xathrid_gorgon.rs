@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xathrid Gorgon — `{5}{B}` 3/6 Gorgon with Deathtouch.
 //!
 //! * Deathtouch

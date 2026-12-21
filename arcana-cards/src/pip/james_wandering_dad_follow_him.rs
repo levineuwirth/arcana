@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! James, Wandering Dad // Follow Him — `{2}{U}` // `{X}{U}{U}` blue Adventure creature.
 //! Legendary Creature — Human Scientist. 2/4. "{T}: Add {C}{C}. Spend this mana only to activate abilities."
 //! Adventure (Follow Him — Instant): Investigate X times.

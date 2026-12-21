@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inverter of Truth — `{2}{B}{B}` 6/6 Eldrazi with Flying. Devoid (colorless).
 //! "When this creature enters, exile all cards from your library face down, then
 //! shuffle all cards from your graveyard into your library."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surging Sentinels — `{2}{W}` 2/1 white Human Soldier with First strike.
 //! Ripple 4 is not a supported keyword and its cast-time reveal-and-free-cast
 //! has no expressible effect, so it is GAP'd; First strike is emitted.

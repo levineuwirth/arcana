@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oswald Fiddlebender — `{1}{W}` 2/2 white Legendary Gnome Artificer.
 //! "Magical Tinkering — {W}, {T}, Sacrifice an artifact: Search your library
 //! for an artifact card with mana value equal to 1 plus the sacrificed

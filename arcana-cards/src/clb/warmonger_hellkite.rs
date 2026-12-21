@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warmonger Hellkite — `{4}{R}{R}` 5/5 Dragon with Flying.
 //! "All creatures attack each combat if able." (board-wide must-attack,
 //! installed on ETB).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Elemental — `{3}{R}` 4/1 Elemental with Haste.
 //!
 //! # Rules references

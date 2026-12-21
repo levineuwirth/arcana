@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garruk's Horde — `{5}{G}{G}` 7/7 green Beast with Trample.
 //!
 //! Oracle text:

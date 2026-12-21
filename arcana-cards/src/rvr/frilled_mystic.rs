@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frilled Mystic — `{G}{G}{U}{U}` 3/2 Elf Lizard Wizard.
 //! Flash.
 //! When this creature enters, you may counter target spell.

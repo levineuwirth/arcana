@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Penregon Strongbull — `{2}{R}` 2/3 Minotaur.
 //! `{1}, Sacrifice an artifact: This creature gets +1/+1 until end of turn and deals 1 damage to each opponent.`
 //! GAP: ActivationCost has no "sacrifice an artifact" (non-self specific type).

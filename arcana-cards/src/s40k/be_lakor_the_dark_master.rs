@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Be'lakor, the Dark Master — `{3}{U}{B}{R}` 6/5 Legendary Creature — Demon Noble.
 //!
 //! Oracle:

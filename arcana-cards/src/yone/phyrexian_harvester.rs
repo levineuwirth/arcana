@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Harvester — `{R}{R}{R}{R}` 5/5 Phyrexian Horror with Menace.
 //! Whenever it's dealt damage, seek that many nonland cards; at the beginning
 //! of your next end step, discard those cards.

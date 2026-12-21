@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zodiac Rabbit — `{G}` 1/1 Rabbit with Forestwalk.
 //!
 //! # Rules references

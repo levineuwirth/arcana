@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightpack Ambusher — `{2}{G}{G}` 4/4 green Wolf.
 //! Flash.
 //! Other Wolves and Werewolves you control get +1/+1. (static anthem — GAP)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darkwatch Elves — `{2}{G}` 2/2 Elf.
 //! Protection from black. (GAP — Protection not in usable keyword surface)
 //! Cycling {2} ({2}, Discard this card: Draw a card.)

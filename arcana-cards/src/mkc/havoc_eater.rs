@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Havoc Eater — `{5}{R}{R}` 3/3 Elemental with Flying.
 //! Flying.
 //! When this creature enters, for each opponent, goad up to one target

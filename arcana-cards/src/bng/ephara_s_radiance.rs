@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ephara's Radiance — `{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has '{1}{W}, {T}: You gain 3
 //!  life.'"

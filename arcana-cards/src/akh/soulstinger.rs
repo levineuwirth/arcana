@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulstinger — `{3}{B}` 4/5 Scorpion Demon.
 //!
 //! * When this creature enters, put two -1/-1 counters on target creature you

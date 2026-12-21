@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Awaken the Erstwhile — `{3}{B}{B}` sorcery. "Each player discards
 //! all the cards in their hand, then creates that many 2/2 black
 //! Zombie creature tokens."

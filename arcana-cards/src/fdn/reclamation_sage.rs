@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reclamation Sage — `{2}{G}` 2/1 green Elf Shaman.
 //! "When this creature enters, you may destroy target artifact or enchantment."
 

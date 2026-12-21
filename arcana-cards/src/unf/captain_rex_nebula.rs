@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captain Rex Nebula — `{1}{R}{W}` 2/2 Legendary Creature — Human Pilot
 //! Employee. "At the beginning of combat on your turn, choose target nonland
 //! permanent you control. Until end of turn, it becomes a Vehicle artifact with

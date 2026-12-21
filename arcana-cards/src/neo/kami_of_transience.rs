@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of Transience — `{1}{G}` 2/2 Spirit with Trample.
 //! "Whenever you cast an enchantment spell, put a +1/+1 counter on this
 //! creature."

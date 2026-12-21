@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soar — `{1}{U}` enchantment — Aura.
 //! "You may cast this spell as though it had flash. (…sacrificed at the
 //!  next cleanup if cast at instant speed.) Enchant creature. Enchanted

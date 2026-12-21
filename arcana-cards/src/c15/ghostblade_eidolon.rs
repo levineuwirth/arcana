@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghostblade Eidolon — `{2}{W}` 1/1 Enchantment Creature — Spirit with
 //! Double strike.
 //! "Bestow {5}{W}" (aura-cast mechanic — not a supported keyword; GAP).

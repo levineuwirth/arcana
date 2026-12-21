@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mox Poison — `{0}` artifact (playtest card, Mystery Booster).
 //! "{T}: Add one mana of any color. You get two poison counters."
 //! The any-color choice is five mana abilities, one per WUBRG color.

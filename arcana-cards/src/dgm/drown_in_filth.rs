@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drown in Filth — `{B}{G}` sorcery. "Choose target creature. Mill
 //! four cards, then that creature gets -1/-1 until end of turn for
 //! each land card in your graveyard."

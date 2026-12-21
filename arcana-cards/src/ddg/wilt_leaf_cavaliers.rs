@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wilt-Leaf Cavaliers — `{G/W}{G/W}{G/W}` 3/4 Elf Knight with Vigilance.
 //! Gold/hybrid green-white card; colors: G, W.
 //!

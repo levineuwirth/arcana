@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ordeal of Thassa — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Whenever enchanted creature attacks, put a +1/+1
 //!  counter on it. Then if it has three or more +1/+1 counters on it,

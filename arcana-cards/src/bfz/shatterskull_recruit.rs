@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shatterskull Recruit — `{3}{R}{R}` 4/4 Giant Warrior Ally with Menace.
 //!
 //! # Rules references

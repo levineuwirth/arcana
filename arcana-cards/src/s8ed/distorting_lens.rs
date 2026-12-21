@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Distorting Lens — `{2}` artifact.
 //! "{T}: Target permanent becomes the color of your choice until end of
 //! turn."

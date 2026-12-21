@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yarok's Wavecrasher — `{3}{U}` 4/4 blue Elemental.
 //! "When this creature enters, return another creature you control to its
 //! owner's hand."

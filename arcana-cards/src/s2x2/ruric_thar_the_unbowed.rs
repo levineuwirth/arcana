@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruric Thar, the Unbowed — `{4}{R}{G}` 6/6 Legendary Ogre Warrior.
 //! Vigilance, reach.
 //! "Ruric Thar attacks each combat if able.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amugaba — `{5}{U}{U}` 6/6 Illusion with Flying.
 //! "{2}{U}, Discard a card: Return this creature to its owner's hand."
 

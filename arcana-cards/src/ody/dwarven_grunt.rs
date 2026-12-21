@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Grunt — `{R}` 1/1 Dwarf with Mountainwalk.
 //!
 //! # Rules references

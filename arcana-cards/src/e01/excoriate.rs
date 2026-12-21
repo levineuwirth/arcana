@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Excoriate — `{3}{W}` sorcery. "Exile target tapped creature."
 
 use arcana_core::effects::Effect;

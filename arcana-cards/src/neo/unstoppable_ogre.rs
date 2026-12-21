@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unstoppable Ogre — `{2}{R}` 4/1 red artifact creature. "When this creature
 //! enters, target creature can't block this turn."
 

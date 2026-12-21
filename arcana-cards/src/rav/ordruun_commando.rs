@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ordruun Commando — `{3}{R}` 4/1 red Minotaur Soldier. "{W}: Prevent the next
 //! 1 damage that would be dealt to this creature this turn."
 

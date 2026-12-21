@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauthi Mindripper — `{3}{B}` 2/1 black Dauthi Minion with Shadow.
 //!
 //! Oracle:

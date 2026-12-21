@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Hobbling Zombie — `{1}{B}` 2/2 Zombie with Deathtouch.
 //! "When Hobbling Zombie dies, create a 2/2 black Zombie creature token
 //! with decayed."

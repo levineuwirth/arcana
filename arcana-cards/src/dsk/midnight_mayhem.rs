@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Midnight Mayhem — `{2}{R}{W}` sorcery. "Create three 1/1 red
 //! Gremlin creature tokens. Gremlins you control gain menace, lifelink,
 //! and haste until end of turn."

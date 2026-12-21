@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Death Tyrant — `{4}{B}` 4/6 Beholder Skeleton with Menace.
 //! Negative Energy Cone — "Whenever an attacking creature you control or a
 //! blocking creature an opponent controls dies, create a 2/2 black Zombie

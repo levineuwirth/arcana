@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archetype of Endurance — `{6}{G}{G}` 6/5 Enchantment Creature — Boar.
 //! "Creatures you control have hexproof."
 //! "Creatures your opponents control lose hexproof and can't have or gain

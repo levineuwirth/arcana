@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maelstrom Wanderer — `{5}{G}{U}{R}` Legendary 7/5 Elemental.
 //! "Creatures you control have haste." (static)
 //! "Cascade, cascade" — two cascade triggers when this spell is cast.

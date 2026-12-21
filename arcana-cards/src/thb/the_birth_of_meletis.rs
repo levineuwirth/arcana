@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Birth of Meletis — `{1}{W}` white Enchantment — Saga.
 //! I — Search your library for a basic Plains card, reveal it, put it into
 //!     your hand, then shuffle.

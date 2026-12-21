@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hungry Lynx — `{1}{G}` 2/2 Cat.
 //! Cats you control have protection from Rats. (GAP — static grant of
 //! protection-from-a-creature-type is not an expressible primitive.)

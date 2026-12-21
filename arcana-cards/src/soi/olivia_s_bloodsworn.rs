@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Olivia's Bloodsworn — `{1}{B}` 2/1 Vampire Soldier with Flying.
 //! "This creature can't block. {R}: Target Vampire gains haste until end of
 //! turn."

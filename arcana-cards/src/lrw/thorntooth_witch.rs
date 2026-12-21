@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thorntooth Witch — `{5}{B}` 3/4 black Treefolk Shaman. "Whenever you cast a
 //! Treefolk spell, you may have target creature get +3/-3 until end of turn."
 

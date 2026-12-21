@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ulvenwald Tracker — `{G}` 1/1 Human Shaman.
 //! `{1}{G}, {T}: Target creature you control fights another target creature.`
 

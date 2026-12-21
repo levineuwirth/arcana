@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bone Sabres — `{2}{G}` Artifact — Equipment.
 //! "Whenever equipped creature attacks, put four +1/+1 counters on it.
 //! Equip {3}"

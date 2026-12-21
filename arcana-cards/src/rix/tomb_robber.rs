@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tomb Robber — {2}{B} 1/1 Creature — Human Pirate.
 //! Menace.
 //! {1}, Discard a card: This creature explores.

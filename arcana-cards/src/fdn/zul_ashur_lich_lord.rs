@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zul Ashur, Lich Lord — `{1}{B}` 2/2 Legendary Zombie Warlock.
 //! Ward—Pay 2 life. (non-mana ward — GAP'd; Ward only models a mana cost.)
 //! {T}: You may cast target Zombie creature card from your graveyard this

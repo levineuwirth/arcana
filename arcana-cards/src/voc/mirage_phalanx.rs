@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirage Phalanx — `{4}{R}{R}` 4/4 Human Soldier.
 //! Soulbond. As long as Mirage Phalanx is paired with another creature, each
 //! of those creatures has "At the beginning of combat on your turn, create a

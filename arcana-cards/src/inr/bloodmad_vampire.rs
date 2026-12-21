@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodmad Vampire — `{2}{R}` 4/1 Creature — Vampire Berserker (red).
 //!
 //! * "Whenever this creature deals combat damage to a player, put a +1/+1

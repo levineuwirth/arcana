@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witherscale Wurm — `{4}{G}{G}` 9/9 green Wurm.
 //!
 //! * Whenever this creature blocks or becomes blocked by a creature,

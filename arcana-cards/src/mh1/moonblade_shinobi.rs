@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonblade Shinobi — `{3}{U}` 3/2 blue Human Ninja.
 //! "Ninjutsu {2}{U}" — GAP: Ninjutsu is not an available KeywordAbility
 //! variant (the return-an-unblocked-attacker / put-from-hand cast

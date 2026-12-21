@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Recruiter — `{1}{R}` 1/1 Goblin.
 //! "When this creature enters, search your library for any number of Goblin cards,
 //! reveal them, then shuffle and put those cards on top in any order."

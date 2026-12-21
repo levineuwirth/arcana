@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wistful Puppeteer — `{3}{U}` 2/2 Human Artificer.
 //! "When Wistful Puppeteer enters the battlefield, create an Animated Role
 //! attached to up to one target noncreature artifact you control." (Role/Aura

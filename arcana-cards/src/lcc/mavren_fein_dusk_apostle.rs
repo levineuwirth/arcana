@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mavren Fein, Dusk Apostle — `{2}{W}` 2/2 white Legendary Vampire Cleric.
 //! "Whenever one or more nontoken Vampires you control attack, create a
 //! 1/1 white Vampire creature token with lifelink."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Congregation Gryff — `{1}{G}{W}` 1/4 Hippogriff Mount with Flying
 //! and Lifelink.
 //! "Whenever this creature attacks while saddled, it gets +X/+X until

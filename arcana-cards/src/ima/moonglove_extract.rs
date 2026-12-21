@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonglove Extract — `{3}` artifact (Lorwyn, 2007).
 //! "Sacrifice this artifact: It deals 2 damage to any target."
 

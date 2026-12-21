@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balance of Power — `{3}{U}{U}` sorcery. "If target opponent has
 //! more cards in hand than you, draw cards equal to the difference."
 

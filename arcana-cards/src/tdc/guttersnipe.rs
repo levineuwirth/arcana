@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guttersnipe — `{2}{R}` 2/2 Goblin Shaman. "Whenever you cast an
 //! instant or sorcery spell, this creature deals 2 damage to each
 //! opponent." Cast-trigger that fans out damage across every

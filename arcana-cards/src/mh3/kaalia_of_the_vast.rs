@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaalia of the Vast — `{1}{R}{W}{B}` 2/2 Legendary Human Cleric with
 //! Flying. "Whenever Kaalia attacks an opponent, you may put an Angel,
 //! Demon, or Dragon creature card from your hand onto the battlefield

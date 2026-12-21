@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nyx-Fleece Ram — `{1}{W}` 0/5 white Enchantment Creature Sheep. "At the
 //! beginning of your upkeep, you gain 1 life."
 

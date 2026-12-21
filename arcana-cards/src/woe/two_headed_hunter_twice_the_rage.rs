@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Two-Headed Hunter // Twice the Rage — `{4}{R}` / `{1}{R}` Adventure
 //!
 //! Creature: `{4}{R}` Creature — Giant (5/4)

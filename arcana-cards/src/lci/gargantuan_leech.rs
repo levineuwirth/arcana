@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gargantuan Leech — `{7}{B}` 5/5 Leech with Lifelink.
 //! "This spell costs {1} less to cast for each Cave you control and each
 //!  Cave card in your graveyard.

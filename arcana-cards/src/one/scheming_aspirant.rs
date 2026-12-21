@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scheming Aspirant — `{1}{B}` 1/3 Phyrexian Advisor. "Whenever
 //! you proliferate, each opponent loses 2 life and you gain 2 life."
 //!

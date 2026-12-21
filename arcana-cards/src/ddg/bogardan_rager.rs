@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bogardan Rager — `{5}{R}` 3/4 red Elemental with Flash.
 //!
 //! * Flash — keyword.

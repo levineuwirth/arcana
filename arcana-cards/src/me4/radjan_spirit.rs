@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radjan Spirit — `{3}{G}` 3/2 Spirit.
 //! `{T}: Target creature loses flying until end of turn.`
 //! The removal installs a targeted `ContinuousEffect::remove_keyword`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hraesvelgr of the First Brood — `{4}{U}` 5/5 Legendary Elder Dragon.
 //! Flying, vigilance, ward {2}.
 //!

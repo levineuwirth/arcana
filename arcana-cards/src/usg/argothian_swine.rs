@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Argothian Swine — `{3}{G}` 3/3 Boar with Trample.
 //! From Urza's Saga; a solid green mid-range creature that can power
 //! through blockers with trample.

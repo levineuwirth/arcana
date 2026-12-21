@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foundry of the Consuls — nonbasic land.
 //! "{T}: Add {C}." and "{5}, {T}, Sacrifice this land: Create two 1/1
 //! colorless Thopter artifact creature tokens with flying."

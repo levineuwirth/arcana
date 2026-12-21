@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adult Gold Dragon — `{3}{R}{W}` 4/3 Dragon with Flying, Lifelink, and Haste.
 //! D&D Adventures in the Forgotten Realms uncommon; a red-white dragon
 //! that flies in immediately and gains life for every point of damage dealt.

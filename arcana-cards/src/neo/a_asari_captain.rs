@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Asari Captain — `{1}{R}{W}` 2/1 red/white Human Samurai with Trample and Haste.
 //! "Whenever a Samurai or Warrior you control attacks alone, it gets +1/+0 until end
 //! of turn for each Samurai or Warrior you control."

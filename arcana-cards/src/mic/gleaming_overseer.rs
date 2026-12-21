@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gleaming Overseer — `{1}{U}{B}` 1/4 Zombie Wizard.
 //! "When this creature enters, amass Zombies 1.
 //!  Zombie tokens you control have hexproof and menace."

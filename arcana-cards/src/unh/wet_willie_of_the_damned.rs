@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wet Willie of the Damned — `{2}{B}{B}` sorcery. "Wet Willie of
 //! the Damned deals 2½ damage to any target and you gain 2½ life."
 //! Half-damage / half-life are not in the catalog (integer u32

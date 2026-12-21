@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inkfathom Witch — `{1}{U/B}` 1/1 Merfolk Wizard with Fear.
 //!
 //! * Fear (keyword).

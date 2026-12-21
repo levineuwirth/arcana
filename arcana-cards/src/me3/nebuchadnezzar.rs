@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nebuchadnezzar — `{3}{U}{B}` 3/3 legendary blue/black Human Wizard.
 //! "{X}, {T}: Choose a card name. Target opponent reveals X cards at random
 //! from their hand. Then that player discards all cards with that name

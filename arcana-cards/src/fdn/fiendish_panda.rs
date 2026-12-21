@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fiendish Panda — `{2}{W}{B}` 3/2 Bear Demon.
 //!
 //! Oracle: "Whenever you gain life, put a +1/+1 counter on this creature.

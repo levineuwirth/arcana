@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manifold Mouse — `{1}{R}` 1/2 Mouse Soldier.
 //! Offspring {2}.
 //! At the beginning of combat on your turn, target Mouse you control gains

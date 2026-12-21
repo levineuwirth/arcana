@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Troll Ascetic — `{1}{G}{G}` 3/2 Troll Shaman with Hexproof.
 //! "{1}{G}: Regenerate this creature."
 

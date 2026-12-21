@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smite the Deathless — `{1}{R}` instant. "Smite the Deathless deals
 //! 3 damage to target creature. That creature loses indestructible
 //! until end of turn. If that creature would die this turn, exile it

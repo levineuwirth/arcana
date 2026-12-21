@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frodo Baggins — `{G}{W}` 1/3 Legendary Halfling Scout.
 //! Whenever Frodo Baggins or another legendary creature you control enters, the
 //! Ring tempts you. (The trigger condition is wired; "the Ring tempts you" has no

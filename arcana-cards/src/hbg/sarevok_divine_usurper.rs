@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarevok, Divine Usurper — `{3}{W}{B}` 4/4 Legendary Human Knight,
 //! first strike. At the beginning of combat on your turn, target
 //! creature you control gains first strike and gets +X/+0 until end of

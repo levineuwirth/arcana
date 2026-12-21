@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fists of the Anvil — `{1}{R}` instant. "Target creature gets
 //! +4/+0 until end of turn."
 

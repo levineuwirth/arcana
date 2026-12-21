@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cinder Glade — nonbasic land, subtypes Mountain Forest.
 //! "({T}: Add {R} or {G}.)"
 //! "This land enters tapped unless you control two or more basic lands."

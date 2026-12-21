@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sandbar Crocodile — `{4}{U}` 6/5 Crocodile with Phasing.
 //!
 //! # Rules references

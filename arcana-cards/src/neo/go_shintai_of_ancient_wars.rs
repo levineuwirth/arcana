@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Go-Shintai of Ancient Wars — `{2}{R}` 2/2 Legendary Enchantment Creature
 //! — Shrine, with First strike.
 //! "At the beginning of your end step, you may pay {1}. When you do,

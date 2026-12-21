@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sokenzan Smelter — `{1}{R}` 2/2 red Goblin Artificer.
 //! "At the beginning of combat on your turn, you may pay {1} and sacrifice an artifact.
 //! If you do, create a 3/1 red Construct artifact creature token with haste."

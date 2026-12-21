@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghoulflesh — `{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -1/-1 and is a black Zombie in
 //!  addition to its other colors and types."

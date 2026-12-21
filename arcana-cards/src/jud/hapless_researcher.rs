@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hapless Researcher — `{U}` 1/1 blue Human Wizard. "Sacrifice this creature:
 //! Draw a card, then discard a card."
 

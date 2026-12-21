@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hidden Dragonslayer — `{1}{W}` 2/1 Human Warrior with Lifelink.
 //!
 //! Oracle:

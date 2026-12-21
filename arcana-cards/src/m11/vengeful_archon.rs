@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vengeful Archon — `{4}{W}{W}{W}` 7/7 Archon with Flying.
 //! `{X}: Prevent the next X damage that would be dealt to you this turn. If
 //! damage is prevented this way, this creature deals that much damage to

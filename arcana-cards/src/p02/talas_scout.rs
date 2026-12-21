@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talas Scout — `{1}{U}` 1/2 Human Pirate Scout with Flying.
 //!
 //! # Rules references

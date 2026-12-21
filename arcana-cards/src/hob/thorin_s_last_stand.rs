@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thorin's Last Stand — `{2}{W}{W}` instant.
 //! Choose one —
 //! • Creatures you control get +2/+1 until end of turn.

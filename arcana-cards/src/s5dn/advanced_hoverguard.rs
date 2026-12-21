@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Advanced Hoverguard — `{3}{U}` 2/2 Drone with Flying.
 //!
 //! * Flying — base keyword.

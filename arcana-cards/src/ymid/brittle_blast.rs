@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brittle Blast — `{2}{R}` instant. "Creatures and planeswalkers your
 //! opponents control perpetually gain 'If this permanent would die, exile
 //! it instead.' Brittle Blast deals 5 damage to target creature or

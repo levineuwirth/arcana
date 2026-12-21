@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tendo Ice Bridge — nonbasic land.
 //! "This land enters with a charge counter on it."
 //! "{T}: Add {C}."

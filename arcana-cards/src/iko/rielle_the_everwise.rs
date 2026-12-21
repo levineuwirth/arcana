@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rielle, the Everwise — `{1}{U}{R}` 0/3 Legendary Human Wizard.
 //!
 //! Oracle:

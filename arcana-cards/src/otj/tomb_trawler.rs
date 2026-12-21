@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tomb Trawler — `{2}` 0/4 colorless Artifact Creature — Golem.
 //! "{2}: Put target card from your graveyard on the bottom of your library."
 

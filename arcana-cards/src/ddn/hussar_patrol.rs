@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hussar Patrol — `{2}{W}{U}` 2/4 Human Knight with Flash and Vigilance.
 
 use arcana_core::effects::KeywordAbility;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faller's Faithful — `{2}{B}` 3/1 black Human Wizard. "When this creature
 //! enters, destroy up to one other target creature. If that creature wasn't
 //! dealt damage this turn, its controller draws two cards." ETB trigger;

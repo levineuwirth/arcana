@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plague Spores — `{4}{B}{R}` sorcery. "Destroy target nonblack
 //! creature and target land. They can't be regenerated."
 

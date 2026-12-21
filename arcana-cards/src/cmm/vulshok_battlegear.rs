@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vulshok Battlegear — `{3}` artifact — Equipment.
 //! "Equipped creature gets +3/+3. Equip {3}"
 //! The +3/+3 static is installed as an attached-pt continuous effect via an

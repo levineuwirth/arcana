@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ethersworn Adjudicator — `{4}{U}` 4/4 Artifact Creature — Vedalken Knight. Flying.
 //! "{1}{W}{B}, {T}: Destroy target creature or enchantment."
 //! "{2}{U}: Untap this creature."

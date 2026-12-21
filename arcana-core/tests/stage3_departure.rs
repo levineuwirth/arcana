@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5bp witnesses: a permanent's effective characteristics are captured
 //! as it leaves the battlefield, and an ability reads them afterward (CR
 //! 113.7a, 608.2h). The registered clients are Mausoleum Wanderer and

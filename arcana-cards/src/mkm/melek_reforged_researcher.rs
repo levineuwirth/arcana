@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Melek, Reforged Researcher — `{3}{U}{R}` */* Legendary Weird
 //! Detective.
 //!

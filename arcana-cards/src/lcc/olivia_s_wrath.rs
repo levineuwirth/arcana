@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Olivia's Wrath — `{4}{B}` sorcery. Each non-Vampire creature gets
 //! -X/-X until end of turn, X = Vampires you control.
 

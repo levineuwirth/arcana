@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Borrowing 100,000 Arrows — `{2}{U}` sorcery. "Draw a card for
 //! each tapped creature target opponent controls." Per-target-player
 //! count of tapped creatures.

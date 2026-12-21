@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Academy Ruins — legendary nonbasic land.
 //! "{T}: Add {C}." and "{1}{U}, {T}: Put target artifact card from
 //! your graveyard on top of your library."

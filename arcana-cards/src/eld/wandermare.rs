@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wandermare — `{1}{G}{W}` 3/3 green-white Horse.
 //! "Whenever you cast a creature spell that has an Adventure, put a
 //! +1/+1 counter on this creature."

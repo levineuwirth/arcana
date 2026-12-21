@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fearsome Awakening — `{4}{B}` sorcery. "Return target creature
 //! card from your graveyard to the battlefield. If it's a Dragon,
 //! put two +1/+1 counters on it." Conditional on subtype isn't

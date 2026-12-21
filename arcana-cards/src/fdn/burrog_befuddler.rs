@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burrog Befuddler — `{1}{U}` 2/1 blue Frog Wizard with Flash.
 //!
 //! Oracle:

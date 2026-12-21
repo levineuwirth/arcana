@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Troll-Horn Cameo — `{3}` artifact.
 //! "{T}: Add {R} or {G}."
 //! Two mana abilities, one per color (the color-choice idiom).

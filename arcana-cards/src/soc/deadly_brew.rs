@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadly Brew — `{B}{G}` sorcery. "Each player sacrifices a creature
 //! or planeswalker of their choice. If you sacrificed a permanent
 //! this way, you may return another permanent card from your

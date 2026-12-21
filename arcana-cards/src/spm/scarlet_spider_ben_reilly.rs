@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scarlet Spider, Ben Reilly — `{1}{R}{G}` 4/3 Legendary Spider Human Hero
 //! with Trample.
 //!

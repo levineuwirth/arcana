@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barkform Harvester — `{3}` 2/3 Artifact Creature — Shapeshifter with
 //! Changeling and Reach.
 //! "Changeling (This card is every creature type.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Protomatter Powder — `{2}{U}` artifact.
 //! "{4}{W}, {T}, Sacrifice this artifact: Return target artifact card from
 //! your graveyard to the battlefield."

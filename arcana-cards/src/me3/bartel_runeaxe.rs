@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bartel Runeaxe — `{3}{B}{R}{G}` 6/5 Legendary Giant Warrior.
 //!
 //! * Vigilance.

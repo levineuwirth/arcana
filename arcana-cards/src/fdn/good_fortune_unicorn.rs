@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Good-Fortune Unicorn — `{1}{G}{W}` 2/2 green-white Unicorn creature.
 //! "Whenever another creature you control enters, put a +1/+1 counter on that creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreadhound — `{4}{B}{B}` 6/6 Demon Dog.
 //! When this creature enters, mill three cards.
 //! Whenever a creature dies or a creature card is put into a graveyard

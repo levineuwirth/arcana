@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ezekiel Sims, Spider-Totem — `{4}{G}` 3/5 Legendary Spider Human Advisor.
 //! "Reach
 //!  At the beginning of combat on your turn, target Spider you control gets

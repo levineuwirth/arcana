@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oko, the Trickster — `{4}{G}{U}` Legendary Planeswalker — Oko,
 //! starting loyalty 5.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectral Hunt-Caller — `{4}{G}` 4/4 Wolf Spirit.
 //! `{5}{G}: Creatures you control get +1/+1 and gain trample until end of turn.`
 

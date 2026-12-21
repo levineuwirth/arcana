@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unauthorized Exit — `{1}{U}` instant. "Return target nonland
 //! permanent to its owner's hand. Surveil 1."
 

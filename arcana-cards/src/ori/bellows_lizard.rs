@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bellows Lizard — `{R}` 1/1 Lizard.
 //! `{1}{R}: This creature gets +1/+0 until end of turn.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindless Automaton — `{4}` 0/0 Artifact Creature — Construct.
 //! "This creature enters with two +1/+1 counters on it."
 //! "{1}, Discard a card: Put a +1/+1 counter on this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unnerve — `{3}{B}` sorcery. "Each opponent discards two cards."
 
 use arcana_core::effects::{DiscardChoice, Effect};

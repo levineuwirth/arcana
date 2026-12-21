@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Coffers — `{4}{B}` 4/4 black Human Wizard.
 //! "{2}, {T}: Add {B} for each Swamp you control."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ragefire Hellkite — `{4}{R}{R}` 5/3 Dragon with Flying.
 //! "Whenever this creature attacks, you may sacrifice another creature. If you
 //! do, this creature gains double strike until end of turn." The optional

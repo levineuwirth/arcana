@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temple of the False God — nonbasic land (Scourge, 2003).
 //! "{T}: Add {C}{C}. Activate only if you control five or more
 //! lands." One mana ability producing two colorless mana; the

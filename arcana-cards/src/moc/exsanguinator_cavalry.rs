@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exsanguinator Cavalry — `{2}{B}` 2/3 Creature — Vampire Knight.
 //! Menace, lifelink.
 //! Whenever a Knight you control deals combat damage to a player, put a

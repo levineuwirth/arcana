@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Consign to Dream — `{2}{U}` instant. Return target permanent to its
 //! owner's hand. If it's red or green, put it on top of its owner's library
 //! instead.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auriok Replica — `{3}` 2/2 colorless Artifact Creature — Cleric. "{W},
 //! Sacrifice this creature: Prevent all damage a source of your choice would
 //! deal to you this turn."

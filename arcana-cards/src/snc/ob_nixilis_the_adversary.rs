@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ob Nixilis, the Adversary — `{1}{B}{R}` Legendary Planeswalker — Nixilis, starting loyalty 5.
 //!
 //! Casualty X (Scryfall keyword): GAP — the casualty cast mechanic and the

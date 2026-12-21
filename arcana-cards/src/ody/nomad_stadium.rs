@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nomad Stadium — nonbasic land (Odyssey, 2001).
 //! "{T}: Add {W}. This land deals 1 damage to you." and
 //! "Threshold — {W}, {T}, Sacrifice this land: You gain 4 life.

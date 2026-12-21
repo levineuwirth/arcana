@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tawnos Endures — `{W}` instant. "Exile target creature. It gains 'At
 //! the beginning of your upkeep, if this card is exiled, it perpetually
 //! gets +1/+1, then you may put it onto the battlefield.'"

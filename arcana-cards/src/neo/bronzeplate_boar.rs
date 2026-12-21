@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bronzeplate Boar — `{2}{R}` 3/2 Artifact Creature — Equipment Boar.
 //! Trample.
 //! "Equipped creature gets +3/+2 and has trample." — a static equipped-

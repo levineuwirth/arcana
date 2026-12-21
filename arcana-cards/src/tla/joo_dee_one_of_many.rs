@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Joo Dee, One of Many — `{1}{B}` 2/2 black Human Advisor.
 //! "{B}, {T}: Surveil 1. Create a token that's a copy of this creature, then sacrifice
 //! an artifact or creature. Activate only as a sorcery."

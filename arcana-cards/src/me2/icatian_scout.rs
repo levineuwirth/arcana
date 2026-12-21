@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Icatian Scout — `{W}` 1/1 white Human Soldier Scout. "{1}, {T}: Target
 //! creature gains first strike until end of turn."
 

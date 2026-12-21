@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Force of Nature — `{2}{G}{G}{G}{G}` 8/8 Creature — Elemental with Trample.
 //!
 //! Trample.

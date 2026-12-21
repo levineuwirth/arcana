@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volrath's Stronghold — Legendary nonbasic land (Stronghold, 1998).
 //! "{T}: Add {C}." and "{1}{B}, {T}: Put target creature card from your
 //! graveyard on top of your library."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Parish-Blade Trainee — `{1}{W}` 1/2 Human Soldier.
 //! Training (static — engine debt) and "When this creature dies, put its
 //! counters on target creature you control."

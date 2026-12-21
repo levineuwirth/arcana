@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A token copy is created by the player whose spell or ability makes it, who
 //! owns and controls it (CR 111.2; A1.5ek), and no permanent that enters goes on
 //! triggering itself without end (A1.5ej).

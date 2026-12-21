@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overlord of the Boilerbilges — `{4}{R}{R}` 5/5 red Enchantment Creature —
 //! Avatar Horror.
 //!

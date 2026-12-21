@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orcish Cannoneers — `{1}{R}{R}` 1/3 Orc Warrior. "{T}: This
 //! creature deals 2 damage to any target and 3 damage to you." A tap
 //! activation with an any-target damage payload plus self-damage.

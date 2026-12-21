@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amzu, Swarm's Hunger — `{3}{B}{G}` 3/3 Legendary Insect Shaman with
 //! Flying and Menace.
 //! "Other Insects you control have menace." (static — NOW WIRED via an

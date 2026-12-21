@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindbender Spores — `{2}{G}` 0/1 Fungus Wall with Defender and Flying.
 //! Whenever this creature blocks a creature, put four fungus counters on that
 //! creature. The creature gains "This creature doesn't untap during your untap

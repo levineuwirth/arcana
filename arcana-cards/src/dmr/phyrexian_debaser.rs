@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Debaser — `{3}{B}` 2/2 black Phyrexian Carrier.
 //!
 //! Oracle:

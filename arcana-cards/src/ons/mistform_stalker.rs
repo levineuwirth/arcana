@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistform Stalker — `{1}{U}` 1/1 Illusion.
 //! - {1}: This creature becomes the creature type of your choice until
 //!   end of turn (GAP'd — no effect sets a chosen creature subtype).

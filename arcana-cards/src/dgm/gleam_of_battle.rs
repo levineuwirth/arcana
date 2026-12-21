@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gleam of Battle — `{4}{R}{W}` enchantment.
 //! "Whenever a creature you control attacks, put a +1/+1 counter on it."
 //!

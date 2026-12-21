@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summoner's Egg — `{4}` 0/4 colorless Artifact Creature — Egg.
 //! "Imprint — When this creature enters, you may exile a card from your
 //! hand face down." — GAP: there is no exile-a-card-from-hand-face-down

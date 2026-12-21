@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dualcaster Mage — `{1}{R}{R}` 2/2 Human Wizard.
 //! Flash.
 //! When this creature enters, copy target instant or sorcery spell. You may

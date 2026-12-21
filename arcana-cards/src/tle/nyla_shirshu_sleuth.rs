@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nyla, Shirshu Sleuth — `{4}{B}` 4/5 Legendary Mole Beast.
 //! "When Nyla enters, exile up to one target creature card from your
 //! graveyard. If you do, you lose X life and create X Clue tokens,

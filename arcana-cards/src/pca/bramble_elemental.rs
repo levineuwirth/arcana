@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bramble Elemental — `{3}{G}{G}` 4/4 Creature — Elemental.
 //! "Whenever an Aura becomes attached to this creature, create two 1/1 green Saproling creature tokens."
 //! GAP: AuraBecomeAttached not a standard TriggerCondition; using SelfEntersBattlefield.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akul the Unrepentant — `{B}{B}{R}{R}` 5/5 Legendary Scorpion Dragon
 //! Rogue with Flying and Trample.
 //! "Sacrifice three other creatures: You may put a creature card from

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hearthfire Hobgoblin — `{R/W}{R/W}{R/W}` 2/2 Goblin Soldier with Double Strike.
 //! Eventide uncommon; a hybrid red-white goblin soldier with double strike,
 //! dealing both first-strike and regular combat damage.

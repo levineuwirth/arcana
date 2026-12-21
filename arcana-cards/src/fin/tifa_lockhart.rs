@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tifa Lockhart — `{1}{G}` 1/2 Legendary Human Monk with Trample.
 //! Landfall — Whenever a land you control enters, double Tifa Lockhart's
 //! power until end of turn.

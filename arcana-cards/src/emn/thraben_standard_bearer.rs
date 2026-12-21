@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thraben Standard Bearer — `{W}` 1/1 white Human Soldier.
 //! "{1}{W}, {T}, Discard a card: Create a 1/1 white Human Soldier creature token."
 //! GAP: "Discard a card (not self)" as an activation cost is not in ActivationCost.

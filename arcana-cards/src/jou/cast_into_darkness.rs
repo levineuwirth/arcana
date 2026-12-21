@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cast into Darkness — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -2/-0 and can't block."
 //!

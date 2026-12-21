@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Matron — `{2}{R}` 1/1 red Creature — Goblin.
 //! "When this creature enters, you may search your library for a Goblin card,
 //! reveal that card, put it into your hand, then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doors of Durin — {3}{R}{G} Legendary Artifact (The Lord of the
 //! Rings: Tales of Middle-earth, 2023). "Whenever you attack, scry 2,
 //! then you may reveal the top card of your library. If it's a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! April O'Neil, Hacktivist — `{3}{U}` legendary 1/5 Human Scientist.
 //! "At the beginning of your end step, draw a card for each card type among
 //! spells you've cast this turn."

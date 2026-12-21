@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Socialite — `{B}{R}` 2/2 Creature — Vampire Noble. Black/red.
 //! Menace.
 //! "When this creature enters, if an opponent lost life this turn, put a

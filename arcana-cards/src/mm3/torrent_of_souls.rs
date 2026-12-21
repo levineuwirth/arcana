@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torrent of Souls — `{4}{B/R}` sorcery. "Return up to one target
 //! creature card from your graveyard to the battlefield if {B} was
 //! spent to cast this spell. Creatures target player controls get +2/+0

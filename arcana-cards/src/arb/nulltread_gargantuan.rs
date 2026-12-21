@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nulltread Gargantuan — `{1}{G}{U}` 5/6 green/blue Beast. "When this
 //! creature enters, put a creature you control on top of its owner's
 //! library."

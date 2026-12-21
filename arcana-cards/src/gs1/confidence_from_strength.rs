@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Confidence from Strength — `{2}{G}` sorcery. Target creature gets
 //! +4/+4 and gains trample until end of turn.
 

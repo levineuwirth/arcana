@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shredder, Unrelenting — `{4}{B}` 6/4 Legendary Human Ninja with
 //! Deathtouch.
 //! Sneak {3}{B}.

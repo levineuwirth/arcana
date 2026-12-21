@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zodiac Pig — `{3}{B}` 3/3 Boar with Swampwalk.
 //! Portal: Three Kingdoms common; a black boar that can't be
 //! blocked as long as the defending player controls a Swamp.

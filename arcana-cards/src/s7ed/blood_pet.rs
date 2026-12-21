@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood Pet — `{B}` 1/1 Thrull.
 //! `Sacrifice this creature: Add {B}.`
 

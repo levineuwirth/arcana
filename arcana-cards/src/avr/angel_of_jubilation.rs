@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Jubilation — `{1}{W}{W}{W}` 3/3 Angel with Flying.
 //! GAP: "Other nonblack creatures you control get +1/+1" — static anthem.
 //! GAP: "Players can't pay life or sacrifice creatures to cast spells or

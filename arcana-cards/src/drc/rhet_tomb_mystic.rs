@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhet-Tomb Mystic — `{1}{U}` 2/1 Zombie Bird Wizard with Flying.
 //! Each creature card in your hand has cycling {1}{U}.
 

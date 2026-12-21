@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stone-Throwing Devils — `{B}` 1/1 Devil with First Strike.
 //!
 //! # Rules references

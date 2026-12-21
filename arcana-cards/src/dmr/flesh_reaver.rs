@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flesh Reaver — `{1}{B}` 4/4 Phyrexian Horror. "Whenever this
 //! creature deals damage to a creature or opponent, this creature
 //! deals that much damage to you." Self-damage rider triggered by

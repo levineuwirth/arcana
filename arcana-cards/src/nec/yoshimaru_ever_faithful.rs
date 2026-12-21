@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yoshimaru, Ever Faithful — `{W}` 1/1 Legendary Dog.
 //! Whenever another legendary permanent you control enters, put a +1/+1 counter
 //! on Yoshimaru.

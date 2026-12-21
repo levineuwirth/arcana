@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pursue the Past — `{R}{W}` Sorcery.
 //! "You gain 2 life. You may discard a card. If you do, draw two cards.
 //! Flashback {2}{R}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"

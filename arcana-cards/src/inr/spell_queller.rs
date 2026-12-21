@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spell Queller — `{1}{W}{U}` 2/3 Spirit with Flash and Flying.
 //! "When this creature enters, exile target spell with mana value 4 or
 //! less."

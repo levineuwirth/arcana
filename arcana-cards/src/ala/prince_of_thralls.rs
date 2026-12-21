@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prince of Thralls — `{4}{U}{B}{B}{R}` 7/7 blue-black-red Demon.
 //! "Whenever a permanent an opponent controls is put into a graveyard, put
 //! that card onto the battlefield under your control unless that opponent

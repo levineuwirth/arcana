@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prime Speaker Vannifar — `{2}{G}{U}` 2/4 legendary green/blue Elf Ooze Wizard.
 //! "{T}, Sacrifice another creature: Search your library for a creature card
 //! with mana value equal to 1 plus the sacrificed creature's mana value, put

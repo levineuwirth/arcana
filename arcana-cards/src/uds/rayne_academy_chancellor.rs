@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rayne, Academy Chancellor — `{2}{U}` 1/1 blue Legendary Creature — Human Wizard.
 //! "Whenever you or a permanent you control becomes the target of a spell or ability an
 //! opponent controls, you may draw a card. You may draw an additional card if Rayne is

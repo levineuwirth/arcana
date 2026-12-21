@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peregrine Drake — `{4}{U}` 2/3 blue Drake with Flying.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulcipher Board // Cipherbound Spirit — `{1}{U}` Artifact that enters with
 //! three omen counters on it.
 //! `{1}{U}, {T}`: Look at the top two cards of your library. Put one of them

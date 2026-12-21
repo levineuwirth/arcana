@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Involuntary Cooldown — `{3}{U}` sorcery. Tap up to two target
 //! artifacts and/or creatures. Stun counters are a gap.
 

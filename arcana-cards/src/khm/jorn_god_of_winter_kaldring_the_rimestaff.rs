@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jorn, God of Winter // Kaldring, the Rimestaff
 //! Front: {2}{G} Legendary Snow Creature — God 3/3 (green)
 //! Whenever Jorn attacks, untap each snow permanent you control.

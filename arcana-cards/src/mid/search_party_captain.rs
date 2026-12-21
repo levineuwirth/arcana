@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Search Party Captain — `{3}{W}` 2/2 Human Soldier.
 //! This spell costs {1} less to cast for each creature you attacked with this
 //! turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pumpkin Bombs — `{1}{R}` artifact (Mercadian Masques, 1999).
 //! "{T}, Discard two cards: Draw three cards, then put a fuse counter on
 //! this artifact. It deals damage equal to the number of fuse counters

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rust ↔ Python type conversion helpers.
 //!
 //! v0: empty placeholder. Lands here when the engine surface needs

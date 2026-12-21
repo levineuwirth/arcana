@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rex, Cyber-Hound — `{1}{W}{U}` 2/2 Legendary Artifact Creature — Robot Dog.
 //!
 //! "Whenever Rex deals combat damage to a player, they mill two cards and you

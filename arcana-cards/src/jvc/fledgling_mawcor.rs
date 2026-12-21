@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fledgling Mawcor — `{3}{U}` 2/2 blue Beast.
 //!
 //! * Flying (CR 702.9) — base keyword.

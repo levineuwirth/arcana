@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Collective Unconscious — `{4}{G}{G}` sorcery. "Draw a card for each
 //! creature you control."
 

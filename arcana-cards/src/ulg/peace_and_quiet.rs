@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peace and Quiet — `{1}{W}` instant. "Destroy two target enchantments."
 
 use arcana_core::effects::Effect;

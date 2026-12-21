@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Jade Orb of Dragonkind — `{2}{G}` artifact.
 //! "{T}: Add one mana of any color. When you spend this mana to cast a
 //! Dragon creature spell, it enters with an additional +1/+1 counter on

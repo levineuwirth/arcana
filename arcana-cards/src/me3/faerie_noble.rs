@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faerie Noble — `{2}{G}` 1/2 Creature — Faerie Noble. Flying.
 //! Other Faerie creatures you control get +0/+1.
 //! {T}: Other Faerie creatures you control get +1/+0 until end of turn.

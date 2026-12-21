@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood Reckoning — `{3}{B}` enchantment.
 //! "Whenever a creature attacks you or a planeswalker you control, that
 //! creature's controller loses 1 life."

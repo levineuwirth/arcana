@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rin and Seri, Inseparable — `{1}{R}{G}{W}` 4/4 Legendary Creature — Dog
 //! Cat.
 //! "Whenever you cast a Dog spell, create a 1/1 green Cat creature token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mutational Advantage — `{1}{G}{U}` instant. "Permanents you control
 //! with counters on them gain hexproof and indestructible until end of
 //! turn. Prevent all damage that would be dealt to those permanents this

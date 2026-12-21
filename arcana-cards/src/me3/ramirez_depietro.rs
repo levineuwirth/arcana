@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ramirez DePietro — `{3}{U}{B}{B}` 4/3 Legendary blue-black Human Pirate
 //! with First Strike.
 //!

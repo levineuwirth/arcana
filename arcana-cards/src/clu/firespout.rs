@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firespout — `{2}{R/G}` sorcery. "Firespout deals 3 damage to each
 //! creature without flying if {R} was spent to cast this spell and 3
 //! damage to each creature with flying if {G} was spent to cast this

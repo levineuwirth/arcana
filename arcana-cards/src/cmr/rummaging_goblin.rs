@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rummaging Goblin — `{2}{R}` 1/1 Goblin Rogue.
 //! `{T}, Discard a card: Draw a card.`
 //! GAP: "Discard a card" (not self) as cost — discard_self used as approximation.

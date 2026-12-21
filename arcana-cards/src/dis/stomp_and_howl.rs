@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stomp and Howl — `{2}{G}` sorcery. "Destroy target artifact and
 //! target enchantment."
 

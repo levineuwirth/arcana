@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grave Peril — `{1}{B}` enchantment.
 //! "When a nonblack creature enters, sacrifice this enchantment. If you
 //! do, destroy that creature."

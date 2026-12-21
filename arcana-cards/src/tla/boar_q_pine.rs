@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boar-q-pine — `{2}{R}` 2/2 Boar Porcupine.
 //! "Whenever you cast a noncreature spell, put a +1/+1 counter on this
 //! creature."

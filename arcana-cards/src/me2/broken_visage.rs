@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Broken Visage — `{4}{B}` instant. "Destroy target nonartifact
 //! attacking creature. It can't be regenerated. Create a black Spirit
 //! creature token. Its power is equal to that creature's power and

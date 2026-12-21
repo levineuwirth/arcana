@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Holy Strength — `{W}` enchantment — Aura (Limited Edition Alpha).
 //! "Enchant creature. Enchanted creature gets +1/+2."
 //!

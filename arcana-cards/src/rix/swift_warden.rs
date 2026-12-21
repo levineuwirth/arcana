@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swift Warden — `{1}{G}{G}` 3/3 Merfolk Warrior (G).
 //!
 //! * Flash (keyword).

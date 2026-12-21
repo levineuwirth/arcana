@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brighthearth Banneret — `{1}{R}` 1/1 Elemental Warrior.
 //! "Reinforce 1—{1}{R} ({1}{R}, Discard this card: Put a +1/+1 counter on
 //! target creature.)"

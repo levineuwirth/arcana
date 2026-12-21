@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rescue Leopard — `{2}{R}` 4/2 red Cat. "Whenever this creature becomes
 //! tapped, you may discard a card. If you do, draw a card."
 //!

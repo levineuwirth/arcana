@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Favor — `{1}{B}` enchantment — Aura.
 //! "Enchant creature
 //!  When this Aura enters, you lose 1 life.

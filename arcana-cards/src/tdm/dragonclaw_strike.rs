@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragonclaw Strike — `{2/G}{2/U}{2/R}` sorcery. "Double the power
 //! and toughness of target creature you control until end of turn.
 //! Then it fights up to one target creature an opponent controls."

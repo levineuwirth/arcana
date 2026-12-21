@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcane Encyclopedia — {3} artifact — Book (Core Set 2019, 2018).
 //! "{3}, {T}: Draw a card."
 

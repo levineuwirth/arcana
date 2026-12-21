@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Propaganda — `{2}{U}` enchantment. "Creatures can't attack you
 //! unless their controller pays {2} for each creature they control
 //! that's attacking you."

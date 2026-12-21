@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Subcontract — `{B}` sorcery. "A person outside the game looks at
 //! target opponent's hand and chooses a nonland card from it. That
 //! player discards that card."

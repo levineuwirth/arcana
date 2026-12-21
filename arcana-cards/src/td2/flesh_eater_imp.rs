@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flesh-Eater Imp — `{3}{B}` 2/2 Phyrexian Imp.
 //! Flying. Infect.
 //! "Sacrifice a creature: This creature gets +1/+1 until end of turn."

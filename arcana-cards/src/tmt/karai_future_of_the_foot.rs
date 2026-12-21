@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karai, Future of the Foot — `{1}{W}{B}` 3/3 legendary Human Ninja.
 //! Sneak {2}{W}{B}. Whenever Karai deals combat damage to a player, return
 //! target creature card from your graveyard to your hand. If her sneak cost

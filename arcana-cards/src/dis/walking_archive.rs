@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Walking Archive — {3} 1/1 Artifact Creature — Golem.
 //! Defender. Enters with a +1/+1 counter. At each player's upkeep, that player
 //! draws a card for each +1/+1 counter on it. {2}{W}{U}: put a +1/+1 counter on it.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Go for the Throat — `{1}{B}` instant. "Destroy target nonartifact
 //! creature."
 

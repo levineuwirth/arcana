@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unseal the Necropolis — `{2}{B}` instant. Each player mills three;
 //! return up to two creature cards from your graveyard to hand.
 

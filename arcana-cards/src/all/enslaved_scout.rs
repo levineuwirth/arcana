@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enslaved Scout — `{2}{R}` 2/2 Creature — Goblin Scout.
 //! `{2}: This creature gains mountainwalk until end of turn.`
 

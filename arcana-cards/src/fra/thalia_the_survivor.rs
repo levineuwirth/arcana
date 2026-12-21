@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thalia, the Survivor — `{3}{W}` 3/4 Legendary Human Soldier with Lifelink.
 //! "Lifelink
 //! Noncreature spells your opponents cast cost {1} more to cast."

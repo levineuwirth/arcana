@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tidal Visionary — `{U}` 1/1 blue Merfolk Wizard.
 //! "{T}: Target creature becomes the color of your choice until end of turn."
 //!

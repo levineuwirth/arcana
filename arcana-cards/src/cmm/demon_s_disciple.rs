@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demon's Disciple — `{2}{B}` 3/1 black Human Cleric. "When this creature
 //! enters, each player sacrifices a creature or planeswalker of their choice."
 //!

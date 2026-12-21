@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Advent of the Wurm — `{1}{G}{G}{W}` instant. Create a 5/5 green
 //! Wurm creature token with trample.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloud Crusader — `{2}{W}{W}` 2/3 Human Knight with Flying and First
 //! strike. A vanilla keyword-line creature.
 

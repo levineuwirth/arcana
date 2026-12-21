@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jermane, Pride of the Circus — `{G}{G}` 2/3 Legendary Creature —
 //! Cat Performer.
 //!

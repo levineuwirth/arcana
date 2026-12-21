@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The stack: [`StackEntry`], cast-spell procedure (CR 601.2), and the
 //! resolution pipeline (CR 608) with CR 608.2b target recheck plumbed
 //! in.

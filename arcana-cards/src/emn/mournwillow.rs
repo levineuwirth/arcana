@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mournwillow — `{1}{B}{G}` 3/2 Creature — Plant Skeleton with Haste.
 //!
 //! * Haste (keyword). (Delirium is the intervening-if condition word, not a

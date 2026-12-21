@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Folk of the Pines — `{4}{G}` 2/5 green Dryad. "{1}{G}: This creature gets
 //! +1/+0 until end of turn."
 

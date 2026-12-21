@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chelonian Tackle — `{2}{G}` sorcery, "Target creature you control
 //! gets +0/+10 until end of turn. Then it fights up to one target
 //! creature an opponent controls."

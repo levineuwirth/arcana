@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karstoderm — `{2}{G}{G}` 0/0 Creature — Beast.
 //! "This creature enters with five +1/+1 counters on it.
 //!  Whenever an artifact enters, remove a +1/+1 counter from this

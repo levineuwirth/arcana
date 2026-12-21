@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blind Hunter — `{2}{W}{B}` 2/2 Bat (W/B).
 //!
 //! * Flying (keyword).

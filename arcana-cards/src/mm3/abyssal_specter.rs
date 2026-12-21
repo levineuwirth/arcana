@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abyssal Specter — `{2}{B}{B}` 2/3 Specter with Flying.
 //!
 //! * Flying — base keyword line (`KeywordAbility::Flying`).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fiddlehead Kami — `{4}{G}` 3/3 green Spirit. "Whenever you cast a Spirit
 //! or Arcane spell, regenerate this creature." SpellCast trigger (Spirit or
 //! Arcane); regenerate self. GAP: filter for Spirit/Arcane subtype requires

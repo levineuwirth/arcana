@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirko Vosk, Mind Drinker — `{3}{U}{B}` 2/4 Legendary Vampire with Flying.
 //! "Whenever Mirko Vosk deals combat damage to a player, that player reveals
 //!  cards from the top of their library until they reveal four land cards,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beskir Shieldmate — `{1}{W}` 2/1 Creature — Human Warrior.
 //! "When this creature dies, create a 1/1 white Human Warrior creature token."
 

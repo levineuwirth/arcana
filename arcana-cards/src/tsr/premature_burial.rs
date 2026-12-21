@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Premature Burial — `{1}{B}` sorcery. "Destroy target nonblack
 //! creature that entered since your last turn ended."
 

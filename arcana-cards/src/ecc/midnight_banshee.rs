@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Midnight Banshee — `{3}{B}{B}{B}` 5/5 Spirit.
 //! Wither.
 //! At the beginning of your upkeep, put a -1/-1 counter on each nonblack

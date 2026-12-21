@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Revel Ruiner — `{3}{B}` 3/2 black Octopus Rogue with Menace.
 //! "When Revel Ruiner enters, it connives." (Draw a card, then discard a card.
 //! If you discarded a nonland card, put a +1/+1 counter on this creature.)

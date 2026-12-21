@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sabertooth Outrider — `{3}{R}` 4/2 Human Warrior with Trample.
 //! "Formidable — Whenever this creature attacks, if creatures you control have
 //! total power 8 or greater, this creature gains first strike until end of turn."

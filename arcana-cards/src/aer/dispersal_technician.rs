@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dispersal Technician — `{4}{U}` 3/2 blue Vedalken Artificer. "When this
 //! creature enters, you may return target artifact to its owner's hand."
 //! ETB trigger; bounce a target artifact.

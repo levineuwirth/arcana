@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fecundity — `{2}{G}` enchantment (Urza's Saga).
 //! "Whenever a creature dies, that creature's controller may draw a
 //! card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pulse of the Forge — `{1}{R}{R}` instant. "Pulse of the Forge deals
 //! 4 damage to target player or planeswalker. Then if that player or
 //! that planeswalker's controller has more life than you, return Pulse

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vengeful Vampire — `{4}{B}{B}` 3/2 Creature — Vampire.
 //!
 //! Oracle:

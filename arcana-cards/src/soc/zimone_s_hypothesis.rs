@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zimone's Hypothesis — `{3}{U}{U}` instant.
 //! "You may put a +1/+1 counter on a creature. Then choose odd or even.
 //! Return each creature with power of the chosen quality to its owner's

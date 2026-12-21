@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wandering Goblins — `{2}{R}` 0/3 red Goblin Warrior.
 //! "Domain — {3}: This creature gets +1/+0 until end of turn for each basic land type among lands you control."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jaya's Phoenix — `{4}{R}` 3/3 Creature — Phoenix.
 //! Flying, haste.
 //! "Whenever this creature deals combat damage to a player or

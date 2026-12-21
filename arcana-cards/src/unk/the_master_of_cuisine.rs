@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Master of Cuisine — `{R}{G}{W}` 3/3 Legendary Human Chef.
 //! "Whenever this creature attacks, create a Food token."
 //! "Whenever you sacrifice a food, choose one —

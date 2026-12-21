@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riddle Gate Gargoyle — `{W}{U}` 2/2 Artifact Creature — Gargoyle with Flying.
 //! "When this creature enters, you get {E}{E}{E} (three energy counters)."
 //! "Whenever you attack, you may pay {E}{E}. When you do, target creature you

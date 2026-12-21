@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Owl Familiar — `{1}{U}` 1/1 blue Bird with Flying.
 //!
 //! "When this creature enters, draw a card, then discard a card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silkenfist Order — `{3}{W}{W}` 3/5 white Kor Soldier creature.
 //! "Whenever this creature becomes blocked, untap it."
 //!

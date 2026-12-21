@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glimmering Angel — `{3}{W}` 2/2 Creature — Angel.
 //! * Flying (keyword line).
 //! * "{U}: This creature gains shroud until end of turn."

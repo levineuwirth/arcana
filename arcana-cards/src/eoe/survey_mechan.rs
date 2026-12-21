@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Survey Mechan — `{4}` 1/3 Artifact Creature — Robot with Flying and Hexproof.
 //! "{10}, Sacrifice this creature: It deals 3 damage to any target. Target player
 //! draws three cards and gains 3 life. This ability costs {X} less to activate,

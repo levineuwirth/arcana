@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dovin, Hand of Control — `{2}{W/U}` legendary planeswalker, starting loyalty 3.
 //! W/U planeswalker (subtype Dovin).
 //!

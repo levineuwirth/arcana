@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra's Magmutt — `{1}{R}` 2/2 red Elemental Dog.
 //! "{T}: This creature deals 1 damage to target player or planeswalker."
 

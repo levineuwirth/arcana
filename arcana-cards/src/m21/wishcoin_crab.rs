@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wishcoin Crab — vanilla 2/5 blue creature for `{3}{U}`.
 //! A Crab with no abilities — high toughness wall-like body.
 

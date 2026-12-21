@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viconia, Disciple of Violence — `{1}{B}{R}` 3/4 legendary Elf Cleric.
 //! "When this creature specializes, conjure a duplicate of target creature card
 //!  exiled with this creature into your hand. The duplicate perpetually gets

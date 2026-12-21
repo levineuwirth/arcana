@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Splatter Goblin — `{1}{B}` 2/1 Phyrexian Goblin. "When this creature
 //! dies, target creature an opponent controls gets -1/-1 until end of
 //! turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arrogant Outlaw — `{2}{B}` 3/2 black Vampire Noble.
 //! "When this creature enters, if an opponent lost life this turn, each
 //! opponent loses 2 life and you gain 2 life."

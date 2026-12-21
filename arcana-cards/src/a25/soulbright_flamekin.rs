@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulbright Flamekin — `{1}{R}` 2/1 red Elemental Shaman. "{2}: Target creature
 //! gains trample until end of turn. If this is the third time this ability has
 //! resolved this turn, you may add {R}{R}{R}{R}{R}{R}{R}{R}."

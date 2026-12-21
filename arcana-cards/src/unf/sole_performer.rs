@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sole Performer — `{2}{G}{G}` 2/2 green Elf Performer.
 //! "{T}: Add {T}{T}. Activate only once each turn."
 //! GAP: "{T}" as a mana symbol (tap mana) is not a ManaColor variant.

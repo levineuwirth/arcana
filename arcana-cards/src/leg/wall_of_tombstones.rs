@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Tombstones — `{1}{B}` 0/1 Creature — Wall.
 //!
 //! Defender.

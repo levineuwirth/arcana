@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Portable transcendental functions (A1.5u, D22).
 //!
 //! The standard library's `f32::tanh`, `exp` and `ln` call the platform's

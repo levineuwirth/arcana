@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temple Elder — `{2}{W}` 1/2 Creature — Human Cleric.
 //! `{T}: You gain 1 life. Activate only during your turn, before attackers are declared.`
 

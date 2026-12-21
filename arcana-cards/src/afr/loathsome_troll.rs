@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loathsome Troll — `{3}{G}{G}` 6/2 Troll.
 //! "{3}{G}: Roll a d20. Activate only if this card is in your graveyard.
 //!  1—9  | Put this card on top of your library.

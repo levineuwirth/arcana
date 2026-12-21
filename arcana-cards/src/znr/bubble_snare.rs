@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bubble Snare — `{U}` enchantment — Aura.
 //! "Kicker {2}{U}. Enchant creature. When this Aura enters, if it was kicked,
 //!  tap enchanted creature. Enchanted creature doesn't untap during its

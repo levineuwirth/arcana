@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serum Raker — `{2}{U}{U}` 3/2 Phyrexian Drake with Flying.
 //!
 //! * Flying (keyword).

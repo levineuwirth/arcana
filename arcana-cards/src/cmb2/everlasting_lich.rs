@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Everlasting Lich — `{2}{B}{B}{B}` 4/0 Zombie.
 //! "Everlasting Lich can't block."
 //! "Everlasting Lich can't die." (indestructible, can't be sacrificed, and

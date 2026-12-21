@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boar Umbra — `{2}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+3. Umbra armor (If enchanted
 //!  creature would be destroyed, instead remove all damage from it and destroy

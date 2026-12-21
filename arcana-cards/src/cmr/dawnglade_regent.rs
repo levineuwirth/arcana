@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawnglade Regent — `{5}{G}{G}` 8/8 Elk.
 //!
 //! Oracle:

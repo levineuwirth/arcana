@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Birth of the Imperium — `{2}{W}{U}{B}` white/blue/black Enchantment — Saga.
 //! I — Create a 2/2 white Astartes Warrior creature token with vigilance for each opponent.
 //! II — Each opponent sacrifices a creature of their choice.

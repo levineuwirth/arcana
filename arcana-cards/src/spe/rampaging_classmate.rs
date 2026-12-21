@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rampaging Classmate — `{2}{R}` 3/2 red creature. "Whenever this creature
 //! attacks, it gets +1/+0 until end of turn for each other attacking creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Compulsive Research — `{2}{U}` sorcery. "Target player draws three
 //! cards. Then that player discards two cards unless they discard a
 //! land card."

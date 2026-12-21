@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dunerider Outlaw — `{B}{B}` 1/1 Human Rebel Rogue.
 //! Protection from green; "At the beginning of each end step, if this
 //! creature dealt damage to an opponent this turn, put a +1/+1 counter on it."

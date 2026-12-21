@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Green Goblin, Revenant — `{3}{B}{R}` 3/3 Legendary Creature — Goblin Human Villain.
 //! Flying, deathtouch. Whenever Green Goblin attacks, discard a card. Then draw
 //! a card for each card you've discarded this turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dimir House Guard — `{3}{B}` 2/3 black Skeleton.
 //! Fear.
 //! Sacrifice a creature: Regenerate this creature.

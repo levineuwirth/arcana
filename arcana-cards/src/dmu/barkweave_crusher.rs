@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barkweave Crusher — `{3}{G}` 2/5 Elemental Warrior with Enlist.
 //! A powerful elemental warrior that enrols allies in its charges.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gluttonous Guest — `{2}{B}` 1/4 Vampire.
 //!
 //! Oracle:

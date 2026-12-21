@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goldmeadow Lookout — `{3}{W}` 2/2 white Kithkin Spellshaper.
 //! "{W}, {T}, Discard a card: Create a 1/1 white Kithkin Soldier creature token named
 //! Goldmeadow Harrier. It has '{W}, {T}: Tap target creature.'"

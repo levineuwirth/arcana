@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Castle Ardenvale — ELD utility land. "This land enters tapped unless you
 //! control a Plains" (`EntersWithSpec::TappedUnlessControl`), "{T}: Add {W}",
 //! and "{2}{W}{W}, {T}: Create a 1/1 white Human creature token."

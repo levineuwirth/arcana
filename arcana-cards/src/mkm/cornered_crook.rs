@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cornered Crook — `{4}{R}` 5/4 red Lizard Warrior.
 //! "When this creature enters, you may sacrifice an artifact. When you do, this creature
 //! deals 3 damage to any target."

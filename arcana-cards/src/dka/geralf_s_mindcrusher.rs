@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geralf's Mindcrusher — `{4}{U}{U}` 5/5 blue Zombie Horror with Undying.
 //!
 //! * When this creature enters, target player mills five cards.

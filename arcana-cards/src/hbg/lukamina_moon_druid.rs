@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lukamina, Moon Druid — `{2}{G}` 2/2 Legendary Creature — Human Druid.
 //! "Wild Shape — Specialize {3}. Activate only if you control six or more
 //!   lands."

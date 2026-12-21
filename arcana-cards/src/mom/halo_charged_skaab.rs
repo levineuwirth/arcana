@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Halo-Charged Skaab — `{4}{U}` 4/4 blue Zombie.
 //! "When this creature enters, each player mills two cards. Then you
 //! may put an instant, sorcery, or battle card from your graveyard

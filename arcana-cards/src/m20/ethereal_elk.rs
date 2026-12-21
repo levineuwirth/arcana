@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ethereal Elk — `{3}{G}{G}` 3/3 Elk Spirit with Trample.
 //! "When this creature enters, you may search your library and/or graveyard for
 //! a card named Vivien, Nature's Avenger, reveal it, and put it into your hand.

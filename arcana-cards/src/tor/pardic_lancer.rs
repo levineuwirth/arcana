@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pardic Lancer — `{4}{R}` 3/2 red Human Barbarian. "Discard a card at random:
 //! This creature gets +1/+0 and gains first strike until end of turn."
 //!

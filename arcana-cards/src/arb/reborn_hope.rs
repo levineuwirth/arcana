@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reborn Hope — `{G}{W}` sorcery. "Return target multicolored card
 //! from your graveyard to your hand." The 'multicolored' filter is
 //! not in ObjectFilter — best effort: any card from your graveyard.

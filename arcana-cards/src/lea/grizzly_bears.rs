@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grizzly Bears — vanilla 2/2 green creature for `{1}{G}`. The
 //! canonical "vanilla bear" — no abilities, pure stats, used as a
 //! combat and sickness test-case across the seed set.

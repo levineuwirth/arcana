@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tel-Jilad Stylus — `{1}` artifact (Mirrodin).
 //! "{T}: Put target permanent you own on the bottom of your library."
 //!

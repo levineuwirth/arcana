@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feather, the Redeemed — `{R}{W}{W}` 3/4 Legendary Creature — Angel.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hunted Phantasm — `{1}{U}{U}` 4/6 Creature — Spirit.
 //!
 //! * "This creature can't be blocked." — a pure static continuous

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auriok Steelshaper — `{1}{W}` 1/1 Human Soldier.
 //! "Equip costs you pay cost {1} less. As long as this creature is
 //! equipped, each creature you control that's a Soldier or a Knight gets

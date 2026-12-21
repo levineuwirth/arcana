@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tomb of the Spirit Dragon — nonbasic land.
 //! "{T}: Add {C}." and "{2}, {T}: You gain 1 life for each colorless
 //! creature you control."

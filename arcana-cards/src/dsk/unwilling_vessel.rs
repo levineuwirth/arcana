@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unwilling Vessel — `{2}{U}` 3/2 Human Wizard with Vigilance.
 //! "Eerie — Whenever an enchantment you control enters and whenever you
 //! fully unlock a Room, put a possession counter on this creature."

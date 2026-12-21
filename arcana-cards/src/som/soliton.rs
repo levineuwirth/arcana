@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soliton — `{5}` 3/4 Artifact Creature Construct.
 //! `{U}: Untap this creature.`
 

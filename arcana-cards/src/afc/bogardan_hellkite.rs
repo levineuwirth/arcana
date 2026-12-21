@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bogardan Hellkite — `{6}{R}{R}` 5/5 Dragon with Flash and Flying.
 //! "Flash. Flying.
 //!  When this creature enters, it deals 5 damage divided as you choose among

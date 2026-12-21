@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tajuru Pathwarden — `{4}{G}` 5/4 Elf Warrior Ally.
 //! Vigilance, Trample. Both are base-characteristic keywords.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashad, the Lone Cyberman — `{1}{U}{B}{R}` 3/3 Legendary Artifact
 //! Creature — Cyberman.
 //! "The first nonlegendary artifact spell you cast each turn has casualty 2."

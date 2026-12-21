@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yavimaya Coast — nonbasic land.
 //! "{T}: Add {C}." and "{T}: Add {G} or {U}. This land deals 1 damage
 //! to you."

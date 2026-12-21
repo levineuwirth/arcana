@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Long-Term Plans — `{2}{U}` instant. "Search your library for a card,
 //! then shuffle and put that card third from the top."
 //!

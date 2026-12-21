@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beckon Apparition — `{W/B}` instant. "Exile target card from a
 //! graveyard. Create a 1/1 white and black Spirit creature token with
 //! flying."

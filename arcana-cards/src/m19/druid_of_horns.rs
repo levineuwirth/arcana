@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Druid of Horns — `{3}{G}` 2/3 green Human Druid.
 //! "Whenever you cast an Aura spell that targets this creature, create a 3/3
 //! green Beast creature token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greatsword of Tyr — `{1}{W}` artifact — Equipment.
 //! "Whenever equipped creature attacks, put a +1/+1 counter on it and
 //! tap up to one target creature defending player controls.

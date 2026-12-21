@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krenko, Baron of Tin Street — `{2}{R}` 3/3 Legendary Goblin.
 //! "Haste"
 //! "{T}, Sacrifice an artifact: Put a +1/+1 counter on each Goblin you

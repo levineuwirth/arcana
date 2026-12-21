@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Biblioplex Kraken — `{4}{U}` 4/5 Kraken.
 //!
 //! * When this creature enters, scry 3.

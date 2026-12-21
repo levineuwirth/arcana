@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Answered Prayers — `{1}{W}{W}` enchantment.
 //! "Whenever a creature you control enters, you gain 1 life. If this
 //! enchantment isn't a creature, it becomes a 3/3 Angel creature with

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reya Dawnbringer — `{6}{W}{W}{W}` 4/6 Legendary Creature — Angel.
 //!
 //! Flying.

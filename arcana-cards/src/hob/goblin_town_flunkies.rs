@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin-town Flunkies — `{1}{R}` 1/1 Goblin Soldier with Haste.
 //! "Haste
 //! When this creature enters, amass Goblins 1."

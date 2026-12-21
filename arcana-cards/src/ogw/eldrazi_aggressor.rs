@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eldrazi Aggressor — `{2}{R}` 2/3 colorless Eldrazi Drone (Devoid).
 //!
 //! Oracle:

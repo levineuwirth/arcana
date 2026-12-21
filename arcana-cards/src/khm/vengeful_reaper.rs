@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vengeful Reaper — `{3}{B}` 2/3 Angel Cleric with Flying, Deathtouch, and
 //! Haste. Foretell {1}{B}.
 

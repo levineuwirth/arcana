@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Betrayal — `{U}` enchantment — Aura.
 //! "Enchant creature an opponent controls.
 //!  Whenever enchanted creature becomes tapped, you draw a card."

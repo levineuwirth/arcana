@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fettergeist — `{2}{U}` 3/4 Spirit with Flying.
 //! At the beginning of your upkeep, sacrifice this creature unless you pay
 //! {1} for each other creature you control.

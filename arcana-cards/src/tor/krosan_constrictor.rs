@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krosan Constrictor — `{3}{G}` 2/2 Snake with Swampwalk.
 //! "{T}: Target black creature gets -2/-0 until end of turn."
 

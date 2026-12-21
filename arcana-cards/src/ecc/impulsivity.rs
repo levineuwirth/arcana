@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Impulsivity — `{6}{R}` 7/5 Elemental Incarnation.
 //! "When this creature enters, you may cast target instant or sorcery
 //! card from a graveyard without paying its mana cost. If that spell

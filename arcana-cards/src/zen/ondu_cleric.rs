@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ondu Cleric — `{1}{W}` 1/1 white Kor Cleric Ally. "Whenever this creature
 //! or another Ally you control enters, you may gain life equal to the number
 //! of Allies you control."

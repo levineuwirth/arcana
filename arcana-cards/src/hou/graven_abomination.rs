@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Graven Abomination — `{3}` 3/1 colorless Artifact Creature — Horror.
 //! "Whenever this creature attacks, exile target card from defending player's
 //! graveyard."

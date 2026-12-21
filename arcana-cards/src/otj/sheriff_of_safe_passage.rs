@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sheriff of Safe Passage — `{2}{W}` 0/0 Human Knight.
 //! "This creature enters with a +1/+1 counter on it plus an additional
 //! +1/+1 counter on it for each other creature you control."

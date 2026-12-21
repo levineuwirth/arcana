@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wake of Destruction — `{3}{R}{R}{R}` sorcery. "Destroy target land
 //! and all other lands with the same name as that land." GAP: 'same
 //! name as target' filter not in catalog. Express the single destroy.

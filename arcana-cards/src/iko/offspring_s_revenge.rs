@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Offspring's Revenge — `{2}{R}{W}{B}` enchantment (Streets of New
 //! Capenna, 2022). "At the beginning of combat on your turn, exile
 //! target red, white, or black creature card from your graveyard. Create

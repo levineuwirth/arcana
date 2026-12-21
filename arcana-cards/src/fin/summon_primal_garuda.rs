@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Primal Garuda — `{3}{W}` Enchantment Creature — Saga Harpy (3/3)
 //!
 //! Flying.

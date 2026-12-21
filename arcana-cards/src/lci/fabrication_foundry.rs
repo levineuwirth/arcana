@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fabrication Foundry — `{1}{W}` white artifact (The Brothers' War,
 //! 2022). "{T}: Add {W}. Spend this mana only to cast an artifact spell or
 //! activate an ability of an artifact source." and "{2}{W}, {T}, Exile one

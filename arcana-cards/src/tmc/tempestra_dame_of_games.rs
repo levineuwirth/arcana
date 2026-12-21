@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempestra, Dame of Games — `{1}{R}` 1/3 Legendary Elemental Illusion.
 //! `{2}{R}, {T}, Sacrifice an artifact: Create a token that's a copy of another target creature
 //! you control, except it isn't legendary. It gains haste. Sacrifice it at the beginning of the next end step.`

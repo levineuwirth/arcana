@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nature's Claim — `{G}` instant. "Destroy target artifact or enchantment.
 //! Its controller gains 4 life."
 

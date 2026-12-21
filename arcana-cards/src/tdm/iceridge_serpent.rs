@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iceridge Serpent — `{4}{U}` 3/3 blue Serpent. "When this creature enters,
 //! return target creature an opponent controls to its owner's hand."
 

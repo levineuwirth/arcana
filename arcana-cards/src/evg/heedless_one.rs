@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heedless One — `{3}{G}` */* Elf Avatar with Trample.
 //! "Heedless One's power and toughness are each equal to the number of Elves on
 //! the battlefield." (Characteristic-defining ability.)

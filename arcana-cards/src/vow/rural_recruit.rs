@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rural Recruit — `{3}{G}` 1/1 Human Peasant with Training.
 //! "Training (Whenever this creature attacks with another creature with
 //!  greater power, put a +1/+1 counter on this creature.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orc Sureshot — `{3}{B}` 4/2 black Orc Archer creature.
 //! "Whenever another creature you control enters, target creature an opponent controls
 //! gets -1/-1 until end of turn."

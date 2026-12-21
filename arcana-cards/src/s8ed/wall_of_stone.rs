@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Stone — `{1}{R}{R}` 0/8 Wall with Defender.
 //! Can't attack.
 //!

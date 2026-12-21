@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hold the Gates — `{2}{W}` enchantment. "Creatures you control get
 //! +0/+1 for each Gate you control and have vigilance."
 //!

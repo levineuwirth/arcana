@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orzhov Keyrune — `{3}` artifact.
 //! "{T}: Add {W} or {B}." and "{W}{B}: This artifact becomes a 1/4
 //! white and black Thrull artifact creature with lifelink until end

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doomskar Warrior — `{2}{G}{G}` 4/3 Human Warrior.
 //! Backup 1.
 //! Trample.

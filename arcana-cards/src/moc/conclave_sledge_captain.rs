@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conclave Sledge-Captain — `{5}{G}` 4/4 Elephant Soldier.
 //!
 //! * Backup 1, backup 1, backup 1 — three separate ETB triggers, each:

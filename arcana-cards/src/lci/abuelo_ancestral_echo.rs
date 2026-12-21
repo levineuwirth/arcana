@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abuelo, Ancestral Echo — `{1}{W}{U}` 2/2 Legendary Creature — Spirit. U/W.
 //! Flying, ward {2}.
 //! "{1}{W}{U}: Exile another target creature or artifact you control. Return

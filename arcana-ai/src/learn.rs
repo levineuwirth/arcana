@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! RL P3: a value function LEARNED from self-play, the first rung past the
 //! hand-tuned [`crate::search::MaterialValue`] heuristic.
 //!

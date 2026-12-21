@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Icequake — `{1}{B}{B}` sorcery. "Destroy target land. If that land was
 //! a snow land, Icequake deals 1 damage to that land's controller."
 

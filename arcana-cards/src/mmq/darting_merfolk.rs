@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darting Merfolk — `{1}{U}` 1/1 blue Merfolk.
 //! "{U}: Return this creature to its owner's hand."
 

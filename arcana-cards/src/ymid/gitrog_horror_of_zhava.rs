@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gitrog, Horror of Zhava — `{2}{B}{G}` 6/6 Legendary Frog Horror with
 //! Menace.
 //! "At the beginning of each combat, if Gitrog is untapped, any opponent

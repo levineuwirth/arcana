@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imotekh the Stormlord — `{2}{B}{B}` 3/3 Legendary Artifact Creature — Necron.
 //! "Phaeron — Whenever one or more artifact cards leave your graveyard, create two
 //!  2/2 black Necron Warrior artifact creature tokens."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Healer of the Glade — `{G}` 1/2 green Elemental. "When this
 //! creature enters, you gain 3 life." Simple ETB life-gain trigger.
 

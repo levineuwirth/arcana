@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Retribution of the Meek — `{2}{W}` sorcery. Destroy all creatures
 //! with power 4 or greater. They can't be regenerated. (Regen-block
 //! rider not modeled.)

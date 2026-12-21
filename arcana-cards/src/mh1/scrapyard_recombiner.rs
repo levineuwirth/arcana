@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrapyard Recombiner — `{3}` 0/0 Artifact Creature — Construct.
 //! Modular 2 (enters with two +1/+1 counters; dies-trigger moves them to a
 //! target artifact creature — both wired by the keyword).

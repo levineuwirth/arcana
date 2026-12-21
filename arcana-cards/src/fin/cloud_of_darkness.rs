@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloud of Darkness — `{2}{B}{G}{G}` 3/3 Legendary Creature — Avatar.
 //! Flying.
 //! Particle Beam — When Cloud of Darkness enters, target creature an opponent

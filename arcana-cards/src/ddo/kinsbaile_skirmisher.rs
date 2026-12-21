@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kinsbaile Skirmisher — `{1}{W}` 2/2 white Kithkin Soldier.
 //! "When this creature enters, target creature gets +1/+1 until end
 //! of turn."

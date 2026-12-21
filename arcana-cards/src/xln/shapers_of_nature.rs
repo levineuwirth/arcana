@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shapers of Nature — `{1}{G}{U}` 3/3 Merfolk Shaman (G/U).
 //!
 //! "{3}{G}: Put a +1/+1 counter on target creature.

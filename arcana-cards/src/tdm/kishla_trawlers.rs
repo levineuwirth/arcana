@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kishla Trawlers — `{2}{U}` 3/2 blue Human Citizen.
 //! "When this creature enters, you may exile a creature card from your
 //! graveyard. When you do, return target instant or sorcery card from

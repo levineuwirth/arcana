@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! War-Wing Siren — `{2}{U}` 1/3 Siren Soldier with Flying.
 //! Heroic — "Whenever you cast a spell that targets this creature, put a
 //! +1/+1 counter on this creature." is GAP: there is no TriggerCondition

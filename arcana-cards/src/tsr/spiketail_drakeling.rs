@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiketail Drakeling — `{1}{U}{U}` 2/2 Drake with Flying.
 //! Sacrifice this creature: Counter target spell unless its controller pays
 //! {2}.

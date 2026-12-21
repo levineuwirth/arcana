@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frodo, Adventurous Hobbit — `{W}{B}` 1/3 Legendary Halfling Scout.
 //!
 //! * Partner with Sam, Loyal Attendant / Partner — not in the supported

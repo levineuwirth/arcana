@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sram, Senior Edificer — `{1}{W}` 2/2 legendary white Dwarf Advisor.
 //! "Whenever you cast an Aura, Equipment, or Vehicle spell, draw a card."
 //!

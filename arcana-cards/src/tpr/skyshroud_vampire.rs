@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyshroud Vampire — `{3}{B}{B}` 3/3 black Vampire with Flying.
 //! "Discard a creature card: This creature gets +2/+2 until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blade of the Swarm — `{3}{B}` 3/1 Insect Assassin.
 //!
 //! When this creature enters, choose one —

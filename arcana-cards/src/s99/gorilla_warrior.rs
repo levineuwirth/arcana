@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gorilla Warrior — vanilla 3/2 green creature for `{2}{G}`.
 //! Ape Warrior; no abilities, pure stats.
 

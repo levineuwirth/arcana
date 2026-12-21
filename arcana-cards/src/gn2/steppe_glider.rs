@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steppe Glider — `{4}{W}` 2/4 Elemental with Flying and Vigilance.
 //!
 //! Oracle:

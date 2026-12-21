@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avatar of Fury — `{6}{R}{R}` 6/6 Avatar with Flying.
 //! "If an opponent controls seven or more lands, this spell costs {6} less
 //!  to cast. Flying. {R}: This creature gets +1/+0 until end of turn."

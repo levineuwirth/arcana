@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dimir Guildmage — `{U/B}{U/B}` 2/2 Human Wizard (blue/black).
 //! "{3}{U}: Target player draws a card. Activate only as a sorcery.
 //!  {3}{B}: Target player discards a card. Activate only as a sorcery."

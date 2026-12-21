@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temperamental Oozewagg — `{3}{G}` 4/4 Ooze Brushwagg.
 //!
 //! `{2}{G}: Adapt 2.` (If this creature has no +1/+1 counters on it,

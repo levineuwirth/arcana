@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glorious Gale — `{1}{U}` instant. "Counter target creature spell. If
 //! it was a legendary spell, the Ring tempts you." The Ring rider isn't
 //! modeled — emit the hard counter.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yuan Shao, the Indecisive — `{4}{R}` Legendary 2/3 red Human Soldier.
 //!
 //! Rules text:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Llanowar Elves — `{G}` 1/1 Elf Druid. `{T}: Add {G}.` The
 //! canonical mana-dork archetype: a creature whose entire game text
 //! is one tap-for-mana activated ability. Used as a card-gen few-shot

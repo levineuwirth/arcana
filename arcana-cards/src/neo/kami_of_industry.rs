@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of Industry — `{4}{R}` 3/6 red Spirit.
 //! "When this creature enters, return target artifact card with mana value 3 or
 //! less from your graveyard to the battlefield. It gains haste. Sacrifice it at

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mind Drill Assailant — `{2}{U/B}{U/B}` 2/5 Rat Warlock (B/U).
 //! Threshold — as long as there are seven or more cards in your graveyard,
 //! this creature gets +3/+0. (Static conditional pump — GAP'd.)

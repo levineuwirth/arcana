@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syphon Flesh — `{4}{B}` sorcery. "Each other player sacrifices a
 //! creature. You create a 2/2 black Zombie creature token for each
 //! creature sacrificed this way."

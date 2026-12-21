@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Calamity, Galloping Inferno — `{4}{R}{R}` 4/6 legendary Horse Mount with
 //! Haste.
 //! "Whenever Calamity attacks while saddled, choose a nonlegendary creature

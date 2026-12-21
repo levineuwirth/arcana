@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zuran Enchanter — `{1}{U}` 1/1 Human Wizard.
 //! `{2}{B}, {T}: Target player discards a card. Activate only during your turn.`
 

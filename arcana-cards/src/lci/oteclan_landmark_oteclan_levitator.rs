@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oteclan Landmark // Oteclan Levitator — transforming DFC (artifact // artifact creature).
 //!
 //! Front (Oteclan Landmark): Artifact {W}.

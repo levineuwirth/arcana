@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darksteel Citadel — Artifact Land (Darksteel, 2004).
 //! "Indestructible" and "{T}: Add {C}." An indestructible artifact
 //! land with a single colorless mana ability.

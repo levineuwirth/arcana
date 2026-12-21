@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Five Stages of Grief — `{5}` colorless Enchantment — Saga (5 chapters).
 //! I Denial — Until your next turn, noncreature spells cost {2} more.
 //! II Anger — Goad target creature.

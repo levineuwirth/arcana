@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vraan, Executioner Thane — `{1}{B}` 2/2 black legendary creature
 //! (Phyrexian Vampire). "Whenever one or more other creatures you
 //! control die, each opponent loses 2 life and you gain 2 life. This

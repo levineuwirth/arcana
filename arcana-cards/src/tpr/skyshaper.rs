@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyshaper — `{2}` artifact.
 //! "Sacrifice this artifact: Creatures you control gain flying until end
 //! of turn." Sacrifice-self activation; the board-wide grant enumerates

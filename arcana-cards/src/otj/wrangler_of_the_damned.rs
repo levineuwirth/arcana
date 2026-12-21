@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrangler of the Damned — `{3}{W}{U}` 1/4 Human Soldier with Flash.
 //! "At the beginning of your end step, if you haven't cast a spell from
 //! your hand this turn, create a 2/2 white Spirit creature token with

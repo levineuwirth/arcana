@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Discover the Impossible — `{2}{U}` instant. "Look at the top five
 //! cards of your library. Exile one of them face down and put the rest
 //! on the bottom of your library in a random order. You may cast the

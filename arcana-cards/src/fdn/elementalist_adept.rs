@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elementalist Adept — `{1}{U}` 2/1 Human Wizard.
 //! Flash. Prowess.
 //!

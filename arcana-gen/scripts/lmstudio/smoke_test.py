@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """Pre-flight checks for the LMStudio-driven bake-off.
 
 Run this before `run_bakeoff.py`. It validates connectivity, that

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sokka, Lateral Strategist — `{1}{W/U}{W/U}` 2/4 Legendary Human Warrior Ally.
 //! Vigilance. "Whenever Sokka and at least one other creature attack, draw a card."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Apprentice's Folly — `{2}{U}{R}` blue/red Enchantment — Saga.
 //! I, II — Choose target nontoken creature you control that doesn't have the same name as a token you control.
 //!   Create a token that's a copy of it, except it isn't legendary, is a Reflection in addition, and has haste.

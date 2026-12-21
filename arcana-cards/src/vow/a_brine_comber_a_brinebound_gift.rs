@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Brine Comber // A-Brinebound Gift (transforming DFC, Disturb).
 //! Front (A-Brine Comber — Creature — Spirit, 2/2, {1}{W}{U}):
 //!   Whenever this creature enters or becomes the target of an Aura spell,

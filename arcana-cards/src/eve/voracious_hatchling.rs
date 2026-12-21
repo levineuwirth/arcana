@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voracious Hatchling — `{3}{W/B}` 6/6 Elemental (white/black). Lifelink.
 //! "This creature enters with four -1/-1 counters on it."
 //! "Whenever you cast a white spell, remove a -1/-1 counter from this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slumbering Walker — `{3}{W}{W}` 4/7 white Giant Warrior.
 //! "This creature enters with two -1/-1 counters on it."
 //! "At the beginning of your end step, you may remove a counter from this

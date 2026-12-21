@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shady Traveler // Stalking Predator — `{2}{B}` Human Werewolf 2/3 (front).
 //!
 //! Front face: Menace. Daybound.

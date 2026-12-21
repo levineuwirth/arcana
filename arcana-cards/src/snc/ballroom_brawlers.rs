@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ballroom Brawlers — `{3}{W}{W}` 3/5 white Creature — Human Warrior.
 //! "Whenever this creature attacks, this creature and up to one other target
 //! creature you control both gain your choice of first strike or lifelink

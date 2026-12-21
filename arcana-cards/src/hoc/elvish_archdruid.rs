@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Archdruid — `{1}{G}{G}` 2/2 Elf Druid. "Other Elf creatures you
 //! control get +1/+1. `{T}`: Add `{G}` for each Elf you control."
 

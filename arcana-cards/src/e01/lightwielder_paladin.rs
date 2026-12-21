@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightwielder Paladin — `{3}{W}{W}` 4/4 Human Knight.
 //! First strike.
 //! Whenever this creature deals combat damage to a player, you may exile

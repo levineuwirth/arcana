@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bonecaller Cleric — `{1}{B}` 2/1 black Human Cleric.
 //! "{3}{B}, Sacrifice this creature: Return target creature card from your graveyard
 //! to the battlefield. Activate only as a sorcery."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Envoy of the Ancestors — `{2}{W}` 2/3 Human Cleric.
 //! Outlast {W} ("{W}, {T}: Put a +1/+1 counter on this creature.
 //! Outlast only as a sorcery."); "Modified creatures you control have

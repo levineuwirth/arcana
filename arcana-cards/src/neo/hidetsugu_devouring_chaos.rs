@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hidetsugu, Devouring Chaos — `{3}{B}` 4/4 Legendary Ogre Demon.
 //! "{B}, Sacrifice a creature: Scry 2. {2}{R}, {T}: Exile the top card of
 //! your library. You may play that card this turn. When you exile a nonland

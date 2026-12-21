@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gluttonous Slime — `{2}{G}` 2/2 Ooze with Flash and Devour 1.
 
 use arcana_core::effects::KeywordAbility;

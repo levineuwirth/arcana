@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alchemist's Apprentice — `{1}{U}` 1/1 Creature — Human Wizard.
 //! `Sacrifice this creature: Draw a card.`
 

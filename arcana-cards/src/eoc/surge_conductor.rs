@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surge Conductor — `{3}` 3/2 colorless Artifact Creature — Robot.
 //! "Whenever another nontoken artifact you control enters, proliferate."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian of Vitu-Ghazi — `{6}{G}{W}` 4/7 Elemental with Vigilance.
 //!
 //! * "Convoke" — GAP: Convoke is not in the KeywordAbility surface and the

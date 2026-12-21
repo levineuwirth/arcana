@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chardalyn Dragon — `{6}` 4/4 Artifact Creature — Dragon with Flying.
 //! A colorless artifact creature Dragon that flies. The colorless
 //! generic mana cost means no color identity.

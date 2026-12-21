@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Chaos Keeper — `{U}{R}` 1/1 Legendary Elemental.
 //! Enters with a sealed booster pack under it; combat damage to a player lets
 //! you reveal its cards and put one into your hand.

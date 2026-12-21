@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Convalescent Care — `{1}{W}{W}` enchantment.
 //! "At the beginning of your upkeep, if you have 5 or less life, you
 //! gain 3 life and draw a card."

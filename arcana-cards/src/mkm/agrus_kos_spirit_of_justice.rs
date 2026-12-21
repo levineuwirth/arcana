@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agrus Kos, Spirit of Justice — `{2}{R}{W}` 2/4 Legendary Spirit
 //! Detective with Double strike and Vigilance.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whalebone Glider — `{2}` artifact (Ice Age).
 //! "{2}, {T}: Target creature with power 3 or less gains flying until end
 //! of turn."

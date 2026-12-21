@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clambassadors — `{3}{U}` 4/4 blue Clamfolk. "Whenever this creature
 //! deals damage to a player, choose an artifact, creature, or land you
 //! control. That player gains control of that permanent."

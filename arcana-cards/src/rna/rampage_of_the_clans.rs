@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rampage of the Clans — `{3}{G}` instant. "Destroy all artifacts and
 //! enchantments. For each permanent destroyed this way, its controller
 //! creates a 3/3 green Centaur creature token." The destruction is

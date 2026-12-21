@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tower Gargoyle — `{1}{W}{U}{B}` 4/4 white-blue-black Artifact Creature —
 //! Gargoyle with Flying.
 //!

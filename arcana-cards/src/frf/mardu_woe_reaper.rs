@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mardu Woe-Reaper — `{W}` 2/1 white Human Warrior.
 //! "Whenever this creature or another Warrior you control enters, you may exile target
 //! creature card from a graveyard. If you do, you gain 1 life."

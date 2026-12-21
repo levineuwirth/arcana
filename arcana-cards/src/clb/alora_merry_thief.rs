@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alora, Merry Thief — `{2}{U}` Legendary 3/2 Halfling Rogue.
 //! "Whenever you attack, up to one target attacking creature can't be
 //!  blocked this turn. Return that creature to its owner's hand at the

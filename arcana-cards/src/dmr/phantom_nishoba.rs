@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantom Nishoba — `{5}{G}{W}` 0/0 Cat Beast Spirit.
 //!
 //! * Trample.

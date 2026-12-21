@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heartflame Duelist // Heartflame Slash — `{1}{W}` / `{2}{R}` Adventure
 //!
 //! Creature: `{1}{W}` Creature — Human Knight (3/1)

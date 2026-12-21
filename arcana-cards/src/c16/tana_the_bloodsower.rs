@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tana, the Bloodsower — `{2}{R}{G}` 2/2 Legendary Creature — Elf Druid.
 //!
 //! Oracle:

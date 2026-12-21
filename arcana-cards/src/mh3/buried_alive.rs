@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Buried Alive — `{2}{B}` sorcery.
 //! "Search your library for up to three creature cards, put them into your
 //! graveyard, then shuffle."

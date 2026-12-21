@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kithkeeper — `{6}{W}` 3/3 Elemental.
 //!
 //! Vivid — When this creature enters, create X 1/1 green and white

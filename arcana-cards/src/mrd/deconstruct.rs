@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deconstruct — `{2}{G}` sorcery. "Destroy target artifact. Add
 //! {G}{G}{G}."
 

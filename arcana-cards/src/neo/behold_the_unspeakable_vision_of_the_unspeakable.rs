@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Behold the Unspeakable // Vision of the Unspeakable — {3}{U}{U} Enchantment — Saga (front)
 //! transforming into Enchantment Creature — Spirit (back).
 //!

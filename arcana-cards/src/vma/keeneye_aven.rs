@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keeneye Aven — `{3}{U}` 2/3 blue Bird Soldier with Flying and
 //! Cycling {2}.
 //!

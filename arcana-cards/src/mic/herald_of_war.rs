@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herald of War — `{3}{W}{W}` 3/3 Angel with Flying.
 //! "Whenever this creature attacks, put a +1/+1 counter on it."
 //! "Angel spells and Human spells you cast cost {1} less to cast for each

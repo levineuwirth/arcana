@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fallen Ferromancer — `{3}{R}` 1/1 Phyrexian Human Shaman with Infect.
 //! "{1}{R}, {T}: This creature deals 1 damage to any target."
 

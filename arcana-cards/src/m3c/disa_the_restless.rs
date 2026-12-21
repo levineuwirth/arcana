@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disa the Restless — `{2}{B}{R}{G}` 5/6 Legendary Human Scout.
 //!
 //! * "Whenever a Lhurgoyf permanent card is put into your graveyard

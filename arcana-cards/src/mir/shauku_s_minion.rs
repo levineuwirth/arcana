@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shauku's Minion — `{1}{B}{R}` 2/2 black/red Human Minion.
 //! "{B}{R}, {T}: This creature deals 2 damage to target white creature."
 

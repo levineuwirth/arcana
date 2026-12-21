@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Appetite for Brains — `{B}` sorcery. "Target opponent reveals their
 //! hand. You choose a card from it with mana value 4 or greater and
 //! exile that card."

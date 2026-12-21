@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! War Falcon — `{W}` 2/1 Creature — Bird with Flying.
 //! "This creature can't attack unless you control a Knight or a Soldier."
 //!

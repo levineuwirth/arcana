@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Champion — `{R}` 0/1 Goblin Warrior with Haste and Exalted.
 //! Both are evergreen / engine-implemented keyword abilities, so the
 //! whole card is just the keyword line.

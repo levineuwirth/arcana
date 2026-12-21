@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonybrook Angler — `{1}{U}` 1/2 blue Merfolk Wizard.
 //! "{1}{U}, {T}: You may tap or untap target creature."
 

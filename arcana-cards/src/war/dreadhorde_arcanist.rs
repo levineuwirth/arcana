@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreadhorde Arcanist — `{1}{R}` 1/3 Zombie Wizard with Trample.
 //! "Whenever this creature attacks, you may cast target instant or
 //! sorcery card with mana value less than or equal to this creature's

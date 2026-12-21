@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravening Warg — `{1}{B}` 2/2 Wolf.
 //! Deathtouch.
 //! "Ferocious — Whenever this creature attacks while you control a creature

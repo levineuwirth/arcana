@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rasaad, Shadow Monk — `{2}{W}{B}` 4/4 legendary white-black Human Monk.
 //! "When Rasaad, Shadow Monk dies, create a 4/1 black Skeleton creature
 //! token with menace."

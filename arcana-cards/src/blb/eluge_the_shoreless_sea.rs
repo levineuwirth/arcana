@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eluge, the Shoreless Sea — `{1}{U}{U}{U}` */* legendary Elemental Fish.
 //! "Eluge's power and toughness are each equal to the number of Islands
 //!  you control." (CDA — wired via a self_pt_from_match on Islands you

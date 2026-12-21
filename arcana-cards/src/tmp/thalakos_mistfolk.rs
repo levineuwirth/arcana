@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thalakos Mistfolk — `{2}{U}` 2/1 Thalakos Illusion.
 //! Shadow.
 //! `{U}: Put this creature on top of its owner's library.`

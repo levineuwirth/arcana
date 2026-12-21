@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scornful Aether-Lich — `{3}{U}` 2/4 Artifact Creature — Zombie Wizard.
 //! `{W}{B}: This creature gains fear and vigilance until end of turn.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malakir Cullblade — `{1}{B}` 1/1 black Creature — Vampire Warrior.
 //! "Whenever a creature an opponent controls dies, put a +1/+1 counter on
 //! this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zealous Persecution — `{W}{B}` instant. "Until end of turn, creatures
 //! you control get +1/+1 and creatures your opponents control get -1/-1."
 

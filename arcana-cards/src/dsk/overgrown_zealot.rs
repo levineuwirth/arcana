@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overgrown Zealot — `{1}{G}` 0/4 Creature — Elf Druid.
 //! "{T}: Add one mana of any color." "{T}: Add two mana of any one color.
 //! Spend this mana only to turn permanents face up."

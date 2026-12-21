@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rosemane Centaur — `{3}{G}{W}` 4/4 green-white Centaur Soldier.
 //! Convoke. Vigilance.
 //!

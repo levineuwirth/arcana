@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spoils of Evil — `{2}{B}` instant. "For each artifact or creature
 //! card in target opponent's graveyard, add {C} and you gain 1 life."
 //! N = artifact-or-creature count in target opponent's graveyard.

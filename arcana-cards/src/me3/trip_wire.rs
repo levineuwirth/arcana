@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trip Wire — `{2}{G}` sorcery. "Destroy target creature with
 //! horsemanship." The horsemanship restriction is enforced via
 //! `ObjectFilter::creature().with_keyword(KeywordAbility::Horsemanship)`.

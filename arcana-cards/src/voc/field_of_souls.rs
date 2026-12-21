@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Field of Souls — `{2}{W}{W}` enchantment (Tempest, 1997).
 //! "Whenever a nontoken creature is put into your graveyard from the
 //! battlefield, create a 1/1 white Spirit creature token with flying."

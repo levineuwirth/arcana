@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunderclap Wyvern — `{2}{W}{U}` 2/3 Drake (white/blue) with Flash and
 //! Flying.
 //! "Other creatures you control with flying get +1/+1."

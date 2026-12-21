@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vein Ripper — `{3}{B}{B}{B}` 6/5 Vampire Assassin.
 //! Flying.
 //! Ward—Sacrifice a creature. (GAP: non-mana Ward cost not expressible.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jasmine Seer — `{3}{W}` 1/1 white Human Wizard. "{2}{W}, {T}: Reveal any
 //! number of white cards in your hand. You gain 2 life for each card revealed
 //! this way."

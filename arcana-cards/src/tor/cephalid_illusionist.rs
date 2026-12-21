@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cephalid Illusionist — `{1}{U}` 1/1 Octopus Wizard.
 //! Whenever this creature becomes the target of a spell or ability, mill three
 //! cards.

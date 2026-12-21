@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Colossal Dreadmaw — `{4}{G}{G}` 6/6 Legendary Dinosaur with
 //! Trample. You may cast creature cards from your hand as though they
 //! were the card Colossal Dreadmaw (static — GAP).

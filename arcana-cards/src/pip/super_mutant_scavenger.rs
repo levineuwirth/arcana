@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Super Mutant Scavenger — `{4}{G}` 5/5 Mutant Warrior with Trample.
 //! "When this creature enters or dies, return up to one target Aura
 //! or Equipment card from your graveyard to your hand."

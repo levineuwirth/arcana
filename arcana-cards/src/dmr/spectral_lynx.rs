@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectral Lynx — `{1}{W}` 2/1 white Creature — Cat Spirit.
 //!
 //! Protection from green

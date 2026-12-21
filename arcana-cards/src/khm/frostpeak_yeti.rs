@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frostpeak Yeti — `{3}{U}` 3/3 Snow Creature — Yeti.
 //! `{1}{S}: This creature can't be blocked this turn.`
 //! NOTE: Snow supertype uses the Snow/Basic super. {S} snow mana cost is parsed via ManaCost.

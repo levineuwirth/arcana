@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Expanding Ooze — `{1}{B}{G}` 3/3 Ooze.
 //! {B}{G}: Adapt 1. Whenever it attacks, put a +1/+1 counter on target modified
 //! creature you control.

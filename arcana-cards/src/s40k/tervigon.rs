@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tervigon — `{X}{1}{G}` 0/0 Tyranid.
 //!
 //! Rules text:

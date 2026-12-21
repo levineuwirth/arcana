@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foot Elite — `{2}{W/B}` 2/4 white-black Creature — Human Ninja.
 //! "Whenever this creature attacks, another target creature you control gets
 //! +1/+0 and gains indestructible until end of turn."

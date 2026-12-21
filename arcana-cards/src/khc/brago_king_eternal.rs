@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brago, King Eternal — `{2}{W}{U}` 2/4 white-blue legendary Spirit Noble.
 //!
 //! Flying.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chancellor of Tales — `{3}{U}` 2/3 Faerie Advisor.
 //! Flying.
 //! Whenever you cast an Adventure spell, you may copy it. You may choose new

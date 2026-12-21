@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wellspring — `{1}{G}{W}` enchantment — Aura.
 //! "Enchant land. When this Aura enters, gain control of enchanted land until
 //!  end of turn. At the beginning of your upkeep, untap enchanted land. You

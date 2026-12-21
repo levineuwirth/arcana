@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aquatic Subtlety — `{U}{U}{U}` sorcery. "Draw two cards, then
 //! discard two cards. Blue creature cards in your hand perpetually
 //! gain 'Evoke—Exile a blue card from your hand.'"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauntless River Marshal — `{1}{W}` 2/1 Human Soldier.
 //! "This creature gets +1/+1 as long as you control an Island." (static)
 //! "{3}{U}: Tap target creature."

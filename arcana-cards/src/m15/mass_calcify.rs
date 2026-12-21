@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mass Calcify — `{5}{W}{W}` sorcery. "Destroy all nonwhite creatures."
 
 use arcana_core::effects::Effect;

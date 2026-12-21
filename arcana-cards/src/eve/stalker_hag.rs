@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stalker Hag — `{B/G}{B/G}{B/G}` 3/2 Hag with Swampwalk and Forestwalk.
 //! Eventide common; a hybrid black-green creature that can't be blocked
 //! when the defending player controls a Swamp or a Forest.

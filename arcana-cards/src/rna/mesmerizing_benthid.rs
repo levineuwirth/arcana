@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mesmerizing Benthid — `{3}{U}{U}` 4/5 Octopus.
 //! "When this creature enters, create two 0/2 blue Illusion creature
 //!  tokens with 'Whenever this token blocks a creature, that creature

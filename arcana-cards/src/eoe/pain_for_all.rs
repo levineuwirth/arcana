@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pain for All — `{2}{R}` enchantment — Aura.
 //! "Enchant creature you control. When this Aura enters, enchanted creature
 //!  deals damage equal to its power to any other target. Whenever enchanted

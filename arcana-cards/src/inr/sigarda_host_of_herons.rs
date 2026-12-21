@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigarda, Host of Herons — `{2}{G}{W}{W}` 5/5 Legendary Creature — Angel.
 //!
 //! * Flying, hexproof (keywords).

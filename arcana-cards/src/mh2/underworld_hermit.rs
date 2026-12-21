@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Underworld Hermit — `{4}{B}{B}` 3/3 black Human Peasant.
 //! "When this creature enters, create a number of 1/1 green Squirrel
 //! creature tokens equal to your devotion to black."

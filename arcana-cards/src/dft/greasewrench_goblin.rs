@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greasewrench Goblin — `{R}` 2/1 Goblin Artificer.
 //! Exhaust — `{2}{R}: Discard up to two cards, then draw that many cards. Put a +1/+1
 //! counter on this creature.`

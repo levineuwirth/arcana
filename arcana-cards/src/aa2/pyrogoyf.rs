@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyrogoyf — `{3}{R}` */1+* Lhurgoyf.
 //!
 //! Oracle:

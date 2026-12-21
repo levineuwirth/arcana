@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! City of Death — `{2}{G}` green Enchantment — Saga. 6 chapters.
 //! I — Create a Treasure token.
 //! II, III, IV, V, VI — Create a token that's a copy of target non-Saga token you control.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surrak and Goreclaw — `{4}{G}{G}` 6/5 Legendary Human Bear with Trample.
 //! "Other creatures you control have trample." (static — GAP)
 //! "Whenever another nontoken creature you control enters, put a +1/+1 counter

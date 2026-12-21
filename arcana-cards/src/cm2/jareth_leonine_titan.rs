@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jareth, Leonine Titan — `{3}{W}{W}{W}` 4/7 Legendary Cat Giant.
 //! "Whenever Jareth blocks, it gets +7/+7 until end of turn. {W}: Jareth gains
 //! protection from the color of your choice until end of turn."

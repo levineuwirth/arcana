@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aethersquall Ancient — `{5}{U}{U}` 6/6 Leviathan with Flying.
 //!
 //! Oracle text:

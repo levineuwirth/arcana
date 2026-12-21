@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corpse Churn — `{1}{B}` instant. "Mill three cards, then you may
 //! return a creature card from your graveyard to your hand."
 

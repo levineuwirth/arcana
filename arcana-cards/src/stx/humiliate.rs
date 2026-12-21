@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Humiliate — `{W}{B}` sorcery. Target opponent reveals hand; you
 //! choose a nonland card; they discard it. Put a +1/+1 counter on a
 //! creature you control.

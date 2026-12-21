@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Canoptek Spyder — `{5}` 4/4 Artifact Creature — Spider.
 //! Flying.
 //! Fabricator Claw Array — Whenever another nontoken artifact creature

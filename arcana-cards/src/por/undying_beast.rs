@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undying Beast — `{3}{B}` 3/2 black Creature — Beast.
 //! "When this creature dies, put it on top of its owner's library."
 

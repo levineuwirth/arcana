@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Indulgent Aristocrat — `{B}` 1/1 Vampire Noble with Lifelink.
 //! "{2}, Sacrifice a creature: Put a +1/+1 counter on each Vampire you control."
 

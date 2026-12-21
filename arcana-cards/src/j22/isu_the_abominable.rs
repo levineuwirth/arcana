@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Isu the Abominable — `{3}{U}{U}` 5/5 Legendary Snow Creature — Yeti.
 //! "You may look at the top card of your library any time.
 //!  You may play snow lands and cast snow spells from the top of your library.

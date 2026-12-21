@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weight of the Underworld — `{3}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -3/-2."
 //!

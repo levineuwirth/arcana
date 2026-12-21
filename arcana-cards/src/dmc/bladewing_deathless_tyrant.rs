@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bladewing, Deathless Tyrant — `{5}{B}{R}` 6/6 Legendary Dragon
 //! Skeleton with Flying and Haste.
 //! "Whenever Bladewing deals combat damage to a player or planeswalker,

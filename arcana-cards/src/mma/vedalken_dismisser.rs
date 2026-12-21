@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vedalken Dismisser — `{5}{U}` 2/2 blue Vedalken Wizard.
 //! "When this creature enters, put target creature on top of its owner's library."
 

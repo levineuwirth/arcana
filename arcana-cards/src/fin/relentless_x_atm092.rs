@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Relentless X-ATM092 — `{6}` 6/5 Artifact Creature — Robot Spider.
 //! "This creature can't be blocked except by three or more creatures."
 //! (blocker-count restriction — GAP'd)

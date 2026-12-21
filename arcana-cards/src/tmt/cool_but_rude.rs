@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cool but Rude — `{1}{R}` Enchantment — Class (red)
 //!
 //! Level 1: Whenever you attack, you may discard a card. If you do, draw a card.

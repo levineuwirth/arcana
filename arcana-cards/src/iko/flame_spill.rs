@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flame Spill — `{2}{R}` instant. "Flame Spill deals 4 damage to
 //! target creature. Excess damage is dealt to that creature's
 //! controller instead."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selkie Hedge-Mage — {2}{G/U} 2/2 Merfolk Wizard.
 //! ETB: if you control 2+ Forests, you may gain 3 life.
 //! ETB: if you control 2+ Islands, you may return target tapped creature to

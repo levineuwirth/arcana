@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bronze Walrus — `{3}` 2/2 Artifact Creature — Walrus.
 //! When this creature enters, scry 2.
 //! {T}: Add one mana of any color. (Modeled as five mana abilities, one

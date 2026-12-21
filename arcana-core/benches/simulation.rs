@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Core-engine throughput benchmarks.
 //!
 //! Spec §19 single-thread targets:

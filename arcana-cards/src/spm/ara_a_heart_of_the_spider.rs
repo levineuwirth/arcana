@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Araña, Heart of the Spider — `{1}{R}{W}` 3/3 Legendary Creature —
 //! Spider Human Hero (R/W).
 //! Whenever you attack, put a +1/+1 counter on target attacking creature.

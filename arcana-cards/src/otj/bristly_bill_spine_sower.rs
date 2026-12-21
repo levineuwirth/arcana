@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bristly Bill, Spine Sower — `{1}{G}` 2/2 Legendary Plant Druid.
 //!
 //! Oracle:

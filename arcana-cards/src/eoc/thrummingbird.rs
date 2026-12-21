@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrummingbird — `{1}{U}` 1/1 Phyrexian Bird Horror.
 //! * Flying (keyword)
 //! * "Whenever this creature deals combat damage to a player, proliferate."

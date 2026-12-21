@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Breathstealer — `{2}{B}` 2/2 black Nightstalker.
 //! "{B}: This creature gets +1/-1 until end of turn."
 

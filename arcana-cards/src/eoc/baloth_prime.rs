@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baloth Prime — `{3}{G}` 10/10 green Beast.
 //! Enters tapped with six stun counters.
 //! Whenever you sacrifice a land, create a tapped 4/4 green Beast token

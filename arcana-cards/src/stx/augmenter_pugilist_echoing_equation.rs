@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Augmenter Pugilist // Echoing Equation
 //!
 //! Front: Creature — Troll Druid {1}{G}{G} 3/3 (green)

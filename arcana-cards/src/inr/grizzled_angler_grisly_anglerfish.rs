@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grizzled Angler // Grisly Anglerfish — `{2}{U}` transform creature.
 //! Front: Human 2/3.
 //!   {T}: Mill two cards. Then if there is a colorless creature card in your

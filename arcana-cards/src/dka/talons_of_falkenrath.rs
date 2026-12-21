@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talons of Falkenrath — `{1}{R}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature has '{1}{R}: This creature
 //!  gets +2/+0 until end of turn.'"

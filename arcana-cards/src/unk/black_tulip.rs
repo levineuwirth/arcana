@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Black Tulip — `{0}` artifact.
 //! "{T}, Exile Black Tulip: Add three mana of any one color. You
 //! can't activate this ability until you've begun your sixth turn of

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sai, Master Thopterist — `{2}{U}` 1/4 Legendary Human Artificer.
 //! "Whenever you cast an artifact spell, create a 1/1 colorless Thopter
 //!  artifact creature token with flying."

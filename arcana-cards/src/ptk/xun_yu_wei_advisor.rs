@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xun Yu, Wei Advisor — `{1}{B}{B}` 1/1 Legendary Human Advisor.
 //! `{T}: Target creature you control gets +2/+0 until end of turn. Activate only during
 //! your turn, before attackers are declared.`

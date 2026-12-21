@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloom Tender — `{1}{G}` 1/1 green Elf Druid. "Vivid — {T}: For each color among
 //! permanents you control, add one mana of that color."
 //! GAP: Inspecting all colors among your permanents and adding one pip per color

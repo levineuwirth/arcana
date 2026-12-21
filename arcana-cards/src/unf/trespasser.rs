@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! _____ _____ _____ Trespasser — `{1}{U}` 2/1 Human Rogue Guest.
 //! When this creature enters, you may put a name sticker on it. (GAP — sticker mechanic)
 //! {3}{U}: This creature gets +1/+0 until end of turn for each name sticker on it.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Collected Company — `{3}{G}` Instant (Dragons of Tarkir).
 //! "Look at the top six cards of your library. Put up to two creature cards
 //! with mana value 3 or less from among them onto the battlefield. Put the

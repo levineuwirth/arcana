@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Ambush Beetle — `{3}{B/G}{R}` 4/3 Insect with Haste.
 //!
 //! Oracle:

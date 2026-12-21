@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cast Away Doubt — `{2}{B}` sorcery, "Draw two cards. Cast Away Doubt deals 2
 //! damage to each player."
 

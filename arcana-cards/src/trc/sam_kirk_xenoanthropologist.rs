@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sam Kirk, Xenoanthropologist — `{3}{U}` 3/3 blue Legendary Creature —
 //! Human Scientist.
 //! "Whenever an opponent casts a creature spell, investigate. (Create a Clue

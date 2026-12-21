@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lost Soul — `{1}{B}{B}` 2/1 Spirit Minion with Swampwalk.
 //! Legends common; a wandering spirit that moves freely through swamps.
 //!

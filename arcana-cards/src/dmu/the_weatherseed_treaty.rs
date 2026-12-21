@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Weatherseed Treaty — `{2}{G}` green Enchantment — Saga.
 //! Read ahead (not modeled; standard lore counter mechanic used).
 //! I — Search your library for a basic land card, put it onto the battlefield

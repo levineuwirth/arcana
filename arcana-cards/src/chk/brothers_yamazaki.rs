@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brothers Yamazaki — `{2}{R}` 2/1 Legendary Human Samurai with Bushido 1.
 //! The legend-rule exception and the static "each other creature named
 //! Brothers Yamazaki gets +2/+2 and has haste" are continuous statics with no

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vaultguard Trooper — `{4}{R}` 5/5 red Kavu Soldier creature. "At the
 //! beginning of your end step, if you control two or more tapped creatures,
 //! you may discard your hand. If you do, draw two cards."

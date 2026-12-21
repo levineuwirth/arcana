@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bogwater Lumaret — `{B}{G}` 2/2 black/green creature. "Whenever this
 //! creature or another creature you control enters, you gain 1 life."
 

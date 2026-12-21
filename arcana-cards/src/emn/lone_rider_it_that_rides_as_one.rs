@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lone Rider // It That Rides as One — `{1}{W}` white Creature — Human Knight 1/1.
 //! Front: First strike, lifelink.
 //! At the beginning of the end step, if you gained 3 or more life this turn,

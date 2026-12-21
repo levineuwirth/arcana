@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Granite Gargoyle — `{2}{R}` 2/2 Gargoyle with Flying.
 //! "{R}: This creature gets +0/+1 until end of turn."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fall of the First Civilization — `{2}{W}` white Enchantment — Saga.
 //! I — You and target opponent each draw two cards.
 //! II — Exile target artifact an opponent controls.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deterministic game record + replay.
 //!
 //! The engine is deterministic: a full game is captured by `(decks, seed,

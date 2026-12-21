@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dagger Caster — `{3}{R}` 2/3 red creature. "When this creature enters, it
 //! deals 1 damage to each opponent and 1 damage to each creature your
 //! opponents control."

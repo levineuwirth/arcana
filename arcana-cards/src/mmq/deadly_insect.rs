@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadly Insect — `{4}{G}` 6/1 Insect with Shroud.
 //! Mirage common; a fragile but enormous insect protected from being
 //! targeted by spells or abilities.

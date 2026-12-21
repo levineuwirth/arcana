@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fleetfoot Panther — `{1}{G}{W}` 3/4 Cat.
 //!
 //! * Flash.

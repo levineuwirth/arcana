@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rowan Kenrith — `{4}{R}{R}` Legendary Planeswalker — Rowan, starting loyalty
 //! 5. Mono-red. (Partner with Will Kenrith; can be your commander — no rules
 //! effect here; Partner/Partner-with not modeled.)

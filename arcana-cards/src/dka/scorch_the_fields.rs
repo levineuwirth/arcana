@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scorch the Fields — `{4}{R}` sorcery. "Destroy target land. Scorch the
 //! Fields deals 1 damage to each Human creature."
 

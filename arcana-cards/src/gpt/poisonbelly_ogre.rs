@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Poisonbelly Ogre — `{4}{B}` 3/3 black Ogre Warrior.
 //! "Whenever another creature enters, its controller loses 1 life."
 

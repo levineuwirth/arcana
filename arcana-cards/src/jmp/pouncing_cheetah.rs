@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pouncing Cheetah — `{2}{G}` 3/2 Cat with Flash.
 //! Hour of Devastation common; a green cat that can be cast at instant
 //! speed to ambush attackers or slip in as a surprise blocker.

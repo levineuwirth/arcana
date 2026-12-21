@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bag Check — `{1}{U}{U}` instant. Counter target spell, then ask outside
 //! the game; if yes, draw a card, discard a card.
 

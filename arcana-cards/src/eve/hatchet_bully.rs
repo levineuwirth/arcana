@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hatchet Bully — `{3}{R}` 3/3 red Goblin Warrior. "{2}{R}, {T}, Put a -1/-1
 //! counter on a creature you control: This creature deals 2 damage to any target."
 //!

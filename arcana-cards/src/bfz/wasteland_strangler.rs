@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wasteland Strangler — `{2}{B}` 3/2 Eldrazi Processor, Devoid (colorless).
 //! "When this creature enters, you may put a card an opponent owns from
 //! exile into that player's graveyard. If you do, target creature gets

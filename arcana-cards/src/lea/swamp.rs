@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swamp — basic land. `{T}: Add {B}.`
 
 use arcana_core::effects::Effect;

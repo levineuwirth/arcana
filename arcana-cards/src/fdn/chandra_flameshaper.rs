@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra, Flameshaper — `{5}{R}{R}` Legendary Planeswalker — Chandra.
 //! Printed starting loyalty 5 (CR 113.3c).
 //!

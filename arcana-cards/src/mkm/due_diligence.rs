@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Due Diligence — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, target creature you
 //! control other than enchanted creature gets +2/+2 and gains vigilance

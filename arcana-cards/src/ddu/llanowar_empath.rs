@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Llanowar Empath — `{3}{G}` 2/2 green creature. "When this creature enters,
 //! scry 2, then reveal the top card of your library. If it's a creature card,
 //! put it into your hand."

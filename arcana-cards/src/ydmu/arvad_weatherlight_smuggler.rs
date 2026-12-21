@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arvad, Weatherlight Smuggler — `{W}{B}` 1/1 Legendary Vampire Knight (W/B).
 //! Deathtouch, lifelink.
 //! At the beginning of your end step, if a creature died this turn, Arvad

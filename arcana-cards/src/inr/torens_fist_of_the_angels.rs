@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torens, Fist of the Angels — `{1}{G}{W}` 2/2 Legendary Human
 //! Cleric.
 //! Training (GAP: not an expressible KeywordAbility variant; the

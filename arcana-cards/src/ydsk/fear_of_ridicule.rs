@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fear of Ridicule — `{1}{B}{B}` 2/3 black Enchantment Creature —
 //! Nightmare.
 //!

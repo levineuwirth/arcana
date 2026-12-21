@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brazen Blademaster — `{2}{R}` 2/3 red Orc Pirate creature.
 //! "Whenever this creature attacks while you control two or more artifacts, it gets
 //! +2/+1 until end of turn."

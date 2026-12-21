@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gods' Hall Guardian — `{5}{W}` 3/6 Cat with Vigilance.
 //! Vigilance.
 //! Foretell {3}{W}.

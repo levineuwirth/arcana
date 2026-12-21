@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrapyard Steelbreaker — `{3}{R}` 3/4 Artifact Creature — Human Warrior.
 //! `{1}, Sacrifice another artifact: This creature gets +2/+1 until end of turn.`
 //! GAP: "Sacrifice another artifact" as activation cost — ActivationCost.sacrifice is self-sacrifice only; sacrificing another artifact is not supported.

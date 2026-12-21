@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scour from Existence — `{7}` instant. Exile target permanent.
 
 use arcana_core::effects::Effect;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arahbo, Roar of the World — `{3}{G}{W}` 5/5 Legendary Cat Avatar.
 //! Eminence — At the beginning of combat on your turn (whether in the
 //! command zone or on the battlefield), another target Cat you control

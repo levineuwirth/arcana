@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gideon's Avenger — `{1}{W}{W}` 2/2 white Human Soldier.
 //! "Whenever a creature an opponent controls becomes tapped, put
 //! a +1/+1 counter on this creature."

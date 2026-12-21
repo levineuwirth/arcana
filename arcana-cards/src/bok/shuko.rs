@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shuko — `{1}` artifact — Equipment (Betrayers of Kamigawa).
 //! "Equipped creature gets +1/+0. Equip {0}"
 //!

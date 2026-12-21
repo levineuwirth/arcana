@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tangletrove Kelp — `{5}{U}{U}` 6/6 Artifact Creature — Clue Plant.
 //! Ward {2}.
 //! "At the beginning of each combat, other Clues you control become 6/6 Plant

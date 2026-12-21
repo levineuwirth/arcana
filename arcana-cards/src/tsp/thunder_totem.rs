@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunder Totem — `{3}` artifact (Time Spiral totem cycle).
 //! "{T}: Add {W}." and "{1}{W}{W}: This artifact becomes a 2/2 white
 //! Spirit artifact creature with flying and first strike until end of

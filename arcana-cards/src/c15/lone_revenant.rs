@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lone Revenant — `{3}{U}{U}` 4/4 Spirit with Hexproof.
 //! Whenever it deals combat damage to a player, if you control no other
 //! creatures, look at the top four cards, take one, rest to bottom.

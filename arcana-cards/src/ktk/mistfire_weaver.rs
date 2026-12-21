@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistfire Weaver — `{3}{U}` 3/1 Djinn Wizard with Flying.
 //! Morph {2}{U}.
 //! "When this creature is turned face up, target creature you control

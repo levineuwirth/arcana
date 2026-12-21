@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manacles of Decay — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack. {B}: Enchanted creature
 //!  gets -1/-1 until end of turn. {R}: Enchanted creature can't block this

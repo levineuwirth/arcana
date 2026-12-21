@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stromkirk Bloodthief — `{2}{B}` 2/2 black Vampire Rogue creature.
 //! "At the beginning of your end step, if an opponent lost life this turn,
 //! put a +1/+1 counter on target Vampire you control."

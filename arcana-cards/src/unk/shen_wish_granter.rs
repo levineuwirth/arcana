@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shen, Wish Granter — `{1}{G}{U}{R}` 6/6 Legendary Creature — Dragon.
 //!
 //! * Defender, Flying — base keywords.

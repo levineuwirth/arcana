@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carth the Lion — `{2}{B}{G}` 3/5 Legendary Creature — Human Warrior.
 //!
 //! * "Whenever Carth enters or a planeswalker you control dies, look at the top

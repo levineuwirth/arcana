@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mad Science Fair Project — `{3}` artifact.
 //! "{T}: Roll a six-sided die. On a 3 or lower, target player adds
 //! {C}. Otherwise, that player adds one mana of any color they

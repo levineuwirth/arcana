@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistmeadow Vanisher — `{2}{W/U}` 3/2 blue-white creature (Kithkin
 //! Wizard). "Whenever this creature becomes tapped, exile up to one
 //! target nonland, nontoken permanent. Return that card to the

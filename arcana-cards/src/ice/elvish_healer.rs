@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Healer — `{2}{W}` 1/2 Elf Cleric. `{T}: Prevent the next 1
 //! damage that would be dealt to any target this turn. If it's a green
 //! creature, prevent the next 2 damage instead.` Modeled as a tap

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sheoldred // The True Scriptures — `{3}{B}{B}` black Legendary Creature
 //! — Phyrexian Praetor 4/5. Transforms to Enchantment — Saga (back face).
 //!

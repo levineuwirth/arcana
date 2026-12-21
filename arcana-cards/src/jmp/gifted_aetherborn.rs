@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gifted Aetherborn — `{B}{B}` 2/3 Aetherborn Vampire with Deathtouch and
 //! Lifelink.
 //!

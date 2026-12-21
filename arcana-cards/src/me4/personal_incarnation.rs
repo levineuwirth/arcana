@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Personal Incarnation — `{3}{W}{W}{W}` 6/6 Creature — Avatar
 //! Incarnation.
 //!

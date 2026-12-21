@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yuriko, Hope from the Shadows — `{U}` 1/1 legendary blue Human Ninja.
 //! Flash. When Yuriko enters, choose one —
 //! • Target creature gets -X/-0 until end of turn, where X is the number of

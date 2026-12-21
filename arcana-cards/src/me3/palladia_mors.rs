@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Palladia-Mors — `{2}{R}{R}{G}{G}{W}{W}` 7/7 Legendary Elder Dragon
 //! with Flying and Trample. "At the beginning of your upkeep,
 //! sacrifice Palladia-Mors unless you pay {R}{G}{W}."

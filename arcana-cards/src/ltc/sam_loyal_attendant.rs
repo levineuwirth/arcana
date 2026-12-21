@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sam, Loyal Attendant — `{1}{G}{W}` 2/4 Legendary Halfling Peasant.
 //!
 //! * Partner with Frodo, Adventurous Hobbit (ETB: target player may tutor

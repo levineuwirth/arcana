@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magma Spray — `{R}` instant. "Magma Spray deals 2 damage to target
 //! creature. If that creature would die this turn, exile it instead."
 //! The replacement-effect 'exile instead of die this turn' on the

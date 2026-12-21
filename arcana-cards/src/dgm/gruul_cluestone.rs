@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gruul Cluestone — `{3}` artifact (Dragon's Maze, 2013).
 //! "{T}: Add {R} or {G}." and "{R}{G}, {T}, Sacrifice Gruul Cluestone:
 //! Draw a card."

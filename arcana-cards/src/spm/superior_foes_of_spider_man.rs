@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Superior Foes of Spider-Man — `{2}{R}` 3/3 Creature — Human Rogue
 //! Villain. Trample.
 //! "Whenever you cast a spell with mana value 4 or greater, you may

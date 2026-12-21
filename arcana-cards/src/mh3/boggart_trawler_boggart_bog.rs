@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boggart Trawler // Boggart Bog — `{2}{B}` Creature — Goblin 3/1 (MDFC).
 //!
 //! Front face: When this creature enters, exile target player's graveyard.

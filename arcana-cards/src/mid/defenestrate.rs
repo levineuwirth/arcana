@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defenestrate — `{2}{B}` instant. "Destroy target creature without
 //! flying."
 

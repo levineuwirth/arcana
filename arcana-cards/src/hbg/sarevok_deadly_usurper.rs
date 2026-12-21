@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarevok, Deadly Usurper — `{3}{B}{B}` 4/4 Legendary Creature — Human Knight.
 //! When this creature specializes, seek a creature card and put it into
 //! your graveyard, then conjure two duplicates of it into your

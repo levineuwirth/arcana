@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Samwise Gamgee — `{G}{W}` 2/2 Legendary Halfling Peasant.
 //!
 //! * "Whenever another nontoken creature you control enters, create a Food token."

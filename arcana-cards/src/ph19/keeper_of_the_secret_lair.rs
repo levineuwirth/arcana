@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keeper of the Secret Lair — `{1}{U}` 2/1 Legendary Merfolk Rogue.
 //! Flash.
 //! You may cast Secret Lair spells as though they had flash. (static — GAP)

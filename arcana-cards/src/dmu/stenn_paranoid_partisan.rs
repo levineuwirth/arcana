@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stenn, Paranoid Partisan — `{W}{U}` 2/2 Legendary Human Wizard.
 //! "As Stenn enters, choose a card type other than creature or land. Spells
 //! you cast of the chosen type cost {1} less." (both GAP'd — see below)

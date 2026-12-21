@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! MacCready, Lamplight Mayor — `{W}{B}` 1/3 Legendary Human Advisor.
 //! Whenever a creature you control with power 2 or less attacks, it gains
 //!   skulk until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gather the White Lotus — `{4}{W}` sorcery. Create a 1/1 white Ally for
 //! each Plains you control. Scry 2.
 

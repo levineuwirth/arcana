@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inalla, Archmage Ritualist — `{2}{U}{B}{R}` 4/5 Legendary Human Wizard.
 //! Eminence is not a supported keyword — keyword line empty.
 //! "Eminence — Whenever another nontoken Wizard you control enters, if Inalla is in

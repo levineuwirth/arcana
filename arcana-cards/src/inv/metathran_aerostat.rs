@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Metathran Aerostat — `{2}{U}{U}` 2/2 blue Metathran with Flying.
 //! "{X}{U}: You may put a creature card with mana value X from your hand onto the
 //! battlefield. If you do, return this creature to its owner's hand."

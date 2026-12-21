@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strong, the Brutish Thespian — `{4}{G}{G}` 7/7 Legendary Mutant Berserker
 //! with Ward {2}.
 //! "Enrage — Whenever Strong is dealt damage, you get three rad counters and put

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beast-Kin Ranger — `{2}{G}` 3/3 Elf Ranger with Trample.
 //!
 //! Oracle:

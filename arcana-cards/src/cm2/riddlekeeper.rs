@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riddlekeeper — `{2}{U}` 1/4 blue creature (Homunculus).
 //! "Whenever a creature attacks you or a planeswalker you control, that
 //! creature's controller mills two cards."

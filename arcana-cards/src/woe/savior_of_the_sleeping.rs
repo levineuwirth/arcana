@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savior of the Sleeping — `{2}{W}` 2/3 Human Knight.
 //! Vigilance.
 //! Whenever an enchantment you control is put into a graveyard from the

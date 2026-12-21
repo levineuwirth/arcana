@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mogg Bombers — `{3}{R}` 3/4 red Goblin. "When another creature
 //! enters, sacrifice this creature and it deals 3 damage to target
 //! player or planeswalker."

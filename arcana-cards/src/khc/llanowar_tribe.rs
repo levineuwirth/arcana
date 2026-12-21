@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Llanowar Tribe — `{G}{G}{G}` 3/3 green Elf Druid. "{T}: Add {G}{G}{G}."
 
 use arcana_core::effects::Effect;

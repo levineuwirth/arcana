@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kill-Suit Cultist — `{R}` 1/1 Goblin Berserker.
 //! "This creature attacks each combat if able." (SELF must-attack, installed on ETB)
 //! "{B}, Sacrifice this creature: The next time damage would be dealt to target

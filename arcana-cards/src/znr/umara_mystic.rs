@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Umara Mystic — `{1}{U}{R}` 1/3 Merfolk Wizard with Flying.
 //! "Whenever you cast an instant, sorcery, or Wizard spell, this creature
 //! gets +2/+0 until end of turn." The spell filter is modeled as instant-or-

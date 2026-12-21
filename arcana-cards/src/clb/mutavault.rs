@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mutavault — nonbasic land (man-land).
 //! "{T}: Add {C}." and "{1}: This land becomes a 2/2 creature with
 //! all creature types until end of turn. It's still a land." The

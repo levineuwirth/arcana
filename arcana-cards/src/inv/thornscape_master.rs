@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thornscape Master — `{2}{G}{G}` 2/2 green Human Wizard.
 //!
 //! Oracle:

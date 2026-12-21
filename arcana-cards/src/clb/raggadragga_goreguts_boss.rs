@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raggadragga, Goreguts Boss — `{2}{R}{G}` 4/4 Legendary Human Boar.
 //! Static: each creature you control with a mana ability gets +2/+2 (GAP).
 //! "Whenever a creature you control with a mana ability attacks, untap it."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prowler, Misguided Mentor — `{2}{G}` 3/3 Legendary Human Rogue Villain.
 //! Prowler can't be blocked by creatures with power 2 or less. — GAP.
 //! Whenever Prowler deals combat damage to a player, put a +1/+1

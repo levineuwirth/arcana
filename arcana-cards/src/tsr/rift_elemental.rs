@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rift Elemental — `{R}` 1/1 red Elemental.
 //! "{1}{R}, Remove a time counter from a permanent you control or suspended
 //! card you own: This creature gets +2/+0 until end of turn."

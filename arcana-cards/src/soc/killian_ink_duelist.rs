@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Killian, Ink Duelist — `{W}{B}` 2/2 Legendary Human Warlock.
 //!
 //! Oracle:

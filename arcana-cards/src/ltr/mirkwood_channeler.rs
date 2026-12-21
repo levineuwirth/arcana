@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirkwood Channeler — `{3}{G}` 3/3 green Elf Druid. "At the beginning
 //! of combat on your turn, target Elf you control gains trample and gets
 //! +X/+X until end of turn, where X is the number of Forests you control."

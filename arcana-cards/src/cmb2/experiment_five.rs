@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Experiment Five — `{G}` 1/1 Bear Snake Mutant.
 //! `{1}{Z}: Put a +1/+2 counter on Experiment Five.`
 //! GAP: "{Z}" is a custom mana symbol (paid with mana from source producing 2+ colors) —

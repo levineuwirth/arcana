@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of Dawn — `{1}{W}{W}` 2/2 Human Knight with First strike.
 //! "{W}{W}: This creature gains protection from the color of your choice until end
 //! of turn."

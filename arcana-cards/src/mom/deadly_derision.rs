@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadly Derision — `{2}{B}{B}` instant. "Destroy target creature or
 //! planeswalker. Create a Treasure token." The Treasure token's
 //! activated mana ability isn't expressible on a TokenDefinition (no

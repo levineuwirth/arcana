@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lurking Skirge — `{1}{B}` enchantment.
 //! "When a creature is put into an opponent's graveyard from the
 //! battlefield, if this permanent is an enchantment, it becomes a 3/2

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swarm of Locus — `{1}{B}` 1/1 Insect Locus with Flying.
 //!
 //! * Flying.

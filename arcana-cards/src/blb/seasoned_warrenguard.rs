@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seasoned Warrenguard — `{W}` 1/2 white creature (Rabbit Warrior).
 //! "Whenever this creature attacks while you control a token, this creature
 //! gets +2/+0 until end of turn."

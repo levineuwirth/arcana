@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Not Forgotten — `{1}{W}` sorcery. "Put target card from a
 //! graveyard on your choice of the top or bottom of its owner's
 //! library. Create a 1/1 white Spirit creature token with flying."

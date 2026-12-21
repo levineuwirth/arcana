@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sawtooth Ogre — `{2}{R}{R}` 3/3 red Creature — Ogre. "Whenever this
 //! creature blocks or becomes blocked by a creature, this creature deals
 //! 1 damage to that creature at end of combat."

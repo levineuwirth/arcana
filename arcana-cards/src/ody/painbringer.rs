@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Painbringer — `{2}{B}{B}` 1/1 black Human Minion.
 //! "{T}, Exile any number of cards from your graveyard: Target creature
 //! gets -X/-X until end of turn, where X is the number of cards exiled

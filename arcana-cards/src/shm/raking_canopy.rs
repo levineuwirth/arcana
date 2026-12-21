@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raking Canopy — `{1}{G}{G}` enchantment.
 //! "Whenever a creature with flying attacks you, this enchantment deals 4
 //! damage to it."

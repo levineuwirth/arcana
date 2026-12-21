@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindscour Dragon — `{4}{U}{U}` 4/4 blue Dragon.
 //! Flying.
 //! Whenever this creature deals combat damage to an opponent, target

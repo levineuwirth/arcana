@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Severed Legion — `{1}{B}{B}` 2/2 Zombie with Fear.
 //! Onslaught common; a black zombie that can't be blocked except
 //! by artifact creatures and/or black creatures.

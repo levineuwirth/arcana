@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thirst for Discovery — `{2}{U}` instant. "Draw three cards. Then
 //! discard two cards unless you discard a basic land card."
 

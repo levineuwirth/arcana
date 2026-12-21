@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra's Flame Wave — `{3}{R}{R}` sorcery. "Chandra's Flame Wave
 //! deals 2 damage to target player and each creature that player
 //! controls. Search your library and/or graveyard for a card named

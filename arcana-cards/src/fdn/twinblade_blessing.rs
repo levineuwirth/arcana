@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twinblade Blessing — `{1}{W}{W}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature has double strike."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bramble Wurm — `{6}{G}` 7/6 Wurm with Reach and Trample.
 //! "Reach, trample
 //!  When this creature enters, you gain 5 life.

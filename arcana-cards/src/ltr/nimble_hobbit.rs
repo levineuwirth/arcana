@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nimble Hobbit — `{1}{W}` 1/3 white Halfling Peasant. "Whenever this creature attacks,
 //! you may sacrifice a Food or pay {2}{W}. When you do, tap target creature an opponent
 //! controls."

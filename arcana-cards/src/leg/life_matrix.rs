@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Life Matrix — `{4}` artifact.
 //! "{4}, {T}: Put a matrix counter on target creature and that
 //! creature gains \"Remove a matrix counter from this creature:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cogwork Assembler — `{3}` 2/3 Artifact Creature — Assembly-Worker.
 //! `{7}: Create a token that's a copy of target artifact. That token gains haste. Exile it at the beginning of the next end step.`
 

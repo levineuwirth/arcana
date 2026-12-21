@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Michelangelo, On the Scene — `{4}{G}{G}` 2/2 legendary Mutant Ninja
 //! Turtle with Trample. "Michelangelo enters with a +1/+1 counter on him
 //! for each land you control." "When Michelangelo dies, return this card

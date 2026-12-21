@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grusilda, Monster Masher — `{3}{B}{R}` 4/4 Legendary Creature — Zombie
 //! Villain.
 //! Combined, enchanted, and equipped creatures you control have menace.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thraben Exorcism — `{1}{W}` instant. "Exile target Spirit,
 //! creature with disturb, or enchantment."
 

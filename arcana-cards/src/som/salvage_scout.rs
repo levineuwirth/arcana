@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Salvage Scout — `{W}` 1/1 white Human Scout.
 //! "{W}, Sacrifice this creature: Return target artifact card from your
 //! graveyard to your hand."

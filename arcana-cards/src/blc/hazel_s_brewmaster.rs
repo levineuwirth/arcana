@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hazel's Brewmaster — `{3}{B}` 3/4 Squirrel Warlock with Menace.
 //! "Whenever this creature enters or attacks, exile up to one target card from
 //! a graveyard and create a Food token. Foods you control have all activated

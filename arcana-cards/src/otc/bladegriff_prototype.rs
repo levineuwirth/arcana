@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bladegriff Prototype — `{5}` 3/2 Artifact Creature — Griffin with Flying.
 //!
 //! Oracle:

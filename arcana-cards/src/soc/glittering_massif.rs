@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glittering Massif — nonbasic land — Mountain Plains (Modern
 //! Horizons 3 class). "({T}: Add {R} or {W}.)", "This land enters
 //! tapped.", "Cycling {2}". A dual-typed tapland: two basic-land

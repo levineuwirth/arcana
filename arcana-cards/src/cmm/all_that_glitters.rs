@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! All That Glitters — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 for each artifact and/or
 //!  enchantment you control."

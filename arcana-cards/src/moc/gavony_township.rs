@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gavony Township — nonbasic land. "{T}: Add {C}." and
 //! "{2}{G}{W}, {T}: Put a +1/+1 counter on each creature you
 //! control."

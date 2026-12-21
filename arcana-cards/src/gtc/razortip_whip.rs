@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razortip Whip — `{2}` artifact.
 //! "{1}, {T}: This artifact deals 1 damage to target opponent or
 //! planeswalker." Wired as an any-target pinger; the opponent-or-

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! B.F.M. (Big Furry Monster) — black Un-card creature. The spec provides no
 //! mana cost or power/toughness, and the oracle text (two-card casting, "if one
 //! leaves the battlefield sacrifice the other", "can't be blocked except by

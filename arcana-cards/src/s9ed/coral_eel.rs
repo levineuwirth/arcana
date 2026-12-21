@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coral Eel — vanilla 2/1 blue creature for `{1}{U}`.
 //! Fish with no abilities; pure stats.
 

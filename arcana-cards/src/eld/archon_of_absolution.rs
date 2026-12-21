@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archon of Absolution — `{3}{W}` 3/2 Archon with Flying.
 //! Protection from white and the attack-tax static are GAP'd.
 

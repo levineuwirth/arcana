@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azor, the Lawbringer — `{2}{W}{W}{U}{U}` 6/6 Legendary Sphinx with
 //! Flying.
 //! "When Azor enters, each opponent can't cast instant or sorcery spells

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soothsayer Adept — `{1}{U}` 1/3 Merfolk Wizard.
 //! `{1}{U}, {T}: Draw a card, then discard a card.`
 

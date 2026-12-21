@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fyndhorn Druid — `{2}{G}` 2/2 green Elf Druid.
 //! "When this creature dies, if it was blocked this turn, you gain 4 life."
 //! GAP: "if it was blocked this turn" intervening-if condition not in engine.

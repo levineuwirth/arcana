@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mister Negative — `{5}{W}{B}` 5/5 Legendary Human Villain.
 //!
 //! * Vigilance, lifelink.

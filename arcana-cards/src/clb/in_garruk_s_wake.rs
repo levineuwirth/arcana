@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! In Garruk's Wake — `{7}{B}{B}` sorcery. "Destroy all creatures
 //! you don't control and all planeswalkers you don't control."
 

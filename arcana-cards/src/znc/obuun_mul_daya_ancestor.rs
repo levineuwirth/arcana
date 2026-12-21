@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obuun, Mul Daya Ancestor — `{1}{R}{G}{W}` 3/3 Legendary Creature — Elf
 //! Spirit (green/red/white).
 //!

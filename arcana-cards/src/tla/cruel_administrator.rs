@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cruel Administrator — `{3}{B}{R}` 5/4 Creature — Human Soldier.
 //! Raid — This creature enters with a +1/+1 counter on it if you attacked this
 //! turn.

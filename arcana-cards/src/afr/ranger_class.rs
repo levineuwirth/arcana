@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ranger Class — {1}{G} green Enchantment — Class.
 //! Level 1: "When this Class enters, create a 2/2 green Wolf creature token."
 //! Level 2 ({1}{G}): "Whenever you attack, put a +1/+1 counter on target

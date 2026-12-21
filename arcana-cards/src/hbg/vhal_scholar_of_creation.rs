@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vhal, Scholar of Creation — `{2}{G}{U}` 4/4 Legendary Human Wizard.
 //!
 //! * When this creature specializes, remove all study counters from it.

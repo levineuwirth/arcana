@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skittering Invasion — `{7}` Kindred Sorcery — Eldrazi. "Create
 //! five 0/1 colorless Eldrazi Spawn creature tokens. They have
 //! \"Sacrifice this token: Add {C}.\""

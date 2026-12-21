@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hagra Constrictor — `{2}{B}` 0/0 Snake.
 //! "This creature enters with two +1/+1 counters on it." (modeled as an
 //!  ETB trigger that adds the counters; the true "enters with" is a

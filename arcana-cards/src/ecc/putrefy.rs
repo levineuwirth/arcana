@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Putrefy — `{1}{B}{G}` instant. "Destroy target artifact or creature.
 //! It can't be regenerated." The "can't be regenerated" rider isn't a
 //! separate catalog primitive; the engine's destroy primitive is plain

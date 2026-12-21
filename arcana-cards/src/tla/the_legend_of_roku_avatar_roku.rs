@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Legend of Roku // Avatar Roku — transforming Saga.
 //!
 //! Front (The Legend of Roku, {2}{R}{R} Enchantment — Saga):

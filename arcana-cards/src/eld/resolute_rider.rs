@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Resolute Rider — `{W/B}{W/B}{W/B}{W/B}` 4/2 Human Knight (B/W).
 //!
 //! * `{W/B}{W/B}: This creature gains lifelink until end of turn.`

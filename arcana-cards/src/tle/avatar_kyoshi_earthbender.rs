@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avatar Kyoshi, Earthbender — `{5}{G}{G}{G}` 6/6 Legendary Creature —
 //! Human Avatar (G).
 //!

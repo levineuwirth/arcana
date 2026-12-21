@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Will, Scion of Peace — `{1}{W}{U}` 2/4 Legendary Human Wizard.
 //! Vigilance.
 //! {T}: Spells you cast this turn that are white and/or blue cost {X}

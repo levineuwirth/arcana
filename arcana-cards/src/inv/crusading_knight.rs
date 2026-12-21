@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crusading Knight — `{2}{W}{W}` 2/2 Human Knight.
 //!
 //! Oracle:

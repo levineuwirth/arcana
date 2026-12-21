@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Cockroach — vanilla 4/2 black creature for `{3}{B}`.
 //! No abilities; an Insect with power-skewed stats for four mana.
 

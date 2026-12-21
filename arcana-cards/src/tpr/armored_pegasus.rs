@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armored Pegasus — `{1}{W}` 1/2 Pegasus with Flying.
 //!
 //! # Rules references

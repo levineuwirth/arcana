@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hagra Crocodile — `{3}{B}` 3/1 Creature — Crocodile.
 //! This creature can't block.
 //! Landfall — Whenever a land you control enters, this creature gets +2/+2 until

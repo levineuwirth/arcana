@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vengeful Rebel — `{2}{B}` 3/2 Aetherborn Warrior.
 //! "Revolt — When this creature enters, if a permanent left the battlefield
 //! under your control this turn, target creature an opponent controls gets

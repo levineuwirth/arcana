@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mendicant Core, Guidelight — `{W}{U}` */3 Legendary Artifact Creature — Robot.
 //!
 //! * Mendicant Core's power is equal to the number of artifacts you control.

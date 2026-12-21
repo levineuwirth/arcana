@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Legend of Kuruk // Avatar Kuruk — {2}{U}{U} Enchantment — Saga (transforming DFC).
 //!
 //! Front (Saga):

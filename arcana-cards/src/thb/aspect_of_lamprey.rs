@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aspect of Lamprey — `{3}{B}` enchantment — Aura.
 //! "Enchant creature you control. When this Aura enters, target opponent
 //!  discards two cards. Enchanted creature has lifelink."

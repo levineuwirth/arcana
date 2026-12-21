@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lo and Li, Twin Tutors — `{4}{B}` 2/2 Legendary Human Advisor.
 //! "When Lo and Li enter, search your library for a Lesson or Noble
 //!  card, reveal it, put it into your hand, then shuffle.

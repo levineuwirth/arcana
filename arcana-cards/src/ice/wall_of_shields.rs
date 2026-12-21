@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Shields — `{3}` 0/4 colorless Artifact Creature — Wall.
 //! Defender, banding.
 //!

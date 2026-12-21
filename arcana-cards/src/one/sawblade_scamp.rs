@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sawblade Scamp — `{R}` 1/1 Phyrexian Beast.
 //! Haste.
 //! Whenever you cast a noncreature spell, put an oil counter on this creature.

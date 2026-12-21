@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strix Serenade — `{U}` instant. "Counter target artifact, creature,
 //! or planeswalker spell. Its controller creates a 2/2 blue Bird
 //! creature token with flying."

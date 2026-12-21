@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mahamoti Djinn — `{4}{U}{U}` 5/6 Djinn with Flying.
 //! A powerful blue flyer from Alpha; one of the largest
 //! creatures in the original set and a cornerstone of

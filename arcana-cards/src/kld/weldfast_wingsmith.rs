@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weldfast Wingsmith — `{3}{U}` 3/3 blue Human Artificer. "Whenever an artifact you
 //! control enters, this creature gains flying until end of turn."
 

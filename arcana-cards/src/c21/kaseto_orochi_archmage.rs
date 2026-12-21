@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaseto, Orochi Archmage — `{1}{G}{U}` 2/2 green/blue Legendary Snake Wizard.
 //! "{G}{U}: Target creature can't be blocked this turn. If that creature is
 //! a Snake, it gets +2/+2 until end of turn."

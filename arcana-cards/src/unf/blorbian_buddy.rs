@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blorbian Buddy — `{G}` 1/1 Alien Guest.
 //! Trample.
 //! "{G}, {T}: You get {TK} (a ticket counter)."

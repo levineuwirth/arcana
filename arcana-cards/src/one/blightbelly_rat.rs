@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blightbelly Rat — `{1}{B}` 2/2 Phyrexian Rat.
 //! Toxic 1; "When this creature dies, proliferate."
 

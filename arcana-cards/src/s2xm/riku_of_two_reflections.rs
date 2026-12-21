@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riku of Two Reflections — `{2}{G}{U}{R}` 2/2 Legendary Creature —
 //! Human Wizard.
 //! Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If

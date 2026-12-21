@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wirefly Hive — `{3}` artifact.
 //! "{3}, {T}: Flip a coin. If you win the flip, create a 2/2 colorless
 //! Insect artifact creature token with flying named Wirefly. If you

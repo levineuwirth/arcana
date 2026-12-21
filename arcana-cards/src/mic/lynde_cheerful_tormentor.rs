@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lynde, Cheerful Tormentor — `{1}{U}{B}{R}` 2/4 Legendary Human Warlock
 //! with Deathtouch.
 //! "Whenever a Curse is put into your graveyard from the battlefield, return

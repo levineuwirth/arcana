@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Naga Fleshcrafter — `{3}{U}` 0/0 Snake Shapeshifter.
 //! "You may have this creature enter as a copy of any creature on the
 //! battlefield." (GAP — enter-as-copy replacement is a static/replacement

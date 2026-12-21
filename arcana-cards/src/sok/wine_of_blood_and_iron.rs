@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wine of Blood and Iron — `{3}` artifact (Kamigawa: Neon Dynasty
 //! adjacent flavor; classic sac-rock pump).
 //! "{4}: Target creature gets +X/+0 until end of turn, where X is

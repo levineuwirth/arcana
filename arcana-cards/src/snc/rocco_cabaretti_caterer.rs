@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rocco, Cabaretti Caterer — `{X}{R}{G}{W}` 3/1 Legendary Creature — Elf Druid.
 //!
 //! * `When Rocco enters, if you cast it, you may search your library for a

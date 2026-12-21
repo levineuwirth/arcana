@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ardyn, the Usurper — `{5}{B}{B}{B}` 4/4 legendary black Elder Human
 //! Noble.
 //!

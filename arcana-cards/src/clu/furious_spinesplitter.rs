@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furious Spinesplitter — `{2}{R/G}{R/G}` 3/3 Ogre Warrior with Trample.
 //! "At the beginning of your end step, put a +1/+1 counter on this creature
 //! for each opponent who was dealt damage this turn."

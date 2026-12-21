@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Military Intelligence — `{1}{U}` enchantment.
 //! "Whenever you attack with two or more creatures, draw a card."
 //!

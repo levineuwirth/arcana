@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nullmage Advocate — `{2}{G}` 2/3 green Insect Druid. "{T}: Return two
 //! target cards from an opponent's graveyard to their hand. Destroy target
 //! artifact or enchantment."

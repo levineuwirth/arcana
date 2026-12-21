@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thraben Purebloods — vanilla 3/5 white creature for `{4}{W}`.
 //! Dog with no abilities; a high-toughness five-drop used as a basic white
 //! creature and Dog-subtype test-case in the seed set.

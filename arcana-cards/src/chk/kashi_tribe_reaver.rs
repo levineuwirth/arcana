@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kashi-Tribe Reaver — `{3}{G}` 3/2 Snake Warrior.
 //! "Whenever this creature deals combat damage to a creature, tap that creature
 //! and it doesn't untap during its controller's next untap step." plus

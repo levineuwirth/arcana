@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blinkmoth Urn — `{5}` artifact (Mirrodin, 2003).
 //! "At the beginning of each player's first main phase, if this
 //! artifact is untapped, that player adds {C} for each artifact they

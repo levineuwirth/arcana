@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urborg Panther — `{2}{B}` 2/2 Nightstalker Cat.
 //! "{B}, Sacrifice this creature: Destroy target creature blocking it.
 //! Sacrifice a creature named Feral Shadow, a creature named

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyrotechnics — `{4}{R}` sorcery. "Pyrotechnics deals 4 damage
 //! divided as you choose among any number of targets."
 //!

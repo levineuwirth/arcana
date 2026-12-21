@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chaotic Transformation — `{5}{R}` sorcery. "Exile up to one target
 //! artifact, up to one target creature, up to one target enchantment,
 //! up to one target planeswalker, and/or up to one target land. For each

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grayscaled Gharial — `{U}` 1/1 Crocodile with Islandwalk.
 //! Mirage common; a small aquatic reptile that navigates island waterways
 //! with ease.

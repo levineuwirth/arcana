@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight Rampager — `{4}{R}` 6/5 Artifact Creature — Knight.
 //!
 //! Trample.

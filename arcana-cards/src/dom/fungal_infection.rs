@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fungal Infection — `{B}` instant. "Target creature gets -1/-1 until
 //! end of turn. Create a 1/1 green Saproling creature token."
 

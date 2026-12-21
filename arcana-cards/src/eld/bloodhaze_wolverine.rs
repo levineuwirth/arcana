@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodhaze Wolverine — `{1}{R}` 2/1 red Creature — Wolverine.
 //! "Whenever you draw your second card each turn, this creature gets +1/+1
 //! and gains first strike until end of turn."

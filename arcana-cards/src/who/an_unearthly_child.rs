@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! An Unearthly Child — `{1}{U}{U}` blue Enchantment — Saga.
 //! I, II, III — Reveal cards from the top of your library until you reveal a Doctor card, a card with
 //!   doctor's companion, or a Vehicle card. Put that card into your hand and the rest on the bottom.

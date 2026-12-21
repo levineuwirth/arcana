@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Child of Alara — `{W}{U}{B}{R}{G}` 6/6 Legendary Creature — Avatar.
 //!
 //! Oracle:

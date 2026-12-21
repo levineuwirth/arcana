@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Somnophore — `{2}{U}{U}` 2/2 Illusion with Flying.
 //! "Whenever this creature deals damage to a player, tap target creature
 //! that player controls. That creature doesn't untap during its

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Curious Killbot — vanilla colorless 2/1 artifact creature for `{2}`. A
 //! Killbot with no abilities, pure stats.
 

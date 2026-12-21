@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mind Maggots — `{3}{B}` 2/2 black Insect. "When this creature enters,
 //! discard any number of creature cards. For each card discarded this way,
 //! put two +1/+1 counters on this creature."

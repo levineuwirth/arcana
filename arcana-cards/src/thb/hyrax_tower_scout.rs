@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hyrax Tower Scout — `{2}{G}` 3/3 green Human Scout creature.
 //! "When this creature enters, untap target creature."
 

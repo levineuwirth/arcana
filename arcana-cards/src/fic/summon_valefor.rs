@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Valefor — `{4}{U}` blue Enchantment Creature — Saga Drake. 5/4. Flying.
 //! I — Sonic Wings — Each opponent chooses a creature with the greatest mana
 //!     value among creatures they control. Return those creatures to owners' hands.

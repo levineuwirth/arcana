@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! See Beyond — `{1}{U}` sorcery. "Draw two cards, then shuffle a card
 //! from your hand into your library." Only the draw is expressible; the
 //! shuffle-back is gapped.

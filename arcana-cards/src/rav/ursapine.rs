@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ursapine — `{3}{G}{G}` 3/3 green Beast.
 //! "{G}: Target creature gets +1/+1 until end of turn."
 

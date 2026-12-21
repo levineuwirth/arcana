@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murmuring Mystic — `{3}{U}` 1/5 blue Human Wizard creature.
 //! "Whenever you cast an instant or sorcery spell, create a 1/1 blue Bird Illusion
 //! creature token with flying."

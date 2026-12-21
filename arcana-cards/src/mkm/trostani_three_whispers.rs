@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trostani, Three Whispers — `{G}{G/W}{W}` 4/4 Legendary Creature — Dryad.
 //! {1}{G}: Target creature gains deathtouch until end of turn.
 //! {G/W}: Target creature gains vigilance until end of turn.

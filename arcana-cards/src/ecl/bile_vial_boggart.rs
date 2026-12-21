@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bile-Vial Boggart — `{B}` 1/1 black creature. "When this creature dies,
 //! put a -1/-1 counter on up to one target creature."
 

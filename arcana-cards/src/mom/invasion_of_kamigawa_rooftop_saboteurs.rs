@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Kamigawa // Rooftop Saboteurs
 //!
 //! Front face: `{3}{U}` Battle — Siege with 4 defense counters.

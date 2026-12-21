@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Copperline Gorge — Land (Scars of Mirrodin fast land).
 //! "This land enters tapped unless you control two or fewer other
 //! lands." and "{T}: Add {R} or {G}." The fast-land condition is wired

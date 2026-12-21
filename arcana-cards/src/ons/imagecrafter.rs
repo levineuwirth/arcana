@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imagecrafter — `{U}` 1/1 Human Wizard.
 //! `{T}:` Choose a creature type other than Wall. Target creature becomes
 //! that type until end of turn.

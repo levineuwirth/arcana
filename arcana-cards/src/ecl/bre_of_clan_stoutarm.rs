@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bre of Clan Stoutarm — `{2}{R}{W}` 4/4 Legendary Creature — Giant Warrior.
 //!
 //! * `{1}{W}, {T}: Another target creature you control gains flying and

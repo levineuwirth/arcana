@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evangel of Synthesis — `{U}{B}` 2/3 Phyrexian Human Cleric.
 //! When this creature enters, draw a card, then discard a card.
 //! As long as you've drawn two or more cards this turn, it gets +1/+0 and has

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hostile Minotaur — `{3}{R}` 3/3 Minotaur with Haste.
 //! Core Set 2019 common; a solid red beater that can attack
 //! immediately the turn it enters play due to Haste.

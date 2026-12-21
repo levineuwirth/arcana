@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadpool, Trading Card — `{2}{B}{R}` 5/3 Legendary Creature —
 //! Mutant Mercenary Hero.
 //! As Deadpool enters, you may exchange his text box and another

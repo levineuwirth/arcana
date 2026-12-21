@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patriar's Humiliation — `{W}` instant. "Target creature
 //! perpetually loses all abilities, then Patriar's Humiliation deals
 //! damage to it equal to the number of creatures you control."

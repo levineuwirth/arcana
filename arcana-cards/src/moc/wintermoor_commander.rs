@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wintermoor Commander — `{W}{B}` 2/* Human Knight with Deathtouch.
 //! "Wintermoor Commander's toughness is equal to the number of Knights you
 //!  control." (a characteristic-defining toughness — `*`)

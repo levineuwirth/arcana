@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Acid Web Spider — `{3}{G}{G}` 3/5 Spider with Reach.
 //! "When this creature enters, you may destroy target Equipment."
 //!

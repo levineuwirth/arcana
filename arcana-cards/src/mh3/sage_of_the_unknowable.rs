@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage of the Unknowable — `{1}{U}` 0/4 blue Human Wizard.
 //! "{T}: Add {C}. Spend this mana only to cast a colorless spell or to
 //! activate an ability."

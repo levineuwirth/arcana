@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Into the Night — `{3}{R}` sorcery. "It becomes night. Discard any
 //! number of cards, then draw that many cards plus one."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bogardan Firefiend — `{2}{R}` 2/1 red Elemental Spirit.
 //! "When this creature dies, it deals 2 damage to target creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lazier Goblin — `{R}` 2/1 Goblin.
 //!
 //! Oracle:

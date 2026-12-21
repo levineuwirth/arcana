@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devoted Grafkeeper // Departed Soulkeeper — `{W}{U}` Human Peasant 2/1 (front).
 //!
 //! Front:

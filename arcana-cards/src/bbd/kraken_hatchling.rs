@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kraken Hatchling — vanilla 0/4 blue creature for `{U}`.
 //! Kraken with no abilities; pure stats.
 

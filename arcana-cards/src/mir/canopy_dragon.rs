@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Canopy Dragon — `{4}{G}{G}` 4/4 green Dragon with Trample.
 //!
 //! * Trample (keyword line).

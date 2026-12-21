@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pestilent Souleater — `{5}` 3/3 colorless Artifact Creature — Phyrexian Insect.
 //! "{B/P}: This creature gains infect until end of turn."
 //! GAP: {B/P} (Phyrexian mana) not in ManaCost; Infect not in KeywordAbility.

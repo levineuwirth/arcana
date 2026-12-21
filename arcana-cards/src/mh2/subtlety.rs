@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Subtlety — `{2}{U}{U}` 3/3 Elemental Incarnation with Flash and Flying.
 //!
 //! "When this creature enters, choose up to one target creature spell or

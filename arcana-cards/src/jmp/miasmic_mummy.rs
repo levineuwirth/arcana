@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Miasmic Mummy — `{1}{B}` 2/2 black Zombie Jackal.
 //! "When this creature enters, each player discards a card."
 

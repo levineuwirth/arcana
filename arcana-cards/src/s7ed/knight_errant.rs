@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight Errant — vanilla 2/2 white creature for `{1}{W}`.
 //! A Human Knight with no abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plated Crusher — `{4}{G}{G}{G}` 7/6 green Beast with Trample and
 //! Hexproof. A pure keyword vanilla-plus: both abilities are base
 //! characteristics on the card, so nothing beyond listing them in

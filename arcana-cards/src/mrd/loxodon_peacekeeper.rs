@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loxodon Peacekeeper — `{1}{W}` 4/4 Creature — Elephant Soldier.
 //!
 //! Oracle:

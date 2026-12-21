@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Solemn Offering — `{2}{W}` sorcery. "Destroy target artifact or
 //! enchantment. You gain 4 life."
 

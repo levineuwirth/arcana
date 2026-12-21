@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gigantic Big Bear — `{5}{G}{G}` 10/7 Bear with Hexproof and Haste.
 //! "This spell can't be countered.
 //! Hexproof, haste"

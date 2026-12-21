@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cho-Manno's Blessing — `{W}{W}` enchantment — Aura.
 //! "Flash. Enchant creature. As this Aura enters, choose a color. Enchanted
 //!  creature has protection from the chosen color. This effect doesn't

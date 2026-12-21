@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A recorded game replayed on this build's engine.
 //!
 //! `GameState` cannot be serialized, so a position is rebuilt by stepping the

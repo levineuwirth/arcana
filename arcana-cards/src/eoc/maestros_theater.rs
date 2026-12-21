@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maestros Theater — nonbasic land. "When this land enters, sacrifice
 //! it. When you do, search your library for a basic Island, Swamp, or
 //! Mountain card, put it onto the battlefield tapped, then shuffle and

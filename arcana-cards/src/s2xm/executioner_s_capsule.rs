@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Executioner's Capsule — `{B}` artifact.
 //! "{1}{B}, {T}, Sacrifice this artifact: Destroy target nonblack
 //! creature."

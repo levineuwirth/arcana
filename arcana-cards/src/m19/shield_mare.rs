@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shield Mare — `{1}{W}{W}` 2/3 Creature — Horse.
 //!
 //! * "This creature can't be blocked by red creatures." — color-filtered

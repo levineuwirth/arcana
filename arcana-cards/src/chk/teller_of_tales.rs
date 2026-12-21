@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teller of Tales — `{3}{U}{U}` 3/3 Spirit with Flying.
 //! "Flying
 //!  Whenever you cast a Spirit or Arcane spell, you may tap or untap

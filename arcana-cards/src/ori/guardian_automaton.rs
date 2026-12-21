@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian Automaton — `{4}` 3/3 Artifact Creature — Construct.
 //! "When this creature dies, you gain 3 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiritual Guardian — `{3}{W}{W}` 3/4 white Spirit creature.
 //! "When this creature enters, you gain 4 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Guide — `{R}` 2/2 Creature — Goblin Scout with Haste.
 //! "Whenever this creature attacks, defending player reveals the top
 //!  card of their library. If it's a land card, that player puts it

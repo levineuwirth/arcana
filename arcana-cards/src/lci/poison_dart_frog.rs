@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Poison Dart Frog — `{1}{G}` 1/1 Frog with Reach.
 //!
 //! Oracle:

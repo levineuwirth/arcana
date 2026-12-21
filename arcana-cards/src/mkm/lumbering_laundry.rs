@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lumbering Laundry — `{5}` 4/5 Artifact Creature — Golem.
 //!
 //! * `{2}: Until end of turn, you may look at face-down creatures you don't control any

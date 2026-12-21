@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Thornmantle Striker — `{3}{B}` 4/3 Creature — Elf Rogue.
 //! "When Thornmantle Striker enters, choose one —
 //!  • Remove X counters from target permanent, where X is the number of Elves

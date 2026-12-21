@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Basilica Bell-Haunt — `{W}{W}{B}{B}` 3/4 white-black Spirit.
 //! "When this creature enters, each opponent discards a card and you gain 3 life."
 

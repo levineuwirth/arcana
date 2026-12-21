@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pendelhaven — Legendary Land (Legends, 1994).
 //! "{T}: Add {G}." and "{T}: Target 1/1 creature gets +1/+2 until end of
 //! turn." The 1/1 restriction is approximated with power == 1 and

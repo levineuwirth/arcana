@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pietra, Crafter of Clowns — `{1}{R}{W}` 3/2 Legendary Human Clown Artificer.
 //! Haste.
 //! Robots you control get +1/+1.

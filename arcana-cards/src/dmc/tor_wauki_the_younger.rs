@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tor Wauki the Younger — `{3}{B}{R}` 3/3 Legendary Human Archer.
 //! "Reach, lifelink. If another source you control would deal noncombat
 //! damage ... it deals that much plus 1 instead. Whenever you cast an

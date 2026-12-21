@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spincrusher — `{2}` 0/2 Artifact Creature — Construct.
 //! "Whenever this creature blocks, put a +1/+1 counter on it."
 //! "Remove a +1/+1 counter from this creature: This creature can't be

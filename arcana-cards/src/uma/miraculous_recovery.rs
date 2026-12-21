@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Miraculous Recovery — `{4}{W}` instant. Return target creature card
 //! from your graveyard to the battlefield. Put a +1/+1 counter on it.
 

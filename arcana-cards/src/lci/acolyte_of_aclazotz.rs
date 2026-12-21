@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Acolyte of Aclazotz — `{2}{B}` 1/4 Vampire Cleric.
 //! `{T}, Sacrifice another creature or artifact: Each opponent loses 1 life and you gain
 //! 1 life.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rage Nimbus — `{2}{R}` 5/3 Elemental with Defender and Flying.
 //! `{1}{R}: Target creature attacks this turn if able.`
 //! The "attacks this turn if able" clause installs a `must_attack`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flowstone Crusher — `{3}{R}{R}` 4/4 Creature — Beast.
 //! `{R}: This creature gets +1/-1 until end of turn.`
 

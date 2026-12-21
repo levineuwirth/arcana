@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peculiar Lighthouse — nonbasic land (Duskmourn: House of Horror,
 //! 2024). "This land enters tapped unless a player has 13 or less life."
 //! and "{T}: Add {U} or {R}." The conditional enters-tapped ("unless a

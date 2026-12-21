@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plated Wurm — vanilla 4/5 green creature for `{4}{G}`. A
 //! Wurm with no abilities, pure stats.
 

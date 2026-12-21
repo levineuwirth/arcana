@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood-Chin Rager — `{1}{B}` 2/2 Human Warrior. "Whenever this
 //! creature attacks, Warrior creatures you control gain menace until end
 //! of turn."

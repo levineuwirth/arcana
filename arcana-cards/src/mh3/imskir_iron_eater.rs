@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imskir Iron-Eater — `{6}{B}{R}` 5/5 Legendary Demon.
 //! Affinity for artifacts (keyword — GAP, cost reduction not expressible).
 //! ETB: draw X / lose X life, X = half the number of artifacts you control.

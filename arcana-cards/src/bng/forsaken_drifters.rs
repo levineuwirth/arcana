@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forsaken Drifters — `{3}{B}` 4/2 black Zombie. "When this creature dies,
 //! mill four cards."
 

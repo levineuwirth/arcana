@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dictation Quillograph — Artifact — Contraption (Unstable, 2017).
 //! "Whenever you crank this Contraption, until end of turn, target
 //! creature gains 'Whenever this creature deals combat damage to a

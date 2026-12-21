@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rushing-Tide Zubera — `{2}{U}{U}` 3/3 blue Creature — Zubera Spirit.
 //! "When this creature dies, if 4 or more damage was dealt to it this turn,
 //! draw three cards."

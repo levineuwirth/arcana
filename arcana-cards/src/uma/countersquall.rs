@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Countersquall — `{U}{B}` instant. "Counter target noncreature spell. Its
 //! controller loses 2 life."
 

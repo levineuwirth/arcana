@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Metalworker — `{3}` 1/2 colorless Artifact Creature — Construct.
 //! "{T}: Reveal any number of artifact cards in your hand. Add {C}{C} for
 //! each card revealed this way."

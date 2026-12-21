@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prey Upon — `{G}` sorcery, "Target creature you control fights
 //! target creature you don't control." A two-target fight spell.
 

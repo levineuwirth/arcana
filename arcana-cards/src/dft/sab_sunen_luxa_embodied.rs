@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sab-Sunen, Luxa Embodied — `{3}{G}{U}` 6/6 Legendary Creature — God.
 //! Reach, trample, indestructible. "Can't attack or block unless it has an
 //! even number of counters on it." "At the beginning of your first main

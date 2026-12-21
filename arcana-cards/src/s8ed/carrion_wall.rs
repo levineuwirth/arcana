@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carrion Wall — `{1}{B}{B}` 3/2 Creature — Wall.
 //! Defender.
 //! {1}{B}: Regenerate this creature.

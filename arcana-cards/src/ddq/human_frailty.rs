@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Human Frailty — `{B}` instant. "Destroy target Human creature."
 
 use arcana_core::effects::Effect;

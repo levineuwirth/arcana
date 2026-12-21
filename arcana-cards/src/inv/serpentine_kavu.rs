@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serpentine Kavu — `{4}{G}` 4/4 Kavu.
 //! `{R}: This creature gains haste until end of turn.`
 

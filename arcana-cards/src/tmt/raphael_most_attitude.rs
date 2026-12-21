@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raphael, Most Attitude — `{3}{R}` 4/3 Legendary Mutant Ninja Turtle with
 //! Menace. Alliance: when another creature you control enters, you may exile
 //! the top card of your library. Attack: you may play cards exiled with it.

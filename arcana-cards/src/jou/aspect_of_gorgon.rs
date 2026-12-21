@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aspect of Gorgon — `{2}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+3 and has deathtouch."
 //!

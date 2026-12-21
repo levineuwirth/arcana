@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lambholt Harrier — `{1}{R}` 2/2 red Wolf.
 //! "{3}{R}: Target creature can't block this turn."
 

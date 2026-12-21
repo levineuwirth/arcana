@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volition Reins — `{3}{U}{U}{U}` enchantment — Aura.
 //! "Enchant permanent. When this Aura enters, if enchanted permanent is
 //!  tapped, untap it. You control enchanted permanent."

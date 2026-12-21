@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murasa Rootgrazer — `{G}{W}` 2/3 Beast with Vigilance.
 //! "{T}: You may put a basic land card from your hand onto the
 //!  battlefield.

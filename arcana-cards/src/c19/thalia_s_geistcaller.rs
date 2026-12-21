@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thalia's Geistcaller — `{2}{W}` 3/1 Human Cleric with Lifelink.
 //! "Lifelink
 //!  Whenever you cast a spell from your graveyard, create a 1/1 white Spirit

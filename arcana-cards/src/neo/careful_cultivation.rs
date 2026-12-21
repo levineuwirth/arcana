@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Careful Cultivation — `{2}{G}` enchantment — Aura.
 //! "Enchant artifact or creature. As long as enchanted permanent is a creature,
 //!  it gets +1/+3 and has reach and '{T}: Add {G}{G}.' Channel — {1}{G},

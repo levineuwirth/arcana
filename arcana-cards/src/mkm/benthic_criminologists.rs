@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benthic Criminologists — `{4}{U}` 4/5 blue Creature — Merfolk Wizard.
 //! "Whenever this creature enters or attacks, you may sacrifice an artifact.
 //! If you do, draw a card."

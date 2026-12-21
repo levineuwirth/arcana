@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nyx Herald — `{2}{G}` 2/3 green Enchantment Creature — Centaur Shaman.
 //! "At the beginning of combat on your turn, target enchanted creature or
 //! enchantment creature you control gets +1/+1 and gains trample until end

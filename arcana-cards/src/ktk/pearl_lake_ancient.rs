@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pearl Lake Ancient — `{5}{U}{U}` 6/7 Leviathan with Flash.
 //! "This spell can't be countered." Prowess. "Return three lands you
 //! control to their owner's hand: Return this creature to its owner's

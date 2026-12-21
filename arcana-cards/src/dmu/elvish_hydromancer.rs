@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Hydromancer — `{2}{G}` 3/2 Elf Wizard.
 //!
 //! Oracle:

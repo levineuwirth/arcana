@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaslem's Stonetree // Kaslem's Strider
 //!
 //! Front face (Artifact): When this artifact enters, look at the top six cards

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woeleecher — `{5}{W}` 3/5 Creature — Elemental.
 //! `{W}, {T}: Remove a -1/-1 counter from target creature. If you do, you gain 2 life.`
 

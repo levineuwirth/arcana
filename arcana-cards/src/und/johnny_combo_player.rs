@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Johnny, Combo Player — `{2}{U}{U}` 1/1 blue Legendary Human Gamer.
 //! "{4}: Search your library for a card, put that card into your hand, then shuffle."
 

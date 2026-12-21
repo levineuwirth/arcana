@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulcage Fiend — `{1}{B}{B}` 3/2 black Demon creature.
 //! "When this creature dies, each player loses 3 life."
 

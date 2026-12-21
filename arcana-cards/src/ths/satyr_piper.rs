@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Satyr Piper — `{2}{G}` 2/1 green Satyr Rogue.
 //! "{3}{G}: Target creature must be blocked this turn if able."
 //!

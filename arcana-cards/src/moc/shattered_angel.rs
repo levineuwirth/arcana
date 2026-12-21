@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shattered Angel — `{3}{W}{W}` 3/3 Phyrexian Angel with Flying.
 //! "Whenever a land an opponent controls enters, you may gain 3 life."
 //! The "may" is a resolution-time choice with no dedicated primitive;

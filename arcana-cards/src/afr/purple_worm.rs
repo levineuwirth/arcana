@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Purple Worm — `{5}{G}{G}` 8/7 Worm with Ward {2}. "This spell costs {2}
 //! less to cast if a creature died this turn." (cast-cost modifier — GAP'd.)
 

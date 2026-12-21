@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tam, Mindful First-Year — `{1}{G/U}` 2/2 Legendary Gorgon Wizard.
 //! "Each other creature you control has hexproof from each of its colors." (static — GAP).
 //! "{T}: Target creature you control becomes all colors until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thriving Bluff — nonbasic land (Jumpstart thriving land).
 //! "This land enters tapped. As it enters, choose a color other than red."
 //! and "{T}: Add {R} or one mana of the chosen color." Enters-tapped via

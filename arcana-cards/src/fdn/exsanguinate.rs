@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exsanguinate — `{X}{B}{B}` sorcery.
 //! "Each opponent loses X life. You gain life equal to the life lost this way."
 

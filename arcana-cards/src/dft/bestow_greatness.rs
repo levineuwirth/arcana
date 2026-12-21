@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bestow Greatness — `{2}{G}` instant. "Target creature gets +4/+4
 //! and gains trample until end of turn."
 

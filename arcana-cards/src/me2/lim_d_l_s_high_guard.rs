@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lim-Dûl's High Guard — `{1}{B}{B}` 2/1 Skeleton.
 //! First strike.
 //! {1}{B}: Regenerate this creature.

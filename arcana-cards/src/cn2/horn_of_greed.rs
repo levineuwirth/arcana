@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horn of Greed — `{3}` artifact.
 //! "Whenever a player plays a land, that player draws a card."
 //!

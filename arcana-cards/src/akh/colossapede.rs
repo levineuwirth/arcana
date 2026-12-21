@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colossapede — vanilla 5/5 green creature for `{4}{G}`.
 //! No abilities; pure stats. Creature type: Insect.
 

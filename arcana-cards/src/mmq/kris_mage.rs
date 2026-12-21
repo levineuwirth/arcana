@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kris Mage — `{R}` 1/1 Human Spellshaper. "{R}, {T}, Discard a card:
 //! This creature deals 1 damage to any target." A Spellshaper pinger:
 //! mana + tap + a chosen discard pays for an any-target ping.

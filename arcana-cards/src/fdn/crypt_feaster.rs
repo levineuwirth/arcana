@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crypt Feaster — `{3}{B}` 3/4 Creature — Zombie with Menace.
 //! "Threshold — Whenever this creature attacks, if there are seven or more cards in
 //!  your graveyard, this creature gets +2/+0 until end of turn."

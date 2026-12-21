@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cylian Sunsinger — `{1}{G}` 2/2 green Elf Shaman. "{R}{G}{W}: This creature
 //! and each other creature with the same name as it get +3/+3 until end of turn."
 //!

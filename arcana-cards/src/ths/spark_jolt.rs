@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spark Jolt — `{R}` instant. "Spark Jolt deals 1 damage to any
 //! target. Scry 1."
 

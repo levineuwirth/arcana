@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jedit's Dragoons — `{5}{W}` 2/5 Cat Soldier.
 //! Vigilance.
 //! When this creature enters, you gain 4 life.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lord of the Undead — `{1}{B}{B}` 2/2 Zombie.
 //! Other Zombie creatures get +1/+1.
 //! {1}{B}, {T}: Return target Zombie card from your graveyard to your hand.

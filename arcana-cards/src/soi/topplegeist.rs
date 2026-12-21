@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Topplegeist — `{W}` 1/1 Spirit with Flying.
 //! When it enters, tap target creature an opponent controls.
 //! Delirium upkeep tap GAP'd (no four-card-types-in-graveyard predicate).

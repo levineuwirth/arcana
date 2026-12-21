@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Violet Pall — `{4}{B}` kindred instant — Faerie. "Destroy target
 //! nonblack creature. Create a 1/1 black Faerie Rogue creature token
 //! with flying."

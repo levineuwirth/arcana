@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aethersnipe — `{5}{U}` 4/4 Elemental.
 //!
 //! "When this creature enters, return target nonland permanent to its

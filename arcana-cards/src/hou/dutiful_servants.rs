@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dutiful Servants — vanilla 2/5 white creature for `{3}{W}`.
 //! A Zombie with no abilities; pure stats.
 

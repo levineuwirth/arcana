@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saint Traft and Rem Karolus — `{U}{R}{W}` 3/4 Legendary Spirit Human.
 //! Becomes-tapped: create an escalating token (1st Human, 2nd Spirit, 3rd
 //! Angel). Cast a spell with convoke: untap this creature.

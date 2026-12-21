@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Well of Knowledge — `{3}` artifact (Weatherlight).
 //! "{2}: Draw a card. Any player may activate this ability but only during
 //! their draw step."

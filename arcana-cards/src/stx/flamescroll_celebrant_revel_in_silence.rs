@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flamescroll Celebrant // Revel in Silence — MDFC.
 //! Front: `{1}{R}` Creature — Human Shaman 2/1.
 //!   Whenever an opponent activates an ability that isn't a mana ability,

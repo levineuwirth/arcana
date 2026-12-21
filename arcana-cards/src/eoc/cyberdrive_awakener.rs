@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cyberdrive Awakener — `{5}{U}` 4/4 blue Artifact Creature — Construct.
 //!
 //! Oracle:

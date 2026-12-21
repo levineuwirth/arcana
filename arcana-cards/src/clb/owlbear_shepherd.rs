@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Owlbear Shepherd — `{2}{G}` 1/4 green Creature — Goblin Druid.
 //! "At the beginning of your end step, if creatures you control have total
 //! power 8 or greater, draw a card."

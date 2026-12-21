@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nessian Hornbeetle — `{1}{G}` 2/2 green creature. "At the beginning of
 //! combat on your turn, if you control another creature with power 4 or
 //! greater, put a +1/+1 counter on this creature."

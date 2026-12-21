@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anafenza, Unyielding Lineage — `{2}{W}` 2/2 Legendary Spirit Soldier with
 //! Flash and First strike.
 //! "Whenever another nontoken creature you control dies, Anafenza endures 2.

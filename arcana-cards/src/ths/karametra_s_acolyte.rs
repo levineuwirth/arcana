@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karametra's Acolyte — `{3}{G}` 1/4 green Human Druid.
 //! "{T}: Add an amount of {G} equal to your devotion to green."
 //! GAP: "devotion to green" (count {G} pips in mana costs of permanents you control)

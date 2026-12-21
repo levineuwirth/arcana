@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stage 2 card sweep: exercise the definitions used by the full registry.
 
 use arcana_core::actions::Action;

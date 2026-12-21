@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iona's Blessing — `{3}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2, has vigilance, and can
 //!  block an additional creature each combat."

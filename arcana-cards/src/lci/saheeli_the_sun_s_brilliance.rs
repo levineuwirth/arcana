@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saheeli, the Sun's Brilliance — `{U}{R}` 2/2 blue/red Legendary
 //! Creature — Human Artificer. "{U}{R}, {T}: Create a token that's a copy
 //! of another target creature or artifact you control, except it's an

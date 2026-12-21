@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guile — `{3}{U}{U}{U}` 6/6 Elemental Incarnation.
 //! This creature can't be blocked except by three or more creatures. (GAP.)
 //! If a spell or ability you control would counter a spell, instead exile that

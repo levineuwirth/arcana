@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swarm of Bloodflies — `{4}{B}` 0/0 Insect with Flying.
 //! This creature enters with two +1/+1 counters on it.
 //! Whenever another creature dies, put a +1/+1 counter on this creature.

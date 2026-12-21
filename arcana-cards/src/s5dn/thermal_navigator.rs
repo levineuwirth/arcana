@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thermal Navigator — `{3}` 2/2 colorless Artifact Creature — Construct.
 //! "Sacrifice an artifact: This creature gains flying until end of turn."
 //!

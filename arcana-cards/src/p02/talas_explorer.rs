@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talas Explorer — `{1}{U}` 1/1 Human Pirate Scout with Flying.
 //!
 //! Oracle:

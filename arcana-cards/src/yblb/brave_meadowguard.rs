@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brave Meadowguard — `{1}{R}` 1/1 red Mouse Soldier.
 //! "When Brave Meadowguard enters, conjure a card named Might of the Meek
 //! into your hand." (Conjure — see GAP)

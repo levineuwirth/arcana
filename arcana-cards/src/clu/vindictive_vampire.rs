@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vindictive Vampire — `{3}{B}` 2/3 black Vampire creature.
 //! "Whenever another creature you control dies, this creature deals
 //! 1 damage to each opponent and you gain 1 life." Models the

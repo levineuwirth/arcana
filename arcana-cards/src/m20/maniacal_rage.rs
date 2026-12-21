@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maniacal Rage — `{1}{R}` enchantment — Aura.
 //! "Enchant creature
 //!  Enchanted creature gets +2/+2 and can't block."

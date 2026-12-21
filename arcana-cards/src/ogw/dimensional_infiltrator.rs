@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dimensional Infiltrator — `{1}{U}` 2/1 colorless Eldrazi (Devoid) with Flash
 //! and Flying.
 //! "Devoid. Flash. Flying. {1}{C}: Target opponent exiles the top card of their

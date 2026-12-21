@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hellkite Charger — `{4}{R}{R}` 5/5 Dragon with Flying and Haste.
 //! "Whenever this creature attacks, you may pay {5}{R}{R}. If you do, untap all
 //! attacking creatures and after this phase, there is an additional combat phase."

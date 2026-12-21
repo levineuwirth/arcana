@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonin Sun Standard — `{2}` artifact.
 //! "{1}{W}: Creatures you control get +1/+1 until end of turn." Board-wide
 //! pump via `Effect::ForEach` over `script::ids_matching`.

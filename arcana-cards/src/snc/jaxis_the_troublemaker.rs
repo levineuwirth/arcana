@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jaxis, the Troublemaker — `{3}{R}` 2/3 Legendary Human Warrior.
 //! "{R}, {T}, Discard a card: Create a token that's a copy of another
 //!  target creature you control. It gains haste and 'When this token dies,

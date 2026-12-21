@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Sorin, Imperious Bloodlord — `{2}{B}` legendary planeswalker,
 //! starting loyalty 3. Subtype Sorin. (Alchemy rebalance variant.)
 //!

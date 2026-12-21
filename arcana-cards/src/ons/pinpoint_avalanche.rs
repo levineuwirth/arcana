@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pinpoint Avalanche — `{3}{R}{R}` instant. "Pinpoint Avalanche
 //! deals 4 damage to target creature. The damage can't be prevented."
 //!

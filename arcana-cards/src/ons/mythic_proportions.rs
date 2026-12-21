@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mythic Proportions — `{4}{G}{G}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +8/+8 and has trample."
 //!

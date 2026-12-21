@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soaring Stoneglider — `{2}{W}` 4/3 Elephant Cleric with Flying and
 //! Vigilance. Its additional casting cost (exile two cards from your
 //! graveyard or pay {1}{W}) is an unexpressible alternative additional

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steelswarm Operator — `{1}{U}` 1/1 Artifact Creature — Robot Soldier.
 //! Flying.
 //! `{T}: Add {U}. Spend this mana only to cast an artifact spell.`

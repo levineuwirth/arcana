@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Satya, Aetherflux Genius — `{1}{U}{R}{W}` 3/5 Legendary Human Artificer.
 //! Menace, haste.
 //! Whenever Satya attacks, create a tapped and attacking token that's a copy

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Druid of the Emerald Grove — `{3}{G}` 2/2 Dwarf Druid.
 //! ETB: search for up to two basic lands, reveal, then roll a d20 with tiered
 //! outcomes (hand / battlefield split). The d20 roll + tiered dispatch is not

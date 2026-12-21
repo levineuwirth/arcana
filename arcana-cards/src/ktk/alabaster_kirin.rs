@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alabaster Kirin — `{3}{W}` 2/3 Kirin with Flying and Vigilance.
 //!
 //! # Rules references

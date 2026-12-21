@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kratos, Stoic Father — `{2}{R}{W}` 4/4 Legendary God Warrior (R/W).
 //!
 //! Oracle:

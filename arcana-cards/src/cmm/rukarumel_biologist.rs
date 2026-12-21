@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rukarumel, Biologist — `{W}{U}{B}{R}{G}` 3/3 Legendary Human Wizard.
 //! As it enters, choose a creature type (GAP). Type-grant static (GAP).
 //! {3}, {T}: Create a 1/1 colorless Sliver creature token.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Take Heart — `{W}` instant. "Target creature gets +2/+2 until end
 //! of turn. You gain 1 life for each attacking creature you control."
 //!

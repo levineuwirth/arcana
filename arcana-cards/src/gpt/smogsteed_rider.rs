@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smogsteed Rider — `{2}{B}{B}` 2/2 black Human Wizard.
 //! "Whenever this creature attacks, each other attacking creature gains fear until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Black Panther, Wakandan King — `{G}{W}` 2/2 Legendary Human Noble Hero.
 //!
 //! "First strike

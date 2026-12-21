@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kongming's Contraptions — `{3}{W}` 2/4 white Human Soldier.
 //! "{T}: This creature deals 2 damage to target attacking creature. Activate only
 //! during declare attackers step and only if you've been attacked."

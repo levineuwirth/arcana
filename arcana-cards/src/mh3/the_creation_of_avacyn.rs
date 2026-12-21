@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Creation of Avacyn — `{1}{B}{B}` black Enchantment — Saga.
 //! I — Search library for a card, exile it face down, then shuffle.
 //! II — Turn the exiled card face up. If a creature, lose life equal to its mana value.

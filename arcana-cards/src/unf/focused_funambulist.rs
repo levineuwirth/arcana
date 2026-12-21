@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Focused Funambulist — `{1}{U}` 2/1 Human Performer with Flash.
 //! "As this creature enters, you may put an art sticker on the empty
 //! side of the balancing pole. When you do, ask a person outside the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Path of Discovery — `{3}{G}` enchantment.
 //! "Whenever a creature you control enters, it explores. (Reveal the top
 //! card of your library. Put that card into your hand if it's a land.

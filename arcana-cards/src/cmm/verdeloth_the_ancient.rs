@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Verdeloth the Ancient — `{4}{G}{G}` Legendary 4/7 Treefolk.
 //! "Kicker {X}. Saproling creatures and other Treefolk creatures get +1/+1.
 //! When Verdeloth enters, if it was kicked, create X 1/1 green Saproling

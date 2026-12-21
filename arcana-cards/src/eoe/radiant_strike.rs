@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radiant Strike — `{3}{W}` instant. "Destroy target artifact or
 //! tapped creature. You gain 3 life." Single-target with cross-type
 //! filter (artifact OR tapped creature) needs a built filter that

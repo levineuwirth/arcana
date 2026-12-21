@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vhal, Scholar of Elements — `{2}{U}{R}` 4/4 Legendary Human Wizard.
 //! "When this creature specializes, remove all study counters from it. When you
 //! do, Vhal deals that much damage to target creature or planeswalker an

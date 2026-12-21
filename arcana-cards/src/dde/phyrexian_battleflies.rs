@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Battleflies — `{B}` 0/1 black Phyrexian Insect with Flying.
 //!
 //! Oracle:

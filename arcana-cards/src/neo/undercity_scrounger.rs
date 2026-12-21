@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undercity Scrounger — `{2}{B}` 1/4 black Artifact Creature — Human Rogue.
 //! "{T}: Create a Treasure token. Activate only if a creature died this turn."
 //! "Activate only if a creature died this turn" is enforced via

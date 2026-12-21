@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hoverstone Pilgrim — `{5}` 2/5 Artifact Creature — Golem.
 //! Flying, Ward {2}.
 //! `{2}: Put target card from a graveyard on the bottom of its owner's library.`

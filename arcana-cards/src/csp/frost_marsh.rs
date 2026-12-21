@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frost Marsh — Snow Land.
 //! "This land enters tapped." and "{T}: Add {U} or {B}."
 //! Snow tapland: `EntersWithSpec::Tapped` plus two mana abilities (one

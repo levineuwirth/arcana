@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charismatic Vanguard — `{2}{W}` 3/2 white Dwarf Soldier.
 //! "{4}{W}: Creatures you control get +1/+1 until end of turn."
 

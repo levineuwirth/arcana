@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gleeful Demolition — `{R}` sorcery. "Destroy target artifact. If you
 //! controlled that artifact, create three 1/1 red Phyrexian Goblin creature
 //! tokens."

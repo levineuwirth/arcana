@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myr Custodian — `{3}` 2/3 colorless Artifact Creature — Myr. "When this
 //! creature enters, scry 2. Then each opponent may scry 1."
 //!

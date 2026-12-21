@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stolen Vitality — `{1}{R}` instant. "Target creature gets +3/+1
 //! until end of turn. If it's your turn, that creature gains trample
 //! until end of turn. Otherwise, it gains first strike until end of

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uyo, Silent Prophet — `{4}{U}{U}` 4/4 Legendary Moonfolk Wizard
 //! with Flying.
 //!

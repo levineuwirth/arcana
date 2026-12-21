@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bark-Knuckle Boxer — `{1}{G}` 3/2 green Raccoon Berserker creature.
 //! "Whenever you expend 4, this creature gains indestructible until end of turn."
 //! GAP: trigger — Expend 4 mechanic is not a TriggerCondition variant; using closest

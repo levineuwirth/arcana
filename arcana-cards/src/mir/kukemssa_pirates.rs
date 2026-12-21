@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kukemssa Pirates — `{3}{U}` 2/2 blue Human Pirate. "Whenever this creature attacks
 //! and isn't blocked, you may gain control of target artifact defending player controls.
 //! If you do, this creature assigns no combat damage this turn."

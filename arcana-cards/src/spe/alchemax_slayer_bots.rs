@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alchemax Slayer-Bots — `{2}{U}` 2/2 blue artifact creature. "When this
 //! creature enters, tap target creature an opponent controls and put a stun
 //! counter on it."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! River Kaijin — vanilla 1/4 blue creature for `{2}{U}`.
 //! A Spirit with no abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Bats — `{B}` 0/1 Creature — Bat.
 //! Flying.
 //! "{B}: This creature gets +1/+0 until end of turn. Activate no more than

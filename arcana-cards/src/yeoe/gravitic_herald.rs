@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gravitic Herald — `{3}{B}` 2/4 black Creature — Human Soldier.
 //!
 //! Lifelink. When this creature enters, seek a nonland permanent card with mana

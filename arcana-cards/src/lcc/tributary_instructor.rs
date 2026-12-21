@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tributary Instructor — `{3}{G}` 4/4 green Merfolk Shaman.
 //!
 //! Mentor.

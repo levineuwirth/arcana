@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Interrogation Robot — `{3}` 2/2 colorless Artifact Creature — Construct.
 //! "{T}, Discard a card: Choose a card name from Who/What/When/Where/Why,
 //! create a copy, you may cast it."

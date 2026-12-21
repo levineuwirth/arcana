@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golgari Guildgate — nonbasic land, subtype Gate (Return to
 //! Ravnica, 2012). "This land enters tapped." and "{T}: Add {B} or
 //! {G}." The tapland archetype: enters-tapped plus a two-color mana

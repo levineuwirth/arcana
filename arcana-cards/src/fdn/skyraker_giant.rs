@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyraker Giant — `{2}{R}{R}` 4/3 Giant with Reach.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karfell Kennel-Master — `{4}{B}` 4/4 black Zombie Berserker.
 //! "When this creature enters, up to two target creatures each get +1/+0 and gain
 //! indestructible until end of turn."

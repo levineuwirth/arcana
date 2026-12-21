@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roar of Endless Song — `{2}{G}{U}{R}` green/blue/red Enchantment — Saga.
 //!
 //! I, II — Create a 5/5 green Elephant creature token.

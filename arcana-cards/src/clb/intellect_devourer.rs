@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Intellect Devourer — `{3}{B}` 2/4 black Horror.
 //!
 //! * "Devour Intellect — When this creature enters, each opponent exiles a card

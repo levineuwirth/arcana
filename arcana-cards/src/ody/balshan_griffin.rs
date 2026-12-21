@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balshan Griffin — `{3}{U}{U}` 3/2 blue Griffin with Flying.
 //!
 //! Oracle:

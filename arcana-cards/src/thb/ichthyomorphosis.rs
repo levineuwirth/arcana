@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ichthyomorphosis — `{2}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature loses all abilities and is a blue
 //!  Fish with base power and toughness 0/1."

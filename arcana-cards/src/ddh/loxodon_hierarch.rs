@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loxodon Hierarch — `{2}{G}{W}` 4/4 Elephant Cleric.
 //! ETB: gain 4 life. "{G}{W}, Sacrifice this creature: Regenerate each
 //! creature you control."

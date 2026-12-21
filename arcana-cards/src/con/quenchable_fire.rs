@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quenchable Fire — `{3}{R}` sorcery. "Quenchable Fire deals 3
 //! damage to target player or planeswalker. It deals an additional 3
 //! damage to that player or planeswalker at the beginning of your

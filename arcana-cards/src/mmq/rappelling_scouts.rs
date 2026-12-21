@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rappelling Scouts — `{2}{W}{W}` 1/4 Human Rebel Scout with Flying.
 //! "{2}{W}: This creature gains protection from the color of your
 //! choice until end of turn."

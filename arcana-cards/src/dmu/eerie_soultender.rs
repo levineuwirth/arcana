@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eerie Soultender — `{2}{B}` 3/1 Spirit Cleric.
 //! When this creature enters, mill three cards.
 //! {4}{B}, Exile this card from your graveyard: Return another target creature

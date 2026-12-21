@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrenn's Resolve — `{1}{R}` sorcery. "Exile the top two cards of
 //! your library. Until the end of your next turn, you may play those
 //! cards." A two-card impulse draw.

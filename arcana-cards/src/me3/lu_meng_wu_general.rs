@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lu Meng, Wu General — `{3}{U}{U}` 4/4 Legendary Human Soldier with
 //! Horsemanship.
 //! Portal Three Kingdoms rare; Lu Meng, a renowned general of the

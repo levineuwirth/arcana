@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Basilica Stalker — `{5}{B}` 3/4 Creature — Vampire Detective with
 //! Flying.
 //!

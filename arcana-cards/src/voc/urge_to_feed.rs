@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urge to Feed — `{B}{B}` instant. "Target creature gets -3/-3
 //! until end of turn. You may tap any number of untapped Vampire
 //! creatures you control. If you do, put a +1/+1 counter on each of

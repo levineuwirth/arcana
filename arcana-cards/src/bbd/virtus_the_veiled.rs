@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Virtus the Veiled — `{2}{B}` 1/1 Legendary Azra Assassin with Deathtouch.
 //!
 //! * Deathtouch — base keyword.

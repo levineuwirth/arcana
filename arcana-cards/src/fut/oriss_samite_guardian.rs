@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oriss, Samite Guardian — `{1}{W}{W}` Legendary 1/3 Human Cleric.
 //! "{T}: Prevent all damage that would be dealt to target creature
 //! this turn." and a Grandeur ability ("Discard another card named

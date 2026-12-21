@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mana Leech — `{2}{B}` 1/1 Leech.
 //! "You may choose not to untap this creature during your untap step.
 //! {T}: Tap target land. It doesn't untap during its controller's untap step

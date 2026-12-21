@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! LLM client abstraction + concrete impls for the bake-off pipeline.
 //!
 //! # Trait contract

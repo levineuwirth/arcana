@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Umbral Mantle — `{3}` artifact — Equipment.
 //! "Equipped creature has '{3}, {Q}: This creature gets +2/+2 until end of
 //! turn.' Equip {0}."

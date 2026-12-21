@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sparkmage Apprentice — `{1}{R}` 1/1 red Human Wizard. "When this creature
 //! enters, it deals 1 damage to any target."
 

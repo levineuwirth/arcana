@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vhal, Scholar of Mortality — `{2}{U}{B}` 4/4 Legendary Human Wizard.
 //! "When this creature specializes, remove all study counters from it. When you
 //!  do, put target creature card with mana value <= the number of study counters

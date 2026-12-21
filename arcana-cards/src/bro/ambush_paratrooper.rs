@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambush Paratrooper — `{1}{W}` 1/2 Human Soldier with Flash and Flying.
 //!
 //! * Flash, Flying — keyword line.

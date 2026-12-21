@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Preening Champion — `{2}{U}` 2/2 Bird Knight.
 //! Flying.
 //! When this creature enters, create a 1/1 blue and red Elemental

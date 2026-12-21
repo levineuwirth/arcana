@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tsagan, Raider Warlord — `{R}{W}{B}` 1/4 Legendary Dinosaur Berserker.
 //!
 //! Double strike

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demon of Catastrophes — `{2}{B}{B}` 6/6 black Demon.
 //! "As an additional cost to cast this spell, sacrifice a creature.
 //!  Flying, trample."

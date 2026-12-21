@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fang-Druid Summoner — `{3}{G}` 2/4 Ape Druid with Reach.
 //! "When this creature enters, you may search your library and/or graveyard
 //! for a creature card with no abilities, reveal it, and put it into your hand.

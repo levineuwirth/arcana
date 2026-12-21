@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overeager Apprentice — `{2}{B}` 1/2 Human Minion.
 //! `Discard a card, Sacrifice this creature:` Add {B}{B}{B}.
 

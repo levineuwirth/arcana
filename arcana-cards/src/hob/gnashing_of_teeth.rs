@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnashing of Teeth — `{1}{B}{B}` sorcery.
 //! "Choose one —
 //! • Target creature gets -5/-5 until end of turn. If that creature would die this

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyretic Rebirth — `{2}{B}{R}` instant. "Return target artifact or
 //! creature card from your graveyard to your hand. Pyretic Rebirth
 //! deals damage equal to that card's mana value to up to one target

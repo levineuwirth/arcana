@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Germinate Recruits — `{2}{W}` instant, "Create X 2/2 colorless Wizard Soldier
 //! creature tokens named Cadet, where X is the amount of life you gained this turn."
 

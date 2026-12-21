@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Sepulcher Ghoul — `{1}{B}` 2/2 black Zombie.
 //! "Sacrifice another creature: Sepulcher Ghoul gets +2/+2 until end of turn.
 //! Activate only once each turn."

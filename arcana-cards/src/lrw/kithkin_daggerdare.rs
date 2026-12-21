@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kithkin Daggerdare — `{1}{G}` 1/1 Creature — Kithkin Soldier.
 //! `{G}, {T}: Target attacking creature gets +2/+2 until end of turn.`
 

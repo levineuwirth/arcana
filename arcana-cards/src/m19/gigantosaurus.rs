@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gigantosaurus — vanilla 10/10 green creature for `{G}{G}{G}{G}{G}`.
 //! A Dinosaur with no abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Battle of Bywater — `{1}{W}{W}` sorcery. "Destroy all
 //! creatures with power 3 or greater. Then create a Food token for
 //! each creature you control."

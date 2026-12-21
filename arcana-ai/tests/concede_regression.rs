@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! End-to-end regression for the combat-concede winner bug: conceding must make
 //! the CONCEDER lose — never win.
 //!

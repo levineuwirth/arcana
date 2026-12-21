@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disciple of the Sun — `{4}{W}` 3/3 Human Cleric with Lifelink. "When
 //! this creature enters, return target permanent card with mana value 3
 //! or less from your graveyard to your hand."

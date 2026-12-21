@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gumdrop Poisoner // Tempt with Treats — `{2}{B}` 3/2 black Human Warlock.
 //! Lifelink. "When this creature enters, up to one target creature gets -X/-X
 //! until end of turn, where X is the amount of life you gained this turn."

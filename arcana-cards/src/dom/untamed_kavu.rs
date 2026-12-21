@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Untamed Kavu — `{1}{G}` 2/2 Kavu with Vigilance and Trample.
 //!
 //! Oracle text:

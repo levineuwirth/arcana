@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pharika's Spawn — `{3}{B}` 3/4 Gorgon.
 //! "Escape—{5}{B}, Exile three other cards from your graveyard.
 //!  This creature escapes with two +1/+1 counters on it. When it enters this

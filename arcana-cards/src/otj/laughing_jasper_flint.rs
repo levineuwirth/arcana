@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Laughing Jasper Flint — `{1}{B}{R}` 4/3 Legendary Lizard Rogue.
 //! "Creatures you control but don't own are Mercenaries in addition to
 //! their other types."

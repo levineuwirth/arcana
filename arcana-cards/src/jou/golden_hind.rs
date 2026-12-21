@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golden Hind — `{1}{G}` 2/1 Creature — Elk.
 //! `{T}: Add {G}.`
 

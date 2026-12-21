@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serra Zealot — `{W}` 1/1 Human Soldier with First Strike.
 //! A one-mana white weenie; First Strike means it deals combat damage
 //! before creatures without First Strike or Double Strike.

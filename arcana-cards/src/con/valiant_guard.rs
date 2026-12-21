@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valiant Guard — vanilla 0/3 white creature for `{W}`.
 //! No abilities; pure stats.
 

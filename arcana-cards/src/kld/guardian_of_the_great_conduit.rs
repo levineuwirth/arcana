@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian of the Great Conduit — `{3}{G}` 2/4 Elemental with Reach.
 //! As long as you control a Nissa planeswalker, this creature gets
 //! +2/+0 and has vigilance.

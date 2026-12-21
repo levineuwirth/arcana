@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exhumer Thrull — `{5}{B}` 3/3 Thrull.
 //! Haunt.
 //! When this creature enters or the creature it haunts dies, return target

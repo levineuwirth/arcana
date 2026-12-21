@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fateful Absence — `{1}{W}` instant. "Destroy target creature or
 //! planeswalker. Its controller investigates." Clue token's draw
 //! activation isn't a token primitive; emit destroy + Clue, GAP the

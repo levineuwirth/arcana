@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riku of Many Paths — `{G}{U}{R}` 3/3 Legendary Human Wizard.
 //! Whenever you cast a modal spell, choose up to X (X = number of modes
 //! chosen for that spell) from a three-mode menu.

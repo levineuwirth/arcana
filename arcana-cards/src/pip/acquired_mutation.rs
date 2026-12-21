@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Acquired Mutation — `{2}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2 and is goaded.
 //!  Whenever enchanted creature attacks, defending player gets two rad

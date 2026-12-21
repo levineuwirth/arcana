@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elder Brain — `{5}{B}{B}` 6/6 black Horror with Menace.
 //!
 //! * Menace.

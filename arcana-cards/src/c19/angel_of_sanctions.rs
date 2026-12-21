@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Sanctions — `{3}{W}{W}` 3/4 Angel with Flying.
 //! "When this creature enters, you may exile target nonland permanent an
 //!  opponent controls until this creature leaves the battlefield.

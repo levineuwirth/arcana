@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drag Down — `{2}{B}` instant. "Domain — Target creature gets -1/-1
 //! until end of turn for each basic land type among lands you control."
 //!

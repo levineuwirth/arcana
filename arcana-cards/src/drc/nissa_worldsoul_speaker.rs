@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nissa, Worldsoul Speaker — `{3}{G}` 3/3 Legendary Creature — Elf Druid.
 //!
 //! * Landfall — Whenever a land you control enters, you get {E}{E} (two

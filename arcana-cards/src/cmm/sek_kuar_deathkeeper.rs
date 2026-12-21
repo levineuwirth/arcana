@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sek'Kuar, Deathkeeper — `{2}{B}{R}{G}` 4/3 legendary black/red/green Orc
 //! Shaman. "Whenever another nontoken creature you control dies, create a
 //! 3/1 black and red Graveborn creature token with haste."

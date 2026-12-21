@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood Artist — `{1}{B}` 0/1 black Vampire.
 //! "Whenever this creature or another creature dies, target player loses 1 life and you gain
 //! 1 life."

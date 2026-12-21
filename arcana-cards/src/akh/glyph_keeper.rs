@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glyph Keeper — `{3}{U}{U}` 5/3 Sphinx with Flying.
 //!
 //! Oracle:

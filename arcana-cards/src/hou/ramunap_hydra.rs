@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ramunap Hydra — `{3}{G}` 3/3 green Snake Hydra.
 //! Vigilance, reach, trample.
 //! "This creature gets +1/+1 as long as you control a Desert."

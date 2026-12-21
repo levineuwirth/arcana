@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cateran Persuader — `{B}{B}` 2/1 Human Mercenary.
 //! `{1}, {T}:` Search your library for a Mercenary permanent card with mana
 //! value 1 or less, put it onto the battlefield, then shuffle.

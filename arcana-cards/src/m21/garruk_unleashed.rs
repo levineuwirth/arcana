@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garruk, Unleashed — `{2}{G}{G}` Legendary Planeswalker — Garruk, starting loyalty 3.
 //!
 //! +1: Up to one target creature gets +3/+3 and gains trample until end

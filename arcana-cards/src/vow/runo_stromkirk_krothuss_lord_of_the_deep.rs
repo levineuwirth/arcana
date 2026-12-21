@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Runo Stromkirk // Krothuss, Lord of the Deep — {1}{U}{B}
 //! Legendary Creature — Vampire Cleric // Legendary Creature — Kraken Horror (1/4)
 //! Front: Flying.

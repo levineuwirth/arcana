@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vulshok Sorcerer — `{1}{R}{R}` 1/1 Human Shaman Sorcerer with Haste.
 //! "{T}: This creature deals 1 damage to any target."
 

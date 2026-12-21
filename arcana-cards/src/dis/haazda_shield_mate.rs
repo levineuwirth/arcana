@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haazda Shield Mate — `{2}{W}` 1/1 white Human Soldier.
 //! At the beginning of your upkeep, sacrifice this creature unless you pay {W}{W}.
 //! {W}: The next time a source of your choice would deal damage to you this

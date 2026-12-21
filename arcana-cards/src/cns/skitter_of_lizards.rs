@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skitter of Lizards — `{R}` 1/1 Lizard with Haste.
 //! "Multikicker {1}{R}. This creature enters with a +1/+1 counter on it
 //! for each time it was kicked."

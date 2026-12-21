@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ebony Owl Netsuke — `{2}` artifact (Saviors of Kamigawa, 2005).
 //! "At the beginning of each opponent's upkeep, if that player has seven
 //! or more cards in hand, this artifact deals 4 damage to that player."

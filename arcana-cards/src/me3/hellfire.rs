@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hellfire — `{2}{B}{B}{B}` sorcery. "Destroy all nonblack
 //! creatures. Hellfire deals X plus 3 damage to you, where X is the
 //! number of creatures that died this way."

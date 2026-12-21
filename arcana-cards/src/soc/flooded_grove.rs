@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flooded Grove — Land (Eventide filter land).
 //! "{T}: Add {C}." and "{G/U}, {T}: Add {G}{G}, {G}{U}, or {U}{U}."
 //! One colorless mana ability plus the three-way filter choice

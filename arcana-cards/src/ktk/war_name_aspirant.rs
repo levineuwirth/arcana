@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! War-Name Aspirant — `{1}{R}` 2/1 red Human Warrior.
 //! Raid — This creature enters with a +1/+1 counter on it if you attacked this
 //! turn.

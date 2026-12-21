@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fathom Fleet Swordjack — `{3}{R}` 4/3 Orc Pirate.
 //!
 //! Oracle:

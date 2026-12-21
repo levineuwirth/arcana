@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Downwind Ambusher — `{3}{B}` 4/2 Skunk Assassin.
 //!
 //! "Flash

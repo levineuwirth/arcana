@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heliod, the Radiant Dawn // Heliod, the Warped Eclipse — {2}{W}{W}
 //!
 //! Front: Legendary Enchantment Creature — God 4/4

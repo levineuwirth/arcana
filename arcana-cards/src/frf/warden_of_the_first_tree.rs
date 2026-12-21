@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warden of the First Tree — `{G}` 1/1 Human (G).
 //!
 //! Three escalating "level-up" activated abilities:

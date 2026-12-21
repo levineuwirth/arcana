@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skullwinder — `{2}{G}` 1/3 green Snake with Deathtouch.
 //! "When this creature enters, return target card from your graveyard to
 //! your hand, then choose an opponent. That player returns a card from

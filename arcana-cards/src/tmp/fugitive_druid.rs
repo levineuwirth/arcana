@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fugitive Druid — `{3}{G}` 3/2 green Human Druid. "Whenever this creature becomes
 //! the target of an Aura spell, you draw a card."
 //!

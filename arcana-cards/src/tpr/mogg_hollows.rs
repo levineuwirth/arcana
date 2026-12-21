@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mogg Hollows — nonbasic land (Tempest karoo-pain cycle).
 //! "{T}: Add {C}." and "{T}: Add {R} or {G}. This land doesn't untap
 //! during your next untap step." The colored half is two mana

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gore-House Chainwalker — `{1}{R}` 2/1 Human Warrior with Unleash.
 //! A Rakdos warrior who fights harder when unchained.
 //!

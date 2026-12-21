@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invoke Despair — `{1}{B}{B}{B}{B}` sorcery. "Target opponent sacrifices a
 //! creature of their choice. If they can't, they lose 2 life and you draw a
 //! card. Then repeat this process for an enchantment and a planeswalker."

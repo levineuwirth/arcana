@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Realm-Cloaked Giant // Cast Off — `{5}{W}{W}` // `{3}{W}{W}` white Adventure creature.
 //! Creature: 7/7 Giant. Vigilance.
 //! Adventure (Cast Off — Sorcery): Destroy all non-Giant creatures.

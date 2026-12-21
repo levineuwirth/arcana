@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Preordain — `{U}` sorcery. "Scry 2, then draw a card." The seed's
 //! touchstone for sequential multi-effect resolution: the Scry pushes
 //! an `OrderCards` prompt mid-resolution, the engine parks the

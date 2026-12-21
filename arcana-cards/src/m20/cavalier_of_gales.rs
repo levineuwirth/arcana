@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cavalier of Gales — `{2}{U}{U}{U}` 5/5 Elemental Knight.
 //! Flying.
 //! When this creature enters, draw three cards, then put two cards from your hand on

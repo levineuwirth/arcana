@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armorer Guildmage — `{R}` 1/1 Human Wizard.
 //! "{B}, {T}: Target creature gets +1/+0 until end of turn.
 //!  {G}, {T}: Target creature gets +0/+1 until end of turn."

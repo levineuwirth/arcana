@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chaotic Goo — `{2}{R}{R}` 0/0 Creature — Ooze.
 //! "This creature enters with three +1/+1 counters on it."
 //! "At the beginning of your upkeep, you may flip a coin. If you win the flip,

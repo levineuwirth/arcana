@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harried Artisan // Phyrexian Skyflayer — `{2}{R}` Human Artificer creature
 //! 2/3 with Haste. Front face has an activated ability to transform.
 //! Back face: Phyrexian Artificer creature with Flying and Haste.

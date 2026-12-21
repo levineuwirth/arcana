@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lodestone Bauble — `{0}` artifact.
 //! "{1}, {T}, Sacrifice this artifact: Put up to four target basic land
 //! cards from a player's graveyard on top of their library in any order.

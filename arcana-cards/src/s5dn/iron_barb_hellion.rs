@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iron-Barb Hellion — `{5}{R}` 5/4 Hellion Beast with Haste.
 //! "Haste. This creature can't block."
 //!

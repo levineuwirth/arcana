@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrapshooter — `{1}{G}{G}` 4/4 Raccoon Archer with Reach.
 //!
 //! Oracle:

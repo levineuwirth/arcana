@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodrite Invoker — `{2}{B}` 3/1 black Vampire Shaman.
 //! "{8}: Target player loses 3 life and you gain 3 life."
 

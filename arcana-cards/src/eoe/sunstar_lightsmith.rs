@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunstar Lightsmith — `{3}{W}` 3/3 white creature. "Whenever you cast your
 //! second spell each turn, put a +1/+1 counter on this creature and draw a
 //! card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Which permanents watch an arrival. The trigger scan offers a moved object
 //! as a source under the id it left with, through last-known information, so
 //! that its own departure and those beside it are seen (CR 603.10a). An

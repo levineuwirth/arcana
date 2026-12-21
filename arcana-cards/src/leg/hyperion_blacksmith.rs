@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hyperion Blacksmith — `{1}{R}{R}` 2/2 red Human Artificer.
 //! "{T}: You may tap or untap target artifact an opponent controls."
 //! GAP: "tap or untap" interactive choice not modeled; emitting Tap.

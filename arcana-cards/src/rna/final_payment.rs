@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Final Payment — `{W}{B}` instant.
 //! "As an additional cost to cast this spell, pay 5 life or sacrifice a
 //! creature or enchantment.

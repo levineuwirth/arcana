@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frost Augur — `{U}` 1/2 blue Snow Human Wizard.
 //! "{S}, {T}: Look at the top card of your library. If it's a snow card, you may
 //! reveal it and put it into your hand."

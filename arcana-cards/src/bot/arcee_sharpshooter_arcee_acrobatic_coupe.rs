@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcee, Sharpshooter // Arcee, Acrobatic Coupe
 //!
 //! Front: {1}{R}{W} Legendary Artifact Creature — Robot 2/2

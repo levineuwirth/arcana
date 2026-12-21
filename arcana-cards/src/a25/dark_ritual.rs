@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Ritual — `{B}` instant. "Add {B}{B}{B}." Classic ritual.
 
 use arcana_core::effects::Effect;

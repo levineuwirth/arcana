@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wickerbough Elder — `{3}{G}` 4/4 Treefolk Shaman.
 //!
 //! * This creature enters with a -1/-1 counter on it.

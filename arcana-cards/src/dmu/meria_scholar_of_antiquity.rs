@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meria, Scholar of Antiquity — `{1}{R}{G}` 3/3 Legendary Elf Artificer.
 //! - Tap an untapped nontoken artifact you control: Add {G}.
 //! - Tap two untapped nontoken artifacts you control: Exile the top card

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! End-to-end integration tests for Wave 7 (PRs #59-#61 turn-history, CR 603.4
 //! intervening-if, and layer-aware P/T filter wave):
 //! - Decommission (CR 608.2c self-destruction Revolt: +3 life when your own

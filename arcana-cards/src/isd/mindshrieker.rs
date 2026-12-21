@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindshrieker — `{1}{U}` 1/1 Spirit Bird with Flying.
 //! "{2}: Target player mills a card. This creature gets +X/+X until end of
 //! turn, where X is the milled card's mana value."

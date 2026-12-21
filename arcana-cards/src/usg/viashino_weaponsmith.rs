@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Weaponsmith — `{3}{R}` 2/2 red Lizard.
 //! "Whenever this creature becomes blocked by a creature, this creature gets +2/+2 until end of turn."
 //! Wired with `SelfBecomesBlocked` (a prior GAP claimed no such variant existed — stale).

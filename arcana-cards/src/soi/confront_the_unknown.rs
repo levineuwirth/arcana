@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Confront the Unknown — `{G}` instant. "Investigate, then target
 //! creature gets +1/+1 until end of turn for each Clue you control."
 

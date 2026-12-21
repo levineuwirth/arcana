@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vhal, Candlekeep Researcher — `{3}{U}` Legendary 2/3 Human Wizard
 //! with Vigilance.
 //!

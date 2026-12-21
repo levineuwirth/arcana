@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horde of Notions — `{W}{U}{B}{R}{G}` 5/5 Legendary Elemental with
 //! Vigilance, Trample, and Haste.
 //! "{W}{U}{B}{R}{G}: You may play target Elemental card from your graveyard

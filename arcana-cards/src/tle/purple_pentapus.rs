@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Purple Pentapus — `{B}` 1/1 Octopus Starfish.
 //! "When this creature enters, surveil 1."
 //! "{2}{B}, Tap an untapped creature you control: Return this card from

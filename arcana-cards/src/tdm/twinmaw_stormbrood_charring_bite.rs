@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twinmaw Stormbrood // Charring Bite — `{5}{W}` Creature — Dragon 5/4 with
 //! flying; "When this creature enters, you gain 5 life." Adventure face
 //! "Charring Bite" — `{1}{R}` Sorcery — Omen, "Charring Bite deals 5 damage to

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Swarmlord — `{4}{G}{G}` 4/4 green Phyrexian Insect Horror with
 //! Infect.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anje Falkenrath — `{1}{B}{R}` 1/3 Legendary Vampire (B/R).
 //! Haste.
 //! {T}, Discard a card: Draw a card.

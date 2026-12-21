@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Break the Spell — `{W}` instant. "Destroy target enchantment. If
 //! a permanent you controlled or a token was destroyed this way,
 //! draw a card." The post-destroy conditional draw isn't expressible

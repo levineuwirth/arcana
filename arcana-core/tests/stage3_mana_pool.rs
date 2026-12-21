@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5ce: each player's mana pool empties as every step and phase ends
 //! (CR 500.5, 106.4). It is a turn-based action: no stack, no priority, no
 //! event. Within a step nothing changes: floated mana pays for a later

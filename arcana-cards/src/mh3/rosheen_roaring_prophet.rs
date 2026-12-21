@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rosheen, Roaring Prophet — `{2}{R}{G}` Legendary 4/4 Creature —
 //! Giant Shaman.
 //! "When Rosheen enters, mill six cards. You may put a card with {X} in its

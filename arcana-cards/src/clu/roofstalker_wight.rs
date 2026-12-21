@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roofstalker Wight — `{1}{B}` 2/1 black Zombie.
 //! "{1}{U}: This creature gains flying until end of turn."
 

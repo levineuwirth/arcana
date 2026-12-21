@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ascendant Evincar — `{4}{B}{B}` 3/3 Legendary Phyrexian Vampire Noble.
 //! Flying.
 //! Other black creatures get +1/+1.

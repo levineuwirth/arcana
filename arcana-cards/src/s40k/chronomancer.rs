@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chronomancer — `{1}{B}` 1/1 Artifact Creature — Necron Wizard. Flying.
 //! "Atomic Transmutation — {1}, {T}, Sacrifice another artifact: Draw a card."
 //! "Unearth {2}{B}."

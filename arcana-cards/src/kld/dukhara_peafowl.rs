@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dukhara Peafowl — `{4}` 2/4 colorless Artifact Creature — Bird.
 //! "{U}: This creature gains flying until end of turn."
 

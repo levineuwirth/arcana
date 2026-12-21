@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fade into Antiquity — `{2}{G}` sorcery. Exile target artifact or
 //! enchantment.
 

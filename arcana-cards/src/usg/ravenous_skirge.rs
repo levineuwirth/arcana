@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Skirge — `{2}{B}` 1/1 Phyrexian Imp.
 //! "Flying"
 //! "Whenever this creature attacks, it gets +2/+0 until end of turn."

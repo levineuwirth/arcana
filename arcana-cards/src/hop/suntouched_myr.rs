@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suntouched Myr — `{3}` 0/0 Artifact Creature — Myr with Sunburst.
 //! A myr construct that gains a +1/+1 counter for each color of mana used to cast it.
 //!

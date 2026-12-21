@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Incandescent Aria — `{R}{G}{W}` sorcery. "Incandescent Aria deals
 //! 3 damage to each nontoken creature."
 

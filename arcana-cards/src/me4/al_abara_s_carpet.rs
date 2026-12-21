@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Al-abara's Carpet — `{5}` artifact.
 //! "{5}, {T}: Prevent all damage that would be dealt to you this turn
 //! by attacking creatures without flying."

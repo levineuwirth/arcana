@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Condor — `{2}{B}{B}` 0/0 Artifact Creature — Bird.
 //!
 //! Flying.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brightblade Stoat — `{1}{W}` 2/2 Weasel Soldier with First Strike
 //! and Lifelink.
 //! An aggressive soldier that deals damage before most creatures

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raven Guild Master — `{1}{U}{U}` 1/1 Creature — Human Wizard Mutant.
 //! "Whenever this creature deals combat damage to a player, that player exiles
 //!  the top ten cards of their library."

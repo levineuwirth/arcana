@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strange Augmentation — `{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1. Delirium — Enchanted
 //!  creature gets an additional +2/+2 as long as there are four or more card

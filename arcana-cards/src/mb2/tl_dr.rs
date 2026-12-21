@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! TL;DR — `{B}{B}` instant. "Exile target creature if it has any
 //! abilities other than keywords." The ability/keyword-introspection
 //! predicate is not catalog; emit a plain exile and GAP the predicate.

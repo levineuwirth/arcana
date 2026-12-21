@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Border Patrol — `{4}{W}` 1/6 Human Nomad with Vigilance.
 //!
 //! # Rules references

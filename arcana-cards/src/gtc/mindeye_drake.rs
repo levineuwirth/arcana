@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindeye Drake — `{4}{U}` 2/5 Drake with Flying.
 //! "When this creature dies, target player mills five cards."
 

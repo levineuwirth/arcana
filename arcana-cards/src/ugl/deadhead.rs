@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadhead — `{3}{B}` 3/3 Zombie.
 //! `{0}:` Return this card from your graveyard to the battlefield. Activate
 //! only if an opponent isn't touching their hand (of cards).

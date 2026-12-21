@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vigean Graftmage — `{2}{U}` 0/0 Vedalken Wizard Mutant with Graft 2.
 //! `{1}{U}: Untap target creature with a +1/+1 counter on it.`
 //! (The "+1/+1 counter on it" target restriction is a partial — modeled as

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Balrog, Durin's Bane — `{5}{B}{R}` 7/5 Legendary Avatar Demon with Haste.
 //!
 //! Oracle:

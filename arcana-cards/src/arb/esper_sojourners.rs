@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Esper Sojourners — `{W}{U}{B}` 2/3 Artifact Creature — Vedalken Wizard.
 //!
 //! * "When you cycle this card and when this creature dies, you may tap or

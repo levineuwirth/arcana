@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krark-Clan Ironworks — `{4}` artifact (Fifth Dawn, 2004).
 //! "Sacrifice an artifact: Add {C}{C}."
 //! One mana ability whose cost is sacrificing an artifact you

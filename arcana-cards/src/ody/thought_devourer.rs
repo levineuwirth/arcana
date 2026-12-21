@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thought Devourer — `{2}{U}{U}` 4/4 Beast with Flying.
 //! "Your maximum hand size is reduced by four."
 

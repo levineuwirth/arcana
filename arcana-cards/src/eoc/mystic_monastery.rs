@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mystic Monastery — nonbasic land (tri-land).
 //! "This land enters tapped." and "{T}: Add {U}, {R}, or {W}."
 //! Enters-tapped plus a three-color mana choice modeled as three

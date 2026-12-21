@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amareth, the Lustrous — `{3}{G}{W}{U}` 6/6 Legendary Dragon with
 //! Flying.
 //! "Whenever another permanent you control enters, look at the top

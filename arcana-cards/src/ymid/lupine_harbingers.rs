@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lupine Harbingers — `{3}{G}` 4/4 Creature — Wolf.
 //! Trample, haste. "Enters with X +1/+1 counters on it, where X is the
 //! number of turns you've begun since it was foretold." Foretell {4}{G}{G}.

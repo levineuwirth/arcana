@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fusion Elemental — vanilla 8/8 five-color creature for `{W}{U}{B}{R}{G}`.
 //! An Elemental with no abilities; pure stats.
 

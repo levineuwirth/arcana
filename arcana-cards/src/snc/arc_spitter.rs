@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arc Spitter — `{1}` Artifact — Equipment (Mirrodin Besieged).
 //! "Equipped creature has \"{1}: This creature deals 1 damage to target
 //! creature that's blocking it.\"" and "Equip {1}".

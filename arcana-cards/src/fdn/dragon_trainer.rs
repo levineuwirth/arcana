@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Trainer — `{3}{R}{R}` 1/1 Human. "When this creature enters,
 //! create a 4/4 red Dragon creature token with flying."
 

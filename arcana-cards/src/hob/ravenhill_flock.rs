@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenhill Flock — `{3}{U}` 1/2 Bird.
 //! Flying.
 //! "Whenever you draw a card, put a +1/+1 counter on this creature."

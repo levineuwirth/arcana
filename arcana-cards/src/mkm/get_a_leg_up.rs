@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Get a Leg Up — `{G}` instant. Until end of turn, target creature
 //! gets +1/+1 for each creature you control and gains reach.
 

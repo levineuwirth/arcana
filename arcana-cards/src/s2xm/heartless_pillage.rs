@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heartless Pillage — `{2}{B}` sorcery.
 //! "Target opponent discards two cards.
 //! Raid — If you attacked this turn, create a Treasure token."

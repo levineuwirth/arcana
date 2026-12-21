@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Puncturing Blow — `{2}{R}{R}` sorcery. "Puncturing Blow deals 5
 //! damage to target creature. If that creature would die this turn,
 //! exile it instead." The 'replace dies with exile' rider has no

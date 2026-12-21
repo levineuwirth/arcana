@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geode Golem — `{5}` 5/3 Artifact Creature — Golem with Trample.
 //! "Whenever this creature deals combat damage to a player, you may cast your
 //! commander from the command zone without paying its mana cost."

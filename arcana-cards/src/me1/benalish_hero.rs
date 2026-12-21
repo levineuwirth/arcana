@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benalish Hero — `{W}` 1/1 Human Soldier with Banding.
 //! A heroic soldier from Benalia who inspires coordinated defense.
 //!

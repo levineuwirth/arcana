@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spell Queller (D18): it exiles a spell with mana value 4 or less, X
 //! included (CR 202.3e), and when it leaves the battlefield the exiled card's
 //! owner may cast it without paying its mana cost (CR 118.9), during the

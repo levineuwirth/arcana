@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mysidian Elder — `{2}{R}` 1/3 red Human Wizard.
 //! "When this creature enters, create a 0/1 black Wizard creature token with
 //! 'Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.'"

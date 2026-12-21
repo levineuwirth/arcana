@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Time of Need — `{1}{G}` sorcery. Search your library for a
 //! legendary creature card, reveal it, put it into your hand, then
 //! shuffle.

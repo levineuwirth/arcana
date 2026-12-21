@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sequence Engine — `{2}{G}` green artifact (Kaldheim Commander /
 //! Strixhaven adjacent). "{X}, {T}: Exile target creature card with
 //! mana value X from a graveyard. Create a 0/0 green and blue Fractal

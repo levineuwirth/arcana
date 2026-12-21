@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maze Abomination — `{5}{B}` 4/5 Elemental with Deathtouch.
 //! "Multicolored creatures you control have deathtouch."
 //!

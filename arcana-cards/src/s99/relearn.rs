@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Relearn — `{1}{U}{U}` sorcery. "Return target instant or sorcery
 //! card from your graveyard to your hand."
 

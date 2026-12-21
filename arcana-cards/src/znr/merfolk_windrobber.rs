@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk Windrobber — `{U}` 1/1 Creature — Merfolk Rogue. Mono-blue.
 //!
 //! Oracle:

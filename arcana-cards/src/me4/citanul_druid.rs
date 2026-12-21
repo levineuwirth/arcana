@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Citanul Druid — `{1}{G}` 1/1 Human Druid. "Whenever an opponent
 //! casts an artifact spell, put a +1/+1 counter on this creature."
 //! A cast-trigger on opponent-cast artifact spells that adds a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blightning — `{1}{B}{R}` sorcery. "Blightning deals 3 damage to
 //! target player or planeswalker. That player or that planeswalker's
 //! controller discards two cards." Player-or-planeswalker target uses

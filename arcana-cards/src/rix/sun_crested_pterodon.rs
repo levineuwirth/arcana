@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sun-Crested Pterodon — `{4}{W}` 2/5 Dinosaur with Flying.
 //! "This creature has vigilance as long as you control another Dinosaur."
 //!

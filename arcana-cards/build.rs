@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bootstrap script for the verify-pipeline scratch slots.
 //!
 //! `src/generated/_scratch/` holds the volatile candidate files that

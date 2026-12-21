@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prehistoric Pet — `{W}` 1/2 Dinosaur Ninja.
 //!
 //! * "This creature can't be blocked by creatures with greater power."

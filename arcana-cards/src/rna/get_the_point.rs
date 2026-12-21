@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Get the Point — `{3}{B}{R}` instant. "Destroy target creature.
 //! Scry 1."
 

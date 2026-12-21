@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mm'menon, the Right Hand — `{3}{U}{U}` 3/4 Legendary Jellyfish Advisor
 //! with Flying.
 //! You may look at the top card of your library any time (static — GAP).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fiery Mantle — `{1}{R}` enchantment — Aura.
 //! "Enchant creature. {R}: Enchanted creature gets +1/+0 until end of
 //!  turn. When this Aura is put into a graveyard from the battlefield,

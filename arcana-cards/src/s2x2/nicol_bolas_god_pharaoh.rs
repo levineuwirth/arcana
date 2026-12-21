@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nicol Bolas, God-Pharaoh — `{4}{U}{B}{R}` Legendary Planeswalker — Bolas.
 //! Starting loyalty inferred 7.
 //! +2: Target opponent exiles cards from the top of their library until they

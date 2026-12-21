@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Purifying Dragon — `{3}{R}{R}` 4/3 Dragon with Flying.
 //! "Whenever this creature attacks, it deals 1 damage to target creature
 //! defending player controls. If that creature is a Zombie, this creature

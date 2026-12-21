@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akroan Phalanx — `{3}{W}` 3/3 white Human Soldier.
 //! Vigilance.
 //! {2}{R}: Creatures you control get +1/+0 until end of turn.

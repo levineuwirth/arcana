@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Octopus Umbra — `{3}{U}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has base power and toughness 8/8 and
 //!  has \"Whenever this creature attacks, you may tap target creature with

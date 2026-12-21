@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hunter's Talent — `{1}{G}` green Enchantment — Class.
 //! Level 1: "When this Class enters, target creature you control deals damage
 //!           equal to its power to target creature you don't control."

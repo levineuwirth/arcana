@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Titanium Golem — `{5}` 3/3 colorless Artifact Creature — Golem.
 //! "{1}{W}: This creature gains first strike until end of turn."
 

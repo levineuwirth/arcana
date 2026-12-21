@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pilfering Hawk — `{1}{U}` 1/2 Snow Bird with Flying.
 //!
 //! * Flying — base keyword.

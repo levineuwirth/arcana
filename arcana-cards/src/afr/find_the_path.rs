@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Find the Path — `{2}{G}` enchantment — Aura.
 //! "Enchant land. When this Aura enters, venture into the dungeon.
 //!  Enchanted land has '{T}: Add {G}{G}.'"

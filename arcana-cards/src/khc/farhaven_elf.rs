@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Farhaven Elf — `{2}{G}` 1/1 Elf Druid. "When this creature enters,
 //! you may search your library for a basic land card, put it onto
 //! the battlefield tapped, then shuffle." Implemented as a non-

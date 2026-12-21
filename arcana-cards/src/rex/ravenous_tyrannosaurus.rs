@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Tyrannosaurus — `{4}{R}{G}` 6/6 Dinosaur with Devour 3.
 //! "Whenever this creature attacks, it deals damage equal to its power to up to
 //! one other target creature. Excess damage is dealt to that creature's

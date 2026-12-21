@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabal Interrogator — `{1}{B}` 1/1 Creature — Zombie Wizard.
 //!
 //! * `{X}{B}, {T}`: Target player reveals X cards from their hand and you

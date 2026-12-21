@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Impulsive Pilferer — `{R}` 1/1 red Goblin Pirate.
 //! When this creature dies, create a Treasure token.
 //! Encore {3}{R} (graveyard activated ability — not expressible).

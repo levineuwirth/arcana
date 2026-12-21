@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unholy Grotto — nonbasic land (Onslaught, 2002).
 //! "{T}: Add {C}." and "{B}, {T}: Put target Zombie card from your
 //! graveyard on top of your library."

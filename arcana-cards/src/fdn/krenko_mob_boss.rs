@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krenko, Mob Boss — `{2}{R}{R}` 3/3 Legendary red Goblin Warrior. "{T}: Create X
 //! 1/1 red Goblin creature tokens, where X is the number of Goblins you control."
 

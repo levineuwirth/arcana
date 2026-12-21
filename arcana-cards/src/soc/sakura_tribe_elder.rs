@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sakura-Tribe Elder — `{1}{G}` 1/1 green Snake Shaman.
 //! "Sacrifice this creature: Search your library for a basic land card,
 //! put that card onto the battlefield tapped, then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Indemnity — `{5}{W}` 5/5 Angel Warrior with Flying, Lifelink.
 //!
 //! Flying, lifelink

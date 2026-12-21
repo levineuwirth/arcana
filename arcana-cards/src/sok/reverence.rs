@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reverence — `{2}{W}{W}` enchantment. "Creatures with power 2 or
 //! less can't attack you."
 //!

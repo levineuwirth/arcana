@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amonkhet (AKH) — April 2017. Canonical printing for Ahn-Crop
 //! Crasher, the seed's touchstone for CR 702.110 Menace and the
 //! generalized block-count-constraint infrastructure it forced.

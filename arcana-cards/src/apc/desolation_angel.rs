@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desolation Angel — `{3}{B}{B}` 5/4 Creature — Angel.
 //!
 //! * Kicker {W}{W} — GAP: Kicker is not a supported `KeywordAbility` variant

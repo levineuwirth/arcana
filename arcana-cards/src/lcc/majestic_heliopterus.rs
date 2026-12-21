@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Majestic Heliopterus — `{3}{W}` 2/2 white Dinosaur with Flying.
 //! "Flying. Whenever this creature attacks, another target Dinosaur you
 //! control gains flying until end of turn."

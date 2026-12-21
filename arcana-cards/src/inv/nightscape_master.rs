@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightscape Master — `{2}{B}{B}` 2/2 Zombie Wizard.
 //! {U}{U}, {T}: Return target creature to its owner's hand.
 //! {R}{R}, {T}: This creature deals 2 damage to target creature.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bound in Silence — `{2}{W}` Kindred Enchantment — Rebel Aura.
 //! "Enchant creature. Enchanted creature can't attack or block."
 //!

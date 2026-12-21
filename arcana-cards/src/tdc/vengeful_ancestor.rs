@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vengeful Ancestor — `{2}{R}{R}` 3/4 Spirit Dragon.
 //! Flying.
 //! Whenever this creature enters or attacks, goad target creature.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eradicate — `{2}{B}{B}` sorcery. "Exile target nonblack creature.
 //! Search its controller's graveyard, hand, and library for all cards
 //! with the same name as that creature and exile them. Then that

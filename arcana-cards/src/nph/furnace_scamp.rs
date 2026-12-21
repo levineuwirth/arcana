@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furnace Scamp — `{R}` 1/1 red creature. "Whenever this creature deals
 //! combat damage to a player, you may sacrifice it. If you do, this creature
 //! deals 3 damage to that player."

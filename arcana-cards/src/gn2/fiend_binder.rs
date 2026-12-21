@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fiend Binder — `{3}{W}` 3/2 white Human Soldier. "Whenever this creature
 //! attacks, tap target creature defending player controls." Attack trigger;
 //! tap a target creature the defending player controls.

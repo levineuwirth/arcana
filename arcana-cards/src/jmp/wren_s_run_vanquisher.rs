@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wren's Run Vanquisher — `{1}{G}` 3/3 Elf Warrior with Deathtouch.
 //! As an additional cost to cast this spell, reveal an Elf card from your hand
 //! or pay {3}. (GAP: additional casting costs are not expressible.)

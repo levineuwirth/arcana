@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Aesir Escape Valhalla — `{2}{G}` green Enchantment — Saga. (No auto-sacrifice text — "add a lore counter" but no sacrifice clause.)
 //! I — Exile a permanent card from your graveyard. You gain life equal to its mana value.
 //! II — Put a number of +1/+1 counters on target creature equal to the mana value of the exiled card.

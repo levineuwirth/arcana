@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forensic Gadgeteer — `{2}{U}` 2/3 Vedalken Artificer Detective.
 //! "Whenever you cast an artifact spell, investigate." (create a Clue token,
 //!  wired via Effect::CreateCommodityToken)

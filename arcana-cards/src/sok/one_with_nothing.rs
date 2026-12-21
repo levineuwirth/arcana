@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! One with Nothing — `{B}` instant. Discard your hand.
 
 use arcana_core::effects::{DiscardChoice, Effect};

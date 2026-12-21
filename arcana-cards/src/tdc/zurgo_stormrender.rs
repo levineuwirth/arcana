@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zurgo Stormrender — `{R}{W}{B}` 3/3 Legendary Orc Warrior.
 //! Mobilize 1 (whenever this attacks, create a tapped & attacking 1/1 red
 //! Warrior token, sacrifice it at the next end step).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fireflux Squad — `{3}{R}` 4/3 Human Soldier with Haste.
 //! "Whenever this creature attacks, you may exile another target
 //! attacking creature you control. If you do, reveal cards from the

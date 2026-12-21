@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vivien of the Arkbow — `{4}{G}{G}` Legendary Planeswalker — Vivien.
 //! Starting loyalty 5 (oracle).
 //!

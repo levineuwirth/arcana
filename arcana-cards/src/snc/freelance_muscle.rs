@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Freelance Muscle — `{4}{G}` 4/4 green Rhino Warrior.
 //! "Whenever this creature attacks or blocks, it gets +X/+X until end of turn,
 //! where X is the greatest power and/or toughness among other creatures you control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Embereth Skyblazer — `{3}{R}` 4/3 red Human Knight.
 //! "During your turn, this creature has flying" (static — unmodeled).
 //! "Whenever this creature attacks, you may pay {2}{R}. If you do, creatures you

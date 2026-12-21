@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreg Recycler — `{1}{B}` 2/2 black Phyrexian Beast.
 //! `{T}, Sacrifice an artifact or creature: Each opponent loses 1 life and you gain 1 life.`
 //! GAP: ActivationCost has no "sacrifice an artifact or creature" cost field.

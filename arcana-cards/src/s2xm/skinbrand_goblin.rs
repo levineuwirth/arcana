@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skinbrand Goblin — `{1}{R}` 2/1 red Goblin Warrior.
 //! Bloodrush — "{R}, Discard this card: Target attacking creature gets
 //! +2/+1 until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wire Surgeons — `{4}{B}{B}` 6/5 Human Artificer.
 //! Fear. The static "Each artifact creature card in your graveyard has encore.
 //! Its encore cost is equal to its mana cost." is a global ability-granting static

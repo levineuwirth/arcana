@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gorm the Great — `{3}{G}` 2/7 Legendary Giant Warrior.
 //! Partner with Virtus the Veiled; Vigilance; "Gorm must be blocked if able,
 //! and Gorm must be blocked by two or more creatures if able."

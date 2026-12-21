@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Windy City Elemental — `{3}{W}{W}` 4/4 Elemental with Flying.
 //! "Whenever Windy City Elemental attacks, if you have the windy
 //! city's blessing, put a +1/+1 counter on each creature you control

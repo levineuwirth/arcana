@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonardo da Vinci — `{2}{U}` 3/3 Legendary Human Artificer.
 //!
 //! {3}{U}{U}: Until end of turn, Thopters you control have base power and

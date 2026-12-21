@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lion Umbra — `{G}{G}` enchantment — Aura.
 //! "Enchant modified creature. Enchanted creature gets +3/+3 and has vigilance
 //!  and reach. Umbra armor (If enchanted creature would be destroyed, instead

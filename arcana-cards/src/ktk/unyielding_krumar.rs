@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unyielding Krumar — `{3}{B}` 3/3 black Orc Warrior.
 //! "{1}{W}: This creature gains first strike until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elder Land Wurm — `{4}{W}{W}{W}` 5/5 Dragon Wurm with Defender and
 //! Trample.
 //! "When this creature blocks, it loses defender."

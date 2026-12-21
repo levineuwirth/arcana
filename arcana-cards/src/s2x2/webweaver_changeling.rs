@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Webweaver Changeling — `{3}{G}{G}` 3/5 Shapeshifter with Changeling and Reach.
 //!
 //! Changeling, Reach.

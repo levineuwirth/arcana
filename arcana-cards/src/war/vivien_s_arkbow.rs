@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vivien's Arkbow — `{1}{G}` legendary artifact.
 //! "{X}, {T}, Discard a card: Look at the top X cards of your library.
 //! You may put a creature card with mana value X or less from among them

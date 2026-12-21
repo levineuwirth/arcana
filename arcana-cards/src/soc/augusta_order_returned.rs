@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Augusta, Order Returned — `{2}{W}` 1/3 Legendary Spirit Advisor.
 //! Flying, vigilance. Whenever Augusta attacks, each player exiles a card from
 //! their graveyard; when one or more nonland cards are exiled this way, put

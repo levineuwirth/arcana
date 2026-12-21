@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harsh Mentor — `{1}{R}` 2/2 Human Cleric. "Whenever an opponent
 //! activates an ability of an artifact, creature, or land on the
 //! battlefield, if it isn't a mana ability, this creature deals 2

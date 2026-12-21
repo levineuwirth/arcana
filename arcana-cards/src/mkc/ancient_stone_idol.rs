@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Stone Idol — `{10}` 12/12 Artifact Creature — Golem with Flash and Trample.
 //! "This spell costs {1} less to cast for each attacking creature." (static — GAP)
 //! "When this creature dies, create a 6/12 colorless Construct artifact creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bullwhip — `{4}` artifact.
 //! "{2}, {T}: This artifact deals 1 damage to target creature. That
 //! creature attacks this turn if able."

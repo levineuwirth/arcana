@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skullknocker Ogre — `{3}{R}` 4/3 red Ogre.
 //! "Whenever this creature deals damage to an opponent, that player discards a card at random. If the player does, they draw a card."
 

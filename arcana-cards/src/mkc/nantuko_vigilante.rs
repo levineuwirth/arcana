@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nantuko Vigilante — `{3}{G}` 3/2 Insect Druid Mutant.
 //!
 //! Oracle:

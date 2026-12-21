@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seedcradle Witch — `{G/W}` 1/1 green/white Elf Shaman.
 //! "{2}{G}{W}: Target creature gets +3/+3 until end of turn. Untap that creature."
 

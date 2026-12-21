@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marisi's Twinclaws — `{2}{R/W}{G}` 2/4 Cat Warrior with Double Strike.
 //!
 //! Red-white-green hybrid multicolor creature.

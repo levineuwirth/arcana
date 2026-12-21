@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orzhov Locket — `{3}` artifact.
 //! "{T}: Add {W} or {B}." (two mana abilities — choosing which to
 //! activate IS the color choice) and "{W/B}{W/B}{W/B}{W/B}, {T},

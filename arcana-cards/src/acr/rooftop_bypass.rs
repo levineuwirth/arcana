@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rooftop Bypass — `{1}{U}{B}` enchantment.
 //! "Whenever one or more nontoken creatures you control deal combat
 //! damage to a player, create a 1/1 black Assassin creature token with

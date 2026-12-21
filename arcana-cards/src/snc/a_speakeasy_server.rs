@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Speakeasy Server — `{4}{W}` 3/3 Bird Citizen with Flying.
 //! "When Speakeasy Server enters, you gain 1 life for each creature
 //! you control." (Alchemy rebalance of Speakeasy Server.)

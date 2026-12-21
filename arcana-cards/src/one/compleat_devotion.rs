@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Compleat Devotion — `{1}{W}` instant. "Target creature you control
 //! gets +2/+2 until end of turn. If that creature has toxic, draw a card."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kuja, Genome Sorcerer // Trance Kuja, Fate Defied
 //!
 //! Front (Kuja, Genome Sorcerer, {2}{B}{R}, Legendary 3/4 Human Mutant Wizard):

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murder — `{1}{B}{B}` instant, "Destroy target creature."
 
 use arcana_core::effects::Effect;

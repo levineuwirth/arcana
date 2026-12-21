@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murasa Brute — vanilla 3/3 green creature for `{2}{G}`.
 //! A Troll Warrior with no abilities; pure stats.
 

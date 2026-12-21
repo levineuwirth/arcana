@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cathar's Call — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has vigilance and \"At the
 //!  beginning of your end step, create a 1/1 white Human creature token.\""

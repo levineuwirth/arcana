@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crimson Hellkite — `{6}{R}{R}{R}` 6/6 red Dragon with Flying.
 //!
 //! * Flying.

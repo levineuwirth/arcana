@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Altar Golem — `{7}` */* Artifact Creature — Golem.
 //! Trample. Its power and toughness each equal the number of creatures on the
 //! battlefield (CDA — unmodeled, given fixed 0/0 bones). Doesn't untap during

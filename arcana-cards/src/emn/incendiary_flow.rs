@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Incendiary Flow — `{1}{R}` sorcery. Deals 3 damage to any target.
 //! If a creature dealt damage this way would die this turn, exile it
 //! instead.

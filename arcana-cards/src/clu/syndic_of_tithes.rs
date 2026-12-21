@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syndic of Tithes — `{1}{W}` 2/2 Human Cleric with Extort.
 //! Has Extort (not expressible with the current keyword API;
 //! the verify pipeline will flag this gap).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rev, Tithe Extractor — `{3}{B}` 3/3 Legendary Human Rogue.
 //! Whenever you attack, target creature gains deathtouch until end of turn.
 //! Whenever one or more creatures you control deal combat damage to a

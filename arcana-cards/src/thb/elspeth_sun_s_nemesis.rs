@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elspeth, Sun's Nemesis — `{2}{W}{W}` legendary planeswalker,
 //! starting loyalty 5.
 //!

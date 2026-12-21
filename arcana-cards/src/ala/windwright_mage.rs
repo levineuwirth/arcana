@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Windwright Mage — `{W}{U}{B}` 2/2 Artifact Creature — Human Wizard.
 //! Lifelink.
 //! This creature has flying as long as an artifact card is in your graveyard

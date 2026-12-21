@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viridian Joiner — `{2}{G}` 1/2 Creature — Elf Druid.
 //! `{T}: Add an amount of {G} equal to this creature's power.`
 

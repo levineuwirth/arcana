@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hog-Monkey — `{2}{B}` 3/2 Creature — Boar Monkey. Mono-black.
 //!
 //! Oracle:

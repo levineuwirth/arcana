@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oji, the Exquisite Blade — `{2}{W}{U}` 2/3 Legendary Creature — Human Monk.
 //! When Oji enters, you gain 2 life and scry 2.
 //! Whenever you cast your second spell each turn, exile up to one target

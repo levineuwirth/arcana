@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arashin Sunshield — `{3}{W}` 3/4 Creature — Human Warrior.
 //! When this creature enters, exile up to two target cards from a single graveyard.
 //! {W}, {T}: Tap target creature.

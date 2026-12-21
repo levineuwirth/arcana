@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zarichi Tiger — `{3}{W}` 2/3 Creature — Cat.
 //! `{1}{W}, {T}: You gain 2 life.`
 

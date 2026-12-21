@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rimewind Cryomancer — `{3}{U}` 2/3 Human Wizard.
 //! `{1}, {T}: Counter target activated ability. Activate only if you control 4+ snow perms.`
 //! "Counter target activated ability" wired via TargetFilter::AbilityOnStack +

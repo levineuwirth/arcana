@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mystic Snake — `{1}{G}{U}{U}` 2/2 Snake with Flash.
 //! "When this creature enters, counter target spell."
 

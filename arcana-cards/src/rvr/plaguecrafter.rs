@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plaguecrafter — `{2}{B}` 3/2 black Human Shaman.
 //! "When this creature enters, each player sacrifices a creature or
 //! planeswalker of their choice. Each player who can't discards a card."

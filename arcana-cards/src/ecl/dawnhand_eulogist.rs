@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawnhand Eulogist — `{3}{B}` 3/3 Creature — Elf Warlock.
 //! Menace.
 //! When this creature enters, mill three cards. Then if there is an Elf

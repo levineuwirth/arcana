@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! March from the Black Gate — `{1}{B}` enchantment.
 //! "When this enchantment enters and whenever an Army you control
 //! attacks, amass Orcs 1."

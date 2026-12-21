@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Putrefax — `{3}{G}{G}` 5/3 Phyrexian Horror with Trample, Haste, Infect.
 //!
 //! Oracle:

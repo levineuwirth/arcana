@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eater of Hope — `{5}{B}{B}` 6/4 Demon with Flying.
 //! "{B}, Sacrifice another creature: Regenerate this creature."
 //! "{2}{B}, Sacrifice two other creatures: Destroy target creature."

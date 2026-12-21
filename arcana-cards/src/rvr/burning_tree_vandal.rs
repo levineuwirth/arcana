@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burning-Tree Vandal — `{2}{R}` 2/1 Creature — Human Rogue.
 //! Riot (enters with a +1/+1 counter or haste).
 //! "Whenever this creature attacks, you may discard a card. If you do,

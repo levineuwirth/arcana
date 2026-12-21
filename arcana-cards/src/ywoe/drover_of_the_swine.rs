@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drover of the Swine — `{2}{W}{B}{G}` 5/5 Human Warlock.
 //! "When Drover of the Swine enters, choose one —
 //!  • Conjure a card … from the Three Pigs spellbook (not modeled).

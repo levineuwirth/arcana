@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Three Tragedies — `{3}{B}{B}` sorcery (Arcane). Target player discards
 //! three cards.
 

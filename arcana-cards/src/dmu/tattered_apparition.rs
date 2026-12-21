@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tattered Apparition — `{3}{B}` 2/2 Shade with Flying.
 //! "{1}{B}: This creature gets +1/+1 until end of turn." The canonical
 //! Shade pump activation.

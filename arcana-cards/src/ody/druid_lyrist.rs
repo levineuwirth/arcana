@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Druid Lyrist — `{G}` 1/1 Human Druid.
 //! `{G}, {T}, Sacrifice this creature: Destroy target enchantment.`
 

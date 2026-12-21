@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Sandsprinter — `{1}{R}{R}` 4/1 Lizard Warrior.
 //! Trample, haste; Cycling {R}; at the beginning of the end step,
 //! return this creature to its owner's hand.

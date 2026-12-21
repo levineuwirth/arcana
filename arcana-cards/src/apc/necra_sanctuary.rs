@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necra Sanctuary — `{2}{B}` enchantment.
 //! "At the beginning of your upkeep, if you control a green or white
 //! permanent, target player loses 1 life. If you control a green

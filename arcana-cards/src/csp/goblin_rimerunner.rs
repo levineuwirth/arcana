@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Rimerunner — `{2}{R}` 2/2 Snow Goblin Warrior.
 //! {T}: Target creature can't block this turn.
 //! {S}: This creature gains haste until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chlorophant — `{G}{G}{G}` 1/1 Elemental.
 //! "At the beginning of your upkeep, you may put a +1/+1 counter on
 //! this creature."

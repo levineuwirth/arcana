@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desperate Measures — `{B}` instant. "Target creature gets +1/-1
 //! until end of turn. When it dies under your control this turn,
 //! draw two cards."

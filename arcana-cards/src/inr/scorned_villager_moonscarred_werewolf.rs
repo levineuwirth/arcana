@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scorned Villager // Moonscarred Werewolf — `{1}{G}` green Human Werewolf
 //! creature 1/1.
 //! Front face: {T}: Add {G}.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Public Execution — `{5}{B}` instant. Destroy target creature an
 //! opponent controls. Each other creature that player controls gets
 //! -2/-0 until end of turn.

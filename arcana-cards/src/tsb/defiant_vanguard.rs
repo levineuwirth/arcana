@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defiant Vanguard — `{2}{W}` 2/2 Human Rebel.
 //!
 //! * When this creature blocks, at end of combat, destroy it and all

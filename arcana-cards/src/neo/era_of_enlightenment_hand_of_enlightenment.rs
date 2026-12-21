@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Era of Enlightenment // Hand of Enlightenment — {1}{W} white transforming
 //! Saga (CR 716 / 712).
 //!

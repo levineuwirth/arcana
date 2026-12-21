@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chorus of the Conclave — `{4}{G}{G}{W}{W}` 3/8 Legendary Dryad with
 //! Forestwalk.
 //! "As an additional cost to cast creature spells, you may pay any amount of

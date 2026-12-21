@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempt with Discovery — `{3}{G}` sorcery. "Tempting offer — Search
 //! your library for a land card and put it onto the battlefield. Each
 //! opponent may search their library for a land card and put it onto

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prickly Pair — `{2}{R}` 2/2 red Plant Mercenary. "When this creature
 //! enters, create a 1/1 red Mercenary creature token with '{T}: Target
 //! creature you control gets +1/+0 until end of turn. Activate only as

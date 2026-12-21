@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Retto, Family Racer — `{1}{G}` 2/2 Legendary Human Pilot.
 //!
 //! * Before the game begins, if this is your commander or in your deck,

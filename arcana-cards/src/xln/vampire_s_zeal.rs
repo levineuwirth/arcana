@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire's Zeal — `{W}` instant. "Target creature gets +2/+2 until
 //! end of turn. If it's a Vampire, it gains first strike until end of
 //! turn." The conditional 'if it's a Vampire' branch isn't

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Relic Robber — `{2}{R}` 2/2 Goblin Rogue.
 //! Haste.
 //! Whenever this creature deals combat damage to a player, that player

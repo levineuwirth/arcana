@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snapping Thragg — `{4}{R}` 3/3 Beast.
 //! "Whenever this creature deals combat damage to a player, you may have it
 //!  deal 3 damage to target creature that player controls."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raffine, Scheming Seer — `{W}{U}{B}` 1/4 Legendary Sphinx Demon.
 //! Flying, ward {1}.
 //! Whenever you attack, target attacking creature connives X, where X is the

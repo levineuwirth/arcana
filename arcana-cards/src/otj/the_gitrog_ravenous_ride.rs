@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Gitrog, Ravenous Ride — `{3}{B}{G}` 6/5 Legendary Frog Horror Mount.
 //! Trample, Haste; Saddle 1.
 //! "Whenever The Gitrog deals combat damage to a player, you may sacrifice a

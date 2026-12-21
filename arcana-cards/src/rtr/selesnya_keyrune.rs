@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selesnya Keyrune — `{3}` artifact (Return to Ravnica, 2012).
 //! "{T}: Add {G} or {W}." and "{G}{W}: This artifact becomes a 3/3
 //! green and white Wolf artifact creature until end of turn."

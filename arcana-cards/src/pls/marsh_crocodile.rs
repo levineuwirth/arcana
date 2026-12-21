@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marsh Crocodile — `{2}{U}{B}` 4/4 Crocodile (U/B).
 //! When this creature enters, return a blue or black creature you control to
 //!   its owner's hand.

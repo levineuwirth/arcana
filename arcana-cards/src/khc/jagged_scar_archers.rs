@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jagged-Scar Archers — `{1}{G}{G}` */* green Elf Archer.
 //! "Jagged-Scar Archers's power and toughness are each equal to the number
 //! of Elves you control. {T}: This creature deals damage equal to its power

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desert's Hold — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, if you control a Desert or
 //! there is a Desert card in your graveyard, you gain 3 life. Enchanted

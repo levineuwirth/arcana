@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desmond Miles — `{1}{B}` 1/3 Legendary Human Assassin with Menace.
 //! "Desmond Miles gets +1/+0 for each other Assassin you control and each Assassin
 //! card in your graveyard." (static — GAP)

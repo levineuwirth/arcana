@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Encroaching Wastes — nonbasic land.
 //! "{T}: Add {C}." and "{4}, {T}, Sacrifice this land: Destroy target
 //! nonbasic land."

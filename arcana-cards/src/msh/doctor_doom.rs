@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doctor Doom — `{4}{B}{B}` 3/3 Legendary Human Scientist Villain.
 //!
 //! * "When Doctor Doom enters, create two 3/3 colorless Robot Villain

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pep, Raucous Raider — `{2}{R}{G}` 3/3 Legendary Creature — Noggle Rogue.
 //!
 //! Oracle:

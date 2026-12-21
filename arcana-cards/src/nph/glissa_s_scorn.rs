@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glissa's Scorn — `{1}{G}` instant. Destroy target artifact; its
 //! controller loses 1 life.
 

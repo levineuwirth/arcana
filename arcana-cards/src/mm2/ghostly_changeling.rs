@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghostly Changeling — `{2}{B}` 2/2 Shapeshifter with Changeling.
 //!
 //! Oracle:

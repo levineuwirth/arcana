@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nearheath Pilgrim — `{1}{W}` 2/1 Human Cleric.
 //! Soulbond. "As long as this creature is paired with another creature,
 //!  both creatures have lifelink."

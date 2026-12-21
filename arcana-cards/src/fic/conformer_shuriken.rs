@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conformer Shuriken — `{2}` legendary artifact — Equipment (Kamigawa:
 //! Neon Dynasty Commander, 2022). "Equipped creature has 'Whenever this
 //! creature attacks, tap target creature defending player controls. If

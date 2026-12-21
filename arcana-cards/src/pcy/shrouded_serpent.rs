@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shrouded Serpent — `{4}{U}{U}{U}` 4/4 Creature — Serpent.
 //! Whenever this creature attacks, defending player may pay {4}. If that player doesn't,
 //! this creature can't be blocked this turn.

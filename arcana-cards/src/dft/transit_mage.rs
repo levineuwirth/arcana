@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Transit Mage — `{2}{U}` 2/2 blue Human Wizard creature.
 //! "When this creature enters, you may search your library for an artifact card with
 //! mana value 4 or 5, reveal it, put it into your hand, then shuffle."

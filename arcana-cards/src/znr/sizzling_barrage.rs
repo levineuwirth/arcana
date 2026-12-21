@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sizzling Barrage — `{1}{R}` instant. Deals 4 damage to target
 //! creature that blocked this turn.
 

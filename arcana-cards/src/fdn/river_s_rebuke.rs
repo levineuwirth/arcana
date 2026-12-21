@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! River's Rebuke — `{4}{U}{U}` sorcery. Return all nonland permanents
 //! target player controls to their owners' hands.
 

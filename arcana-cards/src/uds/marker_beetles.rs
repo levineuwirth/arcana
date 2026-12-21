@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marker Beetles — `{1}{G}{G}` 2/3 Insect.
 //! When this creature dies, target creature gets +1/+1 until end of turn.
 //! `{2}, Sacrifice this creature: Draw a card.`

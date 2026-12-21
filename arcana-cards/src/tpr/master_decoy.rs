@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master Decoy — `{1}{W}` 1/2 white Human Soldier. "{W}, {T}: Tap target
 //! creature."
 

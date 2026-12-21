@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A card revealed for a reveal land is known to both players, so each
 //! player's sampled worlds keep its identity. A1.5bj's 40-world check is
 //! the model (`entry_choice_sampling.rs`).

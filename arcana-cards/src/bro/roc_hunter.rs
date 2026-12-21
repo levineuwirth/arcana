@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roc Hunter — `{1}{R}` 3/1 Human Soldier with Reach.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vow of Wildness — `{2}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+3, has trample, and can't
 //!  attack you or planeswalkers you control."

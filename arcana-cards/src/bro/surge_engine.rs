@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surge Engine — `{2}` 3/2 Artifact Creature — Construct with
 //! Defender.
 //!

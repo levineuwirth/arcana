@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Didgeridoo — `{1}` artifact (Weatherlight, 1997).
 //! "{3}: You may put a Minotaur permanent card from your hand onto the
 //! battlefield."

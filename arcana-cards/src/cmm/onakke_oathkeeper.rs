@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Onakke Oathkeeper — `{1}{W}` 0/4 Ogre Spirit.
 //! "Creatures can't attack planeswalkers you control unless their controller pays
 //! {1} for each creature they control that's attacking a planeswalker you control.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Annex Sentry — `{2}{W}` 1/4 Artifact Creature — Phyrexian Cleric.
 //! Toxic 1.
 //! When this creature enters, exile target artifact or creature an opponent

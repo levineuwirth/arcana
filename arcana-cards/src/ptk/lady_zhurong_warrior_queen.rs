@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lady Zhurong, Warrior Queen — `{4}{G}` 4/3 Legendary Human Soldier Warrior
 //! with Horsemanship.
 //! Portal Three Kingdoms rare; the legendary warrior queen of the Wu kingdom,

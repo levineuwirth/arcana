@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Justiciar's Portal — `{1}{W}` instant. "Exile target creature you
 //! control, then return that card to the battlefield under its
 //! owner's control. It gains first strike until end of turn." Blink

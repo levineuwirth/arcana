@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drillworks Mole — `{1}` 1/1 colorless Artifact Creature — Mole.
 //! "{2}, {T}: Put a +1/+1 counter on this creature and a +1/+1 counter on
 //! up to one target commander creature you control."

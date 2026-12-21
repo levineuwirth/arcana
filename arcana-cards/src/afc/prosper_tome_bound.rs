@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prosper, Tome-Bound — `{2}{B}{R}` 1/4 Legendary Tiefling Warlock.
 //!
 //! * Deathtouch.

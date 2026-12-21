@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Disk — `{2}{W}{W}` 2/4 Human Wizard.
 //! Enters tapped. `{1}, {T}: Destroy all artifacts, creatures, and
 //! enchantments.`

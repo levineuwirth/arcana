@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Livaan, Cultist of Tiamat — `{2}{R}` 1/3 Legendary Dragon Shaman.
 //! Whenever you cast a noncreature spell, target creature gets +X/+0 until end
 //! of turn, where X is that spell's mana value.

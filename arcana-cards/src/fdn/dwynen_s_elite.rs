@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwynen's Elite — `{1}{G}` 2/2 Creature — Elf Warrior.
 //! "When this creature enters, if you control another Elf, create a 1/1 green Elf Warrior creature token."
 

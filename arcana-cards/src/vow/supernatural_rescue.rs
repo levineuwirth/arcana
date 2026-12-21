@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Supernatural Rescue — `{3}{W}` enchantment — Aura.
 //! "This spell has flash as long as you control a Spirit.
 //!  When you cast this spell, tap up to two target creatures you don't

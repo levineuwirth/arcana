@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tinybones, Bauble Burglar — `{1}{B}` 1/3 Legendary Creature — Skeleton Rogue.
 //! Whenever an opponent discards a card, exile it from their graveyard with a
 //!   stash counter on it.

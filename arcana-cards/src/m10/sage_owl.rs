@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage Owl — `{1}{U}` 1/1 Bird with Flying.
 //! "When this creature enters, look at the top four cards of your
 //! library, then put them back in any order."

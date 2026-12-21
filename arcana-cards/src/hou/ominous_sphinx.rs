@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ominous Sphinx — `{3}{U}{U}` 4/4 blue Sphinx with Flying.
 //! "Whenever you cycle or discard a card, target creature an opponent
 //!  controls gets -2/-0 until end of turn."

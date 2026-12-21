@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gríma Wormtongue — `{2}{B}` 1/4 Legendary Human Advisor.
 //! "Your opponents can't gain life.
 //!  {T}, Sacrifice another creature: Target player loses 1 life. If the

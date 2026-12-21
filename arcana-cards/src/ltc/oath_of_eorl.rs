@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oath of Eorl — `{3}{R}{W}` red/white Enchantment — Saga.
 //! I — Create two 1/1 white Human Soldier creature tokens.
 //! II — Create two 2/2 red Human Knight creature tokens with trample and haste.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steel Exemplar — `{5}` 4/4 Artifact Wizard with Trample.
 //! GAP: "This creature enters with two +1/+1 counters on it unless two or more
 //!      colors of mana were spent to cast it" — an enters-with replacement

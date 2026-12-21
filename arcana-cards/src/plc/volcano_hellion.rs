@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volcano Hellion — `{2}{R}{R}` 6/5 Hellion.
 //!
 //! * "Echo {X}, where X is your life total." — Echo is not a usable

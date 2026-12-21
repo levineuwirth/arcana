@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foul Renewal — `{3}{B}` instant. "Return target creature card from your
 //! graveyard to your hand. Target creature gets -X/-X until end of turn,
 //! where X is the toughness of the card returned this way." X reads the

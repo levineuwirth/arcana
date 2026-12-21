@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tor Wauki — `{2}{B}{B}{R}` 3/3 Legendary black/red Human Archer.
 //! "{T}: Tor Wauki deals 2 damage to target attacking or blocking creature."
 //! The combat-state restriction is expressed via

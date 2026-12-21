@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kin-Tree Invocation — `{B}{G}` sorcery. "Create an X/X black and
 //! green Spirit Warrior creature token, where X is the greatest
 //! toughness among creatures you control." 'Greatest toughness among

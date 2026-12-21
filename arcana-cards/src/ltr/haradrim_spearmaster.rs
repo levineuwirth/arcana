@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haradrim Spearmaster — `{2}{R}` 2/3 Human Warrior with Reach.
 //! "At the beginning of combat on your turn, another target creature you
 //! control gets +1/+0 until end of turn."

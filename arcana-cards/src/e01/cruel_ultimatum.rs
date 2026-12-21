@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cruel Ultimatum — `{U}{U}{B}{B}{B}{R}{R}` sorcery (the Grixis ultimatum).
 //! "Target opponent sacrifices a creature, discards three cards, then loses 5
 //!  life. You return a creature card from your graveyard to your hand, draw

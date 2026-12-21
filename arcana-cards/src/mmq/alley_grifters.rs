@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alley Grifters — `{1}{B}{B}` 2/2 black Human Mercenary.
 //! "Whenever this creature becomes blocked, defending player discards a card."
 //! GAP: no "becomes blocked" TriggerCondition; SelfAttacks used as proxy.

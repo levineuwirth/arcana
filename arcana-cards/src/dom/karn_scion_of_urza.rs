@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karn, Scion of Urza — `{4}` Legendary Planeswalker — Karn,
 //! starting loyalty 5. Colorless.
 //!

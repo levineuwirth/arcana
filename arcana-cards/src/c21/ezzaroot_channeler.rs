@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ezzaroot Channeler — `{5}{G}` 4/6 Treefolk Druid with Reach.
 //!
 //! Oracle:

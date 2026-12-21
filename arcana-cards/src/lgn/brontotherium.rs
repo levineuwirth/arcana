@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brontotherium — `{4}{G}{G}` 5/3 Beast with Trample and Provoke.
 //! "Trample
 //!  Provoke (Whenever this creature attacks, you may have target creature

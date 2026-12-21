@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bottle Golems — `{4}` 3/3 Artifact Creature — Golem.
 //! "Trample. When this creature dies, you gain life equal to its power."
 

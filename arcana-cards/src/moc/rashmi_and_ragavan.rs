@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rashmi and Ragavan — `{1}{G}{U}{R}` 2/4 legendary green-blue-red Elf Monkey.
 //! "Whenever you cast your first spell during each of your turns, exile the top
 //! card of target opponent's library and create a Treasure token. Then you may

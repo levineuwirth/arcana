@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blitzwing, Cruel Tormentor // Blitzwing, Adaptive Assailant — `{5}{B}` Legendary Artifact Creature — Robot 6/5.
 //!
 //! Front face:

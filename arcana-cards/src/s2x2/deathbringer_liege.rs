@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathbringer Liege — `{2}{W/B}{W/B}{W/B}` 3/4 Horror (B/W).
 //!
 //! Oracle:

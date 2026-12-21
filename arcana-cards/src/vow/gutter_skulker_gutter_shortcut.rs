@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gutter Skulker // Gutter Shortcut — `{3}{U}` Spirit creature 3/3.
 //! Front face: This creature can't be blocked as long as it's attacking alone.
 //! Disturb {3}{U} — cast from graveyard transformed.

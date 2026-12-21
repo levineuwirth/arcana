@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sparkmage's Gambit — `{1}{R}` sorcery. "Sparkmage's Gambit deals
 //! 1 damage to each of up to two target creatures. Those creatures
 //! can't block this turn." Each target gets a per-object can't-block

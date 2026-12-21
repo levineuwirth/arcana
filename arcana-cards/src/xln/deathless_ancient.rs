@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathless Ancient — `{4}{B}{B}` 4/4 Vampire Knight with Flying.
 //! "Tap three untapped Vampires you control: Return this card from your
 //!  graveyard to your hand."

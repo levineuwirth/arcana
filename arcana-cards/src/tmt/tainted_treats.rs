@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tainted Treats — `{1}{B}{G}` instant. "Destroy target artifact or
 //! creature. If its mana value was 4 or less, create a Food token."
 //! No script:: helper for "mana value of a permanent at destroy time";

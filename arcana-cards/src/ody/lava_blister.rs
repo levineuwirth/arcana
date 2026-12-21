@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lava Blister — `{1}{R}` sorcery. "Destroy target nonbasic land
 //! unless its controller has Lava Blister deal 6 damage to them."
 //! 'unless its controller has X deal Y damage to them' is a player-

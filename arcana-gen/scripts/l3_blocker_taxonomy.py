@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """
 l3_blocker_taxonomy.py — classify card-gen verify-report failures by engine gap.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lae'zel, Primal Warrior — `{3}{G}{W}` 3/6 Legendary Creature — Gith Warrior.
 //!
 //! Double strike.

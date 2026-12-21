@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flumph — `{1}{W}` 0/4 Jellyfish with Defender and Flying.
 //!
 //! Oracle:

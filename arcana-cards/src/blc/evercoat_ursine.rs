@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evercoat Ursine — `{4}{G}` 6/5 Elemental Bear with Trample.
 //! "Hideaway 3, hideaway 3" — ETB exile-face-down (GAP).
 //! "Whenever this creature deals combat damage to a player, if there are

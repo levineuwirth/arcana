@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krenko's Command — `{1}{R}` sorcery. "Create two 1/1 red Goblin creature
 //! tokens."
 

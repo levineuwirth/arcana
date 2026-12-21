@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Town Greeter — `{1}{G}` 1/1 Human Citizen.
 //! Keywords: Mill
 //! "When this creature enters, mill four cards. You may put a land

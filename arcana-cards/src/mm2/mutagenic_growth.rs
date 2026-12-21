@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mutagenic Growth — `{G/P}` instant. "({G/P} can be paid with either
 //! {G} or 2 life.) Target creature gets +2/+2 until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raging Goblin — `{R}` 1/1 Goblin Berserker with Haste.
 //! The classic one-drop Goblin; can attack immediately.
 //!

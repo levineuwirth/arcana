@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rod of Ruin — {4} artifact. "{3}, {T}: This artifact deals 1 damage
 //! to any target." The classic colorless pinger.
 

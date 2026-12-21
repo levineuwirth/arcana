@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nemata, Primeval Warden — `{2}{B}{G}` 3/4 Legendary Creature — Treefolk.
 //!
 //! Reach.

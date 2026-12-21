@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mondronen Shaman // Tovolar's Magehunter — `{3}{R}` Human Shaman Werewolf 3/2 (front) /
 //! Werewolf (back). Transform werewolf.
 //!

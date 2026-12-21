@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fencer's Magemark — `{2}{R}` enchantment — Aura.
 //! "Enchant creature. Creatures you control that are enchanted get +1/+1 and
 //!  have first strike."

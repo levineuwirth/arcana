@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Molecular Modifier — `{2}{R}` 2/2 red Kavu Artificer. "At the beginning of
 //! combat on your turn, target creature you control gets +1/+0 and gains
 //! first strike until end of turn."

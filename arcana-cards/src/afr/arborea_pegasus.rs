@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arborea Pegasus — `{3}{W}` 2/3 Pegasus with Flying.
 //! When this creature enters, target creature gets +1/+1 and gains flying
 //! until end of turn.

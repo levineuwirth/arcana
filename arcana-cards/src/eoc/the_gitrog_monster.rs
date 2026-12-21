@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Gitrog Monster — `{3}{B}{G}` 6/6 Legendary Frog Horror with Deathtouch.
 //! "At the beginning of your upkeep, sacrifice The Gitrog Monster unless you
 //! sacrifice a land." — wired as an optional sacrifice payment: the controller

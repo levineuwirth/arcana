@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marauding Mako — `{R}` 1/1 Shark Pirate with Cycling {2}.
 //! "Whenever you discard one or more cards, put that many +1/+1 counters on
 //!  this creature." — the CardDiscarded trigger fires, but "that many"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sly Instigator — `{3}{U}` 2/4 blue Human Wizard.
 //! "{U}, {T}: Until your next turn, target creature an opponent controls can't be blocked.
 //! Goad that creature."

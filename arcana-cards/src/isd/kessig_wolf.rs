@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kessig Wolf — `{2}{R}` 3/1 red Wolf.
 //! `{1}{R}: This creature gains first strike until end of turn.`
 

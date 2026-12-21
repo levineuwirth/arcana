@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spawnbed Protector — `{7}` 6/8 Eldrazi.
 //! "At the beginning of your end step, return up to one target Eldrazi
 //! creature card from your graveyard to your hand. Create two 1/1

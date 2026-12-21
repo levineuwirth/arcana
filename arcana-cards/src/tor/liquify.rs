@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liquify — `{2}{U}` instant. "Counter target spell with mana value 3 or
 //! less. If that spell is countered this way, exile it instead of putting it
 //! into its owner's graveyard."

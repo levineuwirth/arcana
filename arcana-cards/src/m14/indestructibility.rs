@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Indestructibility — `{3}{W}` enchantment — Aura.
 //! "Enchant permanent. Enchanted permanent has indestructible."
 //!

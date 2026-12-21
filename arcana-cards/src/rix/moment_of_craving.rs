@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moment of Craving — `{1}{B}` instant. "Target creature gets -2/-2
 //! until end of turn. You gain 2 life."
 

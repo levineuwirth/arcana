@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kratos, God of War — `{R}{R}{R}` 2/3 Legendary Creature — God Warrior.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bronze Guardian — `{4}{W}` */5 Artifact Creature — Golem.
 //! "Double strike
 //!  Ward {2}

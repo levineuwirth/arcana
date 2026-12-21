@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bane Alley Blackguard — vanilla 1/3 black creature for `{1}{B}`. No
 //! abilities; pure stats as a Human Rogue.
 

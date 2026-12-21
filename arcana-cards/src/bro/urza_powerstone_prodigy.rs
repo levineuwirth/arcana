@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza, Powerstone Prodigy — `{2}{U}` Legendary 1/3 Human Artificer with Vigilance.
 //!
 //! Oracle:

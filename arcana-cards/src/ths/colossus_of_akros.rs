@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colossus of Akros — `{8}` 10/10 Artifact Creature — Golem with Defender
 //! and Indestructible.
 //!

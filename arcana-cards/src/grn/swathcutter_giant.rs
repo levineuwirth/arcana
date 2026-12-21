@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swathcutter Giant — `{4}{R}{W}` 5/5 Giant Soldier.
 //!
 //! Oracle:

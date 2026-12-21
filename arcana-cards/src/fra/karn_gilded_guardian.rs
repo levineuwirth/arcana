@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karn, Gilded Guardian — `{2/W}{2/U}{2/B}{2/R}{2/G}` 5/5 legendary five-color
 //! Artifact Creature — Golem.
 //! Vigilance, trample

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage's Row Denizen — `{2}{U}` 2/3 blue creature (Vedalken Wizard).
 //! "Whenever another blue creature you control enters, target player mills
 //! two cards."

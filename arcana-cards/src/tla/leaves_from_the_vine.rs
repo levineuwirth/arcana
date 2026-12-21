@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leaves from the Vine — `{1}{G}` Enchantment — Saga
 //!
 //! I — Mill three cards, then create a Food token.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pygmy Kavu — `{3}{G}` 1/2 green Kavu.
 //! "When this creature enters, draw a card for each black creature your
 //! opponents control."

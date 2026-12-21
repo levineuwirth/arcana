@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hundroog — `{6}{G}` 4/7 Beast with Cycling `{3}`.
 //! A hulking beast that can be cycled for three mana when a cheaper threat is preferred.
 //!

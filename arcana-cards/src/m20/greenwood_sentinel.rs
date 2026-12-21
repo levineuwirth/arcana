@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greenwood Sentinel — `{1}{G}` 2/2 Elf Scout with Vigilance.
 //!
 //! # Rules references

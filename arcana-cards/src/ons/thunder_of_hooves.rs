@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunder of Hooves — `{3}{R}` sorcery. "Thunder of Hooves deals X
 //! damage to each creature without flying and each player, where X
 //! is the number of Beasts on the battlefield." X is the count of

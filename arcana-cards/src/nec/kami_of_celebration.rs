@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of Celebration — `{4}{R}` 3/3 Spirit.
 //! "Whenever a modified creature you control attacks, exile the top
 //! card of your library. You may play that card this turn."

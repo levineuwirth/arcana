@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Champions of the Shoal — `{3}{U}` 4/6 Merfolk Soldier.
 //! "As an additional cost to cast this spell, behold a Merfolk and exile it.
 //!  (additional cost — GAP'd)

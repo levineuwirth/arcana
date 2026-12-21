@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gideon's Defeat — `{W}` instant. "Exile target white creature
 //! that's attacking or blocking. If it was a Gideon planeswalker,
 //! you gain 5 life." The combat-state restriction is enforced via

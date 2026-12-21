@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Staff of the Flame Magus — `{3}` artifact.
 //! "Whenever you cast a red spell or a Mountain you control enters, you gain
 //! 1 life." The single printed trigger has two firing conditions (you cast a

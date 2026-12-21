@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deal Broker — `{3}` 2/3 colorless Artifact Creature — Construct.
 //!
 //! Oracle:

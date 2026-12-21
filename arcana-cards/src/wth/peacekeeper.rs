@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peacekeeper — `{2}{W}` 1/1 white Human.
 //!
 //! Oracle:

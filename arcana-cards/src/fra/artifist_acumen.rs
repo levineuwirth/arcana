@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Artifist Acumen — `{R}` Sorcery.
 //! "Creatures you control gain first strike until end of turn.
 //! Draw a card."

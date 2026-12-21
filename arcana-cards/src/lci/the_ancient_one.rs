@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Ancient One — `{U}{B}` 8/8 Legendary Spirit God.
 //!
 //! "Descend 8 — can't attack or block unless eight+ permanent cards in your

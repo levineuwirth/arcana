@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seasoned Tactician — `{2}{W}` 1/3 Creature — Human Advisor.
 //! `{3}, Exile the top four cards of your library: The next time a source of your choice would deal damage to you this turn, prevent that damage.`
 //! GAP: "exile the top four cards" as activation cost not in ActivationCost fields.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Striker — `{1}{R}` 1/1 Goblin Berserker with First Strike and Haste.
 //!
 //! # Rules references

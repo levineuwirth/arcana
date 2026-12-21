@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragonhawk, Fate's Tempest — `{3}{R}{R}` legendary 5/5 Bird Dragon
 //! with Flying.
 //!

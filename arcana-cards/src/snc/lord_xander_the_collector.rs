@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lord Xander, the Collector — `{4}{U}{B}{R}` 6/6 Legendary Vampire Demon Noble.
 //! When Lord Xander enters, target opponent discards half the cards in their
 //! hand, rounded down.

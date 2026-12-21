@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Spite — `{1}{B}{B}` instant. "Destroy two target nonblack
 //! creatures. You lose 5 life."
 

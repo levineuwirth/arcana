@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faebloom Trick — `{2}{U}` instant. "Create two 1/1 blue Faerie
 //! creature tokens with flying. When you do, tap target creature an
 //! opponent controls." 'When you do' reflex isn't a spell-resolution

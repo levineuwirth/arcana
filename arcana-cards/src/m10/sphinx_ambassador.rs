@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphinx Ambassador — `{5}{U}{U}` 5/5 Sphinx with Flying.
 //! "Whenever this creature deals combat damage to a player, search that
 //! player's library for a card, then that player chooses a card name. If

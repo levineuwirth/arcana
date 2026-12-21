@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! J. Jonah Jameson — `{2}{R}` 2/2 Legendary Human Citizen.
 //! "When J. Jonah Jameson enters, suspect up to one target creature.
 //!  Whenever a creature you control with menace attacks, create a Treasure

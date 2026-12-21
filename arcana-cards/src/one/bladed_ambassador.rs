@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bladed Ambassador — `{1}{W}` 3/1 Phyrexian Soldier (white).
 //! "This creature enters with an oil counter on it."
 //! `{1}, Remove an oil counter from this creature: This creature gains

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Felidar Cub — `{1}{W}` 2/2 white Cat Beast.
 //! "Sacrifice this creature: Destroy target enchantment."
 

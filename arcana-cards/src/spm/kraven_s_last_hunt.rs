@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kraven's Last Hunt — `{3}{G}` Enchantment — Saga
 //!
 //! I — Mill five cards. When you do, this Saga deals damage equal to the

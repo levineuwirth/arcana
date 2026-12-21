@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyship Buccaneer — `{3}{U}{U}` 4/3 Human Pirate.
 //! Flying.
 //! "Raid — When this creature enters, if you attacked this turn, draw a card."

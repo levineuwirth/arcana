@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Capashen Templar — `{2}{W}` 2/2 white Human Knight.
 //! "{W}: This creature gets +0/+1 until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surrakar Spellblade — `{1}{U}{U}` 2/1 Surrakar.
 //! Whenever you cast an instant or sorcery spell, you may put a charge
 //! counter on this creature.

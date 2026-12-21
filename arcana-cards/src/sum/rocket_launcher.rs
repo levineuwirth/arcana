@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rocket Launcher — `{4}` artifact.
 //! "{2}: This artifact deals 1 damage to any target. Destroy this artifact
 //! at the beginning of the next end step. Activate only if you've

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balan, Wandering Knight — `{2}{W}{W}` 3/3 Legendary Cat Knight.
 //! First strike.
 //! "Balan has double strike as long as two or more Equipment are attached

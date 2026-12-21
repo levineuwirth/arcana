@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hired Claw — `{R}` 1/2 Lizard Mercenary.
 //!
 //! Oracle:

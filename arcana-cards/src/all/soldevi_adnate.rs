@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soldevi Adnate — `{1}{B}` 1/2 Creature — Human Cleric.
 //! `{T}, Sacrifice a black or artifact creature: Add an amount of {B} equal to the sacrificed
 //!  creature's mana value.`

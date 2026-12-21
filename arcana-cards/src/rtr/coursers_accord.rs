@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coursers' Accord — `{4}{G}{W}` sorcery. "Create a 3/3 green
 //! Centaur creature token, then populate."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fortress Crab — vanilla 1/6 blue creature for `{3}{U}`.
 //! Crab with no abilities; pure stats.
 

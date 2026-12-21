@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! High Market — nonbasic land (Mercadian Masques, 1999).
 //! "{T}: Add {C}." and "{T}, Sacrifice a creature: You gain 1 life."
 //! The sacrifice cost is a chosen creature you control

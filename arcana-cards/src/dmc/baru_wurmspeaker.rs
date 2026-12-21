@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baru, Wurmspeaker — `{2}{G}{G}` Legendary 3/3 Human Druid.
 //! Wurms you control get +2/+2 and have trample.
 //! {7}{G}, {T}: Create a 4/4 green Wurm creature token. This ability costs

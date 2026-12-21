@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aurora Champion — `{2}{W}` 3/2 white Elf Warrior.
 //! "Whenever this creature attacks, if your team controls another Warrior, tap target creature."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silent-Chant Zubera — `{1}{W}` 1/2 white Zubera Spirit. "When this creature
 //! dies, you gain 2 life for each Zubera that died this turn."
 

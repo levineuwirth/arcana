@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prahv, Spires of Order — Land (Dissension).
 //! "{T}: Add {C}." and "{4}{W}{U}, {T}: Prevent all damage a source
 //! of your choice would deal this turn." The colorless mana ability

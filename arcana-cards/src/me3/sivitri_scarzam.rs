@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sivitri Scarzam — vanilla legendary 6/4 blue-black creature for `{5}{U}{B}`.
 //! Human with no abilities; pure stats.
 

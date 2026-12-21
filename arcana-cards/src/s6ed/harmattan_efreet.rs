@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harmattan Efreet — `{2}{U}{U}` 2/2 Efreet with Flying.
 //!
 //! * Flying.

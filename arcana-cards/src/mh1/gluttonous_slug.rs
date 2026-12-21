@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gluttonous Slug — `{1}{B}` 0/3 Slug Horror.
 //!
 //! Oracle:

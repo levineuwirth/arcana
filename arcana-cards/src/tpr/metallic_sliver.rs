@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Metallic Sliver — vanilla 1/1 colorless artifact creature for `{1}`.
 //! Artifact Creature — Sliver. No abilities, pure stats.
 

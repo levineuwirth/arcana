@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gargoyle Sentinel — `{3}` 3/3 Artifact Creature — Gargoyle with Defender.
 //!
 //! Defender

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elesh Norn, Grand Cenobite — `{5}{W}{W}` 4/7 Legendary Phyrexian Praetor
 //! with Vigilance.
 //! "Other creatures you control get +2/+2. Creatures your opponents control get -2/-2."

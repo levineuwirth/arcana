@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spikeshot Elder — `{R}` 1/1 red Goblin Shaman.
 //! "{1}{R}{R}: This creature deals damage equal to its power to any target."
 

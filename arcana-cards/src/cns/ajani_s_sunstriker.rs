@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani's Sunstriker — `{W}{W}` 2/2 Cat Cleric with Lifelink.
 //! A white cat cleric that gains life equal to the damage it deals,
 //! representing Ajani's healing teachings.

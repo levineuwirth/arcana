@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volunteer Reserves — `{1}{W}` 2/4 white Human Soldier.
 //!
 //! Oracle:

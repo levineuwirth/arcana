@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mana Prism — `{3}` artifact.
 //! "{T}: Add {C}." and "{1}, {T}: Add one mana of any color."
 //! The any-color ability is modeled as FIVE separate mana abilities

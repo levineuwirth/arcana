@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cone of Flame — `{3}{R}{R}` sorcery. "Cone of Flame deals 1 damage
 //! to any target, 2 damage to another target, and 3 damage to a third
 //! target."

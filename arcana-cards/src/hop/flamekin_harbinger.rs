@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flamekin Harbinger — `{R}` 1/1 red Elemental Shaman creature.
 //! "When this creature enters, you may search your library for an Elemental
 //! card, reveal it, then shuffle and put that card on top."

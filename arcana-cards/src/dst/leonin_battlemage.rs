@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonin Battlemage — `{3}{W}` 2/3 Cat Wizard.
 //! "{T}: Target creature gets +1/+1 until end of turn."
 //! "Whenever you cast a spell, you may untap this creature."

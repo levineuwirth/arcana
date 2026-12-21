@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Order — `{2}{G}{G}` 3/3 Human Wizard.
 //! `{G}, {T}, Sacrifice this creature and another green creature: Search your library for
 //! a green creature card, put it onto the battlefield, then shuffle.`

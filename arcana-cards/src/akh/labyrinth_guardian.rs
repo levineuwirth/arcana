@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Labyrinth Guardian — `{1}{U}` 2/3 Creature — Illusion Warrior.
 //!
 //! * "When this creature becomes the target of a spell, sacrifice it."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tah-Crop Elite — `{3}{W}` 2/2 Bird Warrior with Flying.
 //! You may exert this creature as it attacks. When you do, creatures you control
 //! get +1/+1 until end of turn. (GAP — Exert not modeled)

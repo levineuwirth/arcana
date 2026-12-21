@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gryff's Boon — `{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+0 and has flying.
 //!  {3}{W}: Return this card from your graveyard to the battlefield attached

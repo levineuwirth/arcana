@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirespine — `{2}{G}` 4/1 Enchantment Creature — Beast.
 //! Bestow {4}{G} — not in the usable keyword surface; GAP'd (the card stays a
 //! plain enchantment creature; the as-an-Aura cast mode is not modeled).

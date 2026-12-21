@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earth Kingdom Jailer — `{2}{W}` 3/3 Human Soldier Ally. "When this
 //! creature enters, exile up to one target artifact, creature, or
 //! enchantment an opponent controls with mana value 3 or greater until

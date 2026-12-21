@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fatestitcher — `{3}{U}` 1/2 Zombie Wizard.
 //!
 //! {T}: You may tap or untap another target permanent.

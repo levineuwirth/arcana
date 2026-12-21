@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lesser Gargadon — `{2}{R}{R}` 6/4 Beast. "Whenever this creature
 //! attacks or blocks, sacrifice a land."
 

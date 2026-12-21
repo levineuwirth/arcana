@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of the New Coalition — `{3}{W}` 2/2 Human Knight with Vigilance.
 //!
 //! Oracle:

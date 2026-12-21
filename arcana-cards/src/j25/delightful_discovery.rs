@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Delightful Discovery — `{4}{U}` instant.
 //! "This spell costs {1} less to cast for each spell your opponents have cast this turn.
 //! Scry 2, then draw two cards."

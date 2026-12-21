@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhonas's Last Stand — `{G}{G}` sorcery. "Create a 5/4 green Snake
 //! creature token. Lands you control don't untap during your next
 //! untap step." The 'lands don't untap' delayed replacement isn't

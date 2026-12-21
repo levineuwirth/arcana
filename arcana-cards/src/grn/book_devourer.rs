@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Book Devourer — `{5}{R}` 4/5 Beast with Trample.
 //!
 //! "Whenever this creature deals combat damage to a player, you may

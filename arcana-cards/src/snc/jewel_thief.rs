@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jewel Thief — `{2}{G}` 3/3 green Cat Rogue.
 //! Vigilance, trample. "When this creature enters, create a Treasure token."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noggle Ransacker — `{2}{U/R}` 2/1 red-blue Creature — Noggle Rogue.
 //! "When this creature enters, each player draws two cards, then discards a
 //! card at random."

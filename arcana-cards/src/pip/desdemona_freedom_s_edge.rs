@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desdemona, Freedom's Edge — `{2}{R}{W}` 3/4 Legendary Human Rogue.
 //! Vigilance. "Whenever Desdemona attacks, target creature card in your
 //! graveyard that's an artifact or has mana value 3 or less gains escape

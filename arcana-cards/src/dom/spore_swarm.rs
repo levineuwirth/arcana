@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spore Swarm — `{3}{G}` instant. "Create three 1/1 green Saproling
 //! creature tokens."
 

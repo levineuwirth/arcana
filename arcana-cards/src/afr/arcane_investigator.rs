@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcane Investigator — `{1}{U}` 2/1 Creature — Elf Wizard.
 //! "Search the Room — {5}{U}: Roll a d20.
 //!  1—9 | Draw a card.

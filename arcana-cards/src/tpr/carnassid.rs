@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carnassid — `{4}{G}{G}` 5/4 Beast with Trample.
 //! "{1}{G}: Regenerate this creature."
 

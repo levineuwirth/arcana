@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infernal Sovereign — `{4}{B}{B}` 6/6 Demon with Flying and Trample.
 //! Flying, trample.
 //! Skip your draw step.

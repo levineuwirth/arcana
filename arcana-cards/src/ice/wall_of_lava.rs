@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Lava — `{1}{R}{R}` 1/3 Creature — Wall with Defender.
 //!
 //! Oracle:

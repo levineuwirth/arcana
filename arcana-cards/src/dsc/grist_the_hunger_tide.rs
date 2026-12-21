@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grist, the Hunger Tide — `{1}{B}{G}` legendary planeswalker, starting loyalty 3.
 //!
 //! Static: as long as Grist isn't on the battlefield, it's a 1/1 Insect

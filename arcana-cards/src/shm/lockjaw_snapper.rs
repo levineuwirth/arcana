@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lockjaw Snapper — `{4}` 2/2 Artifact Creature — Scarecrow with Wither.
 //!
 //! * Wither.

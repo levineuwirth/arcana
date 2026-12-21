@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master of Cruelties — `{3}{B}{R}` 1/4 Demon with first strike and
 //! deathtouch.
 //!

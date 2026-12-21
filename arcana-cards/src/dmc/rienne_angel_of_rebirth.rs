@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rienne, Angel of Rebirth — `{2}{R}{G}{W}` 5/4 Legendary Angel with Flying.
 //! Other multicolored creatures you control get +1/+0 (static — GAP).
 //! Whenever another multicolored creature you control dies, return it to

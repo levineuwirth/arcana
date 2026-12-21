@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sweettooth Witch — `{2}{B}` 3/2 Human Warlock.
 //!
 //! * "When this creature enters, create a Food token." — ETB Food token via

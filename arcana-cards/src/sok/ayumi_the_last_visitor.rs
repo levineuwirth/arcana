@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ayumi, the Last Visitor — `{3}{G}{G}` 7/3 Legendary Spirit.
 //! Has legendary landwalk (not expressible with the current keyword API;
 //! the verify pipeline will flag this gap).

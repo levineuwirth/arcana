@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Licia, Sanguine Tribune — `{5}{R}{W}{B}` Legendary 4/4 Vampire Soldier
 //! with First strike and Lifelink.
 //! "This spell costs {1} less to cast for each 1 life you gained this turn."

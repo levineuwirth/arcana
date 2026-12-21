@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ozox, the Clattering King — `{2}{B}` 3/2 Legendary Skeleton Noble.
 //! "Ozox can't block."
 //! "When Ozox dies, create Jumblebones, a legendary 2/1 black Skeleton

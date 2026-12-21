@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Luminate Primordial — `{5}{W}{W}` 4/7 Avatar with Vigilance.
 //!
 //! * Vigilance — keyword.

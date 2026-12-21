@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kindercatch — vanilla 6/6 green creature for `{3}{G}{G}{G}`.
 //! No abilities; a Spirit with massive stats for its six-mana triple-green cost.
 

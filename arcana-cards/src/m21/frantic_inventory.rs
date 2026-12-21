@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frantic Inventory — `{1}{U}` instant. "Draw a card, then draw cards
 //! equal to the number of cards named Frantic Inventory in your
 //! graveyard."

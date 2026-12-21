@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Stormseeker // Storm-Charged Slasher (transforming DFC, layout "transform")
 //!
 //! Front face: Reckless Stormseeker — {2}{R} Creature — Human Werewolf, 2/3.

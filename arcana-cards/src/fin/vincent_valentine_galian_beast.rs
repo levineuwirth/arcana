@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vincent Valentine // Galian Beast
 //!
 //! Front: {2}{B}{B} Legendary Creature — Assassin 2/2

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brave Falconhawk — `{3}{W}` 3/3 Bird with Flying.
 //!
 //! Oracle:

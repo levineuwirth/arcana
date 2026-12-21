@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amaranthine Wall — `{4}` 0/6 colorless Artifact Creature — Wall.
 //! Defender.
 //! {2}: This creature gains indestructible until end of turn.

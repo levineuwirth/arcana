@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! One-Clown Band — `{1}{R}` 1/3 Artifact Creature — Clown Robot Bard.
 //! `{2}{R}: Target Robot gets +2/+0 until end of turn.`
 

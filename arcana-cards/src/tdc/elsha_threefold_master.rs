@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elsha, Threefold Master — `{U}{R}{W}` 1/1 Legendary Creature — Djinn Monk
 //! with Trample.
 //!

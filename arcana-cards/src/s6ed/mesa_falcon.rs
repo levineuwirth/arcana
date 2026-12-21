@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mesa Falcon — `{1}{W}` 1/1 Bird with Flying.
 //! {1}{W}: This creature gets +0/+1 until end of turn.
 

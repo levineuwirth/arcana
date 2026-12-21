@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riling Dawnbreaker // Signaling Roar — `{4}{W}` white Dragon 3/4
 //! with flying and vigilance, plus the Adventure face "Signaling Roar"
 //! (`{1}{W}` Sorcery — Omen, "Create a 2/2 white Soldier creature

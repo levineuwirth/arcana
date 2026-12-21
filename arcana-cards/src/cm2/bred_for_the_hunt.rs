@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bred for the Hunt — `{1}{G}{U}` enchantment (Dragon's Maze, 2013).
 //! "Whenever a creature you control with a +1/+1 counter on it deals
 //! combat damage to a player, you may draw a card."

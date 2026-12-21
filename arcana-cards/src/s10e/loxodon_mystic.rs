@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loxodon Mystic — `{3}{W}{W}` 3/3 white Elephant Cleric.
 //! "{W}, {T}: Tap target creature."
 

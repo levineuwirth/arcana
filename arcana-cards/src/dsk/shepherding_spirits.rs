@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shepherding Spirits — `{4}{W}{W}` 4/5 Spirit with Flying.
 //! Plainscycling {2} ({2}, Discard this card: Search your library for a Plains
 //! card, reveal it, put it into your hand, then shuffle.)

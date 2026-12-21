@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphinx of the Revelation — `{3}{W}{U}` 4/5 Artifact Creature — Sphinx.
 //! Flying, lifelink.
 //! "Whenever you gain life, you get that many {E} (energy counters)."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Village Elder — `{G}` 1/1 Creature — Human Druid.
 //! `{G}, {T}, Sacrifice a Forest: Regenerate target creature.`
 //! NOTE: "Sacrifice a Forest" as cost — ActivationCost.sacrifice sacrifices SELF.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riku and Riku — `{2}{R/G}{U}` 2/2 Legendary Human Wizard with Double strike.
 //!
 //! * {U}{R}: Copy target instant or sorcery spell you control. Activate only once.

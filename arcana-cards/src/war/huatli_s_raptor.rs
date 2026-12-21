@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Huatli's Raptor — `{G}{W}` 2/3 Dinosaur with Vigilance.
 //! "Vigilance.
 //!  When this creature enters, proliferate."

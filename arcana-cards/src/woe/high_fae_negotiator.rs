@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! High Fae Negotiator — `{3}{B}{B}` 3/5 black Faerie Warlock.
 //!
 //! * Bargain (you may sacrifice an artifact, enchantment, or token as you

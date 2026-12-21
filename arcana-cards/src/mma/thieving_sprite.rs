@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thieving Sprite — `{2}{B}` 1/1 Faerie Rogue with Flying.
 //! "When this creature enters, target player reveals X cards from their hand,
 //!  where X is the number of Faeries you control. You choose one of those cards.

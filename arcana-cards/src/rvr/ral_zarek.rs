@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ral Zarek — `{2}{U}{R}` Legendary Planeswalker — Ral, starting loyalty 3.
 //! Blue-red.
 //!

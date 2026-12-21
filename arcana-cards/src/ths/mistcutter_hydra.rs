@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistcutter Hydra — `{X}{G}` 0/0 Hydra with Haste.
 //!
 //! This spell can't be countered.

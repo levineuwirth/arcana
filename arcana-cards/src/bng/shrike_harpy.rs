@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shrike Harpy — `{3}{B}{B}` 2/2 Harpy with Flying and Tribute 2.
 //! "When this creature enters, if tribute wasn't paid, target opponent
 //! sacrifices a creature of their choice."

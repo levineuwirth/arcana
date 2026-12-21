@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wistfulness — `{3}{G/U}{G/U}` 6/5 Creature — Elemental Incarnation.
 //! "When this creature enters, if {G}{G} was spent to cast it, exile target
 //!  artifact or enchantment an opponent controls."

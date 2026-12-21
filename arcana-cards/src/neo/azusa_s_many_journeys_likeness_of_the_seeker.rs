@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azusa's Many Journeys // Likeness of the Seeker — `{1}{G}` green Enchantment — Saga.
 //! (As this Saga enters and after your draw step, add a lore counter.)
 //! I — You may play an additional land this turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pull Through the Weft — `{3}{G}{G}` sorcery. "Return up to two target
 //! nonland permanent cards from your graveyard to your hand, then return up
 //! to two target land cards from your graveyard to the battlefield tapped."

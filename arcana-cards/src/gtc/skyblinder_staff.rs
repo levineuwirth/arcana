@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyblinder Staff — `{1}` artifact — Equipment.
 //! "Equipped creature gets +1/+0 and can't be blocked by creatures with
 //! flying. Equip {3}"

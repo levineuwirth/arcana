@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Nashi, Moon Sage's Scion — `{1}{B}{B}` 3/2 Legendary Rat Ninja (black).
 //!
 //! Oracle:

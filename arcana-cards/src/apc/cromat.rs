@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cromat — `{W}{U}{B}{R}{G}` 5/5 Legendary Illusion.
 //! "{W}{B}: Destroy target creature blocking or blocked by Cromat.
 //!  {U}{R}: Cromat gains flying until end of turn.

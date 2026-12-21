@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crater Elemental — `{2}{R}` 0/6 red Elemental.
 //! "{R}, {T}, Sacrifice this creature: It deals 4 damage to target creature."
 //! "Formidable — {2}{R}: This creature has base power 8 until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scab-Clan Berserker — `{1}{R}{R}` 2/2 Human Berserker with Haste
 //! and Renown 1.
 //! "Whenever an opponent casts a noncreature spell, if this creature

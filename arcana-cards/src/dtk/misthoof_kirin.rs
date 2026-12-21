@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Misthoof Kirin — `{2}{W}` 2/1 Kirin with Flying and Vigilance.
 //! Megamorph {1}{W}. Megamorph is not an expressible KeywordAbility (the
 //! face-down cast + flip mechanic is not modeled here), so it is GAP'd; only

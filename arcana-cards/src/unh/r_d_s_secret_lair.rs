@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! R&D's Secret Lair — Legendary Land (Unhinged). "Play cards as
 //! written. Ignore all errata. {T}: Add {C}. (This mana is still added
 //! to your mana pool.)"

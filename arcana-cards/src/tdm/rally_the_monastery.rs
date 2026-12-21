@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rally the Monastery — `{3}{W}` instant.
 //! "This spell costs {2} less to cast if you've cast another spell this turn.
 //! Choose one —

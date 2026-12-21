@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Fugitive Doctor — `{3}{R}{G}` 4/4 Legendary Time Lord Doctor.
 //! "When The Fugitive Doctor enters, investigate." — wired as creating
 //! one Clue token (Scryfall's "Investigate" keyword has no KeywordAbility

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Linvala, Keeper of Silence — `{2}{W}{W}` 3/4 Legendary Angel with Flying.
 //! * Flying — base keyword.
 //! * "Activated abilities of creatures your opponents control can't be

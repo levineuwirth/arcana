@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crude Rampart — `{3}{W}` 4/5 Wall with Defender.
 //! Morph {4}{W} (not modeled).
 

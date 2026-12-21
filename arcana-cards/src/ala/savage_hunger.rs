@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savage Hunger — `{2}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+0 and has trample.
 //!  Cycling {2}."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mighty Emergence — `{2}{G}` enchantment (Alara Reborn, 2009).
 //! "Whenever a creature you control with power 5 or greater enters, you
 //! may put two +1/+1 counters on it."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jared Carthalion, True Heir — `{R}{G}{W}` 3/3 Legendary Human Warrior.
 //! "When Jared Carthalion enters, target opponent becomes the monarch. You
 //! can't become the monarch this turn." plus a damage-prevention replacement

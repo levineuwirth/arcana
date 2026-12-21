@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Idyllic Grange — nonbasic land, subtype Plains (Throne of Eldraine,
 //! 2019). "({T}: Add {W}.)" / "This land enters tapped unless you control
 //! three or more other Plains." / "When this land enters untapped, put a

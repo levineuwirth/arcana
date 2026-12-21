@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mind Spike — `{B}` sorcery. "Target opponent reveals each
 //! noncreature, nonland card in their hand. You choose a card
 //! revealed this way. That player discards that card. You lose 2

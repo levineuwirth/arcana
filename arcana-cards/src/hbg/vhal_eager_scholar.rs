@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vhal, Eager Scholar — `{2}{U}` 2/2 Legendary Human Wizard.
 //! Specialize {5}. — GAP: Specialize as a cast/transform keyword cost is not in
 //! the implemented keyword surface for this card class.

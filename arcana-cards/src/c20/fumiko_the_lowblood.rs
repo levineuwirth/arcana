@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fumiko the Lowblood — `{2}{R}{R}` 3/2 Legendary Human Samurai.
 //! "Fumiko has bushido X, where X is the number of attacking creatures.
 //!  Creatures your opponents control attack each combat if able."

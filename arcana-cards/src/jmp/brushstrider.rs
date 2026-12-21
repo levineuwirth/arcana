@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brushstrider — `{1}{G}` 3/1 Beast with Vigilance.
 //!
 //! # Rules references

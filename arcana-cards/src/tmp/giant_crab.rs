@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Crab — `{4}{U}` 3/3 Crab.
 //! `{U}:` This creature gains shroud until end of turn.
 

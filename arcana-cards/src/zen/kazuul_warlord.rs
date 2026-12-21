@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kazuul Warlord — `{4}{R}` 3/3 red creature (Minotaur Warrior Ally).
 //! "Whenever this creature or another Ally you control enters, you may put
 //! a +1/+1 counter on each Ally creature you control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spined Tyrranax — `{4}{G}` 5/5 green Creature — Dinosaur Beast.
 //! "At the beginning of combat on your turn, you may pay {2}{G}. When you do,
 //! put a +1/+1 counter on target creature. That creature gains trample until

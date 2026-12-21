@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baithook Angler // Hook-Haunt Drifter — `{1}{U}` Human Peasant creature 2/1.
 //! Front face: Disturb {1}{U} (cast from graveyard transformed for disturb cost).
 //! Back face (Hook-Haunt Drifter): Flying Spirit creature. If it would be put

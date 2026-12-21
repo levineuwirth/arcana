@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bombadil's Song — `{1}{G}` instant. "Target creature you control
 //! gets +1/+1 and gains hexproof until end of turn. The Ring tempts
 //! you."

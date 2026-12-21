@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master Piandao — `{4}{W}` Legendary 4/4 Human Warrior Ally with First
 //! strike.
 //! "Whenever Master Piandao attacks, look at the top four cards of your

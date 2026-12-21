@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exava, Rakdos Blood Witch — `{2}{B}{R}` 3/3 Legendary Human Cleric.
 //! First strike, haste, unleash.
 //! "Each other creature you control with a +1/+1 counter on it has haste."

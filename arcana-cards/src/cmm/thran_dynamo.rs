@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thran Dynamo — `{4}` artifact (Urza's Destiny, 1999).
 //! "{T}: Add {C}{C}{C}." A single mana ability producing three
 //! colorless mana — three `ManaUnit` entries in one `AddMana`.

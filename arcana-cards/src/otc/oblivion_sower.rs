@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oblivion Sower — `{6}` 5/8 colorless creature. "When you cast this spell,
 //! target opponent exiles the top four cards of their library, then you may
 //! put any number of land cards that player owns from exile onto the

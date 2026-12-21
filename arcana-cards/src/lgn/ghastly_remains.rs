@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghastly Remains — `{B}{B}{B}` 0/0 Zombie with Amplify 1.
 //!
 //! * Amplify 1 (keyword) — the engine puts a +1/+1 counter on it as it enters

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ritual of Soot — `{2}{B}{B}` sorcery. "Destroy all creatures with mana
 //! value 3 or less."
 

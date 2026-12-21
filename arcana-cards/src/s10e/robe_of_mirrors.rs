@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Robe of Mirrors — `{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has shroud."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Needletooth Pack — `{3}{G}{G}` 4/5 Dinosaur.
 //! "Morbid — At the beginning of your end step, if a creature died this turn,
 //! put two +1/+1 counters on target creature you control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gutter Skulk — vanilla 2/2 black creature for `{1}{B}`.
 //! A Zombie Rat with no abilities; pure stats.
 

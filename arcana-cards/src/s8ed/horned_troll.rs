@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horned Troll — `{2}{G}` 2/2 Troll.
 //! `{G}: Regenerate this creature.`
 

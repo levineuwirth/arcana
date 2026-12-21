@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vohar, Vodalian Desecrator — `{U}{B}` 1/2 Legendary Phyrexian
 //! Merfolk Wizard.
 //! "{T}: Draw a card, then discard a card. If you discarded an instant

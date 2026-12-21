@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thada Adel, Acquisitor — `{1}{U}{U}` 2/2 Legendary Merfolk Rogue with Islandwalk.
 //! "Whenever Thada Adel deals combat damage to a player, search that player's
 //! library for an artifact card and exile it. Then that player shuffles. Until

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Proteus Staff — `{3}` artifact.
 //! "{2}{U}, {T}: Put target creature on the bottom of its owner's
 //! library. That creature's controller reveals cards from the top of

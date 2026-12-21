@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marchesa, Dealer of Death — `{U}{B}{R}` 3/4 legendary blue/black/red Human Rogue.
 //! "Whenever you commit a crime, you may pay {1}. If you do, look at the top two cards
 //! of your library. Put one of them into your hand and the other into your graveyard."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kor Blademaster — `{1}{W}` 1/1 Creature — Kor Warrior.
 //! Double strike. Equipped Warriors you control have double strike.
 

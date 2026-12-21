@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mangara of Corondor — `{1}{W}{W}` 1/1 Legendary white Human Wizard.
 //! "{T}: Exile Mangara and target permanent."
 //! Note: This is a slow ability — activation starts the process but the exile

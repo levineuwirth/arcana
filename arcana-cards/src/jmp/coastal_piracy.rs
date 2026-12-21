@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coastal Piracy — `{2}{U}{U}` enchantment.
 //! "Whenever a creature you control deals combat damage to an opponent,
 //! you may draw a card."

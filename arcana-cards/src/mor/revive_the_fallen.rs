@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Revive the Fallen — `{1}{B}` sorcery. "Return target creature
 //! card from a graveyard to its owner's hand. Clash with an opponent.
 //! If you win, return Revive the Fallen to its owner's hand." GAP:

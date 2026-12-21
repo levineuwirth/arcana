@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Paradise Bird — `{2}{G}` 1/1 Legendary Bird with Flying.
 //! "Other Birds you control get +1/+1." (static — GAP)
 //! "{G}, {T}: Create a Birds of Paradise token."

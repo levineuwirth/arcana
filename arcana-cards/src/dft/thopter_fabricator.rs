@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thopter Fabricator — `{2}{U}` 4/4 Artifact — Vehicle, Flying.
 //! "Whenever you draw your second card each turn, create a 1/1 colorless
 //! Thopter artifact creature token with flying."

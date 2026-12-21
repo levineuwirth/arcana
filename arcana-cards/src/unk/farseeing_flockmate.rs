@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Farseeing Flockmate — `{3}{U}` 3/2 Bird Wizard with Flying.
 //! "Flying backup (ETB: put a flying counter on target creature; if
 //! another creature, it also gains the granted ability until end of

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reave Soul — `{1}{B}` sorcery. "Destroy target creature with power
 //! 3 or less."
 

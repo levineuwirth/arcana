@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Sear — `{2}{R}` instant. "Soul Sear deals 5 damage to target
 //! creature or planeswalker. That permanent loses indestructible until end
 //! of turn." The removal installs a targeted

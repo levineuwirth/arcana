@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alora, Cheerful Thief — `{3}{U}{U}` 4/4 legendary blue Halfling Rogue.
 //! "Whenever you attack, up to one target attacking creature can't be blocked this turn.
 //! At the beginning of the next end step, return that creature to its owner's hand.

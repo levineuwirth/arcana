@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quag Feast — `{1}{B}` sorcery. "Choose target creature, planeswalker,
 //! or Vehicle. Mill two cards, then destroy the chosen permanent if its
 //! mana value is less than or equal to the number of cards in your

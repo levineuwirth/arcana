@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Generated Horizons — `{2}{G}{G}` enchantment (Kaladesh Remastered /
 //! Commander 2021 pool). "At the beginning of your upkeep, create a
 //! Forest land token."

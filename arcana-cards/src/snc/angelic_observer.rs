@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Observer — `{5}{W}` 3/3 Creature — Angel Advisor with Flying.
 //! "Affinity for Citizens (This spell costs {1} less to cast for each Citizen you
 //!  control.)

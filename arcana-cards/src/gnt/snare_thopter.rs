@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snare Thopter — `{4}` 3/2 Artifact Creature — Thopter with Flying and Haste.
 //!
 //! # Rules references

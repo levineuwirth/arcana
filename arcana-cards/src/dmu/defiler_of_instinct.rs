@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defiler of Instinct — `{2}{R}{R}` 4/4 Phyrexian Kavu with First strike.
 //! First strike.
 //! "As an additional cost to cast red permanent spells, you may pay 2

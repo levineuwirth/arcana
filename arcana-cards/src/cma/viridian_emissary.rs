@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viridian Emissary — `{1}{G}` 2/1 Phyrexian Elf Scout.
 //! "When this creature dies, you may search your library for a basic land
 //! card, put it onto the battlefield tapped, then shuffle."

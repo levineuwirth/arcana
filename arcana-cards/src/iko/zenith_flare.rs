@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zenith Flare — `{2}{R}{W}` instant. "Zenith Flare deals X damage to
 //! any target and you gain X life, where X is the number of cards with
 //! a cycling ability in your graveyard."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rune-Cervin Rider — `{3}{W}` 2/2 Elf Knight with Flying.
 //! "{G/W}{G/W}: This creature gets +1/+1 until end of turn."
 

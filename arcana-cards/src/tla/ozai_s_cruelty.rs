@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ozai's Cruelty — `{2}{B}` sorcery (Lesson). "Ozai's Cruelty deals
 //! 2 damage to target player. That player discards two cards."
 

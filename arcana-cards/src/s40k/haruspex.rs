@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haruspex — `{3}{G}` 2/2 Tyranid.
 //! Rapacious Hunger — "Whenever another creature dies, put a +1/+1 counter
 //!   on this creature."

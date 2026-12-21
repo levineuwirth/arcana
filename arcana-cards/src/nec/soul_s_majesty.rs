@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul's Majesty — `{4}{G}` sorcery. Draw cards equal to the power of
 //! target creature you control.
 

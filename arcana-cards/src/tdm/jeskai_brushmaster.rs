@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeskai Brushmaster — `{1}{U}{R}{W}` 2/4 Creature — Orc Monk with Double
 //! Strike.
 //!

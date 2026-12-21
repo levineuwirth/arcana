@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hypervolt Grasp — `{2}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has '{T}: This creature deals
 //!  1 damage to any target.' {1}{U}: Return this Aura to its owner's

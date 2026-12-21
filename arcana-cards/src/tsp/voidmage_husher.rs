@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voidmage Husher — `{3}{U}` 2/2 Human Wizard with Flash.
 //! "When this creature enters, counter target activated ability."
 //! "Whenever you cast a spell, you may return this creature to its owner's

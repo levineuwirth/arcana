@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brood Birthing — `{1}{R}` sorcery. "If you control an Eldrazi
 //! Spawn, create three 0/1 colorless Eldrazi Spawn creature tokens.
 //! They have 'Sacrifice this token: Add {C}.' Otherwise, create one

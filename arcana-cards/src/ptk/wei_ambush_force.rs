@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wei Ambush Force — `{1}{B}` 1/1 black Creature — Human Soldier.
 //! "Whenever this creature attacks, it gets +2/+0 until end of turn."
 

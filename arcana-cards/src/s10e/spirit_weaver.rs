@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirit Weaver — `{1}{W}` 2/1 Human Wizard.
 //! `{2}: Target green or blue creature gets +0/+1 until end of turn.`
 

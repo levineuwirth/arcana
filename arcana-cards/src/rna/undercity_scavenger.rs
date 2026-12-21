@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undercity Scavenger — `{3}{B}` 3/3 black Creature — Ogre Warrior.
 //! "When this creature enters, you may sacrifice another creature. If you do,
 //! put two +1/+1 counters on this creature, then scry 2."

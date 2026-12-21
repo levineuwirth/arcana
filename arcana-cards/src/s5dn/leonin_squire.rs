@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonin Squire — `{1}{W}` 2/2 white Cat Soldier.
 //! "When this creature enters, return target artifact card with mana value 1 or
 //! less from your graveyard to your hand."

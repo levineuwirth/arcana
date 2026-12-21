@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vedalken Entrancer — `{3}{U}` 1/4 blue Vedalken Wizard.
 //! "{U}, {T}: Target player mills two cards."
 

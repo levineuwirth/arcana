@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taught by Bruce Tarl — `{3}{R}` enchantment — Aura.
 //! "Commander enchantment. When you cast Taught by Bruce Tarl, draw a card.
 //!  Enchanted creature has double strike and protection from Oxen."

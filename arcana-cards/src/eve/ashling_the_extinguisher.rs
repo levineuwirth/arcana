@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashling, the Extinguisher — `{2}{B}{B}` 4/4 black Legendary
 //! Elemental Shaman. "Whenever Ashling deals combat damage to a player,
 //! choose target creature that player controls. The player sacrifices

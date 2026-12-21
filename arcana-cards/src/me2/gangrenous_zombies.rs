@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gangrenous Zombies — `{1}{B}{B}` 2/2 Zombie.
 //! `{T}, Sacrifice this creature: This creature deals 1 damage to each creature and each player.
 //! If you control a snow Swamp, this creature deals 2 damage to each creature and each player instead.`

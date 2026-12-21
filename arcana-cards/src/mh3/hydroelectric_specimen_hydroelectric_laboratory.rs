@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hydroelectric Specimen // Hydroelectric Laboratory
 //!
 //! Front face: `{2}{U}` Creature — Weird 1/4 with Flash.

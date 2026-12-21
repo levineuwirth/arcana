@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dread Reaper — `{3}{B}{B}{B}` 6/5 black Horror with Flying.
 //! "When this creature enters, you lose 5 life."
 

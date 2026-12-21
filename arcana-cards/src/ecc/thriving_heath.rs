@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thriving Heath — Land (Jumpstart).
 //! "This land enters tapped. As it enters, choose a color other than
 //! white." and "{T}: Add {W} or one mana of the chosen color." Enters

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hobgoblin Dragoon — `{2}{R/W}` 1/2 red-white Goblin Knight with Flying
 //! and First Strike. Hybrid mana cost; colors are both R and W per spec.
 //!

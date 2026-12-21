@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peer Past the Veil — `{2}{R}{G}` instant. "Discard your hand. Then
 //! draw X cards, where X is the number of card types among cards in your
 //! graveyard."

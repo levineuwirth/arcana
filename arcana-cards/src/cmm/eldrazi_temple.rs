@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eldrazi Temple — Land (Rise of the Eldrazi).
 //! "{T}: Add {C}." and "{T}: Add {C}{C}. Spend this mana only to cast
 //! colorless Eldrazi spells or activate abilities of colorless

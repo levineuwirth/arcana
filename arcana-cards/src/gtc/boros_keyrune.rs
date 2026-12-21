@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boros Keyrune — {3} artifact. "{T}: Add {R} or {W}." and "{R}{W}:
 //! This artifact becomes a 1/1 red and white Soldier artifact creature
 //! with double strike until end of turn."

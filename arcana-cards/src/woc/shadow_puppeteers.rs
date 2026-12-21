@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadow Puppeteers — `{6}{U}` 4/4 Faerie Wizard.
 //! Flying, ward {2}.
 //! "When this creature enters, create two 1/1 black Faerie Rogue

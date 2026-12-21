@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trumpeting Armodon — `{3}{G}` 3/3 green Elephant.
 //! `{1}{G}: Target creature blocks this creature this turn if able.`
 //!

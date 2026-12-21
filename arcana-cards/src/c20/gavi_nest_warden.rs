@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gavi, Nest Warden — `{2}{U}{R}{W}` 2/5 Legendary Creature — Human Shaman.
 //! You may pay {0} rather than pay the cycling cost of the first card you
 //! cycle each turn. (cost-replacement static — GAP)

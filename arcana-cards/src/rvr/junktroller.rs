@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Junktroller — `{4}` 0/6 Artifact Creature — Golem with Defender.
 //! `{T}: Put target card from a graveyard on the bottom of its owner's
 //! library.`

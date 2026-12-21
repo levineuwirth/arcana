@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! An Offer You Can't Refuse — `{U}` instant. Counter target noncreature
 //! spell. Its controller creates two Treasure tokens. (Treasure token
 //! activated mana ability is not modeled — token is created as a plain

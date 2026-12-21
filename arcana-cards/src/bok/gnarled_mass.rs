@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnarled Mass — vanilla 3/3 green creature for `{1}{G}{G}`.
 //! No abilities; a Spirit with solid stats for its double-green cost.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Explosive Impact — `{5}{R}` instant. "Explosive Impact deals 5
 //! damage to any target."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Descendant of Storms — `{W}` 2/1 white Human Soldier.
 //! "Whenever this creature attacks, you may pay {1}{W}. If you do, it endures 1."
 //! GAP: "endures 1" — Endure is not a named engine Effect; it means "put a +1/+1 counter on it OR create a 1/1 white Spirit token" (player's choice). No Effect::Endure variant. Emitting the counter fallback.

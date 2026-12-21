@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avalanche of Sector 7 — `{2}{R}` */3 Legendary Human Rebel with Menace.
 //!
 //! Oracle:

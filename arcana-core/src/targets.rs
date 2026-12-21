@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Targeting system: `TargetFilter`, `TargetRequirement`, `ObjectFilter`,
 //! and the validation logic that underpins CR 608.2b (target recheck at
 //! resolution).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hobblefiend — `{1}{R}` 2/1 Devil with Trample.
 //! "{1}, Sacrifice another creature: Put a +1/+1 counter on this creature."
 

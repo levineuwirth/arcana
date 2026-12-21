@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inspired Sprite — `{3}{U}` 2/2 Faerie Wizard with Flash and Flying.
 //! "Whenever you cast a Wizard spell, you may untap this creature.
 //!  {T}: Draw a card, then discard a card."

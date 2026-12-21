@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghor-Clan Savage — `{3}{G}{G}` 2/3 Creature — Centaur Berserker
 //! with Bloodthirst 3.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prideful Parent — `{2}{W}` 2/2 Cat.
 //! Vigilance.
 //! When this creature enters, create a 1/1 white Cat creature token.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tail Swipe — `{G}` instant. "Choose target creature you control and
 //! target creature you don't control. If you cast this spell during your
 //! main phase, the creature you control gets +1/+1 until end of turn.

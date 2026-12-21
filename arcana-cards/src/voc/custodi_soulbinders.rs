@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Custodi Soulbinders — `{3}{W}` 0/0 Human Cleric.
 //! "Enters with X +1/+1 counters, X = number of other creatures on the
 //! battlefield." `{2}{W}, Remove a +1/+1 counter: Create a 1/1 white Spirit

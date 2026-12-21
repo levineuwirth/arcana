@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gideon's Lawkeeper — `{W}` 1/1 white Human Soldier.
 //! `{W}, {T}: Tap target creature.`
 

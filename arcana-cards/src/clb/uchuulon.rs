@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uchuulon — `{3}{B}` */4 Crab Ooze Horror.
 //! "Uchuulon's power is equal to the number of Crabs, Oozes, and/or Horrors you
 //! control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magewright's Stone — `{2}` artifact.
 //! "{1}, {T}: Untap target creature that has an activated ability with
 //! {T} in its cost."

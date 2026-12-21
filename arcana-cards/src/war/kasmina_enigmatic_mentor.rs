@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kasmina, Enigmatic Mentor — `{3}{U}` legendary planeswalker, starting
 //! loyalty 5.
 //!

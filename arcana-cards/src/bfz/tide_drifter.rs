@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tide Drifter — `{1}{U}` 0/5 Creature — Eldrazi Drone.
 //! Devoid (this card has no color).
 //! "Other colorless creatures you control get +0/+1." — pure static anthem

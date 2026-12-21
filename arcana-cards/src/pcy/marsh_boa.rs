@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marsh Boa — `{G}` 1/1 Snake with Swampwalk.
 //!
 //! # Rules references

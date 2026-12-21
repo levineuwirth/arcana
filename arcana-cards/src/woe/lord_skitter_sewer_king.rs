@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lord Skitter, Sewer King — `{2}{B}` Legendary 3/3 Rat Noble.
 //! Whenever another Rat you control enters, exile up to one target card
 //! from an opponent's graveyard.

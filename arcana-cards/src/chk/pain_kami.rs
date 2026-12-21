@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pain Kami — `{2}{R}` 2/2 red Spirit.
 //! `{X}{R}, Sacrifice this creature: It deals X damage to target
 //! creature.`

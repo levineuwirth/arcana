@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Canoptek Wraith — `{3}` 2/1 Artifact Creature — Wraith.
 //! Wraith Form — This creature can't be blocked. (Static; modeled as an
 //! ETB trigger applying CantBeBlocked to itself.)

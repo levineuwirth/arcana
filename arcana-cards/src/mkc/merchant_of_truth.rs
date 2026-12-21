@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merchant of Truth — `{2}{W}{W}` 2/5 Angel Detective.
 //!
 //! * Flying.

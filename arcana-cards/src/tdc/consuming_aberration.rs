@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Consuming Aberration — `{3}{U}{B}` */* Horror.
 //! "Consuming Aberration's power and toughness are each equal to the
 //! number of cards in your opponents' graveyards."

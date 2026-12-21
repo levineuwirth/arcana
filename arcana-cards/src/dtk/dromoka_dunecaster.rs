@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dromoka Dunecaster — `{W}` 0/2 white Human Wizard.
 //! "{1}{W}, {T}: Tap target creature without flying."
 

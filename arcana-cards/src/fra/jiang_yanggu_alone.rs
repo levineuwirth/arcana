@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jiang Yanggu, Alone — `{4}{R}` 4/4 legendary red Human Berserker.
 //! Menace
 //! Whenever a creature you control attacks a player alone, discard a card,

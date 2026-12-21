@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gary Clone — `{1}{W}` 1/3 Human Citizen.
 //! Squad {2} (additional-cost copy maker — GAP'd, no Squad support).
 //! "Whenever this creature attacks, each creature you control named Gary

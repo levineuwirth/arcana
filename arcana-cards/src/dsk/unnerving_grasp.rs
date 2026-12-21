@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unnerving Grasp — `{2}{U}` sorcery. "Return up to one target nonland
 //! permanent to its owner's hand. Manifest dread." Manifest dread isn't
 //! a catalog primitive; emit the bounce and GAP it.

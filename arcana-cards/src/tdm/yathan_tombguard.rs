@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yathan Tombguard — `{2}{B}` 2/3 Human Warrior with Menace.
 //! "Whenever a creature you control with a counter on it deals combat
 //! damage to a player, you draw a card and you lose 1 life."

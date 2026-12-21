@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lae'zel, Callous Warrior — `{3}{W}{B}` 3/6 Legendary Gith Warrior.
 //!
 //! Double strike

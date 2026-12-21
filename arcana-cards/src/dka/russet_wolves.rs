@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Russet Wolves — vanilla 3/3 red creature for `{3}{R}`.
 //! Wolf with no abilities; pure stats.
 

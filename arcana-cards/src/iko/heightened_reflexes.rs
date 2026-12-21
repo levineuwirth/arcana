@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heightened Reflexes — `{R}` instant. "Target creature gets +1/+0
 //! until end of turn. Put a first strike counter on it." GAP: first
 //! strike counter kind not in catalog (only PlusOnePlusOne); model as

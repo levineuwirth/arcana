@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skinshifter — `{1}{G}` 1/1 Human Shaman.
 //! {G}: Choose one. Activate only once each turn.
 //! • Until end of turn, this creature becomes a Rhino with base power and

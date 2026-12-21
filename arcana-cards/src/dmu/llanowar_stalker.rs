@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Llanowar Stalker — `{G}` 1/1 green Creature — Elf Warrior.
 //! "Whenever another creature you control enters, this creature gets +1/+0
 //! until end of turn."

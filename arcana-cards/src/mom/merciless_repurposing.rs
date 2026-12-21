@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merciless Repurposing — `{4}{B}{B}` instant. "Exile target
 //! creature. Incubate 3." Incubator/transform/incubate mechanic not
 //! in catalog; emit the exile.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Indominus Rex, Alpha — `{1}{U/B}{U/B}{G}{G}` 6/6 Legendary Dinosaur
 //! Mutant (B/G/U).
 //!

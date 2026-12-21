@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unsettling Twins — `{3}{W}` 2/2 white Creature — Human.
 //! "When this creature enters, manifest dread."
 //! GAP: "manifest dread" (look at top two, put one face down as 2/2, other to

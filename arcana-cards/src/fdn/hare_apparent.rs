@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hare Apparent — `{1}{W}` 2/2 white Rabbit Noble.
 //! "When this creature enters, create a number of 1/1 white Rabbit
 //! creature tokens equal to the number of other creatures you control

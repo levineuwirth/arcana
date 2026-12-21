@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aphetto Runecaster — `{3}{U}` 2/3 blue Human Wizard.
 //! "Whenever a permanent is turned face up, you may draw a card."
 //! GAP: "face-up" trigger not in TriggerCondition catalog;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dune Beetle — vanilla 1/4 black creature for `{1}{B}`.
 //! No abilities; an Insect with high toughness for its two-mana cost.
 

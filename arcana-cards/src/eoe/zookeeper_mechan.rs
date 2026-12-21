@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zookeeper Mechan — `{1}{R}` 1/3 red Artifact Creature — Robot.
 //!
 //! * `{T}: Add {R}.` (mana ability)

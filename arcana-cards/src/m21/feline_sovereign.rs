@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feline Sovereign — `{2}{G}` 2/3 Cat.
 //! "Other Cats you control get +1/+1 and have protection from Dogs.
 //!  Whenever one or more Cats you control deal combat damage to a player,

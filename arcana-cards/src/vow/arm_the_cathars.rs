@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arm the Cathars — `{1}{W}{W}` sorcery. Three creatures get +3/+3,
 //! +2/+2, +1/+1 with vigilance until end of turn.
 

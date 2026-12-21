@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mercurial Kite — `{3}{U}` 2/2 blue Bird with Flying.
 //! "Whenever this creature deals combat damage to a creature, tap that
 //! creature. That creature doesn't untap during its controller's next untap

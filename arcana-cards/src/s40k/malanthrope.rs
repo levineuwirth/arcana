@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malanthrope — `{1}{G}{U}` 2/2 Tyranid with Flying.
 //! "Scavenge the Dead — When this creature enters, exile target player's
 //! graveyard. Put a +1/+1 counter on this creature for each creature card

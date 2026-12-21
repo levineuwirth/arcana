@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torrent Elemental — `{4}{U}` 3/5 Elemental with Flying.
 //! "Whenever this creature attacks, tap all creatures defending player controls."
 //! "{3}{B/G}{B/G}: Put this card from exile onto the battlefield tapped. Activate

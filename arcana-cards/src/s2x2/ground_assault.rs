@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ground Assault — `{R}{G}` sorcery. "Ground Assault deals damage
 //! to target creature equal to the number of lands you control."
 

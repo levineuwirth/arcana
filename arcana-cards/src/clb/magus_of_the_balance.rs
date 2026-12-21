@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Balance — `{1}{W}` 2/2 white Human Wizard.
 //! "{4}{W}, {T}, Sacrifice this creature: Each player chooses a number of
 //! lands they control equal to the number of lands controlled by the player

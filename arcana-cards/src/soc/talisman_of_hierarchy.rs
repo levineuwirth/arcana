@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talisman of Hierarchy — `{2}` artifact (Modern Horizons).
 //! "{T}: Add {C}." and "{T}: Add {W} or {B}. This artifact deals 1
 //! damage to you." The colorless ability is a pure mana ability; the

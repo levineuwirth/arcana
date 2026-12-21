@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Halsin, Emerald Archdruid — `{3}{G}` 2/4 Legendary Creature — Elf Druid.
 //! "{1}: Until end of turn, target token you control becomes a green Bear
 //!  creature with base power and toughness 4/4 in addition to its other

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raging Regisaur — `{2}{R}{G}` 4/4 red/green Creature — Dinosaur.
 //! Whenever this creature attacks, it deals 1 damage to any target.
 

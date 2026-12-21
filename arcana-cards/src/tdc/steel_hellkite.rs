@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steel Hellkite — `{6}` 5/5 Artifact Creature — Dragon with Flying.
 //! "{2}: This creature gets +1/+0 until end of turn."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frontier Warmonger — `{3}{R}` 4/4 red Creature — Human Warrior.
 //! "Whenever one or more creatures attack one of your opponents or a
 //! planeswalker they control, those creatures gain menace until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Learned Learner — `{U}` 0/3 blue Cephalid Wizard. "As long as you have a
 //! maximum hand size other than 7, Learned Learner has '{T}: Draw a card.'"
 //!

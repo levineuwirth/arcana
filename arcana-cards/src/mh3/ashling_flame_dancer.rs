@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashling, Flame Dancer — `{2}{R}{R}` 4/4 Legendary Elemental Shaman.
 //! You don't lose unspent red mana as steps and phases end.
 //! Magecraft — Whenever you cast or copy an instant or sorcery spell,

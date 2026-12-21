@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ronin Cavekeeper — `{5}{R}` 4/3 Human Samurai with Bushido 2.
 //! Saviors of Kamigawa common; a heavy red samurai that gets +2/+2
 //! whenever it blocks or becomes blocked.

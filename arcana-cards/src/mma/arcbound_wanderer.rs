@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Wanderer — `{6}` 0/0 Artifact Creature — Golem with Modular 1, Sunburst.
 //! A golem that assembles its power from the mana used to cast it.
 //! "Modular—Sunburst" printed text has no fixed N; treated as Modular(1) per spec.

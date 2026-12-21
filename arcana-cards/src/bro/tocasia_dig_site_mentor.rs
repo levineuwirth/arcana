@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tocasia, Dig Site Mentor — `{1}{G}{W}{U}` 4/3 Legendary Human Artificer.
 //! Static anthem ("Creatures you control have vigilance and {T}: Surveil 1")
 //! is a continuous ability GAP. The graveyard-activated reanimation

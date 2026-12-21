@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brink of Disaster — `{2}{B}{B}` enchantment — Aura.
 //! "Enchant creature or land. When enchanted permanent becomes tapped,
 //!  destroy it."

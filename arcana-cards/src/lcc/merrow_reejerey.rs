@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merrow Reejerey — `{2}{U}` 2/2 Merfolk Soldier creature.
 //! "Other Merfolk creatures you control get +1/+1."
 //! "Whenever you cast a Merfolk spell, you may tap or untap target permanent."

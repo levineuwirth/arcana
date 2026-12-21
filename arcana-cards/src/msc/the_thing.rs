@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Thing — `{5}{G}` 5/5 Legendary Human Hero with Trample.
 //! "At the beginning of combat on your turn, if you've cast a
 //! noncreature spell this turn, put four +1/+1 counters on The Thing."

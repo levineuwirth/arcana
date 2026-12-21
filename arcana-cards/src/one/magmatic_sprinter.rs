@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magmatic Sprinter — `{2}{R}` 3/2 Phyrexian Warrior.
 //! Haste; "When this creature enters, put two oil counters on target
 //! artifact or creature you control."; "At the beginning of your end

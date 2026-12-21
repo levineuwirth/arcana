@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keldon Berserker — `{3}{R}` 2/3 red Human Soldier Berserker.
 //! "Whenever this creature attacks, if you control no untapped lands,
 //! it gets +3/+0 until end of turn."

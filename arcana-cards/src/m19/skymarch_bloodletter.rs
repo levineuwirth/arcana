@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skymarch Bloodletter — `{2}{B}` 2/2 Vampire Soldier.
 //! Flying. When this creature enters, target opponent loses 1 life and you gain 1 life.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slobad, Iron Goblin — `{2}{R}` 3/3 Legendary Phyrexian Goblin Artificer.
 //! `{T}, Sacrifice an artifact: Add an amount of {R} equal to the sacrificed artifact's mana value. Spend this mana only to cast artifact spells or activate abilities of artifacts.`
 //! GAP: "sacrifice an artifact" (not self) as cost — using self-sacrifice as approximation.

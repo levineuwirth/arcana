@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seeker of Sunlight — `{G}` 1/1 green Merfolk Scout.
 //! `{2}{G}: This creature explores. Activate only as a sorcery.`
 

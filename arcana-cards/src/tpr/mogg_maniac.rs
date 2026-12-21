@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mogg Maniac — `{1}{R}` 1/1 red Goblin.
 //! "Whenever this creature is dealt damage, it deals that much damage to target opponent
 //! or planeswalker."

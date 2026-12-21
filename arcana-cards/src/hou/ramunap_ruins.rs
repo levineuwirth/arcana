@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ramunap Ruins — HOU "Land — Desert". "{T}: Add {C}." "{T}, Pay 1 life: Add
 //! {R}." (The "{2}{R}{R}, {T}, Sacrifice a Desert: deal 2 damage to each
 //! opponent" ability is GAP'd — mana base only.)

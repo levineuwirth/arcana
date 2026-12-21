@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celestial Enforcer — `{2}{W}` 2/3 white Human Cleric.
 //! "{1}{W}, {T}: Tap target creature. Activate only if you control a creature with flying."
 //! "Activate only if you control a creature with flying" modeled via

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanitation Automaton — `{2}` 2/1 Artifact Creature — Construct. "When
 //! this creature enters, surveil 1."
 

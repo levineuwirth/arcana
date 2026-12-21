@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chained Brute — `{1}{R}` 4/3 Devil.
 //! "This creature doesn't untap during your untap step." (static)
 //! "{1}, Sacrifice another creature: Untap this creature. Activate only during

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodcrazed Paladin — `{1}{B}` 1/1 black Vampire Knight with Flash.
 //!
 //! * Flash — keyword.

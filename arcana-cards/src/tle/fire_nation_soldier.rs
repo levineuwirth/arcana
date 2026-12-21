@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Nation Soldier — `{2}{R}` 3/2 Human Soldier with Haste.
 //!
 //! # Rules references

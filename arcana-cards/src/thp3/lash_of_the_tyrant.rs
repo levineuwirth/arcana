@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lash of the Tyrant — Hero Artifact — Equipment (Theros Beyond
 //! Death face card; no mana cost).
 //! "Equipped creature gets +1/+2 and has deathtouch. Equip {2}."

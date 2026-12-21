@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrapwork Rager — `{4}` 2/2 Artifact Creature — Phyrexian Horror.
 //! * "When this creature enters, you draw a card and you lose 1 life."
 //!   (triggered)

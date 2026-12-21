@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Attune with Aether — `{G}` sorcery. "Search your library for a basic
 //! land card, reveal it, put it into your hand, then shuffle. You get
 //! {E}{E} (two energy counters)." Energy counters on a player aren't

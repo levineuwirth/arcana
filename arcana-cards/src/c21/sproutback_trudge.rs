@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sproutback Trudge — `{7}{G}{G}` 9/7 Fungus Beast with Trample.
 //! "This spell costs {X} less, where X is the life you gained this turn."
 //! "At the beginning of your end step, if you gained life this turn, you

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sneaking Guide — `{R}` 1/1 red Goblin Rogue.
 //! "{2}, {T}: Target creature with power 2 or less can't be blocked this turn."
 //!

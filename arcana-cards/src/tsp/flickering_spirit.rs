@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flickering Spirit — `{3}{W}` 2/2 Spirit with Flying.
 //!
 //! * Flying (keyword).

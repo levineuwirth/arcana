@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riveting Rigger — `{2}{W}` 2/2 white Artifact Creature — Cyborg Rigger.
 //! "When this creature enters, you may sacrifice another artifact. If you
 //! do, put two +1/+1 counters on this creature and it assembles a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Klothys, God of Destiny — `{1}{R}{G}` 4/5 Legendary Enchantment Creature —
 //! God, with Indestructible.
 //!

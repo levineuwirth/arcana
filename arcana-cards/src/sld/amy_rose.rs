@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amy Rose — `{2}{R}{W}` 3/3 Legendary Hedgehog Warrior with Haste.
 //! "Whenever Amy Rose attacks, attach up to one target Equipment to her.
 //! Then up to one other target attacking creature gets +X/+0 until end of

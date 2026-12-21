@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Visions of Brutality — `{1}{B}` enchantment — Aura (Devoid, colorless).
 //! "Devoid. Enchant creature. Enchanted creature can't block. Whenever
 //!  enchanted creature deals damage, its controller loses that much life."

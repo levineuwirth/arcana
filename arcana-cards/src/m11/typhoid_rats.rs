@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Typhoid Rats — `{B}` 1/1 Rat with Deathtouch. M11 common; the
 //! canonical one-mana Deathtouch creature. Seed entry point for the
 //! "any damage from this source is lethal" wiring.

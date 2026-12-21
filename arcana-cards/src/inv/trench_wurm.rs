@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trench Wurm — `{3}{B}` 3/3 black Creature — Wurm.
 //! "{2}{R}, {T}: Destroy target nonbasic land." A tap + mana activated
 //! ability that destroys a target nonbasic land (a land lacking the

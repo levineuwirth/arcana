@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Danitha, Sword of Hope — `{2}{W}` 2/2 Legendary Creature — Human Knight.
 //! First strike. Whenever you cast an Equipment spell or a spell that targets a
 //! creature you control, draw a card. This ability triggers only once each turn.

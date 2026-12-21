@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stallion of Ashmouth — `{3}{B}` 3/3 black Nightmare Horse. "Delirium —
 //! {1}{B}: This creature gets +1/+1 until end of turn. Activate only if
 //! there are four or more card types among cards in your graveyard."

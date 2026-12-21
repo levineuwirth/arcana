@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quicksilver Elemental — `{3}{U}{U}` 3/4 blue Elemental.
 //!
 //! `{U}`: This creature gains all activated abilities of target creature

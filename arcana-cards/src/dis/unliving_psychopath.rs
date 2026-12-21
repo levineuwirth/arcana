@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unliving Psychopath — `{2}{B}{B}` 0/4 Zombie Assassin.
 //!
 //! `{B}: This creature gets +1/-1 until end of turn.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herald of Hadar — `{4}{B}` 4/4 Human Warlock (B).
 //!
 //! * "Circle of Death — {5}{B}: Roll a d20. 1–9 | Each opponent loses

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strongarm Thug — `{2}{B}` 1/1 black Human Mercenary. "When this creature
 //! enters, you may return target Mercenary card from your graveyard to your hand."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shield Sphere — `{0}` 0/6 Artifact Creature — Wall with Defender.
 //!
 //! * Defender (keyword).

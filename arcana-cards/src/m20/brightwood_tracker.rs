@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brightwood Tracker — `{3}{G}` 2/4 Elf Scout.
 //! `{5}{G}, {T}: Look at the top four cards of your library. You may reveal a creature card from
 //! among them and put it into your hand. Put the rest on the bottom of your library in a random order.`

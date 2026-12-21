@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heavy Ballista — `{3}{W}` 2/3 Creature — Human Soldier.
 //! `{T}: This creature deals 2 damage to target attacking or blocking creature.`
 //! The combat-state restriction is expressed via

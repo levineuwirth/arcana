@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloated Contaminator — `{2}{G}` 4/4 Phyrexian Beast.
 //! Trample, Toxic 1.
 //! "Whenever this creature deals combat damage to a player, proliferate."

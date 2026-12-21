@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emrakul's Messenger — `{1}{U}` 2/1 colorless Eldrazi Faerie Rogue (Devoid).
 //! Flying.
 //! Whenever you draw your second card each turn, create a 0/1 colorless Eldrazi

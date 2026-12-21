@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tezzeret the Schemer — `{2}{U}{B}` Legendary Planeswalker — Tezzeret,
 //! starting loyalty 5.
 //!

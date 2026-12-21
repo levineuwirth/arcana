@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dumb Ass — `{2}{R}` 3½/2 red Donkey Barbarian. "At the beginning of
 //! your upkeep, flip a coin. If you lose the flip, target opponent
 //! chooses whether this creature attacks this turn."

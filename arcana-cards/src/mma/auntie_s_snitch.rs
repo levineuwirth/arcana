@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auntie's Snitch — `{2}{B}` 3/1 Goblin Rogue. This creature can't block
 //! (self continuous static → GAP). Prowl {1}{B} (alternative-cost keyword,
 //! not expressible → GAP). Whenever a Goblin or Rogue you control deals

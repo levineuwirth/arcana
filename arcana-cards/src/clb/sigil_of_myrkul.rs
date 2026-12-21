@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigil of Myrkul — `{2}{B}` enchantment.
 //! "At the beginning of combat on your turn, mill a card. When you do,
 //! if there are four or more creature cards in your graveyard, put a

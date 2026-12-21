@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grim Contest — `{1}{B}{G}` instant. "Choose target creature you
 //! control and target creature an opponent controls. Each of those
 //! creatures deals damage equal to its toughness to the other."

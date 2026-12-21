@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Parasitic Strix — `{2}{U}` 2/2 Artifact Creature — Bird with Flying.
 //!
 //! Oracle:

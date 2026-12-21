@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rampant Elephant — `{3}{W}` 2/2 white Elephant.
 //! "{G}: Target creature blocks this creature this turn if able."
 //! GAP: "must block target creature" effect not in Effect catalog

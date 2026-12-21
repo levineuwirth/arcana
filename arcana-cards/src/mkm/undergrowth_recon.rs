@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undergrowth Recon — `{1}{G}{G}` enchantment.
 //! "At the beginning of your upkeep, return target land card from your
 //! graveyard to the battlefield tapped."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vexing Radgull — `{1}{U}` 1/2 Bird Mutant with Flying.
 //! "Whenever this creature deals combat damage to a player, that
 //! player gets two rad counters if they don't have any rad counters.

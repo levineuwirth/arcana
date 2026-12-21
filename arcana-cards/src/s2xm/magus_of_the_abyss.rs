@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Abyss — `{3}{B}` 4/3 Human Wizard.
 //! "At the beginning of each player's upkeep, destroy target
 //! nonartifact creature that player controls of their choice. It

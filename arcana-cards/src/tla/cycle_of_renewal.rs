@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cycle of Renewal — `{2}{G}` instant — Lesson. "Sacrifice a land.
 //! Search your library for up to two basic land cards, put them onto
 //! the battlefield tapped, then shuffle."

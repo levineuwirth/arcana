@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Echo Chamber — `{4}` artifact (Tempest, 1997).
 //! "{4}, {T}: An opponent chooses target creature they control. Create
 //! a token that's a copy of that creature. That token gains haste until

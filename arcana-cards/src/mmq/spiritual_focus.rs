@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiritual Focus — `{1}{W}` enchantment (Betrayers of Kamigawa,
 //! 2005). "Whenever a spell or ability an opponent controls causes you
 //! to discard a card, you gain 2 life and you may draw a card."

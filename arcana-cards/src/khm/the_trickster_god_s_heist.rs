@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Trickster-God's Heist — `{2}{U}{B}` Enchantment — Saga
 //!
 //! I — You may exchange control of two target creatures.

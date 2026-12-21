@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lonis, Genetics Expert — `{1}{G/U}{G/U}` 1/2 Legendary Creature —
 //! Snake Elf Detective.
 //! Evolve.

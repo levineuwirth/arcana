@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Last Stand — `{W}{U}{B}{R}{G}` sorcery. "Target opponent loses 2
 //! life for each Swamp you control. Last Stand deals damage to target
 //! creature equal to the number of Mountains you control. Create a 1/1

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noble Banneret — `{2}{W}{W}` 3/3 Human Knight.
 //! Draft this card face up.
 //! As you draft a creature card, you may reveal it, note its name, then

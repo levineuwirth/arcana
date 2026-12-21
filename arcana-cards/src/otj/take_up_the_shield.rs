@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Take Up the Shield — `{1}{W}` instant. "Put a +1/+1 counter on target
 //! creature. It gains lifelink and indestructible until end of turn."
 

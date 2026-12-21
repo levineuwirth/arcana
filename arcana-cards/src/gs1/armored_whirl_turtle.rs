@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armored Whirl Turtle — vanilla 0/5 blue creature for `{2}{U}`.
 //! No abilities; pure stats.
 

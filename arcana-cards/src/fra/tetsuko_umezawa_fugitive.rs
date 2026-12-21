@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tetsuko Umezawa, Fugitive — `{1}{U}` 1/3 legendary blue Human Rogue.
 //! Creatures you control with power or toughness 1 or less can't be blocked.
 

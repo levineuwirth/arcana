@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plane-Merge Elf — `{4}{G}` 3/3 Elf Warrior.
 //! Landship — At the beginning of your upkeep, you may look at the top card
 //!   of your library. If it's a land, you may reveal it. If you do, create a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rally at the Hornburg — `{1}{R}` sorcery. "Create two 1/1 white Human
 //! Soldier creature tokens. Humans you control gain haste until end of turn."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gouged Zealot — `{3}{R}` 4/3 Cyclops Berserker with Reach.
 //! "Delirium — Whenever this creature attacks, if there are four or more card
 //! types among cards in your graveyard, this creature deals 1 damage to each

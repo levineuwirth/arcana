@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nectar Faerie — `{1}{B}` 1/1 Faerie Wizard with Flying.
 //! {B}, {T}: Target Faerie or Elf gains lifelink until end of turn.
 

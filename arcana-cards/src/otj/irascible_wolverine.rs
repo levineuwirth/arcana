@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Irascible Wolverine — `{2}{R}` 3/2 red Creature — Wolverine.
 //!
 //! When this creature enters, exile the top card of your library. Until

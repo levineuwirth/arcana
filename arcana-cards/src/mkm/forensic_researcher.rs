@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forensic Researcher — `{2}{U}` 1/3 Merfolk Detective.
 //! "{T}: Untap another target permanent you control."
 //! "{T}, Collect evidence 3: Tap target creature you don't control."

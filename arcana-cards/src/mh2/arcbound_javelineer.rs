@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Javelineer — `{W}` 0/1 Artifact Creature — Soldier with Modular 1.
 //!
 //! Oracle text:

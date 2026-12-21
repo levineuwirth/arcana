@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Compassionate Healer — `{1}{W}` 2/2 Human Cleric Ally. "Whenever
 //! this creature becomes tapped, you gain 1 life and scry 1."
 //!

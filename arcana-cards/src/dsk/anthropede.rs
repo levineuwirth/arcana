@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anthropede — `{3}{G}` 3/4 Insect with Reach.
 //! "When this creature enters, you may discard a card or pay {2}. When you
 //! do, destroy target Room."

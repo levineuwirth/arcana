@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nessian Courser — vanilla 3/3 green creature for `{2}{G}`.
 //! No abilities; a Centaur Warrior with solid stats for three mana.
 

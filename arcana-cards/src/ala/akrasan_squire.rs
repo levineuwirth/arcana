@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akrasan Squire — `{W}` 1/1 Creature — Human Soldier with Exalted.
 //! Shards of Alara common; the one-drop exalted creature that rewards
 //! attacking with a single creature.

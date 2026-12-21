@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ral Zarek, Guest Lecturer — `{1}{B}{B}` Legendary Planeswalker — Ral,
 //! starting loyalty 5.
 //!

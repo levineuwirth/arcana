@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nebelgast Herald — `{2}{U}` 2/1 Spirit (blue) with Flash and Flying.
 //! "Flash
 //!  Flying

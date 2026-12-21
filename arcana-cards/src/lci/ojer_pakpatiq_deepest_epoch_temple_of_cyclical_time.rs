@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ojer Pakpatiq, Deepest Epoch // Temple of Cyclical Time — {2}{U}{U}
 //!
 //! Front: Legendary Creature — God 4/3

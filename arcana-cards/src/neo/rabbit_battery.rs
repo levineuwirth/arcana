@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rabbit Battery — `{R}` 1/1 Artifact Creature — Equipment Rabbit with Haste.
 //! "Equipped creature gets +1/+1 and has haste." (Equipment static — GAP).
 //! "Reconfigure {R}" — Reconfigure is not in the usable keyword surface (GAP).

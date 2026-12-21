@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Donatello, Way with Machines — `{2}{U}` 1/2 legendary Mutant Ninja
 //! Turtle with Flying. "Whenever an artifact you control enters, put a
 //! +1/+1 counter on Donatello."

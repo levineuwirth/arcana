@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Morgul-Knife Wound — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -3/-0 and has 'At the beginning
 //! of your upkeep, exile this creature unless you pay 2 life.'"

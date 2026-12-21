@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sandstorm Verge — nonbasic land — Desert. "{T}: Add {C}." and
 //! "{3}, {T}: Target creature can't block this turn. Activate only
 //! as a sorcery."

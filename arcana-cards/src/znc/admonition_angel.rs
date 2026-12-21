@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Admonition Angel — `{3}{W}{W}{W}` 6/6 Angel with Flying.
 //! "Landfall — Whenever a land you control enters, you may exile target nonland
 //! permanent other than this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manor Gargoyle — `{5}` 4/4 Artifact Creature — Gargoyle with Defender.
 //! "Defender. This creature has indestructible as long as it has defender.
 //! {1}: Until end of turn, this creature loses defender and gains flying."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heiko Yamazaki, the General — `{3}{R}` 3/3 Legendary Human Samurai with Trample.
 //! "Whenever a Samurai or Warrior you control attacks alone, you may cast target
 //! artifact card from your graveyard this turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warren Torchmaster — `{1}{R}` 2/2 red creature. "At the beginning of
 //! combat on your turn, you may blight 1. When you do, target creature gains
 //! haste until end of turn." The blight mechanic (put a -1/-1 counter on a

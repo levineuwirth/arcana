@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necroplasm — `{1}{B}{B}` 1/1 black Ooze.
 //!
 //! Oracle:

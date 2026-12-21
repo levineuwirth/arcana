@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sticky Fingers — `{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has menace and \"Whenever this
 //!  creature deals combat damage to a player, create a Treasure token.\"

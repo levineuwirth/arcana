@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serra Paragon — `{2}{W}{W}` 3/4 Angel with Flying.
 //!
 //! Oracle:

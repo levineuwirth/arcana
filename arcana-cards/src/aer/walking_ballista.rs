@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Walking Ballista — `{X}{X}` artifact creature. Enters with X
 //! +1/+1 counters; remove a counter to deal 1 damage to any target,
 //! and pay `{4}` to add a counter. The canonical X-in-P/T + counter-

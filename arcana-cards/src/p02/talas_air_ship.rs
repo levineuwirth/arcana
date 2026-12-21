@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talas Air Ship — `{3}{U}` 3/2 Human Pirate with Flying.
 //!
 //! # Rules references

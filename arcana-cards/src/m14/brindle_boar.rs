@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brindle Boar — `{2}{G}` 2/2 Boar.
 //! `Sacrifice this creature: You gain 4 life.`
 

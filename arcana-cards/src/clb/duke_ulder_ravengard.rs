@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duke Ulder Ravengard — `{4}{R}{W}` 5/5 legendary red/white Human Noble Soldier.
 //! "At the beginning of combat on your turn, another target creature you control
 //! gains haste and myriad until end of turn."

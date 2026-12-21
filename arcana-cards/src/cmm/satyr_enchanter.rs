@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Satyr Enchanter — `{1}{G}{W}` 2/2 Creature — Satyr Druid.
 //! "Whenever you cast an enchantment spell, draw a card."
 

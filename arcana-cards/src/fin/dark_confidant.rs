@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Confidant — `{1}{B}` 2/1 black Creature — Human Wizard.
 //! "At the beginning of your upkeep, reveal the top card of your library
 //! and put that card into your hand. You lose life equal to its mana value."

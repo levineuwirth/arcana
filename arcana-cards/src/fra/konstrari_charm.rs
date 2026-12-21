@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Konstrari Charm — `{R}{G}` Instant.
 //! "Choose one —
 //! • Konstrari Charm deals 6 damage to target creature with flying.

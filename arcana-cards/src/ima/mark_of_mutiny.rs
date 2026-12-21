@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mark of Mutiny — `{2}{R}` sorcery. "Gain control of target creature
 //! until end of turn. Put a +1/+1 counter on it and untap it. That
 //! creature gains haste until end of turn."

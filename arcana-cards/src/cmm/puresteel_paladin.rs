@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Puresteel Paladin — `{W}{W}` 2/2 Creature — Human Knight.
 //! Whenever an Equipment you control enters, you may draw a card.
 //! Metalcraft — Equipment you control have equip {0} as long as you control

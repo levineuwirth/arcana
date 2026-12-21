@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sentinel's Eyes — `{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 and has vigilance.
 //!  Escape—{W}, Exile two other cards from your graveyard."

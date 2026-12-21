@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eater of the Dead — `{4}{B}` 3/4 black Horror.
 //! "{0}: If this creature is tapped, exile target creature card from a graveyard and untap this creature."
 //! GAP: "{0}: If this creature is tapped" — zero-cost activation with tapped precondition

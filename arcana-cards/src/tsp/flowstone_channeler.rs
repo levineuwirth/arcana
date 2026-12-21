@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flowstone Channeler — `{2}{R}` 2/2 Human Spellshaper.
 //! `{1}{R}, {T}, Discard a card: Target creature gets +1/-1 and gains haste until end of turn.`
 //! GAP: "Discard a card" as part of activation cost — ActivationCost has no `discard_card`

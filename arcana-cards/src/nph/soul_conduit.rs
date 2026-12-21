@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Conduit — `{6}` artifact (Shadowmoor).
 //! "{6}, {T}: Two target players exchange life totals."
 //!

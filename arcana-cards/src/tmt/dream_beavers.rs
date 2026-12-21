@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dream Beavers — `{B}` 1/1 Beaver Nightmare.
 //! Flying.
 //! When this creature enters, each opponent loses 1 life and you gain 1 life.

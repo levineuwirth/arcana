@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nalia de'Arnise — `{1}{W}{B}` 3/3 Legendary Human Rogue.
 //!
 //! Oracle:

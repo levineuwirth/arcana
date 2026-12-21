@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Masterful Ninja — `{2}{B}` 1/1 Troll Ninja with Haste.
 //! "{1}{B}: This creature gets +1/+1 until end of turn."
 //!

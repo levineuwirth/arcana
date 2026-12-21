@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thassa's Rebuff — `{1}{U}` instant. "Counter target spell unless its
 //! controller pays {X}, where X is your devotion to blue." A soft counter
 //! whose tax is your devotion to blue (each {U} pip among the mana costs of

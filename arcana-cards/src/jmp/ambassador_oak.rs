@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambassador Oak — `{3}{G}` 3/3 green Creature — Treefolk Warrior.
 //! "When this creature enters, create a 1/1 green Elf Warrior creature token."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadly Riposte — `{1}{W}` instant. "Deadly Riposte deals 3 damage to
 //! target tapped creature and you gain 2 life."
 

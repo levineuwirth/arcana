@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dimensional Breach — `{5}{W}{W}` sorcery. "Exile all permanents.
 //! For as long as any of those cards remain exiled, at the beginning
 //! of each player's upkeep, that player returns one of the exiled

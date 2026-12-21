@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnarled Scarhide — `{B}` 2/1 Enchantment Creature — Minotaur.
 //! Bestow {3}{B}.
 //! This creature can't block.

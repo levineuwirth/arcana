@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imaginary Friends — `{1}{W}` sorcery — Arcane. "Create three 0/0
 //! white Spirit creature tokens with flying."
 

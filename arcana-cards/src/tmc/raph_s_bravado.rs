@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raph's Bravado — `{1}{R}` enchantment. "During your turn, attacking
 //! creatures get +1/+0."
 //!

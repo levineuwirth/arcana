@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sorin's Guide — `{3}{B}{B}` 4/2 Vampire. "When this creature enters,
 //! you may search your library and/or graveyard for a card named Sorin,
 //! Vampire Lord, reveal it, and put it into your hand. If you search

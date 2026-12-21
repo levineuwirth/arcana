@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza, Academy Headmaster — `{W}{U}{B}{R}{G}` Legendary Planeswalker —
 //! Urza, starting loyalty 6.
 //!

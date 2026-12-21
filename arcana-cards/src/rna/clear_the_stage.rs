@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clear the Stage — `{4}{B}` instant. "Target creature gets -3/-3
 //! until end of turn. If you control a creature with power 4 or
 //! greater, you may return up to one target creature card from your

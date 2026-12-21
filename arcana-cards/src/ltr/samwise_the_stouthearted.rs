@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Samwise the Stouthearted — `{1}{W}` 2/1 Legendary Creature — Halfling
 //! Peasant with Flash.
 //!

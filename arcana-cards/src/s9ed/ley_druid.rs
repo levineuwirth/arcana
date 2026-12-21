@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ley Druid — `{2}{G}` 1/1 green Human Druid.
 //! "{T}: Untap target land."
 

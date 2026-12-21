@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! No Witnesses — `{2}{W}{W}` sorcery. "Each player who controls the
 //! most creatures investigates. Then destroy all creatures."
 

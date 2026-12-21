@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devious Cover-Up — `{2}{U}{U}` instant. "Counter target spell. If that
 //! spell is countered this way, exile it instead of putting it into its
 //! owner's graveyard. You may shuffle up to four target cards from your

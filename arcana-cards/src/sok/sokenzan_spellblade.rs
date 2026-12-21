@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sokenzan Spellblade — `{4}{R}` 2/3 Ogre Samurai Shaman with Bushido 1.
 //!
 //! * Bushido 1 (keyword).

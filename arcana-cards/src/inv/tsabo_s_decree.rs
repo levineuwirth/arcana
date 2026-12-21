@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tsabo's Decree — `{5}{B}` instant.
 //! "Choose a creature type. Target player reveals their hand and discards all creature cards of that type.
 //! Then destroy all creatures of that type that player controls. They can't be regenerated."

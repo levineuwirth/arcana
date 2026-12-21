@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wyll of the Blade Pact — `{3}{R}{R}{R}` Legendary 5/5 red Human
 //! Warlock. "When this creature specializes, you may sacrifice another
 //! creature or an artifact. If you do, untap Wyll of the Blade Pact.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Delney, Streetwise Lookout — `{2}{W}` 2/2 Legendary Human Scout.
 //! "Creatures you control with power 2 or less can't be blocked by creatures
 //! with power 3 or greater." (static block restriction — GAP)

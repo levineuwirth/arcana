@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Revenant — `{3}{B}` 2/2 Creature — Spirit.
 //! Flying.
 //! When this creature dies, put it on top of its owner's library.

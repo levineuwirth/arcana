@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunder Salvo — `{1}{R}` instant.
 //! "Thunder Salvo deals X damage to target creature, where X is 2 plus the
 //! number of other spells you've cast this turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nantuko Blightcutter — `{2}{G}` 2/2 Insect Druid.
 //! "Protection from black."
 //! "Threshold — This creature gets +1/+1 for each black permanent your

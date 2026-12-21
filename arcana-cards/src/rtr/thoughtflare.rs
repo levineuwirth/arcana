@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thoughtflare — `{3}{U}{R}` instant. "Draw four cards, then discard two
 //! cards."
 

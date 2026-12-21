@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charging Griffin — `{3}{W}` 2/2 Griffin.
 //!
 //! Oracle:

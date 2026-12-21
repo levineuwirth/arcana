@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blossoming Defense — `{G}` instant. "Target creature you control
 //! gets +2/+2 and gains hexproof until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inside Source — `{2}{W}` 1/1 Human Citizen.
 //! When this creature enters, create a 2/2 white and blue Detective
 //! creature token.

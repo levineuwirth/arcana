@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mire Boa — `{1}{G}` 2/1 green Snake with Swampwalk.
 //! "{G}: Regenerate this creature."
 

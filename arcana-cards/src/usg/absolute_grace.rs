@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Absolute Grace — `{1}{W}` enchantment.
 //! "All creatures have protection from black."
 //!

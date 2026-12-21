@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keen Buccaneer — `{2}{U}` 2/3 Octopus Pirate with Vigilance.
 //! Exhaust — {1}{U}: Draw a card, then discard a card. Put a +1/+1 counter
 //! on this creature. (Activate each exhaust ability only once.)

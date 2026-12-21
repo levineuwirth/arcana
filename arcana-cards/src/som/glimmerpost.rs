@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glimmerpost — nonbasic land, subtype Locus.
 //! "When this land enters, you gain 1 life for each Locus on the
 //! battlefield." and "{T}: Add {C}." An ETB trigger with a dynamic

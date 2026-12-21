@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moritte of the Frost — `{2}{G}{U}{U}` 0/0 Legendary Snow Shapeshifter
 //! with Changeling.
 //! "You may have Moritte enter as a copy of a permanent you control, …"

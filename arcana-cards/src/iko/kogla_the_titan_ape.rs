@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kogla, the Titan Ape — `{3}{G}{G}{G}` 7/6 legendary Ape.
 //! ETB: fights up to one target creature you don't control.
 //! Attacks: destroy target artifact or enchantment defending player controls.

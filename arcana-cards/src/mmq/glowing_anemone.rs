@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glowing Anemone — `{3}{U}` 1/3 blue Jellyfish Beast.
 //! "When this creature enters, you may return target land to its owner's hand."
 

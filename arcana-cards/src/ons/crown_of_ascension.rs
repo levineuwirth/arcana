@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crown of Ascension — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has flying. Sacrifice this
 //! Aura: Enchanted creature and other creatures that share a creature

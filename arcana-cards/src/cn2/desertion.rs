@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desertion — `{3}{U}{U}` instant. "Counter target spell. If an
 //! artifact or creature spell is countered this way, put that card
 //! onto the battlefield under your control instead of into its

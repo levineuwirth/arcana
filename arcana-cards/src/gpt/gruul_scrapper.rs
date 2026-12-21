@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gruul Scrapper — `{3}{G}` 3/2 green Human Berserker creature.
 //! "When this creature enters, if {R} was spent to cast it, it gains
 //! haste until end of turn."

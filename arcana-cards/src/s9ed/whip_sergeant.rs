@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whip Sergeant — `{2}{R}` 2/1 red Human Soldier. "{R}: Target creature gains
 //! haste until end of turn."
 

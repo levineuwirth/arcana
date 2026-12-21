@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Banshee — `{2}{B}{B}` 0/1 black Spirit. "{X}, {T}: This creature deals half
 //! X damage, rounded down, to any target, and half X damage, rounded up, to you."
 //!

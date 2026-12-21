@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crusade — `{W}{W}` enchantment. "White creatures get +1/+1."
 //!
 //! Implementation: an ETB trigger installs a

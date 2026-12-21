@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Mare — `{R}{R}` 3/1 Elemental Horse.
 //! "This spell can't be countered."
 //! "This creature can't be blocked by blue creatures."

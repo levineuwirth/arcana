@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carnival Barker — `{2}{R}` 3/3 red Dog Employee.
 //! "{T}: You have thirty seconds to laud a creature you control to any people outside
 //! the game. Until end of turn, that creature gains trample and haste and gets +X/+0,

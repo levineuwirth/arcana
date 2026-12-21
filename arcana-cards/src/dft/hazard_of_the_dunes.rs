@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hazard of the Dunes — `{3}{G}` 4/4 Wurm.
 //! Reach, Trample.
 //! Exhaust — {6}{G}: Put three +1/+1 counters on this creature.

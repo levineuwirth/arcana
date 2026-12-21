@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rime Transfusion — `{1}{B}` Snow enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+1 and has '{S}: This
 //!  creature can't be blocked this turn except by snow creatures.'"

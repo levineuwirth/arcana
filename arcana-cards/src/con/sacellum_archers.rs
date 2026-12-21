@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sacellum Archers — `{2}{G}` 2/3 green Elf Archer.
 //! "{R}{W}, {T}: This creature deals 2 damage to target attacking or blocking
 //! creature."

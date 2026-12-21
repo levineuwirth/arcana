@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conclave Phalanx — `{4}{W}` 2/4 Human Soldier.
 //! Convoke (a cast-time cost-reduction mechanic — not a modeled
 //! KeywordAbility variant, GAP'd).

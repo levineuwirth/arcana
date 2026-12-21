@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantasmal Fiend — `{3}{B}` 1/5 Illusion (black).
 //! `{B}: This creature gets +1/-1 until end of turn.`
 //! `{1}{U}: Switch this creature's power and toughness until end of turn.` (GAP)

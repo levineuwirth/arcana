@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gadget Technician — `{2}{U}{R}` 3/2 Goblin Artificer.
 //! When this creature enters or is turned face up, create a 1/1 colorless
 //! Thopter artifact creature token with flying.

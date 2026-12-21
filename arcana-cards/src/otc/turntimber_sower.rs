@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Turntimber Sower — `{2}{G}` 3/3 Creature — Elf Druid.
 //! Whenever one or more land cards are put into your graveyard from anywhere,
 //! create a 0/1 green Plant creature token.

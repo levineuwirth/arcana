@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beanstalk Wurm // Plant Beans — `{4}{G}` // `{1}{G}` green Adventure creature.
 //! Creature: 5/4 Plant Wurm. Reach.
 //! Adventure (Plant Beans — Sorcery): You may play an additional land this turn.

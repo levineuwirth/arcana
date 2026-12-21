@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cordial Vampire — `{B}{B}` 1/1 black Vampire creature.
 //! "Whenever this creature or another creature dies, put a +1/+1 counter on each Vampire
 //! you control."

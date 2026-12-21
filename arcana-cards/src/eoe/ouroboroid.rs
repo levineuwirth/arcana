@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ouroboroid — `{2}{G}{G}` 1/3 Plant Wurm.
 //! "At the beginning of combat on your turn, put X +1/+1 counters on
 //! each creature you control, where X is this creature's power."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tamiyo Meets the Story Circle — `{1}{U}` blue Enchantment — Saga.
 //! I — Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -2/-0 until end of turn.
 //! II — Discard any number of cards, then investigate twice for each card discarded.

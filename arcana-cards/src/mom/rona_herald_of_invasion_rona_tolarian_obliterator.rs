@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rona, Herald of Invasion // Rona, Tolarian Obliterator — `{1}{U}` Legendary Human Wizard 1/3 (front).
 //! Whenever you cast a legendary spell, untap Rona.
 //! {T}: Draw a card, then discard a card.

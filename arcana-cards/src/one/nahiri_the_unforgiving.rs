@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nahiri, the Unforgiving — `{1}{R}{R/W/P}{W}` legendary planeswalker,
 //! starting loyalty 5 (Compleated; the engine handles the life-paid
 //! loyalty reduction). Colors: R, W.

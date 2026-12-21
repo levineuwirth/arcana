@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sultai Flayer — `{3}{G}` 3/4 green Snake Shaman. "Whenever a creature you
 //! control with toughness 4 or greater dies, you gain 4 life."
 

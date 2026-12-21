@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eidolon of Countless Battles — `{1}{W}{W}` 0/0 Enchantment Creature
 //! — Spirit.
 //! Bestow {2}{W}{W}.

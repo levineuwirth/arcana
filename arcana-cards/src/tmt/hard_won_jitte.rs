@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hard-Won Jitte — `{1}{R}` artifact — Equipment.
 //! "Equipped creature has double strike. Equip {2}."
 //! The Equip half is wired via `with_equip`; the double-strike half

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merry Bards — `{2}{R}` 3/2 red Human Bard.
 //! "When this creature enters, you may pay {1}. When you do, create a Young Hero
 //! Role token attached to target creature you control."

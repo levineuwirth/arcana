@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gandalf the White — `{3}{W}{W}` Legendary 4/5 Avatar Wizard with Flash.
 //!
 //! GAP (static): "You may cast legendary spells and artifact spells as though

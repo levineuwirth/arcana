@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skybeast Tracker — `{3}{G}` 2/4 Giant Archer with Reach.
 //! "Whenever you cast a spell with mana value 5 or greater, create a
 //! Food token."

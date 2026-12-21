@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talisman of Conviction — `{2}` artifact (Modern Horizons, 2019).
 //! "{T}: Add {C}." and "{T}: Add {R} or {W}. This artifact deals 1 damage
 //! to you." The plain colorless ability is a true mana ability; the

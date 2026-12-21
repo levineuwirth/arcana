@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kimahri, Valiant Guardian — `{2}{G}{U}` 3/3 Legendary Cat Warrior.
 //! Vigilance.
 //! Ronso Rage — At the beginning of combat on your turn, put a +1/+1 counter

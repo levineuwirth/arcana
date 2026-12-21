@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captain Mar-Vell, Space-Born — `{4}{W}` 4/4 Legendary Kree Soldier Hero.
 //! "Flying, vigilance
 //! Cosmic Awareness — As long as an opponent has cast a spell this turn, you

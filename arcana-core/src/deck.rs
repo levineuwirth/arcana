@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deck import/export (Arena/MTGO list format) and format legality. The
 //! [`FormatSpec`] is plain serde data, so built-in formats and user-defined ones
 //! are the same thing — a future "custom format" is just another spec. Canonical

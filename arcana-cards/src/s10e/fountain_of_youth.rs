@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fountain of Youth — `{0}` artifact (The Dark).
 //! "{2}, {T}: You gain 1 life."
 

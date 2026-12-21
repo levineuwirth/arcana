@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Alright Henge — `{3}{G}` artifact (green).
 //! "{T}: Add {G}{G}." and "Whenever a nontoken creature enters the
 //! battlefield under your control, put a +1/+1 counter on it." A

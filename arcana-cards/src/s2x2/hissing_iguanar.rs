@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hissing Iguanar — `{2}{R}` 3/1 red Lizard.
 //! "Whenever another creature dies, you may have this creature deal 1 damage to
 //! target player or planeswalker."

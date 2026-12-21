@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leori, Sparktouched Hunter — `{U}{R}{W}` 3/3 Legendary Elemental Cat.
 //! Flying, vigilance.
 //! Whenever Leori deals combat damage to a player, choose a planeswalker type.

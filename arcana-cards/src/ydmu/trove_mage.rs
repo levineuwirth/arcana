@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trove Mage — `{2}{U}` 2/2 blue Human Wizard.
 //! "When Trove Mage enters, seek an artifact card from among the top ten cards
 //! of your library, then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scion of Calamity — `{3}{G}{G}` 5/5 Dinosaur.
 //!
 //! * Myriad — GAP: Myriad is not in the usable keyword set; the

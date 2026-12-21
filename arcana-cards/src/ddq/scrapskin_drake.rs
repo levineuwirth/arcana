@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrapskin Drake — `{2}{U}` 2/3 Zombie Drake with Flying.
 //! "This creature can block only creatures with flying." (static blocking
 //! restriction — GAP'd; no documented effect/keyword expresses it).

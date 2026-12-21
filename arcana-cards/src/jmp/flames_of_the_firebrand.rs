@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flames of the Firebrand — `{2}{R}` sorcery. "Flames of the Firebrand
 //! deals 3 damage divided as you choose among one, two, or three targets."
 //!

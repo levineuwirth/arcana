@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Apothecary Initiate — `{W}` 1/1 white Kithkin Cleric.
 //! "Whenever a player casts a white spell, you may pay {1}. If you do, you gain 1 life."
 

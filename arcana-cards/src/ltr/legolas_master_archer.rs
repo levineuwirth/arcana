@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Legolas, Master Archer — `{1}{G}{G}` 1/4 Legendary Elf Archer.
 //!
 //! * Reach.

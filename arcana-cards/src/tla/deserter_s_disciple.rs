@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deserter's Disciple — `{1}{R}` 2/2 Creature — Human Rebel Ally.
 //! `{T}: Another target creature you control with power 2 or less can't be blocked this turn.`
 //! GAP: "can't be blocked" — no Effect::CantBeBlocked variant.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ceaseless Searblades — `{3}{R}` 2/4 red Elemental Warrior.
 //! "Whenever you activate an ability of an Elemental, this creature gets +1/+0 until end of turn."
 //! GAP: TriggerCondition for "whenever you activate an ability of an Elemental" — no ActivatedAbility

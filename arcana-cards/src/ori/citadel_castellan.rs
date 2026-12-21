@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Citadel Castellan — `{1}{G}{W}` 2/3 Human Knight (green/white).
 //! Vigilance, Renown 2.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rainbow Efreet — `{3}{U}` 3/1 Efreet.
 //! Flying.
 //! {U}{U}: This creature phases out.

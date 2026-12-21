@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ticket Tortoise — `{2}` 3/1 Artifact Creature — Turtle.
 //! Defender.
 //! When this creature enters, if an opponent controls more lands than you,

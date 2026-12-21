@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reinforced Ronin — `{R}` 2/2 red Artifact Creature — Human Samurai.
 //!
 //! Haste

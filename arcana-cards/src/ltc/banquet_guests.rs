@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Banquet Guests — `{X}{G}{W}` 0/0 Halfling Citizen with Trample.
 //! Affinity for Foods; "enters with twice X +1/+1 counters"; and
 //! "{2}, Sacrifice a Food: This creature gains indestructible until end

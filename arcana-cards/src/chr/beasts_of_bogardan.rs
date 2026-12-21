@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beasts of Bogardan — `{4}{R}` 3/3 Beast.
 //!
 //! Protection from red

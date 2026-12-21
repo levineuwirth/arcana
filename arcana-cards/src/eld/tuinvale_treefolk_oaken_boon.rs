@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tuinvale Treefolk // Oaken Boon — `{5}{G}` // `{3}{G}` green Adventure creature.
 //! Creature: 6/5 Treefolk Druid. No other abilities.
 //! Adventure (Oaken Boon — Sorcery): Put two +1/+1 counters on target creature.

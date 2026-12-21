@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Waker of the Wilds — `{2}{G}{G}` 3/3 Creature — Merfolk Shaman.
 //! `{X}{G}{G}: Put X +1/+1 counters on target land you control. That land becomes a 0/0
 //!  Elemental creature with haste. It's still a land.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hallowed Priest — `{1}{W}` 1/1 white Human Cleric. "Whenever you gain life, put a
 //! +1/+1 counter on this creature."
 

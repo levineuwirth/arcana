@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragonkin Berserker — `{1}{R}` 2/2 Human Berserker.
 //! First strike.
 //! Boast abilities you activate cost {1} less for each Dragon you control.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voice of Resurgence — `{G}{W}` 2/2 green/white Creature — Elemental.
 //! "Whenever an opponent casts a spell during your turn and when this
 //! creature dies, create a green and white Elemental creature token with

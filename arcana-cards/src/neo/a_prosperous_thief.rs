@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Prosperous Thief — `{2}{U}` 2/4 Human Ninja.
 //! Ninjutsu {1}{U} (GAP: Ninjutsu cast mechanic not modeled).
 //! "Whenever one or more Ninja or Rogue creatures you control deal combat

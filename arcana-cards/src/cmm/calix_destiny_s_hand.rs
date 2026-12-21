@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Calix, Destiny's Hand — `{2}{G}{W}` Legendary Planeswalker — Calix.
 //! Starting loyalty inferred 5.
 //! +1: Look at the top four cards of your library. You may reveal an

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Svyelun of Sea and Sky — `{1}{U}{U}` 3/4 Legendary Creature — Merfolk God.
 //!
 //! Oracle:

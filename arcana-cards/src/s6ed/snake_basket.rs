@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snake Basket — `{4}` artifact (Visions).
 //! "{X}, Sacrifice this artifact: Create X 1/1 green Snake creature
 //! tokens. Activate only as a sorcery."

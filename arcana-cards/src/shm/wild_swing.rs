@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Swing — `{3}{R}` sorcery. Choose three target nonenchantment
 //! permanents. Destroy one at random.
 

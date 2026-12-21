@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Frost — `{1}{U}{U}` 0/7 Wall.
 //!
 //! * Defender.

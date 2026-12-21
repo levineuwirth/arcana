@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stoke the Flames — `{2}{R}{R}` instant.
 //! "Convoke
 //! Stoke the Flames deals 4 damage to any target."

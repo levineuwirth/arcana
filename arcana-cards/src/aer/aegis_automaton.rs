@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aegis Automaton — `{2}` 0/3 colorless Artifact Creature — Construct.
 //! `{4}{W}: Return another target creature you control to its owner's hand.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arachnus Spinner — `{5}{G}` 5/7 Spider with Reach.
 //! "Tap an untapped Spider you control: Search your graveyard and/or
 //! library for a card named Arachnus Web and put it onto the battlefield

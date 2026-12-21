@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glint-Sleeve Siphoner — `{1}{B}` 2/1 Human Rogue with Menace.
 //! "Whenever this creature enters or attacks, you get {E} (an energy counter)."
 //! "At the beginning of your upkeep, you may pay {E}{E}. If you do, you draw a

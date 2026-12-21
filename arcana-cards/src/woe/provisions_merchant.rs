@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Provisions Merchant — `{2}{G}{G}` 3/3 Beast Peasant.
 //! "When this creature enters, create a Food token."
 //! "Whenever this creature attacks, you may sacrifice a Food. If you do,

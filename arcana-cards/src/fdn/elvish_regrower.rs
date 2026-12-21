@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Regrower — `{2}{G}{G}` 4/3 Elf Druid.
 //! "When this creature enters, return target permanent card from your
 //! graveyard to your hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Triumph of Ferocity — `{2}{G}` enchantment.
 //! "At the beginning of your upkeep, draw a card if you control the
 //! creature with the greatest power or tied for the greatest power."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squirming Emergence — `{1}{B}{G}` sorcery. "Fathomless descent —
 //! Return to the battlefield target nonland permanent card in your
 //! graveyard with mana value less than or equal to the number of

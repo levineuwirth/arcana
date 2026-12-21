@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alien Symbiosis — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1, has menace, and is a
 //!  Symbiote in addition to its other types. You may cast this card from your

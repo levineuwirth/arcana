@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grove of the Guardian — nonbasic land.
 //! "{T}: Add {C}." and "{3}{G}{W}, {T}, Tap two untapped creatures you
 //! control, Sacrifice this land: Create an 8/8 green and white Elemental

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sakiko, Mother of Summer — `{4}{G}{G}` 3/3 legendary green Snake Shaman.
 //! "Whenever a creature you control deals combat damage to a player,
 //! add that much {G}. Until end of turn, you don't lose this mana as

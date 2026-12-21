@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloudcrown Oak — `{2}{G}{G}` 3/4 Treefolk Warrior with Reach.
 //!
 //! # Rules references

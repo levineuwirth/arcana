@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tidal Courier — `{3}{U}` 1/2 Merfolk.
 //! When this creature enters, reveal the top four cards of your library.
 //! Put all Merfolk cards revealed this way into your hand and the rest on

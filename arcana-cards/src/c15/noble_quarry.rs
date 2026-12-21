@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noble Quarry — `{2}{G}` 1/1 Enchantment Creature — Unicorn.
 //! Bestow {5}{G}.
 //! All creatures able to block this creature or enchanted creature do so.

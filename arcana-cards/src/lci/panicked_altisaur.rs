@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Panicked Altisaur — `{4}{R}` 4/5 Dinosaur with Reach.
 //! "{T}: This creature deals 2 damage to each opponent."
 

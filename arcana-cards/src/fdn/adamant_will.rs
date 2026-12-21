@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adamant Will — `{1}{W}` instant. "Target creature gets +2/+2 and
 //! gains indestructible until end of turn."
 

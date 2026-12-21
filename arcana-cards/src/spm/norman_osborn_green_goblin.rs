@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Norman Osborn // Green Goblin — `{1}{U}` MDFC Legendary Creature.
 //!
 //! Front face (Norman Osborn, Human Scientist Villain 1/1): Norman Osborn can't be

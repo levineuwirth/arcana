@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lulu, Inspiring Hollyphant — `{2}{R}{W}` 2/4 Legendary Elephant Angel.
 //! Flying.
 //! "Whenever you attack with one or more other creatures with flying, create

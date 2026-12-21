@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ascendant Packleader — `{G}` 2/1 Wolf.
 //! "This creature enters with a +1/+1 counter on it if you control a
 //! permanent with mana value 4 or greater." (modeled as an ETB trigger

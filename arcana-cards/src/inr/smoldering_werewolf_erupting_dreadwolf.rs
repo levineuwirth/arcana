@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smoldering Werewolf // Erupting Dreadwolf — `{2}{R}{R}` red Werewolf Horror 3/2 (front) /
 //! Eldrazi Werewolf (back). Transform double-faced card.
 //!

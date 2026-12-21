@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Army Ants — `{1}{B}{R}` 1/1 Creature — Insect.
 //! `{T}, Sacrifice a land: Destroy target land.`
 //! NOTE: "Sacrifice a land" as cost — ActivationCost.sacrifice = true sacrifices SELF.

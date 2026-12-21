@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Omen Hawker — `{U}` 1/1 blue Octopus Advisor.
 //! "{T}: Add {C}{U}. Spend this mana only to activate abilities."
 //! GAP: The restriction "spend this mana only to activate abilities" is not

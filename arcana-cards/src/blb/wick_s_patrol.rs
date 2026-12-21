@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wick's Patrol — `{4}{B}{B}` 5/3 black Rat Warlock.
 //! "When this creature enters, mill three cards. When you do, target creature
 //! an opponent controls gets -X/-X until end of turn, where X is the greatest

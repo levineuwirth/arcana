@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodfire Kavu — `{2}{R}{R}` 2/2 red Kavu.
 //! "{R}, Sacrifice this creature: It deals 2 damage to each creature."
 

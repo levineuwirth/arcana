@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warchanter Skald — `{2}{W}` 2/3 white creature. "Whenever this creature
 //! becomes tapped, if it's enchanted or equipped, create a 2/1 red Dwarf
 //! Berserker creature token."

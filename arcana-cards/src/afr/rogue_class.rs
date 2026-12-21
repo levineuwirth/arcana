@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rogue Class — `{U}{B}` blue/black Enchantment — Class.
 //! Level 1: "Whenever a creature you control deals combat damage to a player,
 //!           exile the top card of that player's library face down. You may

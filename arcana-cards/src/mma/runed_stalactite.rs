@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Runed Stalactite — `{1}` artifact — Equipment.
 //! "Equipped creature gets +1/+1 and is every creature type. Equip {2}"
 //! The +1/+1 static is installed as an attached-pt continuous effect via an

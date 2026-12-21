@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loot, the Key to Everything — `{G}{U}{R}` 1/2 Legendary Beast Noble.
 //!
 //! * Ward {1}.

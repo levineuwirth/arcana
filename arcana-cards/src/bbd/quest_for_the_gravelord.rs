@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quest for the Gravelord — `{B}` enchantment.
 //! "Whenever a creature dies, you may put a quest counter on this
 //! enchantment."

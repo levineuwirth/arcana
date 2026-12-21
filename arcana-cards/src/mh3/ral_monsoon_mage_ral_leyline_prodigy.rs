@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ral, Monsoon Mage // Ral, Leyline Prodigy
 //!
 //! Front: {1}{R} Legendary Creature — Human Wizard 1/3

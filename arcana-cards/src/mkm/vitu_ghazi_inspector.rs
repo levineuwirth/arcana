@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vitu-Ghazi Inspector — `{1}{G}` 1/3 Elf Detective with Reach.
 //! "As an additional cost … you may collect evidence 6." (cast-time cost — GAP).
 //! "When this creature enters, if evidence was collected, put a +1/+1 counter on

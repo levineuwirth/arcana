@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psychic Strike — `{1}{U}{B}` instant. "Counter target spell. Its
 //! controller mills two cards."
 

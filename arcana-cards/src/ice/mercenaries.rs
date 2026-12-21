@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mercenaries — `{3}{W}` 3/3 white Human Mercenary. "{3}: The next time this
 //! creature would deal damage to you this turn, prevent that damage. Any player
 //! may activate this ability."

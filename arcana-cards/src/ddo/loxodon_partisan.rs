@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loxodon Partisan — `{4}{W}` 3/4 Elephant Soldier with Battle Cry.
 //! Mirrodin Besieged common; a five-mana creature that boosts the
 //! rest of the attacking team via Battle Cry.

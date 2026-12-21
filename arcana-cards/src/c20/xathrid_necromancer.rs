@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xathrid Necromancer — `{2}{B}` 2/2 black Human Wizard.
 //! "Whenever this creature or another Human creature you control dies, create
 //! a tapped 2/2 black Zombie creature token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Underworld Fires — `{1}{R}` sorcery. Deals 1 damage to each creature
 //! and each planeswalker. (Exile-instead-of-die rider not modeled.)
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Living Inferno — `{6}{R}{R}` 8/5 Elemental.
 //! `{T}: This creature deals damage equal to its power divided as you choose among any number of target creatures. Each of those creatures deals damage equal to its power to this creature.`
 //! GAP: "divided as you choose among any number" — multi-target with arbitrary damage distribution not expressible; emitting Vec::new().

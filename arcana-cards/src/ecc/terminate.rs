@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terminate — `{B}{R}` instant. "Destroy target creature. It can't
 //! be regenerated." The 'can't be regenerated' rider isn't a
 //! separately-modeled catalog primitive.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jarad's Orders — `{2}{B}{G}` sorcery. "Search your library for up to
 //! two creature cards and reveal them. Put one into your hand and the
 //! other into your graveyard. Then shuffle." Only the tutor-to-hand of one

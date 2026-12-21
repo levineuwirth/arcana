@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clamor Shaman — `{2}{R}` 1/1 Goblin Shaman.
 //! Riot.
 //! Whenever this creature attacks, target creature an opponent controls can't

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Catapult Fodder // Catapult Captain — `{2}{B}` Zombie 1/5.
 //! Front face: At the beginning of combat on your turn, if you control three
 //!   or more creatures that each have toughness greater than their power,

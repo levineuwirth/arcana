@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quagmire Druid — `{2}{B}` 2/2 black Zombie Druid.
 //! "{G}, {T}, Sacrifice a creature: Destroy target enchantment."
 //! GAP: "Sacrifice a creature" (not self) — not in ActivationCost.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wake the Past — `{5}{R}{W}` sorcery. "Return all artifact cards from your
 //! graveyard to the battlefield. They gain haste until end of turn."
 //! Partial implementation: returns all artifact cards from graveyard to

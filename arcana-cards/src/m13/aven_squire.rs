@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Squire — `{1}{W}` 1/1 Bird Soldier with Flying and Exalted.
 
 use arcana_core::effects::KeywordAbility;

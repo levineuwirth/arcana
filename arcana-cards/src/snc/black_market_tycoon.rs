@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Black Market Tycoon — `{R}{G}` 2/2 Cat Rogue.
 //!
 //! * At the beginning of your upkeep, this creature deals 2 damage to

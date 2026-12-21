@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Air-Cult Elemental — `{4}{U}{U}` 2/5 blue Elemental.
 //!
 //! Flying.

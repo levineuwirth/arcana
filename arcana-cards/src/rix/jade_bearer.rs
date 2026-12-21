@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jade Bearer — `{G}` 1/1 green Merfolk Shaman creature. "When this creature
 //! enters, put a +1/+1 counter on another target Merfolk you control."
 

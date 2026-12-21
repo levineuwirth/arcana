@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Equilibrium Adept — `{3}{R}` 2/4 red Dog Monk.
 //! ETB: exile the top card of your library; until the end of your next turn
 //! you may play it (modeled as ImpulseExile 1 — the "until end of your next

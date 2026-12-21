@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caught in the Brights — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack or block.
 //!  When a Vehicle you control attacks, exile enchanted creature."

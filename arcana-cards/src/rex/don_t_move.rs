@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Don't Move — `{3}{W}{W}` sorcery. "Destroy all tapped creatures. Until
 //! your next turn, whenever a creature becomes tapped, destroy it."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Priest of Urabrask — `{2}{R}` 2/1 red Phyrexian Human Cleric creature.
 //! "When this creature enters, add {R}{R}{R}."
 

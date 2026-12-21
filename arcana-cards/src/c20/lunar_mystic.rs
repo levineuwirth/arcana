@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lunar Mystic — `{2}{U}{U}` 2/2 Human Wizard.
 //! "Whenever you cast an instant spell, you may pay {1}. If you do,
 //! draw a card."

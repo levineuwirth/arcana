@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mondrak, Glory Dominus — `{2}{W}{W}` 4/4 Legendary Phyrexian Horror (white).
 //!
 //! * GAP (static): "If one or more tokens would be created under your

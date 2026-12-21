@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jolene, Plundering Pugilist — {1}{R}{G} 4/2 Legendary Human Mercenary.
 //! Whenever you attack with one or more creatures with power 4+, create a
 //! Treasure. {1}{R}, Sacrifice a Treasure: Jolene deals 1 damage to any target.

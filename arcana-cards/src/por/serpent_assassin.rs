@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serpent Assassin — `{3}{B}{B}` 2/2 black Snake Assassin creature.
 //! "When this creature enters, you may destroy target nonblack creature."
 

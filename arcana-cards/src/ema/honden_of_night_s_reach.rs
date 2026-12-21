@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Honden of Night's Reach — `{3}{B}` Legendary Enchantment — Shrine.
 //! "At the beginning of your upkeep, target opponent discards a card
 //! for each Shrine you control."

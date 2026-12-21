@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monoskelion — `{2}` 1/1 colorless Artifact Creature — Construct.
 //! This creature enters with a +1/+1 counter on it.
 //! {1}, Remove a +1/+1 counter from this creature: It deals 1 damage to any target.

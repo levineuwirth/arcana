@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Suffering — `{3}{B}{B}` 5/3 Nightmare Angel with Flying.
 //!
 //! * Flying — keyword.

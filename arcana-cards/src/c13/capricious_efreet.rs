@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Capricious Efreet — `{4}{R}{R}` 6/4 red Efreet.
 //! "At the beginning of your upkeep, choose target nonland permanent you control and up to two
 //! target nonland permanents you don't control. Destroy one of them at random."

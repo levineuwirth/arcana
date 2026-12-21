@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eldrazi Ravager — `{5}{C}` 6/6 colorless Eldrazi.
 //! Annihilator 1 (GAP — Annihilator is not in the usable keyword surface).
 //! Sacrifice two Eldrazi: Return this card from your graveyard to your hand.

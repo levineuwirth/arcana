@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Breakneck Rider // Neck Breaker — `{1}{R}{R}` Human Scout Werewolf 3/3.
 //!
 //! Front face: "At the beginning of each upkeep, if no spells were cast last

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bitterblossom — `{1}{B}` Kindred Enchantment — Faerie.
 //! "At the beginning of your upkeep, you lose 1 life and create a 1/1
 //! black Faerie Rogue creature token with flying."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merchant of Secrets — `{2}{U}` 1/1 blue Creature — Human Wizard.
 //! "When this creature enters, draw a card."
 

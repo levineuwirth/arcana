@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nirkana Assassin — `{2}{B}` 2/3 black creature (Vampire Assassin Ally).
 //! "Whenever you gain life, this creature gains deathtouch until end of turn."
 

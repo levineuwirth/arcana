@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spike, Tournament Grinder — `{2}{B/P}{B/P}` 1/1 Legendary Human Gamer.
 //! "{B/P}{B/P}{B/P}{B/P}: Reveal a card you own from outside the game that
 //!  has been banned or restricted in a Constructed format and put it into

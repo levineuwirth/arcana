@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toxin Analysis — `{B}` instant. "Target creature gains deathtouch
 //! and lifelink until end of turn. Investigate." Investigate creates
 //! a Clue token (artifact with activated draw-a-card). We emit the

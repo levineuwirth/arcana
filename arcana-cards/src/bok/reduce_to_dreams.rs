@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reduce to Dreams — `{3}{U}{U}` sorcery. "Return all artifacts and
 //! enchantments to their owners' hands."
 

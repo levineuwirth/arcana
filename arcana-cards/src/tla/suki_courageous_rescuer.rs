@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suki, Courageous Rescuer — `{1}{W}{W}` 2/4 Legendary Human Warrior Ally.
 //! "Other creatures you control get +1/+0." (static anthem — GAP)
 //! "Whenever another permanent you control leaves the battlefield during your

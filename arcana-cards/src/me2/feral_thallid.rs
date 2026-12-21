@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feral Thallid — `{3}{G}{G}{G}` 6/3 green Fungus.
 //! "At the beginning of your upkeep, put a spore counter on this creature."
 //! "Remove three spore counters from this creature: Regenerate this creature."

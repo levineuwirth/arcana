@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spike Drone — `{G}` 0/0 Spike Drone.
 //! "This creature enters with a +1/+1 counter on it.
 //!  {2}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corrupt — `{5}{B}` sorcery. Deals damage to any target equal to the
 //! number of Swamps you control. You gain life equal to the damage
 //! dealt this way.

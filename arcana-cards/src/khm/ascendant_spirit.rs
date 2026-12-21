@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ascendant Spirit — `{U}` 1/1 Snow Creature — Spirit.
 //! "{S}{S}: This creature becomes a Spirit Warrior with base power and
 //! toughness 2/3."

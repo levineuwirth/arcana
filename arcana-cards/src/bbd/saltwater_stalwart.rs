@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saltwater Stalwart — `{3}{U}` 2/4 blue creature (Merfolk Warrior).
 //! "Whenever this creature deals damage to an opponent, target player draws
 //! a card."

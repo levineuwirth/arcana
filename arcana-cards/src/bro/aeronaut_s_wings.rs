@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aeronaut's Wings — `{2}` artifact — Equipment (Core Set 2021).
 //! "Equipped creature gets +1/+0 and has flying. Equip {2}."
 //!

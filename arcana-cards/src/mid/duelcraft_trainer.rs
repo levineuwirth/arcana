@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duelcraft Trainer — `{3}{W}` 3/3 Human Soldier with First strike.
 //! "Coven — At the beginning of combat on your turn, if you control three or
 //! more creatures with different powers, target creature you control gains

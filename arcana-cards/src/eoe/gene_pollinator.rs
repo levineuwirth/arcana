@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gene Pollinator — `{G}` 1/2 Artifact Creature — Robot Insect.
 //! `{T}, Tap an untapped permanent you control: Add one mana of any color.`
 //! GAP: "Tap an untapped permanent you control" as an additional cost is not expressible in ActivationCost.

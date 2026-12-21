@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desert's Due — `{1}{B}` instant. "Target creature gets -2/-2
 //! until end of turn. It gets an additional -1/-1 until end of turn
 //! for each Desert you control." Compose: -2 base plus -N from Desert

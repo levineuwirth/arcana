@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meriadoc Brandybuck — `{1}{G}` 2/2 green legendary creature
 //! (Halfling Citizen).
 //! "Whenever one or more Halflings you control attack a player, create a

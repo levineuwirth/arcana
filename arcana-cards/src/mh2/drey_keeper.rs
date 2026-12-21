@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drey Keeper — `{3}{B}{G}` 2/2 Elf Druid.
 //! When this creature enters, create two 1/1 green Squirrel creature tokens.
 //! {3}{B}: Squirrels you control get +1/+0 and gain menace until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Provoke the Trolls — `{3}{R}` instant. "Provoke the Trolls deals
 //! 3 damage to any target. If a creature is dealt damage this way,
 //! it gets +5/+0 until end of turn."

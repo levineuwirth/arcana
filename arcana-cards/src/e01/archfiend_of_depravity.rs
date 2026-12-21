@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archfiend of Depravity — `{3}{B}{B}` 5/4 Demon.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amulet of Kroog — `{2}` artifact.
 //! "{2}, {T}: Prevent the next 1 damage that would be dealt to any
 //! target this turn." A targeted one-shot prevention shield

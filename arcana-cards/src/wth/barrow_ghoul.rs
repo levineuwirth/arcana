@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barrow Ghoul — `{1}{B}` 4/4 Creature — Zombie.
 //! At the beginning of your upkeep, sacrifice this creature unless you exile the top creature card of your graveyard.
 //! GAP: "exile the top creature card of your graveyard" as OptionalPaymentKind not supported;

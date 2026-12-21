@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flames of Moradin — `{2}{R}{R}` sorcery. "Destroy up to three
 //! target artifacts. Conjure a duplicate of each nontoken artifact
 //! destroyed this way into your hand. ..."

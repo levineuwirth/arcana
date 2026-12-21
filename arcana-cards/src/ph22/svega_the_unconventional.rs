@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Svega, the Unconventional — `{1}{G}{W}{U}` Legendary Planeswalker — Svega,
 //! starting loyalty 5. Colors G, W, U.
 //!

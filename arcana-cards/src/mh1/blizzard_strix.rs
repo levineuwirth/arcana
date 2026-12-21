@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blizzard Strix — `{4}{U}` 3/2 Snow Creature — Bird.
 //! Flash, Flying.
 //! When this creature enters, if you control another snow permanent, exile

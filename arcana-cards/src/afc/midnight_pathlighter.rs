@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Midnight Pathlighter — `{2}{W}{U}` 2/3 Human Wizard.
 //! "Creatures you control can't be blocked except by legendary
 //! creatures." (GAP — board-wide conditional evasion static.)

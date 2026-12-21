@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mystic Decree — `{2}{U}{U}` World Enchantment. "All creatures lose
 //! flying and islandwalk."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goldenglow Moth — `{W}` 0/1 Insect with Flying.
 //! "Whenever this creature blocks, you may gain 4 life."
 //!

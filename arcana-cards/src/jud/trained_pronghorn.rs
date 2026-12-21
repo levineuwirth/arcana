@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trained Pronghorn — `{1}{W}` 1/1 white Antelope.
 //! "Discard a card: Prevent all damage that would be dealt to this creature this turn."
 //!

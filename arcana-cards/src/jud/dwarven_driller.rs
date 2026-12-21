@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Driller — `{3}{R}` 2/2 red Dwarf. "{T}: Destroy target land unless
 //! its controller has this creature deal 2 damage to them."
 //!

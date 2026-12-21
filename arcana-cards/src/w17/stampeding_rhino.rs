@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stampeding Rhino — `{4}{G}` 4/4 Rhino with Trample.
 //!
 //! # Rules references

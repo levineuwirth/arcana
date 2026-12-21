@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serene Master — `{1}{W}` 0/2 white Human Monk.
 //! "Whenever this creature blocks, exchange its power and the power of
 //! target creature it's blocking until end of combat."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benalish Knight — `{2}{W}` 2/2 Human Knight with Flash and First strike.
 //! Pure keyword creature.
 

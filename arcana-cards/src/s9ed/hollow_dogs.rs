@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hollow Dogs — `{4}{B}` 3/3 black Creature — Phyrexian Zombie Dog.
 //! "Whenever this creature attacks, it gets +2/+0 until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Samite Herbalist — `{1}{W}` 2/1 white Creature — Human Cleric.
 //! "Whenever this creature becomes tapped, you gain 1 life and scry 1."
 

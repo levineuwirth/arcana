@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furnace Strider — `{4}{R}` 4/5 Phyrexian Beast.
 //! "This creature enters with two oil counters on it."
 //! "Remove an oil counter from this creature: Target creature you control

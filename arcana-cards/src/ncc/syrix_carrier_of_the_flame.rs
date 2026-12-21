@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syrix, Carrier of the Flame — `{2}{B}{R}` 3/3 Legendary Phoenix with
 //! Flying and Haste.
 //! "At the beginning of each end step, if a creature card left your

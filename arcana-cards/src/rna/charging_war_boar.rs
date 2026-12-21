@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charging War Boar — `{1}{R}{G}` 3/1 Boar (R/G) with Haste.
 //! Static: while you control a Domri planeswalker, gets +1/+1 and has
 //! trample. (GAP — conditional static pump + keyword grant.)

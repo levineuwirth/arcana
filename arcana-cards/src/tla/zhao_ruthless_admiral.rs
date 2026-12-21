@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zhao, Ruthless Admiral — `{2}{B/R}{B/R}` 3/4 Legendary Human Soldier.
 //!
 //! Firebending 2 (Whenever this creature attacks, add {R}{R}. This mana

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 # setup.sh — prepare DTU's login node for an Arcana run at one commit.
 #
 #   ssh -o ControlPath=~/.ssh/cm-hpc hpc 'bash -s -- <commit>' < arcana-ai/scripts/dtu/setup.sh

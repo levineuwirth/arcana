@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boomerang Basics — `{U}` sorcery (Lesson). "Return target nonland
 //! permanent to its owner's hand. If you controlled that permanent,
 //! draw a card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Vines — `{G}` 0/3 Plant Wall with Defender and Reach.
 //! Both abilities are evergreen keyword statics; nothing beyond the
 //! `keywords` vec is required.

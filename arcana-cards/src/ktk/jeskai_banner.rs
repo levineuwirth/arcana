@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeskai Banner — `{3}` artifact.
 //! "{T}: Add {U}, {R}, or {W}." and "{U}{R}{W}, {T}, Sacrifice this
 //! artifact: Draw a card."

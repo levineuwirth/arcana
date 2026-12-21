@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crowd-Control Warden — `{3}{G}{W}` 4/4 Centaur Soldier.
 //! "As this creature enters or is turned face up, put X +1/+1 counters
 //! on it, where X is the number of other creatures you control."

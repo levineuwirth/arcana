@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zombie Trailblazer — `{B}{B}{B}` 2/2 Zombie Scout.
 //! "Tap an untapped Zombie you control: Target land becomes a Swamp until
 //! end of turn." and "Tap an untapped Zombie you control: Target creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonring Island — nonbasic land, subtype Island.
 //! "({T}: Add {U}.)", "This land enters tapped.", and "{U}, {T}: Look
 //! at the top card of target player's library. Activate only if you

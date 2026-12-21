@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wanted Griffin — `{3}{W}` 3/2 Griffin with Flying.
 //! "When this creature dies, create a 1/1 red Mercenary creature token with
 //!  '{T}: Target creature you control gets +1/+0 until end of turn. Activate

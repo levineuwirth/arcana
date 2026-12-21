@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moon Sprite — `{1}{G}` 1/1 Faerie with Flying.
 
 use arcana_core::effects::KeywordAbility;

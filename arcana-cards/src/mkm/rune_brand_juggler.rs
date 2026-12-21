@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rune-Brand Juggler — `{B}{R}` 2/2 Human Shaman.
 //!
 //! When this creature enters, suspect up to one target creature you control.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rootless Yew — `{3}{G}{G}` 5/4 green Treefolk creature. "When this
 //! creature dies, search your library for a creature card with power
 //! or toughness 6 or greater, reveal it, put it into your hand, then

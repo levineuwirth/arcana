@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arbor Adherent — `{3}{G}` 2/4 Dog Druid.
 //!
 //! {T}: Add one mana of any color.

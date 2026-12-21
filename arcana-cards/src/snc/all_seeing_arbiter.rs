@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! All-Seeing Arbiter — `{4}{U}{U}` 5/4 Avatar with Flying.
 //! "Whenever this creature enters or attacks, draw two cards, then discard a card."
 //! "Whenever you discard a card, target creature an opponent controls gets -X/-0

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surge to Victory — `{4}{R}{R}` sorcery. "Exile target instant or
 //! sorcery card from your graveyard. Creatures you control get +X/+0
 //! until end of turn, where X is that card's mana value. Whenever a

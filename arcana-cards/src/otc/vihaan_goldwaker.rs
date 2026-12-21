@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vihaan, Goldwaker — `{R}{W}{B}` 3/3 Legendary Dwarf Warlock.
 //! Other outlaws you control have vigilance and haste. (static — GAP)
 //! At the beginning of combat on your turn, you may have Treasures you

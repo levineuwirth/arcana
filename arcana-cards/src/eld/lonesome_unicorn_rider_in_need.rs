@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lonesome Unicorn // Rider in Need — `{4}{W}` Unicorn creature 3/3 with
 //! Vigilance; Adventure face "Rider in Need" (`{2}{W}` sorcery, create a
 //! 2/2 white Knight creature token with vigilance).

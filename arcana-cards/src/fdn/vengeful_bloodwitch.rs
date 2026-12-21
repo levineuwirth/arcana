@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vengeful Bloodwitch — `{1}{B}` 1/1 black Vampire Warlock creature.
 //! "Whenever this creature or another creature you control dies, target
 //! opponent loses 1 life and you gain 1 life."

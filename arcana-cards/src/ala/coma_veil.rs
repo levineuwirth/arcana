@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coma Veil — `{4}{U}` enchantment — Aura.
 //! "Enchant artifact or creature. Enchanted permanent doesn't untap during
 //!  its controller's untap step."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saprazzan Heir — `{1}{U}` 1/1 blue Merfolk. "Whenever this creature becomes blocked,
 //! you may draw three cards."
 

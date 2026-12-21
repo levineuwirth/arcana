@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Longtusk Stalker — `{G}` 1/1 green Cat.
 //!
 //! * Whenever this creature enters or attacks, you get {E}. (Split into

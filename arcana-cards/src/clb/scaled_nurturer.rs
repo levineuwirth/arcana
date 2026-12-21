@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scaled Nurturer — `{1}{G}` 0/2 green Dragon Druid.
 //! `{T}: Add {G}. When you spend this mana to cast a Dragon creature
 //! spell, you gain 2 life.`

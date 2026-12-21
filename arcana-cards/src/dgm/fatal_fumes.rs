@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fatal Fumes — `{3}{B}` instant. "Target creature gets -4/-2 until
 //! end of turn."
 

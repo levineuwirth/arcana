@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dream Eater — `{4}{U}{U}` 4/3 Creature — Nightmare Sphinx.
 //!
 //! * Flash, Flying.

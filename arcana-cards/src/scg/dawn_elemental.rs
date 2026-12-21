@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawn Elemental — `{W}{W}{W}{W}` 3/3 Creature — Elemental.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vraska, Swarm's Eminence — `{2}{B/G}{B/G}` Legendary Planeswalker —
 //! Vraska, starting loyalty 4.
 //!

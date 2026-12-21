@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seismic Mage — `{3}{R}` 1/1 Creature — Human Spellshaper.
 //! `{2}{R}, {T}, Discard a card: Destroy target land.`
 //! GAP: "Discard a card" as cost — no discard-a-card ActivationCost field.

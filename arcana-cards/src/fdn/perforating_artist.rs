@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Perforating Artist — `{1}{B}{R}` 3/2 Devil with Deathtouch. "Raid —
 //! At the beginning of your end step, if you attacked this turn, each
 //! opponent loses 3 life unless that player sacrifices a nonland

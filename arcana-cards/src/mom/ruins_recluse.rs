@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruins Recluse — `{1}{G}` 1/1 green Spider with Reach and Deathtouch.
 //!
 //! Oracle:

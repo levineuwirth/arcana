@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ballista Watcher // Ballista Wielder — `{2}{R}{R}` red Creature — Human
 //! Soldier Werewolf 4/3. Transforms to Werewolf (back face).
 //!

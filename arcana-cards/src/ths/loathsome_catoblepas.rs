@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loathsome Catoblepas — `{5}{B}` 3/3 black Beast.
 //!
 //! Oracle:

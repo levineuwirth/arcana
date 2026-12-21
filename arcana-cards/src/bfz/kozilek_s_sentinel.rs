@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kozilek's Sentinel — `{1}{R}` 1/4 Eldrazi Drone.
 //!
 //! * Devoid — this card has no color (modeled as `ColorSet::colorless()`).

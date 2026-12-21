@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Cratermaker — `{1}{R}` 2/2 Creature — Goblin Warrior.
 //!
 //! * `{1}, Sacrifice this creature: Choose one —`

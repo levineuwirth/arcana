@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bearded Axe — `{2}{R}` artifact — Equipment (KHM).
 //! "Equipped creature gets +1/+1 for each Dwarf, Equipment, and Vehicle you
 //!  control. Equip {2}"

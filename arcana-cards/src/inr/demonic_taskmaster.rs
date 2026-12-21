@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demonic Taskmaster — `{2}{B}` 4/3 Creature — Demon.
 //! Flying.
 //! At the beginning of your upkeep, sacrifice a creature other than this creature.

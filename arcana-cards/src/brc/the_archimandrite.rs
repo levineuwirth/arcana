@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Archimandrite — `{2}{U}{R}{W}` 0/5 Legendary Human Advisor.
 //! At the beginning of your upkeep, you gain X life, where X is the number
 //! of cards in your hand minus 4.

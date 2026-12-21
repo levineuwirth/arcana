@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Generated card code.
 //!
 //! This is the staging area for cards produced by `arcana-gen`'s

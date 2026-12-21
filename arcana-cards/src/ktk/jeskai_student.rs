@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeskai Student — `{1}{W}` 1/3 Human Monk with Prowess.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Track Down — `{1}{G}` sorcery. "Scry 3, then reveal the top card of
 //! your library. If it's a creature or land card, draw a card."
 

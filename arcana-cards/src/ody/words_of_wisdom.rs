@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Words of Wisdom — `{1}{U}` instant. "You draw two cards, then
 //! each other player draws a card."
 

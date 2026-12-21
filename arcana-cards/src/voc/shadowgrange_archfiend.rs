@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadowgrange Archfiend — `{6}{B}` 8/4 Demon with Madness.
 //! "When this creature enters, each opponent sacrifices a creature with
 //! the greatest power among creatures they control. You gain life equal

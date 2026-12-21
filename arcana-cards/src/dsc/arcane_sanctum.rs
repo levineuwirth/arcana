@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcane Sanctum — nonbasic land (Shards of Alara, 2008).
 //! "This land enters tapped." and "{T}: Add {W}, {U}, or {B}." The
 //! tri-color tapland: enters tapped plus three mana abilities, one per

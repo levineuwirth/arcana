@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sky Swallower — `{3}{U}{U}` 8/8 Leviathan with Flying.
 //! "When this creature enters, target opponent gains control of all other
 //! permanents you control."

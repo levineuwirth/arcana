@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chasm Skulker — `{2}{U}` 1/1 Squid Horror.
 //! "Whenever you draw a card, put a +1/+1 counter on this creature."
 //! "When this creature dies, create X 1/1 blue Squid creature tokens with

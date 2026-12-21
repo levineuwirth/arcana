@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jetmir's Fixer — `{R}{G}` 2/2 red/green Cat Warrior. "{R}{G}: This creature
 //! gets +1/+1 until end of turn. If mana from a Treasure was spent to activate
 //! this ability, put a +1/+1 counter on this creature instead."

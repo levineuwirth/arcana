@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tattered Ratter — `{1}{R}` 2/2 red Human Peasant.
 //! "Whenever a Rat you control becomes blocked, it gets +2/+0 until end of turn."
 //! GAP: trigger fires on any Rat you control becoming blocked — SelfBlocksOrBecomesBlocked

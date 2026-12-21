@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blossoming Bogbeast — `{4}{G}` 3/3 green Beast.
 //! "Whenever this creature attacks, you gain 2 life. Then creatures
 //! you control gain trample and get +X/+X until end of turn, where X

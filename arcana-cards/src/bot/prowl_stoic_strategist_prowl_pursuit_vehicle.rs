@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prowl, Stoic Strategist // Prowl, Pursuit Vehicle — `{3}{W}` Legendary Artifact Creature
 //! — Robot 3/3.
 //!

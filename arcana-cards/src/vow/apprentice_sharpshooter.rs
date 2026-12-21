@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Apprentice Sharpshooter — `{2}{G}` 1/4 Human Archer with Reach.
 //! Reach
 //! Training (Whenever this attacks with a higher-power creature, put a

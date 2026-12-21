@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! World-Weary — `{3}{B}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -4/-4. Basic landcycling {1}{B}."
 //!

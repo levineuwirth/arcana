@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hunting Moa — `{2}{G}` 3/2 Creature — Bird Beast.
 //!
 //! * Echo {2}{G} — GAP: the Echo upkeep-cost-or-sacrifice mechanic is not a

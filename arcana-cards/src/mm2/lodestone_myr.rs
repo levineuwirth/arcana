@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lodestone Myr — `{4}` 2/2 Artifact Creature — Myr with Trample.
 //! "Tap an untapped artifact you control: This creature gets +1/+1 until end of turn."
 

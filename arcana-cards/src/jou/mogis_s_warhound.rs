@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mogis's Warhound — `{1}{R}` 2/2 red Enchantment Creature — Dog.
 //! Bestow {2}{R} is not in the available keyword surface and the
 //! bestow alternate-cast / aura mechanic has no demonstrated primitive

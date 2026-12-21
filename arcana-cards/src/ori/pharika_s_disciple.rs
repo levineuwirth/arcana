@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pharika's Disciple — `{3}{G}` 2/3 Centaur Warrior with Deathtouch
 //! and Renown 1.
 //!

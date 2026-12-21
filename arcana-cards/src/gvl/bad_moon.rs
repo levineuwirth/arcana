@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bad Moon — `{1}{B}` enchantment. "Black creatures get +1/+1."
 //! Canonical unscoped color-filtered anthem (Alpha, 1993).
 //!

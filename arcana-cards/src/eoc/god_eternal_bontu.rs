@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! God-Eternal Bontu — `{3}{B}{B}` 5/6 Legendary Zombie God with Menace.
 //!
 //! Oracle:

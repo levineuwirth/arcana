@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kasimir the Lone Wolf — vanilla 5/3 legendary white-blue creature for `{4}{W}{U}`.
 //! No abilities; a Legendary Human Warrior with a multicolor identity.
 

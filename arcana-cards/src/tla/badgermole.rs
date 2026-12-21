@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Badgermole — `{4}{G}` 4/4 Badger Mole.
 //! "When this creature enters, earthbend 2."
 //! "Creatures you control with +1/+1 counters on them have trample."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patrol Signaler — `{1}{W}` 1/1 white Kithkin Soldier.
 //! "{1}{W}, {Q}: Create a 1/1 white Kithkin Soldier creature token."
 //! ({Q} is the untap symbol — treated as a mana-only cost since the untap

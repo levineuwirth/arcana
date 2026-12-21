@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Worldpurge — `{4}{W/U}{W/U}{W/U}{W/U}` sorcery. "Return all
 //! permanents to their owners' hands. Each player chooses up to seven
 //! cards in their hand, then shuffles the rest into their library.

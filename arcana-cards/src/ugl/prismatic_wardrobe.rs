@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prismatic Wardrobe — `{W}` sorcery. "Destroy target nonartifact,
 //! nonland permanent that doesn't share a color with clothing worn by
 //! its controller." Silver-bordered 'clothing worn' is unmodellable;

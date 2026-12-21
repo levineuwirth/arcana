@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urgoros, the Empty One — `{4}{B}{B}` 4/3 Legendary Specter with Flying.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manhole Missile — `{1}{R}` instant. Deals 3 to target creature;
 //! optional bottom-from-hand cantrip rider is partial.
 

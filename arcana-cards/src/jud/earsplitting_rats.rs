@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earsplitting Rats — `{3}{B}` 2/1 Creature — Rat.
 //! "When this creature enters, each player discards a card."
 //! "Discard a card: Regenerate this creature."

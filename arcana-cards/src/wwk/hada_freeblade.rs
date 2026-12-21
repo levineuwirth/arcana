@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hada Freeblade — `{W}` 0/1 white creature (Human Soldier Ally).
 //! "Whenever this creature or another Ally you control enters, you may put
 //! a +1/+1 counter on this creature."

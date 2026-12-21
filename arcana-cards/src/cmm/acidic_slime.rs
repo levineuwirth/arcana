@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Acidic Slime — `{3}{G}{G}` 2/2 Ooze with Deathtouch.
 //!
 //! "When this creature enters, destroy target artifact, enchantment, or

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nomad Outpost — nonbasic land (Khans of Tarkir, 2014).
 //! "This land enters tapped." and "{T}: Add {R}, {W}, or {B}." A Mardu
 //! trilands tapland: enters-tapped plus three mana abilities.

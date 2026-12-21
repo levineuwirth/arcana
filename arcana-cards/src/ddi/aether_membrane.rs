@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Membrane — `{1}{R}{R}` 0/5 Wall with Defender and Reach.
 //! "Whenever this creature blocks a creature, return that creature to its
 //!  owner's hand at end of combat."

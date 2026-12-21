@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vault Plunderer — `{2}{B}` 3/1 black creature. "When this creature enters,
 //! target player draws a card and loses 1 life."
 

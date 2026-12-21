@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bear's Companion — `{2}{G}{U}{R}` 2/2 Human Warrior.
 //! "When this creature enters, create a 4/4 green Bear creature token."
 

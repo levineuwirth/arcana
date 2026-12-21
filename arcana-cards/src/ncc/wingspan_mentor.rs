@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wingspan Mentor — `{2}{U}` 1/3 blue Human Wizard.
 //! "When this creature enters, put a flying counter on target non-Human
 //! creature you control."

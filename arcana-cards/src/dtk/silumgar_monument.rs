@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silumgar Monument — `{3}` artifact (Dragons of Tarkir, 2015).
 //! "{T}: Add {U} or {B}." and "{4}{U}{B}: Silumgar Monument becomes a
 //! 4/4 blue and black Dragon artifact creature with flying until end

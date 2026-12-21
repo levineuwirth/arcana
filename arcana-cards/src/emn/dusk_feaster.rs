@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dusk Feaster — `{5}{B}{B}` 4/5 Vampire with Flying.
 //! "Delirium — This spell costs {2} less to cast if there are four or more
 //!  card types among cards in your graveyard.

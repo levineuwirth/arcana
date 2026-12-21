@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greensleeves, Maro-Sorcerer — `{3}{G}{G}` */* Legendary Elemental
 //! Sorcerer. "Protection from planeswalkers and from Wizards" (GAP'd —
 //! Protection is not a usable keyword for this card class). "Greensleeves's

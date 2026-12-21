@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chicken Egg — `{1}{R}` 0/1 red Egg.
 //! "At the beginning of your upkeep, roll a six-sided die. If you roll a 6,
 //! sacrifice this creature and create a 4/4 red Giant Bird creature token."

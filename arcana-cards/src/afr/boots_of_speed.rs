@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boots of Speed — `{R}` artifact — Equipment.
 //! "Equipped creature gets +1/+0 and has haste. Equip `{1}`."
 //! The +1/+0 half installs an `attached_pt` continuous effect; the haste

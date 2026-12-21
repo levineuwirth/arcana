@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teferi, Master of Time — `{2}{U}{U}` Legendary Planeswalker — Teferi, starting loyalty 3.
 //!
 //! Static: "You may activate loyalty abilities of Teferi on any player's turn

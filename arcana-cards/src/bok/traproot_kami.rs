@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Traproot Kami — `{G}` 0/* Creature — Spirit.
 //! Defender, Reach.
 //! Traproot Kami's toughness is equal to the number of Forests on the battlefield.

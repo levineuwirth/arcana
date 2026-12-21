@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saving Grace — `{1}{W}` enchantment — Aura.
 //! "Flash. Enchant creature you control. When this Aura enters, all
 //! damage that would be dealt this turn to you and permanents you

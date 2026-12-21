@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wake of Vultures — `{3}{B}` 3/1 Bird with Flying.
 //! "{1}{B}, Sacrifice a creature: Regenerate this creature."
 //!

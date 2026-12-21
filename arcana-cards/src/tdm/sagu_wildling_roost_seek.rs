@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sagu Wildling // Roost Seek — `{4}{G}` Dragon creature 3/3 with Flying
 //! and an ETB trigger (gain 3 life), plus the Adventure face "Roost Seek"
 //! (`{G}` sorcery, "Search your library for a basic land card, reveal it,

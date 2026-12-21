@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Galion, Elvenking's Butler — `{2}{G}{G}` 4/4 Legendary Elf Advisor.
 //! "Whenever Galion attacks, choose up to one other target creature you
 //! control. Its base power and toughness become equal to Galion's power and

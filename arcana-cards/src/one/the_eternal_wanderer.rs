@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Eternal Wanderer — `{4}{W}{W}` Legendary Planeswalker.
 //! Printed starting loyalty 5 (CR 113.3c).
 //!

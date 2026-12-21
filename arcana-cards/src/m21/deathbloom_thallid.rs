@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathbloom Thallid — `{2}{B}` 3/2 Fungus. "When this creature dies,
 //! create a 1/1 green Saproling creature token."
 

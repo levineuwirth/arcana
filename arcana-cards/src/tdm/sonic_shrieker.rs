@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sonic Shrieker — `{2}{R}{W}{B}` 4/4 Mardu Dragon with Flying.
 //!
 //! Flying

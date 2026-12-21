@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thaumaton Torpedo — `{1}` artifact (Edge of Eternities, 2025).
 //! "{6}, {T}, Sacrifice this artifact: Destroy target nonland
 //! permanent. This ability costs {3} less to activate if you attacked

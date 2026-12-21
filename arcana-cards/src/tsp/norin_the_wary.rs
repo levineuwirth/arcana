@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Norin the Wary — `{R}` 2/1 red Legendary Creature — Human Warrior.
 //! "When a player casts a spell or a creature attacks, exile Norin. Return it
 //! to the battlefield under its owner's control at the beginning of the next

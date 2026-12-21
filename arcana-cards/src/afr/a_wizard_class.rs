@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Wizard Class — `{U}` Enchantment — Class (blue)
 //!
 //! Level 1: You have no maximum hand size. (GAP: static replacement effect — continuous-effect

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Omo, Queen of Vesuva — `{2}{G/U}` 1/5 Legendary Shapeshifter Noble.
 //! Whenever Omo enters or attacks, put an everything counter on each of up to
 //! one target land and up to one target creature.

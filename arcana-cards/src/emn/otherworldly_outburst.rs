@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Otherworldly Outburst — `{R}` instant. "Target creature gets +1/+0 until
 //! end of turn. When that creature dies this turn, create a 3/2 colorless
 //! Eldrazi Horror creature token."

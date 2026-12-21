@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jace, the Mind Sculptor — `{2}{U}{U}` Legendary Planeswalker — Jace, loyalty 3.
 //!
 //! +2: Look at the top card of target player's library. You may put that card on

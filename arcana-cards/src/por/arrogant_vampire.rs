@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arrogant Vampire — `{3}{B}{B}` 4/3 Vampire with Flying.
 //! A Portal: Second Age common; a straightforward evasive black
 //! beater that can only be blocked by creatures with Flying or Reach.

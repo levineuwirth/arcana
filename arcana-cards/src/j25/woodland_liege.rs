@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodland Liege — `{2}{G}` 2/2 green creature. "Whenever a Beast you control
 //! enters, draw a card."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Become Brutes — `{1}{R}` sorcery. "One or two target creatures each
 //! gain haste until end of turn. For each of those creatures, create a
 //! Monster Role token attached to it."

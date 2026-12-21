@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Momir Vig, Simic Visionary — `{3}{G}{U}` 2/2 Legendary Elf Wizard.
 //! "Whenever you cast a green creature spell, you may search your
 //! library for a creature card, reveal it, then shuffle and put that

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crystal Carapace — `{3}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+3 and has ward {2}.
 //! Cycling {2}."

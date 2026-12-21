@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dross Hopper — `{1}{B}` 2/1 black Phyrexian Insect Horror.
 //! `Sacrifice a creature: This creature gains flying until end of turn.`
 //!

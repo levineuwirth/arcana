@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fretwork Colony — `{1}{B}` 1/1 Insect.
 //! "This creature can't block." (static — GAP'd)
 //! "At the beginning of your upkeep, put a +1/+1 counter on this

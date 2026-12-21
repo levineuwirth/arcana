@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teysa Karlov — `{2}{W}{B}` 2/4 Legendary Human Advisor.
 //!
 //! Oracle:

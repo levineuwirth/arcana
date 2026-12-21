@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cori Mountain Stalwart — `{1}{R}{W}` 3/3 Human Monk.
 //! "Flurry — Whenever you cast your second spell each turn, this creature
 //! deals 2 damage to each opponent and you gain 2 life."

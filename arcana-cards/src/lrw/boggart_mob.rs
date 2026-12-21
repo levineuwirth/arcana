@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boggart Mob — `{3}{B}` 5/5 Goblin Warrior.
 //! Champion a Goblin (gapped — Champion is not in the available keyword
 //! surface and the exile/return machinery is not expressible).

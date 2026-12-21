@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frenzied Saddlebrute — `{4}{R}` 5/4 Orc Warrior with Haste.
 //! Static: all creatures can attack your opponents and their planeswalkers
 //! as though they had haste (GAP — pure continuous static, not expressible).

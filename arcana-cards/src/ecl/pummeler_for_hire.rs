@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pummeler for Hire — `{4}{G}` 4/4 Giant Mercenary with Vigilance, Reach, Ward {2}.
 //! "When this creature enters, you gain X life, where X is the greatest power
 //!  among Giants you control."

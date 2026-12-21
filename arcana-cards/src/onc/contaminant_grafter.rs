@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Contaminant Grafter — `{4}{G}` 5/5 Phyrexian Druid.
 //! Trample, toxic 1.
 //! Whenever one or more creatures you control deal combat damage to one or

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Biomantic Mastery — `{4}{G/U}{G/U}{G/U}` sorcery. "Draw a card for each
 //! creature target player controls, then draw a card for each creature
 //! another target player controls."

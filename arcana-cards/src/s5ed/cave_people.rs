@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cave People — `{1}{R}{R}` 1/4 Human.
 //! "Whenever this creature attacks, it gets +1/-2 until end of turn."
 //! "{1}{R}{R}, {T}: Target creature gains mountainwalk until end of turn."

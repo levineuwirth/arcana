@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silent-Blade Oni — `{3}{U}{U}{B}{B}` 6/5 Demon Ninja.
 //! Ninjutsu {4}{U}{B}.
 //! "Whenever this creature deals combat damage to a player, look at that

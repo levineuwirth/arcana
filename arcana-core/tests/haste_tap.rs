@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5bi: haste lets a creature use its `{T}` abilities the turn it comes
 //! under its controller's control (CR 302.6, 702.10b). Before, every tap
 //! ability of a summoning-sick creature was refused, haste or not.

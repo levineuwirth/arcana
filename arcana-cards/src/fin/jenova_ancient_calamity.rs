@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jenova, Ancient Calamity — `{2}{B}{G}` 1/5 Legendary Alien.
 //! "At the beginning of combat on your turn, put a number of +1/+1 counters
 //! equal to Jenova's power on up to one other target creature. That creature

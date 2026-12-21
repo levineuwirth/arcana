@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mechan Shieldmate — `{1}{U}` 3/2 blue Artifact Creature — Robot Soldier.
 //! Defender.
 //! As long as an artifact entered the battlefield under your control this

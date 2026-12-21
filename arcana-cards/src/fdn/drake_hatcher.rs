@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drake Hatcher — `{1}{U}` 1/3 Human Wizard with Vigilance (and Prowess).
 //! "Whenever this creature deals combat damage to a player, put that many
 //! incubation counters on it. Remove three incubation counters from this

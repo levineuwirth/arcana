@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stampeding Serow — `{2}{G}{G}` 5/4 green Antelope Beast with Trample.
 //! "At the beginning of your upkeep, return a green creature you control to
 //!  its owner's hand."

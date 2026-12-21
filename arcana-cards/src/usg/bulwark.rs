@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bulwark — `{3}{R}{R}` enchantment.
 //! "At the beginning of your upkeep, this enchantment deals X damage
 //! to target opponent, where X is the number of cards in your hand

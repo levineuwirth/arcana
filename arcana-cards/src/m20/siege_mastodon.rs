@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Siege Mastodon — vanilla 3/5 white creature for `{4}{W}`.
 //! No abilities; pure stats.
 

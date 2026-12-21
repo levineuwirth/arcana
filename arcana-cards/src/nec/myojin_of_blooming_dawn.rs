@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myojin of Blooming Dawn — `{5}{W}{W}{W}` 4/6 Legendary Spirit.
 //!
 //! Myojin enters with an indestructible counter on it if you cast it from your

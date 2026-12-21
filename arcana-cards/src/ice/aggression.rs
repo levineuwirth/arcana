@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aggression — `{2}{R}` enchantment — Aura.
 //! "Enchant non-Wall creature
 //!  Enchanted creature has first strike and trample.

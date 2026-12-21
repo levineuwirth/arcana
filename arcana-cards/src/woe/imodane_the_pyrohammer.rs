@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imodane, the Pyrohammer — `{2}{R}{R}` 4/4 red legendary creature
 //! (Human Knight).
 //! "Whenever an instant or sorcery spell you control that targets only a

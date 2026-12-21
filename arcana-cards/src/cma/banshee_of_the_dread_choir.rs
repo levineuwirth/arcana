@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Banshee of the Dread Choir — `{3}{B}{B}` 4/4 Spirit.
 //! Myriad (not an expressible KeywordAbility — GAP'd).
 //! "Whenever this creature deals combat damage to a player, that player

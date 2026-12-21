@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roots of Wisdom — `{1}{G}` sorcery. "Mill three cards, then return a land
 //! card or Elf card from your graveyard to your hand. If you can't, draw a
 //! card."

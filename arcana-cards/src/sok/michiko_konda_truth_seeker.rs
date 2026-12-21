@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Michiko Konda, Truth Seeker — `{3}{W}` 2/2 white Legendary Creature —
 //! Human Advisor.
 //! "Whenever a source an opponent controls deals damage to you, that player

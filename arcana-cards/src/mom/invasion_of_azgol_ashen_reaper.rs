@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Azgol // Ashen Reaper — `{B}{R}` Battle — Siege.
 //! Front: Enters with 3 defense counters.
 //!   When this Siege enters, target player sacrifices a creature or planeswalker

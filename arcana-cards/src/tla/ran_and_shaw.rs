@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ran and Shaw — `{3}{R}{R}` 4/4 Legendary Dragon with Flying.
 //! "Flying, firebending 2" (Firebending is not a supported keyword — GAP)
 //! "When Ran and Shaw enter, if you cast them and there are three or more

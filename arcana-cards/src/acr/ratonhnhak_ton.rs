@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ratonhnhaké꞉ton — `{W}{U}{B}` 3/3 Legendary Human Assassin.
 //! Conditional static hexproof + can't-be-blocked (GAP).
 //! Whenever it deals combat damage to a player, create a 1/1 black Assassin

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Korozda Guildmage — `{B}{G}` 2/2 Creature — Elf Shaman.
 //! "{1}{B}{G}: Target creature gets +1/+1 and gains intimidate until end of
 //! turn." "{2}{B}{G}, Sacrifice a nontoken creature: Create X 1/1 green

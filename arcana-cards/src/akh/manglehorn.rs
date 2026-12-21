@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manglehorn — `{2}{G}` 2/2 Beast.
 //! When this creature enters, you may destroy target artifact.
 //! Artifacts your opponents control enter tapped. (replacement static — GAP)

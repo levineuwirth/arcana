@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flickering Ward — `{W}` enchantment — Aura.
 //! "Enchant creature. As this Aura enters, choose a color. Enchanted
 //!  creature has protection from the chosen color. {W}: Return this Aura

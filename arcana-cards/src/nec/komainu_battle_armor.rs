@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Komainu Battle Armor — `{2}{R}` 2/2 Artifact Creature — Equipment Dog.
 //! Menace.
 //! "Equipped creature gets +2/+2 and has menace." (equip static — GAP)

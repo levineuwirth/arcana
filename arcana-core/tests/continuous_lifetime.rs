@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5ax: a continuous effect bound to its source is never installed once
 //! the source has left, as A1.5ab already holds for replacement effects.
 //! Effects whose printed duration outlives the source are untouched.

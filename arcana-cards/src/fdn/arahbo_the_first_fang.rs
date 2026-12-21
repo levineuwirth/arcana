@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arahbo, the First Fang — `{2}{W}` 2/2 Legendary Cat Avatar.
 //! Other Cats you control get +1/+1 (static — GAP).
 //! Whenever Arahbo or another nontoken Cat you control enters, create a 1/1

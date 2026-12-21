@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Definitely Not a Turtle — `{3}` 3/2 Creature — Mutant Ninja Turtle.
 //! When this creature dies, look at the top six cards of your library. You may reveal a land
 //! or legendary Turtle card from among them and put it into your hand. Put the rest on the

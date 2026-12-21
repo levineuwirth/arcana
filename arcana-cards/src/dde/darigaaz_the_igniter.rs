@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darigaaz, the Igniter — `{3}{B}{R}{G}` 6/6 Legendary Dragon with
 //! Flying.
 //! "Whenever Darigaaz deals combat damage to a player, you may pay

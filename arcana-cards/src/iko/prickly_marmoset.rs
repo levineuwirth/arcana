@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prickly Marmoset — `{2}{R}` 2/3 Monkey with First strike.
 //!
 //! * First strike

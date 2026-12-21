@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rabid Attack — `{1}{B}` instant. "Until end of turn, any number of
 //! target creatures you control each get +1/+0 and gain 'When this
 //! creature dies, draw a card.'"

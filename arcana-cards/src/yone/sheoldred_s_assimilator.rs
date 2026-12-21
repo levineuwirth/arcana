@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sheoldred's Assimilator — `{1}{B}` 3/1 Phyrexian Horror with Menace.
 //! "Whenever Sheoldred's Assimilator enters or attacks, exile up to one
 //! target card from a graveyard. If a card is exiled this way, you may

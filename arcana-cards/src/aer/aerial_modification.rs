@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aerial Modification — `{4}{W}` enchantment — Aura.
 //! "Enchant creature or Vehicle.
 //!  As long as enchanted permanent is a Vehicle, it's a creature in

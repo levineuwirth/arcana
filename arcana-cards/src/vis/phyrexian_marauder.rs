@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Marauder — `{X}` 0/0 Artifact Creature — Phyrexian Construct.
 //! "This creature enters with X +1/+1 counters on it.
 //!  This creature can't block.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cosmic Horror — `{3}{B}{B}{B}` 7/7 Horror with First strike.
 //!
 //! Oracle:

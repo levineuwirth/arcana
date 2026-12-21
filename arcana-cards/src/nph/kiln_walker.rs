@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kiln Walker — `{3}` 0/3 colorless Artifact Creature — Phyrexian Construct.
 //! "Whenever this creature attacks, it gets +3/+0 until end of turn."
 

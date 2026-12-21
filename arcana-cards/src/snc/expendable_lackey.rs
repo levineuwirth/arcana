@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Expendable Lackey — `{U}` 1/1 blue Human Citizen.
 //! "{1}{U}, Exile this card from your graveyard: Create a 1/1 blue Fish creature
 //! token with 'This token can't block.' Activate only as a sorcery."

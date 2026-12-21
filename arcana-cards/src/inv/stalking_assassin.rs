@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stalking Assassin — `{1}{U}{B}` 1/1 Human Assassin.
 //! "{3}{U}, {T}: Tap target creature."
 //! "{3}{B}, {T}: Destroy target tapped creature."

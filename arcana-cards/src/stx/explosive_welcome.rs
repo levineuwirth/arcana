@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Explosive Welcome — `{7}{R}` instant. "Explosive Welcome deals 5
 //! damage to any target and 3 damage to any other target. Add
 //! {R}{R}{R}."

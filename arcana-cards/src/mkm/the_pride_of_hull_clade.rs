@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Pride of Hull Clade — `{10}{G}` 2/15 Legendary Crocodile Elk Turtle.
 //! This spell costs {X} less to cast, where X is the total toughness of
 //! creatures you control.

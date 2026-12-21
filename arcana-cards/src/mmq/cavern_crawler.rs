@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cavern Crawler — `{2}{R}` 0/3 Insect with Mountainwalk. "{R}: This
 //! creature gets +1/-1 until end of turn."
 

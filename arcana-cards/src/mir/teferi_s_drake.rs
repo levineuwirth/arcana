@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teferi's Drake — `{2}{U}` 3/2 blue Drake. Flying.
 //! "Flying. Phasing."
 //!

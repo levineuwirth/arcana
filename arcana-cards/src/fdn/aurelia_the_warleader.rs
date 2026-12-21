@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aurelia, the Warleader — `{2}{R}{R}{W}{W}` 3/4 Legendary Angel.
 //! Flying, vigilance, haste.
 //! "Whenever Aurelia attacks for the first time each turn, untap all creatures

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zacama, Primal Calamity — `{6}{R}{G}{W}` 9/9 Legendary Elder Dinosaur.
 //! Vigilance, reach, trample.
 //! When Zacama enters, if you cast it, untap all lands you control.

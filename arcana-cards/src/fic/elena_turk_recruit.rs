@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elena, Turk Recruit — `{2}{W}` 1/4 Legendary Human Assassin.
 //! "When Elena enters, return target non-Assassin historic card from your
 //!  graveyard to your hand."; "Whenever you cast a historic spell, put a +1/+1

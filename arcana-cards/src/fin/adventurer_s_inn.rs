@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adventurer's Inn — nonbasic land — Town.
 //! "When this land enters, you gain 2 life." and "{T}: Add {C}."
 //! An ETB life-gain trigger plus a colorless mana ability.

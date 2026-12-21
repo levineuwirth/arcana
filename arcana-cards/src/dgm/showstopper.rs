@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Showstopper — `{1}{B}{R}` instant. "Until end of turn, creatures
 //! you control gain \"When this creature dies, it deals 2 damage to
 //! target creature an opponent controls.\""

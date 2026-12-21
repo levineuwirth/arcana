@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sisters of the Flame — `{1}{R}{R}` 2/2 red Human Shaman.
 //! "{T}: Add {R}."
 

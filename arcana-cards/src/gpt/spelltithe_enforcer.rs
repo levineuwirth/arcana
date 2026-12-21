@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spelltithe Enforcer — `{3}{W}{W}` 3/3 white Creature — Elephant Wizard.
 //! "Whenever an opponent casts a spell, that player sacrifices a permanent of their
 //! choice unless they pay {1}."

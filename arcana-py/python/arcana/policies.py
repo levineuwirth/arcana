@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """Built-in self-play policies.
 
 These are Rust-side implementations exposed as Python objects.

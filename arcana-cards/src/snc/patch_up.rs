@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patch Up — `{2}{W}` sorcery. "Return up to three target creature
 //! cards with total mana value 3 or less from your graveyard to the
 //! battlefield." Total-mana-value-bound across multiple targets isn't

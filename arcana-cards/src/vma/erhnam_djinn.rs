@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Erhnam Djinn — `{3}{G}` 4/5 green Djinn creature. "At the beginning of
 //! your upkeep, target non-Wall creature an opponent controls gains forestwalk
 //! until your next upkeep."

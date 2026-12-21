@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terrapact Intimidator — `{1}{R}` 2/1 red Kavu Scout.
 //! "When this creature enters, target opponent may have you create two Lander
 //! tokens. If they don't, put two +1/+1 counters on this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grand Marshal Macie — `{1}{W}{B}` 2/2 Legendary Human Performer.
 //! "You may choose not to untap during your untap step. If you do, put a pause
 //! counter on it, then you lose 1 life for each pause counter on it."

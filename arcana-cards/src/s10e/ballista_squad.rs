@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ballista Squad — `{3}{W}` 2/2 Creature — Human Rebel.
 //! `{X}{W}, {T}: This creature deals X damage to target attacking or blocking creature.`
 

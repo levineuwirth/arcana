@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kalastria Nightwatch — `{4}{B}` 4/5 black Vampire Warrior Ally.
 //! "Whenever you gain life, this creature gains flying until end of turn."
 

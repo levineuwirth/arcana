@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Edgar, Charmed Groom // Edgar Markov's Coffin — `{2}{W}{B}` Legendary Creature
 //! — Vampire Noble 4/4.
 //!

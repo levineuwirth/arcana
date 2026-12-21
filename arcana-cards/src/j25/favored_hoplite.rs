@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Favored Hoplite — `{W}` 1/2 Human Soldier. "Heroic — Whenever you cast a
 //! spell that targets this creature, put a +1/+1 counter on this creature and
 //! prevent all damage that would be dealt to it this turn."

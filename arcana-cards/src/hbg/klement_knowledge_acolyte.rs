@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Klement, Knowledge Acolyte — `{1}{W}{U}` 3/4 Legendary Creature —
 //! Tiefling Cleric (white-blue).
 //!

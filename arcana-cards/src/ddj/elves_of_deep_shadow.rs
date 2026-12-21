@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elves of Deep Shadow — `{G}` 1/1 green Elf Druid.
 //! "{T}: Add {B}. This creature deals 1 damage to you."
 

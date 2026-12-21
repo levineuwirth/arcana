@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra's Firemaw — `{3}{R}{R}` 4/2 Hellion with Haste.
 //!
 //! Oracle: "Haste. When this creature enters, you may search your library

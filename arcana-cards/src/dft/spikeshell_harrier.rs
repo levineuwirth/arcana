@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spikeshell Harrier — `{4}{U}` 4/4 blue Artifact Creature Robot Turtle.
 //! "When this creature enters, return target creature or Vehicle an opponent
 //! controls to its owner's hand. If that opponent's speed is greater than

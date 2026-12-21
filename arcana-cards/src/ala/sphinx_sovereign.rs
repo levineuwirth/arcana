@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphinx Sovereign — `{4}{W}{U}{U}{B}` 6/6 Artifact Creature — Sphinx
 //! with Flying.
 //! "At the beginning of your end step, you gain 3 life if this creature

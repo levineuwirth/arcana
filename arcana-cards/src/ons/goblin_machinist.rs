@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Machinist — `{4}{R}` 0/5 red Goblin.
 //! `{2}{R}: Reveal cards from the top of your library until you reveal a nonland card. This creature gets +X/+0 until end of turn, where X is that card's mana value. Put the revealed cards on the bottom of your library in any order.`
 //! GAP: "reveal until nonland card, pump by mana value of that card" — no engine variant for this library-reveal-and-pump pattern.

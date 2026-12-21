@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wedding Security — `{3}{B}{B}` 4/4 black Vampire Soldier creature.
 //! "Whenever this creature attacks, you may sacrifice a Blood token. If you do, put a
 //! +1/+1 counter on this creature and draw a card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Fall of Kroog — `{4}{R}{R}` sorcery. "Choose target opponent.
 //! Destroy target land that player controls. The Fall of Kroog deals
 //! 3 damage to that player and 1 damage to each creature they

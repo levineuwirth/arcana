@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psychic Symbiont — `{4}{U}{B}` 3/3 Nightmare Horror (U/B) with
 //! Flying.
 //!

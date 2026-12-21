@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """a2_field_summary.py — A2.2's field readout, fixed before the run.
 
     python3 -I arcana-ai/scripts/a2_field_summary.py --manifest docs/a2-field/manifest-PI.csv \\

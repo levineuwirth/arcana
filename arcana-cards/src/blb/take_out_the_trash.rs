@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Take Out the Trash — `{1}{R}` instant. "Take Out the Trash deals 3
 //! damage to target creature or planeswalker. If you control a
 //! Raccoon, you may discard a card. If you do, draw a card."

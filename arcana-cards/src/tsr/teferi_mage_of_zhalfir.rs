@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teferi, Mage of Zhalfir — `{2}{U}{U}{U}` 3/4 Legendary Human Wizard.
 //!
 //! Oracle:

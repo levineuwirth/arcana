@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fauna Shaman — `{1}{G}` 2/2 Elf Shaman.
 //! `{G}, {T}, Discard a creature card:` Search your library for a creature
 //! card, reveal it, put it into your hand, then shuffle.

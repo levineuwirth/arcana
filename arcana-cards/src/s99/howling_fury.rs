@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Howling Fury — `{2}{B}` sorcery. "Target creature gets +4/+0 until end of
 //! turn."
 

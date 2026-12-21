@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mantle of the Wolf — `{3}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +4/+4. When this Aura is
 //!  put into a graveyard from the battlefield, create two 2/2 green Wolf

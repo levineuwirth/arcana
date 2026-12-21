@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fevered Visions — `{1}{U}{R}` enchantment.
 //! "At the beginning of each player's end step, that player draws a
 //! card. If the player is your opponent and has four or more cards in

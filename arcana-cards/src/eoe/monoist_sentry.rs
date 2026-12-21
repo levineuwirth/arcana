@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monoist Sentry — `{B}` 4/1 Artifact Creature — Robot with Defender.
 //! A black artifact robot that cannot attack; a powerful defensive
 //! blocker with high power but the defender restriction.

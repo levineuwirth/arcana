@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Electric Eel — `{U}` 1/1 Fish.
 //! "When this creature enters, it deals 1 damage to you."
 //! "{R}{R}: This creature gets +2/+0 until end of turn and deals 1 damage to you."

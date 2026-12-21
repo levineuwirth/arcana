@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keral Keep Disciples — `{2}{R}{R}` 4/3 red Human Monk.
 //! "Whenever you activate a loyalty ability of a Chandra planeswalker, this
 //! creature deals 1 damage to each opponent."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gallant Pie-Wielder — `{2}{W}` 2/3 white Dwarf Knight.
 //! First strike.
 //! Celebration — This creature has double strike as long as two or more

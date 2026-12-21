@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aurora Shifter — `{1}{U}` 1/3 Shapeshifter.
 //! "Whenever this creature deals combat damage to a player, you get that
 //!   many {E}."

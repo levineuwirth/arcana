@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lion Sash — `{1}{W}` 1/1 Artifact Creature — Equipment Cat.
 //!
 //! Oracle:

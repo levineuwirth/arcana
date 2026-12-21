@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greenside Watcher — `{1}{G}` 2/1 Elf Druid.
 //! `{T}: Untap target Gate.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shorecrasher Mimic — `{1}{G/U}` 2/1 green-blue Shapeshifter.
 //! "Whenever you cast a spell that's both green and blue, this creature has
 //! base power and toughness 5/3 until end of turn and gains trample until

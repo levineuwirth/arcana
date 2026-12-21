@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Midnight Snack — `{2}{B}` enchantment.
 //! "Raid — At the beginning of your end step, if you attacked this turn, create
 //! a Food token.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keeper of the Crown // Coronation of the Wilds — `{2}{L}` / `{2}{G}` Adventure
 //!
 //! Creature: `{2}{L}` Creature — Human Noble (3/4)

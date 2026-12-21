@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Eiganjo Exemplar — `{W}` 1/1 white Enchantment Creature Human Samurai.
 //! "Whenever a Samurai or Warrior you control attacks alone, it gets +1/+1 until end of turn."
 //! "Attacks alone" via TriggerCondition::AttacksAlone over Samurai-or-Warrior you

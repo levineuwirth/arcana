@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanguine Indulgence — `{3}{B}` sorcery, "This spell costs {3} less to cast
 //! if you've gained 3 or more life this turn. Return up to two target creature
 //! cards from your graveyard to your hand."

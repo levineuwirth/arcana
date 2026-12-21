@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stream of Unconsciousness — `{U}` Kindred Instant — Wizard.
 //! "Target creature gets -4/-0 until end of turn. If you control a
 //! Wizard, draw a card."

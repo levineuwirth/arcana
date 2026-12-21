@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syr Vondam, the Lucent — `{2}{W}{B}{B}` 4/4 Legendary Creature — Human Knight.
 //!
 //! * Deathtouch, Lifelink (keywords).

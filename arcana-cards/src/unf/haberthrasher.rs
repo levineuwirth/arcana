@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haberthrasher — `{1}{B}` 2/2 Human Hatificer Assassin with Deathtouch.
 //! "Whenever another creature you control that has a hat enters or a hat
 //!  sticker is put on a creature you control, each opponent loses 1 life."

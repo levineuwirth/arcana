@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orochi Ranger — `{1}{G}` 2/1 green Creature — Snake Warrior Ranger.
 //! "Whenever this creature deals combat damage to a creature, tap that creature
 //! and it doesn't untap during its controller's next untap step."

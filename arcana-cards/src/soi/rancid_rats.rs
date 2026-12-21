@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rancid Rats — `{1}{B}` 1/1 Zombie Rat with Skulk and Deathtouch.
 
 use arcana_core::effects::KeywordAbility;

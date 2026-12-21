@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulshriek — `{B}` instant. "Target creature you control gets
 //! +X/+0 until end of turn, where X is the number of creature cards
 //! in your graveyard. Sacrifice that creature at the beginning of the

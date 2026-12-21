@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Map the Frontier — `{3}{G}` sorcery. "Search your library for up
 //! to two basic land cards and/or Desert cards, put them onto the
 //! battlefield tapped, then shuffle." TutorToBattlefield fetches a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thaumaturge's Familiar — `{3}` 1/3 Artifact Creature — Bird with Flying.
 //!
 //! "When this creature enters, scry 1."

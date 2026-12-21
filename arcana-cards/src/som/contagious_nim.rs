@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Contagious Nim — `{2}{B}` 2/2 Phyrexian Zombie with Infect.
 //! Scars of Mirrodin common; a black infect creature that spreads
 //! poison counters via combat damage to players.

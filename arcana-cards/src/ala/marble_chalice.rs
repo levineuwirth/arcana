@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marble Chalice — `{2}{W}` artifact (Shards of Alara).
 //! "{T}: You gain 1 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aberrant Manawurm — `{3}{G}` 2/5 Wurm with Trample.
 //! "Whenever you cast an instant or sorcery spell, this creature gets
 //! +X/+0 until end of turn, where X is the amount of mana spent to

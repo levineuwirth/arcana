@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Splendid Reclamation — `{3}{G}` sorcery.
 //! "Return all land cards from your graveyard to the battlefield tapped."
 //!

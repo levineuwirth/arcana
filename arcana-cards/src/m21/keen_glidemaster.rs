@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keen Glidemaster — `{1}{U}` 2/1 blue Human Soldier.
 //! "{2}{U}: Target creature gains flying until end of turn."
 

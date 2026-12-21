@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lurking Predators — `{4}{G}{G}` enchantment.
 //! "Whenever an opponent casts a spell, reveal the top card of your
 //! library. If it's a creature card, put it onto the battlefield.

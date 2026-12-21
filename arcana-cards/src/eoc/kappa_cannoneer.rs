@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kappa Cannoneer — `{5}{U}` 4/4 Artifact Creature — Turtle Warrior.
 //! Improvise (GAP: not a usable KeywordAbility variant; the artifact-tap
 //! cost reduction is engine debt).

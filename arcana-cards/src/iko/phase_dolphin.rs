@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phase Dolphin — `{2}{U}` 1/4 blue Elemental Whale.
 //! "Whenever this creature attacks, another target attacking creature
 //! can't be blocked this turn."

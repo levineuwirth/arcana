@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonin Scimitar — `{1}` artifact — Equipment.
 //! "Equipped creature gets +1/+1. Equip {1}." The full Bonesplitter
 //! pattern with the numbers changed: `with_equip({1})` plus an ETB

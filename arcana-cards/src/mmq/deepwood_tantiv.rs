@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deepwood Tantiv — `{4}{G}` 2/4 green creature (Beast).
 //! "Whenever this creature becomes blocked, you gain 2 life."
 

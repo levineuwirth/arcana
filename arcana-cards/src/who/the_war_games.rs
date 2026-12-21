@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The War Games — `{2}{W}{W}` white Enchantment — Saga (4 chapters).
 //! I — Each player creates three tapped 1/1 white Warrior tokens. Tokens are
 //!     goaded for as long as this Saga remains on the battlefield.

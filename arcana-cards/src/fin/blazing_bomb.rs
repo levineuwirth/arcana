@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blazing Bomb — `{R}` 1/1 Elemental.
 //!
 //! * Whenever you cast a noncreature spell, if at least four mana was spent

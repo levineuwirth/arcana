@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonewise Fortifier — `{1}{W}` 2/2 Creature — Human Wizard.
 //! `{4}{W}: Prevent all damage that would be dealt to this creature by target creature this turn.`
 //! GAP: "prevent damage from a specific targeting creature" — no Effect for source-specific prevention.

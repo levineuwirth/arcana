@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ithilien Kingfisher — `{2}{U}` 2/1 Creature — Bird with Flying.
 //!
 //! Oracle:

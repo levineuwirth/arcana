@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thalakos Scout — `{2}{U}` 2/1 Thalakos Soldier Scout with Shadow.
 //! "Discard a card: Return this creature to its owner's hand."
 

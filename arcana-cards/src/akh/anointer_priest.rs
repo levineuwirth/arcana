@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anointer Priest — `{1}{W}` 1/3 Human Cleric.
 //! Whenever a creature token you control enters, you gain 1 life.
 //! Embalm {3}{W} — (GAP: Embalm is not in the usable keyword surface and its

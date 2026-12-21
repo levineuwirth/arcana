@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Karfell Rocker — `{2}{U}` 2/3 blue Legendary Human Bard.
 //! "Whenever you cast a LOUD spell, draw a card."
 //! (A LOUD spell has mana value 5 or greater or has three or more words in its name.)

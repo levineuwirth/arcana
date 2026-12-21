@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeweled Lotus — `{0}` artifact.
 //! "{T}, Sacrifice this artifact: Add three mana of any one color.
 //! Spend this mana only to cast your commander." The any-one-color

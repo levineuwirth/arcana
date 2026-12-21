@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! High Perfect Morcant — `{2}{B}{G}` 4/4 Legendary Elf Noble.
 //! "Whenever High Perfect Morcant or another Elf you control enters, each
 //! opponent blights 1."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arachne, Psionic Weaver — `{2}{W}` 3/3 Legendary Spider Human Hero.
 //! "Web-slinging {W} (...)" — alternative cast cost; not expressible. GAP'd.
 //! "As Arachne enters, look at an opponent's hand, then choose a card

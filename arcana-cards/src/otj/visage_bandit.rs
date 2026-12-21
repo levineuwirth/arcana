@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Visage Bandit — `{3}{U}` 2/2 Shapeshifter Rogue.
 //! "You may have this creature enter as a copy of a creature you control,
 //! except it's a Shapeshifter Rogue in addition to its other types.

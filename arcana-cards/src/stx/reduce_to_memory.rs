@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reduce to Memory — `{1}{W}{W}` Sorcery — Lesson. "Exile target
 //! nonland permanent. Its controller creates a 3/2 red and white
 //! Spirit creature token."

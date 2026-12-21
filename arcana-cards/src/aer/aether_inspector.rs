@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Inspector — `{3}{W}` 2/3 Dwarf Artificer with Vigilance.
 //! "When this creature enters, you get {E}{E}."
 //! "Whenever this creature attacks, you may pay {E}{E}. If you do, create

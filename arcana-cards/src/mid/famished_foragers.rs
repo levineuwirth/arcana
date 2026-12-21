@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Famished Foragers — `{3}{R}` 4/3 Vampire.
 //! "When this creature enters, if an opponent lost life this turn, add
 //!  {R}{R}{R}.

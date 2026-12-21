@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ill-Timed Explosion — `{2}{U}{R}` sorcery. "Draw two cards. Then
 //! you may discard two cards. When you do, Ill-Timed Explosion deals X
 //! damage to each creature, where X is the greatest mana value among

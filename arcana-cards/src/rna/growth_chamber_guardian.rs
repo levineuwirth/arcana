@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Growth-Chamber Guardian — `{1}{G}` 2/2 Elf Crab Warrior.
 //! {2}{G}: Adapt 2 (put two +1/+1 counters on it if it has none — the
 //!   "if it has no +1/+1 counters" gate is GAP'd; we add the counters

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Parallax Dementia — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Fading 1. Enchanted creature gets +3/+2. When this Aura
 //!  leaves the battlefield, destroy enchanted creature. That creature can't

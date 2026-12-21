@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aspect of Hydra — `{G}` instant. "Target creature gets +X/+X until
 //! end of turn, where X is your devotion to green. (Each {G} in the mana
 //! costs of permanents you control counts toward your devotion to green.)"

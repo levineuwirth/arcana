@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illustrious Wanderglyph — `{4}{W}` 2/2 Artifact Creature — Golem.
 //! Ascend — not in the usable keyword surface; GAP'd.
 //! "Other artifact creatures you control get +2/+2 as long as you have the

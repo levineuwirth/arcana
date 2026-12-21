@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enduring Tenacity — `{2}{B}{B}` 4/3 black Enchantment Creature — Snake Glimmer.
 //!
 //! Whenever you gain life, target opponent loses that much life.

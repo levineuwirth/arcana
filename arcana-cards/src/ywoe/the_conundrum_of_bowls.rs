@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Conundrum of Bowls — `{2}{U}{U}` blue Enchantment — Saga.
 //! I — Seek a card with mana value less than the number of cards in your hand.
 //! II — Seek a card with mana value greater than the number of cards in your hand.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana, Untouched by Death — `{2}{B}{B}` Legendary Planeswalker — Liliana,
 //! starting loyalty 5.
 //!

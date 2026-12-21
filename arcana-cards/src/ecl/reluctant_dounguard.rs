@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reluctant Dounguard — `{2}{W}` 4/4 Kithkin Soldier.
 //! This creature enters with two -1/-1 counters on it.
 //! Whenever another creature you control enters while this creature has a

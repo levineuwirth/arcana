@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lowland Oaf — `{3}{R}` 3/3 Giant Warrior. `{T}: Target Goblin creature you
 //! control gets +1/+0 and gains flying until end of turn. Sacrifice that
 //! creature at the beginning of the next end step.`

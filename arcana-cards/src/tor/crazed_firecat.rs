@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crazed Firecat — `{5}{R}{R}` 4/4 red Elemental Cat. "When this creature
 //! enters, flip a coin until you lose a flip. Put a +1/+1 counter on this
 //! creature for each flip you won."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mother of Runes — `{W}` 1/1 Creature — Human Cleric.
 //! `{T}: Target creature you control gains protection from the color of your choice until end of turn.`
 //! GAP: no Effect variant for "gains protection from a chosen color"; KeywordAbility::Protection

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Future — `{2}{U}{U}{U}` 2/3 Creature — Human Wizard.
 //!
 //! Oracle:

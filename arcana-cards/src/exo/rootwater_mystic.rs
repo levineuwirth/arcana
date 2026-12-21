@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rootwater Mystic — `{U}` 1/1 blue Merfolk Wizard.
 //! `{1}{U}: Look at the top card of target player's library.`
 //! GAP: "look at top card" (peek without taking) not modeled in engine effect catalog.

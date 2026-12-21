@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nicol Bolas, the Ravager // Nicol Bolas, the Arisen
 //! Front: `{1}{U}{B}{R}` Legendary Creature — Elder Dragon 4/4. Flying.
 //! When Nicol Bolas enters, each opponent discards a card.

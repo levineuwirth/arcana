@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leyline Prowler — `{1}{B}{G}` 2/3 Nightmare Beast.
 //! Deathtouch, lifelink.
 //! {T}: Add one mana of any color.

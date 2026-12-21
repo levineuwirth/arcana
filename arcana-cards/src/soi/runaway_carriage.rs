@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Runaway Carriage — `{4}` 5/6 Artifact Creature — Construct.
 //!
 //! Oracle:

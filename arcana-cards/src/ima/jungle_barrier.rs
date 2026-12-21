@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jungle Barrier — `{2}{G}{U}` 2/6 green-blue Plant Wall.
 //!
 //! Defender.

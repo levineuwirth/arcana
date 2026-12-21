@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captivating Vampire — `{1}{B}{B}` 2/2 Vampire.
 //! "Other Vampire creatures you control get +1/+1."; "Tap five untapped Vampires
 //!  you control: Gain control of target creature. It becomes a Vampire in

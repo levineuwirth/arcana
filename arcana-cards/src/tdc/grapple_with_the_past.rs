@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grapple with the Past — `{1}{G}` instant. "Mill three cards, then
 //! you may return a creature or land card from your graveyard to your
 //! hand." Returning a creature OR land from grave is the

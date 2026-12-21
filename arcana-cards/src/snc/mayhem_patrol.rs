@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mayhem Patrol — `{1}{R}` 1/2 Devil Warrior with Menace.
 //!
 //! * Menace.

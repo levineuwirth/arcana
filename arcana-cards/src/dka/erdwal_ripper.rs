@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Erdwal Ripper — `{1}{R}{R}` 2/1 Vampire with Haste.
 //!
 //! "Whenever this creature deals combat damage to a player, put a

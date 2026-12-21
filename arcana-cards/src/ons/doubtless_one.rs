@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doubtless One — `{3}{W}` */* white Cleric Avatar.
 //!
 //! * "Doubtless One's power and toughness are each equal to the number

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Synth Infiltrator — `{3}{U}{U}` 0/0 blue Artifact Creature — Synth.
 //! "Improvise. You may have this creature enter as a copy of any creature on
 //! the battlefield, except it's a Synth artifact creature in addition to its

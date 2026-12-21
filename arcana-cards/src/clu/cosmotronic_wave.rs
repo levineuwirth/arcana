@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cosmotronic Wave — `{3}{R}` sorcery. "Cosmotronic Wave deals 1 damage
 //! to each creature your opponents control. Creatures your opponents
 //! control can't block this turn." The can't-block clause has no catalog

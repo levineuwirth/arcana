@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knucklebone Witch — `{B}` 1/1 black creature (Goblin Shaman).
 //! "Whenever a Goblin you control is put into a graveyard from the
 //! battlefield, you may put a +1/+1 counter on this creature."

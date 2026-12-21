@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampiric Rites — `{B}` enchantment.
 //! "{1}{B}, Sacrifice a creature: You gain 1 life and draw a card."
 

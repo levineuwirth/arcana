@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gate to Manorborn — nonbasic land — Forest Gate.
 //! "({T}: Add {G}.)" "Gate to Manorborn enters the battlefield
 //! tapped." and "{3}{G}, {T}: Seek a nonland card. Activate only

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serpent of the Pass — `{5}{U}{U}` 6/5 Serpent.
 //! "If there are three or more Lesson cards in your graveyard, you may cast
 //! this spell as though it had flash." (conditional cast-timing permission — GAP)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maestros Diabolist — `{U}{B}{R}` 1/4 Vampire Warrior.
 //!
 //! * Deathtouch, Haste (keywords).

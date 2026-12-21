@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sire of Seven Deaths — `{7}` 7/7 colorless Eldrazi.
 //! First strike, vigilance, menace, trample, reach, lifelink.
 //! Ward—Pay 7 life (non-mana ward — not expressible).

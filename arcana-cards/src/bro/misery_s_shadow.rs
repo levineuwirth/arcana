@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Misery's Shadow — `{1}{B}` 2/2 Shade.
 //! "If a creature an opponent controls would die, exile it instead." is
 //! a static replacement effect (GAP — not a triggered/activated

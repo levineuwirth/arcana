@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightscape Familiar — `{1}{B}` 1/1 Zombie.
 //! "Blue spells and red spells you cast cost {1} less to cast." (static — GAP)
 //! "{1}{B}: Regenerate this creature."

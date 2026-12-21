@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian of Solitude — `{1}{U}` 1/2 blue Spirit.
 //! "Whenever you cast a Spirit or Arcane spell, target creature gains flying
 //! until end of turn."

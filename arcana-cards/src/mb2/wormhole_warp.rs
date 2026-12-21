@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wormhole Warp — `{2}{R}` instant. "Exile target creature an
 //! opponent controls. That player reveals cards from their sideboard
 //! at random until they reveal a nonland card. They may cast that

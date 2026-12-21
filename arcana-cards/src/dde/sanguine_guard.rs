@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanguine Guard — `{1}{B}{B}` 2/2 Phyrexian Zombie Knight.
 //! First strike.
 //! `{1}{B}`: Regenerate this creature.

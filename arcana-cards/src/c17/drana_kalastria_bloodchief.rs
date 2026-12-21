@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drana, Kalastria Bloodchief — `{3}{B}{B}` 4/4 Legendary Creature — Vampire Shaman.
 //! Flying.
 //! "{X}{B}{B}: Target creature gets -0/-X until end of turn and Drana gets

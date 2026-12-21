@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silvos, Rogue Elemental — `{3}{G}{G}{G}` 8/5 Legendary Elemental
 //! with Trample.
 //! "{G}: Regenerate Silvos."

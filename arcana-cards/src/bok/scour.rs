@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scour — `{2}{W}{W}` instant. "Exile target enchantment. Search its
 //! controller's graveyard, hand, and library for all cards with the
 //! same name as that enchantment and exile them. Then that player

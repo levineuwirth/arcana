@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Schismotivate — `{1}{U}{R}` instant. "Target creature gets +4/+0
 //! until end of turn. Another target creature gets -4/-0 until end
 //! of turn."

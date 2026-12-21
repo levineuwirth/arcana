@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cradle of Safety — `{1}{U}` enchantment — Aura.
 //! "Flash. Enchant creature you control. When this Aura enters, enchanted
 //!  creature gains hexproof until end of turn. Enchanted creature gets

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coral Commando — vanilla 3/2 blue creature for `{2}{U}`. No
 //! abilities; pure stats as a Merfolk Warrior.
 

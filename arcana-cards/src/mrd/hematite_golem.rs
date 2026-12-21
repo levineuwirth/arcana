@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hematite Golem — `{4}` 1/4 colorless Artifact Creature — Golem.
 //! "{1}{R}: This creature gets +2/+0 until end of turn."
 

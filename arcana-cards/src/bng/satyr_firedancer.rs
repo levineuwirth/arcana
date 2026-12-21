@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Satyr Firedancer — `{1}{R}` 1/1 red Enchantment Creature — Satyr.
 //! "Whenever an instant or sorcery spell you control deals damage to
 //! an opponent, this creature deals that much damage to target creature

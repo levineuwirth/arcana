@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zimone, Quandrix Prodigy — `{G}{U}` 1/2 Legendary Human Wizard.
 //! "{1}, {T}: You may put a land card from your hand onto the battlefield tapped."
 //! "{4}, {T}: Draw a card. If you control eight or more lands, draw two cards instead."

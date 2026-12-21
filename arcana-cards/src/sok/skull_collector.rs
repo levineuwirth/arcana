@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skull Collector — `{1}{B}{B}` 3/3 Ogre Warrior.
 //! "At the beginning of your upkeep, return a black creature you control
 //! to its owner's hand."

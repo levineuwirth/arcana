@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Visitor from Planet Q — `{1}{U}` 0/4 Instant Creature — Alien.
 //!
 //! Type line is Instant Creature: TypeLine(INSTANT | CREATURE).

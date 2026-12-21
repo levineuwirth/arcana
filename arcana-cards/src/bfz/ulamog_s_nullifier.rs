@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ulamog's Nullifier — `{2}{U}{B}` 2/3 Eldrazi Processor.
 //!
 //! Oracle:

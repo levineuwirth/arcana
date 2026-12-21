@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arashin Foremost — `{1}{W}{W}` 2/2 Human Warrior with Double strike.
 //! "Whenever this creature enters or attacks, another target Warrior creature
 //! you control gains double strike until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawnbringer Charioteers — `{2}{W}{W}` 2/4 Human Soldier.
 //!
 //! * Flying, lifelink.

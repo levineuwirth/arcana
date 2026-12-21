@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daughter of Autumn — `{2}{G}{G}` 2/4 green Legendary Avatar.
 //! `{W}: The next 1 damage that would be dealt to target white creature this turn is dealt to Daughter of Autumn instead.`
 //! GAP: Damage redirection replacement effect not modeled in engine effect catalog.

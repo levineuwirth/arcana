@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scouting Trek — `{1}{G}` sorcery. "Search your library for any
 //! number of basic land cards, reveal those cards, then shuffle and
 //! put them on top." "Any number" and "put on top of library" have

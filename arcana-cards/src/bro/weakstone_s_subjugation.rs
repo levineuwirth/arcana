@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weakstone's Subjugation — `{U}` enchantment — Aura.
 //! "Enchant artifact or creature. When this Aura enters, you may pay {3}.
 //!  If you do, tap enchanted permanent. Enchanted permanent doesn't untap

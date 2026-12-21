@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drafna, Founder of Lat-Nam — `{1}{U}` 2/1 Legendary Human Artificer
 //! Advisor.
 //!

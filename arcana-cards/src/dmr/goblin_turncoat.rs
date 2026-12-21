@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Turncoat — `{1}{B}` 2/1 Goblin Mercenary.
 //! `Sacrifice a Goblin: Regenerate this creature.`
 //! GAP: "Sacrifice a Goblin" cost — ActivationCost.sacrifice is "sacrifice any creature",

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boros Challenger — `{R}{W}` 2/3 red/white Human Soldier with Mentor.
 //! {2}{R}{W}: This creature gets +1/+1 until end of turn.
 

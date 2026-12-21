@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Mimeomancer — `{1}{W}{U}` 3/1 Bird Wizard.
 //! Flying.
 //! At the beginning of your upkeep, you may put a feather counter on target

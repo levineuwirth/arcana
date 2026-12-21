@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infested Roothold — `{4}{G}` 0/3 Wall.
 //!
 //! Defender.

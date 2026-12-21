@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! [`GameSession`] drives the core engine to completion.
 //!
 //! A session owns the current [`GameState`], a shared

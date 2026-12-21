@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crimestopper Sprite — `{2}{U}` 2/2 blue Faerie Detective.
 //!
 //! * As an additional cost to cast this spell, you may collect evidence 6.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rift Sower — `{2}{G}` 1/3 Elf Druid.
 //! "{T}: Add one mana of any color. Suspend 2—{G}."
 //!

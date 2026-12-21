@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earthshaker Khenra — `{1}{R}` 2/1 Jackal Warrior.
 //!
 //! Oracle:

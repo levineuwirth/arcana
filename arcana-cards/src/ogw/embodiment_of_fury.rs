@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Embodiment of Fury — `{3}{R}` 4/3 Elemental with Trample.
 //! "Trample
 //!  Land creatures you control have trample.

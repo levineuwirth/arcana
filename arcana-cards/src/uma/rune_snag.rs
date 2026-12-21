@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rune Snag — `{1}{U}` instant. "Counter target spell unless its
 //! controller pays {2} plus an additional {2} for each card named
 //! Rune Snag in each graveyard."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Augur of Skulls — `{1}{B}` 1/1 Creature — Skeleton Wizard.
 //! "{1}{B}: Regenerate this creature."
 //! "Sacrifice this creature: Target player discards two cards. Activate only

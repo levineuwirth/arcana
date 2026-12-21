@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Fifth Alias — `{2}{U}{R}{W}` 5/5 Legendary Creature — Shapeshifter.
 //! Pre-game hidden-list / "exclaim its name and cast it free" mechanic.
 

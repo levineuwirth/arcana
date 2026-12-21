@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Testament Bearer — `{3}{B}` 4/1 black creature (Phyrexian Warrior).
 //! "When this creature dies, look at the top three cards of your library.
 //! Put one of them into your hand and the rest into your graveyard."

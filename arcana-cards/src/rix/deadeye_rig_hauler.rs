@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadeye Rig-Hauler — `{3}{U}` 3/2 Human Pirate.
 //! "Raid — When this creature enters, if you attacked this turn, you may
 //! return target creature to its owner's hand."

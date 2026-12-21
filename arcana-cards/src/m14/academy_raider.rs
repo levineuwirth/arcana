@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Academy Raider — `{2}{R}` 1/1 red Human Warrior with Intimidate.
 //!
 //! * Intimidate — keyword.

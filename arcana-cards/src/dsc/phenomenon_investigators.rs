@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phenomenon Investigators — `{2}{U}{B}` 3/4 Human Detective.
 //!
 //! Oracle:

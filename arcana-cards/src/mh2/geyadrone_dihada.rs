@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geyadrone Dihada — `{1}{U}{B}{R}` Legendary Planeswalker — Dihada.
 //!
 //! Static: "Protection from permanents with corruption counters on them"

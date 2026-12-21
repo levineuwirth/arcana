@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dire Undercurrents — `{3}{U/B}{U/B}` enchantment.
 //! "Whenever a blue creature you control enters, you may have target player
 //! draw a card."

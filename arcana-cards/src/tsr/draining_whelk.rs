@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Draining Whelk — `{4}{U}{U}` 1/1 Illusion.
 //! Flash, Flying.
 //! When this creature enters, counter target spell. Put X +1/+1 counters

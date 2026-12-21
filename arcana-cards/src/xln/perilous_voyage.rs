@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Perilous Voyage — `{1}{U}` instant. "Return target nonland
 //! permanent you don't control to its owner's hand. If its mana value
 //! was 2 or less, scry 2."

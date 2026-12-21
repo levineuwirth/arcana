@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eclipsed Merrow — `{W/U}{W/U}{W/U}` 2/3 white/blue Merfolk Scout.
 //! "When this creature enters, look at the top four cards of your library. You may reveal a Merfolk,
 //! Plains, or Island card from among them and put it into your hand. Put the rest on the bottom

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Joiner of Cats — `{2}{R}{W}` 3/4 legendary red/white creature.
 //! "Whenever this creature attacks, look at the top six cards of your
 //! library. You may put a Cat creature card from among them onto the

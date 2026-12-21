@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overwhelmed Apprentice — `{U}` 1/2 blue Human Wizard.
 //! "When this creature enters, each opponent mills two cards. Then you
 //! scry 2."

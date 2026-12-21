@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyward Spider — `{W/U}{W/U}` 2/2 Spider Human Hero.
 //!
 //! "Ward {2}

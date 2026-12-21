@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nymris, Oona's Trickster — `{3}{U}{B}` 1/6 Legendary Creature —
 //! Faerie Knight with Flash and Flying.
 //!

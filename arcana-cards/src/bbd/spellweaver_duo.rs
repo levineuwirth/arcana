@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spellweaver Duo — `{6}{U}` 4/4 blue Human Wizard.
 //!
 //! Oracle:

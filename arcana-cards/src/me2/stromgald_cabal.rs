@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stromgald Cabal — `{1}{B}{B}` 2/2 Human Knight.
 //! `{T}, Pay 1 life: Counter target white spell.`
 

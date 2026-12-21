@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 # timing.lsf — A2.0: what one game costs on the capsule, one deck per task.
 #
 #   cd ~/arcana-runs && bsub < ~/Repos/arcana/arcana-ai/scripts/dtu/timing.lsf

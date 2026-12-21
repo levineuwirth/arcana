@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vanguard Suppressor — `{3}{U}` 3/2 Astartes Warrior.
 //! Squad {2}, Flying, and "Suppressing Fire — Whenever this creature
 //! deals combat damage to a player, draw a card."

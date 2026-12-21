@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desert — nonbasic land, subtype Desert (Arabian Nights, 1993).
 //! "{T}: Add {C}." and "{T}: This land deals 1 damage to target
 //! attacking creature. Activate only during the end of combat step."

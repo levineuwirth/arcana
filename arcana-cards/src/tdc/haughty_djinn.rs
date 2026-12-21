@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haughty Djinn — `{1}{U}{U}` */4 Djinn with Flying.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infectious Horror — `{3}{B}` 2/2 black Zombie Horror.
 //! "Whenever this creature attacks, each opponent loses 2 life."
 

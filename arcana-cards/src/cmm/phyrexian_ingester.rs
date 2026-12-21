@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Ingester — `{6}{U}` 3/3 Phyrexian Beast.
 //! Imprint — When this creature enters, you may exile target nontoken creature.
 //! This creature gets +X/+Y, where X is the exiled creature card's power and Y

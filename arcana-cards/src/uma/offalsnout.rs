@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Offalsnout — `{2}{B}` 2/2 Elemental with Flash.
 //! "When this creature leaves the battlefield, exile target card from a
 //! graveyard." Evoke {B} is not a modeled keyword, so the evoke cast/sacrifice

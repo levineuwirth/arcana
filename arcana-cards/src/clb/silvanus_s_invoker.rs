@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silvanus's Invoker — `{2}{G}` 3/2 green Dragon Druid. "Conjure Elemental —
 //! {8}: Untap target land you control. It becomes an 8/8 Elemental creature
 //! with trample and haste until end of turn. It's still a land."

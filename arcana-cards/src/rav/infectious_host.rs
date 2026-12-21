@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infectious Host — `{2}{B}` 1/1 black Zombie creature.
 //! "When this creature dies, target player loses 2 life."
 

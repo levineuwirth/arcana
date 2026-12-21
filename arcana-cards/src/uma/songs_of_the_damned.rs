@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Songs of the Damned — `{B}` instant. "Add {B} for each creature card in
 //! your graveyard."
 

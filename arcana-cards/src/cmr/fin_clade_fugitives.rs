@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fin-Clade Fugitives — `{5}{G}` 7/4 green Elf Salamander Rogue.
 //!
 //! Both non-bones lines are unexpressible:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormchaser Mage — `{U}{R}` 1/3 Human Wizard with Flying and Haste.
 //! Prowess is not in the supported keyword surface, so it is GAP'd.
 

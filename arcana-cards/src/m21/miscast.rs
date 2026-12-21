@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Miscast — `{U}` instant. "Counter target instant or sorcery spell
 //! unless its controller pays {3}."
 

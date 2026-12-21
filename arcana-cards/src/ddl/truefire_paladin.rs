@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Truefire Paladin — `{R}{W}` 2/2 Human Knight with Vigilance.
 //! {R}{W}: +2/+0 until end of turn.  {R}{W}: gains first strike until EOT.
 

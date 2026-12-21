@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nylea, God of the Hunt — `{3}{G}` 6/6 Legendary Enchantment Creature — God.
 //!
 //! Indestructible.

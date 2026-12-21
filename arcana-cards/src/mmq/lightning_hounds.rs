@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Hounds — `{2}{R}{R}` 3/2 Dog with First Strike.
 //!
 //! # Rules references

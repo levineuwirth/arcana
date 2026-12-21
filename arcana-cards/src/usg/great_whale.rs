@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Great Whale — `{5}{U}{U}` 5/5 blue Whale.
 //! "When this creature enters, untap up to seven lands."
 //!

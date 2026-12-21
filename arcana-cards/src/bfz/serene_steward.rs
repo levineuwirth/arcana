@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serene Steward — `{1}{W}` 2/2 white Human Cleric Ally.
 //! "Whenever you gain life, you may pay {W}. If you do, put a +1/+1 counter
 //! on target creature."

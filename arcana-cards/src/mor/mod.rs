@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! MOR — set module. Auto-created by land_cards.py; add a proper set summary when curating.
 pub mod prickly_boggart;
 pub mod revive_the_fallen;

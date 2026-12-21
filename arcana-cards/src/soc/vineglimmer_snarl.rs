@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vineglimmer Snarl — Land.
 //! "As this land enters, you may reveal a Forest or Island card from
 //! your hand. If you don't, this land enters tapped." and

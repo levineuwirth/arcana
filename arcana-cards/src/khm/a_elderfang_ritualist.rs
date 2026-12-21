@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Elderfang Ritualist — `{1}{B}` 3/1 Elf Cleric.
 //! "When Elderfang Ritualist dies, you may exile it. If you do,
 //! return another target Elf or Tyvar card from your graveyard to

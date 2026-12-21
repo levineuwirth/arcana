@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lava Spike — `{R}` sorcery (Arcane). "Lava Spike deals 3 damage
 //! to target player or planeswalker."
 

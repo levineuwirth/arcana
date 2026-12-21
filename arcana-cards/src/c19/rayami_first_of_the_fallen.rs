@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rayami, First of the Fallen — `{1}{B}{G}{U}` 5/4 Legendary Vampire.
 //! "If a nontoken creature would die, exile that card with a blood counter
 //! on it instead.

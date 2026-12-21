@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jhoira, Weatherlight Captain — `{2}{U}{R}` 3/3 red-blue Legendary creature.
 //! "Whenever you cast a historic spell, draw a card."
 //!

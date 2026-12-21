@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fateful Showdown — `{2}{R}{R}` instant. Deals damage to any target
 //! equal to cards in your hand. Then discard all your cards and draw
 //! that many. "Discard all" requires counting then discarding; use the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sidisi, Undead Vizier — `{3}{B}{B}` 4/6 Legendary Zombie Snake.
 //! Deathtouch; Exploit (ETB: you may sacrifice a creature); "When Sidisi exploits
 //! a creature, you may search your library for a card, put it into your hand, then

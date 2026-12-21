@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akki Blizzard-Herder — `{1}{R}` 1/1 Goblin Shaman. "When this
 //! creature dies, each player sacrifices a land of their choice."
 

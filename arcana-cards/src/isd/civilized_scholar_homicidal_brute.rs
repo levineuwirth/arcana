@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Civilized Scholar // Homicidal Brute — `{2}{U}` blue Human Advisor 0/1 (front) /
 //! Human Mutant (back). Transform creature.
 //!

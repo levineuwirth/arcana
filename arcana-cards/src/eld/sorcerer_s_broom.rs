@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sorcerer's Broom — `{2}` 2/1 colorless Artifact Creature — Spirit.
 //! "Whenever you sacrifice another permanent, you may pay {3}. If you do,
 //! create a token that's a copy of this creature."

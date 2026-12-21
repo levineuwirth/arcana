@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Éowyn, Lady of Rohan — `{2}{W}` 2/4 Legendary Creature — Human Noble.
 //! At the beginning of combat on your turn, target creature gains your choice of
 //! first strike or vigilance until end of turn (both if it's equipped).

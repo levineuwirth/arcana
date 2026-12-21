@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minister of Pain — `{2}{B}` 2/3 Human Shaman (black).
 //!
 //! Oracle:

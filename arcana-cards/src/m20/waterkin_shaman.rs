@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Waterkin Shaman — `{1}{U}` 2/1 blue creature (Elemental Shaman).
 //! "Whenever a creature you control with flying enters, this creature
 //! gets +1/+1 until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steeple Roc — `{4}{W}` 3/1 Bird with Flying and First Strike.
 //! A white flier that strikes before most defenders can hit back,
 //! trading reach for speed.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm Seeker — `{3}{G}` instant. "Deals damage to target player
 //! equal to the number of cards in that player's hand."
 

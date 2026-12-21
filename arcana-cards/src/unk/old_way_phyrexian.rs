@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Old Way Phyrexian — `{2}{B}` 2/2 black Phyrexian Cleric with Infect.
 //! "Creatures you control with toxic lose toxic and gain infect." is a
 //! pure static continuous keyword-swap with no demonstrated primitive,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shepherd of the Flock // Usher to Safety — `{1}{W}` / `{W}` Adventure
 //!
 //! Creature: `{1}{W}` Creature — Human Peasant (3/1)

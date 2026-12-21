@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunastian Falconer — `{3}{R}{G}` 4/4 red/green Legendary Human Shaman.
 //! "{T}: Add {C}{C}."
 

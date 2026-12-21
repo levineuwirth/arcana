@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nim Devourer — `{3}{B}{B}` 4/1 Zombie.
 //! "This creature gets +1/+0 for each artifact you control.
 //!  {B}{B}: Return this card from your graveyard to the battlefield, then

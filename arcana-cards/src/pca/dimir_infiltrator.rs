@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dimir Infiltrator — `{U}{B}` 1/3 blue-black Spirit.
 //!
 //! This creature can't be blocked. — GAP: a pure continuous static with

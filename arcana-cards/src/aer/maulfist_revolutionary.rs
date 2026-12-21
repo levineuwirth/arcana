@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maulfist Revolutionary — `{1}{G}{G}` 3/3 Human Warrior (green).
 //! Trample.
 //! "When this creature enters or dies, for each kind of counter on target

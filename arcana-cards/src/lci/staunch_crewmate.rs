@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Staunch Crewmate — `{1}{U}` 2/1 blue Human Pirate. "When this creature
 //! enters, look at the top four cards of your library. You may reveal an
 //! artifact or Pirate card from among them and put it into your hand. Put

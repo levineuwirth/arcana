@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Improbable Alliance — `{U}{R}` enchantment.
 //! "Whenever you draw your second card each turn, create a 1/1 blue Faerie
 //! creature token with flying."

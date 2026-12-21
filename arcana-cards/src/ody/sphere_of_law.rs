@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphere of Law — `{3}{W}` enchantment. "If a red source would deal
 //! damage to you, prevent 2 of that damage."
 //!

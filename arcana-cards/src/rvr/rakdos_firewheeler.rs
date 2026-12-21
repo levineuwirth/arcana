@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos Firewheeler — `{B}{B}{R}{R}` 4/3 black-red Human Rogue.
 //! "When this creature enters, it deals 2 damage to target opponent and 2 damage to up to
 //! one target creature or planeswalker."

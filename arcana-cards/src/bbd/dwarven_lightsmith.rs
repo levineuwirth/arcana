@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Lightsmith — `{5}{W}` 3/4 Dwarf Cleric.
 //!
 //! Oracle:

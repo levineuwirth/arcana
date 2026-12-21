@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hero of Precinct One — `{1}{W}` 2/2 white Human Warrior.
 //! "Whenever you cast a multicolored spell, create a 1/1 white Human creature token."
 

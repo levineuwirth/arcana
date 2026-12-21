@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Welding Sparks — `{2}{R}` instant. "Welding Sparks deals X damage
 //! to target creature, where X is 3 plus the number of artifacts you
 //! control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zack Fair — `{W}` 0/1 Legendary Human Soldier.
 //! Zack Fair enters with a +1/+1 counter on it.
 //! {1}, Sacrifice Zack Fair: Target creature you control gains indestructible

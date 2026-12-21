@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Red Dragon — `{4}{R}{R}` 4/4 red Dragon.
 //! Flying.
 //! Fire Breath — When this creature enters, it deals 4 damage to each opponent.

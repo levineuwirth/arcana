@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wirewood Savage — `{2}{G}` 2/2 green Creature — Elf.
 //! "Whenever a Beast enters, you may draw a card."
 //! GAP: Beast subtype filter not available at trigger build time

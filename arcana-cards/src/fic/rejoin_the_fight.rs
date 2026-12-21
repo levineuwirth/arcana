@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rejoin the Fight — `{5}{B}` sorcery. "Mill three cards. Then
 //! starting with the next opponent in turn order, each opponent
 //! chooses a creature card in your graveyard that hasn't been chosen.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vebulid — `{B}` 0/0 Creature — Phyrexian Horror.
 //!
 //! * This creature enters with a +1/+1 counter on it.

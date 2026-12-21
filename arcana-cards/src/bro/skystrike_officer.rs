@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skystrike Officer — `{2}{U}` 2/3 Human Soldier.
 //! Flying.
 //! "Whenever this creature attacks, create a 1/1 colorless Soldier artifact

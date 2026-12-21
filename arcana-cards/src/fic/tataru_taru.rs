@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tataru Taru — `{1}{W}` 0/3 Legendary Dwarf Advisor.
 //!
 //! * "When Tataru Taru enters, you draw a card and target opponent may draw a

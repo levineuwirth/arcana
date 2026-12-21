@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Page, Loose Leaf — `{2}` 0/2 Legendary Artifact Creature — Construct.
 //! "{T}: Add {C}."
 //! "Grandeur — Discard another card named Page, Loose Leaf: Reveal cards from

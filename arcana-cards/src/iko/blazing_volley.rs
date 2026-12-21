@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blazing Volley — `{R}` sorcery. "Blazing Volley deals 1 damage to
 //! each creature your opponents control."
 

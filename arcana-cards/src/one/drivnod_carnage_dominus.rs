@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drivnod, Carnage Dominus — `{3}{B}{B}` 8/3 Legendary Phyrexian Horror.
 //!
 //! * "If a creature dying causes a triggered ability of a permanent you

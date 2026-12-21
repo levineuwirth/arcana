@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Endless Ranks of the Dead — `{2}{B}{B}` enchantment.
 //! "At the beginning of your upkeep, create X 2/2 black Zombie creature
 //! tokens, where X is half the number of Zombies you control, rounded

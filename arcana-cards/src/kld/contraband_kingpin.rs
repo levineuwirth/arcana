@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Contraband Kingpin — `{U}{B}` 1/4 Creature — Aetherborn Rogue.
 //! Lifelink.
 //! Whenever an artifact you control enters, scry 1.

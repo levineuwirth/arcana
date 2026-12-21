@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trusted Pegasus — `{2}{W}` 2/2 Creature — Pegasus with Flying.
 //!
 //! * "Whenever this creature attacks, target attacking creature without flying

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undead Minotaur — vanilla 2/3 black creature for `{2}{B}`. No
 //! abilities; pure stats. A Zombie Minotaur from Magic 2013.
 

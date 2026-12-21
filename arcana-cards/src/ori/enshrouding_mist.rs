@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enshrouding Mist — `{W}` instant. "Target creature gets +1/+1
 //! until end of turn. Prevent all damage that would be dealt to it
 //! this turn. If it's renowned, untap it."

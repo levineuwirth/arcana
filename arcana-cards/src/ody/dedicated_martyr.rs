@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dedicated Martyr — `{W}` 1/1 white Human Cleric.
 //! `{W}, Sacrifice this creature: You gain 3 life.`
 

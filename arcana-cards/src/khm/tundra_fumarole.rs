@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tundra Fumarole — `{1}{R}{R}` snow sorcery, "Tundra Fumarole deals
 //! 4 damage to target creature or planeswalker. Add {C} for each {S}
 //! spent to cast this spell. Until end of turn, you don't lose this

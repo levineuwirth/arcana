@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gray Slaad // Entropic Decay — `{2}{B}` // `{1}{B}` black Adventure creature.
 //! Creature: 4/1 Frog Horror. "As long as there are four or more creature cards in your graveyard, menace and deathtouch."
 //! Adventure (Entropic Decay — Sorcery): Mill four cards.

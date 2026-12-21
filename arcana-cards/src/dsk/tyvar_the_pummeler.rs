@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyvar, the Pummeler — `{1}{G}{G}` 3/3 Legendary Elf Warrior.
 //! "Tap another untapped creature you control: Tyvar gains
 //! indestructible until end of turn. Tap it."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tender Wildguide — `{1}{G}` 2/2 Possum Druid.
 //! Offspring {2}. "{T}: Add one mana of any color." "{T}: Put a +1/+1
 //! counter on this creature."

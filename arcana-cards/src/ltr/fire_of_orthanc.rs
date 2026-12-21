@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire of Orthanc — `{3}{R}` sorcery. "Destroy target artifact or land.
 //! Creatures without flying can't block this turn." The rider is a
 //! filtered can't-block static (keyword-exclusion filter, layer-aware)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sokka, Swordmaster — `{2}{W}` 3/3 Legendary Human Warrior Ally with
 //! Vigilance.
 //!

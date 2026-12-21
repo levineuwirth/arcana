@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Trashmaster — `{2}{R}{R}` 3/3 Creature — Goblin Warrior.
 //! "Other Goblins you control get +1/+1. Sacrifice a Goblin: Destroy
 //! target artifact."

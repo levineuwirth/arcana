@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tune the Narrative — `{U}` instant. "Draw a card. You get {E}{E}
 //! (two energy counters)." Draw plus `Effect::GainEnergy`.
 

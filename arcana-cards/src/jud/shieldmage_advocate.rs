@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shieldmage Advocate — `{2}{W}` 1/3 white Creature — Human Cleric.
 //! {T}: Return target card from an opponent's graveyard to their hand.
 //!   Prevent all damage that would be dealt to any target this turn by a source of your choice.

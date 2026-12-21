@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mutant's Prey — `{G}` instant. "Target creature you control with a
 //! +1/+1 counter on it fights target creature an opponent controls."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Embraal Bruiser — `{1}{B}` 3/1 Human Warrior.
 //!
 //! "This creature enters tapped. This creature has menace as long as

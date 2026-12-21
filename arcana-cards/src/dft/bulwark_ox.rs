@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bulwark Ox — `{1}{W}` 2/2 Ox Mount.
 //!
 //! * Whenever this creature attacks while saddled, put a +1/+1 counter on target

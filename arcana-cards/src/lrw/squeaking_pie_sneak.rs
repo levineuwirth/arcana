@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squeaking Pie Sneak — `{1}{B}` 2/2 Creature — Goblin Rogue (B).
 //!
 //! * Fear — base keyword.

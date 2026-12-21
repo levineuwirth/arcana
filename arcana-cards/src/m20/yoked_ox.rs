@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yoked Ox — vanilla 0/4 white creature for `{W}`.
 //! No abilities; an Ox with pure defensive toughness for one white mana.
 

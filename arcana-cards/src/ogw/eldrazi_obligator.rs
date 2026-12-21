@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eldrazi Obligator — `{2}{R}` 3/1 Eldrazi (Devoid — colorless).
 //!
 //! Devoid.

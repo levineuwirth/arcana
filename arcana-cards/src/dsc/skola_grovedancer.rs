@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skola Grovedancer — `{1}{G}` 2/2 Enchantment Creature — Satyr Druid
 //! (green).
 //!

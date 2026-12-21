@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lu Xun, Scholar General — `{2}{U}{U}` 1/3 legendary Human Soldier
 //! with Horsemanship.
 //! "Whenever Lu Xun deals damage to an opponent, you may draw a card."

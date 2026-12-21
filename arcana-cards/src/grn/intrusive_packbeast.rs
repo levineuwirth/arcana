@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Intrusive Packbeast — `{4}{W}` 3/3 white Beast.
 //! * Vigilance (keyword).
 //! * "When this creature enters, tap up to two target creatures your opponents

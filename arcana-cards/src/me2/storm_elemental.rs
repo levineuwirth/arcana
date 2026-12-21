@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm Elemental — `{5}{U}` 3/4 Elemental.
 //!
 //! Flying.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Winding Canyons — nonbasic land (Weatherlight, 1997).
 //! "{T}: Add {C}." and "{2}, {T}: You may cast creature spells this
 //! turn as though they had flash."

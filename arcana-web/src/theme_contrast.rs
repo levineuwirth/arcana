@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The client holds its text to WCAG's 4.5:1 in every theme: on the flat
 //! surfaces of `static/theme.css` and on every composited background the
 //! stylesheets draw.

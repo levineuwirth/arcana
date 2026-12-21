@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caelorna, Coral Tyrant — vanilla legendary 0/8 blue creature for `{1}{U}`.
 //! Octopus with no abilities; pure stats.
 

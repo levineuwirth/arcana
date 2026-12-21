@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pest Summoning — `{1}{B/G}{B/G}` sorcery (Lesson). "Create two 1/1
 //! black and green Pest creature tokens with 'When this token dies,
 //! you gain 1 life.'" The token's death-triggered ability isn't part

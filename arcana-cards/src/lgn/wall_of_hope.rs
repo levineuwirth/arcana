@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Hope — `{W}` 0/3 Wall with Defender.
 //! "Whenever this creature is dealt damage, you gain that much life."
 //!

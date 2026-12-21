@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stomper Cub — `{3}{G}{G}` 5/3 Beast with Trample.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adun Oakenshield — `{B}{R}{G}` 1/2 legendary black/red/green Human Knight.
 //! "{B}{R}{G}, {T}: Return target creature card from your graveyard to your hand."
 

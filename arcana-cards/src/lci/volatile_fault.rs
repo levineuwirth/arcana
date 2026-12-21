@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volatile Fault — nonbasic land, subtype Cave.
 //! "{T}: Add {C}." and "{1}, {T}, Sacrifice this land: Destroy target
 //! nonbasic land an opponent controls. That player may search their

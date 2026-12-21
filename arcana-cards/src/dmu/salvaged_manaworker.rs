@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Salvaged Manaworker — `{2}` 1/3 colorless Artifact Creature — Construct.
 //! "{1}: Add one mana of any color. Activate only once each turn."
 

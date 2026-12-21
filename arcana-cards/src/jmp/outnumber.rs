@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Outnumber — `{R}` instant. "Outnumber deals damage to target creature
 //! equal to the number of creatures you control."
 

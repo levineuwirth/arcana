@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moroii — `{2}{U}{B}` 4/4 Vampire with Flying.
 //! "At the beginning of your upkeep, you lose 1 life."
 

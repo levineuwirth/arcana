@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Shanktail — `{3}{R}` 3/1 Lizard Warrior.
 //! First strike.
 //! Bloodrush — {2}{R}, Discard this card: Target attacking creature gets

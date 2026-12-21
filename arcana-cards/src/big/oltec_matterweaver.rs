@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oltec Matterweaver — `{2}{W}` 2/4 Human Artificer.
 //!
 //! "Whenever you cast a creature spell, choose one —

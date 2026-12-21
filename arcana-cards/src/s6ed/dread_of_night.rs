@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dread of Night — `{B}` enchantment. "White creatures get -1/-1."
 //! Unscoped color-filtered negative pump (Tempest, 1997).
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leviathan — `{5}{U}{U}{U}{U}` 10/10 Creature — Leviathan with Trample.
 //!
 //! * "This creature enters tapped and doesn't untap during your untap step." —

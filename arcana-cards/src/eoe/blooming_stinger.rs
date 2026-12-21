@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blooming Stinger — `{1}{G}` 2/2 Plant Scorpion with Deathtouch.
 //! "When this creature enters, another target creature you control gains
 //!  deathtouch until end of turn."

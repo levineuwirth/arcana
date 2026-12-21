@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Renegade Warlord — `{4}{R}` 3/3 Human Soldier with First strike.
 //! "Whenever this creature attacks, each other attacking creature gets +1/+0
 //!  until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shanna, Purifying Blade — `{G}{W}{U}` Legendary 3/3 Human Warrior with Lifelink.
 //!
 //! Lifelink

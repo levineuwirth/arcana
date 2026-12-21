@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scorching Dragonfire — `{1}{R}` instant. Deals 3 damage to target
 //! creature or planeswalker. If it would die this turn, exile it instead.
 

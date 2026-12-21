@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreamdrinker Vampire — `{1}{B}` 2/1 Vampire with Lifelink.
 //!
 //! Oracle:

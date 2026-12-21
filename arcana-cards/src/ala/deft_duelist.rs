@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deft Duelist — `{W}{U}` 2/1 Human Rogue with First strike and Shroud.
 //!
 //! Oracle:

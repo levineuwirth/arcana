@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tenth District Veteran — `{2}{W}` 2/3 Human Soldier with Vigilance.
 //! "Whenever this creature attacks, untap another target creature you
 //! control."

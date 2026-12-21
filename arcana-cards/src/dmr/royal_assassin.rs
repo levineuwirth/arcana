@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Royal Assassin — `{1}{B}{B}` 1/1 black Human Assassin.
 //! "{T}: Destroy target tapped creature."
 

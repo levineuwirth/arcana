@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempt with Bunnies — `{2}{W}` sorcery. "Tempting Offer — Draw a
 //! card and create a 1/1 white Rabbit creature token. Then each
 //! opponent may draw a card and create a 1/1 white Rabbit creature

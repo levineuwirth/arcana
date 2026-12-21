@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bestial Fury — `{2}{R}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw a card at the beginning
 //!  of the next turn's upkeep. Whenever enchanted creature becomes

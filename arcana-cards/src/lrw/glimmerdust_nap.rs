@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glimmerdust Nap — `{2}{U}` enchantment — Aura.
 //! "Enchant tapped creature. Enchanted creature doesn't untap during its
 //!  controller's untap step."

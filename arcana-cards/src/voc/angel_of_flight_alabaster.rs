@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Flight Alabaster — `{4}{W}` 4/4 Angel.
 //!
 //! * Flying.

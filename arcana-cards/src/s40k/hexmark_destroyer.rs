@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hexmark Destroyer — `{4}{B}{B}` 6/6 Artifact Creature — Necron.
 //! Multi-threat Eliminator — This creature can't be blocked except by six or
 //! more creatures. (GAP: no count-gated block restriction effect.)

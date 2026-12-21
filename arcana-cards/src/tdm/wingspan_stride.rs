@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wingspan Stride — `{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 and has flying.
 //! {2}{U}: Return this Aura to its owner's hand."

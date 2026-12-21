@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood Hypnotist — `{2}{R}` 3/3 Vampire.
 //! "This creature can't block."
 //! "Whenever you sacrifice one or more Blood tokens, target creature can't block

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lofty Dreams — `{3}{U}{U}` enchantment — Aura.
 //! "Convoke. Enchant creature. When this Aura enters, draw a card.
 //! Enchanted creature gets +2/+2 and has flying."

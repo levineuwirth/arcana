@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sifter of Skulls — `{3}{B}` 4/3 Eldrazi (colorless / Devoid).
 //! Devoid (this card has no color).
 //! Whenever another nontoken creature you control dies, create a 1/1 colorless

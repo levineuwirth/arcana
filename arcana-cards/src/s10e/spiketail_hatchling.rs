@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiketail Hatchling — `{1}{U}` 1/1 Creature — Drake with Flying.
 //!
 //! * Flying.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bond of Insight — `{3}{U}` sorcery. "Each player mills four
 //! cards. Return up to two instant and/or sorcery cards from your
 //! graveyard to your hand. Exile Bond of Insight." GAP: targeted

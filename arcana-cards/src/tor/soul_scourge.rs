@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Scourge — `{4}{B}` 3/2 Nightmare Horror. Flying.
 //! "When this creature enters, target player loses 3 life."
 //! "When this creature leaves the battlefield, that player gains 3 life."

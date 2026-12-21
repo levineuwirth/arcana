@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Siege Veteran — `{2}{W}` 2/2 Human Soldier.
 //! "At the beginning of combat on your turn, put a +1/+1 counter on target
 //! creature you control."

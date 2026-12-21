@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thalakos Sentry — `{1}{U}` 1/2 Thalakos Soldier with Shadow.
 //!
 //! # Rules references

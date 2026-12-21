@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elminster's Simulacrum — `{4}{U}{U}` instant. "For each opponent, you
 //! create a token that's a copy of up to one target creature that player
 //! controls."

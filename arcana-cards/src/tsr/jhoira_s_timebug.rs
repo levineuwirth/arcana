@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jhoira's Timebug — `{2}` 1/2 colorless Artifact Creature — Insect.
 //! `{T}: Choose target permanent you control or suspended card you own.
 //! If that permanent or card has a time counter on it, you may remove

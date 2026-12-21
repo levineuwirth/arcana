@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Lost Thoughts — `{1}{U}` 0/4 Creature — Wall.
 //! Defender.
 //! When this creature enters, target player mills four cards.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! South Pole Voyager — `{1}{W}` 2/2 white Human Scout Ally. "Whenever this creature
 //! or another Ally you control enters, you gain 1 life. If this is the second time
 //! this ability has resolved this turn, draw a card."

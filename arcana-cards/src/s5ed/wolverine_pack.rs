@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wolverine Pack — `{2}{G}{G}` 2/4 Creature — Wolverine with Rampage 2.
 //! The Dark common (1994); a mono-green Wolverine that punishes opponents
 //! who block with multiple creatures.

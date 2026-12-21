@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mr. Monopoly, On the Go — `{3}{R}` legendary planeswalker, starting loyalty 4.
 //!
 //! 0: Roll a six-sided die. Put a number of loyalty counters on Mr.

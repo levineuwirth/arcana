@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venomous Brutalizer — `{2}{G}{G}` 4/4 Phyrexian Knight with Toxic 3.
 //!
 //! Toxic 3 (keyword). ETB: "you may pay {1}{G}. If you do, proliferate."

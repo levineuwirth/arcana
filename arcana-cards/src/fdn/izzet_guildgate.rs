@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Izzet Guildgate — nonbasic land, subtype Gate.
 //! "This land enters tapped." and "{T}: Add {U} or {R}."
 //! The tapland archetype: enters-tapped plus a two-color mana choice

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirror-Style Master — `{4}{R}{R}` 3/3 Human Warrior.
 //!
 //! * "Backup 1 (When this creature enters, put a +1/+1 counter on target

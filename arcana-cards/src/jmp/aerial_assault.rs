@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aerial Assault — `{2}{W}` sorcery. "Destroy target tapped creature. You
 //! gain 1 life for each creature you control with flying."
 

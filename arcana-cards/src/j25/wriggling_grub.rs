@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wriggling Grub — `{1}{B}` 1/1 black Worm creature.
 //! "When this creature dies, create two 1/1 black and green Worm creature tokens."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xantid Swarm — `{G}` 0/1 Creature — Insect with Flying.
 //!
 //! * Flying (keyword).

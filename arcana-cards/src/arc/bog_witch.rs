@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bog Witch — `{2}{B}` 1/1 black Human Spellshaper. "{B}, {T}, Discard a card:
 //! Add {B}{B}{B}."
 //!

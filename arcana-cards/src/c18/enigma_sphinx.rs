@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enigma Sphinx — `{4}{W}{U}{B}` 5/4 Artifact Creature — Sphinx (W/U/B).
 //!
 //! * Flying — base keyword.

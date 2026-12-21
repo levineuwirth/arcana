@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benevolent River Spirit — `{U}{U}` 4/5 Spirit.
 //! "As an additional cost to cast this spell, waterbend {5}."
 //! Flying, ward {2}.

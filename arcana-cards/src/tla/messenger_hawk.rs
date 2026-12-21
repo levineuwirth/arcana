@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Messenger Hawk — `{2}{U/B}` 1/2 Bird Scout with Flying.
 //! "When this creature enters, create a Clue token."
 //! "This creature gets +2/+0 as long as you've drawn two or more cards this turn."

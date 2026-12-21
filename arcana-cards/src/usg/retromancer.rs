@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Retromancer — `{2}{R}{R}` 3/3 red Lizard Shaman. "Whenever this
 //! creature becomes the target of a spell or ability, this creature
 //! deals 3 damage to that spell or ability's controller."

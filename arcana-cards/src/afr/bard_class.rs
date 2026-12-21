@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bard Class — `{R}{G}` red/green Enchantment — Class.
 //!
 //! Level 1 (base): Legendary creatures you control enter with an additional

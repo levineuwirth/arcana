@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnottvold Hermit // Chrome Host Hulk — `{3}{G}` green Creature — Troll // Creature — Phyrexian Troll.
 //! Front: 4/4.
 //! {5}{U/P}: Transform this creature. Activate only as a sorcery.

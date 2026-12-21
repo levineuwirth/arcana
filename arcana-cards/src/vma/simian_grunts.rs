@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Simian Grunts — `{2}{G}` 3/4 Ape with Flash.
 //!
 //! Oracle:

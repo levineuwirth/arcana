@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Combine Guildmage — `{G}{U}` 2/2 Merfolk Wizard.
 //! "{1}{G}, {T}: This turn, each creature you control enters with an
 //!  additional +1/+1 counter on it."

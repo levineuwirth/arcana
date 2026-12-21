@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nissa of Shadowed Boughs — `{2}{B}{G}` Legendary Planeswalker — Nissa.
 //! Printed starting loyalty 3 (CR 113.3c). Colors B/G.
 //!

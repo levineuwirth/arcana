@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oblivious Bookworm — `{G}{U}` 2/3 Human Wizard.
 //! "At the beginning of your end step, you may draw a card. If you
 //! do, discard a card unless a permanent entered the battlefield face

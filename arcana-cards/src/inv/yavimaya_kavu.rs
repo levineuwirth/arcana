@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yavimaya Kavu — `{2}{R}{G}` */* Kavu (red-green).
 //!
 //! Power = the number of red creatures on the battlefield; toughness = the

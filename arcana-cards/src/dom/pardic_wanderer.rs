@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pardic Wanderer — `{6}` 5/5 Artifact Creature — Golem with Trample.
 //!
 //! Colorless artifact creature.

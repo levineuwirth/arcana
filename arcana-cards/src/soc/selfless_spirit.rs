@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selfless Spirit — `{1}{W}` 2/1 Spirit Cleric with Flying.
 //! "Sacrifice this creature: Creatures you control gain indestructible until end
 //! of turn."

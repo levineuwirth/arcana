@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyknite — `{2}{G}` creature — Ouphe 1/1 (IA).
 //! "When Pyknite enters, draw a card at the beginning of the next turn's upkeep."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ticking Mime Bomb — `{3}{R}` 2/2 red Artifact Creature — Clown Robot
 //! Mime. "When this creature enters, ... [a person outside the game]
 //! chooses a creature you don't control. This creature deals damage equal

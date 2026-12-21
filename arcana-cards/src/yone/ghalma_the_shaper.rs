@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghalma the Shaper — `{1}{W}{W}` 3/3 legendary Elephant Artificer
 //! with Vigilance. "Whenever Ghalma the Shaper attacks, conjure a
 //! card named Tempered Steel into your hand, then create a 1/1

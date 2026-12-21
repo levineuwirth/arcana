@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Swine-Rider — `{R}` 1/1 red Goblin. "Whenever this creature
 //! becomes blocked, it deals 2 damage to each attacking creature and
 //! each blocking creature."

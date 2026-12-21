@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meddling Mage — `{W}{U}` 2/2 Creature — Human Wizard.
 //!
 //! Oracle:

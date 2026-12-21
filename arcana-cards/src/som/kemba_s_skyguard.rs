@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kemba's Skyguard — `{1}{W}{W}` 2/2 Cat Knight.
 //! Flying.
 //! When this creature enters, you gain 2 life.

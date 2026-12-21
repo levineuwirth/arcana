@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Two-Headed Cerberus — `{1}{R}{R}` 1/2 Dog with Double Strike.
 //!
 //! # Rules references

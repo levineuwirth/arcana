@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sivitri, Dragon Master — `{2}{U}{B}` Legendary Planeswalker — Sivitri,
 //! starting loyalty (printed) — colors B, U.
 //!

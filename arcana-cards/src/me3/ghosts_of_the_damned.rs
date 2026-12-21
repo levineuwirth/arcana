@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghosts of the Damned — `{1}{B}{B}` 0/2 Spirit.
 //! `{T}: Target creature gets -1/-0 until end of turn.`
 

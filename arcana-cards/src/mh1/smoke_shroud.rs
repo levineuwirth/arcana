@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smoke Shroud — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 and has flying. When a
 //!  Ninja you control enters, you may return this card from your graveyard to

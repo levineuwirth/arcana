@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Springleaf Drum — `{1}` artifact.
 //! "{T}, Tap an untapped creature you control: Add one mana of any color."
 //!

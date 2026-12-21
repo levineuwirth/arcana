@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nemesis Mask — `{3}` artifact — Equipment.
 //! "All creatures able to block equipped creature do so. Equip {3}"
 //! The Equip activation is wired via `with_equip`; the lure static

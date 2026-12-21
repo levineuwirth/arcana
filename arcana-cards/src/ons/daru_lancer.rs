@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daru Lancer — `{4}{W}{W}` 3/4 white Human Soldier.
 //! First strike.
 //! Morph {2}{W}{W}.

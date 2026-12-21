@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lost Leonin — `{1}{W}` 2/1 Phyrexian Cat Soldier with Infect.
 //! New Phyrexia common; a cheap white infect creature used in
 //! aggressive poison-counter strategies.

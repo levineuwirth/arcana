@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fear of Burning Alive — `{4}{R}{R}` 4/4 Enchantment Creature — Nightmare.
 //! When this creature enters, it deals 4 damage to each opponent.
 //! Delirium — Whenever a source you control deals noncombat damage to an

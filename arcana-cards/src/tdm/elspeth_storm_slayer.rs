@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elspeth, Storm Slayer — `{3}{W}{W}` legendary planeswalker, starting loyalty 5.
 //!
 //! Static: "If one or more tokens would be created under your control,

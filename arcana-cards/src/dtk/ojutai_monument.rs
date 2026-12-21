@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ojutai Monument — `{3}` artifact (Dragons of Tarkir, 2015).
 //! "{T}: Add {W} or {U}." and "{4}{W}{U}: This artifact becomes a 4/4
 //! white and blue Dragon artifact creature with flying until end of turn."

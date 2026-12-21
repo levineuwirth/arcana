@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mad Dog — `{1}{R}` 2/2 red Creature — Dog.
 //! "At the beginning of your end step, if this creature didn't attack or come
 //! under your control this turn, sacrifice it."

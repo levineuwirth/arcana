@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tricks of the Trade — `{3}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+0 and can't be
 //!  blocked."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bant Battlemage — `{2}{W}` 2/2 Human Wizard.
 //! `{G}, {T}`: Target creature gains trample until end of turn.
 //! `{U}, {T}`: Target creature gains flying until end of turn.

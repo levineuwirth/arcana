@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brazen Dwarf — `{1}{R}` 1/3 red Dwarf Shaman.
 //! "Whenever you roll one or more dice, this creature deals 1 damage to each
 //! opponent."

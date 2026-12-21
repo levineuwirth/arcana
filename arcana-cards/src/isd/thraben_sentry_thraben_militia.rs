@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thraben Sentry // Thraben Militia — `{3}{W}` Creature — Human Soldier 2/2 (front) /
 //! Creature — Human Soldier 5/5 (back). Transform creature.
 //!

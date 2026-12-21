@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Perforator Crocodile — `{3}{B}{B}{B}` 6/5 Crocodile.
 //! When this creature enters, for each creature your opponents control,
 //!   conjure a card named Stab Wound onto the battlefield attached to that

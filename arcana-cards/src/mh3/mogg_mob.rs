@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mogg Mob — `{R}{R}{R}` 3/3 red Goblin.
 //! "Sacrifice this creature: It deals 3 damage divided as you choose among one,
 //! two, or three targets."

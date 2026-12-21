@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greatbow Doyen — `{4}{G}` 2/4 Elf Archer.
 //!
 //! "Other Archer creatures you control get +1/+1.

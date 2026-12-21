@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devastate — `{3}{R}{R}` sorcery. "Destroy target land. Devastate
 //! deals 1 damage to each creature and each player."
 

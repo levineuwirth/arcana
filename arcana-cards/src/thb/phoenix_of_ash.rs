@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phoenix of Ash — `{1}{R}{R}` 2/2 Phoenix.
 //! Flying, haste. "{2}{R}: This creature gets +2/+0 until end of turn."
 //! Escape—{2}{R}{R}, Exile three other cards from your graveyard. (GAP

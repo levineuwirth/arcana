@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Promenade — `{3}{G}` Kindred Sorcery — Elf. "Create a 1/1
 //! green Elf Warrior creature token for each Elf you control."
 

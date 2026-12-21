@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hydro-Man, Fluid Felon — `{U}{U}` 2/2 Legendary Elemental Villain.
 //! "Whenever you cast a blue spell, if Hydro-Man is a creature, he gets +1/+1
 //!  until end of turn."

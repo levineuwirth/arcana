@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roving Keep — `{7}` 5/7 Artifact Creature — Wall with Defender.
 //!
 //! `{7}:` This creature gets +2/+0 and gains trample until end of turn.

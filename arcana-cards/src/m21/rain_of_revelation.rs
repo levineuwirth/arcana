@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rain of Revelation — `{3}{U}` instant. "Draw three cards, then
 //! discard a card."
 

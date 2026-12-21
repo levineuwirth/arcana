@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Klement, Tempest Acolyte — `{1}{R}{W}` 2/3 Legendary Tiefling Cleric.
 //!
 //! Oracle:

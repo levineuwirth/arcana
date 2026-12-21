@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kwain, Itinerant Meddler — `{W}{U}` 1/3 Legendary Rabbit Wizard.
 //! `{T}:` Each player may draw a card, then each player who drew a card this
 //! way gains 1 life.

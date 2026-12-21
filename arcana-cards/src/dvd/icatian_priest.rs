@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Icatian Priest — `{W}` 1/1 Human Cleric.
 //! `{1}{W}{W}: Target creature gets +1/+1 until end of turn.`
 

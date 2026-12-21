@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grishnákh, Brash Instigator — `{2}{R}` 1/1 Legendary Creature —
 //! Goblin Soldier. "When Grishnákh enters, amass Orcs 2. When you do,
 //! until end of turn, gain control of target nonlegendary creature an

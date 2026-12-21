@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zodiac Dog — `{2}{R}` 2/2 Dog with Mountainwalk.
 //! Portal Three Kingdoms common; a red-aligned hound born under the zodiac
 //! that runs freely through mountainous terrain.

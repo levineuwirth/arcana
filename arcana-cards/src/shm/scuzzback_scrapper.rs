@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scuzzback Scrapper — `{R/G}` 1/1 Goblin Warrior with Wither.
 //! Shadowmoor common; a red-green hybrid creature that deals damage
 //! to creatures as -1/-1 counters.

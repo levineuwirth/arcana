@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! River Merfolk — `{U}{U}` 2/1 Merfolk.
 //! `{U}: This creature gains mountainwalk until end of turn.`
 

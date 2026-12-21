@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Koth of the Hammer — `{2}{R}{R}` Legendary Planeswalker — Koth, starting loyalty 3.
 //!
 //! +1: Untap target Mountain. It becomes a 4/4 red Elemental creature

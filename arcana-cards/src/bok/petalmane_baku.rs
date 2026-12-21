@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Petalmane Baku — `{1}{G}` 1/2 green Spirit.
 //!
 //! * "Whenever you cast a Spirit or Arcane spell, you may put a ki counter on

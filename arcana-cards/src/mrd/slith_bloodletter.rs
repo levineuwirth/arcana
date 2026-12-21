@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slith Bloodletter — `{B}{B}` 1/1 Slith.
 //!
 //! * "Whenever this creature deals combat damage to a player, put a

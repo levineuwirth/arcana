@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Opportunist — `{2}{R}` 2/2 red Human Soldier.
 //! "{T}: This creature deals 1 damage to target creature that was dealt damage this turn."
 //! GAP: "target creature that was dealt damage this turn" — no ObjectFilter for damage-this-turn state.

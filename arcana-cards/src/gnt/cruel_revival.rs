@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cruel Revival — `{4}{B}` instant. "Destroy target non-Zombie
 //! creature. It can't be regenerated. Return up to one target Zombie
 //! card from your graveyard to your hand."

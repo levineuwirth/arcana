@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darksteel Splicer — `{6}{W}` 1/1 white Phyrexian Artificer.
 //! "Whenever this creature or another nontoken Phyrexian you control enters,
 //! create X 3/3 colorless Phyrexian Golem artifact creature tokens, where X is

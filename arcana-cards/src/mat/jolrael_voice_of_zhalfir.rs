@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jolrael, Voice of Zhalfir — `{2}{G}{U}` 3/3 Legendary Human Druid.
 //!
 //! "At the beginning of combat on your turn, up to one target land you

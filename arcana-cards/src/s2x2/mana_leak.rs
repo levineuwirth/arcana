@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mana Leak — `{1}{U}` instant. "Counter target spell unless its
 //! controller pays {3}."
 

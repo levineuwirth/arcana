@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Seedling — `{2}{G}` 0/0 Phyrexian Plant.
 //!
 //! Oracle:

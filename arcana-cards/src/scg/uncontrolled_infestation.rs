@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uncontrolled Infestation — `{1}{R}` enchantment — Aura.
 //! "Enchant nonbasic land. When enchanted land becomes tapped, destroy it."
 //!

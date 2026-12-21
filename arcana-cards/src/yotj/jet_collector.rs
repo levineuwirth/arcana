@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jet Collector — `{1}{G}` 2/2 Creature — Merfolk Scout.
 //!
 //! * "At the beginning of your second main phase, if four or more cards are in

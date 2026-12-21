@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonlit Scavengers — `{5}{U}` 4/5 blue Merfolk Rogue creature.
 //! "When this creature enters, if you control an artifact or enchantment, return target
 //! creature an opponent controls to its owner's hand."

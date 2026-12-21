@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iraxxa, Empress of Mars — `{2}{R}{R}` 5/4 Legendary Alien Warrior.
 //! Trample; Battle cry.
 //! Paradox — Whenever you cast a spell from anywhere other than your hand,

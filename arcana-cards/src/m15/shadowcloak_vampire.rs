@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadowcloak Vampire — `{4}{B}` 4/3 black Vampire.
 //! "Pay 2 life: This creature gains flying until end of turn."
 

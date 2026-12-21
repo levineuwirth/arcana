@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Altanak, the Thrice-Called — `{5}{G}{G}` 9/9 Legendary Creature — Insect
 //! Beast with Trample.
 //!

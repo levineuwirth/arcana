@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Ski Patrol — `{1}{R}` 1/1 Goblin. `{1}{R}: This creature gets
 //! +2/+0 and gains flying until end of turn. Its controller sacrifices it
 //! at the beginning of the next end step.`

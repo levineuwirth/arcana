@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strongbox Raider — `{2}{R}{R}` 5/2 Creature — Orc Pirate (Raid).
 //!
 //! Oracle:

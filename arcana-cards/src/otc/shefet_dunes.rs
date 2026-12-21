@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shefet Dunes — nonbasic land, subtype Desert.
 //! "{T}: Add {C}."
 //! "{T}, Pay 1 life: Add {W}."

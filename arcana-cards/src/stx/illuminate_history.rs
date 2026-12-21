@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illuminate History — `{2}{R}{R}` sorcery — Lesson. "Discard any
 //! number of cards, then draw that many cards. Then if there are
 //! seven or more cards in your graveyard, create a 3/2 red and white

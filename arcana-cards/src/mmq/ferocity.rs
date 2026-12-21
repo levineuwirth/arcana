@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ferocity — `{1}{G}` enchantment — Aura.
 //! "Enchant creature. Whenever enchanted creature blocks or becomes blocked,
 //!  you may put a +1/+1 counter on it."

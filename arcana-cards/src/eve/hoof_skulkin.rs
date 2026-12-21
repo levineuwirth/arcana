@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hoof Skulkin — `{3}` 2/2 colorless Artifact Creature — Scarecrow.
 //! "{3}: Target green creature gets +1/+1 until end of turn."
 

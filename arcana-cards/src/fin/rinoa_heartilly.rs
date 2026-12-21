@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rinoa Heartilly — `{3}{G}{W}` 4/4 Legendary Human Rebel Warlock (G/W).
 //! "When Rinoa Heartilly enters, create Angelo, a legendary 1/1 green and
 //! white Dog creature token."

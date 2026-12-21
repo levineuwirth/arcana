@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reservoir Walker — `{5}` 3/3 colorless Artifact Creature Construct. "When
 //! this creature enters, you gain 3 life and get {E}{E}{E} (three energy
 //! counters)." ETB trigger; gain 3 life and get 3 energy counters.

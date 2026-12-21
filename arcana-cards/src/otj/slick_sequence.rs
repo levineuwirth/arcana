@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slick Sequence — `{U}{R}` instant. "Slick Sequence deals 2 damage
 //! to any target. If you've cast another spell this turn, draw a
 //! card."

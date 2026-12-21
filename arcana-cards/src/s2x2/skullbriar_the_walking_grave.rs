@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skullbriar, the Walking Grave — `{B}{G}` 1/1 Legendary Zombie
 //! Elemental with Haste.
 //! "Whenever Skullbriar deals combat damage to a player, put a +1/+1

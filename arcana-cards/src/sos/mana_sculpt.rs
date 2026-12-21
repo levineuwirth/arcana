@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mana Sculpt — `{1}{U}{U}` instant. Counter target spell. If you
 //! control a Wizard, add {C} equal to that spell's spent mana at the
 //! beginning of your next main phase.

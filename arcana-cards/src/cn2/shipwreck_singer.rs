@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shipwreck Singer — `{U}{B}` 1/2 Siren with Flying.
 //! "{1}{U}: Target creature an opponent controls attacks this turn if
 //! able."

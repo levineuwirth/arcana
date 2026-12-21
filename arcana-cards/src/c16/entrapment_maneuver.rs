@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Entrapment Maneuver — `{3}{W}` instant. "Target player sacrifices an
 //! attacking creature of their choice. You create X 1/1 white Soldier
 //! creature tokens, where X is that creature's toughness."

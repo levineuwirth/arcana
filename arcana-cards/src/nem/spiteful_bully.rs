@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiteful Bully — `{1}{B}` 3/3 black Phyrexian Zombie Mercenary.
 //! "At the beginning of your upkeep, this creature deals 3 damage to
 //! target creature you control."

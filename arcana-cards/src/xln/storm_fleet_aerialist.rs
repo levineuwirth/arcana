@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm Fleet Aerialist — `{1}{U}` 1/2 Human Pirate with Flying.
 //! "Flying"
 //! "Raid — This creature enters with a +1/+1 counter on it if you attacked this

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fiery Finish — `{4}{R}{R}` sorcery. "Fiery Finish deals 7 damage to
 //! target creature."
 

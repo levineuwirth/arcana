@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beastrider Vanguard — `{1}{G}` 2/2 Human Knight.
 //! `{4}{G}: Look at the top three cards of your library. You may reveal a permanent card from among them and put it into your hand. Put the rest on the bottom of your library in any order.`
 //! GAP: "Look at top 3, reveal a permanent and put to hand, rest on bottom" — no Effect for selective top-X library manipulation; emitting Scry(3) as best effort.

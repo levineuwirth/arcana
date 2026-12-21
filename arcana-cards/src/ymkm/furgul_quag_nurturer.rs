@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furgul, Quag Nurturer — `{2}{B}{G}` 2/4 Legendary Elf Shaman.
 //! End step: conjure Slimy Dualleech if you control no Leeches, otherwise
 //! put a +1/+1 counter on each Leech you control.

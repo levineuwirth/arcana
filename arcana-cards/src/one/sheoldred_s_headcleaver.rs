@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sheoldred's Headcleaver — `{3}{B}` 2/4 Phyrexian Warrior with Menace
 //! and Toxic 2.
 

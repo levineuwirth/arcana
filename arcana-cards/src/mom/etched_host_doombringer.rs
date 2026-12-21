@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Etched Host Doombringer — `{4}{B}` 3/5 Phyrexian Demon.
 //! When it enters, choose one — drain 2, OR add/remove defense counters
 //! on a target battle. Modal-on-a-TRIGGER isn't expressible via the

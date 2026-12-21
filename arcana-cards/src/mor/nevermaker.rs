@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nevermaker — `{3}{U}` 2/3 Elemental with Flying.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Judge's Familiar — `{W/U}` 1/1 Bird with Flying.
 //!
 //! Oracle:

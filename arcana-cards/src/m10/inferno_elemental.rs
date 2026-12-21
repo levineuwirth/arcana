@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inferno Elemental — `{4}{R}{R}` 4/4 red creature. "Whenever this
 //! creature blocks or becomes blocked by a creature, this creature deals
 //! 3 damage to that creature."

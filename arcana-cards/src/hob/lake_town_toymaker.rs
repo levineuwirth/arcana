@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lake-town Toymaker — `{3}{W}` 3/4 Human Artificer.
 //! "At the beginning of combat on your turn, if you've drawn two or more cards
 //! this turn, another target creature you control gets +3/+0 and gains first

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iname as One — `{8}{B}{B}{G}{G}` 8/8 Legendary Creature — Spirit.
 //! When Iname as One enters, if you cast it from your hand, you may search
 //! your library for a Spirit permanent card, put it onto the battlefield,

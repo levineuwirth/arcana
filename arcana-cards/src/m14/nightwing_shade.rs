@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightwing Shade — `{4}{B}` 2/2 Shade with Flying.
 //! "{1}{B}: This creature gets +1/+1 until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Y'shtola Rhul — `{4}{U}{U}` 3/5 blue Legendary Creature — Cat Druid.
 //! "At the beginning of your end step, exile target creature you control,
 //! then return it to the battlefield under its owner's control. Then if

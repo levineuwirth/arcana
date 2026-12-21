@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Neurok Replica — `{3}` 1/4 colorless Artifact Creature — Wizard.
 //! "{1}{U}, Sacrifice this creature: Return target creature to its owner's hand."
 

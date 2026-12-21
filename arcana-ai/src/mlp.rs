@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! RL P3c: a small NONLINEAR value function — a one-hidden-layer MLP learned
 //! from self-play, the rung past the linear [`crate::learn::LinearValue`].
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murderer's Axe — `{4}` artifact — Equipment (Shadows over
 //! Innistrad). "Equipped creature gets +2/+2. Equip—Discard a card."
 //!

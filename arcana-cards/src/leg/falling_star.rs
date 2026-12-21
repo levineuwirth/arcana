@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Falling Star — `{2}{R}` sorcery. The dexterity card: physically flip
 //! the card; it deals 3 damage to each creature it lands on and taps all
 //! creatures dealt damage, with no effect if it doesn't turn over.

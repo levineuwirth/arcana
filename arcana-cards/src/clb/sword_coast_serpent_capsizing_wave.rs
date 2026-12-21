@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sword Coast Serpent // Capsizing Wave — `{5}{U}{U}` 6/6 blue Serpent Dragon.
 //! "This creature can't be blocked as long as you've cast a noncreature spell
 //! this turn." (static ability — GAP: not expressible)

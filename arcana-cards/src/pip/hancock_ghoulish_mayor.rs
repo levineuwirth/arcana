@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hancock, Ghoulish Mayor — `{2}{B}` 2/1 Legendary black Zombie Mutant Advisor.
 //! Each other creature you control that's a Zombie or Mutant gets +X/+X,
 //! where X is the number of counters on Hancock.

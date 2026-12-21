@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corpse Cur — `{4}` 2/2 Artifact Creature — Phyrexian Dog with Infect.
 //! "When this creature enters, you may return target creature card with
 //! infect from your graveyard to your hand."

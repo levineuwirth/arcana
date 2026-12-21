@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desolation Twin — `{10}` 10/10 colorless Eldrazi. "When you cast this spell,
 //! create a 10/10 colorless Eldrazi creature token." Cast trigger; create a
 //! 10/10 colorless Eldrazi token.

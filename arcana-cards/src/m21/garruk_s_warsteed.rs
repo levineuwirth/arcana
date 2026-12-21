@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garruk's Warsteed — `{3}{G}{G}` 3/5 Rhino with Vigilance.
 //!
 //! When this creature enters, search your library (and/or graveyard)

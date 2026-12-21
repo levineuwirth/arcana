@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigrid, God-Favored — `{1}{W}{W}` 2/2 Legendary Human Warrior with Flash and
 //! First strike (protection from God creatures — omitted).
 //! "When Sigrid enters, exile up to one target attacking or blocking creature

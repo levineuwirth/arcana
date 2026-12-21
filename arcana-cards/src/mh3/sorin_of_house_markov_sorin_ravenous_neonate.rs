@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sorin of House Markov // Sorin, Ravenous Neonate — `{1}{B}` Legendary Human
 //! Noble 1/4. Front face: Lifelink. Extort. At the beginning of each of your
 //! postcombat main phases, if you gained 3 or more life this turn, exile Sorin

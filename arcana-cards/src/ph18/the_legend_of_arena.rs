@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Legend of Arena — `{1}{U}{R}{W}` Legendary Enchantment — Saga.
 //! "The Legend of Arena can be your commander."
 //! I, II — Create a 2/1 red Human Wizard creature token. Spells you cast this turn cost

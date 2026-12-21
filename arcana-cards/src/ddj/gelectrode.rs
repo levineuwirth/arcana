@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gelectrode — `{1}{U}{R}` 0/1 Weird.
 //! {T}: This creature deals 1 damage to any target.
 //! Whenever you cast an instant or sorcery spell, you may untap this

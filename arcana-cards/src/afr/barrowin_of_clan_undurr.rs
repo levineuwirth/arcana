@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barrowin of Clan Undurr — `{2}{W}{B}` 3/3 Legendary Dwarf Cleric.
 //! "When Barrowin enters, venture into the dungeon."
 //! "Whenever Barrowin attacks, return up to one creature card with mana

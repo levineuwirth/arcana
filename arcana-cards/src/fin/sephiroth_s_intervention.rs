@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sephiroth's Intervention — `{3}{B}` instant. "Destroy target creature.
 //! You gain 2 life."
 

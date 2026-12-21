@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infestation Sage — `{B}` 1/1 Elf Warlock. "When this creature dies,
 //! create a 1/1 black and green Insect creature token with flying."
 

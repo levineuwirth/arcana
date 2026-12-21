@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempting Contract — `{4}` artifact.
 //! "At the beginning of your upkeep, each opponent may create a
 //! Treasure token. For each opponent who does, you create a Treasure

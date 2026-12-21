@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Howl of the Hunt — `{2}{G}` enchantment — Aura.
 //! "Flash. Enchant creature. When this Aura enters, if enchanted creature is
 //!  a Wolf or Werewolf, untap that creature. Enchanted creature gets +2/+2

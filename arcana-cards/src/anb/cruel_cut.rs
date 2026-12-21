@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cruel Cut — `{1}{B}` instant. "Destroy target creature with power
 //! 2 or less."
 

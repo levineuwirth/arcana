@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sentinel Sarah Lyons — `{3}{R}{W}` 4/4 Legendary Human Knight.
 //! Haste.
 //! "As long as an artifact entered the battlefield under your control this

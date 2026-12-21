@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Ornithopter — `{1}` 0/2 Artifact Creature — Thopter with
 //! Flying and Toxic 1.
 //! New Phyrexia common; a colorless flying artifact creature that

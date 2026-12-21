@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yathan Roadwatcher — `{1}{W}{B}{G}` 3/3 Human Scout.
 //! "When this creature enters, if you cast it, mill four cards. When you do, return target
 //! creature card with mana value 3 or less from your graveyard to the battlefield."

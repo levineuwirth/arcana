@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necron Overlord — `{2}{B}{B}` 2/5 Artifact Creature — Necron Noble.
 //! Relentless March — `{X}, {T}, Tap X untapped artifacts you control: Target opponent loses X life.`
 //! GAP: "{X}" variable cost with "tap X untapped artifacts" as cost — no ActivationCost field

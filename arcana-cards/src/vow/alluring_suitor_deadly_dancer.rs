@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alluring Suitor // Deadly Dancer
 //!
 //! Front face: Creature — Vampire {2}{R}, 2/3, red.

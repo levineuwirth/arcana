@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Multani's Acolyte — `{G}{G}` 2/1 green Elf.
 //!
 //! * Echo {G}{G}. — GAP: Echo (an upkeep pay-or-sacrifice cast modifier)

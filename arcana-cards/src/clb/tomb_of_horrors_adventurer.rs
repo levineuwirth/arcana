@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tomb of Horrors Adventurer — `{5}{U}` 4/4 Elf Monk.
 //! * "When this creature enters, you take the initiative." — the
 //!   initiative mechanic is not modeled (no Effect::TakeInitiative); the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wei Scout — `{1}{B}` 1/1 Human Soldier Scout with Horsemanship.
 //!
 //! # Rules references

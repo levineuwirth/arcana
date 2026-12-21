@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wilson, Majestic Bear — `{1}{G}{G}` 5/5 Legendary Bear Warrior.
 //! * Reach, Trample, Ward {2} — base keywords.
 //! * "{1}{G}{G}, Exile Wilson from your graveyard: Target creature you

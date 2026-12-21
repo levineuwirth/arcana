@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreampod Druid — `{1}{G}` 2/2 Human Druid. "At the beginning of
 //! each upkeep, if this creature is enchanted, create a 1/1 green
 //! Saproling creature token."

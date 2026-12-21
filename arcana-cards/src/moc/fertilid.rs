@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fertilid — `{2}{G}` 0/0 Elemental.
 //! "This creature enters with two +1/+1 counters on it."
 //! "{1}{G}, Remove a +1/+1 counter from this creature: Target player searches

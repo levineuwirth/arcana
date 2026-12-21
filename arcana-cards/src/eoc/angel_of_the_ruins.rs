@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of the Ruins — `{5}{W}{W}` 5/7 Artifact Creature — Angel (W).
 //!
 //! * Flying

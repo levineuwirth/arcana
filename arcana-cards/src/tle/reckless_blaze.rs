@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Blaze — `{3}{R}{R}` sorcery. Deals 5 damage to each
 //! creature. Whenever a creature you control dealt damage this way dies
 //! this turn, add {R}. (Death-trigger rider not modeled.)

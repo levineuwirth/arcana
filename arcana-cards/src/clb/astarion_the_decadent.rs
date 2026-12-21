@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Astarion, the Decadent — `{4}{W}{B}` 4/4 Legendary Vampire Elf
 //! Rogue with Deathtouch and Lifelink.
 //! "At the beginning of your end step, choose one —

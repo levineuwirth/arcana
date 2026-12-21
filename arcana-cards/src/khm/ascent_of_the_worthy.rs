@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ascent of the Worthy — `{1}{W}{B}` Enchantment — Saga
 //!
 //! I, II — Choose a creature you control. Until your next turn, all damage

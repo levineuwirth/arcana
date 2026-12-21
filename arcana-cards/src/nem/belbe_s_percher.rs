@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Belbe's Percher — `{2}{B}` 2/2 Bird with Flying.
 //! "Flying. This creature can block only creatures with flying."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elas il-Kor, Sadistic Pilgrim — `{W}{B}` 2/2 Legendary Creature —
 //! Phyrexian Kor Cleric.
 //!

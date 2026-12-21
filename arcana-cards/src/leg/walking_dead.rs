@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Walking Dead — `{1}{B}` 1/1 black Zombie.
 //! "{B}: Regenerate this creature."
 

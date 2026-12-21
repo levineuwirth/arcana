@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Contemplation — `{1}{W}{W}` enchantment.
 //! "Whenever you cast a spell, you gain 1 life."
 

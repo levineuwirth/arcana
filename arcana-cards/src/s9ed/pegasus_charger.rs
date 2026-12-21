@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pegasus Charger — `{2}{W}` 2/1 Pegasus with Flying and First strike.
 //! A pure keyword creature: both abilities are base characteristics, so
 //! the keyword line is the entire implementation.

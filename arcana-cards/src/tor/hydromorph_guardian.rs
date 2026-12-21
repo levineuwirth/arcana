@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hydromorph Guardian — `{2}{U}` 2/2 Creature — Elemental.
 //! `{U}, Sacrifice this creature: Counter target spell that targets a creature you control.`
 //! GAP: No Counterspell Effect variant.

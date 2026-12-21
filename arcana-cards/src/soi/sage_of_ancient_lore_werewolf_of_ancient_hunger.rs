@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage of Ancient Lore // Werewolf of Ancient Hunger — `{4}{G}` green
 //! Legendary Creature — Human Shaman Werewolf (*/*) / Legendary Creature — Werewolf.
 //!

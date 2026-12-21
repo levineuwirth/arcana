@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drownyard Lurker — `{7}` 7/7 Creature — Eldrazi Trilobite.
 //!
 //! Vigilance.

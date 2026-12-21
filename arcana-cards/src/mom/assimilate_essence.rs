@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Assimilate Essence — `{1}{U}` instant. "Counter target creature
 //! or battle spell unless its controller pays {4}. If they do, you
 //! incubate 2."

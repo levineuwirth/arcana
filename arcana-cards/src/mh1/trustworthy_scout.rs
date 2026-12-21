@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trustworthy Scout — `{1}{W}` 2/2 Creature — Human Scout.
 //! `{1}{W}, Exile this card from your graveyard: Search your library for a card named Trustworthy Scout, reveal it, put it into your hand, then shuffle.`
 //! GAP: "search for a card with a specific name" — TutorToHand filter has no name-matching.

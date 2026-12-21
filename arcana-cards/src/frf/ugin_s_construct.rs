@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ugin's Construct — `{4}` 4/5 colorless Artifact Creature — Construct.
 //! "When this creature enters, sacrifice a permanent that's one or more colors."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blighted Shaman — `{1}{B}` 1/1 Creature — Human Cleric Shaman.
 //! {T}, Sacrifice a Swamp: Target creature gets +1/+1 until end of turn.
 //! {T}, Sacrifice a creature: Target creature gets +2/+2 until end of turn.

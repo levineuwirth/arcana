@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunblade Angel — `{5}{W}` 3/3 Angel with Flying, First strike,
 //! Vigilance, and Lifelink. A four-keyword white Angel.
 //!

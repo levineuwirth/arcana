@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! April O'Neil, Live on the Scene — `{1}{U}` 2/1 Legendary Human Detective.
 //! Whenever a Mutant, Ninja, or Turtle you control enters, investigate.
 //! Partner—Character select (not modeled).

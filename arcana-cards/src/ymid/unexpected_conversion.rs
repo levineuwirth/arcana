@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unexpected Conversion — `{2}{U}` sorcery. "Draw two cards. Then you
 //! may exile an instant or sorcery card from your hand. If you do,
 //! search your hand and library for any number of cards with the same

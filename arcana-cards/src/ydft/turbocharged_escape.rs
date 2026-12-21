@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Turbocharged Escape — `{3}{W}{W}` sorcery. "Destroy all non-Vehicle
 //! creatures. Then choose a Vehicle you control. It perpetually becomes an
 //! artifact creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyway Sniper — `{G}` 1/2 Elf Archer with Reach.
 //! `{2}{G}: This creature deals 1 damage to target creature with flying.`
 

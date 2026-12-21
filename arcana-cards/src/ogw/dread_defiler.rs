@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dread Defiler — `{6}{B}` 6/8 Eldrazi with Devoid (colorless).
 //! Its only ability ("{3}{C}, Exile a creature card from your graveyard: Target
 //! opponent loses life equal to the exiled card's power") has an

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Felonious Rage — `{R}` instant. "Target creature you control gets
 //! +2/+0 and gains haste until end of turn. When that creature dies
 //! this turn, create a 2/2 white and blue Detective creature token."

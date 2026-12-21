@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grimgrin, Corpse-Born — `{3}{U}{B}` 5/5 Legendary Zombie Warrior.
 //! "Grimgrin enters tapped and doesn't untap during your untap step."
 //! (static — GAP'd.)

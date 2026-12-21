@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashen-Skin Zubera — `{1}{B}` 1/2 black Zubera Spirit.
 //! "When this creature dies, target opponent discards a card for each Zubera
 //! that died this turn."

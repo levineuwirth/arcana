@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grateful Apparition — `{1}{W}` 1/1 white Spirit.
 //! Flying.
 //! Whenever this creature deals combat damage to a player or planeswalker,

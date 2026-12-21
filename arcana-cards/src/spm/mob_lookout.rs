@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mob Lookout — `{1}{U/B}` 0/3 blue/black Human Rogue Villain creature.
 //! "When this creature enters, target creature you control connives. (Draw
 //! a card, then discard a card. If you discarded a nonland card, put a

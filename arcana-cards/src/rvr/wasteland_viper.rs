@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wasteland Viper — `{G}` 1/2 Snake with Deathtouch.
 //! "Bloodrush — {G}, Discard this card: Target attacking creature gets
 //! +1/+2 and gains deathtouch until end of turn."

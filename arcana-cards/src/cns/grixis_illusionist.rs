@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grixis Illusionist — `{U}` 1/1 blue Human Wizard.
 //! `{T}: Target land you control becomes the basic land type of your choice until end of turn.`
 //! GAP: "change land type" effect not modeled in engine effect catalog.

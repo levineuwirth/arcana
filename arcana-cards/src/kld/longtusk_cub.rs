@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Longtusk Cub — `{1}{G}` 2/2 Cat.
 //! "Whenever this creature deals combat damage to a player, you get {E}{E}."
 //! "Pay {E}{E}: Put a +1/+1 counter on this creature."

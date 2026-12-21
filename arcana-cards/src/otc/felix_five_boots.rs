@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Felix Five-Boots — `{2}{B}{G}{U}` 5/4 Legendary Creature — Ooze Rogue.
 //! Menace, ward {2}.
 //! Static "If a creature you control dealing combat damage to a player causes a

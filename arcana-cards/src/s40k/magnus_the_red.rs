@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magnus the Red — `{3}{U}{R}` 4/5 Legendary Demon Primarch with Flying.
 //! "Blade of Magnus — Whenever Magnus the Red deals combat damage to a player,
 //! create a 3/3 red Spawn creature token."

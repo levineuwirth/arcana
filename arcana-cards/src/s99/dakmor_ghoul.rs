@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dakmor Ghoul — `{2}{B}{B}` 2/2 black Zombie. "When this creature enters,
 //! target opponent loses 2 life and you gain 2 life."
 

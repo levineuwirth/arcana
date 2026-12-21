@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Invention — `{3}{W}{W}` 2/1 Angel with Flying, Vigilance,
 //! Lifelink.
 //!

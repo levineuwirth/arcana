@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alluring Siren — `{1}{U}` 1/1 blue Siren.
 //! "{T}: Target creature an opponent controls attacks you this turn if able."
 //!

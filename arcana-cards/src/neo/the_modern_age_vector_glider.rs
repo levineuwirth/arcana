@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Modern Age // Vector Glider — `{1}{U}` Enchantment — Saga (Kamigawa:
 //! Neon Dynasty). Front face is a transforming Saga:
 //!

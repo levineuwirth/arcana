@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodcutter's Grit — `{2}{G}` instant. "Target creature you control
 //! gets +3/+3 and gains hexproof until end of turn."
 

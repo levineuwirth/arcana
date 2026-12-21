@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloudfin Raptor — `{U}` 0/1 Bird Mutant with Flying and Evolve.
 //! "Evolve (Whenever a creature you control enters, if that creature
 //! has greater power or toughness than this creature, put a +1/+1

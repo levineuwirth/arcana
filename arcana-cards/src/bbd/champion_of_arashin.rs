@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Champion of Arashin — `{3}{W}` 3/2 Dog Warrior with Lifelink.
 
 use arcana_core::effects::KeywordAbility;

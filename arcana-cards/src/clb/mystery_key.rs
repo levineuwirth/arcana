@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mystery Key — `{1}{U}` artifact — Equipment.
 //! "When equipped creature deals combat damage to a player, sacrifice this
 //! Equipment. If you do, draw three cards. Equip {1}"

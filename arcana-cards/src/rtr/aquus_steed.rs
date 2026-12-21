@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aquus Steed — `{3}{U}` 1/3 blue Beast.
 //! `{2}{U}, {T}: Target creature gets -2/-0 until end of turn.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loxodon Wayfarer — vanilla 1/5 white creature for `{2}{W}`.
 //! No abilities; pure stats.
 

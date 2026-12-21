@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Turtleshell Changeling — `{3}{U}` 1/4 blue Shapeshifter with Changeling.
 //! "{1}{U}: Switch this creature's power and toughness until end of turn."
 //! The activated ability shell is present; the switch-P/T effect has no

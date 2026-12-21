@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reyhan, Last of the Abzan — `{1}{B}{G}` 0/0 Legendary Human Warrior.
 //! "Reyhan enters with three +1/+1 counters on it."
 //! "Whenever a creature you control dies or is put into the command zone,

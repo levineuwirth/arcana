@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrenn and Six — `{R}{G}` Legendary Planeswalker — Wrenn, starting loyalty 3.
 //! Colors R/G.
 //!

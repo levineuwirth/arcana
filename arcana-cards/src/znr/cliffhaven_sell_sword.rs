@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cliffhaven Sell-Sword — vanilla 3/1 white creature for `{1}{W}`.
 //! A Kor Warrior with no abilities; pure stats.
 

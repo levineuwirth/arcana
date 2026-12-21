@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blightreaper Thallid // Blightsower Thallid —
 //! `{1}{B}` black Fungus creature 2/2 (front).
 //!

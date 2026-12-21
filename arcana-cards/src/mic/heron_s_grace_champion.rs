@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heron's Grace Champion — `{2}{G}{W}` 3/3 Human Knight.
 //! Flash, Lifelink.
 //! When this creature enters, other Humans you control get +1/+1 and

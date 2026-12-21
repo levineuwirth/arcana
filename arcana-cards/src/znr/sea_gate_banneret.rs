@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sea Gate Banneret — `{W}` 1/2 white Kor Warrior.
 //! "{4}{W}: Creatures you control get +1/+1 until end of turn."
 

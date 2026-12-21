@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iceberg Cancrix — `{1}{U}` 0/4 blue Snow Creature — Crab.
 //! "Whenever another snow permanent you control enters, you may have
 //! target player mill two cards."

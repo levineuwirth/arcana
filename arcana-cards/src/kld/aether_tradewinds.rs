@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Tradewinds — `{2}{U}` instant. "Return target permanent you control
 //! and target permanent you don't control to their owners' hands."
 

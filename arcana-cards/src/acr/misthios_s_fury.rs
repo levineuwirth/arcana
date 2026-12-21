@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Misthios's Fury — `{1}{R}` instant. "Misthios's Fury deals 3
 //! damage to target creature. If you control an Equipment, Misthios's
 //! Fury also deals 2 damage to that creature's controller."

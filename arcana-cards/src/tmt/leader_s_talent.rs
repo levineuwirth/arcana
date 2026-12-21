@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leader's Talent — `{1}{W}` white Enchantment — Class.
 //!
 //! Level 1: Whenever you attack, put a +1/+1 counter on target attacking creature.

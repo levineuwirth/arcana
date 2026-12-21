@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strength of Cedars — `{4}{G}` instant (Arcane). "Target creature gets
 //! +X/+X until end of turn, where X is the number of lands you control."
 

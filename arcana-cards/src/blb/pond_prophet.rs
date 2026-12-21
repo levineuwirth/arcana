@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pond Prophet — `{G/U}{G/U}` 1/1 green-blue Creature — Frog Advisor.
 //! "When this creature enters, draw a card."
 

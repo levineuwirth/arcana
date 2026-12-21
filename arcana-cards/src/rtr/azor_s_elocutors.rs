@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azor's Elocutors — `{3}{W/U}{W/U}` 3/5 Human Advisor.
 //! Upkeep: add a filibuster counter; with five+, you win the game.
 //! When a source deals damage to you, remove a filibuster counter.

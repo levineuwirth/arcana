@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sagu Mauler — {4}{G}{U} 6/6 Creature — Beast.
 //! Trample, hexproof.
 //! Morph {3}{G}{U} (GAP — Morph is not an expressible KeywordAbility variant

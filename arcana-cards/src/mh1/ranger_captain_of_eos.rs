@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ranger-Captain of Eos — `{1}{W}{W}` 3/3 Human Soldier Ranger.
 //! When this creature enters, you may search your library for a creature card
 //! with mana value 1 or less, reveal it, put it into your hand, then shuffle.

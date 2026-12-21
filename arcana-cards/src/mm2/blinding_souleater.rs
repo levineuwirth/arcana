@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blinding Souleater — `{3}` 1/3 colorless Artifact Creature — Phyrexian Cleric.
 //! "{W/P}, {T}: Tap target creature. ({W/P} can be paid with {W} or 2 life.)"
 //!

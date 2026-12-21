@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Craig Boone, Novac Guard — `{1}{R}{W}` 3/3 Legendary Human Soldier,
 //! reach and lifelink. "One for My Baby — Whenever you attack with two
 //! or more creatures, put two quest counters on Craig Boone. When you

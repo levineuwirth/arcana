@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vaultbreaker — `{3}{R}` 4/2 Orc Rogue.
 //! Whenever this creature attacks, you may discard a card. If you do, draw a
 //! card.

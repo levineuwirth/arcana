@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squee, Goblin Nabob — `{2}{R}` 1/1 Legendary red Goblin. "At the beginning
 //! of your upkeep, you may return this card from your graveyard to your hand."
 //! Upkeep trigger (from graveyard zone); return self to hand.

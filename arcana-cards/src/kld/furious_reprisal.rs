@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furious Reprisal — `{3}{R}` sorcery. "Furious Reprisal deals 2
 //! damage to each of two targets."
 

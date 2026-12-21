@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Halo Hopper — `{3}` 3/2 Artifact Creature — Frog with Convoke.
 //! Convoke is not in the demonstrated `KeywordAbility` API;
 //! flagged for the verify pipeline. Keywords list is empty as a best-effort.

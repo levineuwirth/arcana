@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pampered Loamfrill — `{G}` 1/1 Lizard with Deathtouch.
 //!
 //! Renew — `{1}{G}`, Exile this card from your graveyard: Conjure a

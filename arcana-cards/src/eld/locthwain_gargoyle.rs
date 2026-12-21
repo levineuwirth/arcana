@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Locthwain Gargoyle — `{1}` 0/3 colorless Artifact Creature — Gargoyle.
 //! "{4}: This creature gets +2/+0 and gains flying until end of turn."
 

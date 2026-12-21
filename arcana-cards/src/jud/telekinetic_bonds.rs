@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Telekinetic Bonds — `{2}{U}{U}{U}` enchantment.
 //! "Whenever a player discards a card, you may pay {1}{U}. If you do,
 //! you may tap or untap target permanent."

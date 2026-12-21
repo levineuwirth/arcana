@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bedrock Tortoise — `{3}{G}` 0/6 Turtle.
 //! During your turn, creatures you control have hexproof.
 //! Each creature you control with toughness greater than its power assigns

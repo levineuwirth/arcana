@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistform Wakecaster — `{4}{U}` 2/3 Creature — Illusion.
 //! Flying.
 //! {1}: This creature becomes the creature type of your choice until end

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yavimaya Steelcrusher — `{1}{R}` 2/2 Ape Warrior with Enlist.
 //! "{1}, Sacrifice this creature: Destroy target artifact."
 

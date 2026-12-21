@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vedalken Blademaster — `{2}{U}` 2/3 Vedalken Soldier.
 //! Has Prowess (keyword not yet in engine API; best-effort stub).
 //!

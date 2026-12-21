@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Sixth Seraph — `{3}{W}{W}` 3/6 Legendary Angel. Flying.
 //! "Artifact spells you cast have demonstrate" is a static spell-granting
 //! ability (demonstrate cast-copy mechanic) with no primitive in the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kazandu Stomper — `{5}{G}` 6/5 green Beast with Trample.
 //!
 //! Oracle text:

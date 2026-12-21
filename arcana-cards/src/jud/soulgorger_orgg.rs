@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulgorger Orgg — `{3}{R}{R}` 6/6 Nightmare Orgg with Trample.
 //!
 //! Oracle:

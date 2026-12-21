@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambush Krotiq — `{5}{G}` 5/5 green Insect with Trample.
 //! "When this creature enters, return another creature you control to its
 //! owner's hand."

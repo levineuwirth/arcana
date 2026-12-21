@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smothering Tithe — `{3}{W}` enchantment.
 //! "Whenever an opponent draws a card, that player may pay {2}. If the
 //! player doesn't, you create a Treasure token."

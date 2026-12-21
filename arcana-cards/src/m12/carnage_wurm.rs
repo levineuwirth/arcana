@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carnage Wurm — `{6}{G}` 6/6 Wurm.
 //!
 //! Oracle:

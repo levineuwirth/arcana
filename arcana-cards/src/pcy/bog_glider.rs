@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bog Glider — `{2}{B}` 1/1 Human Mercenary with Flying.
 //! `{T}, Sacrifice a land: Search your library for a Mercenary permanent
 //! card with mana value 2 or less, put it onto the battlefield, then

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Indulgent Tormentor — `{3}{B}{B}` 5/3 Demon with Flying.
 //! "At the beginning of your upkeep, draw a card unless target
 //! opponent sacrifices a creature of their choice or pays 3 life."

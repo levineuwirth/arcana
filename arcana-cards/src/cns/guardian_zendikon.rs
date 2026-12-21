@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian Zendikon — `{2}{W}` enchantment — Aura.
 //! "Enchant land. Enchanted land is a 2/6 white Wall creature with defender.
 //! It's still a land. When enchanted land dies, return that card to its

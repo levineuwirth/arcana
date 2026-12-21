@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frozen Solid — `{1}{U}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature doesn't untap during its
 //!  controller's untap step. When enchanted creature is dealt damage,

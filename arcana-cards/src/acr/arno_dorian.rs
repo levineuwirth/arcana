@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arno Dorian — `{2}{B}{R}` 3/3 Legendary Human Assassin.
 //! Deathtouch.
 //! Other Assassins you control get +2/+0. (static anthem — wired)

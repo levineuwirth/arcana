@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadly Recluse — `{1}{G}` 1/2 Spider with Reach and Deathtouch.
 
 use arcana_core::effects::KeywordAbility;

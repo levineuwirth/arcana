@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Predator Dragon — `{3}{R}{R}{R}` 4/4 Dragon with Flying, Haste, Devour 2.
 //!
 //! * Flying, haste (keywords).

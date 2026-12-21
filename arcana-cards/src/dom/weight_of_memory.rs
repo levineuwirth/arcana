@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weight of Memory — `{3}{U}{U}` sorcery. "Draw three cards. Target
 //! player mills three cards."
 

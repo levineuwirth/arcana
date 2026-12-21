@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Endurance — `{1}{G}{G}` 3/4 Elemental Incarnation with Flash and Reach.
 //! ETB: up to one target player puts all the cards from their graveyard on
 //! the bottom of their library in a random order (effect GAP'd).

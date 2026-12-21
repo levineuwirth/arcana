@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aggressive Mammoth — `{3}{G}{G}{G}` 8/8 Elephant with Trample.
 //! "Other creatures you control have trample."
 

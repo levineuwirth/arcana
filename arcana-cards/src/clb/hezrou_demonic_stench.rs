@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hezrou // Demonic Stench — `{5}{B}{B}` 6/6 black Frog Demon.
 //! "Whenever one or more creatures you control become blocked, each blocking
 //! creature gets -1/-1 until end of turn."

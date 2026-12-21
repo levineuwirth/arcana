@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Mouth of Sauron — `{3}{U}{B}` 3/4 Legendary Creature — Human Advisor.
 //! "When The Mouth of Sauron enters, target player mills three cards. Then amass
 //! Orcs X, where X is the number of instant and sorcery cards in that player's

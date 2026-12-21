@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cranial Plating — `{2}` artifact — Equipment.
 //! "Equipped creature gets +1/+0 for each artifact you control.
 //! {B}{B}: Attach this Equipment to target creature you control.

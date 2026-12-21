@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psionic Entity — `{4}{U}` 2/2 blue Illusion.
 //! `{T}: This creature deals 2 damage to any target and 3 damage to
 //! itself.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: G.F. Cerberus — `{2}{R}{R}` red Enchantment Creature — Saga Dog. 3/3. 3 chapters.
 //! I — Surveil 1.
 //! II — Double — When you next cast an instant or sorcery spell this turn, copy it.

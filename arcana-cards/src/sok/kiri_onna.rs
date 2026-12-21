@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kiri-Onna — `{4}{U}` 2/2 Spirit.
 //! When this creature enters, return target creature to its owner's hand.
 //! Whenever you cast a Spirit or Arcane spell, you may return this creature

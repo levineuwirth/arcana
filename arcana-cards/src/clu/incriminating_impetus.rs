@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Incriminating Impetus — `{2}{B/R}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, suspect enchanted creature.
 //!  (It has menace and can't block.) Enchanted creature gets +2/+2 and is

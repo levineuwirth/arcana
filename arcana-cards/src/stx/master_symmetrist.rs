@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master Symmetrist — `{2}{G}{G}` 4/4 Rhino Druid with Reach.
 //! "Whenever a creature you control with power equal to its toughness
 //! attacks, it gains trample until end of turn." (The "power equal to its

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Munda, Ambush Leader — `{2}{R}{W}` 3/4 Legendary Creature — Kor Ally.
 //!
 //! * Haste (keyword).

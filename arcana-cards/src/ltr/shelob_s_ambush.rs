@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shelob's Ambush — `{B}` instant. "Target creature gets +1/+2 and
 //! gains deathtouch until end of turn. Create a Food token." The
 //! Food token's activated ability ({2}, {T}, Sacrifice: gain 3 life)

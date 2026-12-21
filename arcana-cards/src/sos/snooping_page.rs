@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snooping Page — `{1}{W}{B}` 2/3 Human Cleric.
 //!
 //! * Repartee — Whenever you cast an instant or sorcery spell that targets a

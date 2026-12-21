@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Commissar Severina Raine — `{1}{W}{B}` 2/2 Legendary Human Soldier.
 //! "Leading from the Front — Whenever Commissar Severina Raine attacks,
 //! each opponent loses X life, where X is the number of other attacking

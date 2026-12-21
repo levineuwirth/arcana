@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Naya Sojourners — `{2}{R}{G}{W}` 5/3 Creature — Elf Shaman with Cycling {2}{G}.
 //! "When you cycle this card and when this creature dies, you may put a +1/+1
 //! counter on target creature."

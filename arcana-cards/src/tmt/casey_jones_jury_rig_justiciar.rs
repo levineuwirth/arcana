@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Casey Jones, Jury-Rig Justiciar — `{1}{R}` 2/1 Legendary Human Berserker with
 //! Haste.
 //! "When Casey Jones enters, look at the top four cards of your library. You may

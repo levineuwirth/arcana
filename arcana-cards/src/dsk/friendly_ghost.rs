@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Friendly Ghost — `{3}{W}` 2/4 Spirit. Flying. When it enters, target
 //! creature gets +2/+4 until end of turn.
 

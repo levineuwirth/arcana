@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Species Specialist — `{2}{B}{B}` 2/3 Creature — Human Warrior.
 //! As this creature enters, choose a creature type. (GAP: choose-a-type has no
 //!   expressible Effect.)

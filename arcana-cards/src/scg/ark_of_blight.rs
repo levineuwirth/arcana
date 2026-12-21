@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ark of Blight — `{2}` artifact (Scourge, 2003).
 //! "{3}, {T}, Sacrifice this artifact: Destroy target land."
 

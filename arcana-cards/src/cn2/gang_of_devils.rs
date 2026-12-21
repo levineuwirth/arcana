@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gang of Devils — `{5}{R}` 3/3 red Devil. "When this creature dies, it
 //! deals 3 damage divided as you choose among one, two, or three targets."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vithian Renegades — `{1}{R}{G}` 3/2 red/green Human Shaman.
 //! "When this creature enters, destroy target artifact."
 

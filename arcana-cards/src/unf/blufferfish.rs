@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blufferfish — `{4}{U}{U}` 3/6 blue Fish.
 //! "{3}{U}: An opponent tells you a statement about themselves and secretly notes
 //! whether it's true or false. You guess which it is. If you guessed correctly,

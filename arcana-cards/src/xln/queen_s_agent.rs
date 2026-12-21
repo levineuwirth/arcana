@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Queen's Agent — `{5}{B}` 3/3 Creature — Vampire Scout.
 //! Lifelink.
 //! When this creature enters, it explores.

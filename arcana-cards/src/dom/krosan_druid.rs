@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krosan Druid — `{2}{G}` 2/3 Centaur Druid.
 //! Kicker {4}{G} (GAP — Kicker not in the usable keyword surface).
 //! When it enters, if it was kicked, you gain 10 life.

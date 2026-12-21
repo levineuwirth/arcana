@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brigid, Hero of Kinsbaile — `{2}{W}{W}` 2/3 Legendary Kithkin Archer
 //! with First strike.
 //!

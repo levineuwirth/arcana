@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rotted Hulk — vanilla 2/5 black creature for `{3}{B}`.
 //! Elemental with no abilities; pure stats.
 

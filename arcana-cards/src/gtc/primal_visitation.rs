@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primal Visitation — `{3}{R}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+3 and has haste."
 //!

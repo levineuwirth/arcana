@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ephara's Warden — `{3}{W}` 1/2 white Human Cleric.
 //! `{T}: Tap target creature with power 3 or less.`
 

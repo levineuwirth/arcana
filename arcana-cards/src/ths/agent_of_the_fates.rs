@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agent of the Fates — `{1}{B}{B}` 3/2 black Human Assassin with Deathtouch.
 //! Heroic — Whenever you cast a spell that targets this creature, each
 //! opponent sacrifices a creature of their choice.

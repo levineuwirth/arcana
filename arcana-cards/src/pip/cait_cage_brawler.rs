@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cait, Cage Brawler — `{R}{G}` 1/1 Legendary Human Warrior.
 //!
 //! Oracle:

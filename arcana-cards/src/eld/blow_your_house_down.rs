@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blow Your House Down — `{2}{R}` sorcery. Up to three target creatures
 //! can't block this turn. Destroy any of them that are Walls.
 

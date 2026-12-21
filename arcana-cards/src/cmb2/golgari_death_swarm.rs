@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golgari Death Swarm — `{3}{B}{G}` 4/4 black-green Bat Fungus Horror with
 //! Flying and Vigilance.
 //!

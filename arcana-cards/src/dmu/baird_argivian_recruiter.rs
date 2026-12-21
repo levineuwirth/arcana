@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baird, Argivian Recruiter — `{R}{W}` 2/2 legendary red/white Human Soldier.
 //! "At the beginning of your end step, if you control a creature with power
 //! greater than its base power, create a 1/1 white Soldier creature token."

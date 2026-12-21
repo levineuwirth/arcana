@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jhoira, Ageless Innovator — `{U}{R}` 2/3 Legendary Human Artificer.
 //! `{T}:` Put two ingenuity counters on Jhoira, then you may put an artifact
 //! card with mana value X or less from your hand onto the battlefield, where

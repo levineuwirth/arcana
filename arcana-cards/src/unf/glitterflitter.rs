@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glitterflitter — `{2}{U}` 2/2 Faerie Performer with Flying.
 //! "When Glitterflitter enters, you get {TK}, then you may put a
 //! sticker on a nonland permanent you own."

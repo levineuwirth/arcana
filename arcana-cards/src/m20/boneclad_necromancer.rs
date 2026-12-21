@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boneclad Necromancer — `{3}{B}{B}` 3/3 black Human Wizard.
 //! "When this creature enters, you may exile target creature card from a graveyard. If you do,
 //! create a 2/2 black Zombie creature token."

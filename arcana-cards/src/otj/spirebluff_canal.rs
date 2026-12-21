@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirebluff Canal — nonbasic land (Kaladesh, 2016).
 //! "This land enters tapped unless you control two or fewer other
 //! lands." and "{T}: Add {U} or {R}." The fast-land condition ("unless

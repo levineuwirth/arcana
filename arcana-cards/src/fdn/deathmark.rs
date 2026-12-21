@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathmark — `{B}` sorcery. "Destroy target green or white creature."
 
 use arcana_core::effects::Effect;

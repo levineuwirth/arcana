@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Symbiotic Beast — `{4}{G}{G}` 4/4 green Insect Beast. "When this creature
 //! dies, create four 1/1 green Insect creature tokens." Dies trigger; create
 //! four 1/1 green Insect tokens.

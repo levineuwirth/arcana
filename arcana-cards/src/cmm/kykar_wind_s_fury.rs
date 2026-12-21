@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kykar, Wind's Fury — `{1}{U}{R}{W}` 3/3 Legendary Creature — Bird Wizard.
 //!
 //! Oracle:

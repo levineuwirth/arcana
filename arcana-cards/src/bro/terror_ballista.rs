@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terror Ballista — `{7}` 5/3 Artifact Creature — Construct with Menace.
 //! Whenever this creature attacks, you may sacrifice another creature. When
 //! you do, destroy target creature an opponent controls.

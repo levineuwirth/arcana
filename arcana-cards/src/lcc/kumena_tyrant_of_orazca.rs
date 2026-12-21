@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kumena, Tyrant of Orazca — `{1}{G}{U}` 2/4 Legendary Merfolk Shaman.
 //! "Tap another untapped Merfolk you control: Kumena can't be blocked this turn."
 //! "Tap three untapped Merfolk you control: Draw a card."

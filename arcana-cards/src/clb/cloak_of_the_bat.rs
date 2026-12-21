@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloak of the Bat — `{2}` artifact — Equipment.
 //! "Equipped creature has flying and haste. Equip {2}"
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vedalken Ghoul — `{U}{B}` 1/1 blue-black Creature — Vedalken Zombie.
 //! "Whenever this creature becomes blocked, defending player loses 4 life."
 

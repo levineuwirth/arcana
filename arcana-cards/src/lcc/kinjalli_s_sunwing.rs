@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kinjalli's Sunwing — `{2}{W}` 2/3 Dinosaur with Flying.
 //! Flying.
 //! Creatures your opponents control enter tapped.

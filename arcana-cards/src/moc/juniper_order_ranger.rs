@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Juniper Order Ranger — `{3}{G}{W}` 2/4 green-white Human Knight Ranger.
 //! "Whenever another creature you control enters, put a +1/+1 counter on
 //! that creature and a +1/+1 counter on this creature." ZoneChange trigger;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mourning Thrull — `{1}{W/B}` 1/1 white/black Thrull.
 //!
 //! Oracle:

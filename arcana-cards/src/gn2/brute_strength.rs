@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brute Strength — `{1}{R}` instant. "Target creature gets +3/+1 and
 //! gains trample until end of turn."
 

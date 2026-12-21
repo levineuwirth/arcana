@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undead Butler — `{1}{B}` 1/2 Zombie.
 //! "When this creature enters, mill three cards."
 //! "When this creature dies, you may exile it. When you do, return target

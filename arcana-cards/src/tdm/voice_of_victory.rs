@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voice of Victory — `{1}{W}` 1/3 Human Bard.
 //!
 //! Oracle:

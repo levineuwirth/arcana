@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Righteous Valkyrie — `{2}{W}` 2/4 Creature — Angel Cleric.
 //! Flying.
 //! "Whenever another Angel or Cleric you control enters, you gain life

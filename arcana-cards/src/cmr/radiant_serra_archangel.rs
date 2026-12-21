@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radiant, Serra Archangel — `{6}{W}` 6/4 Legendary Angel with Flying.
 //! "Tap another untapped creature you control with flying: Radiant gains
 //!  protection from the color of your choice until end of turn.

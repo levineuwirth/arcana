@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Signpost Scarecrow — `{4}` 2/4 Artifact Creature — Scarecrow with Vigilance.
 //! "{2}: Add one mana of any color."
 

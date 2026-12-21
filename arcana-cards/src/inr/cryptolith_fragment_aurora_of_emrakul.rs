@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cryptolith Fragment // Aurora of Emrakul (transforming DFC, layout "transform")
 //!
 //! Front face: Cryptolith Fragment — {3} Artifact.

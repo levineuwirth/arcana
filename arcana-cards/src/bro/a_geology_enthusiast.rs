@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Geology Enthusiast — `{2}{U}{U}` 3/4 Creature — Human Artificer.
 //! Vigilance.
 //! At the beginning of your end step, create a tapped Powerstone token.

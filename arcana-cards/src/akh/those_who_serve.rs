@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Those Who Serve — vanilla 2/4 white creature for `{2}{W}`.
 //! Creature — Zombie. No abilities, pure stats.
 

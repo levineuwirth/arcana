@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Verdant Force — `{5}{G}{G}{G}` 7/7 green Elemental. "At the beginning of
 //! each upkeep, create a 1/1 green Saproling creature token."
 

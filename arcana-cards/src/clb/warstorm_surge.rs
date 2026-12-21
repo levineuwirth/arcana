@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warstorm Surge — `{5}{R}` enchantment (Magic 2012, 2011).
 //! "Whenever a creature you control enters, it deals damage equal to its
 //! power to any target."

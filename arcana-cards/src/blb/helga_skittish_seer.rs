@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Helga, Skittish Seer — `{G}{W}{U}` 1/3 Legendary Creature — Frog Druid.
 //!
 //! * "Whenever you cast a creature spell with mana value 4 or greater, you

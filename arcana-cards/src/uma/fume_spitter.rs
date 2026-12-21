@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fume Spitter — `{B}` 1/1 black Phyrexian Horror.
 //! `Sacrifice this creature: Put a -1/-1 counter on target creature.`
 

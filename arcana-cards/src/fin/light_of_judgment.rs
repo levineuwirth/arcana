@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Light of Judgment — `{4}{R}` instant. Deals 6 damage to target creature.
 //! Destroy up to one Equipment attached to that creature.
 

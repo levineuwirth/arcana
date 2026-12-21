@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pacifism — `{1}{W}` enchantment — Aura (Mirage).
 //! "Enchant creature. Enchanted creature can't attack or block."
 //!

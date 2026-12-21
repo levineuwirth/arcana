@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Runs the [PREME Oracle](https://github.com/PASDSALT/preme-oracle) rules
 //! scenarios against Arcana.
 //!

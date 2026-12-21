@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strongarm Tactics — `{1}{B}` sorcery. "Each player discards a
 //! card. Then each player who didn't discard a creature card this
 //! way loses 4 life."

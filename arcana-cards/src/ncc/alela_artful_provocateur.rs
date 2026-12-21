@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alela, Artful Provocateur — `{1}{W}{U}{B}` 2/3 legendary Faerie Warlock with
 //! Flying, Deathtouch, Lifelink.
 //! "Other creatures you control with flying get +1/+0." — static anthem, GAP.

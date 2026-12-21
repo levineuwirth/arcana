@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Goblin Mastermind — `{2}{B}{R}` 3/3 Legendary Goblin Wizard.
 //! "As long as you control The Goblin Mastermind or it's your commander,
 //!  permanents you control are Kindred Goblins in addition to their other

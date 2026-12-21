@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lawmage's Binding — `{1}{W}{U}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature can't attack or block, and its
 //!  activated abilities can't be activated."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Windseeker Centaur — `{1}{R}{R}` 2/2 Centaur with Vigilance.
 //!
 //! # Rules references

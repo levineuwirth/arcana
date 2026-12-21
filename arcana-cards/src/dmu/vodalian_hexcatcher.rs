@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vodalian Hexcatcher — `{1}{U}` 1/1 Merfolk Wizard with Flash.
 //! "Other Merfolk you control get +1/+1.
 //!  Sacrifice a Merfolk: Counter target noncreature spell unless its

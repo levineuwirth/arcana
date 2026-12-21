@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geyser Drake — `{2}{U}` 2/3 Drake with Flying.
 //! "During turns other than yours, spells you cast cost {1} less to cast."
 //!

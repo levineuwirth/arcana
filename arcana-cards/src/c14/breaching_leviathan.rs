@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Breaching Leviathan — `{7}{U}{U}` 9/9 blue creature (Leviathan).
 //! "When this creature enters, if you cast it from your hand, tap all
 //! nonblue creatures. Those creatures don't untap during their controllers'

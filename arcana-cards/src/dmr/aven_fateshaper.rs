@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Fateshaper — `{6}{U}` 4/5 Bird Wizard.
 //!
 //! Flying.

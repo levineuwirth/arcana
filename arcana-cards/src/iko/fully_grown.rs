@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fully Grown — `{2}{G}` instant. "Target creature gets +3/+3 until
 //! end of turn. Put a trample counter on it."
 //!

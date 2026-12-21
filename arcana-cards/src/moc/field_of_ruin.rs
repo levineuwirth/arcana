@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Field of Ruin — nonbasic land.
 //! "{T}: Add {C}." and "{2}, {T}, Sacrifice this land: Destroy target
 //! nonbasic land an opponent controls. Each player searches their

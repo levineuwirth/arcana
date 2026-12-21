@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emissary of the Sleepless — `{4}{W}` 2/4 Spirit.
 //!
 //! Flying

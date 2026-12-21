@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadwood Treefolk — `{5}{G}` 3/6 Treefolk with Vanishing 3.
 //! "When this creature enters or leaves the battlefield, return another
 //! target creature card from your graveyard to your hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scuttling Sliver — `{2}{U}` 2/2 Sliver Trilobite.
 //! Sliver creatures you control have "{2}: Untap this creature."
 //! GAP: "Sliver creatures you control have" — continuous ability grant not

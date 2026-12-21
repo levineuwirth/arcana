@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Traveling Minister — `{W}` 1/1 white Human Cleric. "{T}: Target
 //! creature gets +1/+0 until end of turn. You gain 1 life. Activate
 //! only as a sorcery."

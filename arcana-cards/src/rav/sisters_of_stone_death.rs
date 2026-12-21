@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sisters of Stone Death — `{4}{B}{B}{G}{G}` 7/5 Legendary Creature — Gorgon.
 //!
 //! * {G}: Target creature blocks Sisters of Stone Death this turn if able.

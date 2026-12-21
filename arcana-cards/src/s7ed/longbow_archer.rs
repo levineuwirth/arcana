@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Longbow Archer — `{W}{W}` 2/2 Human Soldier Archer with First Strike and
 //! Reach.
 //!

@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 # build.lsf — compile the arcana-ai test binary once per commit on a DTU
 # compute node, and run the criterion bench there.
 #

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faerie Mastermind — `{1}{U}` 2/1 Faerie Rogue with Flash and Flying.
 //! "Whenever an opponent draws their second card each turn, you draw a
 //!  card.

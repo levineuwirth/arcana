@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ohabi Caleria — `{1}{G}{W}` 1/3 Legendary Creature — Elf Archer.
 //!
 //! Oracle:

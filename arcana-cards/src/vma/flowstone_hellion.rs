@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flowstone Hellion — `{4}{R}` 3/3 Hellion Beast with Haste.
 //! "{0}: This creature gets +1/-1 until end of turn."
 

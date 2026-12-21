@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garruk's Companion — `{G}{G}` 3/2 Beast with Trample.
 //!
 //! # Rules references

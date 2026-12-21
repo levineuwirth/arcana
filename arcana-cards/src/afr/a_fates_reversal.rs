@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Fates' Reversal — `{B}` sorcery. "Return up to one target
 //! creature card from your graveyard to your hand. Venture into the
 //! dungeon."

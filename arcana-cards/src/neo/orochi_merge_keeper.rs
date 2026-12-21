@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orochi Merge-Keeper — `{1}{G}` 1/1 Snake Druid.
 //! "{T}: Add {G}."
 //! "As long as this creature is modified, it has \"{T}: Add {G}{G}.\""

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Automatic Librarian — `{3}` 3/2 colorless Artifact Creature Construct.
 //! "When this creature enters, scry 2."
 

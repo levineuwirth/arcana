@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Really Charming Prince — `{1}{U}` 2/1 Faerie Noble with Flying.
 //! "When Really Charming Prince enters the battlefield, choose one of the
 //! following four cards at random: Piracy Charm, Sapphire Charm, Trickery

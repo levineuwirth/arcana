@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ondu Greathorn — `{3}{W}` 2/3 white Beast.
 //! First strike.
 //! Landfall — Whenever a land you control enters, this creature gets

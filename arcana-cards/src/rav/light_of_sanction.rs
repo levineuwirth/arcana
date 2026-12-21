@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Light of Sanction — `{1}{W}{W}` enchantment. "Prevent all damage
 //! that would be dealt to creatures you control by sources you
 //! control."

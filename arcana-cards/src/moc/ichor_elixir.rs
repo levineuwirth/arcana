@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ichor Elixir — `{4}` artifact.
 //! "If you would roll one or more planar dice, instead roll that many
 //! planar dice plus one and ignore one." and "{T}: Add {C}{C}." The

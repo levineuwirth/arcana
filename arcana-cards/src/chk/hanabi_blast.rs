@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hanabi Blast — `{1}{R}{R}` instant. "Hanabi Blast deals 2 damage
 //! to any target. Return Hanabi Blast to its owner's hand, then
 //! discard a card at random." Returning a spell-as-it-resolves to

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Camellia, the Seedmiser — `{1}{B}{G}` 3/3 Legendary Squirrel Warlock.
 //!
 //! Menace

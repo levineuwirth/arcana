@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pollywog Symbiote — `{1}{U}` 1/3 Frog.
 //! "Each creature spell you cast costs {1} less to cast if it has
 //! mutate."

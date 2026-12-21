@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Electrosiphon — `{U}{U}{R}` instant. "Counter target spell. You get
 //! an amount of {E} (energy counters) equal to its mana value." Energy
 //! counters aren't in the catalog — best effort: counter the spell.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pia, Aether Ascetic — `{2}{G}` 2/2 Legendary Human Druid.
 //! "When Pia enters, you may discard a card. If you do, search your library
 //! for an enchantment card, reveal it, put it into your hand, then shuffle."

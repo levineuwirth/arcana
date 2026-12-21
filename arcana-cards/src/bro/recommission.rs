@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Recommission — `{1}{W}` sorcery. "Return target artifact or
 //! creature card with mana value 3 or less from your graveyard to
 //! the battlefield. If a creature enters this way, it enters with

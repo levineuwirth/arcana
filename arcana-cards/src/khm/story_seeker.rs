@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Story Seeker — `{1}{W}` 2/2 Dwarf Cleric with Lifelink.
 //!
 //! # Rules references

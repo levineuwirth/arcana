@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Borborygmos and Fblthp — `{2}{G}{U}{R}` 6/5 Legendary Cyclops
 //! Homunculus.
 //!

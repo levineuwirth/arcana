@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inquisitorial Rosette — `{2}` artifact — Equipment (Warhammer 40,000).
 //! "Inquisition Agents — Whenever equipped creature attacks, create a
 //! 2/2 white Astartes Warrior creature token with vigilance that's

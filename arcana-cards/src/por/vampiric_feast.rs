@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampiric Feast — `{5}{B}{B}` sorcery. "Vampiric Feast deals 4
 //! damage to any target and you gain 4 life."
 

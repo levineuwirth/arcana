@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirror Universe — `{6}` artifact (Legends).
 //! "{T}, Sacrifice this artifact: Exchange life totals with target
 //! opponent. Activate only during your upkeep."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Combustion Technique — `{1}{R}` instant — Lesson. "Combustion Technique
 //! deals damage equal to 2 plus the number of Lesson cards in your graveyard
 //! to target creature. If that creature would die this turn, exile it

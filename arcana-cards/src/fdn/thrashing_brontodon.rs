@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrashing Brontodon — `{1}{G}{G}` 3/4 green Dinosaur.
 //! "{1}, Sacrifice this creature: Destroy target artifact or enchantment."
 

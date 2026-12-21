@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Starnheim Courser — `{2}{W}` 2/2 Pegasus.
 //! Flying.
 //! Artifact and enchantment spells you cast cost {1} less to cast. (static

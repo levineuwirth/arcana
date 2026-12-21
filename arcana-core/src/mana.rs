@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mana system: `ManaCost`, `ManaPool`, `ManaUnit`, `ManaRestrictions`,
 //! and the payment solver.
 //!

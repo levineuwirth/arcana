@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voracious Fell Beast — `{4}{B}{B}` 4/4 Drake Beast with Flying.
 //!
 //! "When this creature enters, each opponent sacrifices a creature of

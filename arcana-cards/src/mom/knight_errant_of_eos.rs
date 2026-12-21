@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight-Errant of Eos — `{4}{W}` 4/4 Human Knight.
 //! "Convoke" — not a supported KeywordAbility variant, GAP.
 //! "When this creature enters, look at the top six cards of your library. You

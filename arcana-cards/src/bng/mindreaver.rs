@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindreaver — `{U}{U}` 2/1 Human Wizard with Heroic.
 //! Heroic — Whenever you cast a spell that targets this creature, exile
 //! the top three cards of target player's library.

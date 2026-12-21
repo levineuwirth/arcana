@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anurid Murkdiver — `{4}{B}{B}` 4/3 Zombie Frog Beast with Swampwalk.
 //! Onslaught common; a large black zombie creature that sneaks through
 //! Swamp-rich boards unblocked.

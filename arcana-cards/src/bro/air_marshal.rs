@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Air Marshal — `{1}{U}` 2/1 Human Soldier.
 //! `{3}:` Target Soldier gains flying until end of turn.
 //! GAP: "target Soldier" — subtype-filtered target not available via

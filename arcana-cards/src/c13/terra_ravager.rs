@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terra Ravager — `{2}{R}{R}` 0/4 red Elemental Beast. "Whenever this creature attacks,
 //! it gets +X/+0 until end of turn, where X is the number of lands defending player controls."
 //! SelfAttacks trigger; X = lands of defending player via defending_player() + count_matching.

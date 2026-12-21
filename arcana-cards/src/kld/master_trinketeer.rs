@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master Trinketeer — `{2}{W}` 3/2 Creature — Dwarf Artificer.
 //! "Servos and Thopters you control get +1/+1."
 //! "{3}{W}: Create a 1/1 colorless Servo artifact creature token."

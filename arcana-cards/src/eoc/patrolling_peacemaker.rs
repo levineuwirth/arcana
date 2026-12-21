@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patrolling Peacemaker — `{2}{W}` 0/0 Artifact Creature — Robot Soldier
 //! (white).
 //! "This creature enters with two +1/+1 counters on it.

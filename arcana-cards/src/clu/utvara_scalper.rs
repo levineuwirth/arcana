@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Utvara Scalper — `{1}{R}` 1/2 red Creature — Goblin Scout.
 //!
 //! Flying

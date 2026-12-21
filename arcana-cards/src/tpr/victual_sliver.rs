@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Victual Sliver — `{G}{W}` 2/2 green/white Sliver.
 //! "All Slivers have '{2}, Sacrifice this permanent: You gain 4 life.'"
 //! GAP: "All Slivers have" — global ability grant is continuous layer effect;

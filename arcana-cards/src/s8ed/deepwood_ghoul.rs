@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deepwood Ghoul — `{2}{B}` 2/1 black Zombie.
 //! "Pay 2 life: Regenerate this creature."
 

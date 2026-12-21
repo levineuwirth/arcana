@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firemane Avenger — `{2}{R}{W}` 3/3 Angel with Flying.
 //!
 //! Oracle:

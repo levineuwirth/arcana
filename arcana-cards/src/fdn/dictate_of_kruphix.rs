@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dictate of Kruphix — `{1}{U}{U}` enchantment.
 //! "Flash
 //! At the beginning of each player's draw step, that player draws an additional card."

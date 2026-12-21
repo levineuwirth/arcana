@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Asphodel Wanderer — `{B}` 1/1 black Skeleton Soldier.
 //! `{2}{B}: Regenerate this creature.`
 

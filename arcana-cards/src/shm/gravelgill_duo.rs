@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gravelgill Duo — `{2}{U/B}` 2/1 blue/black Merfolk Rogue Warrior.
 //! Whenever you cast a blue spell, this creature gets +1/+1 until end of turn.
 //! Whenever you cast a black spell, this creature gains fear until end of turn.

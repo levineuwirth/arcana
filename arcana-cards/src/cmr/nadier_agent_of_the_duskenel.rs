@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nadier, Agent of the Duskenel — `{5}{B}` Legendary 3/3 Elf Warrior.
 //! "Whenever a token you control leaves the battlefield, put a +1/+1
 //! counter on Nadier." "When Nadier leaves the battlefield, create a

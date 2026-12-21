@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scaleguard Sentinels — `{G}{G}` 2/3 Human Soldier.
 //! "As an additional cost to cast this spell, you may reveal a Dragon card
 //! from your hand." (GAP — optional additional reveal cost not expressible.)

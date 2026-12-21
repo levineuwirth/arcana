@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lackey Recycler — artifact — Contraption (Un-set, no mana cost).
 //! "Whenever you crank this Contraption, put target creature card
 //! from your graveyard on top of your library."

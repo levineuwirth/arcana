@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flame-Blessed Bolt — `{R}` instant. "Flame-Blessed Bolt deals 2
 //! damage to target creature or planeswalker. If that creature or
 //! planeswalker would die this turn, exile it instead."

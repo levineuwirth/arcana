@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tormentor Exarch — `{3}{R}` 2/2 Phyrexian Cleric.
 //! When this creature enters, choose one —
 //!   • Target creature gets +2/+0 until end of turn.

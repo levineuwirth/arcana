@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Dart — `{1}{R}` instant. "Lightning Dart deals 1 damage
 //! to target creature. If that creature is white or blue, Lightning
 //! Dart deals 4 damage to it instead." Conditional color check on

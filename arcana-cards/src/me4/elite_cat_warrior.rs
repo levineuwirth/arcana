@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elite Cat Warrior — `{2}{G}` 2/3 Cat Warrior with Forestwalk.
 //!
 //! # Rules references

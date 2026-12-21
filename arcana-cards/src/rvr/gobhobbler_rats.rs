@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gobhobbler Rats — `{B}{R}` 2/2 Rat.
 //! Hellbent — As long as you have no cards in hand, this creature gets +1/+0 and has
 //! "{B}: Regenerate this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonin of the Lost Pride — `{1}{W}` 3/1 Cat Warrior.
 //! "When this creature dies, exile target card from an opponent's
 //! graveyard."

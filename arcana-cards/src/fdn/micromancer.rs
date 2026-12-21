@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Micromancer — `{3}{U}` 3/3 blue Human Wizard.
 //! "When this creature enters, you may search your library for an instant or
 //! sorcery card with mana value 1, reveal it, put it into your hand, then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orchard Warden — `{4}{G}{G}` 4/6 green Treefolk Shaman. "Whenever another
 //! Treefolk creature you control enters, you may gain life equal to that
 //! creature's toughness."

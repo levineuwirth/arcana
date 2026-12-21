@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning-Core Excavator — `{1}` 0/3 colorless Artifact Creature — Golem.
 //! `{5}, {T}, Sacrifice this creature: It deals 3 damage to any target.`
 

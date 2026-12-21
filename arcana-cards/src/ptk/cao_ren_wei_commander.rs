@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cao Ren, Wei Commander — `{2}{B}{B}` Legendary 3/3 Human Soldier Warrior
 //! with Horsemanship.
 //! "When Cao Ren enters, you lose 3 life."

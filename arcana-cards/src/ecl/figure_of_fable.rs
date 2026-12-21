@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Figure of Fable — `{G/W}` 1/1 Creature — Kithkin (green/white).
 //!
 //! A level-up "leveler"-style figure with three activated abilities:

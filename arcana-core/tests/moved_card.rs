@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5bh with A1.5az: an ability that triggers on its own source moving
 //! to a public zone finds the object the card became there (CR 400.7e).
 //! Before, a dies trigger's effect on its card, and a return it scheduled,

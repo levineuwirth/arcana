@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aerial Predation — `{2}{G}` instant. "Destroy target creature with
 //! flying. You gain 2 life." Flying restriction enforced via the
 //! ObjectFilter keyword filter.

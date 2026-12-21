@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Falkenrath Forebear — `{2}{B}` 3/1 Vampire with Flying.
 //! "This creature can't block." plus "Whenever this creature deals combat damage
 //! to a player, create a Blood token." plus "{B}, Sacrifice two Blood tokens:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primoc Escapee — `{6}{U}` 4/4 Bird Beast with Flying and Cycling {2}.
 //! Flying
 //! Cycling {2}

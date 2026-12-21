@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Omega Myr — vanilla 1/2 colorless artifact creature for `{2}`.
 //! No abilities; a Myr that trades stats for its low colorless cost.
 

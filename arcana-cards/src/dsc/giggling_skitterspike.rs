@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giggling Skitterspike — `{4}` 1/1 Artifact Creature — Toy with Indestructible.
 //! "Whenever this creature attacks, blocks, or becomes the target of a spell,
 //! it deals damage equal to its power to each opponent."

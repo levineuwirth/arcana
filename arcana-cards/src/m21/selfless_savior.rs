@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selfless Savior — `{W}` 1/1 white Dog.
 //! "Sacrifice this creature: Another target creature you control gains indestructible
 //! until end of turn."

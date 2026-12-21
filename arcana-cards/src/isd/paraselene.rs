@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paraselene — `{2}{W}` sorcery. "Destroy all enchantments. You gain 1 life
 //! for each enchantment destroyed this way."
 

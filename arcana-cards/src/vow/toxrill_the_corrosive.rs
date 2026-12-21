@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toxrill, the Corrosive — `{5}{B}{B}` 7/7 Legendary Slug Horror.
 //! "At the beginning of each end step, put a slime counter on each creature you
 //!  don't control."

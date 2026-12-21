@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! High-Rise Sawjack — `{2}{G}` 2/3 green Elf Citizen with Reach.
 //! Whenever this creature blocks a creature with flying, this creature gets
 //! +2/+0 until end of turn.

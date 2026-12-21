@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Solemn Recruit — `{1}{W}{W}` 2/2 Dwarf Warrior with Double strike.
 //! "Revolt — At the beginning of your end step, if a permanent left the
 //! battlefield under your control this turn, put a +1/+1 counter on

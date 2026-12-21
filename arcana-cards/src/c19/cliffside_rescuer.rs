@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cliffside Rescuer — `{1}{W}` 2/2 white Kor Soldier with Vigilance.
 //!
 //! * Vigilance — keyword.

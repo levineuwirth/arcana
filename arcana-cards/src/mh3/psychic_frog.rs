@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psychic Frog — `{U}{B}` 1/2 blue/black Frog.
 //!
 //! * Whenever this creature deals combat damage to a player or planeswalker,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Audacious Knuckleblade — `{G}{U}{R}` 4/4 Ogre Warrior Wizard.
 //!
 //! Three Exhaust activated abilities. FIDELITY GAP: "Exhaust" means each

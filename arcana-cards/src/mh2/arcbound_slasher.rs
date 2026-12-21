@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Slasher — `{4}{R}` 0/0 Artifact Creature — Cat.
 //! Modular 4, Riot. Both are engine-wired keywords (Modular(4) enters with four
 //! +1/+1 counters and the dies-trigger; Riot adds the enters-with-counter-or-

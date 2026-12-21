@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fendeep Summoner — `{4}{B}` 3/5 Treefolk Shaman.
 //! `{T}: Up to two target Swamps each become 3/5 Treefolk Warrior creatures in addition to
 //! their other types until end of turn.`

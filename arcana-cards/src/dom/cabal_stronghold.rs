@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabal Stronghold — nonbasic land.
 //! "{T}: Add {C}." and "{3}, {T}: Add {B} for each basic Swamp you
 //! control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Speed Demon — `{3}{B}{B}` 5/5 legendary black Demon with Flying and
 //! Trample.
 //!

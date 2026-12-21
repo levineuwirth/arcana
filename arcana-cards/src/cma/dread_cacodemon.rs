@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dread Cacodemon — `{7}{B}{B}{B}` 8/8 black Demon.
 //! "When this creature enters, if you cast it from your hand, destroy all creatures
 //! your opponents control, then tap all other creatures you control."

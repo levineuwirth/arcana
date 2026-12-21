@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gift of the Viper — `{G}` instant. "Put a +1/+1 counter, a reach
 //! counter, and a deathtouch counter on target creature. Untap it."
 //! Only +1/+1 counters and keyword grants are in catalog — reach/

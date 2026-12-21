@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aerie Ouphes — `{4}{G}` 3/3 green Ouphe with Persist.
 //!
 //! * "Sacrifice this creature: It deals damage equal to its power to target

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gustcloak Runner — `{W}` 1/1 white Human Soldier. "Whenever this creature becomes
 //! blocked, you may untap it and remove it from combat."
 //! GAP: "remove from combat" not in engine effect catalog; emitting Untap only.

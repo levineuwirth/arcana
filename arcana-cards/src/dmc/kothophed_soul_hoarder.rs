@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kothophed, Soul Hoarder — `{4}{B}{B}` 6/6 Legendary Demon with Flying.
 //! Whenever a permanent owned by another player is put into a graveyard from
 //! the battlefield, you draw a card and you lose 1 life.

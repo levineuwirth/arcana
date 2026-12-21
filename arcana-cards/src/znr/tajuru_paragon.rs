@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tajuru Paragon — `{1}{G}` 3/2 green Elf.
 //! "Tajuru Paragon is also a Cleric, Rogue, Warrior, and Wizard." (static)
 //! "Kicker {3}"

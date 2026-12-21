@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wicked Akuba — `{B}{B}` 2/2 black Spirit.
 //! "{B}: Target player dealt damage by this creature this turn loses 1 life."
 //! GAP: Target restriction "player dealt damage by this creature this turn" — no filter

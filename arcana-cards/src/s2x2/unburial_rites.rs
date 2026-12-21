@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unburial Rites — `{4}{B}` sorcery. "Return target creature card from your
 //! graveyard to the battlefield. Flashback `{3}{W}`."
 

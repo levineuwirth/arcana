@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tatyova, Benthic Druid — `{3}{G}{U}` 3/3 Legendary Merfolk Druid.
 //! "Landfall — Whenever a land you control enters, you gain 1 life and draw a
 //! card."

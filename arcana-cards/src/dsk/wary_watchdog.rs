@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wary Watchdog — `{1}{G}` 3/1 green creature. "When this creature enters or
 //! dies, surveil 1."
 

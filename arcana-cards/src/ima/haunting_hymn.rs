@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haunting Hymn — `{4}{B}{B}` instant. "Target player discards two
 //! cards. If you cast this spell during your main phase, that player
 //! discards four cards instead." Cast-during-main-phase predicate

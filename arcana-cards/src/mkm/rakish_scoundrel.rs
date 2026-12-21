@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakish Scoundrel — `{2}{B}{G}` 3/3 Creature — Elf Rogue with Deathtouch.
 //!
 //! Oracle:

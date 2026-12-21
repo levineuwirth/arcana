@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ulvenwald Mystics // Ulvenwald Primordials — {2}{G}{G} 3/3 green Creature — Human Shaman Werewolf.
 //!
 //! Front face (Ulvenwald Mystics):

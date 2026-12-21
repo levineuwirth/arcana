@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bitterheart Witch — `{4}{B}` 1/2 Human Shaman, deathtouch.
 //! When this creature dies, you may search your library for a Curse
 //! card, put it onto the battlefield attached to target player, then

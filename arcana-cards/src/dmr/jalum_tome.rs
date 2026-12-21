@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jalum Tome — `{3}` artifact — Book (Antiquities, 1994).
 //! "{2}, {T}: Draw a card, then discard a card." A classic looter
 //! artifact: one non-targeted activated ability.

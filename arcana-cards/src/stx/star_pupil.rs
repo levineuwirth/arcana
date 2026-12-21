@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Star Pupil — `{W}` 0/0 Human Wizard.
 //! This creature enters with a +1/+1 counter on it.
 //! When this creature dies, put its counters on target creature you control.

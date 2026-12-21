@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Futurist Spellthief — `{2}{U}` 3/2 Moonfolk Wizard with Flash.
 //!
 //! * When this enters, conjure a duplicate of target spell into your hand; that

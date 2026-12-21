@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corpse Hauler — `{1}{B}` 2/1 black Human Rogue.
 //! "{2}{B}, Sacrifice this creature: Return another target creature card from your
 //! graveyard to your hand."

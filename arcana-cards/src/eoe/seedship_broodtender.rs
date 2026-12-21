@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seedship Broodtender — `{B}{G}` 2/3 Insect Citizen.
 //! "When this creature enters, mill three cards. {3}{B}{G}, Sacrifice this
 //! creature: Return target creature or Spacecraft card from your graveyard to

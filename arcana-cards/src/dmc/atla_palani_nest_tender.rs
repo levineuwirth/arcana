@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atla Palani, Nest Tender — `{1}{R}{G}{W}` 2/3 Legendary Human Shaman.
 //! "{2}, {T}: Create a 0/1 green Egg creature token with defender.
 //!  Whenever an Egg you control dies, reveal cards from the top of your library

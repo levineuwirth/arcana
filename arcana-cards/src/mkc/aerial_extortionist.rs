@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aerial Extortionist — `{3}{W}{W}` 4/3 white Bird Soldier.
 //!
 //! * Flying (keyword).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nimana Sell-Sword — `{3}{B}` 2/2 black Human Warrior Ally creature.
 //! "Whenever this creature or another Ally you control enters, you may put a +1/+1 counter
 //! on this creature."

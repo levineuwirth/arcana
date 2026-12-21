@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weaver of Currents — `{1}{G}{U}` 2/2 green/blue Snake Druid.
 //! "{T}: Add {C}{C}."
 

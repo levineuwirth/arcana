@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Grenadiers — `{3}{R}` 2/2 Goblin.
 //! Whenever this creature attacks and isn't blocked, you may sacrifice it.
 //! If you do, destroy target creature and target land.

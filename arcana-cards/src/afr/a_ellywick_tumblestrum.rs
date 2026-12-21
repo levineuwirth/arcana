@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Ellywick Tumblestrum — `{2}{G}{G}` Legendary Planeswalker — Ellywick, starting loyalty 4.
 //!
 //! +1: Venture into the dungeon. (GAP — venture/dungeon-advance is not part of

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jarsyl, Dark Age Scion — `{1}{R}{G}` 3/3 Legendary Creature — Human Wizard.
 //! GAP: "Intensity" / "Starting intensity 1" — the intensity counter mechanic
 //! is not in the usable keyword/counter surface for this class — omitted.

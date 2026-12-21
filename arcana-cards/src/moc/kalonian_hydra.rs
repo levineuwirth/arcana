@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kalonian Hydra — `{3}{G}{G}` 0/0 green Hydra with Trample.
 //! "This creature enters with four +1/+1 counters on it."
 //! "Whenever this creature attacks, double the number of +1/+1 counters

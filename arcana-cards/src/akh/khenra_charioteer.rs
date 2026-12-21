@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Khenra Charioteer — `{1}{R}{G}` 3/3 Jackal Warrior with Trample.
 //! Other creatures you control have trample.
 

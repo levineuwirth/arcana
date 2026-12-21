@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonlight Hunt — `{1}{G}` instant. "Choose target creature you
 //! don't control. Each creature you control that's a Wolf or a
 //! Werewolf deals damage equal to its power to that creature." We can

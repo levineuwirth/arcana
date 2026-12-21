@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vision, Synthezoid Avenger — `{4}` 3/3 Legendary Artifact Creature — Robot Hero.
 //! Flying.
 //! "Whenever a player casts a spell, if it isn't that player's turn, choose one —

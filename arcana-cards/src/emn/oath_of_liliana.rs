@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oath of Liliana — `{2}{B}` legendary enchantment.
 //! "When Oath of Liliana enters, each opponent sacrifices a creature of their
 //! choice."

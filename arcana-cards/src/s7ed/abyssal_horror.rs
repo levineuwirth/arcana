@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abyssal Horror — `{4}{B}{B}` 2/2 Horror.
 //! Flying.
 //! When this creature enters, target player discards two cards.

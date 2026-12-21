@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bounty Hunter — `{2}{B}{B}` 2/2 Creature — Human Archer Minion.
 //!
 //! Oracle:

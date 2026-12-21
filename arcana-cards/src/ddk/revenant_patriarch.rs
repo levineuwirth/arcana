@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Revenant Patriarch — `{4}{B}` 4/3 Spirit.
 //!
 //! When this creature enters, if {W} was spent to cast it, target player skips

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! White Plume Adventurer — `{2}{W}` 3/3 Orc Cleric.
 //! "When this creature enters, you take the initiative.
 //!  At the beginning of each opponent's upkeep, untap a creature you

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Farmer Cotton — `{X}{G}{W}` 1/1 Legendary Halfling Peasant.
 //! "When this creature enters, create X 1/1 white Halfling creature
 //! tokens and X Food tokens."

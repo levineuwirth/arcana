@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Farseek — `{1}{G}` sorcery. "Search your library for a Plains,
 //! Island, Swamp, or Mountain card, put it onto the battlefield
 //! tapped, then shuffle." The catalog's `subtype_filter` only takes

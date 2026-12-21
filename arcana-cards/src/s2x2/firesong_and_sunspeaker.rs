@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firesong and Sunspeaker — `{4}{R}{W}` 4/6 Legendary Minotaur Cleric.
 //!
 //! "Red instant and sorcery spells you control have lifelink." — a static

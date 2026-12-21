@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nael, Avizoa Aeronaut — `{2}{G}{U}` 2/4 Legendary Elf Scout with Flying.
 //! Domain — "Whenever Nael deals combat damage to a player, look at the
 //! top X cards of your library, where X is the number of basic land types

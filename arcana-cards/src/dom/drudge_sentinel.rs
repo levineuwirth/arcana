@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drudge Sentinel — `{2}{B}` 2/1 black Skeleton Warrior.
 //! "{3}: Tap this creature. It gains indestructible until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani's Pridemate — `{1}{W}` 2/2 Cat Soldier. "Whenever you
 //! gain life, put a +1/+1 counter on this creature." Canonical
 //! life-gain trigger that scales counters on itself.

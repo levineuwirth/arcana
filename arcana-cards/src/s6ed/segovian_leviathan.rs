@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Segovian Leviathan — `{4}{U}` 3/3 Leviathan with Islandwalk.
 //! Legends uncommon; a blue sea creature that can't be blocked as
 //! long as the defending player controls an Island.

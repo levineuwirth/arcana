@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voldaren Bloodcaster // Bloodbat Summoner — `{1}{B}` Vampire Wizard 2/1 with Flying.
 //! Front: Flying.
 //!   Whenever this creature or another nontoken creature you control dies, create a Blood token.

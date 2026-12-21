@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teneb, the Harvester — `{3}{W}{B}{G}` 6/6 Legendary Dragon.
 //! Flying.
 //! Whenever Teneb deals combat damage to a player, you may pay {2}{B}. If you

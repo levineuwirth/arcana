@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Forgotten Pharaohs — `{2}` 0/4 Artifact Creature — Wall.
 //! Defender.
 //! {T}: This creature deals 1 damage to target player or planeswalker.

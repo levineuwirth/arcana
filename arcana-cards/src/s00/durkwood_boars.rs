@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Durkwood Boars — vanilla 4/4 green creature for `{4}{G}`.
 //! No abilities; a Boar with balanced stats for five mana.
 

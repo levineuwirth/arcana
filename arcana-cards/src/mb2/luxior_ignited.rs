@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Luxior, Ignited — `{4}` Legendary Artifact Planeswalker —
 //! Equipment Luxior. Colorless.
 //!

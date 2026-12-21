@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Omnath, Locus of Mana — `{2}{G}` 1/1 Legendary Elemental.
 //! "You don't lose unspent green mana as steps and phases end."
 //! "Omnath gets +1/+1 for each unspent green mana you have."

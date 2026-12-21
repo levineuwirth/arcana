@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jetmir's Garden — Land — Mountain Forest Plains.
 //! "({T}: Add {R}, {G}, or {W}.)" — intrinsic to its basic land
 //! subtypes, wired as three mana abilities. "This land enters tapped."

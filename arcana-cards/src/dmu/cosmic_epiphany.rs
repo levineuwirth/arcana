@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cosmic Epiphany — `{4}{U}{U}` sorcery. "Draw cards equal to the number
 //! of instant and sorcery cards in your graveyard."
 

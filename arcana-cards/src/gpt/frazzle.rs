@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frazzle — `{3}{U}` instant. "Counter target nonblue spell."
 
 use arcana_core::effects::Effect;

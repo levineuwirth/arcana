@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Intervening-if condition prelude (CR 603.4).
 //!
 //! A small, **total, panic-free, read-only** set of boolean predicates

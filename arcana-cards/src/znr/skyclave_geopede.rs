@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyclave Geopede — `{2}{R}` 3/1 Insect with Trample.
 //! "Landfall — Whenever a land you control enters, this creature gets +2/+2
 //!  until end of turn."

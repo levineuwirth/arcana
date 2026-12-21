@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lavabrink Floodgates — `{3}{R}` artifact (Zendikar Rising, 2020).
 //! "{T}: Add {R}{R}." and "At the beginning of each player's upkeep,
 //! that player may put a doom counter on this artifact or remove a

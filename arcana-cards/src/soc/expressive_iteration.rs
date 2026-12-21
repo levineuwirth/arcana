@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Expressive Iteration — `{U}{R}` sorcery. "Look at the top three
 //! cards of your library. Put one of them into your hand, put one of
 //! them on the bottom of your library, and exile one of them. You may

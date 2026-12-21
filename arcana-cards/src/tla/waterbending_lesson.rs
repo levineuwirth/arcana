@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Waterbending Lesson — `{3}{U}` sorcery — Lesson. "Draw three
 //! cards. Then discard a card unless you waterbend {2}."
 

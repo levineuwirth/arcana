@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider-Punk — `{1}{R}` 2/1 Legendary Spider Human Hero with Riot.
 //! Static abilities (other Spiders have riot; spells/abilities can't be
 //! countered; damage can't be prevented) are GAP'd — none are expressible

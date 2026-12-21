@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saiba Trespassers — `{4}{U}` 3/5 blue Artifact Creature — Moonfolk Rogue.
 //! "Channel — {3}{U}, Discard this card: Tap up to two target creatures you don't
 //! control. Those creatures don't untap during their controller's next untap step."

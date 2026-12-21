@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scorn Effigy — `{3}` 2/3 colorless Artifact Creature — Scarecrow.
 //! Has Foretell {0} (keyword not yet in engine API; best-effort stub).
 //!

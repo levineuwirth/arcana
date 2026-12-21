@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Isolated Watchtower — nonbasic land.
 //! "{T}: Add {C}." and "{2}, {T}: Scry 1, then you may reveal the top
 //! card of your library. If a basic land card is revealed this way,

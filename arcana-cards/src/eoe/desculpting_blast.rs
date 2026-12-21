@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desculpting Blast — `{1}{U}` instant. "Return target nonland
 //! permanent to its owner's hand. If it was attacking, create a 1/1
 //! colorless Drone artifact creature token with flying and 'This token

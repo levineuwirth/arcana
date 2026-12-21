@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Replay viewer + sample generator for [`GameRecord`]s — the observability
 //! tool. `selfplay <out.json> [seed] [mc|pimc|ismcts|random]` plays a self-play
 //! game and writes its record; `replay <record.json>` re-derives and renders it

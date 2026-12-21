@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beetle, Legacy Criminal — `{3}{U}` 3/3 Legendary Creature — Human Rogue
 //! Villain. Flying.
 //!

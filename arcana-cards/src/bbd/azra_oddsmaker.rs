@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azra Oddsmaker — `{1}{B}{R}` 3/3 black-red Azra Warrior creature.
 //! "At the beginning of combat on your turn, you may discard a card. If you do, choose a
 //! creature. Whenever that creature deals combat damage to a player this turn, you draw

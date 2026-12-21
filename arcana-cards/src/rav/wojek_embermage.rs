@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wojek Embermage — `{3}{R}` 1/2 red Human Wizard.
 //! "Radiance — {T}: This creature deals 1 damage to target creature and
 //! each other creature that shares a color with it."

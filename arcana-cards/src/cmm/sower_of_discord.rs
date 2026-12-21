@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sower of Discord — `{4}{B}{B}` 6/6 Demon.
 //! Flying.
 //! As this creature enters, choose two players.

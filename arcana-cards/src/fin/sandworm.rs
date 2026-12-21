@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sandworm — `{4}{R}` 5/4 Creature — Worm.
 //!
 //! * Haste (keyword).

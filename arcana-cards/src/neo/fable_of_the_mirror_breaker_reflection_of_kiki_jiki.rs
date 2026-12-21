@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fable of the Mirror-Breaker // Reflection of Kiki-Jiki
 //! (transforming Saga, layout "transform")
 //!

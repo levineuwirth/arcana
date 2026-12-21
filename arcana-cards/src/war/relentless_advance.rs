@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Relentless Advance — `{3}{U}` sorcery. "Amass Zombies 3." (Put three
 //! +1/+1 counters on an Army you control. It's also a Zombie. If you
 //! don't control an Army, create a 0/0 black Zombie Army creature token

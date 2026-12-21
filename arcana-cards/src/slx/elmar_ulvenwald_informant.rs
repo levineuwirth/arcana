@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elmar, Ulvenwald Informant — `{1}{R}{G}` 3/2 Legendary Human.
 //! Haste.
 //! Whenever you cast your second spell each turn, untap target creature, then

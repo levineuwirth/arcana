@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilded Lotus — `{5}` artifact (Mirrodin, 2003).
 //! "{T}: Add three mana of any one color." Modeled as five mana
 //! abilities, one per WUBRG color, each adding three pips of that color

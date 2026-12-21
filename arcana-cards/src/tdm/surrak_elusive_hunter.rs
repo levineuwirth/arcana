@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surrak, Elusive Hunter — `{2}{G}` 4/3 Legendary Human Warrior with Trample.
 //!
 //! "This spell can't be countered.

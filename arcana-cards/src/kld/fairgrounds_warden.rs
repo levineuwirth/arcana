@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fairgrounds Warden — `{2}{W}` 1/3 white Dwarf Soldier. "When this creature enters,
 //! exile target creature an opponent controls until this creature leaves the battlefield."
 //! Wired via Effect::ExileUntilSourceLeaves — the engine returns the exiled

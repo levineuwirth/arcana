@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jarl of the Forsaken — `{3}{B}` 3/2 Creature — Zombie Cleric with Flash.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pearl Lake Warden // Nesting Instinct — `{3}{U}` // `{2}{G}` blue Adventure creature.
 //! Creature: 4/5 Dragon. "As long as this card is the top card of your library, you may look at it and cast it." Flying.
 //! Adventure (Nesting Instinct — Sorcery): Seek a land card and put it onto the battlefield.

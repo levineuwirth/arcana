@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boggart Arsonists — `{2}{R}` 2/1 red Goblin Rogue with Plainswalk.
 //! "{2}{R}, Sacrifice this creature: Destroy target Scarecrow or Plains."
 

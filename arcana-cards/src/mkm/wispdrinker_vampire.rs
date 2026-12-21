@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wispdrinker Vampire — `{2}{W}{B}` 2/4 Vampire Rogue with Flying.
 //! "Whenever another creature you control with power 2 or less enters,
 //! each opponent loses 1 life and you gain 1 life."

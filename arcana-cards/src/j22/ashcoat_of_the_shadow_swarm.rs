@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashcoat of the Shadow Swarm — `{3}{B}` 3/4 Legendary Rat Warlock.
 //! "Whenever Ashcoat attacks or blocks, other Rats you control get
 //! +X/+X until end of turn, where X is the number of Rats you control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Game-state-INDEPENDENT card-knowledge layer over the catalog. Where
 //! [`crate::view::CardView`] projects a live *object* (a card on the battlefield
 //! or in a hand), [`CardInfo`] projects a card *type* straight from its

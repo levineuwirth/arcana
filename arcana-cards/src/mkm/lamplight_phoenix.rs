@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lamplight Phoenix — `{1}{R}{R}` 3/3 red Phoenix with Flying.
 //! Dies trigger ("you may exile it and collect evidence 4; if you do, return this
 //! card to the battlefield tapped") combines an optional graveyard-exile cost

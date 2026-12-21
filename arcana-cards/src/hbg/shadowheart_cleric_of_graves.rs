@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadowheart, Cleric of Graves — `{1}{B}{B}` 4/4 Legendary Creature —
 //! Human Elf Cleric. Deathtouch, lifelink.
 //! At the beginning of your end step, Shadowheart deals 1 damage to each player.

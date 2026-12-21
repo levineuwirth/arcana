@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armored Scrapgorger — `{1}{G}` 0/3 Phyrexian Beast.
 //! "This creature gets +3/+0 as long as it has three or more oil counters on
 //! it." (conditional static P/T — GAP'd)

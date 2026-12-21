@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Vipers — `{2}{B}` 2/4 Snake Wall with Defender.
 //!
 //! * Defender.

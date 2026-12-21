@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spike Jester — `{B}{R}` 3/1 Goblin Warrior with Haste.
 //!
 //! # Rules references

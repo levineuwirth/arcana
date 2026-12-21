@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archangel of Thune — `{3}{W}{W}` 3/4 white Angel with Flying and
 //! Lifelink. "Whenever you gain life, put a +1/+1 counter on each
 //! creature you control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kei Takahashi — `{2}{G}{W}` 2/2 green/white Legendary Human Cleric.
 //! "{T}: Prevent the next 2 damage that would be dealt to target creature this turn."
 

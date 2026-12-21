@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heroes of Kamigawa — `{1}{W}{U}{B}` Legendary Planeswalker — Kaito
 //! Wanderer, starting loyalty 5. W/U/B.
 //!

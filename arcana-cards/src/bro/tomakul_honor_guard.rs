@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tomakul Honor Guard — `{1}{G}` 3/1 Human Soldier with Ward {2}
 //! (Dominaria United, common).
 //!

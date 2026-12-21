@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Personal Decoy — `{5}{W}{U}` Planeswalker — Duck.
 //!
 //! Statics (GAP'd — not loyalty abilities):

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brothers of Fire — `{1}{R}{R}` 2/2 red Human Shaman.
 //! "{1}{R}{R}: This creature deals 1 damage to any target and 1 damage to you."
 

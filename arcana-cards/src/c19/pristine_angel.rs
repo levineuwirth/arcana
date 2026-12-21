@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pristine Angel — `{4}{W}{W}` 4/4 white Angel with Flying.
 //! "As long as this creature is untapped, it has protection from artifacts
 //!  and from each color." (static — GAP'd; protection is unsupported)

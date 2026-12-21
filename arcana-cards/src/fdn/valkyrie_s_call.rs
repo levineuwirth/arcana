@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valkyrie's Call — `{3}{W}{W}` enchantment.
 //! "Whenever a nontoken, non-Angel creature you control dies, return
 //! that card to the battlefield under its owner's control with a

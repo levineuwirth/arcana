@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dundoolin Weaver — `{1}{G}` 2/1 green Kithkin Druid. "When this creature enters,
 //! if you control three or more creatures, return target permanent card from your
 //! graveyard to your hand."

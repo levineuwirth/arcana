@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gloryheath Lynx — `{1}{W}` 2/3 Cat Mount with Lifelink and Saddle 2.
 //!
 //! * Lifelink (keyword).

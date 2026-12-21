@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volunteer Militia — vanilla 1/2 white creature for `{W}`.
 //! Human Soldier with no abilities; pure stats.
 

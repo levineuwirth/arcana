@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Miara, Thorn of the Glade — `{1}{B}` 1/2 Legendary Elf Scout.
 //! "Whenever Miara or another Elf you control dies, you may pay {1} and
 //! 1 life. If you do, draw a card." Partner.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cruel Sadist — `{B}` 1/1 Human Assassin.
 //! `{B}, {T}, Pay 1 life: Put a +1/+1 counter on this creature.`
 //! `{2}{B}, {T}, Remove X +1/+1 counters from this creature: It deals

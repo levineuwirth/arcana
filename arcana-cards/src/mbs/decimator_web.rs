@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Decimator Web — `{4}` artifact (Mirrodin Besieged, 2011).
 //! "{4}, {T}: Target opponent loses 2 life, gets a poison counter,
 //! then mills six cards."

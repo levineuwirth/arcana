@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyroclastic Hellion — `{4}{R}` 4/5 Creature — Hellion.
 //! "When this creature enters, you may return a land you control to its owner's hand. When you do, this creature deals 2 damage to each opponent."
 

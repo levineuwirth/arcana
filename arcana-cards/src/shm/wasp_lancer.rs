@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wasp Lancer — `{U/B}{U/B}{U/B}` 3/2 Faerie Soldier with Flying.
 //! A hybrid blue-black creature from Shadowmoor; all three mana symbols
 //! are hybrid, making the card both blue and black.

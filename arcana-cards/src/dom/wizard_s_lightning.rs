@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wizard's Lightning — `{2}{R}` instant.
 //! This spell costs {2} less to cast if you control a Wizard.
 //! Wizard's Lightning deals 3 damage to any target.

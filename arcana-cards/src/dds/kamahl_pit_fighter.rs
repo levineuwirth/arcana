@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kamahl, Pit Fighter — `{4}{R}{R}` 6/1 Legendary Human Barbarian.
 //!
 //! Haste

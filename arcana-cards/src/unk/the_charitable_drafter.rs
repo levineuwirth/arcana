@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Charitable Drafter — `{4}{U}{U}` 3/5 Legendary Human Wizard.
 //! ETB: create a 1/1 white Dog token, then a booster-draft sequence (GAP).
 //! Static: creatures you control have a mana ability (GAP).

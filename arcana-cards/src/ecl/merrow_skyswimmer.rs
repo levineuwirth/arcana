@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merrow Skyswimmer — `{3}{W/U}{W/U}` 2/2 Merfolk Soldier.
 //!
 //! Oracle:

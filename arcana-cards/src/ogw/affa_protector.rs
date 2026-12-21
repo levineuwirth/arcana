@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Affa Protector — `{2}{W}` 1/4 Human Soldier Ally with Vigilance.
 //!
 //! # Rules references

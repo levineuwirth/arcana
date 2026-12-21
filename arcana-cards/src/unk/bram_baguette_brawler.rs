@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bram, Baguette Brawler — `{1}{W}` 2/2 Legendary Creature — Human Peasant.
 //! When Bram, Baguette Brawler enters the battlefield, create a Food token.
 //! Each noncreature Food you control is an Equipment with equip {1} and

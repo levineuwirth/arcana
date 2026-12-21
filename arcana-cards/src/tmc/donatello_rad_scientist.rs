@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Donatello, Rad Scientist — `{5}{U}` 5/6 Legendary Mutant Ninja Turtle.
 //! Vigilance.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphinx of New Prahv — `{W}{W}{U}{U}` 4/3 Sphinx with Flying and Vigilance.
 //! "Spells your opponents cast that target this creature cost {2} more to
 //!  cast."

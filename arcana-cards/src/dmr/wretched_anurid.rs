@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wretched Anurid — `{1}{B}` 3/3 black Zombie Frog Beast creature. "Whenever
 //! another creature enters, you lose 1 life."
 

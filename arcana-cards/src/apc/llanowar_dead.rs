@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Llanowar Dead — `{B}{G}` 2/2 black/green Zombie Elf.
 //! `{T}: Add {B}.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ember Gale — `{3}{R}` sorcery. Creatures target player controls
 //! can't block this turn. Deals 1 damage to each white and/or blue
 //! creature that player controls.

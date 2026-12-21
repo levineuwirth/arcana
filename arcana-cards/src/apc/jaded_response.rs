@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jaded Response — `{1}{U}` instant. "Counter target spell if it
 //! shares a color with a creature you control."
 

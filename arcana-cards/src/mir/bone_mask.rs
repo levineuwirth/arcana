@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bone Mask — `{4}` artifact (Mercadian Masques).
 //! "{2}, {T}: The next time a source of your choice would deal damage to
 //! you this turn, prevent that damage. Exile cards from the top of your

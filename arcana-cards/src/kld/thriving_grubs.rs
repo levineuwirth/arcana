@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thriving Grubs — `{1}{R}` 2/1 red Gremlin.
 //! ETB: "you get {E}{E}." Attack: "you may pay {E}{E}. If you do, put a
 //! +1/+1 counter on it." (energy payment as a cost is not modeled.)

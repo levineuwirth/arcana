@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Hatchling — `{1}{R}` 0/1 Dragon with Flying.
 //! "{R}: This creature gets +1/+0 until end of turn."
 

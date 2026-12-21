@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cryptic Trilobite — `{X}{X}` 0/0 Trilobite.
 //!
 //! This creature enters with X +1/+1 counters on it.

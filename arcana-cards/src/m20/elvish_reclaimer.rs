@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Reclaimer — `{G}` 1/2 Elf Warrior.
 //! "This creature gets +2/+2 as long as there are three or more land cards
 //! in your graveyard." (static — GAP'd here)

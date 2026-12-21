@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grief Tyrant — `{5}{B/R}` 8/8 Horror (B/R). Enters with four -1/-1
 //! counters (static enters-with → GAP). When it dies, put a -1/-1 counter on
 //! target creature for each -1/-1 counter on this creature.

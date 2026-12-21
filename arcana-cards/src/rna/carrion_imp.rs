@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carrion Imp — `{3}{B}` 2/3 Imp with Flying.
 //! "When this creature enters, you may exile target creature card from a graveyard.
 //! If you do, you gain 2 life."

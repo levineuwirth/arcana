@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arboreal Grazer — `{G}` 0/3 Creature — Sloth Beast (green).
 //!
 //! * Reach.

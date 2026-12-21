@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stoic Grove-Guide — `{4}{B/G}` 5/4 black/green Elf Druid.
 //! "{1}{B/G}, Exile this card from your graveyard: Create a 2/2 black and green Elf
 //! creature token. Activate only as a sorcery."

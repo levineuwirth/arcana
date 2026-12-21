@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pore Over the Pages — `{3}{U}{U}` sorcery. "Draw three cards,
 //! untap up to two lands, then discard a card." Untap-up-to-two
 //! land choice isn't a target; emit draw + discard, GAP the untap.

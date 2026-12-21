@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brightling — `{1}{W}{W}` 3/3 Shapeshifter.
 //! `{W}: This creature gains vigilance until end of turn.`
 //! `{W}: This creature gains lifelink until end of turn.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oxidda Scrapmelter — `{3}{R}` 3/3 red Beast.
 //! "When this creature enters, destroy target artifact."
 

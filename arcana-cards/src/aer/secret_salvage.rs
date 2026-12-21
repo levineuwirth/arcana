@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Secret Salvage — `{3}{B}{B}` sorcery. "Exile target nonland card
 //! from your graveyard. Search your library for any number of cards
 //! with the same name as that card, reveal them, put them into your

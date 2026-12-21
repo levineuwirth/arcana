@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conductor of Cacophony — `{3}{B}` 2/1 black Demon.
 //!
 //! * "This creature enters with two +1/+1 counters on it." — modeled as

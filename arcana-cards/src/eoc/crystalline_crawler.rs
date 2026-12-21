@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crystalline Crawler — `{4}` 1/1 Artifact Creature — Construct.
 //! Converge — enters with a +1/+1 counter for each color of mana spent.
 //! Remove a +1/+1 counter from this creature: Add one mana of any color.

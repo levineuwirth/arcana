@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razorlash Transmogrant — `{2}` 3/1 Artifact Creature — Zombie.
 //! This creature can't block. (static — GAP, no permanent can't-block static.)
 //! {4}{B}{B}: Return this card from your graveyard to the battlefield with a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anavolver — `{3}{G}` 3/3 Volver with Kicker {1}{U} and/or {B}.
 //! "If this creature was kicked with its {1}{U} kicker, it enters with two
 //! +1/+1 counters on it and with flying. If kicked with its {B} kicker, it

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cryptek — `{3}{B}` 3/3 black Artifact Creature — Necron Wizard.
 //! "{1}{B}, {T}: Choose another target artifact creature you control. When
 //! that creature dies this turn, return it to the battlefield tapped under

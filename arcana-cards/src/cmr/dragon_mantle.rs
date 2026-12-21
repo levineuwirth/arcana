@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Mantle — `{R}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw a card. Enchanted
 //! creature has \"{R}: This creature gets +1/+0 until end of turn.\""

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spatial Contortion — `{1}{C}` colorless instant. "Target creature gets
 //! +3/-3 until end of turn."
 

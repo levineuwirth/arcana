@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rubinia Soulsinger — `{2}{G}{W}{U}` 2/3 Legendary Faerie.
 //!
 //! Oracle:

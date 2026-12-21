@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Freyalise Supplicant — `{1}{G}` 1/1 green Human Cleric.
 //! "{T}, Sacrifice a red or white creature: This creature deals damage to
 //! any target equal to half the sacrificed creature's power, rounded down."

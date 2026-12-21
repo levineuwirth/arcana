@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crackleburr — `{1}{U/R}{U/R}` 2/2 Elemental.
 //! {U/R}{U/R}, {T}, Tap two untapped red creatures you control: This
 //! creature deals 3 damage to any target.

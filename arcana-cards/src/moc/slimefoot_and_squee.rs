@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slimefoot and Squee — `{B}{R}{G}` 3/3 Legendary Fungus Goblin.
 //! "Whenever Slimefoot and Squee enters or attacks, create a 1/1 green
 //!  Saproling creature token.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crimson Mage — `{1}{R}` 2/1 red Human Shaman.
 //! "{R}: Target creature you control gains haste until end of turn."
 

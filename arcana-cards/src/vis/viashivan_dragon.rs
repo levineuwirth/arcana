@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashivan Dragon — `{2}{R}{R}{G}{G}` 4/4 Dragon with Flying.
 //! {R}: This creature gets +1/+0 until end of turn.
 //! {G}: This creature gets +0/+1 until end of turn.

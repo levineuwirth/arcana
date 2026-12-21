@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magitek Infantry — `{W}` 1/1 white Artifact Creature — Robot Soldier.
 //! This creature gets +1/+0 as long as you control another artifact. (static — GAP)
 //! {2}{W}: Search your library for a card named Magitek Infantry, put it onto

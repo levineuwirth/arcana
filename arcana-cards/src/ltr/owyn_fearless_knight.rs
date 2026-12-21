@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Éowyn, Fearless Knight — `{2}{R}{W}` 3/4 Legendary Human Knight.
 //!
 //! Oracle:

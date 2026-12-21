@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kapow! — `{2}{G}` sorcery. "Put a +1/+1 counter on target creature
 //! you control. It fights target creature an opponent controls."
 //!

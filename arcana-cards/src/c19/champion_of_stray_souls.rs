@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Champion of Stray Souls — `{4}{B}{B}` 4/4 Skeleton Warrior.
 //!
 //! * `{3}{B}{B}, {T}, Sacrifice X other creatures: Return X target creature

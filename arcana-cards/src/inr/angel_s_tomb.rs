@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel's Tomb — `{3}` artifact (Magic Origins).
 //! "Whenever a creature you control enters, you may have this
 //! artifact become a 3/3 white Angel artifact creature with flying

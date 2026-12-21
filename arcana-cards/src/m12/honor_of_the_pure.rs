@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Honor of the Pure — `{1}{W}` enchantment. "White creatures you
 //! control get +1/+1." Filtered layer-7c anthem.
 //!

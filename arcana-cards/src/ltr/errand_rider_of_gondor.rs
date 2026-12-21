@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Errand-Rider of Gondor — `{2}{W}` 3/2 white Human Soldier creature.
 //! "When this creature enters, draw a card. Then if you don't control a legendary
 //! creature, put a card from your hand on the bottom of your library."

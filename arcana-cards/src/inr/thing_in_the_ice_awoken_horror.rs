@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thing in the Ice // Awoken Horror — `{1}{U}` Horror 0/4 with Defender.
 //! Enters with four ice counters on it. Whenever you cast an instant or
 //! sorcery spell, remove an ice counter from this creature. Then if it has

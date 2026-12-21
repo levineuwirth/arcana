@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aphetto Alchemist — `{1}{U}` 1/2 Human Wizard.
 //! "{T}: Untap target artifact or creature."
 //! "Morph {U}" (Morph is not in the supported keyword surface — GAP'd).

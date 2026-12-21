@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Professor of Zoomancy — `{3}{G}` 4/3 green Bear Druid.
 //! "When Professor of Zoomancy enters the battlefield, create a 1/1 black
 //! and green Pest creature token with 'When this creature dies, you gain

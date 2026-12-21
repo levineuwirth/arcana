@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cobbled Lancer — `{U}` 3/3 Creature — Zombie Horse.
 //! As an additional cost to cast this spell, exile a creature card from your
 //! graveyard.

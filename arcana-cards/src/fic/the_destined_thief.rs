@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Destined Thief — `{2}{U}` legendary 2/2 Human Rogue.
 //! "The Destined Thief can't be blocked." (static — GAP'd below)
 //! "{U}, {T}: Another target creature you control can't be blocked this turn."

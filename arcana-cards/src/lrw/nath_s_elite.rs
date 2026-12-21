@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nath's Elite — `{4}{G}` 4/2 Elf Warrior.
 //! All creatures able to block this creature do so. (Lure static — GAP)
 //! When this creature enters, clash with an opponent. If you win, put a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Embrace the Paradox — `{3}{G}{U}` instant. "Draw three cards. You
 //! may put a land card from your hand onto the battlefield tapped."
 

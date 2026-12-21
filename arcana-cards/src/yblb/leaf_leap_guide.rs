@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leaf-Leap Guide — `{G}{U}` 1/1 Frog Scout with Vigilance.
 //! Trigger present (another creature you control enters); GAP:
 //! "Leaf-Leap Guide and that creature perpetually get +1/+1" — the

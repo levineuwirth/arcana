@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hurler Cyclops — `{3}{R}{R}` 5/4 red Cyclops. "{1}, Sacrifice another
 //! creature: This creature deals 1 damage to any target."
 //!

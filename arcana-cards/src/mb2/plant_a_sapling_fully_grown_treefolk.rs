@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plant a Sapling // Fully-Grown Treefolk — `{G}` transforming DFC.
 //! Front (Plant a Sapling — Sorcery):
 //!   Search your library for a basic land card, reveal it, put it into your hand,

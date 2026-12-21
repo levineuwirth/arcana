@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inflation Station — artifact — Contraption (Unstable, 2017).
 //! "Whenever you crank this Contraption, target creature gets +3/+3
 //! until end of turn."

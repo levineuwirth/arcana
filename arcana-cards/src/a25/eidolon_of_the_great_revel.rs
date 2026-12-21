@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eidolon of the Great Revel — `{R}{R}` 2/2 red enchantment creature (Spirit).
 //! "Whenever a player casts a spell with mana value 3 or less, this creature
 //! deals 2 damage to that player."

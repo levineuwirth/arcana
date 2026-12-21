@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Millicent, Restless Revenant — `{5}{W}{U}` 4/4 Legendary Spirit Soldier with Flying.
 //! (Affinity for Spirits is a cost-reduction static — not expressible — GAP.)
 //! "Whenever Millicent or another nontoken Spirit you control dies or deals combat damage

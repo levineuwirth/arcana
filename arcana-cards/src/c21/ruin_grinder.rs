@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruin Grinder — `{5}{R}` 7/4 Artifact Creature — Construct.
 //!
 //! Oracle:

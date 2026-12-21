@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dáin's Company — `{R}{W}` 2/2 Dwarf Warrior.
 //! "This creature has lifelink as long as you control another Dwarf.
 //! When this creature enters, look at the top four cards of your library. You

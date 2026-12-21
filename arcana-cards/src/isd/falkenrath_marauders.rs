@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Falkenrath Marauders — `{3}{R}{R}` 2/2 Creature — Vampire Warrior.
 //!
 //! Oracle:

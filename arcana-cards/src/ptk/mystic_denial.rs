@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mystic Denial — `{1}{U}{U}` instant. "Counter target creature or
 //! sorcery spell."
 

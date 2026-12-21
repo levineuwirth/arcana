@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tundra Wolves — `{W}` 1/1 Wolf with First Strike.
 //!
 //! # Rules references

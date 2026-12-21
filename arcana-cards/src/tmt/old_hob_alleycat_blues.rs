@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Old Hob, Alleycat Blues — `{4}{R}` 4/4 Legendary Creature — Cat Mutant Rebel.
 //!
 //! At the beginning of combat on your turn, create a 2/2 red Mutant creature

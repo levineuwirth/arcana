@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pillage — `{1}{R}{R}` sorcery. "Destroy target artifact or land. It
 //! can't be regenerated."
 

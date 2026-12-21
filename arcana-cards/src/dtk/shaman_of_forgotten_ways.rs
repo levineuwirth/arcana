@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shaman of Forgotten Ways — `{2}{G}` 2/3 Human Shaman.
 //! "{T}: Add two mana in any combination of colors. Spend this mana only to
 //! cast creature spells." and "Formidable — {9}{G}{G}, {T}: Each player's life

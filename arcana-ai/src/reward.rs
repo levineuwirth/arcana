@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reward computation for RL training.
 //!
 //! v0 ships **sparse-only**: `+1.0` for the perspective player on a

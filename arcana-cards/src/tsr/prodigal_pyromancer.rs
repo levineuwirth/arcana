@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prodigal Pyromancer — `{2}{R}` 1/1 red Human Wizard. "{T}: This
 //! creature deals 1 damage to any target." The canonical pinger
 //! archetype: a tap activation with an any-target damage payload.

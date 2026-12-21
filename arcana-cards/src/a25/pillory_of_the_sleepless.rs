@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pillory of the Sleepless — `{1}{W}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack or block.
 //! Enchanted creature has \"At the beginning of your upkeep, you lose 1

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lavabrink Venturer — `{2}{W}` 3/3 Human Soldier.
 //! "As this creature enters, choose odd or even. This creature has
 //!  protection from each mana value of the chosen quality."

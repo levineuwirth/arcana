@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herald of Dromoka — `{1}{W}` 2/2 Human Warrior with Vigilance.
 //! "Other Warrior creatures you control have vigilance."
 //!

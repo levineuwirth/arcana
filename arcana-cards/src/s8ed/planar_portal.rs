@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Planar Portal — `{6}` artifact (Invasion, 2000).
 //! "{6}, {T}: Search your library for a card, put that card into your
 //! hand, then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulherder — `{1}{W}{U}` 1/1 Spirit.
 //! "Whenever a creature is exiled from the battlefield, put a +1/+1 counter
 //!  on this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emissary of Sunrise — `{2}{W}` 2/1 Human Cleric with First strike.
 //! "When this creature enters, it explores."
 //!

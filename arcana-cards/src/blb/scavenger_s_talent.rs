@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scavenger's Talent — `{B}` black Enchantment — Class.
 //! Level 1: "Whenever one or more creatures you control die, create a Food
 //!           token. Once per turn."

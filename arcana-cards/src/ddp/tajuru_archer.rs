@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tajuru Archer — `{2}{G}` 1/2 green Elf Archer Ally.
 //! "Whenever this creature or another Ally enters the battlefield under your control, you
 //! may have Tajuru Archer deal damage equal to the number of Allies you control to target

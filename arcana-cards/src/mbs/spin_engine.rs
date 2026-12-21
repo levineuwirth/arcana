@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spin Engine — `{3}` 3/1 colorless Artifact Creature — Construct.
 //! "{R}: Target creature can't block this creature this turn."
 //! GAP: "can't block this creature" (specific creature blocking restriction) —

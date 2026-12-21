@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Palladium Myr — `{3}` 2/2 colorless Artifact Creature — Myr.
 //! "{T}: Add {C}{C}."
 

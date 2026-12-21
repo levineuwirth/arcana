@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Novablast Wurm — `{3}{G}{G}{W}{W}` 7/7 green/white Wurm.
 //! "Whenever this creature attacks, destroy all other creatures."
 

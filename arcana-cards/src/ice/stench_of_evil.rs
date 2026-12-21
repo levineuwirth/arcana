@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stench of Evil — `{2}{B}{B}` sorcery. "Destroy all Plains. For
 //! each land destroyed this way, Stench of Evil deals 1 damage to
 //! that land's controller unless they pay {2}." We can ForEach the

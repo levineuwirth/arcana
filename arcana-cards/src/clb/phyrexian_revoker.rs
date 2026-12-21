@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Revoker — `{2}` 2/1 Artifact Creature — Phyrexian Horror.
 //! As this creature enters, choose a nonland card name.
 //! Activated abilities of sources with the chosen name can't be activated.

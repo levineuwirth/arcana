@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chambered Nautilus — `{2}{U}` 2/2 blue creature. "Whenever this creature
 //! becomes blocked, you may draw a card."
 

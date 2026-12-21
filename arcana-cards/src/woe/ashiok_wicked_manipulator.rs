@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashiok, Wicked Manipulator — `{3}{B}{B}` Legendary Planeswalker —
 //! Ashiok, starting loyalty 5. Black.
 //!

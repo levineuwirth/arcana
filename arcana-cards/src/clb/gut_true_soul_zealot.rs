@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gut, True Soul Zealot — `{2}{R}` 2/2 Legendary Goblin Shaman.
 //!
 //! Oracle:

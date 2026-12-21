@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bile Urchin — `{B}` 1/1 black Spirit. "Sacrifice this creature: Target
 //! player loses 1 life."
 

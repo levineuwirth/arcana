@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earth Rumble Wrestlers — `{3}{R/G}` 3/4 Human Warrior Performer.
 //! Reach. "This creature gets +1/+0 and has trample as long as you control
 //!  a land creature or a land entered the battlefield under your control

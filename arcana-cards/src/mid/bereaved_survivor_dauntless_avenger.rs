@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bereaved Survivor // Dauntless Avenger
 //!
 //! Front: {2}{W} Creature — Human Peasant 2/1.

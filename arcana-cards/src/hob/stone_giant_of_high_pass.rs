@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stone-Giant of High Pass — `{5}{R}{R}` 7/7 Giant.
 //! "Whenever this creature enters or attacks, create a 3/1 colorless Wall
 //! artifact creature token with defender named Stone Boulder."

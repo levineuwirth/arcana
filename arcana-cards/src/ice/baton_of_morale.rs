@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baton of Morale — `{2}` artifact (Alpha).
 //! "{2}: Target creature gains banding until end of turn."
 

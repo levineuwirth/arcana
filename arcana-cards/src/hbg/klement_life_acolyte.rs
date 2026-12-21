@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Klement, Life Acolyte — `{1}{W}{W}` 3/3 Legendary Tiefling Cleric with Lifelink.
 //! "When this creature specializes, you get a one-time boon with 'When you cast
 //!  a creature spell, that creature enters with a lifelink counter on it.'"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volcanic Upheaval — `{3}{R}` instant. "Destroy target land."
 
 use arcana_core::effects::Effect;

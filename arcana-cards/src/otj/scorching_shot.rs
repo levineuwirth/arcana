@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scorching Shot — `{R}{R}` sorcery. "Scorching Shot deals 5 damage to
 //! target creature."
 

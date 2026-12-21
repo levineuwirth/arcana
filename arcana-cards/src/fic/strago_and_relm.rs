@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strago and Relm — `{2}{R}` 1/3 red Legendary Human Wizard.
 //! "Sketch and Lore — {2}{R}, {T}: Target opponent exiles cards from the top of their
 //! library until they exile an instant, sorcery, or creature card. You may cast that

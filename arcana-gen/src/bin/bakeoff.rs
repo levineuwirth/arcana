@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! `cargo run -p arcana-gen --bin bakeoff` — bake-off CLI.
 //!
 //! Minimal argument parser (no `clap` dep; the flag set is small and

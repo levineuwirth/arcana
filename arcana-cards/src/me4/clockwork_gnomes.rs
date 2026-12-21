@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clockwork Gnomes — `{4}` 2/2 colorless Artifact Creature — Gnome.
 //! "{3}, {T}: Regenerate target artifact creature."
 

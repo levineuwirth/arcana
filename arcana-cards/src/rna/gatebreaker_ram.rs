@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gatebreaker Ram — `{2}{G}` 2/2 Sheep.
 //! "This creature gets +1/+1 for each Gate you control." (dynamic static — GAP)
 //! "As long as you control two or more Gates, it has vigilance and trample."

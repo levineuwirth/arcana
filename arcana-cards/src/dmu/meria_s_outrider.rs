@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meria's Outrider — `{4}{R}` 4/4 Elf Archer with Reach.
 //! Domain — When this creature enters, it deals damage to each opponent
 //! equal to the number of basic land types among lands you control.

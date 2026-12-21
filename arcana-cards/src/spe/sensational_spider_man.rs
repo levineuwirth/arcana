@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sensational Spider-Man — `{1}{W}{U}` 3/3 white/blue Legendary Creature —
 //! Spider Human Hero. "Whenever Sensational Spider-Man attacks, tap target
 //! creature defending player controls and put a stun counter on it. Then you

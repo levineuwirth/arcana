@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Long River Lurker — `{2}{U}` 2/3 blue Frog Scout with Ward {1}.
 //! "Other Frogs you control have ward {1}.
 //!  When this creature enters, target creature you control can't be blocked

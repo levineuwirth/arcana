@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra, Torch of Defiance — `{2}{R}{R}` Legendary Planeswalker — Chandra, starting loyalty 4.
 //!
 //! +1: Exile the top card of your library. You may cast that card. If you

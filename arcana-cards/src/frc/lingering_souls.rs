@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lingering Souls — `{2}{W}` sorcery. "Create two 1/1 white Spirit
 //! creature tokens with flying. Flashback {1}{B}"
 

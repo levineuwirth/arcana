@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Carp — vanilla 2/5 blue creature for `{4}{U}`.
 //! A Fish with no abilities; pure stats.
 

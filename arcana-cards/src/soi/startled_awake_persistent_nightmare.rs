@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Startled Awake // Persistent Nightmare (transforming DFC).
 //!
 //! Front (Startled Awake — Sorcery): Target opponent mills thirteen cards.

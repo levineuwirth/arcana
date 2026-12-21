@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vault Robber — `{1}{R}` 1/3 Dwarf Rogue.
 //! `{1}, {T}, Exile a creature card from your graveyard: Create a Treasure token.`
 //! GAP: "Exile a creature card from your graveyard" as activation cost — ActivationCost

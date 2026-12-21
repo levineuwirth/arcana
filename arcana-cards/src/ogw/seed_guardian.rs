@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seed Guardian — `{2}{G}{G}` 3/4 Elemental with Reach.
 //! "Reach.
 //!  When this creature dies, create an X/X green Elemental creature token,

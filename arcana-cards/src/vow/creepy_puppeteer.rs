@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Creepy Puppeteer — `{3}{R}` 4/3 Human Rogue with Haste.
 //! "Haste. Whenever this creature attacks, if you attacked with exactly one
 //! other creature this combat, you may have that creature's base power and

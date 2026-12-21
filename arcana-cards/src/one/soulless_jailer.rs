@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulless Jailer — `{2}` 0/4 Artifact Creature — Phyrexian Golem.
 //! Permanent cards in graveyards can't enter the battlefield. Players can't
 //! cast noncreature spells from graveyards or exile. Both are static

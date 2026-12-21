@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Matsu-Tribe Sniper — `{1}{G}` 1/1 green Creature — Snake Warrior Archer.
 //! "{T}: This creature deals 1 damage to target creature with flying."
 //! "Whenever this creature deals damage to a creature, tap that creature and

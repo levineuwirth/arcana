@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaima, the Fractured Calm — `{2}{R}{G}` 3/3 red-green Legendary Creature — Spirit.
 //! "At the beginning of your end step, goad each creature your opponents control that's
 //! enchanted by an Aura you control. Put a +1/+1 counter on Kaima for each creature

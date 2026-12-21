@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Escape Protocol — `{1}{U}` enchantment.
 //! "Whenever you cycle a card, you may pay {1}. When you do, exile
 //! target artifact or creature you control, then return it to the

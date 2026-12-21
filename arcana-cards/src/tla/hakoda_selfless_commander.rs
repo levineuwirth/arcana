@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hakoda, Selfless Commander — `{3}{W}` 3/5 Legendary Human Warrior Ally with
 //! Vigilance.
 //! "You may look at the top card of your library any time.

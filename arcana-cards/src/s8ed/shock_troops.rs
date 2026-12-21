@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shock Troops — `{3}{R}` 2/2 Human Soldier. "Sacrifice this
 //! creature: It deals 2 damage to any target." A sacrifice-self
 //! activated ability with an any-target damage payload.

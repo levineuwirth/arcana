@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vaporous Djinn — `{2}{U}{U}` 3/4 Djinn with Flying.
 //!
 //! Oracle:

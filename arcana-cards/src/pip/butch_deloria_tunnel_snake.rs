@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Butch DeLoria, Tunnel Snake — `{1}{B}` 2/2 Legendary Human Rogue.
 //! Menace.
 //! "Tunnel Snakes Rule!" — Whenever Butch attacks, it gets +1/+1 until end of

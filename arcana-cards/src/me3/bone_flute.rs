@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bone Flute — `{3}` artifact.
 //! "{2}, {T}: All creatures get -1/-0 until end of turn."
 //! One activated ability: mana + tap cost; the resolver enumerates

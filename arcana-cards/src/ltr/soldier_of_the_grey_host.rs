@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soldier of the Grey Host — `{3}{W}` 2/2 Spirit Soldier.
 //! Flash, Flying.
 //! When this creature enters, target creature gets +2/+0 until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Outrider of Jhess — `{3}{U}` 2/2 Creature — Human Knight with Exalted.
 //! Shards of Alara common; a blue exalted creature that rewards attacking
 //! with a single creature each combat.

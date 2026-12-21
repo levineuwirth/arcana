@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Underground River — nonbasic land. "{T}: Add {C}." and "{T}: Add
 //! {U} or {B}. This land deals 1 damage to you."
 //!

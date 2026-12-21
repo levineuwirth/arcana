@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shimmer Myr — `{3}` 2/2 Artifact Creature — Myr with Flash.
 //! "You may cast artifact spells as though they had flash" is a static
 //! casting-permission ability with no engine primitive, so it is GAP'd.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armadillo Cloak — `{1}{G}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2 and has trample.
 //!  Whenever enchanted creature deals damage, you gain that much life."

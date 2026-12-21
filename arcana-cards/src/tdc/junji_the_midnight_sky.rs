@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Junji, the Midnight Sky — `{3}{B}{B}` 5/5 Legendary Dragon Spirit
 //! with Flying and Menace.
 //! When Junji dies, choose one —

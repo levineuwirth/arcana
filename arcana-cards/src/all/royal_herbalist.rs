@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Royal Herbalist — `{W}` 1/1 white Human Cleric.
 //! `{2}, Exile the top card of your library: You gain 1 life.`
 //!

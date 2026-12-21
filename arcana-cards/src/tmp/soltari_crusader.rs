@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soltari Crusader — `{2}{W}` 2/1 Soltari Knight.
 //! Shadow. `{1}{W}: This creature gets +1/+0 until end of turn.`
 //!

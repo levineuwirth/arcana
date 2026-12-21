@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skirk Fire Marshal — `{3}{R}{R}` 2/2 Goblin.
 //! "Protection from red"
 //! "Tap five untapped Goblins you control: This creature deals 10 damage to

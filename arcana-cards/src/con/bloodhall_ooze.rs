@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodhall Ooze — `{R}` 1/1 Ooze.
 //!
 //! Oracle: "At the beginning of your upkeep, if you control a black

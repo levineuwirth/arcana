@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Biomechan Engineer — `{G}{U}` 2/2 Insect Artificer.
 //! "When this creature enters, create a Lander token." (An artifact with
 //! "{2}, {T}, Sacrifice this token: Search your library for a basic land

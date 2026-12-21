@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quaketusk Boar — `{3}{R}{R}` 5/5 Elemental Boar with Reach, Trample, and Haste.
 //!
 //! # Rules references

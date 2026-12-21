@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kraven the Hunter — `{1}{B}{G}` 4/3 Legendary Human Warrior Villain.
 //!
 //! Oracle:

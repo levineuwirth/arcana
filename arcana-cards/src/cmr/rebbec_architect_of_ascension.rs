@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rebbec, Architect of Ascension — `{3}{W}` 3/4 Legendary Human Artificer.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Road Rage — `{R}` instant. "Road Rage deals X damage to target
 //! creature or planeswalker, where X is 2 plus the number of Mounts
 //! and Vehicles you control."

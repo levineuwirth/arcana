@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Will Kenrith — `{4}{U}{U}` Legendary Planeswalker — Will, starting loyalty 5.
 //!
 //! Partner with Rowan Kenrith / Partner — not in the usable keyword

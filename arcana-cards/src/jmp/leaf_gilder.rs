@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leaf Gilder — `{1}{G}` 2/1 green Elf Druid.
 //! "{T}: Add {G}."
 

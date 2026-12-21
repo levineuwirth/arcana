@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kotis, Sibsig Champion — `{B}{G}{U}` 3/3 Legendary Zombie Warrior.
 //!
 //! Once during each of your turns, you may cast a creature spell from your

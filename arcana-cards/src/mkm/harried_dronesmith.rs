@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harried Dronesmith — `{3}{R}` 2/3 red Human Artificer.
 //! "At the beginning of combat on your turn, create a 1/1 colorless Thopter artifact creature token with flying. It gains haste until end of turn. Sacrifice it at the beginning of your next end step."
 //! GAP: "it gains haste until end of turn" on newly created token not expressible (no handle to new token ID).

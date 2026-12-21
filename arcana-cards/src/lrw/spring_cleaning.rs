@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spring Cleaning — `{1}{G}` instant. "Destroy target enchantment.
 //! Clash with an opponent. If you win, destroy all enchantments your
 //! opponents control." Clash and conditional follow-on wipe not in

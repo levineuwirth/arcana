@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sparring Construct — `{1}` 1/1 colorless Artifact Creature — Construct.
 //! "When this creature dies, put a +1/+1 counter on target creature you control."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prairie Survivalist — `{1}{W}` 0/1 Human Scout with Flying.
 //! At the beginning of combat on your turn, target creature you control
 //!   perpetually gets +1/+0; then choose a creature card in your hand — it

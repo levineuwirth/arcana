@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Improvised Armor — `{3}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+5. Cycling {3}."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shard Volley — `{R}` instant.
 //! "As an additional cost to cast this spell, sacrifice a land.
 //!  Shard Volley deals 3 damage to any target."

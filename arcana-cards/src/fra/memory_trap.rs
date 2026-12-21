@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Memory Trap — `{2}{W}` enchantment.
 //! "When this enchantment enters, exile target nonland permanent an opponent
 //! controls until this enchantment leaves the battlefield."

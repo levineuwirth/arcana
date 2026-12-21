@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weirding Shaman — `{1}{B}` 2/1 black Goblin Shaman. "{3}{B}, Sacrifice a
 //! Goblin: Create two 1/1 black Goblin Rogue creature tokens."
 //!

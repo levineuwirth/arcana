@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fireblade Artist — `{B}{R}` 2/2 Human Shaman with Haste.
 //! "At the beginning of your upkeep, you may sacrifice a creature. When you do,
 //! this creature deals 2 damage to target opponent or planeswalker."

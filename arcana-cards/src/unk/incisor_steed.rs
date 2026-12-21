@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Incisor Steed — `{1}{W}` 1/4 Artifact Creature — Phyrexian Horse.
 //! Vigilance.
 //! Corrupted Metalcraft — As long as you control three or more artifacts

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arbiter of Knollridge — `{6}{W}` 5/5 Giant Wizard with Vigilance.
 //! "When this creature enters, each player's life total becomes the highest
 //! life total among all players."

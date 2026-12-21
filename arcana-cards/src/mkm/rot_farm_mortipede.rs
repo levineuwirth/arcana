@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rot Farm Mortipede — `{3}{B}` 3/4 black creature (Insect).
 //! "Whenever one or more creature cards leave your graveyard, this creature
 //! gets +1/+0 and gains menace and lifelink until end of turn."

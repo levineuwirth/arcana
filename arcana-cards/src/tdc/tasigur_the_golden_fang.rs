@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tasigur, the Golden Fang — `{5}{B}` 4/5 Legendary Human Shaman.
 //! "Delve (Each card you exile from your graveyard while casting this
 //!  spell pays for {1}.)

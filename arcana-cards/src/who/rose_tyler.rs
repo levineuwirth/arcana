@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rose Tyler — `{1}{W}` 2/2 Legendary Human.
 //!
 //! Static "+1/+1 for each time counter on it" is a CDA (GAP). The Bad Wolf

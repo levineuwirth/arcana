@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightmare Shepherd — `{2}{B}{B}` 4/4 Enchantment Creature — Demon. Flying.
 //! "Whenever another nontoken creature you control dies, you may exile it. If you do,
 //! create a token that's a copy of that creature, except it's 1/1 and it's a Nightmare

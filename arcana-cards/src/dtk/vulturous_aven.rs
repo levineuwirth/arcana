@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vulturous Aven — `{3}{B}` 2/3 Bird Shaman with Flying.
 //! "Exploit (When this creature enters, you may sacrifice a creature.)"
 //! "When this creature exploits a creature, you draw two cards and you

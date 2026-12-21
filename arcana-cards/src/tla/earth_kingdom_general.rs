@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earth Kingdom General — `{3}{G}` 2/2 Creature — Human Soldier Ally.
 //!
 //! * When this creature enters, earthbend 2.

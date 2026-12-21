@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sorceress Queen — `{1}{B}{B}` 1/1 Human Wizard Sorcerer.
 //! `{T}: Target creature other than this creature has base power and toughness 0/2 until end of turn.`
 

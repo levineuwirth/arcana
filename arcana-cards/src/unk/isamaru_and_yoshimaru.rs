@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Isamaru and Yoshimaru — `{W}` 2/2 white Legendary Creature — Dog.
 //! "Whenever another legendary creature or creature with mana value one enters
 //! the battlefield under your control, put a +1/+1 counter on Isamaru and

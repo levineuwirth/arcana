@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elturel Survivors — `{3}{R}` 0/4 Tiefling Peasant.
 //! Trample. (Myriad: GAP — not a usable KeywordAbility variant.)
 //! As long as this creature is attacking, it gets +X/+0 where X is the number

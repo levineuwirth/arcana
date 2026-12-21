@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armored Cancrix — vanilla 2/5 blue creature for `{4}{U}`.
 //! No abilities; a Crab with high toughness for its five-mana cost.
 

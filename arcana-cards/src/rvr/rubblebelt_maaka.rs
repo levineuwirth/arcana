@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rubblebelt Maaka — `{3}{R}` 3/3 red Cat. "Bloodrush — {R}, Discard this card:
 //! Target attacking creature gets +3/+3 until end of turn."
 //! Bloodrush is a discard-from-hand activated ability.

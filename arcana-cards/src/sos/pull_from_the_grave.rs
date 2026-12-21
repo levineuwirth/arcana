@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pull from the Grave — `{2}{B}` sorcery. "Return up to two target
 //! creature cards from your graveyard to your hand. You gain 2 life."
 

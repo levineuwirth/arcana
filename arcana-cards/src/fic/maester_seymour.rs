@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maester Seymour — `{2}{G}` 1/3 Legendary Human Elf Cleric.
 //!
 //! At the beginning of combat on your turn, put a number of +1/+1

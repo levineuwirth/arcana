@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akoum Boulderfoot — `{4}{R}{R}` 4/5 red Giant Warrior.
 //! "When this creature enters, it deals 1 damage to any target."
 

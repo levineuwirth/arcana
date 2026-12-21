@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fearless Skald — `{4}{R}` 3/2 Dwarf Berserker.
 //! "Backup 1 (When this creature enters, put a +1/+1 counter on target
 //!  creature. If that's another creature, it gains the following ability until

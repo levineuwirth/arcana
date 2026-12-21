@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Kylem // Valor's Reach Tag Team
 //!
 //! Front face — Battle — Siege ({2}{R}{W}), enters with 5 defense counters:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torch Courier — `{R}` 1/1 Goblin with Haste.
 //! "Sacrifice this creature: Another target creature gains haste
 //! until end of turn."

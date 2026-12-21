@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pelt Collector — `{G}` 1/1 Elf Warrior.
 //! Whenever another creature you control enters or dies, if that creature's
 //! power is greater than this creature's, put a +1/+1 counter on this creature.

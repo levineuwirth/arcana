@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Kaboomist — `{1}{R}` 1/2 red Goblin Warrior. "At the beginning of your
 //! upkeep, create a colorless artifact token named Land Mine with '{R}, Sacrifice this
 //! token: This token deals 2 damage to target attacking creature without flying.' Then

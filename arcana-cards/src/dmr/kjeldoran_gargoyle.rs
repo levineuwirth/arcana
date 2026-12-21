@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kjeldoran Gargoyle — `{5}{W}` 3/3 Gargoyle.
 //! Flying, first strike.
 //! Whenever this creature deals damage, you gain that much life.

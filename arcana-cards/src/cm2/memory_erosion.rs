@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Memory Erosion — `{1}{U}{U}` enchantment.
 //! "Whenever an opponent casts a spell, that player mills two cards."
 

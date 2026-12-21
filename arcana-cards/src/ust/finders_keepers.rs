@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Finders, Keepers — `{5}{B}` sorcery. "Destroy target creature,
 //! then assemble a Contraption."
 

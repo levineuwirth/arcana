@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nature's Revolt — `{3}{G}{G}` enchantment.
 //! "All lands are 2/2 creatures that are still lands."
 //!

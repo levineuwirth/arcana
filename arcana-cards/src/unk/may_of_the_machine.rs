@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! May of the Machine — `{2}{B}` sorcery. "Destroy target creature or
 //! planeswalker. If today's date is May 6th, scry 1. If today's date
 //! is May 7th, fateseal 1."

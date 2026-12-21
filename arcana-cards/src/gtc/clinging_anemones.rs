@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clinging Anemones — `{3}{U}` 1/4 Jellyfish.
 //!
 //! Oracle:

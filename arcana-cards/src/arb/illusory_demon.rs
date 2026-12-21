@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illusory Demon — `{1}{U}{B}` 4/3 Demon Illusion with Flying.
 //!
 //! * Flying (keyword).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yomiji, Who Bars the Way — `{5}{W}{W}` 4/4 legendary white Spirit.
 //! "Whenever a legendary permanent other than Yomiji is put into a graveyard
 //! from the battlefield, return that card to its owner's hand."

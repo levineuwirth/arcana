@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Synthetic Destiny — `{4}{U}{U}` instant. "Exile all creatures you
 //! control. At the beginning of the next end step, reveal cards from the
 //! top of your library until you reveal that many creature cards, put

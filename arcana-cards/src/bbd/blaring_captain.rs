@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blaring Captain — `{3}{B}` 2/2 Azra Warrior.
 //!
 //! Oracle text:

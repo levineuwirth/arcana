@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Koilos Roc — `{4}{U}` 3/3 blue Bird with Flash and Flying.
 //!
 //! Oracle:

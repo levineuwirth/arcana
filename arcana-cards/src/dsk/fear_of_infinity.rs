@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fear of Infinity — `{1}{U}{B}` 2/2 Enchantment Creature — Nightmare.
 //! Flying, lifelink.
 //! This creature can't block. (GAP: no permanent self "can't block" static in this

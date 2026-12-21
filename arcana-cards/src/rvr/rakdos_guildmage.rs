@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos Guildmage — `{B/R}{B/R}` 2/2 Zombie Shaman.
 //! `{3}{B}, Discard a card: Target creature gets -2/-2 until end of turn.`
 //! `{3}{R}: Create a 2/1 red Goblin creature token with haste. Exile it at

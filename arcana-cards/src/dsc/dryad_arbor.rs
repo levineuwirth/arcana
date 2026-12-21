@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dryad Arbor — green 1/1 Land Creature — Forest Dryad.
 //!
 //! "(This land isn't a spell, it's affected by summoning sickness, and it has

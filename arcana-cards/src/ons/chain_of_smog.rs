@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chain of Smog — `{1}{B}` sorcery. Target player discards two cards.
 //! That player may copy this spell and may choose a new target.
 //! (Spell-chain copy not modeled.)

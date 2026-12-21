@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cognivore — `{6}{U}{U}` */* Creature — Lhurgoyf.
 //!
 //! Oracle:

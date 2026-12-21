@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Impatience — `{2}{R}` enchantment.
 //! "At the beginning of each player's end step, if that player didn't
 //! cast a spell this turn, this enchantment deals 2 damage to that

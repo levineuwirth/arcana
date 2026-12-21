@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corpulent Corpse — `{5}{B}` 3/3 Zombie with Fear.
 //!
 //! Oracle:

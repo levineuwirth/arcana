@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadly Embrace — `{3}{B}{B}` sorcery. "Destroy target creature an
 //! opponent controls. Then draw a card for each creature that died this
 //! turn."

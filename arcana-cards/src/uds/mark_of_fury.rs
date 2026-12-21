@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mark of Fury — `{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has haste. At the beginning of
 //!  the end step, return this Aura to its owner's hand."

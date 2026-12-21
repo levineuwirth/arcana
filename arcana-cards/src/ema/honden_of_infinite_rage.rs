@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Honden of Infinite Rage — `{2}{R}` legendary enchantment — Shrine
 //! (Champions of Kamigawa, 2004). "At the beginning of your upkeep,
 //! Honden of Infinite Rage deals damage to any target equal to the

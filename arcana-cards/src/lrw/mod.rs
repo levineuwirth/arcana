@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lorwyn (LRW) — 2007. Canonical home for tribal-era cards.
 
 pub mod elvish_visionary;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vanishing Verse — `{W}{B}` instant. "Exile target monocolored
 //! permanent." The "monocolored" qualifier cannot be filtered, so the
 //! target is any permanent.

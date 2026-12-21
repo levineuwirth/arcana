@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Shred — `{3}{B}{B}` sorcery. "Soul Shred deals 3 damage to
 //! target nonblack creature. You gain 3 life."
 

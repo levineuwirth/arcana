@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Falkenrath Noble — `{3}{B}` 2/2 Creature — Vampire Noble.
 //!
 //! Oracle:

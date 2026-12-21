@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rosnakht, Heir of Rohgahh — `{R}` 0/1 Legendary Kobold Warrior with
 //! Battle cry.
 //! Heroic — "Whenever you cast a spell that targets Rosnakht, create a

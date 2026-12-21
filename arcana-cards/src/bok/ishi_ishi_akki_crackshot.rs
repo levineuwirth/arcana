@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ishi-Ishi, Akki Crackshot — `{1}{R}` 1/1 legendary red Goblin Warrior.
 //! "Whenever an opponent casts a Spirit or Arcane spell, Ishi-Ishi deals 2 damage
 //! to that player."

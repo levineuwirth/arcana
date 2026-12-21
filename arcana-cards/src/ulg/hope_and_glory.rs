@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hope and Glory — `{1}{W}` instant. "Untap two target creatures.
 //! Each of them gets +1/+1 until end of turn."
 

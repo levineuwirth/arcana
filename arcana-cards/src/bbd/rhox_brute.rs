@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhox Brute — vanilla 4/4 red/green creature for `{2}{R}{G}`.
 //! No abilities; pure stats.
 

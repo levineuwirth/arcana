@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yuffie, Materia Hunter — `{2}{R}` 3/3 Legendary Human Ninja.
 //! Ninjutsu {1}{R}.
 //! "When Yuffie enters, gain control of target noncreature artifact for as

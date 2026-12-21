@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Engine-driven combat scenarios. Unlike the tests in
 //! `seed_integration.rs` that call `apply_declared_*` / `deal_combat_damage`
 //! directly, these drive the full `step()` loop so the engine's

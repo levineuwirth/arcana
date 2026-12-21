@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arachnus Web — `{2}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack or block, and its
 //!  activated abilities can't be activated. At the beginning of the end

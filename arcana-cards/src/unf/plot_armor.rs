@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plot Armor — `{2}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2 and can't be blocked
 //!  except by creatures with flavor text."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crop Sigil — `{G}` enchantment.
 //! "At the beginning of your upkeep, you may mill a card."
 //! "Delirium — {2}{G}, Sacrifice this enchantment: Return up to one target

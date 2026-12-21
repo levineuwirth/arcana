@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Maelstrom Muse — `{U}{U/R}{R}` 2/4 Djinn Wizard with Flying.
 //! "Whenever Maelstrom Muse attacks, the next instant or sorcery spell
 //! you cast this turn costs {X} less to cast, where X is Maelstrom

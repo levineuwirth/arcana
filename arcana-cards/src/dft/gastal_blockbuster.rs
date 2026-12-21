@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gastal Blockbuster — `{2}{R}` 3/2 red Human Berserker.
 //! "When this creature enters, you may sacrifice a creature or Vehicle.
 //! When you do, destroy target artifact an opponent controls."

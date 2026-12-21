@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angry Mob — `{2}{W}{W}` Human with Trample.
 //! Power/toughness are 2 plus the number of Swamps your opponents
 //! control during your turn, and 2 on other turns.

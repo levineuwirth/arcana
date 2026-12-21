@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Void Winnower — `{9}` 11/9 colorless Eldrazi.
 //! "Your opponents can't cast spells with even mana values."
 //! "Your opponents can't block with creatures with even mana values."

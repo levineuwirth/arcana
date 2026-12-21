@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swampbenders — `{4}{G}{G}` */* Human Druid Ally.
 //! "Swampbenders's power and toughness are each equal to the number of Swamps
 //! on the battlefield." (Self-CDA wired at Layer 7a via

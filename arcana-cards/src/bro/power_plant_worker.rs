@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Power Plant Worker — `{5}` 4/4 colorless Artifact Creature — Assembly-Worker.
 //! "{3}: This creature gets +2/+2 until end of turn. If you control creatures
 //! named Mine Worker and Tower Worker, put two +1/+1 counters on this creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battle Rampart — `{2}{R}` 1/3 Creature — Wall with Defender.
 //! "{T}: Target creature gains haste until end of turn."
 

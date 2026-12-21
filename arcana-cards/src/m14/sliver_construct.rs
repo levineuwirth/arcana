@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sliver Construct — vanilla 2/2 colorless artifact creature for `{3}`.
 //! No abilities; pure stats. Creature types: Sliver Construct.
 

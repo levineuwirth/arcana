@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chaos Spewer — `{2}{B/R}` 5/4 black/red Goblin Warlock.
 //! "When this creature enters, you may pay {2}. If you don't, blight 2.
 //! (To blight 2, put two -1/-1 counters on a creature you control.)"

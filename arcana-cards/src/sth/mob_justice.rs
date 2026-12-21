@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mob Justice — `{1}{R}` sorcery. "Deals damage to target player or
 //! planeswalker equal to the number of creatures you control."
 

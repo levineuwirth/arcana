@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fill with Fright — `{3}{B}` sorcery. "Target player discards two
 //! cards. Scry 2."
 

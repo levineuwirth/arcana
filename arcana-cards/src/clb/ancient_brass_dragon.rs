@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Brass Dragon — `{5}{B}{B}` 7/6 Elder Dragon with Flying.
 //! Whenever it deals combat damage to a player, roll a d20 and reanimate
 //! any number of creature cards from graveyards with total mana value

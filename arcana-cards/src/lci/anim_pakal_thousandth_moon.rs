@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anim Pakal, Thousandth Moon — `{1}{R}{W}` 1/2 Legendary red/white Human Soldier.
 //! "Whenever you attack with one or more non-Gnome creatures, put a +1/+1 counter on
 //!  Anim Pakal, then create X 1/1 colorless Gnome artifact creature tokens that are

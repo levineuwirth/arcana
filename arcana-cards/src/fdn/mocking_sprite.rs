@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mocking Sprite — `{2}{U}` 2/1 Faerie Rogue.
 //! Flying.
 //! "Instant and sorcery spells you cast cost {1} less to cast."

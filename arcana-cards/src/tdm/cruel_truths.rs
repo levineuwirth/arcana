@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cruel Truths — `{3}{B}` instant. Surveil 2, draw two, lose 2 life.
 
 use arcana_core::effects::Effect;

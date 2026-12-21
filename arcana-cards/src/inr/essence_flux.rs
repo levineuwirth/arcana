@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Essence Flux — `{U}` instant. "Exile target creature you control, then
 //! return that card to the battlefield under its owner's control. If it's
 //! a Spirit, put a +1/+1 counter on it."

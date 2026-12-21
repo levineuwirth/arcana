@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hand of Justice — `{5}{W}` 2/6 white Avatar.
 //! "{T}, Tap three untapped white creatures you control: Destroy target
 //! creature."

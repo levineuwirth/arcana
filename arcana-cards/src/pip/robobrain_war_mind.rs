@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Robobrain War Mind — `{3}{U}` */5 Artifact Creature — Robot.
 //! "Robobrain War Mind's power is equal to the number of cards in your
 //!  hand."

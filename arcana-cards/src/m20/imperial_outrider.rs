@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imperial Outrider — vanilla 1/5 white creature for `{3}{W}`. No
 //! abilities; pure stats as a Human Knight.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hazoret's Favor — `{2}{R}` enchantment.
 //! "At the beginning of combat on your turn, you may have target creature
 //! you control get +2/+0 and gain haste until end of turn. If you do,

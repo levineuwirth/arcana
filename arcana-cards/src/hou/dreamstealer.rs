@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreamstealer — `{2}{B}` 1/2 Human Wizard with Menace.
 //! Whenever it deals combat damage to a player, that player discards that many
 //! cards. Eternalize is not an available keyword.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enduring Curiosity — `{2}{U}{U}` 4/3 Enchantment Creature — Cat Glimmer.
 //! "Flash. Whenever a creature you control deals combat damage to a player,
 //! draw a card. When Enduring Curiosity dies, if it was a creature, return

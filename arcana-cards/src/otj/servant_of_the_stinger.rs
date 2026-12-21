@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Servant of the Stinger — `{1}{B}` 1/3 Human Warlock with Deathtouch.
 //! "Whenever this creature deals combat damage to a player, if you've
 //!  committed a crime this turn, you may sacrifice this creature. If you do,

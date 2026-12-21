@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boneyard Mycodrax — `{2}{B}` */* Fungus with Scavenge {4}{B}.
 //! "Boneyard Mycodrax's power and toughness are each equal to the number of
 //! other creature cards in your graveyard."

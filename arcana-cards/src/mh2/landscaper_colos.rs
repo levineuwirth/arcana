@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Landscaper Colos — `{5}{W}` 4/6 Goat Beast.
 //!
 //! Oracle:

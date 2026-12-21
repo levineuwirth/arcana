@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of the Last Breath — `{5}{W}{B}` 4/4 Giant Knight.
 //!
 //! * `{3}, Sacrifice another nontoken creature: Create a 1/1 white and

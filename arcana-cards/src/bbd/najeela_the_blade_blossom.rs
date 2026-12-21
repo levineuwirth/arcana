@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Najeela, the Blade-Blossom — `{2}{R}` 3/2 Legendary Human Warrior.
 //!
 //! * Whenever a Warrior attacks, you may have its controller create a 1/1

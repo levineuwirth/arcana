@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fowl Play — `{2}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature loses all abilities and is a Bird
 //!  creature with base power and toughness 1/1."

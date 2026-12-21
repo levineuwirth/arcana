@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulbright Seeker — `{R}` 2/1 Elemental Sorcerer.
 //! Behold an Elemental or pay {2} as an additional cost (GAP — additional
 //! cast cost not expressible).

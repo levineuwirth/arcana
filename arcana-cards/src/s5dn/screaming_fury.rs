@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Screaming Fury — `{2}{R}` sorcery. "Target creature gets +5/+0 and
 //! gains haste until end of turn."
 

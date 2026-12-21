@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Children of Korlis — `{W}` 1/1 white Human Rebel Cleric.
 //! "Sacrifice this creature: You gain life equal to the life you've lost this turn."
 //!

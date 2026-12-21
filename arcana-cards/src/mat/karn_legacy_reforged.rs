@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karn, Legacy Reforged — `{5}` */* Legendary Artifact Creature — Golem.
 //!
 //! * "Karn's power and toughness are each equal to the greatest mana value among

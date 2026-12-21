@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malachite Talisman — `{2}` artifact (Ice Age, 1995).
 //! "Whenever a player casts a green spell, you may pay {3}. If you do,
 //! untap target permanent." A cast trigger (any player, green spells)

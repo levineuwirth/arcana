@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Birchlore Rangers — `{G}` 1/1 Creature — Elf Druid Ranger.
 //! Tap two untapped Elves you control: Add one mana of any color.
 //! Morph {G} (GAP — Morph is not in the usable keyword surface).

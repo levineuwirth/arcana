@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gift of Strands — `{3}{G}` enchantment — Aura.
 //! "Flash. Enchant creature. When this Aura enters, scry 2. Enchanted creature
 //!  gets +3/+3."

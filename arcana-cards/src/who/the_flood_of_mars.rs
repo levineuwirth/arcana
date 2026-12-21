@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Flood of Mars — `{2}{U}{U}` 3/3 Alien Zombie Horror with
 //! Islandwalk. "Water Always Wins — Whenever this creature attacks, put a
 //! flood counter on another target creature or land. If it's a creature,

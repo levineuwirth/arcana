@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wretched Banquet — `{B}` sorcery. Destroy target creature if it has
 //! the least power or is tied for least power among creatures on the
 //! battlefield.

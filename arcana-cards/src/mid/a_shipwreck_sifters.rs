@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Shipwreck Sifters — `{1}{U}` 1/2 Spirit.
 //! "When Shipwreck Sifters enters, draw a card, then discard a card.
 //!  Whenever a Spirit card or a card with disturb is put into your

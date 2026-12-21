@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Groom's Finery — {1}{B} artifact — Equipment. "Equipped creature
 //! gets +2/+0. It gets an additional +0/+2 and has deathtouch as long
 //! as an Equipment named Bride's Gown is attached to a creature you

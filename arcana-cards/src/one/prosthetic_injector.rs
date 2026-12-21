@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prosthetic Injector — `{1}` artifact — Equipment.
 //! "Equipped creature gets +0/+2 and has toxic 1. Equip {1}"
 //!

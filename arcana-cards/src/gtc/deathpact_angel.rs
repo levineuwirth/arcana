@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathpact Angel — `{3}{W}{B}{B}` 5/5 Angel with Flying.
 //! "When this creature dies, create a 1/1 white and black Cleric creature
 //! token. It has '{3}{W}{B}{B}, {T}, Sacrifice this token: Return a card named

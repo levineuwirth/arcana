@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geist-Honored Monk — `{3}{W}{W}` */* white Human Monk with Vigilance.
 //! Its power and toughness each equal the number of creatures you control
 //! (a dynamic P/T static — GAP'd). When it enters, create two 1/1 white

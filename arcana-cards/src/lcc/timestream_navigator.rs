@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timestream Navigator — `{1}{U}` 1/1 Human Pirate Wizard.
 //!
 //! Oracle:

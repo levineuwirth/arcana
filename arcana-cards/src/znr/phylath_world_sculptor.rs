@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phylath, World Sculptor — `{4}{R}{G}` 5/5 Legendary Elemental (red/green).
 //!
 //! Oracle:

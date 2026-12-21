@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thirsting Shade — `{B}` 1/1 Shade with Lifelink.
 //!
 //! Lifelink

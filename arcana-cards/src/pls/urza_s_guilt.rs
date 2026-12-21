@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza's Guilt — `{2}{U}{B}` sorcery. "Each player draws two cards, then
 //! discards three cards, then loses 4 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chrome Host Seedshark — `{2}{U}` 2/4 blue Phyrexian Shark with Flying.
 //!
 //! * Flying (keyword line). (Incubate / Transform are ability mechanics,

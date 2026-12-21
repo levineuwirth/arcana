@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dakmor Bat — `{1}{B}` 1/1 Bat with Flying.
 //!
 //! # Rules references

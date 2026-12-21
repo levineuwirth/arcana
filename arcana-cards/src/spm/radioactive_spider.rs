@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radioactive Spider — `{G}` 1/1 Spider with Reach and Deathtouch.
 //!
 //! * Reach, deathtouch (keywords).

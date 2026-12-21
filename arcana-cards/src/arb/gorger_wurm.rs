@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gorger Wurm — `{3}{R}{G}` 5/5 Wurm with Devour 1.
 //! A ravenous wurm that devours creatures to grow even larger.
 //!

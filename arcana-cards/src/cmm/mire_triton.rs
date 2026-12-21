@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mire Triton — `{1}{B}` 2/1 Zombie Merfolk with Deathtouch.
 //! "When this creature enters, mill two cards and you gain 2 life."
 //!

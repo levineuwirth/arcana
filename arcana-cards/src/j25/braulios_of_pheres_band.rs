@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Braulios of Pheres Band — `{3}{G}{G}` */* Legendary Centaur Scout.
 //!
 //! * Braulios's power and toughness are each equal to the number of lands you

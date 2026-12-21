@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blightspeaker — `{1}{B}` 1/1 Human Rebel Cleric.
 //! `{T}: Target player loses 1 life.`
 //! `{4}, {T}: Search your library for a Rebel permanent card with mana value 3 or

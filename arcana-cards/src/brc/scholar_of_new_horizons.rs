@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scholar of New Horizons — `{1}{W}` 1/1 Human Scout.
 //! Enters with a +1/+1 counter on it. (enters-with replacement — GAP)
 //! `{T}, Remove a counter from a permanent you control: Search your library

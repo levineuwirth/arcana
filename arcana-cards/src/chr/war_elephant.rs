@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! War Elephant — `{3}{W}` 2/2 Elephant with Banding, Trample.
 //! A battle-trained elephant that charges through enemy lines.
 //!

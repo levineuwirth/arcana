@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eidolon of Philosophy — `{U}` 1/2 Enchantment Creature — Spirit.
 //! `{6}{U}, Sacrifice this creature: Draw three cards.`
 

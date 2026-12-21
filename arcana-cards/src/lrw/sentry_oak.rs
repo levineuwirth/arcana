@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sentry Oak — `{4}{W}` 3/5 Treefolk Warrior with Defender.
 //! "At the beginning of combat on your turn, you may clash with an opponent.
 //! If you win, this creature gets +2/+0 and loses defender until end of turn."

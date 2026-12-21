@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mila, Crafty Companion // Lukka, Wayward Bonder — MDFC.
 //! Front: `{1}{W}{W}` Legendary Creature — Fox 2/3.
 //!   Whenever an opponent attacks one or more planeswalkers you control, put a loyalty

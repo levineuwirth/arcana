@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terror of the Peaks — `{3}{R}{R}` 5/4 Dragon with Flying.
 //! GAP: static "Spells your opponents cast that target this creature
 //! cost an additional 3 life to cast." — a cost-increase replacement

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vito, Thorn of the Dusk Rose — `{2}{B}` 1/3 Legendary Vampire Cleric.
 //!
 //! Oracle:

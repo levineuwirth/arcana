@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emergency Weld — `{1}{B}` sorcery. "Return target artifact or
 //! creature card from your graveyard to your hand. Create a 1/1
 //! colorless Soldier artifact creature token."

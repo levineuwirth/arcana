@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trade Caravan — `{W}` 1/1 Human Nomad.
 //! "At the beginning of your upkeep, put a currency counter on this
 //! creature." and "Remove two currency counters from this creature:

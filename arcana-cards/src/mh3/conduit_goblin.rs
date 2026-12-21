@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conduit Goblin — `{R}{W}` 2/2 Goblin Warrior.
 //!
 //! Oracle:

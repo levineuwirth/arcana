@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guide of Souls — `{W}` 1/2 Human Cleric.
 //! "Whenever another creature you control enters, you gain 1 life and
 //!  get {E} (an energy counter).

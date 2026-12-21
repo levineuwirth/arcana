@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Interdisciplinary Mascot — `{6}{U}{U}` 5/5 Elemental Fractal with
 //! Ward {3}.
 //! Convoke; "When this creature enters, look at the top four cards of

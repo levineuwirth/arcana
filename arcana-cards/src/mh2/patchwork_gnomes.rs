@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patchwork Gnomes — `{3}` 2/1 colorless Artifact Creature — Gnome.
 //! "Discard a card: Regenerate this creature."
 //!

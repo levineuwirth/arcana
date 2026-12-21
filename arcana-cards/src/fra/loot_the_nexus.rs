@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loot, the Nexus — `{2}{G}` 2/1 Legendary Creature — Beast Noble.
 //! "{T}: Choose a color. Add one mana of that color for each different
 //! power among creatures you control."

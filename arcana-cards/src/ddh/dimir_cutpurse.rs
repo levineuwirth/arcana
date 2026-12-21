@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dimir Cutpurse — `{1}{U}{B}` 2/2 blue-black Spirit. "Whenever this creature
 //! deals combat damage to a player, that player discards a card and you draw
 //! a card." Combat-damage-to-player trigger; target player discards 1, you draw 1.

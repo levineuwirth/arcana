@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torn Between Heads — Sorcery (no mana cost; an Unstable / dungeon-style
 //! effect). "Tap up to two Heads. They don't untap during the Hydra's next
 //! untap step. Torn Between Heads deals 5 damage to each player."

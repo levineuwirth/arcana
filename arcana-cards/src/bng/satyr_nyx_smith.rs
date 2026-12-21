@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Satyr Nyx-Smith — `{2}{R}` 2/1 Satyr Shaman with Haste.
 //!
 //! Oracle:

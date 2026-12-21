@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eladamri, Korvecdal — `{1}{G}{G}` 3/3 Legendary Elf Warrior.
 //! You may look at the top card of your library any time. (static — GAP)
 //! You may cast creature spells from the top of your library. (static — GAP)

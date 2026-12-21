@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Niv-Mizzet, Parun — `{U}{U}{U}{R}{R}{R}` 5/5 Legendary Dragon
 //! Wizard.
 //! This spell can't be countered.

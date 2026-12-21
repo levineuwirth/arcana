@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soldevi Sage — `{1}{U}` 1/1 blue Human Wizard.
 //! "{T}, Sacrifice two lands: Draw three cards, then discard one of them."
 //! GAP: "Sacrifice two lands" cost not modeled in ActivationCost (no sacrifice-type-filter

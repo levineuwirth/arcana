@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wilson, Subtle Bear — `{1}{G}{U}` 3/3 Legendary Creature — Bear
 //! Warrior. Reach, trample, Ward {2}. "Wilson can't be blocked."
 //! "{1}{G}{U}, Exile Wilson from your graveyard: Target creature you

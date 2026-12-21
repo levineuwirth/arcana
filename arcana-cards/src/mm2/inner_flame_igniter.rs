@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inner-Flame Igniter — `{2}{R}` 2/2 Elemental Warrior.
 //! `{2}{R}:` Creatures you control get +1/+0 until end of turn. If this is
 //! the third time this ability has resolved this turn, creatures you control

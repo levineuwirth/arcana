@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thalia, Heretic Cathar — `{2}{W}` 3/2 Legendary Human Soldier with
 //! First strike.
 //! "Creatures and nonbasic lands your opponents control enter tapped." —

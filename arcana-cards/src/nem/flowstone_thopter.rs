@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flowstone Thopter — `{7}` 4/4 Artifact Creature — Thopter.
 //! `{1}:` This creature gets +1/-1 and gains flying until end of turn.
 

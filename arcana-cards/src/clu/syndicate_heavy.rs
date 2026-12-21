@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syndicate Heavy — `{2}{W/B}{W/B}` 4/4 black/white Giant Rogue.
 //!
 //! * Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each

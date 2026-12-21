@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invader Parasite — `{3}{R}{R}` 3/2 Phyrexian Insect.
 //! "Imprint — When this creature enters, exile target land."
 //! "Whenever a land an opponent controls with the same name as the exiled

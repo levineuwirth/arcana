@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cephalid Retainer — `{2}{U}{U}` 2/3 blue Octopus.
 //! "{U}{U}: Tap target creature without flying."
 //! GAP: "without flying" constraint — no "without keyword" filter in

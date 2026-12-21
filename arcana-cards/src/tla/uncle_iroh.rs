@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uncle Iroh — `{1}{R/G}{R/G}` 4/2 Legendary Creature — Human Noble Ally.
 //! "Firebending 1 (Whenever this creature attacks, add {R}. This mana
 //!   lasts until end of combat.)"

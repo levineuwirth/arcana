@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scarblade Elite — `{B}{B}` 2/2 black Elf Assassin. "{T}, Exile an Assassin card
 //! from your graveyard: Destroy target creature."
 //! GAP: "Exile an Assassin card from your graveyard" as activation cost is not

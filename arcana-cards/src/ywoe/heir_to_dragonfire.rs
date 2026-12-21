@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heir to Dragonfire — `{1}{R}` 2/2 Human Warlock.
 //!
 //! Oracle:

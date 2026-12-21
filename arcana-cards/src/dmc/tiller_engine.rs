@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tiller Engine — `{2}` 1/3 Artifact Creature — Construct.
 //! "Whenever a land you control enters tapped, choose one — Untap that
 //! land. / Tap target nonland permanent an opponent controls."

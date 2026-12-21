@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kroxa and Kunoros — `{3}{R}{W}{B}` 6/6 Legendary Elder Giant Dog.
 //! Vigilance, menace, lifelink.
 //! Whenever Kroxa and Kunoros enters or attacks, you may exile five

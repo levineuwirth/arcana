@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heroes of the Revel — `{4}{R}` 4/4 Satyr Soldier.
 //! "When this creature enters, create a 1/1 red Satyr creature token with
 //!  \"This token can't block.\""

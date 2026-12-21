@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grim Hireling — `{3}{B}` 3/2 Tiefling Rogue.
 //! "Whenever one or more creatures you control deal combat damage to a player,
 //! create two Treasure tokens. {B}, Sacrifice X Treasures: Target creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Girl in the Fireplace — `{2}{W}` white Enchantment — Saga.
 //! I — Create a 1/1 white Human Noble creature token with vanishing 3 and "Prevent all damage that would be dealt to this token."
 //! II — Create a 2/2 white Horse creature token with "Doctors you control have horsemanship."

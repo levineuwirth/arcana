@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urborg Volcano — nonbasic land (Invasion, 2000). "This land enters
 //! tapped." and "{T}: Add {B} or {R}."
 //!

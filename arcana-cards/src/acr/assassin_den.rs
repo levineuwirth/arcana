@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Assassin Den — `{3}{U}` 2/4 Wall with Defender.
 //! "{3}{U}: Put a +1/+1 counter on target creature you control. It can't be
 //! blocked this turn. Activate only as a sorcery."

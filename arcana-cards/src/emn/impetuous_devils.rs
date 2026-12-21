@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Impetuous Devils — `{2}{R}{R}` 6/1 red Devil with Trample and Haste.
 //! "When this creature attacks, up to one target creature defending player
 //! controls blocks it this combat if able." (GAP — no must-block primitive.)

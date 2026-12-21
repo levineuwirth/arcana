@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreaded Bat-Cloud — `{4}{B}` 4/2 Bat with Flying and Deathtouch.
 //! "This spell costs {3} less to cast if a creature died this turn.
 //! Flying, deathtouch"

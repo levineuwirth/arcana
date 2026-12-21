@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spitting Earth — `{1}{R}` sorcery. "Spitting Earth deals damage to
 //! target creature equal to the number of Mountains you control."
 

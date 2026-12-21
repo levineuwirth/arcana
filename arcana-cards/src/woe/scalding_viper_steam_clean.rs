@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scalding Viper // Steam Clean — `{1}{R}` // `{1}{U}` Elemental Snake creature 2/1.
 //! Whenever an opponent casts a spell with mana value 3 or less, this creature deals
 //! 1 damage to that player.

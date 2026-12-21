@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! April O'Neil, Kunoichi Trainee — `{1}{W}` 2/2 Legendary Human Ninja.
 //!
 //! When April O'Neil enters, scry 2.

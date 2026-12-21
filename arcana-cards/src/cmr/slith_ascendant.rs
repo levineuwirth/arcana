@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slith Ascendant — `{1}{W}{W}` 1/1 Slith with Flying.
 //!
 //! Flying

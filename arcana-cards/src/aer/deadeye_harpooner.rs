@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadeye Harpooner — `{2}{W}` 2/2 Dwarf Warrior.
 //! "Revolt — When this creature enters, if a permanent left the battlefield
 //! under your control this turn, destroy target tapped creature an opponent

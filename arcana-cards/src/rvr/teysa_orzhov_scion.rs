@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teysa, Orzhov Scion — `{1}{W}{B}` Legendary 2/3 Human Advisor.
 //!
 //! Rules text:

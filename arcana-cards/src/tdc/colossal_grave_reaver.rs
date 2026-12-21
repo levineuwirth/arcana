@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colossal Grave-Reaver — `{6}{B}{G}` 7/6 Dragon.
 //!
 //! Flying.

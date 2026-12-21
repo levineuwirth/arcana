@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glint Weaver — `{5}{G}{G}` 3/3 Spider with Reach.
 //! ETB: distribute three +1/+1 counters among one, two, or three target
 //! creatures, then gain life equal to the greatest toughness among creatures

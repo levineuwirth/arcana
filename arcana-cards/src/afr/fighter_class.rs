@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fighter Class — `{R}{W}` red/white Enchantment — Class.
 //!
 //! Level 1 (base):

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Tenured Inkcaster — `{3}{B}` 3/3 Vampire Warlock.
 //!
 //! * When Tenured Inkcaster enters, put a +1/+1 counter on target

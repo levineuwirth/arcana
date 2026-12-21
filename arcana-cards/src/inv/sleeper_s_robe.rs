@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sleeper's Robe — `{U}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has fear. Whenever enchanted
 //! creature deals combat damage to an opponent, you may draw a card."

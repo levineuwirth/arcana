@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thornweald Archer — `{1}{G}` 2/1 Elf Archer with Reach and Deathtouch.
 //! Both abilities are base keyword characteristics; nothing beyond listing them
 //! in `keywords` is required.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eaten by Piranhas — `{1}{U}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature loses all abilities and is a
 //!  black Skeleton creature with base power and toughness 1/1."

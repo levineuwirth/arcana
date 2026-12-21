@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chong and Lily, Nomads — `{3}{R}` 3/3 Legendary Human Bard Ally.
 //! "Whenever one or more Bards you control attack, choose one —
 //!   • Put a lore counter on each of any number of target Sagas you control.

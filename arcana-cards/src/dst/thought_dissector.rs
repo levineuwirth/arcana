@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thought Dissector — `{4}` artifact.
 //! "{X}, {T}: Target opponent reveals cards from the top of their
 //! library until an artifact card or X cards are revealed, whichever

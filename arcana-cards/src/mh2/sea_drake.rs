@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sea Drake — `{2}{U}` 4/3 Creature — Drake (blue).
 //!
 //! * Flying.

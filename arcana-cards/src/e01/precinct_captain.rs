@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Precinct Captain — `{W}{W}` 2/2 Human Soldier with First strike.
 //! "Whenever this creature deals combat damage to a player, create a 1/1
 //! white Soldier creature token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sicarian Infiltrator — `{2}{U}` 1/2 Artifact Creature — Human Soldier.
 //!
 //! * Flash — base keyword.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawnbringer Cleric — `{1}{W}` 1/3 Human Cleric.
 //! "When this creature enters, choose one — gain 2 life; destroy target
 //! enchantment; exile target card from a graveyard."

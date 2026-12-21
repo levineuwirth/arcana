@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oreskos Swiftclaw — vanilla 3/1 white creature for `{1}{W}`. Creature — Cat Warrior.
 //! No abilities; pure stats.
 

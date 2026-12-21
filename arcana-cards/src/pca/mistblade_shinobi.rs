@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistblade Shinobi — `{2}{U}` 1/1 Human Ninja.
 //!
 //! Oracle:

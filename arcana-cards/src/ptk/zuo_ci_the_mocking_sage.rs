@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zuo Ci, the Mocking Sage — `{1}{G}{G}` 1/2 Legendary Human Advisor.
 //!
 //! Oracle:

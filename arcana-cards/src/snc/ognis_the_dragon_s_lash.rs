@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ognis, the Dragon's Lash — `{1}{B/R}{R}{R/G}` 3/3 legendary Lizard
 //! Warrior with Haste. "Whenever a creature you control with haste
 //! attacks, create a tapped Treasure token."

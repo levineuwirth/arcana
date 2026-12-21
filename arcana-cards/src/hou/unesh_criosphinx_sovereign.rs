@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unesh, Criosphinx Sovereign — `{4}{U}{U}` 4/4 Legendary Sphinx.
 //! "Flying.
 //!  Sphinx spells you cast cost {2} less to cast.

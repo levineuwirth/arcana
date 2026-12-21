@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Willowrush Verge — nonbasic land.
 //! "{T}: Add {U}." and "{T}: Add {G}. Activate only if you control a
 //! Forest or an Island." Two mana abilities; the "Activate only if"

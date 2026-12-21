@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merchant Scroll — `{1}{U}` sorcery. "Search your library for a
 //! blue instant card, reveal that card, put it into your hand, then
 //! shuffle."

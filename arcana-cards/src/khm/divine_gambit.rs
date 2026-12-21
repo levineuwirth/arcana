@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Divine Gambit — `{W}{W}` sorcery. "Exile target artifact,
 //! creature, or enchantment an opponent controls. That player may
 //! put a permanent card from their hand onto the battlefield."

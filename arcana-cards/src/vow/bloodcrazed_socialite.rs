@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodcrazed Socialite — `{3}{B}` 3/3 black Vampire.
 //! Menace.
 //! When this creature enters, create a Blood token.

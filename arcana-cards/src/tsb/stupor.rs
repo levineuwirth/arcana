@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stupor — `{2}{B}` sorcery. "Target opponent discards a card at
 //! random, then discards a card."
 

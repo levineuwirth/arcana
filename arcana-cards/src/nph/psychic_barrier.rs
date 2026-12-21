@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psychic Barrier — `{U}{U}` instant. Counter target creature spell.
 //! Its controller loses 1 life.
 

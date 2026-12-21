@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Opportunist — `{1}{B}` 2/1 Vampire.
 //! `{6}{B}: Each opponent loses 2 life and you gain 2 life.`
 

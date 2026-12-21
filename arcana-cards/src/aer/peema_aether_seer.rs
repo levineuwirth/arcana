@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peema Aether-Seer — `{3}{G}` 3/2 Elf Druid.
 //! When this creature enters, you get an amount of {E} equal to the greatest
 //! power among creatures you control.

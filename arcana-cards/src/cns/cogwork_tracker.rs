@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cogwork Tracker — `{4}` 4/4 Artifact Creature — Dog Construct.
 //! - "Reveal this card as you draft it…" — GAP: a draft-matters static, not a
 //!   game-zone ability.

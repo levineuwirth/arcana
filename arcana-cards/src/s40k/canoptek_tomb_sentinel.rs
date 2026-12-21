@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Canoptek Tomb Sentinel — `{4}` 4/3 Artifact Creature — Insect.
 //! Vigilance.
 //! Exile Cannon — When this creature enters from a graveyard, exile up to one

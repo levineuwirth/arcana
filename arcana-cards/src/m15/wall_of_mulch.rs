@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Mulch — `{1}{G}` 0/4 green Wall with Defender.
 //!
 //! Oracle:

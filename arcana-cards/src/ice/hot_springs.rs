@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hot Springs — `{1}{G}` enchantment — Aura.
 //! "Enchant land you control. Enchanted land has '{T}: Prevent the next 1
 //!  damage that would be dealt to any target this turn.'"

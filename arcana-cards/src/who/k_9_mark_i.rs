@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! K-9, Mark I — `{U}` 1/1 Legendary Artifact Creature — Robot Dog.
 //! "Negative — As long as K-9 is untapped, other legendary creatures
 //!  you control have ward {1}." (static — GAP, not a triggered/activated

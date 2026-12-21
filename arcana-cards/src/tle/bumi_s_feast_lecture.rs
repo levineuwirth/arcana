@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bumi's Feast Lecture — `{1}{G}` Sorcery — Lesson. "Create a Food
 //! token. Then earthbend X, where X is twice the number of Foods you
 //! control."
