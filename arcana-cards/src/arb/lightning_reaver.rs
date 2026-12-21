@@ -90,10 +90,7 @@ fn zap_each_opponent(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let amount = state
-        .objects
-        .get(trig.source)
-        .map_or(0, |o| o.count_counters(CounterKind::Charge));
+    let amount = script::source_counter_count(state, trig.source, CounterKind::Charge);
     if amount == 0 {
         return Vec::new();
     }

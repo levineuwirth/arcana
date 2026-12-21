@@ -9,6 +9,7 @@
 //! "opponent" restriction degrades to target player — the closest
 //! available target helper.)
 
+use arcana_core::script;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -71,10 +72,7 @@ fn drain_by_counters(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Player(p) = target else { return Vec::new(); };
-    let x = state
-        .objects
-        .get(trig.source)
-        .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
+    let x = script::source_counter_count(state, trig.source, CounterKind::PlusOnePlusOne);
     vec![
         Effect::LoseLife { player: *p, amount: x },
         Effect::GainLife { player: trig.controller, amount: x },

@@ -94,10 +94,7 @@ fn pump_one_ones(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let x = state
-        .objects
-        .get(trig.source)
-        .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
+    let x = script::source_counter_count(state, trig.source, CounterKind::PlusOnePlusOne);
     if x == 0 {
         return Vec::new();
     }

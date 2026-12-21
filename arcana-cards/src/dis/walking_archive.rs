@@ -2,6 +2,7 @@
 //! Defender. Enters with a +1/+1 counter. At each player's upkeep, that player
 //! draws a card for each +1/+1 counter on it. {2}{W}{U}: put a +1/+1 counter on it.
 
+use arcana_core::script;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -71,10 +72,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
 fn draw_per_counter(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
     let them = state.active_player();
-    let n = state
-        .objects
-        .get(trig.source)
-        .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
+    let n = script::source_counter_count(state, trig.source, CounterKind::PlusOnePlusOne);
     vec![Effect::DrawCards {
         player: them,
         count: n,

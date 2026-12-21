@@ -4,6 +4,7 @@
 //! equal to the number of +1/+1 counters on it to target player or
 //! planeswalker."
 
+use arcana_core::script;
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
@@ -86,10 +87,7 @@ fn grow(_state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry) -> Vec
 }
 
 fn end_step_burn(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    let n = state
-        .objects
-        .get(trig.source)
-        .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
+    let n = script::source_counter_count(state, trig.source, CounterKind::PlusOnePlusOne);
     if n == 0 {
         return Vec::new();
     }

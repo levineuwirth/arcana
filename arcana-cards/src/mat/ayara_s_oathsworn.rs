@@ -4,6 +4,7 @@
 //!  exactly four +1/+1 counters on it, search your library for a card, put it
 //!  into your hand, then shuffle."
 
+use arcana_core::script;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -59,10 +60,7 @@ fn on_combat_damage(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let counters = state
-        .objects
-        .get(trig.source)
-        .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
+    let counters = script::source_counter_count(state, trig.source, CounterKind::PlusOnePlusOne);
     let mut out = Vec::new();
     // "if it has fewer than four +1/+1 counters on it, put a +1/+1 counter on it."
     let post = if counters < 4 {
@@ -71,7 +69,7 @@ fn on_combat_damage(
             kind: CounterKind::PlusOnePlusOne,
             count: 1,
         });
-        counters + 1
+        counters + script::on_battlefield(state, trig.source, 1)
     } else {
         counters
     };

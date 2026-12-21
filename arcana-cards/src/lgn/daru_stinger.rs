@@ -4,6 +4,7 @@
 //!  {T}: This creature deals damage equal to the number of +1/+1 counters on it
 //!   to target attacking or blocking creature."
 
+use arcana_core::script;
 use arcana_core::effects::Effect;
 use arcana_core::effects::KeywordAbility;
 use arcana_core::events::DamageTarget;
@@ -63,10 +64,7 @@ fn ping_counters(state: &GameState, ctx: &ActivationContext, _reg: &CardRegistry
     let Some(TargetChoice::Object(id)) = ctx.targets.targets.first() else {
         return Vec::new();
     };
-    let n = state
-        .objects
-        .get(ctx.source)
-        .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
+    let n = script::source_counter_count(state, ctx.source, CounterKind::PlusOnePlusOne);
     vec![Effect::DealDamage {
         source: ctx.source,
         target: DamageTarget::Object(*id),

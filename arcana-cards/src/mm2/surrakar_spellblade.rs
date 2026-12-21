@@ -4,6 +4,7 @@
 //! Whenever this creature deals combat damage to a player, you may draw X
 //! cards, where X is the number of charge counters on it.
 
+use arcana_core::script;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -82,10 +83,7 @@ fn draw_x(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let n = state
-        .objects
-        .get(trig.source)
-        .map_or(0, |o| o.count_counters(CounterKind::Charge));
+    let n = script::source_counter_count(state, trig.source, CounterKind::Charge);
     if n == 0 {
         return Vec::new();
     }

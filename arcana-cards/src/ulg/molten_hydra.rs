@@ -3,6 +3,7 @@
 //! {T}, Remove all +1/+1 counters from this creature: It deals damage to any
 //! target equal to the number of +1/+1 counters removed this way.
 
+use arcana_core::script;
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
@@ -89,10 +90,7 @@ fn remove_counters_deal_damage(
             ObjectOrPlayer::Player(p) => DamageTarget::Player(*p),
         },
     };
-    let n = state
-        .objects
-        .get(ctx.source)
-        .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
+    let n = script::source_counter_count(state, ctx.source, CounterKind::PlusOnePlusOne);
     vec![Effect::Sequence(vec![
         Effect::RemoveCounters {
             target: ctx.source,

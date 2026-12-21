@@ -3,6 +3,7 @@
 //! Pest creature tokens equal to the number of +1/+1 counters on this
 //! creature. They have 'When this token dies, you gain 1 life.'"
 
+use arcana_core::script;
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -56,10 +57,7 @@ fn end_step_pests(
     trig: &PendingTrigger,
     reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let n = state
-        .objects
-        .get(trig.source)
-        .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
+    let n = script::source_counter_count(state, trig.source, CounterKind::PlusOnePlusOne);
     let pest = reg.interner().lookup("Pest").unwrap_or_default();
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(pest);

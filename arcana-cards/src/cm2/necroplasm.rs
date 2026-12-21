@@ -93,10 +93,7 @@ fn end_step_destroy(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    let n = state
-        .objects
-        .get(trig.source)
-        .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
+    let n = script::source_counter_count(state, trig.source, CounterKind::PlusOnePlusOne);
     // Destroy each creature with mana value exactly N.
     let filter = ObjectFilter::creature().with_min_cmc(n).with_max_cmc(n);
     let ids = script::ids_matching(state, &filter, trig.controller);
