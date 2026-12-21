@@ -1,0 +1,4 @@
+Magic: The Gathering card names, oracle text and set identifiers are the
+property of Wizards of the Coast. They are used here under the Fan Content
+Policy (https://company.wizards.com/en/legal/fancontentpolicy) and are not
+covered by this repository's MIT license. See NOTICE.

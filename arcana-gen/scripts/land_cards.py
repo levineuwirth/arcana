@@ -43,6 +43,8 @@ import re
 import sys
 from pathlib import Path
 
+from spdx_headers import header, with_header
+
 REPO = Path(__file__).resolve().parents[2]
 CARDS_SRC = REPO / "arcana-cards" / "src"
 LIB_RS = CARDS_SRC / "lib.rs"
@@ -128,6 +130,7 @@ def ensure_set_module(set_code: str, apply: bool) -> list[str]:
             note = "" if ident == set_code else \
                 f" (Scryfall set code `{set_code}`, prefixed for a valid ident)"
             mod_rs.write_text(
+                header(".rs") +
                 f"//! {set_code.upper()} — set module{note}. Auto-created by "
                 f"land_cards.py; add a proper set summary when curating.\n"
             )
@@ -271,7 +274,7 @@ def main() -> int:
         actions += ensure_mod_line(set_code, slug, args.apply)
         actions.append(f"{'write' if args.apply else 'would write'} {rel_dst}")
         if args.apply:
-            dst.write_text(src.read_text())
+            dst.write_text(with_header(src.read_text(), ".rs"))
 
         verb = "LAND " if args.apply else "PLAN "
         print(f"  {verb} {name}  [{set_code}]")

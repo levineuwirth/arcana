@@ -578,58 +578,69 @@ fn if_control_three_artifacts(
 // few-shot seed sources (kept in sync with arcana-cards via include_str!)
 // =============================================================================
 
+/// A card file without the SPDX lines at its head. The prompts show the card,
+/// and landing one adds the header (`scripts/spdx_headers.py`).
+const fn without_license_header(mut src: &str) -> &str {
+    while let [b'/', b'/', b' ', b'S', b'P', b'D', b'X', b'-', ..] = src.as_bytes() {
+        let mut end = 0;
+        while src.as_bytes()[end] != b'\n' { end += 1; }
+        src = src.split_at(end + 1).1;
+    }
+    src
+}
+
 const FS_GRIZZLY_BEARS: &str =
-    include_str!("../../arcana-cards/src/lea/grizzly_bears.rs");
+    without_license_header(include_str!("../../arcana-cards/src/lea/grizzly_bears.rs"));
 const FS_SERRA_ANGEL: &str =
-    include_str!("../../arcana-cards/src/lea/serra_angel.rs");
+    without_license_header(include_str!("../../arcana-cards/src/lea/serra_angel.rs"));
 const FS_GIANT_SPIDER: &str =
-    include_str!("../../arcana-cards/src/lea/giant_spider.rs");
+    without_license_header(include_str!("../../arcana-cards/src/lea/giant_spider.rs"));
 const FS_LIGHTNING_BOLT: &str =
-    include_str!("../../arcana-cards/src/lea/lightning_bolt.rs");
+    without_license_header(include_str!("../../arcana-cards/src/lea/lightning_bolt.rs"));
 const FS_MURDER: &str =
-    include_str!("../../arcana-cards/src/isd/murder.rs");
+    without_license_header(include_str!("../../arcana-cards/src/isd/murder.rs"));
 const FS_COUNTERSPELL: &str =
-    include_str!("../../arcana-cards/src/lea/counterspell.rs");
+    without_license_header(include_str!("../../arcana-cards/src/lea/counterspell.rs"));
 const FS_ELVISH_VISIONARY: &str =
-    include_str!("../../arcana-cards/src/lrw/elvish_visionary.rs");
+    without_license_header(include_str!("../../arcana-cards/src/lrw/elvish_visionary.rs"));
 const FS_YOUNG_PYROMANCER: &str =
-    include_str!("../../arcana-cards/src/m14/young_pyromancer.rs");
+    without_license_header(include_str!("../../arcana-cards/src/m14/young_pyromancer.rs"));
 const FS_WELDFAST_ENGINEER: &str =
-    include_str!("../../arcana-cards/src/aer/weldfast_engineer.rs");
+    without_license_header(include_str!("../../arcana-cards/src/aer/weldfast_engineer.rs"));
 const FS_LLANOWAR_ELVES: &str =
-    include_str!("../../arcana-cards/src/lea/llanowar_elves.rs");
+    without_license_header(include_str!("../../arcana-cards/src/lea/llanowar_elves.rs"));
 const FS_PRODIGAL_SORCERER: &str =
-    include_str!("../../arcana-cards/src/lea/prodigal_sorcerer.rs");
+    without_license_header(include_str!("../../arcana-cards/src/lea/prodigal_sorcerer.rs"));
 const FS_BONECRUSHER_GIANT: &str =
-    include_str!("../../arcana-cards/src/eld/bonecrusher_giant.rs");
+    without_license_header(include_str!("../../arcana-cards/src/eld/bonecrusher_giant.rs"));
 const FS_PREORDAIN: &str =
-    include_str!("../../arcana-cards/src/m11/preordain.rs");
+    without_license_header(include_str!("../../arcana-cards/src/m11/preordain.rs"));
 const FS_SERVO_EXHIBITION: &str =
-    include_str!("../../arcana-cards/src/aer/servo_exhibition.rs");
+    without_license_header(include_str!("../../arcana-cards/src/aer/servo_exhibition.rs"));
 // Wave-1 seed exemplars (catalog breadth plan §2).
 const FS_ANGELIC_CHORUS: &str =
-    include_str!("../../arcana-cards/src/bbd/angelic_chorus.rs");
+    without_license_header(include_str!("../../arcana-cards/src/bbd/angelic_chorus.rs"));
 const FS_PHYREXIAN_TYRANNY: &str =
-    include_str!("../../arcana-cards/src/s2x2/phyrexian_tyranny.rs");
+    without_license_header(include_str!("../../arcana-cards/src/s2x2/phyrexian_tyranny.rs"));
 const FS_UNDERWORLD_DREAMS: &str =
-    include_str!("../../arcana-cards/src/leg/underworld_dreams.rs");
+    without_license_header(include_str!("../../arcana-cards/src/leg/underworld_dreams.rs"));
 const FS_MIND_STONE: &str =
-    include_str!("../../arcana-cards/src/wth/mind_stone.rs");
+    without_license_header(include_str!("../../arcana-cards/src/wth/mind_stone.rs"));
 const FS_ROGUES_PASSAGE: &str =
-    include_str!("../../arcana-cards/src/rtr/rogue_s_passage.rs");
+    without_license_header(include_str!("../../arcana-cards/src/rtr/rogue_s_passage.rs"));
 const FS_DIMIR_GUILDGATE: &str =
-    include_str!("../../arcana-cards/src/rtr/dimir_guildgate.rs");
+    without_license_header(include_str!("../../arcana-cards/src/rtr/dimir_guildgate.rs"));
 const FS_GLORIOUS_ANTHEM: &str =
-    include_str!("../../arcana-cards/src/po2/glorious_anthem.rs");
+    without_license_header(include_str!("../../arcana-cards/src/po2/glorious_anthem.rs"));
 const FS_BONESPLITTER: &str =
-    include_str!("../../arcana-cards/src/mrd/bonesplitter.rs");
+    without_license_header(include_str!("../../arcana-cards/src/mrd/bonesplitter.rs"));
 // Wave-2 Aura seed exemplars.
 const FS_HOLY_STRENGTH: &str =
-    include_str!("../../arcana-cards/src/lea/holy_strength.rs");
+    without_license_header(include_str!("../../arcana-cards/src/lea/holy_strength.rs"));
 const FS_PACIFISM: &str =
-    include_str!("../../arcana-cards/src/mir/pacifism.rs");
+    without_license_header(include_str!("../../arcana-cards/src/mir/pacifism.rs"));
 const FS_CHANDRA_PYROMASTER: &str =
-    include_str!("../../arcana-cards/src/m15/chandra_pyromaster.rs");
+    without_license_header(include_str!("../../arcana-cards/src/m15/chandra_pyromaster.rs"));
 
 // =============================================================================
 // shared target-card spec block
@@ -2107,6 +2118,18 @@ BONES ARE AUTHORITATIVE AND COME ONLY FROM THE TARGET CARD SPEC ABOVE — transc
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The few-shot card is its file from the first line of its description:
+    /// the license header is not shown, and nothing else is taken off.
+    #[test]
+    fn few_shot_cards_come_without_the_license_header() {
+        let file = include_str!("../../arcana-cards/src/lea/grizzly_bears.rs");
+        assert!(file.starts_with("// SPDX-FileCopyrightText: "));
+        assert_eq!(FS_GRIZZLY_BEARS, file.splitn(3, '\n').nth(2).unwrap());
+        assert_eq!(without_license_header("//! A card.\n"), "//! A card.\n");
+        assert!(FS_CHANDRA_PYROMASTER.starts_with("//! "));
+    }
+
     use std::collections::HashMap;
 
     fn mk_card(configure: impl FnOnce(&mut Card)) -> Card {

@@ -159,6 +159,10 @@ and is not approved or endorsed by Wizards. The web client's fonts and
 mana symbols are vendored under their own licenses (the SIL Open Font
 License, and MIT for the Mana stylesheet); see [`NOTICE`](NOTICE).
 
+Source files name their license in an SPDX header, and
+[`REUSE.toml`](REUSE.toml) covers the rest. For a new file, run
+`python3 arcana-gen/scripts/spdx_headers.py`; CI fails without the header.
+
 ## Author
 
 Levi Neuwirth — [ln@levineuwirth.org](mailto:ln@levineuwirth.org) · [levineuwirth.org](https://levineuwirth.org)
