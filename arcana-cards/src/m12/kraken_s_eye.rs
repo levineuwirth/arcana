@@ -43,7 +43,9 @@ fn gain_one_life(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "you MAY gain 1 life" — a cost-free resolution-time "may" is not
-    // expressible; the gain is taken automatically (always beneficial).
-    vec![Effect::GainLife { player: trig.controller, amount: 1 }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::GainLife { player: trig.controller, amount: 1 }),
+        otherwise: None,
+    }]
 }

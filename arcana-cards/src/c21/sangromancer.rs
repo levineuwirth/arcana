@@ -64,10 +64,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn gain_three(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // "you may gain 3 life" — modeled as gaining 3 life (the optional choice is
-    // never disadvantageous).
-    vec![Effect::GainLife {
+    vec![Effect::May {
         player: trig.controller,
-        amount: 3,
+        then: Box::new(Effect::GainLife {
+            player: trig.controller,
+            amount: 3,
+        }),
+        otherwise: None,
     }]
 }

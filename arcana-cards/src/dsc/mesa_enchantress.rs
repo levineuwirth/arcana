@@ -53,5 +53,9 @@ fn on_enchantment_cast(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::DrawCards { player: trig.controller, count: 1 }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::DrawCards { player: trig.controller, count: 1 }),
+        otherwise: None,
+    }]
 }

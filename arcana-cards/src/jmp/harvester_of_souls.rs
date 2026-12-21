@@ -52,6 +52,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn draw_a_card(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // "you may draw a card" — modeled as drawing one card.
-    vec![Effect::DrawCards { player: trig.controller, count: 1 }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::DrawCards { player: trig.controller, count: 1 }),
+        otherwise: None,
+    }]
 }

@@ -438,6 +438,23 @@ pub fn decision_prompt(
             }
             None
         }
+        ChoiceKind::YesNo { .. }
+            if matches!(
+                state.pending_choice_follow_up,
+                Some(crate::actions::ChoiceFollowUp::MayBranch { .. })
+            ) =>
+        {
+            let who = state
+                .pending_resolution
+                .as_ref()
+                .and_then(|pr| state.object_or_lki(pr.entry.source))
+                .and_then(|o| registry.interner().resolve(o.characteristics.name))
+                .filter(|s| !s.is_empty());
+            Some(match who {
+                Some(n) => format!("Use optional effect of {n}?"),
+                None => "Use optional effect?".to_string(),
+            })
+        }
         // Other choices have self-explanatory buttons (Yes/No, order, optional cost).
         _ => None,
     }

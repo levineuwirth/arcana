@@ -82,5 +82,9 @@ fn return_permanent(_state: &GameState, trig: &PendingTrigger, _reg: &CardRegist
     let TargetChoice::Object(id) = target else {
         return Vec::new();
     };
-    vec![Effect::ReturnFromGraveyardToBattlefield { target: *id }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::ReturnFromGraveyardToBattlefield { target: *id }),
+        otherwise: None,
+    }]
 }

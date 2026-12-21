@@ -60,8 +60,12 @@ fn may_gain_life(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    vec![Effect::GainLife {
+    vec![Effect::May {
         player: trig.controller,
-        amount: 1,
+        then: Box::new(Effect::GainLife {
+            player: trig.controller,
+            amount: 1,
+        }),
+        otherwise: None,
     }]
 }

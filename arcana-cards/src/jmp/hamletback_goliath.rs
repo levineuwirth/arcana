@@ -60,9 +60,13 @@ fn on_creature_enters(
     if n == 0 {
         return Vec::new();
     }
-    vec![Effect::AddCounters {
-        target: trig.source,
-        kind: CounterKind::PlusOnePlusOne,
-        count: n,
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::AddCounters {
+            target: trig.source,
+            kind: CounterKind::PlusOnePlusOne,
+            count: n,
+        }),
+        otherwise: None,
     }]
 }

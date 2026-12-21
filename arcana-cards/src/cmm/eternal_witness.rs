@@ -59,5 +59,9 @@ fn etb_return_from_graveyard(
 ) -> Vec<Effect> {
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    vec![Effect::ReturnFromGraveyardToHand { target: *id }]
+    vec![Effect::May {
+        player: trig.controller,
+        then: Box::new(Effect::ReturnFromGraveyardToHand { target: *id }),
+        otherwise: None,
+    }]
 }
