@@ -106,13 +106,10 @@ fn upkeep_devotion(
         let filter = ObjectFilter { name: Some(nm), ..ObjectFilter::default() };
         let on_bf = script::count_matching(state, &filter, trig.controller);
         if on_bf > 0 {
-            let current = state
-                .objects
-                .get(trig.source)
-                .map_or(0, |o| o.count_counters(CounterKind::Named(devotion)));
+            let current = script::source_counter_count(state, trig.source, CounterKind::Named(devotion));
             effects.push(Effect::GainLife {
                 player: trig.controller,
-                amount: current + 1,
+                amount: current + script::on_battlefield(state, trig.source, 1),
             });
         }
     }

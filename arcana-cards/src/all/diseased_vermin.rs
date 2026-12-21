@@ -7,6 +7,7 @@
 //! The "previously dealt damage by it" memory restriction is not expressible —
 //! we target any opponent player instead (fidelity gap noted inline).
 
+use arcana_core::script;
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
@@ -97,10 +98,7 @@ fn deal_x_to_opponent(state: &GameState, trig: &PendingTrigger, reg: &CardRegist
     let Some(kind) = reg.interner().lookup("infection").map(CounterKind::Named) else {
         return Vec::new();
     };
-    let n = state
-        .objects
-        .get(trig.source)
-        .map_or(0, |o| o.count_counters(kind));
+    let n = script::source_counter_count(state, trig.source, kind);
     if n == 0 {
         return Vec::new();
     }

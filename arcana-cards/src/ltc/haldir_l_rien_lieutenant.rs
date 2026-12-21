@@ -61,10 +61,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 }
 
 fn buff_other_elves(state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Vec<Effect> {
-    let n = state
-        .objects
-        .get(ctx.source)
-        .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne)) as i32;
+    let n = script::source_counter_count(state, ctx.source, CounterKind::PlusOnePlusOne) as i32;
     let ids: Vec<_> = script::ids_matching(
         state,
         &script::subtype_filter(reg, "Elf").controlled_by(ControllerConstraint::You),

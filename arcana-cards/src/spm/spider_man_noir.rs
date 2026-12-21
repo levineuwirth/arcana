@@ -13,6 +13,7 @@
 //!    stand at resolution time including the just-added one via a single
 //!    Sequence).
 
+use arcana_core::script;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -69,13 +70,11 @@ fn on_attacks_alone(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     let Some(id) = trig.lone_attacker() else { return Vec::new(); };
-    // Counters currently on the attacker BEFORE we add ours; +1 for the one
-    // we're about to place gives X for the surveil.
-    let existing = state
-        .objects
-        .get(id)
-        .map_or(0u32, |o| o.count_counters(CounterKind::PlusOnePlusOne));
-    let x = existing + 1;
+    // Counters on the attacker BEFORE we add ours (or those it had, if it
+    // has left); +1 for the one we're about to place, if it is still there
+    // to take it, gives X for the surveil.
+    let existing = script::source_counter_count(state, id, CounterKind::PlusOnePlusOne);
+    let x = existing + script::on_battlefield(state, id, 1);
     vec![Effect::Sequence(vec![
         Effect::AddCounters {
             target: id,

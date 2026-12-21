@@ -7,6 +7,7 @@
 //! Wired in full: add a +1/+1 counter, then draw/lose X = the post-add
 //! counter total (computed as the current count + 1).
 
+use arcana_core::script;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -63,11 +64,8 @@ fn counter_then_draw_lose(
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
     // X = number of counters AFTER putting the new +1/+1 counter on it.
-    let current = state
-        .objects
-        .get(trig.source)
-        .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
-    let x = current + 1;
+    let current = script::source_counter_count(state, trig.source, CounterKind::PlusOnePlusOne);
+    let x = current + script::on_battlefield(state, trig.source, 1);
     vec![Effect::Sequence(vec![
         Effect::AddCounters {
             target: trig.source,

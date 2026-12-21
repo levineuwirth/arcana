@@ -4,6 +4,7 @@
 //! {T}: Target creature gets +1/+1 until end of turn for each +1/+1
 //! counter on this creature.
 
+use arcana_core::script;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
@@ -56,10 +57,7 @@ fn pump_per_counter(
 ) -> Vec<Effect> {
     let Some(target) = ctx.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    let n = state
-        .objects
-        .get(ctx.source)
-        .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne)) as i32;
+    let n = script::source_counter_count(state, ctx.source, CounterKind::PlusOnePlusOne) as i32;
     vec![Effect::Pump {
         target: *id,
         power: n,

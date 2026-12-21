@@ -5,9 +5,10 @@
 //! * When Hei Bai leaves the battlefield, put its counters on target creature
 //!   you control.
 
+use arcana_core::script;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::{
@@ -97,8 +98,8 @@ fn enters_or_attacks(
 }
 
 fn move_counters(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) -> Vec<Effect> {
-    // "put its counters" — move the +1/+1 counters that were on Hei Bai.
-    let n = source_plus_counters(state, trig.source);
+    // "put its counters" — the +1/+1 counters Hei Bai had as it left.
+    let n = script::source_counter_count(state, trig.source, CounterKind::PlusOnePlusOne);
     if n == 0 {
         return Vec::new();
     }
@@ -113,11 +114,4 @@ fn move_counters(state: &GameState, trig: &PendingTrigger, _reg: &CardRegistry) 
         kind: CounterKind::PlusOnePlusOne,
         count: n,
     }]
-}
-
-fn source_plus_counters(state: &GameState, source: ObjectId) -> u32 {
-    state
-        .objects
-        .get(source)
-        .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne))
 }

@@ -3,6 +3,7 @@
 //! {T}: This creature deals damage equal to the number of age counters on
 //! it to target attacking or blocking creature.
 
+use arcana_core::script;
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
@@ -74,7 +75,7 @@ fn javelin(state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> Ve
         Some(k) => k,
         None => return Vec::new(),
     };
-    let n = state.objects.get(ctx.source).map_or(0, |o| o.count_counters(age));
+    let n = script::source_counter_count(state, ctx.source, age);
     vec![Effect::DealDamage {
         source: ctx.source,
         target: DamageTarget::Object(*id),

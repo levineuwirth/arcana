@@ -9,6 +9,7 @@
 //! `ActivationCost::activation_condition` (you control a Demon); X is read
 //! at resolution as the count of devotion counters on this creature.
 
+use arcana_core::script;
 use arcana_core::effects::Effect;
 use arcana_core::layers::Duration;
 use arcana_core::mana::ManaCost;
@@ -102,10 +103,7 @@ fn minus_x_x(state: &GameState, ctx: &ActivationContext, reg: &CardRegistry) -> 
     let Some(devotion) = reg.interner().lookup("devotion") else {
         return Vec::new();
     };
-    let x = state
-        .objects
-        .get(ctx.source)
-        .map_or(0, |o| o.count_counters(CounterKind::Named(devotion)));
+    let x = script::source_counter_count(state, ctx.source, CounterKind::Named(devotion));
     vec![Effect::Pump {
         target: *id,
         power: -(x as i32),

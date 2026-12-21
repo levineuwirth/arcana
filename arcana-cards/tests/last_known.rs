@@ -5,6 +5,7 @@
 use arcana_core::actions::Action;
 use arcana_core::engine;
 use arcana_core::effects::{KeywordAbility, ProtectionQuality};
+use arcana_core::combat::{AttackerDeclaration, DefendingEntity};
 use arcana_core::events::{DamageTarget, GameEvent, MoveCause};
 use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::legal_actions::legal_actions;
@@ -14,7 +15,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectFilter, TargetChoice, TargetFilter};
-use arcana_core::triggers::TriggerCondition;
+use arcana_core::triggers::{PendingTrigger, TriggerCondition};
 use arcana_core::turn::{Phase, Step};
 use arcana_core::types::{Color, ColorSet, CounterKind, ManaColor, PlayerId, PtValue, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
@@ -402,4 +403,108 @@ fn a_sacrificed_lifelinker_gains_life() {
     assert!(s.objects.get(id).is_none(), "sacrificed");
     let s = resolve_all(s, &reg);
     assert_eq!((s.player(0).life, s.player(1).life), (22, 18));
+}
+
+/// `name` has `n` counters of `kind`, and its ability goes on the stack: the
+/// last of its triggers whose condition is `trigger`, or else its first
+/// ability that can be activated. If it `leaves`, it is exiled in response.
+fn in_response(reg: &CardRegistry, name: &str, trigger: Option<&str>,
+    kind: CounterKind, n: u32, mana: &[(ManaColor, u32)], leaves: bool) -> GameState {
+    let mut s = table(reg);
+    for (p, card) in [(0, LEGEND), (0, CREATURE), (0, "Llanowar Elves"), (0, "Eight-and-a-Half-Tails"),
+        (1, GIANT), (1, "Savannah Lions"), (1, "Centaur Courser")] {
+        put(&mut s, reg, p, Zone::Battlefield, card);
+    }
+    let id = put(&mut s, reg, 0, Zone::Battlefield, name);
+    let card = s.objects.get(id).unwrap().card_id;
+    s.objects.get_mut(id).unwrap().status.summoning_sick = false;
+    s.objects.get_mut(id).unwrap().add_counters(kind, n);
+    for (color, k) in mana { s.player_mut(0).mana_pool.add_mana(*color, *k, 0); }
+    if let Some(cond) = trigger {
+        let ability = reg.get(card).unwrap().triggered_abilities.iter()
+            .filter(|t| format!("{:?}", t.trigger_condition).starts_with(cond)).last()
+            .unwrap_or_else(|| panic!("{name} has a {cond} trigger"));
+        s.pending_trigger_queue.push_back(PendingTrigger {
+            source: id, trigger_id: ability.id, controller: 0,
+            // It attacks alone, for "whenever a creature you control attacks
+            // alone"; the other triggers here do not read the event.
+            trigger_event: GameEvent::AttacksDeclared { attackers: vec![AttackerDeclaration {
+                attacker: id, defending: DefendingEntity::Player(1) }] },
+            targets: Default::default(), effect_override: None,
+            intervening_if: ability.intervening_if, affected: None,
+        });
+        // Casting the instant puts the trigger on the stack above it.
+        s = announce(s, reg, 0, INSTANT);
+    } else {
+        // Aimed at the opponent if it may be, and never at itself.
+        let acts: Vec<_> = legal_actions(&s, reg).into_iter().filter(|a| matches!(a,
+            Action::ActivateAbility { source, targets, .. } if *source == id
+                && !targets.targets.contains(&TargetChoice::Object(id)))).collect();
+        let act = acts.iter().find(|a| format!("{a:?}").contains("Player(1)"))
+            .or_else(|| acts.first()).unwrap_or_else(|| panic!("{name} can be activated")).clone();
+        s = engine::step(s, act, reg).0;
+    }
+    s = pass_until(s, reg, |s| s.pending_choice.is_none());
+    assert!(!s.stack_is_empty(), "{name}'s ability waits on the stack");
+    if leaves {
+        s.move_object_to_zone(id, Zone::Exile, MoveCause::AbilityResolution).expect("it is exiled");
+    }
+    resolve_all(s, reg)
+}
+
+/// A card removed in response to its own ability is read as it last was: the
+/// ability counts the counters it had (A1.5eq). One that puts a counter on
+/// itself first does not count that one, as it is not put there, but does
+/// when it stays. (Left out
+/// for the boards they need: Bloodthirsty Ogre, Daru Stinger, Kjeldoran
+/// Javelineer.)
+#[test]
+fn own_counters_are_counted_when_removed_in_response() {
+    use CounterKind::{Charge as CHARGE, PlusOnePlusOne as PLUS};
+    let mut reg = registry();
+    let [infection, devotion] = ["infection", "devotion"]
+        .map(|n| CounterKind::Named(reg.interner_mut().intern(n)));
+    let (green, mut silent) = ([(ManaColor::Green, 6)], Vec::new());
+    for (name, trigger, kind, mana, [a, b]) in [
+        ("Diseased Vermin", Some("StepBegins"), infection.clone(), &[][..], [1, 3]),
+        ("Lightning Reaver", Some("StepBegins"), CHARGE, &[], [1, 3]),
+        ("Necroplasm", Some("StepBegins"), PLUS, &[], [1, 3]),
+        ("Walking Archive", Some("StepBegins"), PLUS, &[], [1, 3]),
+        ("Fell Beast of Mordor", Some("SelfAttacks"), PLUS, &[], [1, 3]),
+        ("Surrakar Spellblade", Some("DamageDealt"), CHARGE, &[], [1, 3]),
+        ("Bess, Soul Nourisher", Some("SelfAttacks"), PLUS, &[], [1, 3]),
+        ("Goblin Razerunners", Some("StepBegins"), PLUS, &[], [1, 3]),
+        ("Preyseizer Dragon", Some("SelfAttacks"), PLUS, &[], [1, 3]),
+        ("Ribtruss Roaster", Some("StepBegins"), PLUS, &[], [1, 3]),
+        ("Pious Kitsune", Some("StepBegins"), devotion.clone(), &[], [1, 3]),
+        ("Savanti Romero, Time's Exile", Some("PhaseBegins"), PLUS, &[], [1, 3]),
+        // Four searches; three would, if the fourth were put on it.
+        ("Ayara's Oathsworn", Some("DamageDealt"), PLUS, &[], [3, 4]),
+        ("Canopy Crawler", None, PLUS, &[], [1, 3]),
+        ("Haldir, Lórien Lieutenant", None, PLUS, &green[..], [1, 3]),
+        ("Molten Hydra", None, PLUS, &[], [1, 3]),
+        ("Hei Bai, Spirit of Balance", Some("SelfLeavesBattlefield"), PLUS, &[], [1, 3]),
+        ("Maga, Traitor to Mortals", Some("SelfEntersBattlefield"), PLUS, &[], [1, 3]),
+    ] {
+        let with = |n| seen(&in_response(&reg, name, trigger, kind.clone(), n, mana, true));
+        if with(a) == with(b) { silent.push(name); }
+    }
+    // Three counters, and a fourth only if it stays.
+    let mut wrong = Vec::new();
+    for (leaves, more) in [(true, 0), (false, 1)] {
+        let run = |name, trigger, kind| in_response(&reg, name, Some(trigger), kind, 3, &[], leaves);
+        let mut check = |what: &str, got: i64, want: i64|
+            if got != want { wrong.push(format!("{what}, leaves: {leaves}: {got}, not {want}")); };
+        check("Pious Kitsune", run("Pious Kitsune", "StepBegins", devotion.clone()).player(0).life.into(), 23 + more);
+        check("Savanti Romero", run("Savanti Romero, Time's Exile", "PhaseBegins", PLUS).player(0).life.into(), 17 - more);
+        // Four counters search; three do only if the fourth is put on it.
+        let s = run("Ayara's Oathsworn", "DamageDealt", PLUS);
+        check("Ayara's Oathsworn", script::hand_size(&s, 0) as i64, more);
+        // Spider-Man Noir's lone attacker is itself: surveil 3, or 4.
+        let s = run("Spider-Man Noir", "AttacksAlone", PLUS);
+        let surveiled: i64 = s.event_log.iter()
+            .map(|e| match e { GameEvent::Surveil { count, .. } => *count as i64, _ => 0 }).sum();
+        check("Spider-Man Noir", surveiled, 3 + more);
+    }
+    assert!(silent.is_empty() && wrong.is_empty(), "{silent:?} {wrong:?}");
 }

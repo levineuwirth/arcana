@@ -2,6 +2,7 @@
 //! Whenever it attacks, it deals damage to any target equal to the number of
 //! +1/+1 counters on it.
 
+use arcana_core::script;
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
 use arcana_core::mana::ManaCost;
@@ -60,10 +61,7 @@ fn damage_for_counters(
             ObjectOrPlayer::Player(p) => DamageTarget::Player(*p),
         },
     };
-    let amount = state
-        .objects
-        .get(trig.source)
-        .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
+    let amount = script::source_counter_count(state, trig.source, CounterKind::PlusOnePlusOne);
     vec![Effect::DealDamage {
         source: trig.source,
         target: dt,

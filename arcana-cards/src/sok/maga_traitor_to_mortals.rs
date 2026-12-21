@@ -7,6 +7,7 @@
 //!   +1/+1 counters on it." — an ETB trigger; the amount is read at
 //!   resolution from the entering object's +1/+1 counter count.
 
+use arcana_core::script;
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
 use arcana_core::objects::Characteristics;
@@ -64,9 +65,6 @@ fn lose_life_for_counters(
     let Some(target) = trig.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Player(p) = target else { return Vec::new(); };
     let src = trig.entering_object().unwrap_or(trig.source);
-    let n = state
-        .objects
-        .get(src)
-        .map_or(0, |o| o.count_counters(CounterKind::PlusOnePlusOne));
+    let n = script::source_counter_count(state, src, CounterKind::PlusOnePlusOne);
     vec![Effect::LoseLife { player: *p, amount: n }]
 }
