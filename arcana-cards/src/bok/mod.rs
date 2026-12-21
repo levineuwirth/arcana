@@ -89,3 +89,5 @@ pub mod hokori_dust_drinker;
 pub mod threads_of_disloyalty;
 pub mod mark_of_the_oni;
 pub mod tendo_ice_bridge;
+pub mod sosuke_s_summons;
+pub mod baku_altar;

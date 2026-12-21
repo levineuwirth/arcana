@@ -54,3 +54,5 @@ pub mod favored_hoplite;
 pub mod ipnu_rivulet;
 pub mod trail_of_crumbs;
 pub mod delightful_discovery;
+pub mod grazing_gladehart;
+pub mod elite_skirmisher;

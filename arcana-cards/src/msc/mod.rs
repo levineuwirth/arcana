@@ -16,3 +16,4 @@ pub mod alicia_masters_skilled_sculptor;
 pub mod first_family;
 pub mod h_e_r_b_i_e_lovable_robot;
 pub mod spectacular_tactics;
+pub mod reconnaissance_mission;

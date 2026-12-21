@@ -41,3 +41,5 @@ pub mod treetop_village;
 pub mod celestial_colonnade;
 pub mod stirring_wildwood;
 pub mod creeping_tar_pit;
+pub mod caustic_crawler;
+pub mod quest_for_the_goblin_lord;

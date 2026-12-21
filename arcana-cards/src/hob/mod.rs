@@ -84,3 +84,4 @@ pub mod wargling;
 pub mod well_worn_spatula;
 pub mod wilderland_scrounger;
 pub mod radagast_of_rhosgobel;
+pub mod ragged_short_spear;

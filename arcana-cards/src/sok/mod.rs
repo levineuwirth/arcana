@@ -94,3 +94,5 @@ pub mod haru_onna;
 pub mod meishin_the_mind_cage;
 pub mod kiyomaro_first_to_stand;
 pub mod soramaro_first_to_dream;
+pub mod death_of_a_thousand_stings;
+pub mod exile_into_darkness;

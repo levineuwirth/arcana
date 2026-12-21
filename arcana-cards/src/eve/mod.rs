@@ -82,3 +82,5 @@ pub mod merrow_levitator;
 pub mod grazing_kelpie;
 pub mod bloodied_ghost;
 pub mod overbeing_of_myth;
+pub mod rekindled_flame;
+pub mod fable_of_wolf_and_owl;

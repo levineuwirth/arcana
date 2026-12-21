@@ -71,3 +71,5 @@ pub mod phabine_boss_s_confidant;
 pub mod deathbringer_regent;
 pub mod woodfall_primus;
 pub mod oblivion_stone;
+pub mod mask_of_riddles;
+pub mod beastmaster_ascension;

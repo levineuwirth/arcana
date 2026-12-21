@@ -73,3 +73,4 @@ pub mod molten_tail_masticore;
 pub mod myr_galvanizer;
 pub mod rust_tick;
 pub mod volition_reins;
+pub mod golden_urn;

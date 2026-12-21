@@ -114,3 +114,4 @@ pub mod ley_weaver;
 pub mod proud_mentor;
 pub mod najeela_the_blade_blossom;
 pub mod riptide_crab;
+pub mod quest_for_the_gravelord;

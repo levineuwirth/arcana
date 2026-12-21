@@ -13,3 +13,4 @@ pub mod shambling_shell;
 pub mod doomgape;
 pub mod gelectrode;
 pub mod brain_weevil;
+pub mod sphinx_bone_wand;

@@ -17,3 +17,4 @@ pub mod luminous_angel;
 pub mod cackling_imp;
 pub mod serra_advocate;
 pub mod serra_s_boon;
+pub mod angelic_benediction;

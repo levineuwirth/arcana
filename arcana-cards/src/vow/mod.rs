@@ -154,3 +154,6 @@ pub mod dreadlight_monstrosity;
 pub mod markov_purifier;
 pub mod rural_recruit;
 pub mod diregraf_scavenger;
+pub mod skywarp_skaab;
+pub mod creepy_puppeteer;
+pub mod sanguine_statuette;

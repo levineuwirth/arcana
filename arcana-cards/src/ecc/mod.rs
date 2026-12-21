@@ -83,3 +83,4 @@ pub mod jegantha_the_wellspring;
 pub mod archfiend_of_ifnir;
 pub mod ifnir_deadlands;
 pub mod garruk_s_uprising;
+pub mod hoofprints_of_the_stag;

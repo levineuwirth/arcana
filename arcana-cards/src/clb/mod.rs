@@ -281,3 +281,4 @@ pub mod inspiring_leader;
 pub mod mahadi_emporium_master;
 pub mod drown_in_the_loch;
 pub mod shambling_vent;
+pub mod grazilaxx_illithid_scholar;

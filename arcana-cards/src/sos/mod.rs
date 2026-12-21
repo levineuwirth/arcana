@@ -130,3 +130,5 @@ pub mod flashback;
 pub mod seize_the_spoils;
 pub mod potioner_s_trove;
 pub mod silverquill_charm;
+pub mod pursue_the_past;
+pub mod witherbloom_charm;

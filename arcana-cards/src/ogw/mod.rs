@@ -85,3 +85,4 @@ pub mod bearer_of_silence;
 pub mod containment_membrane;
 pub mod hissing_quagmire;
 pub mod oath_of_chandra;
+pub mod dimensional_infiltrator;

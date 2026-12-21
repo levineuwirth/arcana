@@ -59,3 +59,7 @@ pub mod hagra_crocodile;
 pub mod sphinx_of_lost_truths;
 pub mod halo_hunter;
 pub mod steppe_lynx;
+pub mod sunspring_expedition;
+pub mod quest_for_the_gemblades;
+pub mod quest_for_ancient_secrets;
+pub mod soul_stair_expedition;

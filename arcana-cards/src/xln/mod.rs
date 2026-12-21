@@ -113,3 +113,5 @@ pub mod navigator_s_ruin;
 pub mod raiders_wake;
 pub mod repeating_barrage;
 pub mod storm_fleet_arsonist;
+pub mod shipwreck_looter;
+pub mod marauding_looter;

@@ -2,7 +2,7 @@
 # file, id, outcome, class (engine, card, adapter, oracle, untriaged), reason.
 # Regenerate with PREME_ORACLE_UPDATE=1, then read the diff.
 scenarios	15800
-selected	10255
+selected	10299
 scenarios/cards/abnormal-endurance.yaml	returns-once-as-new-creature-and-second-death-does-not-return	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/abrade.yaml	instant-speed-on-opponents-turn-and-target-removed-in-response	unsupported	adapter	cast.mode
 scenarios/cards/abrade.yaml	mode-1-and-mode-2-target-restrictions	unsupported	adapter	cast.mode
@@ -1598,6 +1598,7 @@ scenarios/cards/goldnight-redeemer.yaml	counts-extra-creatures-entering-before-r
 scenarios/cards/goldnight-redeemer.yaml	counts-remaining-other-creatures-if-redeemer-leaves-before-resolution	fail	untriaged	step 11 expect: alice has 20 life, not 22
 scenarios/cards/goldvein-pick.yaml	combat-damage-to-player-creates-one-treasure	unsupported	adapter	activate.mana
 scenarios/cards/goldvein-pick.yaml	double-strike-creates-two-treasures	fail	untriaged	step 4 expect: alice's tokens are {"": 1}, not {"Treasure": 1}
+scenarios/cards/golem-foundry.yaml	trigger-stacks-above-artifact-spell-and-resolves-first	partial	adapter	bind, golem
 scenarios/cards/golgari-guildgate.yaml	enters-tapped	partial	adapter	object.subtypes
 scenarios/cards/golgari-guildgate.yaml	taps-for-black	unsupported	adapter	activate.mana
 scenarios/cards/golgari-guildgate.yaml	taps-for-green	unsupported	adapter	activate.mana
@@ -1813,6 +1814,7 @@ scenarios/cards/homunculus-horde.yaml	token-copy-has-ability-and-triggers-on-opp
 scenarios/cards/homunculus-horde.yaml	token-does-not-copy-tapped-counters-auras-or-noncopy-effects	fail	untriaged	step 4 expect: 2 on the stack, not 1
 scenarios/cards/honest-rutstein.yaml	cost-reduction-does-not-change-mana-value	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "cub", targets: None, pay: Some(["f1"]), x: None })
 scenarios/cards/honest-rutstein.yaml	reduces-only-generic-mana-not-colored-mana	fail	untriaged	step 2 cast: refused a legal move: Cast(Play { card: "cub", targets: None, pay: Some(["f1"]), x: None })
+scenarios/cards/hoofprints-of-the-stag.yaml	four-hoofprint-counters-from-draws-activate-elemental-token	unsupported	adapter	start in upkeep
 scenarios/cards/hope-against-hope.yaml	enchanting-opponents-creature-counts-only-aura-controllers-creatures	fail	untriaged	step 2 expect: bob_cub power is Some(3), not 2; bob_cub toughness is Some(3), not 2
 scenarios/cards/hornswoggle.yaml	targets-uncounterable-creature-spell-and-creates-treasure	fail	untriaged	step 5 expect: 0 on the stack, not 1; alice's tokens are {}, not {"Treasure": 1}
 scenarios/cards/horrific-assault.yaml	deals-damage-to-opponent-planeswalker-without-eldrazi-no-lifegain	fail	untriaged	step 2 expect: ajani counters is {Loyalty: 4}, not loyalty: 2
@@ -2282,6 +2284,7 @@ scenarios/cards/marsh-crocodile.yaml	can-choose-to-return-itself-with-another-bl
 scenarios/cards/marsh-crocodile.yaml	order-discard-first-then-return-self-keeps-crocodile-in-hand	prompt	untriaged	step 2 pass: ChooseTargets asked of alice
 scenarios/cards/marsh-crocodile.yaml	order-return-self-first-then-discard-discards-crocodile	fail	untriaged	step 6 expect: croc zone is battlefield, not hand
 scenarios/cards/marshal-of-the-lost.yaml	x-calculated-once-on-resolution	prompt	untriaged	step 0 attack: ChooseTargets asked of alice
+scenarios/cards/mask-of-riddles.yaml	opponents-equipped-creature-hitting-controller-triggers-for-mask-controller	partial	adapter	object.has
 scenarios/cards/massacre-wurm.yaml	noncreature-permanent-dying-does-not-trigger	unsupported	adapter	cast.mode
 scenarios/cards/massacre-wurm.yaml	stolen-own-creature-dying-drains-its-last-controller	fail	untriaged	step 2 expect: firebrand controller is player 0, not bob
 scenarios/cards/master-of-the-pearl-trident.yaml	damage-removed-at-cleanup-before-master-leaves-next-turn	partial	adapter	object.lacks
@@ -2299,7 +2302,7 @@ scenarios/cards/mazemind-tome.yaml	cannot-activate-while-tapped	unsupported	adap
 scenarios/cards/mazemind-tome.yaml	first-ability-scries-and-adds-page-counter-as-cost	unsupported	adapter	step 2 activate: which ability
 scenarios/cards/mazemind-tome.yaml	fourth-page-counter-exiles-tome-gains-life-and-draw-still-resolves	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/mazemind-tome.yaml	leaves-battlefield-before-trigger-resolves-no-exile-no-life	unsupported	adapter	cast.mode
-scenarios/cards/mazemind-tome.yaml	more-than-four-page-counters-triggers-exile	fail	untriaged	step 3 expect: tome counters is {Named(2319): 3}, not page: 6; 0 on the stack, not 1
+scenarios/cards/mazemind-tome.yaml	more-than-four-page-counters-triggers-exile	fail	untriaged	step 3 expect: tome counters is {Named(2328): 3}, not page: 6; 0 on the stack, not 1
 scenarios/cards/mazemind-tome.yaml	second-ability-draws-and-needs-two-mana	unsupported	adapter	step 0 illegal: which ability
 scenarios/cards/mazemind-tome.yaml	state-trigger-does-not-retrigger-while-on-stack	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/mazemind-tome.yaml	three-page-counters-does-not-trigger-exile	unsupported	adapter	step 0 activate: which ability
@@ -2916,6 +2919,9 @@ scenarios/cards/regal-caracal.yaml	buffs-all-other-cats-you-control-not-just-tok
 scenarios/cards/regal-caracal.yaml	does-not-buff-itself-but-two-caracals-buff-each-other	fail	untriaged	step 7 expect: caracal_a power is Some(3), not 4; caracal_a toughness is Some(3), not 4; caracal_a lacks lifelink; caracal_b power is Some(3), not 4; caracal_b
 scenarios/cards/regal-caracal.yaml	enters-creates-two-lifelink-cat-tokens-buffed-by-caracal	partial	adapter	bind_any, cat, player.battlefield
 scenarios/cards/regal-caracal.yaml	tokens-have-inherent-lifelink-and-base-1-1-without-caracal	partial	adapter	bind_any, cat, player.battlefield
+scenarios/cards/rekindled-flame.yaml	intervening-if-does-not-trigger-when-opponent-has-card-at-upkeep-start	unsupported	adapter	start in end
+scenarios/cards/rekindled-flame.yaml	intervening-if-does-nothing-if-opponent-gets-card-before-resolution	unsupported	adapter	start in end
+scenarios/cards/rekindled-flame.yaml	triggers-without-targeting-opponent-and-returns-to-hand	unsupported	adapter	start in end
 scenarios/cards/release-the-dogs.yaml	creates-four-dog-tokens	partial	adapter	bind_any, dog, player.battlefield
 scenarios/cards/release-the-dogs.yaml	four-separate-tokens-with-summoning-sickness	unsupported	adapter	step 6 illegal: label dog_a
 scenarios/cards/relic-golem.yaml	removing-graveyard-cards-after-attacking-keeps-golem-in-combat	fail	untriaged	step 10 illegal: accepted an illegal move: Attack([("golem", None)])
@@ -3628,6 +3634,7 @@ scenarios/cards/temple-of-mystery.yaml	taps-for-green	unsupported	adapter	activa
 scenarios/cards/temple-of-plenty.yaml	taps-for-green	unsupported	adapter	activate.mana
 scenarios/cards/temple-of-plenty.yaml	taps-for-white	unsupported	adapter	activate.mana
 scenarios/cards/temporal-machinations.yaml	bouncing-only-artifact-creature-draws-no-card	fail	untriaged	step 2 expect: alice's hand has 2 cards, not 1
+scenarios/cards/temur-ascendancy.yaml	triggered-activated-and-spell-buffs-cannot-raise-power-in-time-to-trigger	unsupported	adapter	step 11 activate: which ability
 scenarios/cards/tenacious-dead.yaml	payment-decided-at-resolution-can-gain-mana-first	unsupported	adapter	activate.mana
 scenarios/cards/tenacious-dead.yaml	stolen-dead-trigger-controlled-by-controller-returns-to-owner	fail	untriaged	step 6 expect: 2 on the stack, not 1
 scenarios/cards/tendril-of-the-mycotyrant.yaml	animation-persists-across-turns-and-after-source-leaves	unsupported	adapter	cast.mode
@@ -3979,8 +3986,8 @@ scenarios/cards/volley-veteran.yaml	counts-goblins-you-control-including-itself	
 scenarios/cards/vona-butcher-of-magan.yaml	activate-in-upkeep-and-refused-on-opponents-turn	fail	untriaged	step 5 activate: refused a legal move: Activate(Play { card: "vona", targets: Some(["cub"]), pay: None, x: None })
 scenarios/cards/vona-butcher-of-magan.yaml	attack-then-activate-before-blockers-stays-in-combat	fail	untriaged	step 2 activate: refused a legal move: Activate(Play { card: "vona", targets: Some(["cub"]), pay: None, x: None })
 scenarios/cards/voracious-greatshark.yaml	uncounterable-creature-spell-still-resolves	fail	untriaged	step 4 expect: koma zone is graveyard, not battlefield
-scenarios/cards/vorel-of-the-hull-clade.yaml	doubles-each-kind-of-counter-on-creature	fail	untriaged	step 3 expect: cub power is Some(5), not 8; cub toughness is Some(5), not 8; cub counters is {Named(2209): 1, PlusOnePlusOne: 3}, not +1/+1: 6, divinity: 2
-scenarios/cards/vorel-of-the-hull-clade.yaml	doubling-puts-counters-so-doubling-season-and-triggers-apply	fail	untriaged	step 3 expect: exemplar counters is {Named(2209): 1, PlusOnePlusOne: 3}, not +1/+1: 9, divinity: 3; exemplar power is Some(6), not 12; exemplar toughness is Som
+scenarios/cards/vorel-of-the-hull-clade.yaml	doubles-each-kind-of-counter-on-creature	fail	untriaged	step 3 expect: cub power is Some(5), not 8; cub toughness is Some(5), not 8; cub counters is {Named(2218): 1, PlusOnePlusOne: 3}, not +1/+1: 6, divinity: 2
+scenarios/cards/vorel-of-the-hull-clade.yaml	doubling-puts-counters-so-doubling-season-and-triggers-apply	fail	untriaged	step 3 expect: exemplar counters is {Named(2218): 1, PlusOnePlusOne: 3}, not +1/+1: 9, divinity: 3; exemplar power is Some(6), not 12; exemplar toughness is Som
 scenarios/cards/vryn-wingmare.yaml	cost-increase-applied-before-cost-reduction-on-colored-mana-cost	partial	adapter	object.mana_value
 scenarios/cards/vryn-wingmare.yaml	taxes-both-players-noncreature-spells-not-creature-or-artifact-creature-spells	fail	untriaged	step 4 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["bob"]), pay: None, x: None })
 scenarios/cards/wake-of-vultures.yaml	sacrifice-itself-as-only-creature-has-no-effect	unsupported	adapter	activate.sacrifice
@@ -4604,6 +4611,7 @@ scenarios/core/mana.yaml	x-on-battlefield-is-zero-for-permanent-and-creature-man
 scenarios/core/mana.yaml	x-permanent-enters-with-x-counters-then-has-x-zero-on-battlefield	partial	adapter	object.mana_value
 scenarios/core/manifest-and-cloak.yaml	opponent-manifests-and-manifests-dread-controller-visibility-and-choices	unsupported	adapter	special
 scenarios/core/mill.yaml	mill-replaced-by-exile-prevents-graveyard-return	fail	untriaged	step 2 expect: bolt zone is hand, not exile; inspiration zone is graveyard, not exile; alice's hand has 1 cards, not 0
+scenarios/core/mill.yaml	optional-mill-succeeds-at-exact-library-size-then-refused-when-empty	partial	engine	A1.5dy
 scenarios/core/modal-spells.yaml	choose-two-modes-must-be-different-and-locked-on-cast	unsupported	adapter	cast.mode
 scenarios/core/modal-spells.yaml	copy-of-modal-spell-copies-chosen-mode	unsupported	adapter	cast.mode
 scenarios/core/modal-spells.yaml	modal-spell-requires-legal-target-for-chosen-mode-or-cannot-be-cast	unsupported	adapter	cast.mode
@@ -4957,7 +4965,7 @@ scenarios/interactions/target-legality-and-partial-resolution.yaml	felling-blow-
 scenarios/interactions/token-and-counter-mechanics.yaml	doubling-season-chandra-copies-mossborn-hydra-with-landfall	unsupported	adapter	step 0 activate: which ability
 scenarios/interactions/token-and-counter-mechanics.yaml	doubling-season-kiora-creates-two-new-scions-legend-rule-keeps-one	fail	card	fdn/kiora_the_rising_tide.rs leaves Scion of the Deep uninterned (name "") and TokenDefinition lacks legendary supertype
 scenarios/interactions/token-and-counter-mechanics.yaml	doubling-season-kiora-legend-rule-etb-and-death-triggers	unsupported	adapter	setup.object.token_of
-scenarios/interactions/token-and-counter-mechanics.yaml	zimone-doubling-season-mazemind-tome-effect-vs-cost-and-state-trigger	fail	untriaged	step 3 expect: tome counters is {Named(2319): 1}, not page: 3
+scenarios/interactions/token-and-counter-mechanics.yaml	zimone-doubling-season-mazemind-tome-effect-vs-cost-and-state-trigger	fail	untriaged	step 3 expect: tome counters is {Named(2328): 1}, not page: 3
 scenarios/interactions/triggered-ability-timing-and-stack-interactions.yaml	wildborn-preserver-reflexive-trigger-resolves-after-abilities-removed	unsupported	adapter	choices.pay_cost of this shape
 scenarios/interactions/zone-changes-and-lki.yaml	aurelia-reanimated-mid-combat-triggers-for-third-combat-phase	fail	untriaged	step 8 expect: 1 on the stack, not 2
 scenarios/interactions/zone-changes-and-lki.yaml	ayli-sacrificing-buffed-fiendish-panda-uses-lki-even-after-anthem-destroyed	unsupported	adapter	activate.sacrifice
