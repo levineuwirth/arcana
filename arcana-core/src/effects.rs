@@ -112,7 +112,9 @@ pub enum Effect {
     /// `amount: None` prevents all; `Some(n)` prevents up to n per
     /// event. Unlike [`Self::PreventDamage`] (single specific target,
     /// any source) this filters BOTH ends. For "prevent all damage to
-    /// you" pass a match-all `source_filter` + `TargetFilter::Player`.
+    /// you" pass a match-all `source_filter` +
+    /// `TargetFilter::PlayerIs(ControllerConstraint::You)`; "you" is the
+    /// controller of the spell or ability that resolves this.
     PreventDamageFrom {
         source_filter: ObjectFilter,
         target_filter: crate::targets::TargetFilter,

@@ -50,7 +50,7 @@ fn resolve(
     // no catalog primitive. The prevention shield itself is expressible.
     vec![Effect::PreventDamageFrom {
         source_filter: ObjectFilter::permanent().controlled_by(ControllerConstraint::Opponent),
-        target_filter: TargetFilter::Player,
+        target_filter: TargetFilter::PlayerIs(ControllerConstraint::You),
         amount: None,
         duration: ReplacementDuration::EndOfTurn,
     }]
