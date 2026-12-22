@@ -1712,9 +1712,22 @@ async fn post_deck_identity(State(app): State<AppState>, body: String) -> Respon
     }
 }
 
+/// What `/new` was asked for. No body asks for the default game (a seed
+/// from the clock, the sample decks). A body that is there and cannot be
+/// read is refused: dealing the default game in its place would take the
+/// game on the table away from a player who asked for something else.
+fn new_request(body: &str) -> Result<NewRequest, String> {
+    if body.trim().is_empty() {
+        return Ok(NewRequest::default());
+    }
+    serde_json::from_str(body).map_err(|e| format!("couldn't read the new game's settings: {e}"))
+}
+
 async fn post_new(State(app): State<AppState>, body: String) -> Response {
-    // Lenient: empty body is allowed (→ default → time-based seed, sample deck).
-    let req: NewRequest = serde_json::from_str(&body).unwrap_or_default();
+    let req = match new_request(&body) {
+        Ok(req) => req,
+        Err(e) => return (StatusCode::BAD_REQUEST, err(e)).into_response(),
+    };
     let (reply, rx) = oneshot::channel();
     if app.tx.send(Command::New {
         seed: req.seed, deck: req.deck, opponent: req.opponent, config: req.config, reply,
@@ -2067,6 +2080,37 @@ mod http_tests {
         assert_eq!(status, StatusCode::BAD_REQUEST, "{body}");
         let (status, body) = send(&s, LOOPBACK, "POST", "/new", config(good_deck())).await;
         assert_eq!(status, StatusCode::OK, "{body}");
+    }
+
+    /// A body `/new` cannot read is refused and the game on the table
+    /// stays. It used to be read as no body at all, so the sample match
+    /// was dealt over the game with a 200; the Stage sent such a body for
+    /// a seed of twenty or more digits (`1e+23` is not a `u64`).
+    #[tokio::test]
+    async fn new_refuses_a_body_it_cannot_read() {
+        let s = server("new-unread", true);
+        let config = serde_json::json!({ "config": {
+            "seats": [{ "kind": "Local", "deck": good_deck() }, { "kind": "Bot", "deck": good_deck() }],
+            "seed": 20261222,
+        }}).to_string();
+        let (status, body) = send(&s, LOOPBACK, "POST", "/new", config.clone()).await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let (_, before) = send(&s, LOOPBACK, "GET", "/state", "").await;
+
+        let too_long = config.replace("20261222", "1e+23");
+        assert_ne!(too_long, config);
+        for unread in [too_long.as_str(), "{\"config\":", "[]", "\"seed\""] {
+            let (status, body) = send(&s, LOOPBACK, "POST", "/new", unread.to_string()).await;
+            assert_eq!(status, StatusCode::BAD_REQUEST, "{unread}: {body}");
+            assert!(body.contains("couldn't read the new game's settings"), "{body}");
+            let (_, after) = send(&s, LOOPBACK, "GET", "/state", "").await;
+            assert_eq!(after, before, "the game on the table is the one that was there");
+        }
+        // No body, and a body with nothing asked, still deal the default game.
+        for empty in ["", "  \n", "{}"] {
+            let (status, body) = send(&s, LOOPBACK, "POST", "/new", empty.to_string()).await;
+            assert_eq!(status, StatusCode::OK, "{empty:?}: {body}");
+        }
     }
 
     #[tokio::test]
