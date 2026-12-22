@@ -64,7 +64,7 @@ use arcana_core::deck::{check_legality, builtin_formats, FormatSpec, LegalityRep
 use arcana_core::objects::ObjectId;
 use arcana_core::registry::CardRegistry;
 use arcana_core::types::{CardId, PlayerId};
-use arcana_ai::session::{AutoPass, PassUntil};
+use arcana_ai::session::{AutoPass, PassUntil, Stops};
 use arcana_web::matchmaking::Matches;
 use arcana_web::savedgame::GameStore;
 use arcana_web::{
@@ -103,7 +103,7 @@ enum Command {
     AutoTap { target: ObjectId, reply: oneshot::Sender<Result<StateResponse, String>> },
     Play { plan: Vec<arcana_core::actions::Action>, reply: oneshot::Sender<Result<StateResponse, String>> },
     Activate { source: ObjectId, reply: oneshot::Sender<Result<StateResponse, String>> },
-    SetAutoPass { level: AutoPass, reply: oneshot::Sender<StateResponse> },
+    SetAutoPass { level: AutoPass, stops: Option<Stops>, reply: oneshot::Sender<StateResponse> },
     PassUntil { target: PassUntil, reply: oneshot::Sender<StateResponse> },
     AllCardNames { reply: oneshot::Sender<Vec<String>> },
     Bottom { ids: Vec<ObjectId>, reply: oneshot::Sender<Result<StateResponse, String>> },
@@ -626,6 +626,8 @@ fn run_worker(mut rx: mpsc::UnboundedReceiver<Command>, reg: &'static CardRegist
     // Persists across `New` so the player's auto-pass choice survives a new game.
     let mut auto_pass = AutoPass::default();
     core.set_auto_pass(auto_pass);
+    // Likewise the player's stops.
+    let mut stops = Stops::default();
 
     // Panic containment (W-3/C-3): every arm that touches the game goes through
     // `contain`, so an engine invariant panic answers one request with an error
@@ -665,10 +667,12 @@ fn run_worker(mut rx: mpsc::UnboundedReceiver<Command>, reg: &'static CardRegist
                     || core.auto_tap_and_activate(source).map_err(|e| e.to_string()));
                 let _ = reply.send(res);
             }
-            Command::SetAutoPass { level, reply } => {
+            Command::SetAutoPass { level, stops: chosen, reply } => {
                 auto_pass = level;
+                if let Some(c) = chosen { stops = c; }
                 if let Ok(s) = arcana_web::contain(WHAT, || {
                     core.set_auto_pass(level);
+                    core.set_stops_for(arcana_web::HUMAN, stops);
                     Ok(core.snapshot())
                 }) {
                     let _ = reply.send(s);
@@ -745,6 +749,7 @@ fn run_worker(mut rx: mpsc::UnboundedReceiver<Command>, reg: &'static CardRegist
                         core = c;
                         core.keep_in(games.clone());
                         core.set_auto_pass(auto_pass); // preserve the player's choice
+                        core.set_stops_for(arcana_web::HUMAN, stops);
                         let _ = reply.send(Ok(core.snapshot()));
                     }
                     // Keep the prior game on a bad config; report the error.
@@ -766,7 +771,7 @@ async fn stage() -> Html<&'static str> {
     Html(STAGE_HTML)
 }
 
-/// The cockpit (in-game). Reachable at `/duel` once a match has begun.
+/// The play screen. Reachable at `/duel` once a match has begun.
 async fn index() -> Html<&'static str> {
     Html(INDEX_HTML)
 }
@@ -1087,8 +1092,9 @@ async fn match_autopass(State(app): State<AppState>, Query(at): Query<MatchRef>,
         "stops" | "full" => AutoPass::Default,
         other => return (StatusCode::BAD_REQUEST, err(format!("unknown auto-pass level: {other}"))).into_response(),
     };
+    let stops = match requested_stops(&req) { Ok(s) => s, Err(r) => return r };
     let sender = match route_match(&app, &at) { Ok(s) => s, Err(r) => return r };
-    match_play_response(&app, &at.code, sender.set_auto_pass(at.seat, level).await)
+    match_play_response(&app, &at.code, sender.set_auto_pass(at.seat, level, stops).await)
 }
 
 async fn match_pass_until(State(app): State<AppState>, Query(at): Query<MatchRef>, body: String) -> Response {
@@ -1194,10 +1200,10 @@ async fn push_match_state(socket: &mut WebSocket, app: &AppState, at: &MatchRef)
     }
 }
 
-/// Ranked suggested lines for the human's current decision (cockpit panel).
+/// Ranked suggested lines for the human's current decision (coach mode).
 /// Returns `[]` (200) when there is no real choice; the value-MC rollouts run on
 /// the worker thread, so a heavy `?deep=true` request briefly blocks other
-/// commands (acceptable for the single-user local cockpit; noted for multiplayer).
+/// commands (acceptable for the single-user local game; noted for multiplayer).
 async fn get_suggest(State(app): State<AppState>, Query(q): Query<SuggestQuery>) -> Response {
     let (reply, rx) = oneshot::channel();
     if app.tx.send(Command::Suggest { deep: q.deep, reply }).is_err() {
@@ -1284,6 +1290,19 @@ async fn post_play(State(app): State<AppState>, body: String) -> Response {
 #[derive(Debug, Deserialize)]
 struct AutoPassRequest {
     level: String,
+    /// The player's stops in [`Stops::code`]'s form; absent keeps them.
+    #[serde(default)]
+    stops: Option<String>,
+}
+
+/// The stops an [`AutoPassRequest`] carries: `Ok(None)` when it has none.
+fn requested_stops(req: &AutoPassRequest) -> Result<Option<Stops>, Response> {
+    match &req.stops {
+        None => Ok(None),
+        Some(code) => Stops::from_code(code).map(Some).ok_or_else(|| {
+            (StatusCode::BAD_REQUEST, err(format!("invalid stops: {code}"))).into_response()
+        }),
+    }
 }
 
 /// `POST /pass-until` and `/m/pass-until` body — the one-shot skip directive.
@@ -1428,8 +1447,9 @@ async fn post_autopass(State(app): State<AppState>, body: String) -> Response {
             return (StatusCode::BAD_REQUEST, err(format!("unknown auto-pass level: {other}"))).into_response()
         }
     };
+    let stops = match requested_stops(&req) { Ok(s) => s, Err(r) => return r };
     let (reply, rx) = oneshot::channel();
-    if app.tx.send(Command::SetAutoPass { level, reply }).is_err() {
+    if app.tx.send(Command::SetAutoPass { level, stops, reply }).is_err() {
         return worker_gone();
     }
     match rx.await {

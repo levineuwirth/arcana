@@ -37,20 +37,23 @@
 //   - text on a glow (a radial-gradient background: the Stage's and My
 //     Decks' halls, the champion panel) in one of the inks the contrast test
 //     holds there: --text, --text-on-glow, --link or --link-hover;
-//   - in the cockpit, lethal poison drawn opaque through its whole pulse,
+//   - on the play screen, lethal poison drawn opaque through its whole pulse,
 //     with the pulse on its ring;
-//   - one top bar built by app.js (A5.2): one wordmark, one theme switcher,
-//     and the one link set (Stage, Games, My Decks, Deckbuilder, in that order) with
-//     aria-current on the page's own link and on no other;
+//   - one top bar built by app.js (A5.2): one wordmark, the one link set (Stage, Games, My Decks, Deckbuilder, in that order) with
+//     aria-current on the page's own link and on no other; and one theme
+//     switcher, in the bar or (on the play screen) its menu;
 //   - on each page, once (dark, 1000 px), Arcana.Dialog: a confirm opens as an
 //     alertdialog with focus on its accept button, Tab keeps focus inside,
 //     Escape resolves false, removes it and returns focus where it was; a
 //     prompt resolves its default on Enter and typed text in its place; an
 //     alert closes on Enter; two requests at once show one dialog at a time,
 //     and dismissing the first leaves the second pending until its own
-//     answer; and a keydown listener on document (where the cockpit's hotkeys
-//     listen) sees none of those keystrokes;
-//   - in the cockpit, once (dark, 1000 px): accepting Concede after the legal
+//     answer; and a keydown listener on document (where the play screen's keys
+//     are heard) sees none of those keystrokes;
+//   - on the play screen, once (dark, 1000 px): the log, the menu and the
+//     skips are closed until opened, no chance to win shows until coach mode
+//     is on, and the space bar does what the main button says;
+//   - on the play screen, once (dark, 1000 px): accepting Concede after the legal
 //     list changed under the open confirmation sends the current Concede's
 //     index, and sends nothing once Concede is no longer legal;
 //   - in the deckbuilder, once (dark, 1000 px), with a seeded deck open: every
@@ -59,7 +62,9 @@
 //   - on the saved game, once (dark, 1000 px): the arrow keys and the move
 //     list step it, the opponent's hand stays face down until asked for,
 //     "Every step" adds the passes, and Delete, once confirmed, empties Games;
-//   - no sideways scroll at 1000 px and wider. At 390 px it reports the
+//   - on the Stage, once: with "Start games in full screen" on, Begin enters
+//     full screen and opens the game without leaving it; Back returns;
+//   - no sideways scroll at 1000 px and wider, nor on the play screen at 390. At 390 px it reports the
 //     overflow and fails only with --require-narrow (A5.3 makes it a
 //     requirement).
 // --shots DIR writes a PNG per case as <page>-<theme>-<width>.png, and one
@@ -75,7 +80,7 @@ import { inflateSync } from "node:zlib";
 import { tmpdir, homedir } from "node:os";
 import { join } from "node:path";
 
-const PAGES = [["stage", "/"], ["cockpit", "/duel"], ["deckbuilder", "/deck"], ["decks", "/decks"], ["games", "/games"]];
+const PAGES = [["stage", "/"], ["play", "/duel"], ["deckbuilder", "/deck"], ["decks", "/decks"], ["games", "/games"]];
 const THEMES = ["dark", "light", "cappuccino"];
 const WIDTHS = [[390, 844], [1000, 800], [1440, 900]];
 // A served face may be reported by its CSS family or by the name in the font
@@ -355,15 +360,15 @@ async function renderedContrast(cdp, fail) {
   return boxes.length;
 }
 
-// Lethal poison, put on the cockpit's first player strip and stepped through
+// Lethal poison, put on the opponent's side of the table and stepped through
 // its pulse: the count stays opaque and the ring is what fades.
 const LETHAL_STATE = `(() => {
-  const hud = document.querySelector(".phud");
-  if (!hud) return { error: "no .phud on the cockpit" };
+  const who = document.querySelector(".who");
+  if (!who) return { error: "no .who on the play screen" };
   const el = document.createElement("span");
   el.className = "poison tnum lethal";
-  el.innerHTML = '\u2620' + '9<span class="unit">/10 poison</span>';
-  hud.append(el);
+  el.textContent = "9 of 10 poison";
+  who.append(el);
   const ring = el.getAnimations({ subtree: true }).find((a) => a.animationName === "poison-pulse");
   if (!ring) { el.remove(); return { error: "lethal poison has no poison-pulse animation" }; }
   ring.pause();
@@ -373,8 +378,7 @@ const LETHAL_STATE = `(() => {
     ring.currentTime = duration * k / 12;
     let count = 1;
     for (let a = el; a; a = a.parentElement) count *= parseFloat(getComputedStyle(a).opacity);
-    const unit = parseFloat(getComputedStyle(el.querySelector(".unit")).opacity);
-    steps.push({ count: count * unit, ring: parseFloat(getComputedStyle(el, "::after").opacity) });
+    steps.push({ count, ring: parseFloat(getComputedStyle(el, "::after").opacity) });
   }
   const target = ring.effect.pseudoElement;
   el.remove();
@@ -428,13 +432,13 @@ async function topBar(cdp, path, fail) {
     const bar = bars[0];
     return { bars: bars.length,
       marks: bar ? bar.querySelectorAll(".wordmark").length : 0,
-      switches: bar ? bar.querySelectorAll(".theme-switch").length : 0,
+      switches: document.querySelectorAll(".theme-switch").length,
       links: bar ? [...bar.querySelectorAll("nav.topnav a")].map((a) =>
         [a.textContent, a.getAttribute("href"), a.getAttribute("aria-current")]) : [] };
   })()`);
   if (b.bars !== 1) fail(`${b.bars} top bars`);
   if (b.marks !== 1) fail(`${b.marks} wordmarks in the top bar`);
-  if (b.switches !== 1) fail(`${b.switches} theme switchers in the top bar`);
+  if (b.switches !== 1) fail(`${b.switches} theme switchers`);
   const want = LINKS.map(([text, href]) => [text, href, href === path.split("?")[0] ? "page" : null]);
   if (JSON.stringify(b.links) !== JSON.stringify(want)) {
     fail(`top bar links ${JSON.stringify(b.links)}, want ${JSON.stringify(want)}`);
@@ -521,18 +525,80 @@ async function dialogCheck(cdp, fail) {
   if (leaks !== 0) fail(`${leaks} keystroke(s) reached a document listener while a dialog was open`);
 }
 
-// The cockpit's Concede confirms first; the legal list may change while it is
+// The play screen says one thing at a time: what is closed stays closed, and
+// the space bar is the main button.
+async function tableCheck(cdp, fail) {
+  const shown = await cdp.eval(`["log", "menu", "peek", "cards", "skip"].filter((id) => document.getElementById(id) && !document.getElementById(id).hidden)`);
+  if (shown.length) fail(`open before anyone opened it: ${shown.join(", ")}`);
+  if (await cdp.eval(`document.querySelectorAll(".pct").length`)) fail("a chance to win shows with coach mode off");
+  const main = await cdp.eval(`document.querySelectorAll("#go").length`);
+  if (main !== 1) fail(`${main} main buttons`);
+  for (const [id, key] of [["lg", "log"], ["mn", "menu"]]) {
+    await cdp.eval(`document.getElementById("${id}").click()`);
+    if (await cdp.eval(`document.getElementById("${key}").hidden`)) fail(`${key} does not open`);
+    await press(cdp, "Escape");
+    if (!(await cdp.eval(`document.getElementById("${key}").hidden`))) fail(`Escape does not close ${key}`);
+  }
+  const at = `G.resp.view.turn + " " + G.resp.view.phase + " " + G.log.length`;
+  const before = await cdp.eval(`(() => { document.activeElement.blur(); return ${at}; })()`);
+  await cdp.send("Input.dispatchKeyEvent", { type: "keyDown", key: " ", code: "Space", text: " " });
+  await cdp.send("Input.dispatchKeyEvent", { type: "keyUp", key: " ", code: "Space" });
+  for (let i = 0; i < 100 && (await cdp.eval(`G.busy || ${at} === ${JSON.stringify(before)}`)); i++) await sleep(50);
+  if ((await cdp.eval(at)) === before) fail("the space bar did not press the main button");
+  await cdp.eval(`(() => { const c = document.getElementById("coach"); c.click(); })()`);
+  for (let i = 0; i < 200 && (await cdp.eval(`G.busy || G.advice.loading`)); i++) await sleep(50);
+  if (!(await cdp.eval(`document.querySelectorAll(".pct").length > 0 || G.resp.view.legal.length < 2`))) fail("coach mode writes no chance to win");
+  await cdp.eval(`document.getElementById("coach").click()`);
+}
+
+// "Start games in full screen": Begin asks for it at the click, and the game
+// opens inside the page that has it. Runs last: it starts another game.
+async function fullScreen(cdp, base, fail) {
+  const open = async (path) => {
+    const loaded = cdp.once("Page.loadEventFired", 60000);
+    await cdp.send("Page.navigate", { url: base + path });
+    await loaded;
+    await sleep(800);
+  };
+  await open("/");
+  if (!(await cdp.eval(`Arcana.Full.possible()`))) return fail("this browser offers no full screen");
+  await cdp.eval(`Arcana.Full.want(true)`);
+  // A roster deck against the first rival, as a player would pick them.
+  const ready = await cdp.eval(`(async () => {
+    const until = async (f) => { for (let i = 0; i < 100 && !f(); i++) await new Promise((r) => setTimeout(r, 50)); };
+    const sel = document.getElementById("your-deck");
+    sel.selectedIndex = [...sel.options].findIndex((o) => o.value);
+    sel.dispatchEvent(new Event("change"));
+    await until(() => G.your);
+    document.querySelector(".foe").click();
+    await until(() => !document.getElementById("begin").disabled);
+    return !document.getElementById("begin").disabled;
+  })()`);
+  if (!ready) return fail("could not pick a deck and a rival");
+  await cdp.send("Runtime.evaluate", { expression: `document.getElementById("begin").click()`, userGesture: true });
+  const state = `({ path: location.pathname, full: !!document.fullscreenElement,
+    game: !!(document.querySelector("iframe") && document.querySelector("iframe").contentDocument.querySelector("#go, #dock .opts button")) })`;
+  let now = null;
+  for (let i = 0; i < 200; i++) { now = await cdp.eval(state); if (now.game) break; await sleep(50); }
+  if (!now.game || !now.full || now.path !== "/duel") return fail(`Begin left ${JSON.stringify(now)}`);
+  const button = await cdp.eval(`document.querySelector("iframe").contentDocument.getElementById("fs").textContent`);
+  if (button !== "Leave full screen") fail(`in full screen the button says ${JSON.stringify(button)}`);
+  const back = cdp.once("Page.loadEventFired", 60000);
+  await cdp.eval(`history.back()`);
+  await back;
+  await sleep(300);
+  now = await cdp.eval(state);
+  if (now.game || now.path !== "/") fail(`Back left ${JSON.stringify(now)}`);
+  await cdp.eval(`Arcana.Full.want(false)`);
+}
+
+// The play screen's Concede confirms first; the legal list may change while it is
 // open, so the index sent is the current Concede's (A5.2 review, P1).
 async function staleConcede(cdp, fail) {
-  const button = `[...document.querySelectorAll("#actions button")].find((b) => b.textContent === "Concede")`;
-  // At the opening mulligan Concede is not among the choices: give the legal
-  // list one and let the page's own renderActions draw its button.
+  const button = `document.getElementById("leave")`;
+  // Conceding is not among the choices of a declaration or a mulligan.
   await cdp.eval(`(() => { const legal = G.resp.view.legal;
-    if (!legal.some((a) => a.label === "Concede")) {
-      legal.push({ index: Math.max(...legal.map((a) => a.index)) + 1, label: "Concede" });
-      renderActions(G.resp.view);
-    } })()`);
-  if (!(await cdp.eval(`!!${button}`))) { fail("no Concede button to check"); return; }
+    if (!legal.some((a) => a.label === "Concede")) legal.push({ index: Math.max(...legal.map((a) => a.index)) + 1, label: "Concede" }); })()`);
   await cdp.eval(`(() => { window.__sent = [];
     Arcana.Api.action = (i) => { window.__sent.push(i); return Promise.reject("stub"); };
     ${button}.click(); })()`);
@@ -588,8 +654,9 @@ async function deckMeters(cdp, base, fail) {
 const SEED_GAME = `(async () => {
   const post = async (url, body) => (await fetch(url, { method: "POST",
     headers: { "content-type": "application/json" }, body: JSON.stringify(body) })).json();
+  const play = async (until) => {
   let st = await post("/new", { seed: 5 });
-  for (let n = 0; n < 400 && !st.view.game_over; n++) {
+  for (let n = 0; n < 400 && !st.view.game_over && !until(st); n++) {
     const legal = st.view.legal, starts = (s) => legal.find((a) => a.label.startsWith(s));
     const card = st.view.players[0].hand.find((c) => c.playable && !c.is_land);
     if (card && starts("Pass") && !starts("Play ") && !starts("Cast ")) {
@@ -601,9 +668,14 @@ const SEED_GAME = `(async () => {
       starts("Cast ") || starts("Pass") || legal.find((a) => a.label !== "Concede");
     st = await post("/action", { index: a.index });
   }
-  const id = st.saved && st.saved.id;
-  await post("/new", { seed: 5 });  // the cockpit is checked on a game under way
-  return id;
+  return st;
+  };
+  const st = await play(() => false);
+  // The play screen is checked on a game under way, at a step with creatures
+  // on the table and a Pass to make.
+  await play((s) => s.view.turn >= 6 && s.view.players.every((p) => p.battlefield.some((c) => c.power != null)) &&
+    s.view.legal.some((a) => a.label.startsWith("Pass")));
+  return st.saved && st.saved.id;
 })()`;
 
 // The saved game's page. It deletes the game, so it runs after the others.
@@ -695,7 +767,7 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
     }
     if (m.sw > w) {
       const what = `overflows sideways: ${m.sw}px of content in ${w}px`;
-      if (w >= 1000 || requireNarrow) fail(what); else notes.push(`${label}: ${what}`);
+      if (w >= 1000 || requireNarrow || pageName === "play") fail(what); else notes.push(`${label}: ${what}`);
     }
     const found = await cdp.eval(MARK_SAMPLES);
     const { root } = await cdp.send("DOM.getDocument", { depth: 0 });
@@ -714,7 +786,7 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
     const measured = await renderedContrast(cdp, fail);
     tally.boxes += measured;
     if (measured < 5) fail(`only ${measured} text boxes measured`);
-    if (pageName === "cockpit") await lethalState(cdp, fail);
+    if (pageName === "play") await lethalState(cdp, fail);
     await topBar(cdp, path, fail);
     // A behavior check that throws (a page left broken) fails its case, not the run.
     const guard = async (what, run) => { try { await run(); } catch (e) { fail(`${what}: ${e.message.split("\n")[0]}`); } };
@@ -732,8 +804,11 @@ async function checkCase(cdp, base, [pageName, path], theme, [w, h], failures, n
       writeFileSync(join(shots, `${pageName}-${theme}-${w}-dialog.png`), Buffer.from(shot.data, "base64"));
       await press(cdp, "Escape");
     }
-    // These two change the page (a stubbed action, another URL): last.
-    if (pageName === "cockpit" && theme === "dark" && w === 1000) await guard("Concede check", () => staleConcede(cdp, fail));
+    // These change the page (a move, a stubbed action, another URL): last.
+    if (pageName === "play" && theme === "dark" && w === 1000) {
+      await guard("table check", () => tableCheck(cdp, fail));
+      await guard("Concede check", () => staleConcede(cdp, fail));
+    }
     if (pageName === "deckbuilder" && theme === "dark" && w === 1000) await guard("deck meters", () => deckMeters(cdp, base, fail));
   } finally {
     cdp.listeners.splice(cdp.listeners.indexOf(listener), 1);
@@ -772,6 +847,8 @@ async function main() {
       await loaded;
       await sleep(800);
       try { await gameViewer(cdp, fail); } catch (e) { fail(e.message.split("\n")[0]); }
+      const full = (what) => failures.push("full screen: " + what);
+      try { await fullScreen(cdp, base, full); } catch (e) { full(e.message.split("\n")[0]); }
     }
     for (const n of notes) console.log("note: " + n);
     if (failures.length) {

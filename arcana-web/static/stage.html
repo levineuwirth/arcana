@@ -472,12 +472,15 @@
     };
     persistIdentity();
     const btn = document.getElementById("begin"); btn.disabled = true;
+    // Asked for at the click, the only moment a browser grants it.
+    if (A.Full.wanted()) A.Full.enter().catch(() => {});
     try {
       await A.Api.newGame({ config });
       document.getElementById("curtain-text").textContent = id.name + "  ⚔  " + G.foe.profile.name;
       document.getElementById("curtain").classList.add("up");
-      setTimeout(() => { window.location = "/duel"; }, 600);
+      setTimeout(() => A.Full.open("/duel"), 600);
     } catch (e) {
+      A.Full.exit();
       btn.disabled = false;
       setHint("Could not start the duel — " + (e && e.message ? e.message : "try another setup."));
     }
@@ -488,13 +491,13 @@
   function errMsg(e) { return (e && e.message) ? e.message : "try again."; }
   function setFriendHint(t) { document.getElementById("friend-hint").textContent = t || ""; }
 
-  // Navigate into the cockpit for a networked seat (code + seat + token).
+  // Open the table for a networked seat (code + seat + token).
   function gotoMatch(cred) {
     const qs = "?code=" + encodeURIComponent(cred.code) +
                "&seat=" + cred.seat + "&token=" + encodeURIComponent(cred.token);
     document.getElementById("curtain-text").textContent = "Entering the duel…";
     document.getElementById("curtain").classList.add("up");
-    setTimeout(() => { window.location = "/duel" + qs; }, 500);
+    setTimeout(() => A.Full.open("/duel" + qs), 500);
   }
 
   let hosting = false;
@@ -535,12 +538,14 @@
     if (code.length !== 4) { setFriendHint("Enter the 4-letter code your friend shared."); return; }
     saveProfileName(playerName());
     const btn = document.getElementById("join-btn"); btn.disabled = true;
+    if (A.Full.wanted()) A.Full.enter().catch(() => {});
     try {
       const cred = await A.Api.lobbyJoin({
         code, profile: { name: playerName() }, identity: G.your.identity, deck: G.your.deck,
       });
       gotoMatch(cred);
     } catch (e) {
+      A.Full.exit();
       btn.disabled = false;
       setFriendHint("Could not join — " + errMsg(e));
     }

@@ -47,10 +47,13 @@ use arcana_core::state::GameState;
 use arcana_core::registry::CardRegistry;
 use arcana_core::state::GameResult;
 use arcana_core::types::{CardId, ColorSet, PlayerId};
-use arcana_core::view::{build_choice_view, view_state, ViewState};
+use arcana_core::view::{
+    action_source, action_targets, build_choice_view, looked_at, object_view, view_state, ActionView, CardView, TargetRef,
+    ViewState,
+};
 use serde::{Deserialize, Serialize};
 
-use savedgame::{GameStore, SavedSeat};
+use savedgame::{GameStore, Marks, SavedSeat, StackLook};
 
 /// The human always sits in seat 0; the bot in seat 1.
 pub const HUMAN: PlayerId = 0;
@@ -176,7 +179,7 @@ pub enum CombatSubmission {
 /// the pending decision is a combat declaration — the per-creature option sets
 /// for the rich combat builder.
 /// A heuristic evaluation of the position from the human's seat — for the
-/// cockpit's eval bar. `value` is the material heuristic (~[-1, 1], terminal ±1);
+/// eval it sends with each state (the play screen no longer draws it). `value` is the material heuristic (~[-1, 1], terminal ±1);
 /// `win_pct` is the logistic map of it to 0..100, with the scale CALIBRATED
 /// against self-play outcomes (`arcana_ai::calibrate`), so it's a checked
 /// estimate (referee-relative, not perfect-play truth) rather than an arbitrary
@@ -245,7 +248,7 @@ fn library_stats(state: &GameState, reg: &CardRegistry, seat: PlayerId) -> Libra
     LibraryStats { total, by_type, by_cmc, by_name }
 }
 
-/// One ranked line for the cockpit's "suggested lines" panel: the human
+/// One ranked line for coach mode: the human
 /// action `index` (the same index `/action` consumes), its readable `label`, the
 /// mean value-MC rollout `value` (~[-1, 1] from the human's seat) and its
 /// calibrated `win_pct`. Sorted by value descending. The search is the bot's,
@@ -263,6 +266,57 @@ pub struct Suggestion {
     pub win_pct: f32,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub plan: Option<Vec<Action>>,
+    /// What the line acts from and at, as [`arcana_core::view::ActionView`]
+    /// says it of a legal action: the table writes the chance on that card.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source: Option<ObjectId>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub targets: Vec<TargetRef>,
+    /// The creatures an attack or a block sends, each with the attacker it
+    /// blocks. `None` for every other line; empty declares none.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sends: Option<Vec<(ObjectId, Option<ObjectId>)>>,
+}
+
+/// What the table shows beyond the cards of the [`ViewState`]: what is true of
+/// each permanent now, and the stack with its controllers and targets.
+#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq)]
+pub struct Table {
+    /// Only the permanents with something to say (tapped is in the view).
+    pub marks: Vec<(ObjectId, Marks)>,
+    /// Top first; an ability is here as well as a spell.
+    pub stack: Vec<StackItem>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct StackItem {
+    /// What another spell's target names.
+    pub id: ObjectId,
+    #[serde(flatten)]
+    pub look: StackLook,
+    /// The spell, or the card whose ability this is.
+    pub card: CardView,
+    /// The same targets as [`StackLook::targets`], for marking them.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub aims: Vec<TargetRef>,
+}
+
+/// The [`Table`] of a state already projected to its viewer.
+fn table_for(state: &GameState, reg: &CardRegistry) -> Table {
+    let plain = Marks::default();
+    let marks = state.objects.objects_in_zone(arcana_core::zones::Zone::Battlefield)
+        .map(|o| (o.id, savedgame::marks(state, reg, o)))
+        .filter(|(_, m)| Marks { tapped: false, ..m.clone() } != plain)
+        .collect();
+    let stack = savedgame::stack_looks(state, reg).into_iter().zip(state.stack.iter().rev())
+        .map(|(look, e)| StackItem {
+            id: e.id, look,
+            card: object_view(state, reg, e.source),
+            aims: e.targets.targets.iter()
+                .map(|t| TargetRef { object: t.object_id(), player: t.player_id() }).collect(),
+        })
+        .collect();
+    Table { marks, stack }
 }
 
 /// Fixed RNG seed for [`GameCore::suggest`], so re-querying the SAME position
@@ -270,7 +324,7 @@ pub struct Suggestion {
 /// naturally because the rolled-out state differs.
 const SUGGEST_SEED: u64 = 0x5066_E57E_D11E_5;
 
-/// One permanent's in-game "card power" for the cockpit panel: the object `id`
+/// One permanent's in-game "card power": the object `id`
 /// (the frontend resolves its name/art from the view) and `win_pct`, the
 /// percentage points of win probability it is worth in the current position
 /// (`arcana_ai::search::card_marginal_values`). Sorted descending.
@@ -284,9 +338,9 @@ pub struct CardPower {
 pub struct StateResponse {
     pub view: ViewState,
     pub recent: Vec<RecentAction>,
-    /// Heuristic position eval from the human's seat (cockpit eval bar).
+    /// Heuristic position eval from the human's seat.
     pub eval: Eval,
-    /// The human's library composition (cockpit draw-odds panel).
+    /// The human's library composition, for what is left and the odds of the next draw.
     pub library: LibraryStats,
     /// `Some` only when the human faces a combat decision.
     pub combat: Option<CombatPrompt>,
@@ -294,7 +348,7 @@ pub struct StateResponse {
     /// library after a London mulligan (they choose which `n` to bottom; the
     /// rest is their opening hand).
     pub bottom: Option<usize>,
-    /// Per-permanent in-game card power for the human's board (cockpit panel),
+    /// Per-permanent in-game card power for the human's board,
     /// sorted by win% contribution descending.
     pub card_power: Vec<CardPower>,
     /// Notable resolved game events since this seat last saw the state, as
@@ -307,6 +361,67 @@ pub struct StateResponse {
     /// games.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub saved: Option<SaveNote>,
+    /// Combat, counters, damage and the stack in full.
+    #[serde(default)]
+    pub table: Table,
+    /// The cards this seat is looking at to answer the question: a scry's, or
+    /// those on top of a library to pick from.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub looking: Vec<CardView>,
+    /// What each seat is called, in a solo game. A networked client has the
+    /// names from the lobby.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub names: Vec<String>,
+    /// This seat's stops in [`arcana_ai::session::Stops::code`]'s form, for
+    /// the strip of steps.
+    #[serde(default)]
+    pub stops: String,
+    /// The window is this seat's only to show an opponent's spell or ability:
+    /// there is nothing to respond with ([`Session::shown_only`]).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub shown: bool,
+    /// It is this seat's turn and it has a creature able to attack now, so
+    /// passing from the first main phase goes to its attack.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub can_attack: bool,
+    /// The ways to cast a card or use an ability that the player asked for
+    /// with `/autotap` or `/activate`, when something is left to choose (a
+    /// target, even the only one; a mode; an X). Nothing is tapped yet: each
+    /// way carries its whole plan, its taps then itself, for `/play`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub ways: Vec<Way>,
+    /// Cards that became public since this seat last looked, and the
+    /// opponent's abilities that went on the stack and are gone from it, for
+    /// the table to show a moment ([`Seen`]).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub seen: Vec<Seen>,
+}
+
+/// Something the table shows for a moment: a card that became public (milled,
+/// discarded, exiled from a library or hand, put onto the battlefield from a
+/// library, returned from a graveyard to a hand, or revealed), or an
+/// opponent's ability that went on the stack and has left it.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct Seen {
+    /// Whose card or ability it is.
+    pub by: PlayerId,
+    /// `mill`, `discard`, `exile` (from a library), `exile_hand`,
+    /// `battlefield`, `hand`, `reveal`,
+    /// `ability` or `trigger`.
+    pub how: String,
+    pub card: CardView,
+    /// An ability's text.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub text: Option<String>,
+}
+
+/// One way to cast a card or use an ability, as the legal list would show it
+/// once its mana is made, and the plan that makes the mana and does it.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct Way {
+    #[serde(flatten)]
+    pub view: ActionView,
+    pub plan: Vec<Action>,
 }
 
 /// Whether a finished game was saved.
@@ -967,6 +1082,11 @@ pub struct GameCore {
     /// advances it. Seeded to the post-setup length so opening draws aren't
     /// replayed; per-seat so two networked clients each get their own stream.
     events_seen: Vec<usize>,
+    /// Per-seat cursor into `session.abilities()`, as `events_seen` is.
+    abilities_seen: Vec<usize>,
+    /// Per-seat: the other players' hidden cards this seat has been shown as
+    /// revealed.
+    known_seen: Vec<Option<std::collections::HashSet<ObjectId>>>,
     /// Who sits where and who went first, for the saved game. `None` in a
     /// networked match, which is not saved.
     origin: Option<Origin>,
@@ -1076,7 +1196,7 @@ impl GameCore {
         let decks = vec![human_deck, opp_deck];
         let seats = vec![Seat::Human, Self::make_bot_styled(seed, difficulty, style, decks.clone())];
         let session = Session::new_first_player(decks, reg, seats, seed, first);
-        Ok(Self { reg, events_seen: Self::fresh_event_cursor(&session), session, legal: Vec::new(), awaiting: None,
+        Ok(Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
                   origin: Some(origin), keep: None, saved: None })
     }
 
@@ -1105,7 +1225,7 @@ impl GameCore {
         let decks = vec![human, opponent];
         let seats = vec![Seat::Human, Self::make_bot(seed, decks.clone())];
         let session = Session::new(decks, reg, seats, seed);
-        Self { reg, events_seen: Self::fresh_event_cursor(&session), session, legal: Vec::new(), awaiting: None,
+        Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
                origin: Some(origin), keep: None, saved: None }
     }
 
@@ -1117,7 +1237,7 @@ impl GameCore {
     ) -> Self {
         let seats = vec![Seat::Human, Seat::Human];
         let session = Session::new(vec![deck0, deck1], reg, seats, seed);
-        Self { reg, events_seen: Self::fresh_event_cursor(&session), session, legal: Vec::new(), awaiting: None,
+        Self { reg, events_seen: Self::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
                origin: None, keep: None, saved: None }
     }
 
@@ -1193,6 +1313,16 @@ impl GameCore {
         self.session.auto_pass(seat)
     }
 
+    /// Set `seat`'s stops ([`arcana_ai::session::Stops`]).
+    pub fn set_stops_for(&mut self, seat: PlayerId, stops: arcana_ai::session::Stops) {
+        self.session.set_stops(seat, stops);
+    }
+
+    /// `seat`'s stops.
+    pub fn stops_for(&self, seat: PlayerId) -> arcana_ai::session::Stops {
+        self.session.stops(seat)
+    }
+
     /// Arm the one-shot "pass until \<phase\>" skip for the solo human and
     /// advance — see [`arcana_ai::session::PassUntil`] for the stop/interrupt
     /// contract. Returns the state at the stop point (or interrupt).
@@ -1229,7 +1359,8 @@ impl GameCore {
     /// OTHER seat, `seat` sees its own board (own hand visible, opponent's
     /// hidden) with no actions — a "waiting for opponent" view.
     pub fn snapshot_for(&mut self, seat: PlayerId) -> StateResponse {
-        let view = match self.session.advance() {
+        let mut looking = Vec::new();
+        let (view, table) = match self.session.advance() {
             Turn::AwaitingHuman { player, view, legal, .. } => {
                 self.legal = legal;
                 self.awaiting = Some(player);
@@ -1241,12 +1372,24 @@ impl GameCore {
                     // picker from the authoritative state (ids are preserved).
                     vs.choice = build_choice_view(
                         self.session.state(), self.reg, seat, &self.legal);
-                    vs
+                    // So does a scry: show its cards, and name them in the
+                    // answers.
+                    let state = self.session.state();
+                    looking = looked_at(state, seat).into_iter()
+                        .map(|id| object_view(state, self.reg, id)).collect();
+                    if !looking.is_empty() {
+                        for (said, action) in vs.legal.iter_mut().zip(&self.legal) {
+                            if matches!(action, Action::SubmitResolutionChoice { .. }) {
+                                said.label = arcana_core::render::render_action(action, state, self.reg);
+                            }
+                        }
+                    }
+                    (vs, table_for(&view.state, self.reg))
                 } else {
                     // The other seat is to act — project this seat's own view
                     // (its hand visible, opponent's hidden) with no actions.
                     let projected = project(self.session.state(), seat);
-                    view_state(&projected.state, self.reg, seat, &[])
+                    (view_state(&projected.state, self.reg, seat, &[]), table_for(&projected.state, self.reg))
                 }
             }
             Turn::GameOver(result) => {
@@ -1258,7 +1401,7 @@ impl GameCore {
                     vs.game_over = Some(format_result(&result));
                 }
                 self.save_once();
-                vs
+                (vs, table_for(&projected.state, self.reg))
             }
         };
         let recent = self
@@ -1275,8 +1418,16 @@ impl GameCore {
         let eval = eval_for(self.session.state(), seat);
         let library = library_stats(self.session.state(), self.reg, seat);
         let card_power = card_power_for(self.session.state(), seat);
-        let events = self.drain_events(seat);
-        StateResponse { view, recent, eval, library, combat, bottom, card_power, events, saved: self.saved.clone() }
+        let (events, seen) = self.drain_events(seat);
+        let names = self.origin.iter().flat_map(|o| o.seats.iter().map(|s| s.name.clone())).collect();
+        let stops = self.session.stops(seat).code();
+        let shown = is_my_turn && self.session.shown_only(seat);
+        let state = self.session.state();
+        let can_attack = state.turn.active_player == seat
+            && state.objects.objects_in_zone(arcana_core::zones::Zone::Battlefield)
+                .any(|o| o.controller == seat && arcana_core::legal_actions::can_attack(state, o));
+        StateResponse { view, recent, eval, library, combat, bottom, card_power, events,
+                        saved: self.saved.clone(), table, looking, names, stops, shown, can_attack, ways: Vec::new(), seen }
     }
 
     /// Notable resolved events since `seat` last saw the state, as log lines from
@@ -1288,20 +1439,73 @@ impl GameCore {
     /// them; a response lost in transit loses its lines. That's accepted: these
     /// are cosmetic log lines — `view` is always a complete snapshot, so game
     /// STATE never depends on event delivery.
-    fn drain_events(&mut self, seat: PlayerId) -> Vec<String> {
+    ///
+    /// With the lines, what the table shows a moment ([`Seen`]), drained the
+    /// same way: a seat is shown each thing once.
+    fn drain_events(&mut self, seat: PlayerId) -> (Vec<String>, Vec<Seen>) {
+        use arcana_core::events::GameEvent;
+        use arcana_core::zones::Zone;
         let idx = seat as usize;
         let log_len = self.session.state().event_log.len();
         while self.events_seen.len() <= idx { self.events_seen.push(log_len); }
         let start = self.events_seen[idx].min(log_len);
         self.events_seen[idx] = log_len;
         let state = self.session.state();
-        state.event_log[start..].iter()
+        let lines = state.event_log[start..].iter()
             .filter_map(|e| arcana_core::render::describe_event(e, state, self.reg, seat))
-            .collect()
+            .collect();
+
+        let mut seen = Vec::new();
+        // The opponents' abilities that went on the stack and have left it
+        // (one still there is on the table already).
+        let abilities = self.session.abilities();
+        while self.abilities_seen.len() <= idx { self.abilities_seen.push(abilities.len()); }
+        let from = self.abilities_seen[idx].min(abilities.len());
+        self.abilities_seen[idx] = abilities.len();
+        for a in &abilities[from..] {
+            if a.by == seat || state.stack.iter().any(|e| e.id == a.id) { continue; }
+            seen.push(Seen { by: a.by, how: (if a.triggered { "trigger" } else { "ability" }).into(),
+                             card: a.card.clone(), text: Some(a.text.clone()).filter(|t| !t.is_empty()) });
+        }
+        // Cards that left a hidden zone for a public one, or came back from a
+        // graveyard to a hand. Your own hand's cards you knew already.
+        for e in &state.event_log[start..] {
+            let GameEvent::ZoneChange { from, to, new_id, .. } = e else { continue };
+            let how = match (*from, *to) {
+                (Zone::Library(_), Zone::Graveyard(_)) => "mill",
+                (Zone::Library(_), Zone::Exile) => "exile",
+                (Zone::Library(_), Zone::Battlefield) => "battlefield",
+                (Zone::Hand(p), Zone::Graveyard(_)) if p != seat => "discard",
+                (Zone::Hand(p), Zone::Exile) if p != seat => "exile_hand",
+                (Zone::Graveyard(_), Zone::Hand(_)) => "hand",
+                _ => continue,
+            };
+            // Moved on since, or face down: nothing to show.
+            let Some(o) = state.objects.get(*new_id) else { continue };
+            if o.status.face_down { continue; }
+            let by = from.owner().expect("a library, hand or graveyard has an owner");
+            seen.push(Seen { by, how: how.into(), card: object_view(state, self.reg, *new_id), text: None });
+        }
+        // The other players' hidden cards this seat has come to know: revealed.
+        let known = &state.player(seat).known_cards;
+        let hidden = |p: PlayerId| state.objects.objects_in_zone(Zone::Hand(p))
+            .chain(state.objects.objects_in_zone(Zone::Library(p)))
+            .map(|o| o.id).filter(|id| known.contains(id)).collect::<Vec<_>>();
+        let others: Vec<PlayerId> = (0..state.num_players() as PlayerId).filter(|&p| p != seat).collect();
+        if self.known_seen.len() <= idx { self.known_seen.resize_with(idx + 1, Default::default); }
+        let shown = self.known_seen[idx].get_or_insert_with(|| others.iter().flat_map(|&p| hidden(p)).collect());
+        for &p in &others {
+            for id in hidden(p) {
+                if shown.insert(id) {
+                    seen.push(Seen { by: p, how: "reveal".into(), card: object_view(state, self.reg, id), text: None });
+                }
+            }
+        }
+        (lines, seen)
     }
 
     /// Rank the human's current legal actions by value-MC lookahead for the
-    /// cockpit's "suggested lines" panel (see
+    /// play screen's coach mode (see
     /// `arcana_ai::search::ValueMcPolicy::rank_actions`). Returns `[]` unless
     /// the human faces a real (≥2-way) choice. `deep` trades a bigger rollout
     /// budget for a closer look (the panel's "deepen" control).
@@ -1334,11 +1538,20 @@ impl GameCore {
         .into_iter()
         .map(|s| {
             let play = s.index >= self.legal.len();
+            let last = s.plan.last().expect("a line takes an action");
             Suggestion {
+                source: action_source(last),
+                targets: action_targets(last),
+                sends: match last {
+                    Action::DeclareAttackers { attackers } =>
+                        Some(attackers.iter().map(|a| (a.attacker, None)).collect()),
+                    Action::DeclareBlockers { blockers } =>
+                        Some(blockers.iter().map(|b| (b.blocker, Some(b.blocking))).collect()),
+                    _ => None,
+                },
                 index: s.index,
                 // A play reads as the cast or activation it ends in.
-                label: arcana_core::render::render_action(
-                    s.plan.last().expect("a line takes an action"), state, self.reg),
+                label: arcana_core::render::render_action(last, state, self.reg),
                 value: s.value,
                 win_pct: s.win_pct,
                 plan: play.then_some(s.plan),
@@ -1466,10 +1679,49 @@ impl GameCore {
         let seq = arcana_core::legal_actions::auto_tap_sequence(
             self.session.state(), self.reg, seat, target)
             .ok_or(ApplyError::NotPlayable { id: target })?;
-        for action in seq {
-            self.session.apply(action);
+        Ok(self.tap_or_ask(seat, seq, |_, a| matches!(a,
+            Action::CastSpell { object_id, .. } | Action::PlayLand { object_id, .. } if *object_id == target)))
+    }
+
+    /// Make the mana and do the one play in `seq` when there is nothing to
+    /// choose. Otherwise change nothing and answer with the ways to do it,
+    /// each with its plan: the player chooses, then sends that plan to
+    /// `/play`. A target is always chosen, even the only one, and nothing is
+    /// tapped for a play the player may still call off.
+    fn tap_or_ask(&mut self, seat: PlayerId, seq: Vec<Action>,
+                  is_play: impl Fn(&GameState, &Action) -> bool) -> StateResponse {
+        let state = self.session.state();
+        if seq.last().is_some_and(|a| is_play(state, a) && action_targets(a).is_empty()) {
+            for action in seq {
+                self.session.apply(action);
+            }
+            return self.snapshot_for(seat);
         }
-        Ok(self.snapshot_for(seat))
+        let taps: Vec<Action> = seq.into_iter().filter(|a| !is_play(state, a)).collect();
+        let mut sim = state.clone();
+        let mut legal = self.legal.clone();
+        for a in &taps {
+            let (next, y) = arcana_core::engine::step(sim, a.clone(), self.reg);
+            sim = next;
+            legal = match y {
+                arcana_core::engine::EngineYield::PendingDecision { player, legal_actions, .. } if player == seat =>
+                    legal_actions,
+                _ => Vec::new(),
+            };
+        }
+        let ways = legal.iter().enumerate().filter(|(_, a)| is_play(&sim, a)).map(|(index, a)| Way {
+            view: ActionView {
+                index,
+                label: arcana_core::render::render_action(a, &sim, self.reg),
+                source: action_source(a),
+                targets: action_targets(a),
+                mana: false,
+            },
+            plan: taps.iter().cloned().chain([a.clone()]).collect(),
+        }).collect();
+        let mut resp = self.snapshot_for(seat);
+        resp.ways = ways;
+        resp
     }
 
     /// Auto-tap mana for a permanent's (non-mana) activated ability, then activate
@@ -1486,10 +1738,9 @@ impl GameCore {
         let seq = arcana_core::legal_actions::auto_tap_activate_sequence(
             self.session.state(), self.reg, seat, source)
             .ok_or(ApplyError::NotPlayable { id: source })?;
-        for action in seq {
-            self.session.apply(action);
-        }
-        Ok(self.snapshot_for(seat))
+        let reg = self.reg;
+        Ok(self.tap_or_ask(seat, seq, |state, a| matches!(a, Action::ActivateAbility { source: s, .. } if *s == source)
+            && !arcana_core::legal_actions::is_mana_activation(state, a, reg)))
     }
 
     /// Apply a London-mulligan bottoming: put the chosen `ids` on the bottom of
@@ -2129,6 +2380,187 @@ mod tests {
         assert_eq!(back, s);
     }
 
+    /// What the table is drawn from, over one spell: a land to tap is not
+    /// something to use, the spell is on the stack under its caster's name, and
+    /// its scry shows the player the card, and nobody else.
+    #[test]
+    fn the_table_shows_the_stack_and_what_a_scry_looks_at() {
+        let reg = leaked_catalog();
+        let named = |n: &str| (1..).find(|&id| {
+            let def = reg.get(id).expect("the card is in the catalog");
+            reg.interner().resolve(def.name) == Some(n)
+        }).unwrap();
+        let deck: DeckList = [vec![named("Opt"); 20], vec![named("Island"); 20]].concat();
+        let mut core = GameCore::new_with_decks(reg, 5, deck.clone(), deck);
+        // Your own spell resolves without a stop unless you keep full control.
+        core.set_auto_pass(arcana_ai::session::AutoPass::FullControl);
+        let mut cur = core.snapshot();
+        for _ in 0..200 {
+            if cur.table.stack.first().is_some_and(|s| s.look.by == 0) { break; }
+            cur = match cur.view.players[0].hand.iter().find(|c| c.playable) {
+                Some(c) => { let id = c.id; core.auto_tap_and_cast(id) }
+                None => core.apply_index(0),
+            }.expect("an offered move applies");
+            for c in &cur.view.players[0].battlefield {
+                assert!(!c.activatable, "an Island only makes mana");
+                assert!(c.tapped || !cur.view.legal.iter().any(|a| a.source == Some(c.id) && !a.mana));
+            }
+        }
+        let spell = &cur.table.stack[0];
+        assert_eq!((spell.look.by, spell.look.spell, spell.card.name.as_str()), (0, true, "Opt"));
+        assert!(cur.looking.is_empty());
+
+        while cur.looking.is_empty() {
+            assert!(!cur.table.stack.is_empty(), "the scry asks before the spell is done");
+            let pass = cur.view.legal.iter().position(|a| a.label.starts_with("Pass")).unwrap();
+            cur = core.apply_index(pass).unwrap();
+        }
+        let card = cur.looking[0].name.clone();
+        assert!(card == "Opt" || card == "Island", "{card}");
+        for a in cur.view.legal.iter().filter(|a| a.label != "Concede") {
+            assert!(a.label.contains(&card), "{}", a.label);
+        }
+        assert!(core.snapshot_for(1).looking.is_empty());
+    }
+
+    /// A target is chosen before any mana is made, even when there is only
+    /// one: selecting Duress (its one target, the opponent) taps nothing and
+    /// answers with the way to cast it, and that way's plan casts it.
+    #[test]
+    fn a_spell_with_one_target_asks_for_it_before_tapping() {
+        let reg = leaked_catalog();
+        let named = |n: &str| (1..).find(|&id| {
+            let def = reg.get(id).expect("the card is in the catalog");
+            reg.interner().resolve(def.name) == Some(n)
+        }).unwrap();
+        let deck: DeckList = [vec![named("Duress"); 20], vec![named("Swamp"); 20]].concat();
+        let mut core = GameCore::new_with_decks(reg, 5, deck.clone(), deck);
+        core.set_auto_pass(arcana_ai::session::AutoPass::FullControl);
+        let mut cur = core.snapshot();
+        for _ in 0..300 {
+            let me = &cur.view.players[0];
+            if me.hand.iter().any(|c| c.playable && c.name == "Duress") && cur.table.stack.is_empty() { break; }
+            cur = match me.hand.iter().find(|c| c.playable && c.is_land) {
+                Some(c) => { let id = c.id; core.auto_tap_and_cast(id) }
+                None => core.apply_index(cur.view.legal.iter().position(|a| a.label.starts_with("Pass") || a.label.starts_with("Keep")).unwrap_or(0)),
+            }.expect("an offered move applies");
+        }
+        let duress = cur.view.players[0].hand.iter().find(|c| c.playable && c.name == "Duress").expect("Duress is castable").id;
+        let asked = core.auto_tap_and_cast(duress).expect("Duress is playable");
+        let me = &asked.view.players[0];
+        assert!(me.hand.iter().any(|c| c.id == duress), "Duress is still in hand");
+        assert_eq!(me.mana_pool, 0, "no mana was made");
+        assert!(me.battlefield.iter().all(|c| !c.tapped), "no land was tapped");
+        assert_eq!(asked.ways.len(), 1, "one way to cast it: {:?}", asked.ways);
+        let way = &asked.ways[0];
+        assert_eq!(way.view.targets, vec![TargetRef { object: None, player: Some(1) }]);
+        assert!(matches!(way.plan.last(), Some(Action::CastSpell { object_id, .. }) if *object_id == duress));
+        let cast = core.apply_plan(&way.plan).expect("the way's plan applies");
+        assert!(cast.view.players[0].hand.iter().all(|c| c.id != duress), "Duress was cast");
+    }
+
+    /// The table is shown what became public and what came and went: the
+    /// cards an opponent's Thought Scour mills, and an opponent's ability that
+    /// resolved while this seat was skipping ahead. Nobody is shown their own
+    /// ability, and each thing is shown once.
+    #[test]
+    fn the_table_is_shown_milled_cards_and_abilities_that_came_and_went() {
+        let reg = leaked_catalog();
+        let named = |n: &str| (1..).find(|&id| {
+            let def = reg.get(id).expect("the card is in the catalog");
+            reg.interner().resolve(def.name) == Some(n)
+        }).unwrap();
+        let deck0: DeckList = [vec![named("Thought Scour"); 10], vec![named("Island"); 30]].concat();
+        let deck1: DeckList = [vec![named("Basking Rootwalla"); 8], vec![named("Borderland Ranger"); 6], vec![named("Forest"); 26]].concat();
+        let mut core = GameCore::new_two_human(reg, 7, deck0, deck1);
+        let (mut seen, mut theirs): (Vec<Seen>, Vec<Seen>) = (Vec::new(), Vec::new());
+        let (mut scoured, mut pumped) = (false, false);
+        // One Ranger is enough.
+        let seen_by_them_ranger = |s: &StateResponse| s.view.players[1].battlefield.iter().any(|c| c.name == "Borderland Ranger");
+        seen.extend(core.snapshot_for(0).seen);
+        for _ in 0..2000 {
+            let Some(seat) = core.awaiting_seat() else { break };
+            let s = core.snapshot_for(seat);
+            if seat == 0 { seen.extend(s.seen.clone()) } else { theirs.extend(s.seen.clone()) }
+            if s.view.game_over.is_some() || pumped && seen_by_them_ranger(&s) && s.table.stack.is_empty() && seat == 0 { break; }
+            let me = &s.view.players[seat as usize];
+            let id_of = |name: &str| me.hand.iter().find(|c| c.name == name && c.playable).map(|c| c.id);
+            let land = me.hand.iter().find(|c| c.playable && c.is_land).map(|c| c.id);
+            let r = if let (0, false, Some(id)) = (seat, scoured, id_of("Thought Scour")) {
+                scoured = true;
+                let asked = core.auto_tap_and_cast_for(0, id).expect("Thought Scour is playable");
+                let way = asked.ways.iter().find(|w| w.view.targets == vec![TargetRef { object: None, player: Some(1) }])
+                    .expect("it can aim at the opponent").plan.clone();
+                core.apply_plan_for(0, &way)
+            } else if let (1, true, false, Some(id)) = (seat, scoured, pumped,
+                    me.battlefield.iter().find(|c| c.name == "Basking Rootwalla" && c.activatable).map(|c| c.id)) {
+                pumped = true;
+                // Seat 0 skips ahead, so the pump resolves without stopping it.
+                core.session.set_pass_until(0, Some(arcana_ai::session::PassUntil::MyNextTurn));
+                core.auto_tap_and_activate_for(1, id)
+            } else if let Some(id) = land.or_else(|| if seat == 1 && scoured {
+                id_of("Borderland Ranger").filter(|_| !seen_by_them_ranger(&s)).or_else(|| id_of("Basking Rootwalla"))
+            } else { None }) {
+                core.auto_tap_and_cast_for(seat, id)
+            } else {
+                let i = s.view.legal.iter().position(|a| a.label.starts_with("Pass") || a.label.starts_with("Keep")).unwrap_or(0);
+                core.apply_index_for(seat, i)
+            };
+            let r = r.expect("an offered move applies");
+            if seat == 0 { seen.extend(r.seen) } else { theirs.extend(r.seen) }
+        }
+        assert!(scoured && pumped, "both happened (scoured {scoured}, pumped {pumped})");
+        assert!(seen_by_them_ranger(&core.snapshot_for(1)), "Borderland Ranger entered");
+        // Looking again shows nothing again.
+        for _ in 0..2 { seen.extend(core.snapshot_for(0).seen); theirs.extend(core.snapshot_for(1).seen); }
+        let milled: Vec<_> = seen.iter().filter(|s| s.how == "mill" && s.by == 1).collect();
+        assert_eq!(milled.len(), 2, "the two milled cards, once each: {seen:?}");
+        assert!(milled.iter().all(|s| s.card.name == "Basking Rootwalla" || s.card.name == "Forest"));
+        let pump: Vec<_> = seen.iter().filter(|s| s.how == "ability").collect();
+        assert_eq!(pump.len(), 1, "the pump, once: {seen:?}");
+        assert_eq!((pump[0].by, pump[0].card.name.as_str()), (1, "Basking Rootwalla"));
+        assert!(pump[0].text.as_deref().is_some_and(|t| t.contains("+2/+2")), "{:?}", pump[0].text);
+        assert!(theirs.iter().all(|s| s.how != "ability"), "nobody is shown their own ability: {theirs:?}");
+        // Borderland Ranger's land, revealed on its way to their hand.
+        let revealed: Vec<_> = seen.iter().filter(|s| s.how == "reveal").collect();
+        assert!(!revealed.is_empty() && revealed.iter().all(|s| s.by == 1 && s.card.name == "Forest"), "{seen:?}");
+        assert!(theirs.iter().all(|s| s.how != "reveal"), "nobody is shown their own reveal: {theirs:?}");
+    }
+
+    /// A suggested attack says which creatures it sends, so that the table can
+    /// write a chance on the attack the player is putting together.
+    #[test]
+    fn a_suggested_attack_says_whom_it_sends() {
+        let reg = leaked_catalog();
+        let (human, opponent) = (arcana_ai::deckeval::sample_deck(reg, 3), arcana_ai::deckeval::sample_deck(reg, 9));
+        let mut core = GameCore::new_with_decks(reg, 5, human, opponent);
+        let mut cur = core.snapshot();
+        for _ in 0..400 {
+            assert!(cur.view.game_over.is_none(), "the game reaches an attack");
+            if let Some(prompt) = cur.combat.as_ref().filter(|c| c.kind == CombatKind::Attackers) {
+                let may: Vec<_> = prompt.attackers.iter().map(|a| a.id).collect();
+                let lines = core.suggest(false);
+                assert!(!lines.is_empty());
+                for l in &lines {
+                    let sends = l.sends.as_ref().expect("an attack says whom it sends");
+                    assert!(sends.iter().all(|(id, block)| may.contains(id) && block.is_none()));
+                    assert_eq!(sends.is_empty(), l.label == "Attack with nothing");
+                }
+                return;
+            }
+            let hand = cur.view.players[0].hand.iter().find(|c| c.playable).map(|c| c.id);
+            cur = match hand.map(|id| core.auto_tap_and_cast(id)) {
+                Some(Ok(s)) => s,
+                _ => {
+                    let idx = cur.view.legal.iter()
+                        .position(|a| a.label != "Concede" && !a.label.starts_with("Mulligan")).unwrap_or(0);
+                    core.apply_index(idx).expect("a legal index applies")
+                }
+            };
+        }
+        panic!("no attack in 400 moves");
+    }
+
     // ---- Phase 1: seat-aware core (networked-duel foundation) --------------
 
     /// A two-HUMAN game on one `GameCore` (no bot) — the shape a networked duel
@@ -2137,7 +2569,7 @@ mod tests {
         let deck = arcana_ai::deckeval::sample_deck(reg, DECK_SEED);
         let seats = vec![Seat::Human, Seat::Human];
         let session = Session::new(vec![deck.clone(), deck], reg, seats, seed);
-        GameCore { reg, events_seen: GameCore::fresh_event_cursor(&session), session, legal: Vec::new(), awaiting: None,
+        GameCore { reg, events_seen: GameCore::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
                    origin: None, keep: None, saved: None }
     }
 

@@ -105,6 +105,29 @@ fn ability_text(state: &GameState, registry: &CardRegistry,
     })
 }
 
+/// The printed text of an ability on the stack, in full: an activated
+/// ability's, from its source (or its card's definition, if the source has
+/// left). The engine pushes abilities with no text of their own, and a
+/// triggered ability's definition has none, so a trigger gives `None` unless
+/// its entry carries one.
+pub fn stack_ability_text(state: &GameState, registry: &CardRegistry,
+                          entry: &crate::stack::StackEntry) -> Option<String> {
+    use crate::stack::StackEntryKind;
+    let text = match &entry.kind {
+        StackEntryKind::ActivatedAbility { text, .. } | StackEntryKind::TriggeredAbility { text, .. }
+            if !text.trim().is_empty() => text.clone(),
+        StackEntryKind::ActivatedAbility { card_id, ability_id, .. } => {
+            let index = *ability_id as usize;
+            match state.objects.get(entry.source) {
+                Some(obj) => crate::legal_actions::lookup_activated_ability(obj, registry, state, index)?.text.clone(),
+                None => registry.get(*card_id)?.activated_abilities.get(index)?.text.clone(),
+            }
+        }
+        _ => return None,
+    };
+    Some(text.trim().to_string()).filter(|t| !t.is_empty())
+}
+
 /// One battlefield permanent: "Name P/T (tapped)" — P/T only for creatures.
 fn render_permanent(state: &GameState, registry: &CardRegistry,
                     id: crate::objects::ObjectId) -> String {

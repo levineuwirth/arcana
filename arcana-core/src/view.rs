@@ -43,16 +43,16 @@ pub struct CardView {
     /// Whether this object is a land — lets a frontend tally untapped mana
     /// sources without re-parsing the type line.
     pub is_land: bool,
-    /// For the perspective player's hand only: true if this card could be cast
-    /// or played this turn assuming the player taps out (see
-    /// [`crate::legal_actions::playable_cards`]). Always false for opponents'
-    /// objects, the battlefield, and the stack.
+    /// For the perspective player's hand, graveyard and exile only: true if
+    /// this card could be cast or played this turn assuming the player taps
+    /// out (see [`crate::legal_actions::playable_cards`]). Always false for
+    /// opponents' objects, the battlefield, and the stack.
     pub playable: bool,
-    /// For the perspective player's BATTLEFIELD permanents only: true if it has an
-    /// activated ability the player could activate this turn assuming they tap out
-    /// for mana (potential, mana-floated). Lets a card-driven UI offer activation
-    /// (auto-tapping the cost) even when the mana isn't floated yet. False
-    /// elsewhere.
+    /// For the perspective player's battlefield, hand and graveyard only: true
+    /// if it has an activated ability, other than a mana ability, that they could
+    /// activate this turn assuming they tap out for mana (potential,
+    /// mana-floated). Lets a card-driven UI offer activation (auto-tapping the
+    /// cost) even when the mana isn't floated yet. False elsewhere.
     #[serde(default)]
     pub activatable: bool,
     /// Printed keyword abilities by stable glossary key ("Flying", "Ward", …),
@@ -153,6 +153,9 @@ pub struct ActionView {
     /// source→target arrow. Empty for untargeted actions.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub targets: Vec<TargetRef>,
+    /// An activation that only makes mana.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub mana: bool,
 }
 
 /// A single target of an action, for the targeting UI: an object (permanent /
@@ -166,7 +169,7 @@ pub struct TargetRef {
 }
 
 /// The object an action acts FROM, for card-driven UIs (see [`ActionView::source`]).
-fn action_source(a: &Action) -> Option<ObjectId> {
+pub fn action_source(a: &Action) -> Option<ObjectId> {
     match a {
         Action::PlayLand { object_id, .. } => Some(*object_id),
         Action::CastSpell { object_id, .. } => Some(*object_id),
@@ -175,16 +178,26 @@ fn action_source(a: &Action) -> Option<ObjectId> {
     }
 }
 
-/// The action's chosen targets, for board-click targeting (see [`ActionView::targets`]).
-fn action_targets(a: &Action) -> Vec<TargetRef> {
+/// The action's chosen targets, for board-click targeting (see
+/// [`ActionView::targets`]): those of a cast or an activation, and the cards or
+/// player an answer to a question picks.
+pub fn action_targets(a: &Action) -> Vec<TargetRef> {
+    use crate::actions::{ChoiceAction, ChoiceResponse};
     // A ChooseObject pick (discard-to-hand-size / sacrifice-from-hand) — expose
     // the picked object so the UI can map a hand card to its choice action and
     // make it click-to-select (like mulligan bottoming) rather than a wall of
     // "Choose <card>" buttons.
-    if let Action::MakeChoice(crate::actions::ChoiceAction::ChooseObject(id)) = a {
-        return vec![TargetRef { object: Some(*id), player: None }];
-    }
+    let object = |id: &ObjectId| TargetRef { object: Some(*id), player: None };
+    let player = |p: &PlayerId| TargetRef { object: None, player: Some(*p) };
     let sel = match a {
+        Action::MakeChoice(ChoiceAction::ChooseObject(id)) => return vec![object(id)],
+        Action::MakeChoice(ChoiceAction::ChoosePlayer(p)) => return vec![player(p)],
+        Action::SubmitResolutionChoice { response, .. } => match response {
+            ChoiceResponse::PickCards { picked } => return picked.iter().map(object).collect(),
+            ChoiceResponse::PickPlayer { picked } => return vec![player(picked)],
+            ChoiceResponse::ChooseTargets { selection } => Some(selection),
+            _ => None,
+        },
         Action::CastSpell { targets, .. } => Some(targets),
         Action::ActivateAbility { targets, .. } => Some(targets),
         _ => None,
@@ -326,10 +339,48 @@ fn indefinite_article(word: &str) -> &'static str {
     }
 }
 
+/// What a pick among `candidates` asks for: how many, of what, and to what end
+/// where the follow-up says so.
+fn pick_prompt(state: &GameState, candidates: &[ObjectId], min: u32, max: u32) -> String {
+    use crate::actions::ChoiceFollowUp;
+    let zone = candidates.first().and_then(|&id| state.objects.get(id)).map(|o| o.zone);
+    let many = |noun: &str| match (min, max) {
+        (1, 1) => format!("a {noun}"),
+        (a, b) if a == b => format!("{b} {noun}s"),
+        (_, 1) => format!("up to one {noun}"),
+        (_, b) => format!("up to {b} {noun}s"),
+    };
+    match (state.pending_choice_follow_up.as_ref(), zone) {
+        (Some(ChoiceFollowUp::Sacrifice { .. }), _) => format!("Sacrifice {}", many("permanent")),
+        (Some(ChoiceFollowUp::Discard { .. }), _) => format!("Discard {}", many("card")),
+        (Some(ChoiceFollowUp::Destroy), _) => format!("Destroy {}", many("permanent")),
+        (_, Some(Zone::Hand(_))) => format!("Choose {} from your hand", many("card")),
+        (_, Some(Zone::Battlefield)) => format!("Choose {}", many("permanent")),
+        _ => format!("Choose {}", many("card")),
+    }
+}
+
+/// The hidden cards a pending question has `perspective` looking at: those of a
+/// scry, a surveil, or a pick of several from the top of a library. Their names
+/// are in the authoritative state only, as for [`build_choice_view`].
+pub fn looked_at(state: &GameState, perspective: PlayerId) -> Vec<ObjectId> {
+    use crate::actions::ChoiceKind;
+    let Some(pc) = state.pending_choice.as_ref().filter(|pc| pc.choosing_player == perspective) else {
+        return Vec::new();
+    };
+    let cards = match &pc.kind {
+        ChoiceKind::OrderCards { cards, .. } => cards,
+        ChoiceKind::PickCards { candidates, max, .. } if *max > 1 => candidates,
+        _ => return Vec::new(),
+    };
+    cards.iter().copied()
+        .filter(|&id| state.objects.get(id).is_some_and(|o| matches!(o.zone, Zone::Library(_))))
+        .collect()
+}
+
 /// A one-line description of the pending decision for `perspective`, so the UI
-/// can show "what am I answering?" above the action buttons. Returns `None` for
-/// PickCards (the visual picker carries its own prompt) and when there's no
-/// special pending decision.
+/// can show "what am I answering?" above the action buttons. Returns `None` when
+/// there's no special pending decision, or its buttons say it all.
 pub fn decision_prompt(
     state: &GameState, registry: &CardRegistry, perspective: PlayerId,
 ) -> Option<String> {
@@ -430,7 +481,7 @@ pub fn decision_prompt(
             };
             Some(format!("{verb} {} — choose where each card goes", cards.len()))
         }
-        ChoiceKind::PickCards { .. } => {
+        ChoiceKind::PickCards { candidates, min, max } => {
             if let Some(crate::actions::ChoiceFollowUp::SacrificeSequential { remaining, .. }) =
                 state.pending_choice_follow_up.as_ref()
             {
@@ -438,7 +489,7 @@ pub fn decision_prompt(
                     "Choose a permanent to sacrifice ({remaining} remaining)"
                 ));
             }
-            None
+            Some(pick_prompt(state, candidates, *min, *max))
         }
         ChoiceKind::YesNo { .. }
             if matches!(
@@ -469,7 +520,9 @@ pub fn object_view(state: &GameState, registry: &CardRegistry, id: ObjectId) -> 
 }
 
 fn card_view(state: &GameState, registry: &CardRegistry, id: ObjectId) -> CardView {
-    let Some(o) = state.objects.get(id) else {
+    // The source of an ability may have left the battlefield before it resolves
+    // (CR 113.7a): it looks as it last did there, unless it was face down.
+    let Some(o) = state.objects.get(id).or_else(|| state.lki(id).filter(|o| !o.status.face_down)) else {
         return CardView {
             id, name: String::new(), mana_cost: None, mana_value: 0,
             type_line: String::new(), is_land: false, playable: false, activatable: false,
@@ -550,7 +603,12 @@ pub fn view_state(
     // out (potential, mana-floated) — sources of activate actions in the
     // mana-floated enumeration. Lets the UI offer auto-tap activation (Codie).
     let activatable: crate::collections::HashSet<ObjectId> =
-        crate::legal_actions::activatable_sources(state, perspective, registry);
+        crate::legal_actions::usable_sources(state, perspective, registry);
+
+    let usable = |c: &mut CardView| {
+        c.playable = playable.contains(&c.id);
+        c.activatable = activatable.contains(&c.id);
+    };
 
     let players = (0..state.num_players()).map(|p| {
         PlayerView {
@@ -567,7 +625,7 @@ pub fn view_state(
             available_mana: mana_counts(&crate::legal_actions::available_mana(state, p, registry)),
             hand: if p == perspective {
                 let mut h = cards_in(Zone::Hand(p));
-                for c in &mut h { c.playable = playable.contains(&c.id); }
+                for c in &mut h { usable(c); }
                 h
             } else {
                 Vec::new()
@@ -581,7 +639,11 @@ pub fn view_state(
                     c
                 }).collect()
             },
-            graveyard: cards_in(Zone::Graveyard(p)),
+            graveyard: {
+                let mut g = cards_in(Zone::Graveyard(p));
+                if p == perspective { for c in &mut g { usable(c); } }
+                g
+            },
             exile: {
                 let mut ex = exile_of(p);
                 // Impulse-exiled cards you "may play" surface as castable, so the
@@ -610,6 +672,7 @@ pub fn view_state(
             label: render_action(a, state, registry),
             source: action_source(a),
             targets: action_targets(a),
+            mana: crate::legal_actions::is_mana_activation(state, a, registry),
         })
         .collect();
 
@@ -860,6 +923,22 @@ mod tests {
         }
         // The non-discarding seat sees no prompt.
         assert_eq!(view_state(&s, &reg, 1, &legal).prompt, None);
+    }
+
+    /// An ability whose source was sacrificed to it still says what it is of.
+    #[test]
+    fn a_departed_source_looks_as_it_last_did() {
+        let mut reg = CardRegistry::new();
+        let mut s = GameState::new(2, 0);
+        let chars = Characteristics { name: reg.interner_mut().intern("Evolving Wilds"), ..Default::default() };
+        let mut gone = GameObject::new(s.allocate_object_id(), 0, Zone::Battlefield, 0, chars);
+        let id = gone.id;
+        s.store_lki(gone.clone());
+        assert_eq!(object_view(&s, &reg, id).name, "Evolving Wilds");
+        // Face down, nobody was told what it was.
+        gone.status.face_down = true;
+        s.store_lki(gone);
+        assert_eq!(object_view(&s, &reg, id).name, "");
     }
 
     #[test]

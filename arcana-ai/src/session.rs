@@ -131,6 +131,127 @@ impl ArmedPassUntil {
     }
 }
 
+/// When a stop set at a step surfaces the human's priority window there.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum StopWhen {
+    /// No stop: the window is passed.
+    #[default]
+    Off,
+    /// Stop only when the human has a play there ([`has_meaningful_play`]).
+    ///
+    /// [`has_meaningful_play`]: arcana_core::legal_actions::has_meaningful_play
+    WithPlay,
+    /// Stop whenever the human gets priority there with more than passing to
+    /// choose from (a window with nothing but pass is never surfaced).
+    Always,
+}
+
+/// The steps a stop can be set at, in turn order, by their wire names.
+/// The untap and cleanup steps have no priority, so no stop. Both combat
+/// damage steps are "damage".
+pub const STOP_STEPS: [&str; 10] = [
+    "upkeep", "draw", "main1", "combat", "attackers", "blockers", "damage",
+    "endcombat", "main2", "end",
+];
+
+/// One human's stops, by step, for their own turn and for an opponent's
+/// (the MTGO and Forge model). With the stack empty, the session surfaces
+/// the human's priority window only at a step that has a stop: the steps in
+/// between pass by, and what the opponent did there is in the log.
+///
+/// What goes on the stack is decided apart from the steps:
+/// * an opponent's spell or activated ability is always shown, once: the
+///   window surfaces when the human could respond, and otherwise as a
+///   "shown only" window ([`Session::shown_only`]) that a client may pass on
+///   its own after a moment;
+/// * an opponent's triggered ability surfaces only when the human could
+///   respond;
+/// * the human's own spells and abilities resolve without a stop.
+///
+/// The attackers, blockers and damage stops apply only when creatures are
+/// attacking. Declarations and choices are decisions, not priority
+/// windows, and always surface.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Stops {
+    /// Stops on the human's own turn, indexed as [`STOP_STEPS`].
+    pub mine: [StopWhen; 10],
+    /// Stops on an opponent's turn, indexed as [`STOP_STEPS`].
+    pub theirs: [StopWhen; 10],
+}
+
+impl Default for Stops {
+    /// Your first main phase always; your second, and the window after
+    /// blocks in your combat, when you have a play. On their turn, after
+    /// they attack, after blocks, and their end step, when you have a play.
+    fn default() -> Self {
+        use StopWhen::*;
+        let mut mine = [Off; 10];
+        let mut theirs = [Off; 10];
+        mine[2] = Always;
+        mine[5] = WithPlay;
+        mine[8] = WithPlay;
+        theirs[4] = WithPlay;
+        theirs[5] = WithPlay;
+        theirs[9] = WithPlay;
+        Self { mine, theirs }
+    }
+}
+
+impl Stops {
+    /// The [`STOP_STEPS`] index of the current step, or `None` for a step
+    /// without priority (untap, cleanup).
+    pub fn step_index(turn: &arcana_core::turn::TurnState) -> Option<usize> {
+        use arcana_core::turn::Step;
+        Some(match turn.step {
+            Step::Upkeep => 0,
+            Step::Draw => 1,
+            Step::Main if turn.phase.is_post_combat_main() => 8,
+            Step::Main => 2,
+            Step::BeginCombat => 3,
+            Step::DeclareAttackers => 4,
+            Step::DeclareBlockers => 5,
+            Step::CombatDamage | Step::CombatDamageRegular => 6,
+            Step::EndCombat => 7,
+            Step::End => 9,
+            Step::Untap | Step::Cleanup => return None,
+        })
+    }
+
+    /// The stop at `turn`'s step, on the human's own turn or an opponent's.
+    pub fn at(&self, own_turn: bool, turn: &arcana_core::turn::TurnState) -> StopWhen {
+        Self::step_index(turn)
+            .map_or(StopWhen::Off, |i| if own_turn { self.mine[i] } else { self.theirs[i] })
+    }
+
+    /// The wire form: twenty characters, the human's own turn's steps then
+    /// an opponent's, in [`STOP_STEPS`] order; `.` no stop, `p` with a play,
+    /// `a` always. The default is `..a..p..p.....pp...p`.
+    pub fn code(&self) -> String {
+        self.mine.iter().chain(&self.theirs).map(|w| match w {
+            StopWhen::Off => '.',
+            StopWhen::WithPlay => 'p',
+            StopWhen::Always => 'a',
+        }).collect()
+    }
+
+    /// Reads [`code`](Self::code)'s form; `None` for anything else.
+    pub fn from_code(code: &str) -> Option<Self> {
+        let each: Vec<StopWhen> = code.chars().map(|c| match c {
+            '.' => Some(StopWhen::Off),
+            'p' => Some(StopWhen::WithPlay),
+            'a' => Some(StopWhen::Always),
+            _ => None,
+        }).collect::<Option<_>>()?;
+        if each.len() != 20 {
+            return None;
+        }
+        let mut s = Self { mine: [StopWhen::Off; 10], theirs: [StopWhen::Off; 10] };
+        s.mine.copy_from_slice(&each[..10]);
+        s.theirs.copy_from_slice(&each[10..]);
+        Some(s)
+    }
+}
+
 /// An interactive session over one game. Borrows the registry for its lifetime.
 pub struct Session<'a> {
     state: GameState,
@@ -154,6 +275,36 @@ pub struct Session<'a> {
     /// when idle. One-shot: consumed by reaching its checkpoint or by ANY
     /// decision surfacing to that seat.
     pass_until: Vec<Option<ArmedPassUntil>>,
+    /// Per-seat [`Stops`], used at the [`AutoPass::Default`] level.
+    stops: Vec<Stops>,
+    /// Per-seat: the last opponent's stack object shown to that human as a
+    /// "shown only" window, so it is shown once, not again after a response.
+    shown_top: Vec<Option<arcana_core::objects::ObjectId>>,
+    /// Per-seat: whether the window now surfaced to that human was surfaced
+    /// only to show an opponent's spell or ability ([`Session::shown_only`]).
+    shown_only: Vec<bool>,
+    /// Per-seat: the transcript length when a decision was last surfaced to
+    /// that human. While it is unchanged the same decision is pending, and
+    /// [`Self::advance`] surfaces it again as it was, whatever the settings
+    /// say now: a poll, or a change of stops, never passes for the player.
+    surfaced_at: Vec<Option<usize>>,
+    /// Every ability put on the stack, in order, as it was when it arrived:
+    /// whose, from what, and its text. A bot's ability often resolves before
+    /// any human is asked anything; this is how a table can still show it.
+    /// Kept for the whole game; a reader keeps its own place in it.
+    abilities: Vec<AbilityOnStack>,
+}
+
+/// An ability as it went on the stack ([`Session::abilities`]).
+#[derive(Clone, Debug)]
+pub struct AbilityOnStack {
+    /// The stack object, while it is there.
+    pub id: arcana_core::objects::ObjectId,
+    pub by: PlayerId,
+    pub triggered: bool,
+    pub text: String,
+    /// Its source as it looked then.
+    pub card: arcana_core::view::CardView,
 }
 
 /// Worth showing in the opponent log: not a pass, not an empty attack/block.
@@ -218,8 +369,11 @@ impl<'a> Session<'a> {
         let (state, yld) = new_game_first_player(decks, registry, seed, first);
         let auto_pass = vec![AutoPass::default(); seats.len()];
         let pass_until = vec![None; seats.len()];
+        let n = seats.len();
         Self { state, yld, registry, seats, record, log: Vec::new(),
-               auto_pass, pass_until }
+               auto_pass, pass_until, stops: vec![Stops::default(); n],
+               shown_top: vec![None; n], shown_only: vec![false; n],
+               surfaced_at: vec![None; n], abilities: Vec::new() }
     }
 
     /// Set how `seat`'s priority windows surface (default
@@ -235,11 +389,36 @@ impl<'a> Session<'a> {
         self.auto_pass.get(seat as usize).copied().unwrap_or_default()
     }
 
+    /// Set `seat`'s [`Stops`] (default [`Stops::default`]); the other seats
+    /// keep their own.
+    pub fn set_stops(&mut self, seat: PlayerId, stops: Stops) {
+        if let Some(slot) = self.stops.get_mut(seat as usize) {
+            *slot = stops;
+        }
+    }
+
+    /// `seat`'s current [`Stops`].
+    pub fn stops(&self, seat: PlayerId) -> Stops {
+        self.stops.get(seat as usize).copied().unwrap_or_default()
+    }
+
+    /// Whether the priority window now surfaced to `seat` was surfaced only
+    /// to show an opponent's spell or ability: `seat` has nothing to respond
+    /// with, and passing is the only real choice. A client may pass it on its
+    /// own after a moment. False for every other decision.
+    pub fn shown_only(&self, seat: PlayerId) -> bool {
+        self.shown_only.get(seat as usize).copied().unwrap_or(false)
+    }
+
     /// Arm (or clear, with `None`) a one-shot [`PassUntil`] skip for `seat`.
     /// Call [`advance`](Self::advance) afterward to let it run; in a
     /// multi-human game the directive persists on the session and consumes
     /// `seat`'s windows as opponents drive the game forward.
     pub fn set_pass_until(&mut self, seat: PlayerId, target: Option<PassUntil>) {
+        // A skip asked for at a decision applies to that decision too.
+        if let Some(at) = self.surfaced_at.get_mut(seat as usize) {
+            *at = None;
+        }
         if let Some(slot) = self.pass_until.get_mut(seat as usize) {
             *slot = target.map(|t| ArmedPassUntil {
                 target: t,
@@ -263,6 +442,9 @@ impl<'a> Session<'a> {
     /// order — for showing the human what just happened.
     pub fn recent_actions(&self) -> &[(PlayerId, String)] { &self.log }
 
+    /// Every ability put on the stack so far this game, oldest first.
+    pub fn abilities(&self) -> &[AbilityOnStack] { &self.abilities }
+
     /// Drive the game through bot + trivial decisions until a human must choose
     /// or the game ends.
     pub fn advance(&mut self) -> Turn {
@@ -279,7 +461,42 @@ impl<'a> Session<'a> {
                 }
             };
 
-            if let Some(action) = auto_action(&legal) {
+            // The decision last surfaced to this human is still pending: surface
+            // it again as it was.
+            let pending = self.record.actions.len();
+            if matches!(self.seats[player as usize], Seat::Human)
+                && self.surfaced_at[player as usize] == Some(pending)
+            {
+                return Turn::AwaitingHuman {
+                    player,
+                    view: project(&self.state, player),
+                    legal,
+                    context,
+                };
+            }
+
+            // An opponent's spell or activated ability not yet shown to a HUMAN
+            // is shown, even when passing is all there is to do: otherwise a
+            // player with no response never sees it ([`Stops`]). Not while an
+            // armed skip is passing for them.
+            let mut shown_only = false;
+            if matches!(self.seats[player as usize], Seat::Human)
+                && self.pass_until[player as usize].is_none()
+                && legal.iter().any(|a| matches!(a, Action::PassPriority))
+                && !arcana_core::legal_actions::has_meaningful_play(
+                    &self.state, player, self.registry)
+            {
+                if let Some(top) = self.state.stack.last() {
+                    if top.controller != player && !top.is_triggered()
+                        && self.shown_top[player as usize] != Some(top.id)
+                    {
+                        self.shown_top[player as usize] = Some(top.id);
+                        shown_only = true;
+                    }
+                }
+            }
+
+            if let (false, Some(action)) = (shown_only, auto_action(&legal)) {
                 // A human's London-mulligan bottoming is offered as a single
                 // canonical BottomCards, but it's a real choice (which cards to
                 // keep) — surface it instead of auto-resolving. Bots auto-bottom.
@@ -333,30 +550,46 @@ impl<'a> Session<'a> {
                 }
             }
 
-            // Auto-pass a HUMAN's dead priority window (no meaningful play — only
-            // passing or tapping mana with nothing to spend it on), per that
-            // seat's level. Bots are unaffected. Gated on a priority window so
-            // it never short-circuits mulligans, combat declarations, or choices.
-            // A just-reached PassUntil checkpoint window always surfaces.
-            if !at_checkpoint
+            // A HUMAN's priority window at the default level surfaces only for
+            // a reason: a stop at this step, or something an opponent put on
+            // the stack ([`Stops`] has the rules). Full control surfaces every
+            // window that offers more than passing. Bots are unaffected. Gated
+            // on a priority window so it never short-circuits mulligans,
+            // combat declarations, or choices. A just-reached PassUntil
+            // checkpoint window always surfaces.
+            if !shown_only && !at_checkpoint
                 && matches!(self.seats[player as usize], Seat::Human)
+                && matches!(self.auto_pass[player as usize], AutoPass::Default)
                 && legal.iter().any(|a| matches!(a, Action::PassPriority))
-                && !arcana_core::legal_actions::has_meaningful_play(
-                    &self.state, player, self.registry)
             {
-                // We only get here with NO meaningful play (checked above), so a
-                // legal instant/ability response — which would make this a real
-                // decision — has already surfaced the window via
-                // `has_meaningful_play`. The default therefore auto-passes every
-                // remaining (dead) window; what the opponent did is still recorded
-                // in `log` for the passive feed, it just no longer HALTS the human
-                // to acknowledge something they can't act on. Full control surfaces
-                // every window regardless.
-                let skip = match self.auto_pass[player as usize] {
-                    AutoPass::Default => true,
-                    AutoPass::FullControl => false,
+                let p = player as usize;
+                let can_play = || arcana_core::legal_actions::has_meaningful_play(
+                    &self.state, player, self.registry);
+                let surface = match self.state.stack.last() {
+                    // An armed skip with something on the stack: stop only to
+                    // respond. Showing what passes by is not what a skip is for.
+                    Some(_) if self.pass_until[p].is_some() => can_play(),
+                    Some(top) if top.controller == player => false,
+                    // An opponent's object: a spell or activated ability not
+                    // yet shown was shown above; otherwise stop to respond.
+                    Some(_) => can_play(),
+                    None => {
+                        let turn = &self.state.turn;
+                        let attacking = self.state.combat.as_ref()
+                            .is_some_and(|c| !c.attackers.is_empty());
+                        let in_combat = matches!(Stops::step_index(turn), Some(4..=6));
+                        if in_combat && !attacking {
+                            false
+                        } else {
+                            match self.stops[p].at(turn.active_player == player, turn) {
+                                StopWhen::Off => false,
+                                StopWhen::WithPlay => can_play(),
+                                StopWhen::Always => true,
+                            }
+                        }
+                    }
                 };
-                if skip {
+                if !surface {
                     self.apply_internal(Action::PassPriority);
                     continue;
                 }
@@ -369,6 +602,12 @@ impl<'a> Session<'a> {
                     // Any surfaced decision consumes the seat's PassUntil —
                     // it's a one-shot directive, never a standing mode.
                     self.pass_until[player as usize] = None;
+                    self.shown_only[player as usize] = shown_only;
+                    self.surfaced_at[player as usize] = Some(self.record.actions.len());
+                    // Whatever of the opponent's is on top has now been seen.
+                    if let Some(top) = self.state.stack.last().filter(|t| t.controller != player) {
+                        self.shown_top[player as usize] = Some(top.id);
+                    }
                     return Turn::AwaitingHuman {
                         player,
                         view: project(&self.state, player),
@@ -400,9 +639,25 @@ impl<'a> Session<'a> {
         self.record.actions.push(action.clone());
         let n = self.state.num_players();
         let state = std::mem::replace(&mut self.state, GameState::new(n, 0));
+        let before: Vec<arcana_core::objects::ObjectId> = state.stack.iter().map(|e| e.id).collect();
         let (s, y) = step(state, action, self.registry);
         self.state = s;
         self.yld = y;
+        for e in &self.state.stack {
+            if before.contains(&e.id) { continue; }
+            let triggered = match &e.kind {
+                arcana_core::stack::StackEntryKind::ActivatedAbility { .. } => false,
+                arcana_core::stack::StackEntryKind::TriggeredAbility { .. } => true,
+                _ => continue,
+            };
+            let text = arcana_core::render::stack_ability_text(&self.state, self.registry, e).unwrap_or_default();
+            // A face-down source is named to nobody (CR 708.2).
+            if self.state.objects.get(e.source).is_some_and(|o| o.status.face_down) { continue; }
+            self.abilities.push(AbilityOnStack {
+                id: e.id, by: e.controller, triggered, text,
+                card: arcana_core::view::object_view(&self.state, self.registry, e.source),
+            });
+        }
     }
 
     /// Rebuild game state by replaying a recorded action transcript — the FULL
@@ -527,6 +782,11 @@ mod tests {
             let mut session = Session::new(vec![deck.clone(), deck], &reg, seats, 7);
             session.set_auto_pass(0, level);
             session.set_auto_pass(1, level);
+            // Only "with a play" stops: an "always" stop surfaces a window
+            // without a play by request.
+            let smart = Stops::from_code("..p..p..p.....pp...p").unwrap();
+            session.set_stops(0, smart);
+            session.set_stops(1, smart);
 
             let mut saw_dead = false;
             let mut guard = 0;
@@ -537,7 +797,9 @@ mod tests {
                     Turn::GameOver(_) => break,
                     Turn::AwaitingHuman { legal, player, .. } => {
                         let is_priority = legal.iter().any(|a| matches!(a, Action::PassPriority));
-                        if is_priority && !has_meaningful_play(session.state(), player, &reg) {
+                        if is_priority && !session.shown_only(player)
+                            && !has_meaningful_play(session.state(), player, &reg)
+                        {
                             saw_dead = true;
                         }
                         // Develop where possible, else pass; keep mulligans.
@@ -577,6 +839,9 @@ mod tests {
             session.set_auto_pass(0, levels[0]);
             session.set_auto_pass(1, levels[1]);
             assert_eq!([session.auto_pass(0), session.auto_pass(1)], levels);
+            let smart = Stops::from_code("..p..p..p.....pp...p").unwrap();
+            session.set_stops(0, smart);
+            session.set_stops(1, smart);
             let mut dead = [0usize; 2];
             let mut guard = 0;
             loop {
@@ -586,7 +851,9 @@ mod tests {
                     Turn::GameOver(_) => break,
                     Turn::AwaitingHuman { legal, player, .. } => {
                         let is_priority = legal.iter().any(|a| matches!(a, Action::PassPriority));
-                        if is_priority && !has_meaningful_play(session.state(), player, &reg) {
+                        if is_priority && !session.shown_only(player)
+                            && !has_meaningful_play(session.state(), player, &reg)
+                        {
                             dead[player as usize] += 1;
                         }
                         let pick = legal.iter()
@@ -804,5 +1071,130 @@ mod tests {
             Turn::GameOver(_) => {}
             Turn::AwaitingHuman { .. } => panic!("no human seats — should not await"),
         }
+    }
+
+    #[test]
+    fn stops_read_and_write_their_code() {
+        assert_eq!(Stops::default().code(), "..a..p..p.....pp...p");
+        let every = Stops::from_code("aaaaaaaaaapppppppppp").unwrap();
+        assert_eq!(every.mine, [StopWhen::Always; 10]);
+        assert_eq!(every.theirs, [StopWhen::WithPlay; 10]);
+        assert_eq!(Stops::from_code(&every.code()), Some(every));
+        assert_eq!(Stops::from_code("..a.."), None, "too short");
+        assert_eq!(Stops::from_code("..x..p..p.....pp...p"), None, "unknown mark");
+    }
+
+    /// A human who could cast a Bolt at every window (the old default stopped
+    /// at each one) is stopped, with the stack empty, only at the steps that
+    /// have a stop. Every step marked "always" stops there even so.
+    #[test]
+    fn a_human_is_stopped_only_at_steps_with_a_stop() {
+        let reg = arcana_cards::build_catalog();
+        let find = |n: &str| reg.iter()
+            .find(|(_, d)| reg.interner().resolve(d.name) == Some(n))
+            .map(|(id, _)| id)
+            .unwrap_or_else(|| panic!("{n} in catalog"));
+        let (mountain, bolt) = (find("Mountain"), find("Lightning Bolt"));
+        let human: Vec<CardId> = std::iter::repeat(mountain).take(30)
+            .chain(std::iter::repeat(bolt).take(30)).collect();
+        let bot: Vec<CardId> = vec![mountain; 60];
+
+        // The steps (own turn?, STOP_STEPS index) where seat 0 was stopped
+        // with the stack empty, over the first eight turns.
+        let run = |stops: Stops| {
+            let seats = vec![Seat::Human, Seat::Bot(Box::new(crate::search::RandomStatePolicy::new(5)))];
+            let mut session = Session::new(vec![human.clone(), bot.clone()], &reg, seats, 11);
+            session.set_stops(0, stops);
+            let mut seen = std::collections::BTreeSet::new();
+            while session.state().turn.turn_number <= 8 {
+                let Turn::AwaitingHuman { legal, .. } = session.advance() else { break };
+                let state = session.state();
+                if legal.iter().any(|a| matches!(a, Action::PassPriority)) && state.stack.is_empty() {
+                    let i = Stops::step_index(&state.turn).expect("a step with priority");
+                    seen.insert((state.turn.active_player == 0, i));
+                }
+                // Keep the hand, hold the Bolts: play lands, otherwise pass.
+                let pick = legal.iter().position(|a| matches!(a, Action::MulliganKeep))
+                    .or_else(|| legal.iter().position(|a| matches!(a, Action::PlayLand { .. })))
+                    .or_else(|| legal.iter().position(|a| matches!(a, Action::PassPriority)))
+                    .unwrap_or(0);
+                session.apply(legal[pick].clone());
+            }
+            seen
+        };
+
+        let default = Stops::default();
+        let seen = run(default);
+        assert!(!seen.is_empty());
+        for &(own, i) in &seen {
+            let when = if own { default.mine[i] } else { default.theirs[i] };
+            assert_ne!(when, StopWhen::Off,
+                "stopped at {} of {} turn, which has no stop", STOP_STEPS[i], if own { "its own" } else { "their" });
+        }
+        assert!(seen.contains(&(true, 2)), "the first main phase is a stop: {seen:?}");
+        assert!(seen.contains(&(false, 9)), "their end step, holding a Bolt: {seen:?}");
+
+        let every = run(Stops::from_code("aaaaaaaaaaaaaaaaaaaa").unwrap());
+        for (own, i) in [(true, 0), (true, 1), (false, 0), (false, 1), (false, 3)] {
+            assert!(every.contains(&(own, i)),
+                "an \"always\" stop at {} of {} turn stops there: {every:?}",
+                STOP_STEPS[i], if own { "its own" } else { "their" });
+        }
+    }
+
+    /// An opponent's spell is shown to a human who cannot respond to it, once,
+    /// as a "shown only" window with that spell on top of the stack; without
+    /// a response it would otherwise pass by unseen.
+    #[test]
+    fn an_opponents_spell_is_shown_once_to_a_human_who_cannot_respond() {
+        let reg = arcana_cards::build_catalog();
+        let find = |n: &str| reg.iter()
+            .find(|(_, d)| reg.interner().resolve(d.name) == Some(n))
+            .map(|(id, _)| id)
+            .unwrap_or_else(|| panic!("{n} in catalog"));
+        let (forest, bears) = (find("Forest"), find("Grizzly Bears"));
+        let bot: Vec<CardId> = std::iter::repeat(forest).take(24)
+            .chain(std::iter::repeat(bears).take(36)).collect();
+        // The human has lands only: nothing to respond with, ever.
+        let human: Vec<CardId> = vec![forest; 60];
+        // A bot that casts what it can: a spell, else a land, else, in its
+        // main phase, mana (a pool empties as each step ends).
+        struct Caster;
+        impl crate::search::StatePolicy for Caster {
+            fn choose(&mut self, state: &GameState, _: &CardRegistry, _: PlayerId, legal: &[Action]) -> Action {
+                let main = state.turn.phase.is_main();
+                let first = |f: &dyn Fn(&Action) -> bool| legal.iter().find(|a| f(a)).cloned();
+                first(&|a| matches!(a, Action::MulliganKeep | Action::CastSpell { .. }))
+                    .or_else(|| first(&|a| matches!(a, Action::PlayLand { .. })))
+                    .or_else(|| first(&|a| main && matches!(a, Action::ActivateAbility { .. })))
+                    .or_else(|| first(&|a| matches!(a, Action::PassPriority)))
+                    .unwrap_or_else(|| legal.iter().find(|a| !a.is_concede()).unwrap_or(&legal[0]).clone())
+            }
+        }
+        let seats = vec![Seat::Human, Seat::Bot(Box::new(Caster))];
+        let mut session = Session::new(vec![human, bot], &reg, seats, 21);
+        let mut shown = Vec::new();
+        while session.state().turn.turn_number <= 10 {
+            let Turn::AwaitingHuman { legal, .. } = session.advance() else { break };
+            if session.shown_only(0) {
+                let top = session.state().stack.last().expect("something is shown");
+                assert_eq!(top.controller, 1, "only the opponent's objects are shown");
+                assert!(!top.is_triggered(), "a trigger is shown only to respond to it");
+                assert!(!shown.contains(&top.id), "each is shown once");
+                shown.push(top.id);
+                // Asked again (a poll), the session shows the same window,
+                // and does not pass it for the player.
+                let again = session.advance();
+                assert!(matches!(again, Turn::AwaitingHuman { player: 0, .. }));
+                assert!(session.shown_only(0), "still shown");
+                assert_eq!(session.state().stack.last().map(|t| t.id), shown.last().copied());
+            }
+            let pick = legal.iter().position(|a| matches!(a, Action::MulliganKeep))
+                .or_else(|| legal.iter().position(|a| matches!(a, Action::PlayLand { .. })))
+                .or_else(|| legal.iter().position(|a| matches!(a, Action::PassPriority)))
+                .unwrap_or(0);
+            session.apply(legal[pick].clone());
+        }
+        assert!(!shown.is_empty(), "the bot cast a Grizzly Bears in ten turns, and it was shown");
     }
 }
