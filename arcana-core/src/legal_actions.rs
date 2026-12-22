@@ -2409,12 +2409,13 @@ fn legal_priority_actions(
             mandatory_additional_cost_variants(state, registry, id, &obj.characteristics, player);
         if mandatory_variants.is_empty() { continue; }
 
-        let reqs: Vec<TargetRequirement> = registry.get(obj.card_id)
-            .and_then(|def| def.spell_ability.as_ref())
-            .map(|sa| sa.target_requirements.clone())
-            .unwrap_or_default();
-        let target_selections = enumerate_target_selections(&reqs, state, id, player);
-        if target_selections.is_empty() { continue; }
+        // Modes are chosen as for any cast (CR 601.2b, 700.2a), and each
+        // mode subset owns its targets. A modal spell offered without a
+        // mode is rejected by `apply_cast_spell` and offered again.
+        let spell_ability = registry.get(obj.card_id)
+            .and_then(|def| def.spell_ability.as_ref());
+        let mode_targets = castable_modes(state, id, player, spell_ability);
+        if mode_targets.is_empty() { continue; }
 
         let ctx = SpendContext::for_spell(
             obj.characteristics.types, obj.characteristics.colors);
@@ -2439,17 +2440,19 @@ fn legal_priority_actions(
                 let plans = enumerate_payment_plans(
                     cost, &state.player(player).mana_pool, None, &ctx);
                 for plan in plans {
-                    for targets in &target_selections {
-                        actions.push(Action::CastSpell {
-                            object_id: id,
-                            targets: targets.clone(),
-                            modes: Vec::new(),
-                            mana_payment: plan.clone(),
-                            additional_costs: additional_costs.clone(),
-                            x_value,
-                            cast_modifier: crate::actions::CastModifier::Madness,
-                            cost_reductions: crate::actions::CostReductions::default(),
-                        });
+                    for (modes, selections) in &mode_targets {
+                        for targets in selections {
+                            actions.push(Action::CastSpell {
+                                object_id: id,
+                                targets: targets.clone(),
+                                modes: modes.clone(),
+                                mana_payment: plan.clone(),
+                                additional_costs: additional_costs.clone(),
+                                x_value,
+                                cast_modifier: crate::actions::CastModifier::Madness,
+                                cost_reductions: crate::actions::CostReductions::default(),
+                            });
+                        }
                     }
                 }
             }
@@ -2750,12 +2753,13 @@ fn legal_priority_actions(
         if mandatory_variants.is_empty() { continue; }
         let cost_delta = cast_cost_delta(state, registry, id, &obj.characteristics, player);
 
-        let reqs: Vec<TargetRequirement> = registry.get(obj.card_id)
-            .and_then(|def| def.spell_ability.as_ref())
-            .map(|sa| sa.target_requirements.clone())
-            .unwrap_or_default();
-        let target_selections = enumerate_target_selections(&reqs, state, id, player);
-        if target_selections.is_empty() { continue; }
+        // Modes are chosen as for any cast (CR 601.2b, 700.2a), and each
+        // mode subset owns its targets. A modal spell offered without a
+        // mode is rejected by `apply_cast_spell` and offered again.
+        let spell_ability = registry.get(obj.card_id)
+            .and_then(|def| def.spell_ability.as_ref());
+        let mode_targets = castable_modes(state, id, player, spell_ability);
+        if mode_targets.is_empty() { continue; }
 
         let ctx = SpendContext::for_spell(
             obj.characteristics.types, obj.characteristics.colors);
@@ -2780,18 +2784,19 @@ fn legal_priority_actions(
                 let plans = enumerate_payment_plans(
                     cost, &state.player(player).mana_pool, None, &ctx);
                 for plan in plans {
-                    for targets in &target_selections {
-                        actions.push(Action::CastSpell {
-                            object_id: id,
-                            targets: targets.clone(),
-                            modes: Vec::new(),
-                            mana_payment: plan.clone(),
-                            additional_costs: additional_costs.clone(),
-                            x_value,
-                            cast_modifier:
-                                crate::actions::CastModifier::ImpulsePlay,
-                            cost_reductions: crate::actions::CostReductions::default(),
-                        });
+                    for (modes, selections) in &mode_targets {
+                        for targets in selections {
+                            actions.push(Action::CastSpell {
+                                object_id: id,
+                                targets: targets.clone(),
+                                modes: modes.clone(),
+                                mana_payment: plan.clone(),
+                                additional_costs: additional_costs.clone(),
+                                x_value,
+                                cast_modifier: crate::actions::CastModifier::ImpulsePlay,
+                                cost_reductions: crate::actions::CostReductions::default(),
+                            });
+                        }
                     }
                 }
             }

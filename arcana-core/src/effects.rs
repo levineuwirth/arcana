@@ -1992,12 +1992,12 @@ impl Effect {
                 create_token(state, *controller, token);
             }
             Effect::CreateTokenTappedAttacking { controller, token } => {
-                if let Some(new_id) = create_token(state, *controller, token) {
+                for new_id in create_token(state, *controller, token) {
                     enter_tapped_attacking(state, new_id, *controller);
                 }
             }
             Effect::CreateTokenTappedAttackingExileEoc { source, controller, token, supertypes } => {
-                if let Some(new_id) = create_token(state, *controller, token) {
+                for new_id in create_token(state, *controller, token) {
                     if let Some(obj) = state.objects.get_mut(new_id) {
                         obj.characteristics.supertypes = *supertypes;
                     }
@@ -2015,7 +2015,7 @@ impl Effect {
             }
             Effect::CreateTokenSacEot { controller, token } => {
                 use crate::triggers::{DelayedTrigger, TriggerCondition};
-                if let Some(new_id) = create_token(state, *controller, token) {
+                for new_id in create_token(state, *controller, token) {
                     state.register_delayed_trigger(DelayedTrigger::one_shot(
                         new_id, *controller,
                         TriggerCondition::StepBegins {
@@ -2029,11 +2029,11 @@ impl Effect {
             Effect::CreateCommodityToken { controller, kind, count } => {
                 for _ in 0..*count {
                     let (token, activations) = commodity_token_spec(*kind);
-                    let Some(new_id) = create_token(state, *controller, &token)
-                        else { continue; };
-                    if let Some(obj) = state.objects.get_mut(new_id) {
-                        obj.intrinsic_activated_abilities = activations.clone();
-                        obj.commodity = Some(*kind); // for naming (built name-less)
+                    for new_id in create_token(state, *controller, &token) {
+                        if let Some(obj) = state.objects.get_mut(new_id) {
+                            obj.intrinsic_activated_abilities = activations.clone();
+                            obj.commodity = Some(*kind); // for naming (built name-less)
+                        }
                     }
                 }
             }
@@ -3928,13 +3928,19 @@ pub(crate) fn enter_tapped_attacking(state: &mut GameState, id: ObjectId, contro
     }
 }
 
+/// Create a token, and the further copies any token-creation multiplier
+/// adds. Returns every token made, the first one first, so that a caller
+/// finishing the token (its abilities, its attack, its delayed exile or
+/// sacrifice, its counters) finishes each of them: the extra tokens are
+/// the same tokens (CR 614.5).
 fn create_token(
     state: &mut GameState,
     controller: PlayerId,
     token: &TokenDefinition,
-) -> Option<ObjectId> {
-    if !valid_player(state, controller) { return None; }
-    let first = mint_one_token(state, controller, token)?;
+) -> Vec<ObjectId> {
+    if !valid_player(state, controller) { return Vec::new(); }
+    let Some(first) = mint_one_token(state, controller, token)
+        else { return Vec::new(); };
     // CR 614.5 — token-creation multipliers (Parallel Lives /
     // Anointed Procession / Doubling Season): each matching
     // MultiplyTokens replacement applies once; multipliers compound.
@@ -3961,10 +3967,11 @@ fn create_token(
             .collect();
         for f in factors { multiplier = multiplier.saturating_mul(f); }
     }
+    let mut made = vec![first];
     for _ in 1..multiplier.min(64) {
-        mint_one_token(state, controller, token);
+        made.extend(mint_one_token(state, controller, token));
     }
-    Some(first)
+    made
 }
 
 /// Mint exactly one token — the non-replacing inner body of
@@ -4898,11 +4905,12 @@ fn incubate_resolve(state: &mut GameState, controller: PlayerId, n: u32) {
         // Token activated abilities aren't dispatched yet — leave empty.
         abilities: Vec::new(),
     };
-    let Some(id) = create_token(state, controller, &token) else { return; };
-    if n > 0 {
-        state.place_counters(
-            crate::replacement::CounterTarget::Object(id),
-            CounterKind::PlusOnePlusOne, n);
+    for id in create_token(state, controller, &token) {
+        if n > 0 {
+            state.place_counters(
+                crate::replacement::CounterTarget::Object(id),
+                CounterKind::PlusOnePlusOne, n);
+        }
     }
 }
 
@@ -4942,7 +4950,10 @@ fn amass_resolve(
                 keywords: Vec::new(),
                 abilities: Vec::new(),
             };
-            let Some(id) = create_token(state, controller, &token) else { return; };
+            // The counters go on one Army, so of several
+            // tokens made under a multiplier the first is the one grown.
+            let Some(&id) = create_token(state, controller, &token).first()
+                else { return; };
             id
         }
     };

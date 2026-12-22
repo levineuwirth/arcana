@@ -2557,9 +2557,9 @@ fn apply_make_choice(state: &mut GameState, choice: ChoiceAction) {
     match state.priority.special_action.clone() {
         Some(SpecialAction::DiscardToHandSize) => {
             if let ChoiceAction::ChooseObject(id) = choice {
-                state.move_object_to_zone(
-                    id, Zone::Graveyard(player), MoveCause::Cost);
-                state.emit(GameEvent::Discarded { player, object_id: id });
+                // The discard every other path uses, so a card with
+                // madness is exiled here as it is anywhere else.
+                let _ = state.discard_object(player, id, MoveCause::Cost);
             }
             // Clear the special action once the hand is within size;
             // otherwise re-prompt (compute_next_decision re-reads
