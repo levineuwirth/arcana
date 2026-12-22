@@ -18,7 +18,8 @@ use arcana_core::actions::Action;
 use arcana_core::registry::CardRegistry;
 
 use super::corpus::Game;
-use super::decisions::{describe, kind, taps_attackers, Kind};
+use arcana_ai::review::taps_attackers;
+use super::decisions::{describe, kind, Kind};
 use super::{each_game, DeckBook};
 
 /// The first labeling's gap from which a disagreement is counted.

@@ -16,7 +16,6 @@ use arcana_core::objects::ObjectId;
 use arcana_core::registry::CardRegistry;
 use arcana_core::render::{describe_action, object_label};
 use arcana_core::state::GameState;
-use arcana_core::turn::Phase;
 use arcana_core::types::PlayerId;
 
 use super::corpus::{Candidate, Game};
@@ -72,20 +71,6 @@ pub fn resolve(listed: BTreeMap<usize, Vec<Vec<Action>>>, moves: &[(PlayerId, Ac
         out.insert(n, Decision { plans, made, continues });
     }
     out
-}
-
-/// Would a rollout from here tap `player`'s attackers for mana? In its own
-/// main phase `heuristic_pick` takes every mana ability before any other
-/// action, so a line that stays in the first main phase loses those creatures
-/// to the attack, and passing straight to combat does not. The scores of the
-/// two are then not comparable, in the teacher and the pilot alike.
-pub fn taps_attackers(state: &GameState, player: PlayerId, legal: &[Action], reg: &CardRegistry) -> bool {
-    state.active_player() == player && state.turn.phase == Phase::PreCombatMain && legal.iter().any(|a| match a {
-        Action::ActivateAbility { source, .. } => arcana_core::legal_actions::is_mana_activation(state, a, reg)
-            && state.objects.get(*source).is_some_and(|o| o.characteristics.types.is_creature())
-            && state.computed_power(*source).unwrap_or(0) > 0,
-        _ => false,
-    })
 }
 
 /// An object's name and P/T.
