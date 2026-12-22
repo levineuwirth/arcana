@@ -1022,11 +1022,14 @@ mod tests {
     fn full_control_still_surfaces_combat_declarations() {
         // Full control surfaces EXTRA (dead) priority windows, but combat
         // declarations are not priority windows, so they must still surface.
-        // Uses the SAME "take any real action" script as the default combat test.
+        // Pass dead mana-only windows (like tapping Space in the UI) instead
+        // of burning all lands during upkeep/draw before main phase.
         use arcana_core::combat::{attacker_options, match_attack, match_block, AttackerDeclaration};
+        use arcana_core::legal_actions::has_meaningful_play;
         let reg = arcana_cards::build_catalog();
         let deck = crate::deckeval::sample_deck(&reg, 7);
         let mut total_attacks = 0;
+        let mut dead_windows = 0;
         for seed in 0u64..6 {
             let seats = vec![Seat::Human, Seat::Bot(Box::new(RandomStatePolicy::new(seed*7+1)))];
             let mut session = Session::new(vec![deck.clone(), deck.clone()], &reg, seats, seed);
@@ -1038,6 +1041,8 @@ mod tests {
                     Turn::GameOver(_) => break,
                     Turn::AwaitingHuman { legal, .. } => legal,
                 };
+                let is_dead_priority = legal.iter().any(|a| matches!(a, Action::PassPriority))
+                    && !has_meaningful_play(session.state(), 0, &reg);
                 let action = if legal.iter().any(|a| matches!(a, Action::DeclareAttackers{..})) {
                     let decls: Vec<AttackerDeclaration> = attacker_options(&legal).iter()
                         .map(|(id,defs)| AttackerDeclaration{attacker:*id,defending:defs[0]}).collect();
@@ -1045,6 +1050,9 @@ mod tests {
                     match_attack(&legal,&decls).expect("attack build must match a legal action")
                 } else if legal.iter().any(|a| matches!(a, Action::DeclareBlockers{..})) {
                     match_block(&legal,&[]).expect("block-with-nothing must be legal")
+                } else if is_dead_priority {
+                    dead_windows += 1;
+                    Action::PassPriority
                 } else {
                     legal.iter()
                         .find(|a| !matches!(a, Action::PassPriority | Action::Concede | Action::MulliganAgain))
@@ -1054,6 +1062,7 @@ mod tests {
                 session.apply(action);
             }
         }
+        assert!(dead_windows > 0, "full control must surface dead priority windows");
         assert!(total_attacks > 0, "the human must be able to attack under full control");
     }
 

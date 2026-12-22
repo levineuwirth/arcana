@@ -2,7 +2,7 @@
 # file, id, outcome, class (engine, card, adapter, oracle, untriaged), reason.
 # Regenerate with PREME_ORACLE_UPDATE=1, then read the diff.
 scenarios	15800
-selected	10308
+selected	10352
 scenarios/cards/abnormal-endurance.yaml	returns-once-as-new-creature-and-second-death-does-not-return	fail	untriaged	step 7 expect: 0 on the stack, not 1
 scenarios/cards/abrade.yaml	instant-speed-on-opponents-turn-and-target-removed-in-response	unsupported	adapter	cast.mode
 scenarios/cards/abrade.yaml	mode-1-and-mode-2-target-restrictions	unsupported	adapter	cast.mode
@@ -627,6 +627,7 @@ scenarios/cards/cephalid-broker.yaml	draw-and-discard-happen-in-one-resolution-b
 scenarios/cards/cephalid-inkmage.yaml	reaching-threshold-before-blockers-prevents-blocking	fail	card	GAP in fdn/cephalid_inkmage.rs: no threshold ability
 scenarios/cards/cephalid-inkmage.yaml	threshold-at-seven-cannot-be-blocked	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("cub", "inkmage")])
 scenarios/cards/certain-death.yaml	targeted-creature-triggered-ability-gone-before-life-gain	fail	untriaged	step 3 expect: 1 on the stack, not 0
+scenarios/cards/cetacean-ops.yaml	trigger-resolves-before-the-spell-that-triggered-it	unsupported	adapter	cast.mode
 scenarios/cards/chain-to-memory.yaml	illegal-target-on-resolution-skips-scry	partial	adapter	object.shown_to, player.library
 scenarios/cards/chained-brute.yaml	activate-untap-ability-while-already-untapped	unsupported	adapter	activate.sacrifice
 scenarios/cards/chainwhip-cyclops.yaml	activating-before-block-prevents-blocking-after-block-has-no-effect	fail	untriaged	step 3 illegal: accepted an illegal move: Block([("cub_a", "cyclops")])
@@ -712,6 +713,7 @@ scenarios/cards/colossal-majesty.yaml	draws-if-different-creature-has-power-four
 scenarios/cards/colossal-majesty.yaml	draws-only-one-card-with-multiple-power-four-creatures	unsupported	adapter	start in end
 scenarios/cards/colossification.yaml	attaches-to-already-tapped-creature-and-grants-bonus	fail	untriaged	step 3 expect: cub power is Some(2), not 22; cub toughness is Some(2), not 22
 scenarios/cards/coma-veil.yaml	enchants-untapped-artifact-and-keeps-it-tapped	unsupported	adapter	step 4 activate: which ability
+scenarios/cards/commander-raffi-musiker.yaml	mode-one-zero-targets-optional-when-graveyard-card-exists	prompt	adapter	game.rs:489 consumes empty targets on ChooseTriggerMode before UpTo(1) ChooseTargets
 scenarios/cards/compassionate-healer.yaml	tapping-to-pay-crew-cost-triggers-ability	unsupported	adapter	activate.tap
 scenarios/cards/compassionate-healer.yaml	triggered-not-activated-attacking-triggers-lifegain-and-scry	partial	untriaged	object.shown_to, object.visible_to, refused for want of any activated ability
 scenarios/cards/compulsory-rest.yaml	enchanted-creature-controller-activates-granted-ability-and-gains-life	unsupported	adapter	activate.from
@@ -1764,6 +1766,7 @@ scenarios/cards/heron-of-hope.yaml	multiple-herons-stack-cumulatively	fail	untri
 scenarios/cards/heron-of-hope.yaml	single-lifelinker-multiple-blockers-applies-once	fail	untriaged	step 3 expect: alice has 22 life, not 23
 scenarios/cards/heron-of-hope.yaml	single-lifelinker-trample-blocker-and-planeswalker-applies-once	fail	untriaged	step 2 pass_until: refused the damage [("cub", [("bob_cub", 2), ("ajani", 2)])]
 scenarios/cards/heron-of-hope.yaml	two-lifelinkers-apply-heron-separately	fail	untriaged	step 5 expect: alice has 24 life, not 26
+scenarios/cards/hes-dead-jim.yaml	illegal-target-on-resolution-skips-surveil	partial	adapter	object.shown_to, object.visible_to
 scenarios/cards/hex.yaml	partial-illegal-targets-still-destroys-remaining	fail	untriaged	step 0 cast: refused a legal move: Cast(Play { card: "hex_spell", targets: Some(["a_cub1", "a_cub2", "a_cub3", "b_cub1", "b_cub2", "b_cub3"]), pay: None, x: Non
 scenarios/cards/hex.yaml	requires-six-distinct-targets-to-cast	fail	untriaged	step 7 cast: refused a legal move: Cast(Play { card: "hex_spell", targets: Some(["a_cub1", "a_cub2", "lions", "b_cub1", "b_cub2", "b_cub3"]), pay: Some(["s1", "
 scenarios/cards/hexing-squelcher.yaml	counterspell-targets-other-spell-while-squelcher-on-battlefield	fail	untriaged	step 5 expect: 0 on the stack, not 1
@@ -2257,10 +2260,15 @@ scenarios/cards/magus-of-the-library.yaml	stacked-activations-at-seven-cards-bot
 scenarios/cards/maja-bretagard-protector.yaml	damage-cleared-in-cleanup-survives-maja-leaving-next-turn	fail	untriaged	step 3 expect: cub zone is graveyard, not battlefield; cub power is Some(2), not 3; cub toughness is Some(2), not 3; cub damage is 0, not 2
 scenarios/cards/maja-bretagard-protector.yaml	nonlethal-damage-becomes-lethal-when-maja-leaves	fail	untriaged	step 2 expect: alice's tokens are {"Human": 1}, not {"Human Warrior": 1}
 scenarios/cards/make-a-stand.yaml	noncreature-permanents-do-not-gain-indestructible	unsupported	adapter	cast.mode
+scenarios/cards/make-it-so.yaml	mode-one-both-targets-illegal-on-resolution-does-not-resolve	unsupported	adapter	cast.mode
+scenarios/cards/make-it-so.yaml	mode-one-permanent-illegal-on-resolution-player-still-draws	unsupported	adapter	cast.mode
+scenarios/cards/make-it-so.yaml	mode-one-player-illegal-on-resolution-permanent-still-untaps	unsupported	adapter	cast.mode
+scenarios/cards/make-it-so.yaml	mode-one-requires-both-targets-while-mode-two-needs-none	unsupported	adapter	setup.object.token_of
 scenarios/cards/make-your-move.yaml	cannot-target-power-three-creature-or-other-permanents	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "move", targets: Some(["scourge"]), pay: None, x: None })
 scenarios/cards/make-your-move.yaml	fails-to-resolve-when-power-drops-below-four	fail	untriaged	step 4 expect: vampire zone is graveyard, not battlefield; vampire power is Some(4), not 2; vampire toughness is Some(3), not 1
 scenarios/cards/malcolm-the-eyes.yaml	malcolm-as-first-spell-triggers-on-next-spell	fail	untriaged	step 8 expect: alice's tokens are {"": 1}, not {"Clue": 1}
 scenarios/cards/malcolm-the-eyes.yaml	spell-cast-before-malcolm-reanimated-counts-toward-second-spell	fail	untriaged	step 7 expect: alice's tokens are {"": 1}, not {"Clue": 1}
+scenarios/cards/malfunctioning-holodeck.yaml	leaves-battlefield-before-trigger-resolves	unsupported	adapter	cast.mode
 scenarios/cards/malleable-impostor.yaml	copying-a-token-copies-original-values-and-stays-nontoken	unsupported	adapter	setup.object.token_of
 scenarios/cards/malleable-impostor.yaml	declining-to-copy-dies-as-zero-zero-or-survives-with-anthem	partial	untriaged	never asked for choose, object.colors, object.name, object.subtypes
 scenarios/cards/malleable-impostor.yaml	simultaneous-entry-cannot-copy-simultaneously-entering-creature	fail	untriaged	step 6 pass_until: refused targets ["impostor"] for light_b
@@ -2524,6 +2532,8 @@ scenarios/cards/necromancers-familiar.yaml	can-activate-while-already-tapped	fai
 scenarios/cards/necropolis-regent.yaml	surviving-trampling-creature-gets-counters-for-player-damage-only	fail	untriaged	step 5 expect: pathwarden counters is {}, not +1/+1: 3; pathwarden power is Some(5), not 8; pathwarden toughness is Some(4), not 7
 scenarios/cards/needletooth-pack.yaml	exile-bounce-and-artifact-destruction-do-not-count-as-dying	unsupported	adapter	cast.mode
 scenarios/cards/needletooth-pack.yaml	token-death-and-pack-entering-after-death-still-trigger	unsupported	adapter	setup.object.token_of
+scenarios/cards/neelix-moral-support.yaml	one-counter-per-lifegain-event-whether-one-or-three-life	fail	engine	A1.5es: commodity token name is empty string
+scenarios/cards/neelix-moral-support.yaml	one-lifelinker-dealing-damage-to-multiple-blockers-triggers-once	fail	engine	combat lifelink emits one LifeGained event per blocker instead of one per source (CR 702.15b)
 scenarios/cards/negate.yaml	uncounterable-noncreature-spell-still-resolves	fail	untriaged	step 4 expect: alice has 20 life, not 18
 scenarios/cards/neheb-the-worthy.yaml	combat-damage-trigger-discards-simultaneously-and-enables-buff	fail	untriaged	step 5 expect: neheb power is Some(2), not 4
 scenarios/cards/neheb-the-worthy.yaml	empty-hand-pumps-neheb-and-still-makes-opponent-discard	fail	untriaged	step 0 expect: neheb power is Some(2), not 4
@@ -2741,6 +2751,7 @@ scenarios/cards/pridemalkin.yaml	targets-itself-on-entry-gains-trample-and-tramp
 scenarios/cards/priest-of-fell-rites.yaml	unearthed-priest-exiled-and-returned-loses-unearth-effects	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "priest", targets: None, pay: Some(["p1", "p2", "p3", "p4", "s1"]), x: None })
 scenarios/cards/priest-of-fell-rites.yaml	unearthed-priest-leaving-for-non-exile-zone-is-exiled-instead	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "priest_a", targets: None, pay: Some(["p1", "p2", "p3", "p4", "s1"]), x: None })
 scenarios/cards/primal-might.yaml	own-creature-illegal-no-pump-and-no-fight	unsupported	adapter	choices.attach
+scenarios/cards/primary-unimatrix-adjunct.yaml	losing-double-strike-when-adjunct-leaves-stops-normal-combat-damage	unsupported	adapter	cast.mode
 scenarios/cards/prime-speaker-zegana.yaml	enters-with-greatest-own-power-and-draws-its-power	fail	untriaged	step 3 expect: zegana counters is {}, not +1/+1: 5; zegana power is Some(1), not 6; zegana toughness is Some(1), not 6
 scenarios/cards/prime-speaker-zegana.yaml	leaves-before-trigger-resolves-uses-last-known-power	fail	untriaged	step 3 expect: zegana counters is {}, not +1/+1: 2; zegana power is Some(1), not 3; zegana toughness is Some(1), not 3
 scenarios/cards/prime-speaker-zegana.yaml	power-reduced-on-battlefield-updates-draw-count	fail	untriaged	step 6 expect: zegana zone is graveyard, not battlefield; alice's hand has 0 cards, not 1
@@ -2937,6 +2948,7 @@ scenarios/cards/reprobation.yaml	overwrites-earlier-setters-and-overwritten-by-l
 scenarios/cards/rescuer-sphinx.yaml	no-response-window-between-return-choice-and-entering-with-counter	fail	untriaged	step 3 expect: 1 on the stack, not 0; cub zone is battlefield, not hand; sphinx counters is {}, not +1/+1: 1; sphinx power is Some(3), not 4; sphinx toughness i
 scenarios/cards/rescuer-sphinx.yaml	returned-permanent-does-not-trigger-when-sphinx-enters	fail	card	GAP in clu/rescuer_sphinx.rs: as-enters return replacement modeled as ETB trigger
 scenarios/cards/resilient-roadrunner.yaml	activating-before-blockers-restricts-blocking-to-haste	fail	untriaged	step 4 block: refused a legal move: Block([("scourge", "runner")])
+scenarios/cards/resistance-is-futile.yaml	x-artifact-creature-in-graveyard-has-x-zero-and-is-legal-target	unsupported	adapter	cast.mode
 scenarios/cards/resolute-reinforcements.yaml	enters-creates-soldier-token	partial	adapter	bind, player.battlefield, soldier
 scenarios/cards/resolute-reinforcements.yaml	flash-cast-on-opponents-turn-and-double-blocks	unsupported	adapter	step 5 block: label soldier
 scenarios/cards/resolute-rider.yaml	multiple-instances-of-indestructible-are-redundant	unsupported	adapter	step 0 activate: which ability
@@ -3651,6 +3663,10 @@ scenarios/cards/terrain-generator.yaml	put-basic-land-on-opponents-turn	unsuppor
 scenarios/cards/terror-ballista.yaml	attack-trigger-takes-no-target-and-reflexive-trigger-targets-new-creature	fail	untriaged	step 12 expect: cub zone is battlefield, not graveyard; 0 on the stack, not 1
 scenarios/cards/terror-ballista.yaml	opponent-responds-to-reflexive-trigger-and-decline-creates-no-trigger	fail	untriaged	step 4 expect: cub zone is battlefield, not graveyard; 0 on the stack, not 1
 scenarios/cards/terror-of-mount-velus.yaml	creature-gained-control-of-later-does-not-gain-double-strike	fail	untriaged	step 4 expect: cub controller is player 1, not alice
+scenarios/cards/test-of-courage.yaml	mode-one-illegal-target-gains-no-life	unsupported	adapter	cast.mode
+scenarios/cards/test-of-courage.yaml	mode-one-legal-target-exiles-and-gains-life	unsupported	adapter	cast.mode
+scenarios/cards/test-of-loyalty.yaml	mode-one-illegal-target-prevents-resolution-and-draw	unsupported	adapter	cast.mode
+scenarios/cards/test-of-priorities.yaml	exile-and-return-strips-attachments-counters-effects-and-returns-new-object	unsupported	adapter	cast.mode
 scenarios/cards/tezzerets-ambition.yaml	controlling-artifact-at-resolution-avoids-discard-destroying-in-response-forces-it	unsupported	adapter	cast.mode
 scenarios/cards/tezzerets-ambition.yaml	no-priority-between-draw-and-discard-cannot-flash-drawn-artifact	fail	untriaged	step 5 expect: firebomb zone is graveyard, not exile; firebomb counters is {}, not stash: 1
 scenarios/cards/thalakos-drifters.yaml	no-shadow-until-activated-attacking	partial	adapter	object.has, object.lacks

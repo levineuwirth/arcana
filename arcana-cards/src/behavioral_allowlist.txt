@@ -120,6 +120,8 @@ Creepy Doll
 Cult Conscript
 Cybermat
 Cytoplast Manipulator
+D'Vana Tendi, Optimistic Ensign
+DOT-7 Repair Squad
 Dack Fayden
 Danitha, Benalia's Hope
 Dark Suspicions
@@ -426,6 +428,7 @@ Superior Numbers
 Swarm of Locus
 Synod Artificer
 Tadeas, Juniper Ascendant
+Tal Shiar Analyst
 Teferi, Master of Time
 Teferi, Temporal Archmage
 Teferi, Timebender
