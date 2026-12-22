@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coralhelm Guide — `{1}{U}` 2/1 Merfolk Scout Ally.
 //! `{4}{U}:` Target creature can't be blocked this turn.
 //! GAP: "can't be blocked" — no Effect variant for making a creature

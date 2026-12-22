@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Risona, Asari Commander — `{1}{R}{W}` 3/3 Legendary Human Samurai (R/W).
 //! Haste.
 //! Whenever Risona deals combat damage to a player, if it doesn't have an

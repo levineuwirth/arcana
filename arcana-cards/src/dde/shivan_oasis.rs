@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shivan Oasis — nonbasic land (Invasion, 2000).
 //! "This land enters tapped." / "{T}: Add {R} or {G}."
 

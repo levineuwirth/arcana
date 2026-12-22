@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Compound Fracture — `{B}` instant. "Target creature gets -1/-1
 //! until end of turn. It gets an additional -1/-1 until end of turn
 //! for each card named Compound Fracture in your graveyard."

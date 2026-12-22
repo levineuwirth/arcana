@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mishra's War Machine — `{7}` 5/5 Artifact Creature — Juggernaut.
 //!
 //! * Banding.

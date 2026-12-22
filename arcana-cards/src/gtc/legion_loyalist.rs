@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Legion Loyalist — `{R}` 1/1 Goblin Soldier with Haste.
 //! "Battalion — Whenever this creature and at least two other creatures
 //!  attack, creatures you control gain first strike and trample until end of

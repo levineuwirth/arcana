@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venerable Kumo — `{4}{G}` 2/3 Spirit with Reach and Soulshift 4.
 //! "Soulshift 4 (When this creature dies, you may return target Spirit
 //! card with mana value 4 or less from your graveyard to your hand.)"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orca, Siege Demon — `{5}{B}{R}` 5/5 Legendary Demon with Trample.
 //! "Whenever another creature dies, put a +1/+1 counter on Orca."
 //! "When Orca dies, it deals damage equal to its power divided as you

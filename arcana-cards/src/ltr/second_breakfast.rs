@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Second Breakfast — `{2}{W}` instant. "Up to two target creatures
 //! each get +2/+1 until end of turn. Create a Food token."
 //!

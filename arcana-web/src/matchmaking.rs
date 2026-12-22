@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Server-side match registry + lobby for networked 2-player duels.
 //!
 //! The solo vs-AI game lives in its own global [`GameCore`] (untouched by this

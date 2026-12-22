@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raucous Theater — land — Swamp Mountain.
 //! "({T}: Add {B} or {R}.) This land enters tapped. When this land
 //! enters, surveil 1."

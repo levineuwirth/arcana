@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corrupt Eunuchs — `{3}{R}` 2/2 Creature — Human Advisor.
 //! "When this creature enters, it deals 2 damage to target creature."
 

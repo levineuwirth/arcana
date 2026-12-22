@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syr Faren, the Hengehammer — `{G}{G}` 2/2 green Legendary Creature — Human Knight.
 //! "Whenever Syr Faren attacks, another target attacking creature gets +X/+X until end
 //! of turn, where X is Syr Faren's power."

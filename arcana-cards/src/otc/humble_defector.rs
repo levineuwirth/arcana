@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Humble Defector — `{1}{R}` 2/1 red Human Rogue.
 //! `{T}: Draw two cards. Target opponent gains control of this
 //! creature. Activate only during your turn.`

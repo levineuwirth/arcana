@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fleshmad Steed — `{1}{B}` 2/2 Horse. "Whenever another creature
 //! dies, tap this creature."
 

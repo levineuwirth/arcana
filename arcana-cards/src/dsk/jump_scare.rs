@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jump Scare — `{W}` instant. "Until end of turn, target creature
 //! gets +2/+2, gains flying, and becomes a Horror enchantment
 //! creature in addition to its other types." Pump+flying via

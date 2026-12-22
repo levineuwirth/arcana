@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kelinore Bat — `{2}{B}` 2/1 Bat with Flying.
 
 use arcana_core::effects::KeywordAbility;

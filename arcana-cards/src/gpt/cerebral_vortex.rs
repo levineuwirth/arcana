@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cerebral Vortex — `{1}{U}{R}` instant. "Target player draws two
 //! cards, then Cerebral Vortex deals damage to that player equal to the
 //! number of cards they've drawn this turn."

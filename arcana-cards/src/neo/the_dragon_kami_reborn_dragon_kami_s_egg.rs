@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Dragon-Kami Reborn // Dragon-Kami's Egg — {2}{G} Enchantment — Saga (front),
 //! transforming into Enchantment Creature — Egg (back).
 //!

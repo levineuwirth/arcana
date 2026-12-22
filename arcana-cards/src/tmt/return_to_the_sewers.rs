@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Return to the Sewers — `{3}{U}` instant. "Target creature's owner
 //! puts it on their choice of the top or bottom of their library. You
 //! create a Mutagen token."

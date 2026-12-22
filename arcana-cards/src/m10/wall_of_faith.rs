@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Faith — `{3}{W}` 0/5 Wall with Defender.
 //!
 //! Oracle:

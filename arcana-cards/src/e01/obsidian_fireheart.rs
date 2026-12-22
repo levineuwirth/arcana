@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obsidian Fireheart — `{1}{R}{R}{R}` 4/4 red Elemental creature.
 //! "{1}{R}{R}: Put a blaze counter on target land without a blaze counter on it.
 //! For as long as that land has a blaze counter on it, it has

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trollbred Guardian — `{4}{G}` 5/5 Troll Frog Warrior.
 //!
 //! Oracle:

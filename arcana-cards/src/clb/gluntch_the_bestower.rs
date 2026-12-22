@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gluntch, the Bestower — `{1}{G}{W}` 0/5 Legendary Jellyfish with Flying.
 //! At the beginning of your end step, choose a player. They put two +1/+1
 //! counters on a creature they control. Choose a second player to draw a card.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Wizardry — `{3}{R}` instant. "Create two 1/1 red Goblin Wizard
 //! creature tokens with prowess."
 //!

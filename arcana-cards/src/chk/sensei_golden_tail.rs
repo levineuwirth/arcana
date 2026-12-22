@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sensei Golden-Tail — `{1}{W}` 2/1 Legendary Fox Samurai.
 //! Bushido 1.
 //! `{1}{W}, {T}: Put a training counter on target creature. That creature

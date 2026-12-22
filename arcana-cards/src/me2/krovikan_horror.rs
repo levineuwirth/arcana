@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krovikan Horror — `{3}{B}` 2/2 Horror Spirit.
 //! At the beginning of the end step, if this card is in your graveyard with a
 //! creature card directly above it, you may return this card to your hand.

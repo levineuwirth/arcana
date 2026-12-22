@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bushy Bodyguard — `{1}{G}` 2/1 Squirrel Warrior.
 //! Offspring {2}; "When this creature enters, you may forage. If you do,
 //! put two +1/+1 counters on it."

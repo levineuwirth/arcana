@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tocasia's Dig Site — nonbasic land.
 //! "{T}: Add {C}." and "{3}, {T}: Surveil 1." Mana ability plus a
 //! `Effect::Surveil` utility activation.

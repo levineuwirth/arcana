@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inspiring Leader — `{2}{W}` Legendary Enchantment — Background, white.
 //! "Commander creatures you own have 'Creature tokens you control get +2/+2.'"
 //!

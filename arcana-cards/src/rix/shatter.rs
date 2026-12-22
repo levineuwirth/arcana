@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shatter — `{1}{R}` instant. "Destroy target artifact."
 
 use arcana_core::effects::Effect;

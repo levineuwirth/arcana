@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thopter Arrest — `{2}{W}` enchantment.
 //! "When this enchantment enters, exile target artifact or creature an
 //! opponent controls until this enchantment leaves the battlefield."

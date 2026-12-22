@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duggan, Private Detective — `{2}{G}{U}` */* Legendary Human Detective.
 //! P/T equal to cards in your hand; investigates on enter or attack;
 //! `{1}{G}, {T}: deals damage equal to twice its power to another target

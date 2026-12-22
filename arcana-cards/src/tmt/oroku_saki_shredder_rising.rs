@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oroku Saki, Shredder Rising — `{2}{B}` 3/1 Legendary Human Ninja.
 //! Whenever Oroku Saki deals combat damage to a player, you draw a card and
 //! lose 1 life.

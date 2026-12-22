@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terashi's Grasp — `{2}{W}` sorcery (Arcane). "Destroy target artifact
 //! or enchantment. You gain life equal to its mana value." 'Mana value
 //! of the destroyed permanent' isn't in the script helpers — emit the

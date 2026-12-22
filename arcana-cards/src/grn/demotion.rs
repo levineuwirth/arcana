@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demotion — `{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't block, and its activated
 //!  abilities can't be activated."

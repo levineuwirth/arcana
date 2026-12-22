@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanguinary Mage — `{1}{R}` 1/3 Vampire Wizard with Prowess.
 //! A red vampire wizard whose Prowess keyword is not yet representable
 //! in the engine's demonstrated API; the keyword list is left empty

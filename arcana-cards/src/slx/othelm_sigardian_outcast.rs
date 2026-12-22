@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Othelm, Sigardian Outcast — `{1}{G}{W}` 2/2 Legendary Human.
 //! "{2}, {T}: Choose target creature card in your graveyard that was put there
 //! from the battlefield this turn. Return it to the battlefield tapped."

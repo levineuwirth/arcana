@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Burrows — nonbasic land (Onslaught).
 //! "{T}: Add {C}." and "{1}{R}, {T}: Target Goblin creature gets +2/+0
 //! until end of turn."

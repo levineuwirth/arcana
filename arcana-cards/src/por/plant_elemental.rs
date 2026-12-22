@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plant Elemental — `{1}{G}` 3/4 Plant Elemental.
 //! "When this creature enters, sacrifice it unless you sacrifice a Forest."
 //!

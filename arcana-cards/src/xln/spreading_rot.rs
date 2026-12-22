@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spreading Rot — `{4}{B}` sorcery. "Destroy target land. Its
 //! controller loses 2 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Midnight Covenant — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has \"{B}: This creature gets
 //!  +1/+1 until end of turn.\""

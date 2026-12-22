@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chaos Imps — `{4}{R}{R}` 6/5 Imp.
 //! Flying.
 //! Unleash.

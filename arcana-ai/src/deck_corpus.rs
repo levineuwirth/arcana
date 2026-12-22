@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Load real decklists into the gauntlet and report catalog coverage.
 //!
 //! The bridge from an external decklist corpus (MTGTop8 / Topdeck / any source

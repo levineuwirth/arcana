@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slashing Tiger — `{2}{G}{G}` 3/3 Cat. "Whenever this creature
 //! becomes blocked, it gets +2/+2 until end of turn."
 

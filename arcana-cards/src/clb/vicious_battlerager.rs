@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vicious Battlerager — `{3}{B}` 1/5 Dwarf Barbarian.
 //! "When this creature enters, you take the initiative."
 //! "Spiked Retribution — Whenever this creature becomes blocked by a

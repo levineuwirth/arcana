@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Sting — `{3}{R}` enchantment.
 //! "Whenever an opponent casts a creature spell, this enchantment deals
 //! 1 damage to that player."

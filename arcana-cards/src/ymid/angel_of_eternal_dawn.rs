@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Eternal Dawn — `{2}{W}` 2/4 Angel with Flying.
 //! "When this creature enters, it becomes day."
 //! "It can't become night."

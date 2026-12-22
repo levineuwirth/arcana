@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sister Repentia — `{3}{W}{B}` 5/1 Human Warrior.
 //! "When this creature dies, you gain 2 life and draw two cards." (Martyrdom)
 //!

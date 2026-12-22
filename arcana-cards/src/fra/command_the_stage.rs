@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Command the Stage — `{2}{R}` Sorcery.
 //! "Create a 2/2 colorless Wizard Soldier creature token named Cadet, then
 //! put a +1/+1 counter on each other Wizard token you control.

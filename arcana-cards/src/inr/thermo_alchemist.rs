@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thermo-Alchemist — `{1}{R}` 0/3 Human Shaman with Defender.
 //!
 //! "Defender. {T}: This creature deals 1 damage to each opponent.

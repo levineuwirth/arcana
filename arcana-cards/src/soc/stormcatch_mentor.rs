@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormcatch Mentor — `{U}{R}` 1/1 Otter Wizard with Haste.
 //! Prowess (GAP: not in supported keyword surface).
 //! Instant and sorcery spells you cast cost {1} less to cast (GAP: static

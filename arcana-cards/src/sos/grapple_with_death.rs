@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grapple with Death — `{1}{B}{G}` sorcery. "Destroy target artifact
 //! or creature. You gain 1 life."
 

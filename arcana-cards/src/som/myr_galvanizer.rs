@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myr Galvanizer — `{3}` 2/2 Artifact Creature — Myr.
 //!
 //! Oracle:

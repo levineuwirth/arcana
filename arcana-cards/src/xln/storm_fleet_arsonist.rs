@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm Fleet Arsonist — `{4}{R}` 4/4 Orc Pirate.
 //! "Raid — When this creature enters, if you attacked this turn, target
 //! opponent sacrifices a permanent of their choice."

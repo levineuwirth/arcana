@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Shikari — `{1}{R}{W}` 0/0 Artifact Creature — Cat Soldier.
 //! First strike.
 //! When this creature enters, put a +1/+1 counter on each other artifact

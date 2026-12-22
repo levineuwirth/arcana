@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volley Veteran — `{3}{R}` 4/2 Goblin Warrior.
 //! "When this creature enters, it deals damage to target creature an
 //! opponent controls equal to the number of Goblins you control."

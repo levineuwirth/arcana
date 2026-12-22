@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fear of Death — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, mill two cards. Enchanted
 //!  creature gets -X/-0, where X is the number of cards in your graveyard."

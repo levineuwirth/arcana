@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shu General — `{3}{W}` 2/2 Human Soldier with Vigilance and Horsemanship.
 //! Portal Three Kingdoms uncommon; a commanding officer of the Shu kingdom
 //! who remains alert while mounted.

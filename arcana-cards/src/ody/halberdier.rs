@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Halberdier — `{3}{R}` 3/1 Human Barbarian with First Strike.
 //! A red first-striker representing a warrior armed with a halberd,
 //! dealing its combat damage before most creatures can respond.

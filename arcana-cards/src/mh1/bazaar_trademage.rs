@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bazaar Trademage — `{2}{U}` 3/4 Human Wizard with Flying.
 //!
 //! "When this creature enters, draw two cards, then discard three cards."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tatterkite — `{3}` 2/1 Artifact Creature — Scarecrow with Flying.
 //! GAP (static replacement): "This creature can't have counters put on it."
 //! is not expressible with the demonstrated API. Bones + Flying only.

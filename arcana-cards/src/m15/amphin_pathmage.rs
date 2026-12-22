@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amphin Pathmage — `{3}{U}` 3/2 blue Salamander Wizard. "{2}{U}: Target
 //! creature can't be blocked this turn."
 //!

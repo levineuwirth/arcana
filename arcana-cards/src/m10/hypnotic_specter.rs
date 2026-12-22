@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hypnotic Specter — `{1}{B}{B}` 2/2 black Specter.
 //! Flying.
 //! Whenever this creature deals damage to an opponent, that player

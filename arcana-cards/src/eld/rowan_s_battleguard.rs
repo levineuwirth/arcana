@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rowan's Battleguard — `{3}{R}` 3/3 Human Knight with First strike.
 //! "As long as you control a Rowan planeswalker, this creature gets +3/+0."
 //! (GAP — conditional static buff not expressible in this surface.)

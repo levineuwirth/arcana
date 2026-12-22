@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unsparing Boltcaster — {2}{R} 3/3 red Creature — Ogre Wizard.
 //! "When this creature enters, it deals 5 damage to target creature
 //! an opponent controls that was dealt damage this turn."

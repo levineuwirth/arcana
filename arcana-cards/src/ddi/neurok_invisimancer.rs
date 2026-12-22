@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Neurok Invisimancer — `{1}{U}{U}` 2/1 Human Wizard.
 //! "This creature can't be blocked."
 //! "When this creature enters, target creature can't be blocked this turn."

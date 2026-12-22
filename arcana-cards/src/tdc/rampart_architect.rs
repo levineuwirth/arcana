@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rampart Architect — `{3}{G}` 3/4 Elephant Advisor.
 //! "Whenever this creature enters or attacks, create a 1/3 white Wall
 //! creature token with defender. Whenever a creature you control with

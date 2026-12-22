@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Welder — `{R}` 1/1 red Goblin Artificer.
 //! "{T}: Choose target artifact a player controls and target artifact card in that
 //! player's graveyard. That player simultaneously sacrifices the artifact and returns

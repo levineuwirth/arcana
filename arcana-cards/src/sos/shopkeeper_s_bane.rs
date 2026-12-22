@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shopkeeper's Bane — `{2}{G}` 4/2 green Badger Pest with Trample.
 //! "Whenever this creature attacks, you gain 2 life."
 

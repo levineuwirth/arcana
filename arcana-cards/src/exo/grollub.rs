@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grollub — `{2}{B}` 3/3 black Beast. "Whenever this creature is dealt damage,
 //! each opponent gains that much life." Damage-received trigger; each opponent
 //! gains life equal to damage taken.

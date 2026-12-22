@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xanthic Statue — {8} artifact. "{5}: Until end of turn, this
 //! artifact becomes an 8/8 Golem artifact creature with trample."
 //!

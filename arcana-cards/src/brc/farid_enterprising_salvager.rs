@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Farid, Enterprising Salvager — `{2}{R}` 3/3 Legendary Human Soldier.
 //! "Whenever a nontoken artifact you control is put into a graveyard from the
 //! battlefield, create a colorless artifact token named Scrap."

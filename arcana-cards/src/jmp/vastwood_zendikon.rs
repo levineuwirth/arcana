@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vastwood Zendikon — `{4}{G}` enchantment — Aura (Zendikar).
 //! "Enchant land. Enchanted land is a 6/4 green Elemental creature.
 //!  It's still a land. When enchanted land dies, return that card to

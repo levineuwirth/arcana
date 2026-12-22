@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trostani's Summoner — `{5}{G}{W}` 1/1 green-white Elf Shaman. "When this
 //! creature enters, create a 2/2 white Knight creature token with vigilance,
 //! a 3/3 green Centaur creature token, and a 4/4 green Rhino creature token

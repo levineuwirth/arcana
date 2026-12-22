@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obelisk Spider — `{1}{B}{G}` 1/4 Spider with Reach.
 //! "Whenever this creature deals combat damage to a creature, put a -1/-1
 //! counter on that creature." (the damaged creature has no accessor — GAP)

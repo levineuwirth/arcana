@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Regatha // Disciples of the Inferno — `{2}{R}` Battle — Siege with 6 defense
 //! counters. ETB: deals 4 damage to another target battle or opponent and 1 damage to up to
 //! one target creature.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garnet, Princess of Alexandria — `{G}{W}` 2/2 Legendary Human Noble Cleric with Lifelink.
 //! Whenever Garnet attacks, you may remove a lore counter from each of any number of
 //! Sagas you control. Put a +1/+1 counter on Garnet for each lore counter removed this way.

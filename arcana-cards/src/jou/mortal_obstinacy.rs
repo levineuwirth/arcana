@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mortal Obstinacy — `{W}` enchantment — Aura.
 //! "Enchant creature you control. Enchanted creature gets +1/+1.
 //!  Whenever enchanted creature deals combat damage to a player, you may

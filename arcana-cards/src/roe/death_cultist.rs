@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Death Cultist — `{B}` 1/1 black Human Wizard.
 //! "Sacrifice this creature: Target player loses 1 life and you gain 1 life."
 

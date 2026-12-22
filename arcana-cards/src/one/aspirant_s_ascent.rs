@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aspirant's Ascent — `{U}` instant. "Until end of turn, target
 //! creature gets +1/+3 and gains flying and toxic 1." Toxic isn't an
 //! end-of-turn grantable keyword in Pump.keywords (Toxic is

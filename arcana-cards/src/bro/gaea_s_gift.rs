@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gaea's Gift — `{1}{G}` instant. "Put a +1/+1 counter on target
 //! creature you control. It gains reach, trample, hexproof, and
 //! indestructible until end of turn."

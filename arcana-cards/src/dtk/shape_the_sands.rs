@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shape the Sands — `{G}` instant. "Target creature gets +0/+5 and
 //! gains reach until end of turn."
 

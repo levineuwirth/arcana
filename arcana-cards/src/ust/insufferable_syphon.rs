@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Insufferable Syphon — Artifact — Contraption (Unstable).
 //! "Whenever you crank this Contraption, target player discards a
 //! card."

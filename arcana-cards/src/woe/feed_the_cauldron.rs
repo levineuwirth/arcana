@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feed the Cauldron — `{2}{B}` instant. "Destroy target creature with
 //! mana value 3 or less. If it's your turn, create a Food token."
 

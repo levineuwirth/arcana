@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Break Down — `{2}{G}` instant. "Destroy target artifact or
 //! enchantment. Create a Junk token." Junk token has tap-sac-exile
 //! activated ability that we can't synthesise; emit token shell

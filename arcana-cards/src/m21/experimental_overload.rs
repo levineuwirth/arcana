@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Experimental Overload — `{2}{U}{R}` sorcery. "Create an X/X blue
 //! and red Weird creature token, where X is the number of instant and
 //! sorcery cards in your graveyard. Then you may return an instant or

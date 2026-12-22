@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Centaur Archer — `{1}{R}{G}` 3/2 red/green Centaur Archer.
 //! "{T}: This creature deals 1 damage to target creature with flying."
 

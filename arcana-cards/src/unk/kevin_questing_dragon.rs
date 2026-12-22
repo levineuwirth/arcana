@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kevin, Questing Dragon — `{4}{R}{R}{R}{R}` 8/8 Legendary Dragon.
 //! "Kevin can't be countered" — GAP (no can't-be-countered effect).
 //! Devour 2, Flying, Mountainwalk, Rampage 2, Bushido 2, Trample

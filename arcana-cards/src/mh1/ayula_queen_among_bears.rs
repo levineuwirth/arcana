@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ayula, Queen Among Bears — `{1}{G}` 2/2 Legendary Bear.
 //! "Whenever another Bear you control enters, choose one —
 //!  • Put two +1/+1 counters on target Bear.

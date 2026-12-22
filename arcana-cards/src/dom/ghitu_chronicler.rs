@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghitu Chronicler — `{1}{R}` 1/3 red Human Wizard.
 //! Kicker {3}{R}.
 //! When this creature enters, if it was kicked, return target instant or

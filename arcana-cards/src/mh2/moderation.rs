@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moderation — `{1}{W}{U}` Enchantment.
 //! "You can't cast more than one spell each turn.
 //! Whenever you cast a spell, draw a card."

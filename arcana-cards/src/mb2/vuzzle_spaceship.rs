@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vuzzle Spaceship — `{4}{R}{R}` 0/0 Artifact Creature — Construct.
 //! Spaceship 6 (enters with six +1/+1 counters; damage removes that many
 //! +1/+1 counters instead; abilities active at that counter threshold).

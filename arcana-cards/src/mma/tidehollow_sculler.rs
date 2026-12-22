@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tidehollow Sculler — `{W}{B}` 2/2 Artifact Creature — Zombie.
 //! When this creature enters, target opponent reveals their hand and you choose
 //! a nonland card from it. Exile that card.

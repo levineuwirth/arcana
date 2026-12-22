@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Galvanic Giant // Storm Reading — `{3}{U}` Giant Wizard creature 3/3
 //! with the Adventure face "Storm Reading" (`{5}{U}{U}` instant,
 //! "Draw four cards, then discard two cards."). Wilds of Eldraine rare.

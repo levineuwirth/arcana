@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corpse Blockade — `{2}{B}` 1/4 Zombie with Defender.
 //! "Defender
 //!  Sacrifice another creature: This creature gains deathtouch until end

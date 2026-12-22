@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deicide — `{1}{W}` instant. "Exile target enchantment. If the
 //! exiled card is a God card, search its controller's graveyard,
 //! hand, and library for any number of cards with the same name as

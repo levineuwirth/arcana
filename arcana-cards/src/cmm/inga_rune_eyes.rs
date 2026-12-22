@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inga Rune-Eyes — `{3}{U}` Legendary 3/3 Human Wizard.
 //!
 //! * When Inga Rune-Eyes enters, scry 3.

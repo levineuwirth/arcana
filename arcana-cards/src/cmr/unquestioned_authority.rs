@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unquestioned Authority — `{2}{W}` enchantment — Aura (Judgment).
 //! "Enchant creature. When this Aura enters, draw a card. Enchanted
 //!  creature has protection from creatures."

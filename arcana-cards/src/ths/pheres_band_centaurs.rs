@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pheres-Band Centaurs — vanilla 3/7 green creature for `{4}{G}`. A
 //! Centaur Warrior with no abilities; a high-toughness blocker
 //! representing the resilient centaur herd defenders.

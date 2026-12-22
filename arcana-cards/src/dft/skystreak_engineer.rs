@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skystreak Engineer — `{1}{U}` 1/3 Human Pilot with Flying.
 //!
 //! "Flying. Exhaust — {4}{U}: Put two +1/+1 counters on this creature.

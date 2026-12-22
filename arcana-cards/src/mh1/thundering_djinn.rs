@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thundering Djinn — `{3}{U}{R}` 3/4 Djinn with Flying.
 //! "Whenever this creature attacks, it deals damage to any target equal to the
 //!  number of cards you've drawn this turn."

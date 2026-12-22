@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Intermediate Chirography
 //!
 //! Enchantment — Class, {1}{B}.

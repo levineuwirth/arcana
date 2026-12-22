@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twinflame Travelers — `{2}{U}{R}` 3/3 Elemental Sorcerer with Flying.
 //! "If a triggered ability of another Elemental you control triggers,
 //! it triggers an additional time."

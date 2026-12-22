@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mold Adder — `{G}` 1/1 green Creature — Fungus Snake.
 //! "Whenever an opponent casts a blue or black spell, you may put a +1/+1 counter on
 //! this creature."

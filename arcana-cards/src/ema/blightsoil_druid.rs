@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blightsoil Druid — `{1}{B}` 1/2 black Elf Druid.
 //! "{T}, Pay 1 life: Add {G}."
 

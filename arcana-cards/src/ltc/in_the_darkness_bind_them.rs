@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! In the Darkness Bind Them — `{2}{U}{B}{R}` blue/black/red Enchantment — Saga. 4 chapters.
 //! I, II, III — Create a 3/3 black Wraith creature token with menace. The Ring tempts you.
 //! IV — For each opponent, gain control of up to one target creature until end of turn.

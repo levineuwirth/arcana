@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wickerwing Effigy — `{3}` 1/4 colorless Artifact Creature — Scarecrow with
 //! Defender.
 //!

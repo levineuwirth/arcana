@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilt-Leaf's Embrace — `{2}{G}` enchantment — Aura.
 //! "Flash. Enchant creature. When this Aura enters, enchanted creature gains
 //!  trample and indestructible until end of turn. Enchanted creature gets

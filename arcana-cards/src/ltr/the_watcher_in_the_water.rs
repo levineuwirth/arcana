@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Watcher in the Water — `{3}{U}{U}` 9/9 Legendary Kraken.
 //! The Watcher in the Water enters tapped with nine stun counters on it.
 //! Whenever you draw a card during an opponent's turn, create a 1/1 blue

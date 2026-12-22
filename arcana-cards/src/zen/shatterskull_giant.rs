@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shatterskull Giant — vanilla 4/3 red creature for `{2}{R}{R}`. Creature — Giant Warrior.
 //! No abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jolrael's Centaur — `{1}{G}{G}` 2/2 Centaur Archer with Shroud and
 //! Flanking. Both are evergreen-modeled keywords; no other abilities.
 

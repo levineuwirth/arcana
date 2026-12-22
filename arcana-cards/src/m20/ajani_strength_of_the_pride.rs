@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani, Strength of the Pride — `{2}{W}{W}` Legendary Planeswalker — Ajani,
 //! starting loyalty 5 — colors W.
 //!

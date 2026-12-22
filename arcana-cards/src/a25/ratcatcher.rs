@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ratcatcher — `{4}{B}{B}` 4/4 Ogre Rogue with Fear.
 //! At the beginning of your upkeep, you may search your library for a Rat
 //! card, reveal it, put it into your hand, then shuffle.

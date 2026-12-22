@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Olivia Voldaren — `{2}{B}{R}` 3/3 Legendary Creature — Vampire.
 //! Flying.
 //! {1}{R}: Olivia Voldaren deals 1 damage to another target creature. That

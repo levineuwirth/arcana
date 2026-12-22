@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maw of the Mire — `{4}{B}` sorcery. "Destroy target land. You gain
 //! 4 life."
 

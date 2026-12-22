@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Initiate — `{3}{U}` 3/2 Creature — Bird Warrior with Flying.
 //!
 //! Oracle:

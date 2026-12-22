@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodlust Inciter — `{R}` 1/1 Human Warrior.
 //! `{T}:` Target creature gains haste until end of turn.
 

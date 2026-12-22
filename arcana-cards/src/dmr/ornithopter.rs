@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ornithopter — `{0}` 0/2 Artifact Creature — Thopter with Flying.
 //!
 //! Zero-mana colorless artifact creature. Flying is the sole keyword.

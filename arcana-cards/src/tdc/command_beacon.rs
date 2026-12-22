@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Command Beacon — nonbasic land (Commander 2015).
 //! "{T}: Add {C}." and "{T}, Sacrifice this land: Put your commander into
 //! your hand from the command zone."

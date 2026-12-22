@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnoll Hunting Party — `{5}{R}` 4/4 Creature — Gnoll.
 //!
 //! All non-bone text is inexpressible with the available surface:

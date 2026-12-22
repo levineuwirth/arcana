@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veteran Brawlers — `{1}{R}` 4/4 Human Soldier.
 //! This creature can't attack if defending player controls an untapped land.
 //! This creature can't block if you control an untapped land.

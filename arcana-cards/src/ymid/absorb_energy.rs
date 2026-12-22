@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Absorb Energy — `{1}{U}{U}` instant. Counter target spell. Cards in
 //! your hand that share a card type with that spell perpetually gain
 //! "This spell costs {1} less to cast."

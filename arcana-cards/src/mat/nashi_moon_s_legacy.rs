@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nashi, Moon's Legacy — `{B}{G}{U}` 3/4 Legendary Rat Shaman.
 //!
 //! Menace, ward {1}

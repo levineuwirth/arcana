@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mayhem Devil — `{1}{B}{R}` 3/3 black/red Devil.
 //! "Whenever a player sacrifices a permanent, this creature deals 1 damage to any target."
 

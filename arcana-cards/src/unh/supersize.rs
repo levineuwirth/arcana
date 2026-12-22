@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Supersize — `{1}{G}` instant. "Target creature gets +3½/+3½ until
 //! end of turn."
 

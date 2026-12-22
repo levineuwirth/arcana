@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stubborn Burrowfiend — `{1}{G}` 2/2 Badger Beast Mount.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani's Welcome — `{W}` enchantment (Core Set 2019, 2018).
 //! "Whenever a creature you control enters, you gain 1 life."
 //!

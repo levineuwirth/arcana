@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hail Storm — `{1}{G}{G}` instant. "Hail Storm deals 2 damage to
 //! each attacking creature and 1 damage to you and each creature you
 //! control."

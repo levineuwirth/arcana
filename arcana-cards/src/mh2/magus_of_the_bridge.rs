@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Bridge — `{B}{B}{B}` 4/4 black Human Wizard.
 //! "Whenever a nontoken creature is put into your graveyard from the
 //! battlefield, create a 2/2 black Zombie creature token."

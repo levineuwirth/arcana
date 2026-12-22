@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yurlok of Scorch Thrash — `{1}{B}{R}{G}` 4/4 Legendary Lizard Shaman
 //! with Vigilance.
 //!

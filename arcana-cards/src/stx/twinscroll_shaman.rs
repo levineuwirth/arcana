@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twinscroll Shaman — `{2}{R}` 1/2 Dwarf Shaman with Double strike.
 //! A red creature with Double strike, dealing combat damage in both
 //! first-strike and regular damage steps.

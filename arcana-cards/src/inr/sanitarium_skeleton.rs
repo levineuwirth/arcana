@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanitarium Skeleton — `{B}` 1/2 black Skeleton.
 //! `{2}{B}: Return this card from your graveyard to your hand.`
 

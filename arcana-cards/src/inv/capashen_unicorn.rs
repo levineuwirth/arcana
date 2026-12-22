@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Capashen Unicorn — `{1}{W}` 1/2 white Unicorn.
 //! "{1}{W}, {T}, Sacrifice this creature: Destroy target artifact or enchantment."
 

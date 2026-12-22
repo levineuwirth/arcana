@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Rift — `{1}{R}{G}` enchantment.
 //! "At the beginning of your upkeep, discard a card at random. If you
 //! discard a creature card this way, return it from your graveyard to

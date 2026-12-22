@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin-town — Land.
 //! "This land enters tapped."
 //! "{T}: Add {B} or {R}."

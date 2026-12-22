@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blade of the Oni — `{1}{B}` 3/1 Artifact Creature — Equipment Demon with Menace.
 //!
 //! * Menace (keyword).

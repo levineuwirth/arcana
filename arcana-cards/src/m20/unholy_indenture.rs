@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unholy Indenture — `{2}{B}` enchantment — Aura (Modern Horizons).
 //! "Enchant creature. When enchanted creature dies, return that card to
 //!  the battlefield under your control with a +1/+1 counter on it."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sandstorm Salvager — `{2}{G}` 1/1 Human Artificer.
 //!
 //! Oracle:

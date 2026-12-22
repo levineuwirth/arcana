@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyblade of the Legion — `{1}{W}` 1/3 Vampire Soldier with Flying.
 //!
 //! # Rules references

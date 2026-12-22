@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clockwork Percussionist — `{R}` 1/1 Artifact Creature — Monkey Toy.
 //! "Haste. When this creature dies, exile the top card of your library.
 //! You may play it until the end of your next turn."

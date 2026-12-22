@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summoned Dromedary — `{3}{W}` 4/3 white Spirit Camel.
 //! * Vigilance (keyword).
 //! * "{1}{W}: Return this card from your graveyard to your hand. Activate only

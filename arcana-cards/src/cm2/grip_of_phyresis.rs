@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grip of Phyresis — `{2}{U}` instant. "Gain control of target
 //! Equipment, then create a 0/0 black Phyrexian Germ creature token
 //! and attach that Equipment to it." 'Attach an Equipment to a token'

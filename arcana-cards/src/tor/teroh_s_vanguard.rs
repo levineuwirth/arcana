@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teroh's Vanguard — `{3}{W}` 2/3 Human Nomad with Flash.
 //! "Threshold — As long as there are seven or more cards in your
 //! graveyard, this creature has 'When this creature enters, creatures you

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skewer Slinger — `{1}{R}` 1/3 red Dwarf Knight.
 //! Reach.
 //! Whenever this creature blocks or becomes blocked by a creature, this

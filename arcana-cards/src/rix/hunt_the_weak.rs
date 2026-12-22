@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hunt the Weak — `{3}{G}` sorcery. "Put a +1/+1 counter on target
 //! creature you control. Then that creature fights target creature you
 //! don't control."

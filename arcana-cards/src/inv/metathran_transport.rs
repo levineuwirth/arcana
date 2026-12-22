@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Metathran Transport — `{1}{U}{U}` 1/3 Metathran.
 //! Flying.
 //! This creature can't be blocked by blue creatures. (static — GAP)

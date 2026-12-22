@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Well of Life — {4} artifact. "At the beginning of your end step, if
 //! you control no untapped lands, you gain 2 life." An end-step
 //! trigger with an intervening-if gate (CR 603.4).

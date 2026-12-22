@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crackdown Construct — `{4}` 2/2 colorless Artifact Creature — Construct.
 //! "Whenever you activate an ability of an artifact or creature that isn't a
 //! mana ability, this creature gets +1/+1 until end of turn."

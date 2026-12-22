@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Draconian Cylix — `{3}` artifact.
 //! "{2}, {T}, Discard a card at random: Regenerate target creature."
 //!

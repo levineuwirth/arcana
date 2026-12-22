@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloud Pirates — `{U}` 1/1 blue Human Pirate with Flying.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Astarion's Thirst — `{3}{B}` instant. "Exile target creature. Put
 //! X +1/+1 counters on a commander creature you control, where X is
 //! the power of the creature exiled this way."

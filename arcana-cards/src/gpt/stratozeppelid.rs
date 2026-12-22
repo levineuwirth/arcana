@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stratozeppelid — `{4}{U}` 4/4 Beast.
 //!
 //! "Flying.

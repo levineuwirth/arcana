@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marang River Skeleton — `{1}{B}` 1/1 black Skeleton.
 //!
 //! * `{B}: Regenerate this creature.` (activated ability)

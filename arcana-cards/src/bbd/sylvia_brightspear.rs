@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sylvia Brightspear — `{2}{W}` 2/2 Legendary Human Knight with Double strike.
 //!
 //! Oracle:

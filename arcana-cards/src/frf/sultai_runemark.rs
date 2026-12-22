@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sultai Runemark — `{2}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2. Enchanted creature has
 //!  deathtouch as long as you control a green or blue permanent."

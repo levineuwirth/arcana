@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Icatian Phalanx — `{4}{W}` 2/4 Human Soldier with Banding.
 //! A well-drilled Icatian phalanx formation that uses banding tactics.
 //!

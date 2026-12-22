@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Briarhorn — `{3}{G}` 3/3 green Elemental with Flash.
 //!
 //! * Flash — evergreen keyword.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bewildering Blizzard — `{4}{U}{U}` instant. "Draw three cards. Creatures
 //! your opponents control get -3/-0 until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Isolation Cell — `{4}` artifact (Prison Realm flavor; Battlebond/War
 //! era). "Whenever an opponent casts a creature spell, that player loses
 //! 2 life unless they pay {2}." SpellCast(creature, Opponent) trigger;

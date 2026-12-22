@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akuta, Born of Ash — `{2}{B}{B}` 3/2 Legendary Spirit with Haste.
 //! "At the beginning of your upkeep, if you have more cards in hand than
 //! each opponent, you may sacrifice a Swamp. If you do, return Akuta from

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyshroud Behemoth — `{5}{G}{G}` 10/10 Creature — Beast.
 //! "Fading 2." "This creature enters tapped."
 //!

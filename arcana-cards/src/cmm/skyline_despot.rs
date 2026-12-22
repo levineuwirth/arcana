@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyline Despot — `{5}{R}{R}` 5/5 Dragon with Flying.
 //! "When this creature enters, you become the monarch." (GAP'd — no
 //! monarch designation in the engine.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! You're Toast! — `{2}{W}` instant. Exile target nonland permanent. Its
 //! controller manifests bread (the bread-manifest rider isn't modeled).
 

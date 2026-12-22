@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blacksmith's Skill — `{W}` instant. Target permanent gains hexproof
 //! and indestructible until end of turn. If it's an artifact creature,
 //! it gets +2/+2 until end of turn.

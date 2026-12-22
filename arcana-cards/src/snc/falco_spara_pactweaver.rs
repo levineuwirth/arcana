@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Falco Spara, Pactweaver — `{1}{G}{W}{U}` 3/3 Legendary Creature — Bird Demon
 //! (G/U/W).
 //! Flying, trample.

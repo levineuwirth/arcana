@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Memory Vampire — `{4}{U}{B}` 4/4 Creature — Vampire Detective. U/B.
 //!
 //! Oracle:

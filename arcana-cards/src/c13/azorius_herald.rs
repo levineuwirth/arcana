@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azorius Herald — `{2}{W}` 2/1 Spirit. Can't be blocked. ETB: gain 4 life.
 //! ETB: sacrifice it unless {U} was spent to cast it.
 

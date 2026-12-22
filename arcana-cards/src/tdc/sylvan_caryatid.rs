@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sylvan Caryatid — `{1}{G}` 0/3 Plant.
 //! Defender, hexproof.
 //! "{T}: Add one mana of any color." — modeled as five mana abilities, one per

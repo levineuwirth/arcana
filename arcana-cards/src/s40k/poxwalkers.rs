@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Poxwalkers — `{2}{B}` 3/1 black Zombie with Deathtouch.
 //! "Curse of the Walking Pox — Whenever you cast a spell from anywhere other
 //! than your hand, return this card from your graveyard to the battlefield

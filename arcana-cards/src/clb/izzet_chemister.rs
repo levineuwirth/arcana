@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Izzet Chemister — `{2}{R}` 1/3 Creature — Goblin Wizard.
 //! Haste.
 //! {R}, {T}: Exile target instant or sorcery card from your graveyard.

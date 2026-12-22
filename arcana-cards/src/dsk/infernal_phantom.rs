@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infernal Phantom — `{3}{R}` 2/3 Spirit.
 //!
 //! Eerie — Whenever an enchantment you control enters and whenever you fully

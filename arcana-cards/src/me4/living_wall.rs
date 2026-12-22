@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Living Wall — `{4}` 0/6 Artifact Creature — Wall with Defender.
 //! "{1}: Regenerate this creature."
 

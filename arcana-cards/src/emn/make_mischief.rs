@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Make Mischief — `{2}{R}` sorcery. "Make Mischief deals 1 damage to
 //! any target. Create a 1/1 red Devil creature token. It has 'When
 //! this token dies, it deals 1 damage to any target.'"

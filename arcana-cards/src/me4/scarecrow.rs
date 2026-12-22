@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scarecrow — `{5}` 2/2 Artifact Creature — Scarecrow.
 //! `{6}, {T}: Prevent all damage that would be dealt to you this turn by creatures with flying.`
 //! GAP: no Effect variant for "prevent all damage from a specific source type this turn".

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geist of the Moors — `{1}{W}{W}` 3/1 Spirit with Flying.
 //!
 //! # Rules references

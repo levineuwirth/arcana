@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Court Street Denizen — `{2}{W}` 2/2 white Human Soldier creature.
 //! "Whenever another white creature you control enters, tap target creature
 //! an opponent controls."

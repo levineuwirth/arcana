@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enraged Giant — `{5}{R}` 4/4 Giant with Trample and Haste.
 //!
 //! Improvise is a cast-cost-reduction mechanic outside the usable keyword

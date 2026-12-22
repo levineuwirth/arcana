@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nethergoyf — `{B}` */1+* Lhurgoyf.
 //! "Nethergoyf's power is equal to the number of card types among cards
 //! in your graveyard and its toughness is equal to that number plus 1."

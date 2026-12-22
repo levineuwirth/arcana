@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yuriko, the Tiger's Shadow — `{1}{U}{B}` 1/3 Legendary Human Ninja.
 //! "Commander ninjutsu {U}{B}. Whenever a Ninja you control deals
 //! combat damage to a player, reveal the top card of your library and

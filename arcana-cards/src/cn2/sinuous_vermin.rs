@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sinuous Vermin — `{1}{B}` 2/2 Rat Horror.
 //! "{3}{B}{B}: Monstrosity 3.
 //!  As long as this creature is monstrous, it has menace."

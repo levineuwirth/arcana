@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Condemnation — `{2}{W}{W}` 3/3 Creature — Angel.
 //! Flying, vigilance.
 //! {2}{W}, {T}: Exile another target creature. Return that card to the

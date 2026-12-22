@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vivien, Monsters' Advocate — `{3}{G}{G}` Legendary Planeswalker — Vivien, loyalty 4.
 //!
 //! Static: You may look at the top card of your library any time.

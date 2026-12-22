@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhox Veteran — `{3}{W}` 2/4 Rhino Soldier with Battle cry.
 //!
 //! Oracle:

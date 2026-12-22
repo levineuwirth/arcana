@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fiery Intervention — `{4}{R}` sorcery.
 //! "Choose one —
 //! • Fiery Intervention deals 5 damage to target creature.

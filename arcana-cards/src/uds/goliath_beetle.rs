@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goliath Beetle — `{2}{G}` 3/1 Insect with Trample.
 //!
 //! # Rules references

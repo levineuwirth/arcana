@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tanglebloom — `{1}` artifact.
 //! "{1}, {T}: You gain 1 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Namazu Trader — `{3}{B}` 3/4 Fish Citizen.
 //! "When this creature enters, you lose 1 life and create a Treasure
 //! token."

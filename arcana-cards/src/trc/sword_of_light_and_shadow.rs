@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sword of Light and Shadow — `{3}` artifact — Equipment.
 //! "Equipped creature gets +2/+2 and has protection from white and from black.
 //! Whenever equipped creature deals combat damage to a player, you gain 3 life

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atraxi Warden — `{4}{W}{W}` 6/6 white Alien Eye.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crystal Vein — nonbasic land (Mirage, 1996).
 //! "{T}: Add {C}." and "{T}, Sacrifice this land: Add {C}{C}."
 //! Two mana abilities; the second's sacrifice-self cost rides on

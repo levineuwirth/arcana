@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Apex Witchstalker — `{4}{B}{B}` 6/4 Creature — Wolf.
 //! "Menace
 //! When this creature enters or dies, you gain 2 life.

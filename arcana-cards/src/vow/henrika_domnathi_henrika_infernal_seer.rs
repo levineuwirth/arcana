@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Henrika Domnathi // Henrika, Infernal Seer — `{2}{B}{B}` Legendary Vampire 1/3.
 //! Front face: Flying. At the beginning of combat on your turn, choose one that
 //! hasn't been chosen — each player sacrifices a creature; draw a card and lose 1

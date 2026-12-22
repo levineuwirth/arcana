@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manakin — `{2}` 1/1 colorless Artifact Creature — Construct.
 //! `{T}: Add {C}.`
 

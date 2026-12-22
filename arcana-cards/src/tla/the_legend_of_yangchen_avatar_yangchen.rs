@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Legend of Yangchen // Avatar Yangchen — {3}{W}{W} Enchantment — Saga (W).
 //!
 //! (As this Saga enters and after your draw step, add a lore counter.)

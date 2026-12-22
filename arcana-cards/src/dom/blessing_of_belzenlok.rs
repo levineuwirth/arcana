@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blessing of Belzenlok — `{B}` instant. "Target creature gets
 //! +2/+1 until end of turn. If it's legendary, it also gains lifelink
 //! until end of turn."

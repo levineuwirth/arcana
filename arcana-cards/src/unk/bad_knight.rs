@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bad Knight — `{B}{B}` 2/2 Phyrexian Knight (team / multiplayer-variant
 //! card). First Strike. The "can't cast on the Mirran team" and "score a
 //! point for the Phyrexian team at end of game" clauses are team-variant

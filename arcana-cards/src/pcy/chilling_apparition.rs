@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chilling Apparition — `{2}{B}` 1/1 Spirit (black).
 //!
 //! * "{B}: Regenerate this creature." → an activated ability.

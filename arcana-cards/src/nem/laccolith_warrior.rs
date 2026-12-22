@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Laccolith Warrior — `{2}{R}{R}` 3/3 red Beast Warrior creature.
 //! "Whenever this creature becomes blocked, you may have it deal damage equal to its power
 //! to target creature. If you do, this creature assigns no combat damage this turn."

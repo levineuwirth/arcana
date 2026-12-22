@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blaster, Combat DJ // Blaster, Morale Booster
 //!
 //! Front face: {3}{R}{G} Legendary Artifact Creature — Robot 3/3

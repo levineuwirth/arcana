@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trained Jackal — vanilla 1/2 green creature for `{G}`.
 //! Jackal with no abilities; pure stats.
 

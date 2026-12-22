@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Markov Purifier — `{1}{W}{B}` 2/3 Creature — Vampire Cleric. Lifelink.
 //! At the beginning of your end step, if you gained life this turn, you may pay {2}.
 //! If you do, draw a card.

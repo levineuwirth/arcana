@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reach of Branches — `{4}{G}` Kindred Instant — Treefolk.
 //! "Create a 2/5 green Treefolk Shaman creature token.
 //! Whenever a Forest you control enters, you may return this card from your graveyard to your hand."

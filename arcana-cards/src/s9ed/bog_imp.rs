@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bog Imp — `{1}{B}` 1/1 Imp with Flying.
 //!
 //! # Rules references

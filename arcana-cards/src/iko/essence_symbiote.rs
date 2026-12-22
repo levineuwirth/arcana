@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Essence Symbiote — `{1}{G}` 2/2 Beast.
 //! "Whenever a creature you control mutates, put a +1/+1 counter on
 //! that creature and you gain 2 life."

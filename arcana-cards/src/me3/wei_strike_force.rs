@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wei Strike Force — `{2}{B}` 2/1 Human Soldier with Horsemanship.
 //! Portal: Three Kingdoms common; a black creature that can only
 //! be blocked by creatures that also have horsemanship.

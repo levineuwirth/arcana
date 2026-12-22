@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archetype of Finality — `{4}{B}{B}` 2/3 Enchantment Creature —
 //! Gorgon.
 //!

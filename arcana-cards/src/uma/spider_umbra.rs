@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider Umbra — `{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 and has reach.
 //! Umbra armor (If enchanted creature would be destroyed, instead remove

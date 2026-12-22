@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ob Nixilis, the Fallen — `{3}{B}{B}` 3/3 Legendary Demon.
 //! "Landfall — Whenever a land you control enters, you may have target player
 //! lose 3 life. If you do, put three +1/+1 counters on Ob Nixilis."

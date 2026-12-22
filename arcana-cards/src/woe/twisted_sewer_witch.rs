@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twisted Sewer-Witch — `{3}{B}{B}` 3/4 black Human Warlock.
 //! "When this creature enters, create a 1/1 black Rat creature token with
 //! 'This creature can't block.' Then for each Rat you control, create a

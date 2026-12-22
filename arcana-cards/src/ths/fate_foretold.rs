@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fate Foretold — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw a card. When enchanted
 //!  creature dies, its controller draws a card."

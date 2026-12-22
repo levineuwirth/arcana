@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arteeoh, Dread Scavenger — `{1}{B}{G}{U}` 3/3 Legendary Artifact Creature —
 //! Robot.
 //! Flying, deathtouch.

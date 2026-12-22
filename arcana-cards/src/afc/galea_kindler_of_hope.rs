@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Galea, Kindler of Hope — `{1}{G}{W}{U}` 4/4 Legendary Elf Knight (G/W/U).
 //! Vigilance.
 //! You may look at the top card of your library any time.

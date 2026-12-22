@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Winter's Grasp — `{1}{G}{G}` sorcery. "Destroy target land."
 
 use arcana_core::effects::Effect;

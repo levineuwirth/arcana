@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kjeldoran Outrider — `{1}{W}` 2/2 Creature — Human Soldier.
 //! `{W}: This creature gets +0/+1 until end of turn.`
 

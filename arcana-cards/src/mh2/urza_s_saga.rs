@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza's Saga
 //! Enchantment Land — Urza's Saga (no mana cost)
 //! I — This Saga gains "{T}: Add {C}."

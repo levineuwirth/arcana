@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirkwood Bats — `{3}{B}` 2/3 Bat with Flying.
 //! "Whenever you create or sacrifice a token, each opponent loses 1 life."
 //! Only the SACRIFICE half is expressible (`Sacrificed { token filter }`);

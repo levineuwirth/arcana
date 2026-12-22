@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nearheath Stalker — `{4}{R}` 4/1 Vampire Rogue with Undying.
 //! When Nearheath Stalker dies, if it had no +1/+1 counters on it,
 //! return it to the battlefield under its owner's control with a +1/+1

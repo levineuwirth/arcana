@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earthlore — `{G}` enchantment — Aura.
 //! "Enchant land you control
 //!  Tap enchanted land: Target blocking creature gets +1/+2 until end of turn.

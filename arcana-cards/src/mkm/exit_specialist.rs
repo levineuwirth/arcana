@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exit Specialist — `{1}{U}` 2/1 Creature — Human Detective.
 //! "This creature can't be blocked by creatures with power 3 or greater."
 //! Disguise {1}{U}. "When this creature is turned face up, return another

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ministrant of Obligation — `{2}{W}` 2/1 Human Cleric with Afterlife 2.
 //! When Ministrant of Obligation dies, create two 1/1 white and black
 //! Spirit creature tokens with flying. (CR 702.151 — Afterlife.)

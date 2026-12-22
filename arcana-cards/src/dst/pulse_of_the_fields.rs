@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pulse of the Fields — `{1}{W}{W}` instant. "You gain 4 life. Then
 //! if an opponent has more life than you, return Pulse of the Fields
 //! to its owner's hand." Returning the spell to its owner's hand on

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tezzeret, Master of the Bridge — `{4}{U}{B}` Legendary Planeswalker — Tezzeret.
 //! Starting loyalty inferred 5.
 //! Static: Creature and planeswalker spells you cast have affinity for

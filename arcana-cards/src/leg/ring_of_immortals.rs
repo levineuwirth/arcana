@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ring of Immortals — `{5}` Artifact.
 //! "{3}, {T}: Counter target instant or Aura spell that targets a
 //! permanent you control."

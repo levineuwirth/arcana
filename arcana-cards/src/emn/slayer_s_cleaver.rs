@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slayer's Cleaver — {3} artifact — Equipment. "Equipped creature
 //! gets +3/+1 and must be blocked by an Eldrazi if able. Equip {4}"
 //!

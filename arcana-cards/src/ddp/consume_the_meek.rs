@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Consume the Meek — `{3}{B}{B}` instant. "Destroy each creature with
 //! mana value 3 or less. They can't be regenerated." The
 //! 'can't-be-regenerated' rider isn't separately modeled; the sweep is

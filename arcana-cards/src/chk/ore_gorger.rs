@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ore Gorger — `{3}{R}{R}` 3/1 red creature. "Whenever you cast a Spirit or
 //! Arcane spell, you may destroy target nonbasic land."
 //!

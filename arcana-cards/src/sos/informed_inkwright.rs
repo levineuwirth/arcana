@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Informed Inkwright — `{1}{W}` 2/2 Creature — Human Wizard.
 //!
 //! Oracle:

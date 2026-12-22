@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of the Dire Hour — `{5}{W}{W}` 5/4 Angel with Flash and Flying.
 //!
 //! * Flash, Flying (keywords).

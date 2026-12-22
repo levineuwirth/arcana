@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Queen's Commission — `{2}{W}` sorcery. "Create two 1/1 white
 //! Vampire creature tokens with lifelink."
 

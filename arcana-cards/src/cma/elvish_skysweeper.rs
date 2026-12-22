@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Skysweeper — `{G}` 1/1 green Elf Warrior.
 //! "{4}{G}, Sacrifice a creature: Destroy target creature with flying."
 //! GAP: "Sacrifice a creature" (not self) as activation cost not modeled.

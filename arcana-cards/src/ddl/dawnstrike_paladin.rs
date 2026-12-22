@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawnstrike Paladin — `{3}{W}{W}` 2/4 Human Knight with Vigilance and
 //! Lifelink. A vanilla keyword-line creature.
 

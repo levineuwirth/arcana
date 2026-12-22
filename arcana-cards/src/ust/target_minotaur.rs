@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Target Minotaur — `{1}{R}` 2/1 Minotaur Warrior.
 //! Has Prowess (keyword not yet in engine API; best-effort stub).
 //!

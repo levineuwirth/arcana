@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dimir Locket — `{3}` artifact (Guilds of Ravnica locket cycle).
 //! "{T}: Add {U} or {B}." and "{U/B}{U/B}{U/B}{U/B}, {T}, Sacrifice
 //! this artifact: Draw two cards." The two-color mana choice is two

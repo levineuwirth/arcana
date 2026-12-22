@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haazda Snare Squad — `{2}{W}` 1/4 white Human Soldier.
 //! "Whenever this creature attacks, you may pay {W}. If you do, tap target
 //! creature an opponent controls."

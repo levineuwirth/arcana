@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warpath Ghoul — vanilla 3/2 black creature for `{2}{B}`.
 //! No abilities; a Zombie with above-rate power for three mana.
 

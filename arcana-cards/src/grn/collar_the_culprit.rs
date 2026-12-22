@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Collar the Culprit — `{3}{W}` instant. "Destroy target creature with
 //! toughness 4 or greater."
 

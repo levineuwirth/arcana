@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Creakwood Safewright — `{1}{B}` 5/5 Elf Warrior.
 //!
 //! * This creature enters with three -1/-1 counters on it. → ETB trigger

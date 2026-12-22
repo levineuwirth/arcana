@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stuffed Bear — `{2}` artifact.
 //! "{2}: This artifact becomes a 4/4 green Bear artifact creature
 //! until end of turn." Animation activation: AddType + SetBasePT +

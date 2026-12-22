@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clement, the Worrywort — `{1}{G}{U}` 3/3 Legendary Frog Druid with
 //! Vigilance.
 //!

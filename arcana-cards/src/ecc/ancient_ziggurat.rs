@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Ziggurat — nonbasic land.
 //! "{T}: Add one mana of any color. Spend this mana only to cast a creature
 //! spell." Modeled as FIVE mana abilities, one per WUBRG color; the

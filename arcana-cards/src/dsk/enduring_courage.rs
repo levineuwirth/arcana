@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enduring Courage — `{2}{R}{R}` 3/3 Enchantment Creature — Dog Glimmer.
 //! "Whenever another creature you control enters, it gets +2/+0 and gains
 //! haste until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scavenger Grounds — Land — Desert.
 //! "{T}: Add {C}." and "{2}, {T}, Sacrifice a Desert: Exile all
 //! graveyards."

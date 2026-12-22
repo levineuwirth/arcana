@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sardian Avenger — `{1}{R}` 1/1 Creature — Goblin Warrior.
 //!
 //! * First strike, trample (keywords).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moriok Reaver — vanilla 3/2 black creature for `{2}{B}`. A
 //! Human Warrior with no abilities, pure stats.
 

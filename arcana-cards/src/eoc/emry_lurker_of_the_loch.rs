@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emry, Lurker of the Loch — `{2}{U}` Legendary 1/2 Merfolk Wizard.
 //! "Affinity for artifacts" (cost reduction — not a supported keyword;
 //! GAP, keywords empty).

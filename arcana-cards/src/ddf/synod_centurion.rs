@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Synod Centurion — `{4}` 4/4 colorless Artifact Creature — Construct. "When
 //! you control no other artifacts, sacrifice this creature."
 //!

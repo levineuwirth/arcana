@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vincent, Vengeful Atoner — `{2}{R}` 3/3 Legendary Assassin with Menace.
 //! "Whenever one or more creatures you control deal combat damage to a
 //! player, put a +1/+1 counter on Vincent."

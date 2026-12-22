@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golgari Germination — `{1}{B}{G}` enchantment.
 //! "Whenever a nontoken creature you control dies, create a 1/1 green
 //! Saproling creature token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodland Acolyte // Mend the Wilds — `{2}{W}` // `{G}` white Adventure creature.
 //! Creature: 2/2 Human Cleric. When this creature enters, draw a card.
 //! Adventure (Mend the Wilds — Instant): Put target permanent card from your graveyard on top of your library.

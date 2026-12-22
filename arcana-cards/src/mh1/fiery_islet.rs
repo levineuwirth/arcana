@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fiery Islet — nonbasic land.
 //! "{T}, Pay 1 life: Add {U} or {R}." and "{1}, {T}, Sacrifice this
 //! land: Draw a card."

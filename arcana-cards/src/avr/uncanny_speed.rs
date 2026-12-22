@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uncanny Speed — `{1}{R}` instant. "Target creature gets +3/+0 and gains
 //! haste until end of turn."
 

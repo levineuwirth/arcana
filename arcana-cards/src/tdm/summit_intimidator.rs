@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summit Intimidator — `{3}{R}` 4/3 red Yeti with Reach.
 //! ETB: "target creature can't block this turn" → Effect::ForbidBlocking.
 

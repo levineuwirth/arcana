@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grafted Growth — `{2}{G}` enchantment — Aura.
 //! "Enchant land.
 //!  When this Aura enters, put a +1/+1 counter on target creature or

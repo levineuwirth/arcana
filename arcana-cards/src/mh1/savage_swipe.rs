@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savage Swipe — `{G}` sorcery. "Target creature you control gets +2/+2
 //! until end of turn if its power is 2. Then it fights target creature
 //! you don't control."

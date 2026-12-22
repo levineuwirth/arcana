@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiderwig Boggart — `{2}{B}` 2/2 Goblin Shaman.
 //! "When this creature enters, target creature gains fear until end
 //! of turn."

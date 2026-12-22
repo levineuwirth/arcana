@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rustwing Falcon — `{W}` 1/2 Bird with Flying.
 //! Can only be blocked by creatures with flying or reach.
 //!

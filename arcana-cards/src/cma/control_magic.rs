@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Control Magic — `{2}{U}{U}` enchantment — Aura.
 //! "Enchant creature. You control enchanted creature."
 //!

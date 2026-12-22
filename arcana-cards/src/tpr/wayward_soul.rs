@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wayward Soul — `{2}{U}{U}` 3/2 Spirit with Flying.
 //! "{U}: Put this creature on top of its owner's library."
 

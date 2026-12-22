@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Secure the Scene — `{4}{W}` sorcery. "Exile target nonland
 //! permanent. Its controller creates a 1/1 white Soldier creature
 //! token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightshade Schemers — `{4}{B}` 3/2 Faerie Wizard with Flying.
 //! "Kinship — At the beginning of your upkeep, you may look at the top
 //! card of your library. If it shares a creature type with this

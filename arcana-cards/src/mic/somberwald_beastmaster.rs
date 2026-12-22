@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Somberwald Beastmaster — `{6}{G}` 1/1 Human Ranger.
 //! ETB: create a 2/2 Wolf, a 3/3 Beast, and a 4/4 Beast token.
 //! Static: creature tokens you control have deathtouch (GAP — static).

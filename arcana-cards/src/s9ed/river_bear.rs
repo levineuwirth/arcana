@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! River Bear — `{3}{G}` 3/3 Bear with Islandwalk.
 //! Mirage common; a green creature that threatens blue decks relying
 //! on Islands.

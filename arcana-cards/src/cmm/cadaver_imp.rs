@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cadaver Imp — `{1}{B}{B}` 1/1 Imp.
 //! Flying.
 //! When this creature enters, you may return target creature card from your

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smelted Chargebug — `{1}{R}` 1/3 Artifact Creature — Insect.
 //! Menace.
 //! When this creature enters, you get {E}{E} (two energy counters).

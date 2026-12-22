@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brass Secretary — `{3}` 2/1 colorless Artifact Creature — Construct.
 //! "{2}, Sacrifice this creature: Draw a card."
 

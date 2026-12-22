@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pattern of Rebirth — `{3}{G}` enchantment — Aura.
 //! "Enchant creature.
 //!  When enchanted creature dies, that creature's controller may search

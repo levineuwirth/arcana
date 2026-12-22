@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archpriest of Shadows — `{3}{B}{B}` 4/4 Creature — Human Warlock with
 //! Deathtouch.
 //! "Backup 1 (When this creature enters, put a +1/+1 counter on target

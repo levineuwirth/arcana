@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rigging Runner — `{R}` 1/1 Creature — Goblin Pirate.
 //! First strike.
 //! "Raid — This creature enters with a +1/+1 counter on it if you

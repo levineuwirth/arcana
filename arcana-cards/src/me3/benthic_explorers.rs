@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benthic Explorers — `{3}{U}` 2/4 Merfolk Scout.
 //! `{T}, Untap a tapped land an opponent controls: Add one mana of any type that land could produce.`
 //! GAP: ActivationCost has no "untap a tapped opponent land" cost;

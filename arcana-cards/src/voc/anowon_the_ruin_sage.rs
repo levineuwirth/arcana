@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anowon, the Ruin Sage — `{3}{B}{B}` 4/3 black Legendary Vampire Shaman.
 //! "At the beginning of your upkeep, each player sacrifices a non-Vampire
 //! creature." The non-Vampire sacrifice filter is expressed with

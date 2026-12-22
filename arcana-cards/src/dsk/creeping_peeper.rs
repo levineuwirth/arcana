@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Creeping Peeper — `{1}{U}` 2/1 blue Eye.
 //! "{T}: Add {U}. Spend this mana only to cast an enchantment spell, unlock a door,
 //! or turn a permanent face up."

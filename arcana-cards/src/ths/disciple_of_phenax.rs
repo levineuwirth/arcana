@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disciple of Phenax — `{2}{B}{B}` 1/3 black Human Cleric.
 //!
 //! Oracle:

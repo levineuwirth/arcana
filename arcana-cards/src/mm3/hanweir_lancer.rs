@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hanweir Lancer — `{2}{R}` 2/2 Human Knight.
 //! GAP: Soulbond is not a supported KeywordAbility variant.
 //! GAP: "As long as this creature is paired with another creature, both

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hamletback Goliath — `{6}{R}` 6/6 red Giant Warrior. "Whenever another creature
 //! enters, you may put X +1/+1 counters on this creature, where X is that creature's power."
 //! ZoneChange trigger for any creature entering; power of entering creature via accessor.

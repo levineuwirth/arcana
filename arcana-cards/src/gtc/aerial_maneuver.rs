@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aerial Maneuver — `{1}{W}` instant. "Target creature gets +1/+1
 //! and gains flying and first strike until end of turn."
 

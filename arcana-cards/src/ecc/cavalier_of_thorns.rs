@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cavalier of Thorns — `{2}{G}{G}{G}` 5/6 Elemental Knight with Reach.
 //! "When this creature enters, reveal the top five cards of your
 //! library. Put a land card from among them onto the battlefield and

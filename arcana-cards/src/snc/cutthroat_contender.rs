@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cutthroat Contender — `{B}` 1/1 black Vampire Warrior.
 //! "Pay 1 life: This creature gets +1/+0 until end of turn. Activate only once each turn."
 

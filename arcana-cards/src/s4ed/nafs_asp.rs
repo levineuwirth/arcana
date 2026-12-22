@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nafs Asp — `{G}` 1/1 green Creature — Snake.
 //! "Whenever this creature deals damage to a player, that player loses
 //! 1 life at the beginning of their next draw step unless they pay {1}

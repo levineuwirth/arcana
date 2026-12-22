@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yeva, Nature's Herald — `{2}{G}{G}` 4/4 Legendary Elf Shaman with Flash.
 //!
 //! Oracle:

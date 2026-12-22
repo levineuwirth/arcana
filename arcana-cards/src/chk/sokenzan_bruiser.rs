@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sokenzan Bruiser — `{4}{R}` 3/3 Ogre Warrior with Mountainwalk.
 //!
 //! # Rules references

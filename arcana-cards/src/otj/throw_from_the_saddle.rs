@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Throw from the Saddle — `{1}{G}` sorcery. "Target creature you
 //! control gets +1/+1 until end of turn. Put a +1/+1 counter on it
 //! instead if it's a Mount. Then it deals damage equal to its power

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sailors' Bane — `{7}{U}{U}` 7/7 Dragon Turtle with Ward {4}.
 //!
 //! The cost-reduction static ("costs {1} less for each instant/sorcery/

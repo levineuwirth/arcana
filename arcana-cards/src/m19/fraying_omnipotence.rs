@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fraying Omnipotence — `{3}{B}{B}` sorcery. "Each player loses
 //! half their life, then discards half the cards in their hand, then
 //! sacrifices half the creatures they control of their choice. Round

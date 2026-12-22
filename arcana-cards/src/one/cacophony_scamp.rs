@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cacophony Scamp — `{R}` 1/1 Phyrexian Goblin Warrior. "Whenever this
 //! creature deals combat damage to a player, you may sacrifice it. If you
 //! do, proliferate." "When this creature dies, it deals damage equal to its

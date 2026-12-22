@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crash of Rhinos — `{6}{G}{G}` 8/4 Rhino with Trample.
 //!
 //! # Rules references

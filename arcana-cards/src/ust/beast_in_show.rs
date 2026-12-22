@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beast in Show — `{4}{G}{G}` 6/4 Beast with Trample.
 //!
 //! # Rules references

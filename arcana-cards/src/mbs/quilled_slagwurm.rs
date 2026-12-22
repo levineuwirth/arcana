@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quilled Slagwurm — vanilla 8/8 green creature for `{4}{G}{G}{G}`.
 //! A Phyrexian Wurm with no abilities; pure stats.
 

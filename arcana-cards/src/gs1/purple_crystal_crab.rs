@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Purple-Crystal Crab — `{1}{U}` 1/1 Creature — Crab.
 //! "When this creature dies, draw a card."
 

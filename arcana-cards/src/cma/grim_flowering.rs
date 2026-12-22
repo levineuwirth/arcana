@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grim Flowering — `{5}{G}` sorcery. "Draw a card for each creature
 //! card in your graveyard."
 

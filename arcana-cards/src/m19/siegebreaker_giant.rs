@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Siegebreaker Giant — `{3}{R}{R}` 6/3 Giant Warrior with Trample.
 //!
 //! * Trample.

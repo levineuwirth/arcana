@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amber Gristle O'Maul — `{3}{R}` 3/3 Legendary Dwarf Cleric with Haste.
 //! Whenever Amber Gristle O'Maul attacks, you may discard your hand. If you
 //! do, draw a card for each player being attacked.

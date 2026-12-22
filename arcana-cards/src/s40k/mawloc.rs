@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mawloc — `{X}{R}{G}` 2/2 Tyranid.
 //! Ravenous / Terror from the Deep keywords (no KeywordAbility variants, GAP'd).
 //! "Terror from the Deep — When this creature enters, it fights up to one

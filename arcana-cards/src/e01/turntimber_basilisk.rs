@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Turntimber Basilisk — `{1}{G}{G}` 2/1 green Basilisk.
 //!
 //! * Deathtouch (CR 702.2) — base keyword on this card.

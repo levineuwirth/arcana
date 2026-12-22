@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chaplain of Alms // Chapel Shieldgeist — `{W}` Creature — Human Cleric 1/1 (front) /
 //! Creature — Spirit Cleric (back). Transform (Disturb).
 //!

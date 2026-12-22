@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrap Welder — `{2}{R}` 3/3 Goblin Artificer.
 //! `{T}, Sacrifice an artifact with mana value X: Return target artifact card with mana
 //! value less than X from your graveyard to the battlefield. It gains haste until end of turn.`

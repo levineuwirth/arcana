@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! It Doesn't Add Up — `{3}{B}{B}` instant. "Return target creature card
 //! from your graveyard to the battlefield. Suspect it."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm Fleet Swashbuckler — `{1}{R}` 2/2 Human Pirate.
 //! Ascend.
 //! This creature has double strike as long as you have the city's

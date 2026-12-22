@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Absolver Thrull — `{3}{W}` 2/3 Creature — Thrull Cleric (white).
 //!
 //! * Haunt — the Haunt keyword-mechanic (exile-haunting on death) is not in

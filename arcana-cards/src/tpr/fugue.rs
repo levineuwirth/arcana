@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fugue — `{3}{B}{B}` sorcery. "Target player discards three cards."
 
 use arcana_core::effects::{DiscardChoice, Effect};

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ral's Outburst — `{2}{U}{R}` instant. "Ral's Outburst deals 3
 //! damage to any target. Look at the top two cards of your library.
 //! Put one of them into your hand and the other into your graveyard."

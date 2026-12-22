@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Edgar, Moonlit Sovereign — `{3}{G}{G}` 4/4 Legendary Creature — Werewolf Noble.
 //! Flash. At the beginning of your end step, if you didn't cast a spell this
 //! turn, put two +1/+1 counters on Edgar.

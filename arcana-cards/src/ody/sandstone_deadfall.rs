@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sandstone Deadfall — `{3}` artifact (Mirage).
 //! "{T}, Sacrifice two lands and this artifact: Destroy target
 //! attacking creature."

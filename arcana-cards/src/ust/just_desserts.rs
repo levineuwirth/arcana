@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Just Desserts — `{1}{R}` instant. "Just Desserts deals π damage to
 //! target creature." π rounds to 3 in MTG's integer damage model.
 

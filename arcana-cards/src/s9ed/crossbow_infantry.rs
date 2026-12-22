@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crossbow Infantry — `{1}{W}` 1/1 Human Soldier Archer.
 //! `{T}: This creature deals 1 damage to target attacking or blocking creature.`
 //! The combat-state restriction is expressed via

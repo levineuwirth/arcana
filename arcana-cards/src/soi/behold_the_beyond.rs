@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Behold the Beyond — `{5}{B}{B}` sorcery. "Discard your hand. Search
 //! your library for three cards, put them into your hand, then
 //! shuffle."

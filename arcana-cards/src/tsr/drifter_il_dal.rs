@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drifter il-Dal — `{U}` 2/1 blue Human Wizard with Shadow.
 //! "At the beginning of your upkeep, sacrifice this creature unless you pay {U}."
 

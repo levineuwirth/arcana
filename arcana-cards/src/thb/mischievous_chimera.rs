@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mischievous Chimera — `{U}{R}` 2/2 Enchantment Creature — Chimera with
 //! Flying.
 //! Whenever you cast your first spell during each opponent's turn, this

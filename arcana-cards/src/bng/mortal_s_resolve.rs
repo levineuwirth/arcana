@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mortal's Resolve — `{1}{G}` instant. "Target creature gets +1/+1
 //! and gains indestructible until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon's Herald — `{R}` 1/1 red Goblin Shaman.
 //! "{2}{R}, {T}, Sacrifice a black creature, a red creature, and a green
 //! creature: Search your library for a card named Hellkite Overlord, put it

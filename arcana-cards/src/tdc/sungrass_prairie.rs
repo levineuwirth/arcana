@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sungrass Prairie — nonbasic land (Odyssey, 2001).
 //! "{1}, {T}: Add {G}{W}."
 

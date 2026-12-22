@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Eleventh Hour — `{3}{U}` blue Enchantment — Saga.
 //! I — Search your library for a Doctor card, reveal it, put it into your
 //!     hand, then shuffle.

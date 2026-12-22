@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moria Scavenger — `{1}{B}{R}` 1/4 Creature — Orc Rogue.
 //!
 //! * Deathtouch, haste (keywords).

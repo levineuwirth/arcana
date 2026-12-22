@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barbed Field — `{2}{R}{R}` enchantment — Aura.
 //! "Enchant land. Enchanted land has '{T}: This land deals 1 damage to any
 //!  target.'"

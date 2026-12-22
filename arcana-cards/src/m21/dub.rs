@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dub — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2, has first strike, and is
 //!  a Knight in addition to its other types."

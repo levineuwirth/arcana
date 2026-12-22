@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scion of Oona — `{2}{U}` 1/1 Faerie Soldier.
 //!
 //! Flash

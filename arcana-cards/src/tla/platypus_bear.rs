@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Platypus-Bear — `{1}{G/U}` 2/3 Platypus Bear with Defender.
 //! "When this creature enters, mill two cards."
 //! "As long as there is a Lesson card in your graveyard, this creature can

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mizzium Meddler — `{2}{U}` 1/4 Vedalken Wizard with Flash.
 //! "When this creature enters, you may change a target of target spell
 //! or ability to this creature." The retarget effect is not expressible

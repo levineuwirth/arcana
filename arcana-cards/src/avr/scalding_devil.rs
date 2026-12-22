@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scalding Devil — `{1}{R}` 1/1 Creature — Devil.
 //! `{2}{R}: This creature deals 1 damage to target player or planeswalker.`
 

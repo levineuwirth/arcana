@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brink of Madness — `{2}{B}{B}` enchantment.
 //! "At the beginning of your upkeep, if you have no cards in hand,
 //! sacrifice this enchantment and target opponent discards their

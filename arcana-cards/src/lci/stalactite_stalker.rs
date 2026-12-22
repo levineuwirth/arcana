@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stalactite Stalker — `{B}` 1/1 Goblin Rogue with Menace.
 //! "At the beginning of your end step, if you descended this turn, put a +1/+1
 //!  counter on this creature.

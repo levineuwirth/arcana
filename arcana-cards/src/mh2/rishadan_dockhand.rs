@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rishadan Dockhand — `{U}` 1/2 Merfolk with Islandwalk.
 //! "{1}, {T}: Tap target land."
 

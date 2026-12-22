@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kindly Customer — `{1}{W}` 1/1 white creature. "When this creature enters,
 //! draw a card."
 

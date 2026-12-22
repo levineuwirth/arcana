@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Simic Ragworm — `{3}{G}` 3/3 Worm.
 //! `{U}: Untap this creature.`
 

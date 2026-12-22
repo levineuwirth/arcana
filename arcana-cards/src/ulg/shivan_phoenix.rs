@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shivan Phoenix — `{4}{R}{R}` 3/4 Phoenix (R) with Flying.
 //! When this creature dies, return it to its owner's hand.
 

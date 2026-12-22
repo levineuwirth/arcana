@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Broken Bond — `{1}{G}` sorcery. "Destroy target artifact or
 //! enchantment. You may put a land card from your hand onto the
 //! battlefield."

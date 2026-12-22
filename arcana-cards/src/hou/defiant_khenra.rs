@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defiant Khenra — vanilla 2/2 red creature for `{1}{R}`. A Jackal Warrior
 //! with no abilities; pure stats used as a baseline red aggro body.
 

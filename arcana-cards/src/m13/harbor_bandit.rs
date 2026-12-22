@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harbor Bandit — `{2}{B}` 2/2 Creature — Human Rogue.
 //!
 //! * This creature gets +1/+1 as long as you control an Island. (Pure static

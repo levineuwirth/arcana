@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rootrunner — `{2}{G}{G}` 3/3 green Spirit.
 //!
 //! `{G}{G}`, Sacrifice this creature: Put target land on top of its

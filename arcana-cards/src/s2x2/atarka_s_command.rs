@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atarka's Command — `{R}{G}` instant. "Choose two — Your opponents
 //! can't gain life this turn; Atarka's Command deals 3 damage to each
 //! opponent; You may put a land card from your hand onto the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nesting Wurm — `{4}{G}{G}` 4/3 Creature — Wurm with Trample.
 //!
 //! Oracle text:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witch Enchanter // Witch-Blessed Meadow — `{3}{W}` Creature — Human Warlock 2/2 (white).
 //! Front face: When this creature enters, destroy target artifact or enchantment an opponent controls.
 //! Back face (Land): As this land enters, you may pay 3 life. If you don't, it enters tapped.

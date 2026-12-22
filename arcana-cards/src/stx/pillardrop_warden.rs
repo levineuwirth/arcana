@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pillardrop Warden — `{3}{R}` 1/5 Spirit Dwarf with Reach.
 //!
 //! "{2}, {T}, Sacrifice this creature: Return target instant or sorcery

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Packsong Pup — `{1}{G}` 1/1 Wolf.
 //! "At the beginning of combat on your turn, if you control another Wolf
 //! or Werewolf, put a +1/+1 counter on this creature." +

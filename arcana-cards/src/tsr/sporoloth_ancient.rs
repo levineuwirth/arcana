@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sporoloth Ancient — `{3}{G}{G}` 4/4 Fungus.
 //!
 //! * At the beginning of your upkeep, put a spore counter on this creature.

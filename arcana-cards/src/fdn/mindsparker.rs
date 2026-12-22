@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindsparker — `{1}{R}{R}` 3/2 Elemental with First strike.
 //! Whenever an opponent casts a white or blue instant or sorcery spell, this
 //! creature deals 2 damage to that player.

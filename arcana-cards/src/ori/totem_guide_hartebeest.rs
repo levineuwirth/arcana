@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Totem-Guide Hartebeest — `{4}{W}` 2/5 white Antelope creature.
 //! "When this creature enters, you may search your library for an
 //! Aura card, reveal it, put it into your hand, then shuffle."

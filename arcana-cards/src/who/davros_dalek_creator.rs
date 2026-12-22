@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Davros, Dalek Creator — `{1}{U}{B}{R}` 3/4 Legendary Artifact Creature —
 //! Alien Scientist with Menace.
 //! "At the beginning of your end step, create a 3/3 black Dalek artifact

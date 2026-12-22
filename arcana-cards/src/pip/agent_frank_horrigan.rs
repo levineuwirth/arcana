@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agent Frank Horrigan — `{5}{B}{G}` Legendary 8/6 Mutant Warrior with
 //! Trample.
 //! Trample

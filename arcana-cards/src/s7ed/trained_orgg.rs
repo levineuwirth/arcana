@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trained Orgg — vanilla 6/6 red creature for `{6}{R}`. No
 //! abilities; pure stats. A massive Orgg from the Mirage set.
 

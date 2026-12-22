@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Revive — `{1}{G}` sorcery. "Return target green card from your
 //! graveyard to your hand."
 

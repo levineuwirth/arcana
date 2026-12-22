@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fulminous Forte — `{2}{R}` Instant.
 //! "Choose one —
 //! • Fulminous Forte deals 1 damage to each creature and planeswalker your

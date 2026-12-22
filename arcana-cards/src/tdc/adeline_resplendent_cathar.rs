@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adeline, Resplendent Cathar — `{1}{W}{W}` */4 Legendary Creature —
 //! Human Knight with Vigilance.
 //!

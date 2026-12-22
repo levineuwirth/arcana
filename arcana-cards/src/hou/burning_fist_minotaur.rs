@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burning-Fist Minotaur — `{1}{R}` 2/1 Minotaur Wizard with First strike.
 //! "{1}{R}, Discard a card: This creature gets +2/+0 until end of turn."
 

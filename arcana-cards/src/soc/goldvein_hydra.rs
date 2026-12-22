@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goldvein Hydra — `{X}{G}` 0/0 green Hydra with Vigilance, Trample, Haste.
 //!
 //! Oracle:

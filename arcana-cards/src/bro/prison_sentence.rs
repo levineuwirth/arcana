@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prison Sentence — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, scry 2. Enchanted creature
 //!  can't attack or block, and its activated abilities can't be activated."

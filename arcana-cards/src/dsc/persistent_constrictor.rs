@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Persistent Constrictor — `{4}{B}` 5/3 Zombie Snake with Persist.
 //!
 //! Oracle text:

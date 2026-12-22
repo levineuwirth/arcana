@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tideshaper Mystic — `{U}` 1/1 blue Merfolk Wizard.
 //! "{T}: Target land becomes the basic land type of your choice until end of turn.
 //! Activate only during your turn."

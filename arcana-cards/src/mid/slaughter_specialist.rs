@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slaughter Specialist — `{1}{B}` 3/3 Vampire Warrior.
 //! "When this creature enters, each opponent creates a 1/1 white Human
 //! creature token." and "Whenever a creature an opponent controls dies,

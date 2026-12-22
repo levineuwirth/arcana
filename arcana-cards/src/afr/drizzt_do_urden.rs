@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drizzt Do'Urden — `{3}{G}{W}` 3/3 legendary Elf Ranger with Double strike.
 //! When Drizzt enters, create Guenhwyvar, a legendary 4/1 green Cat token
 //! with trample.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cemetery Recruitment — `{1}{B}` sorcery. "Return target creature
 //! card from your graveyard to your hand. If it's a Zombie card, draw
 //! a card."

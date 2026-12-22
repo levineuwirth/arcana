@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Argothian Opportunist — `{2}{G}` 3/2 Human Scout. "When this
 //! creature enters, create a tapped Powerstone token." ETB trigger
 //! that produces a colorless Powerstone artifact token.

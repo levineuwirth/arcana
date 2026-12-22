@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toggo, Goblin Weaponsmith — `{2}{R}` 2/2 Legendary Goblin Artificer.
 //! Landfall — Whenever a land you control enters, create a colorless Equipment
 //! artifact token named Rock with "Equipped creature has '{1}, {T}, Sacrifice

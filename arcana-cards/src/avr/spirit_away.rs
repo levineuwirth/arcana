@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirit Away — `{5}{U}{U}` enchantment — Aura (Saviors of Kamigawa).
 //! "Enchant creature. You control enchanted creature. Enchanted creature
 //!  gets +2/+2 and has flying."

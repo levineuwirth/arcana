@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vulshok Heartstoker — `{2}{R}` 2/2 Human Shaman. "When this
 //! creature enters, target creature gets +2/+0 until end of turn."
 //! ETB trigger with a single creature target and a pump effect.

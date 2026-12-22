@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baloth Packhunter — `{3}{G}` 3/3 green Creature — Beast.
 //!
 //! Trample

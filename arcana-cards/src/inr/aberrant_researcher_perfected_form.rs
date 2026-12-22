@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aberrant Researcher // Perfected Form —
 //! `{3}{U}` blue Human Insect creature 3/2 with Flying (front).
 //!

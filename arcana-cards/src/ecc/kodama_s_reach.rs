@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kodama's Reach — `{2}{G}` Sorcery — Arcane. "Search your library for up
 //! to two basic land cards, reveal those cards, put one onto the
 //! battlefield tapped and the other into your hand, then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soratami Mirror-Mage — `{3}{U}` 2/1 Moonfolk Wizard.
 //! Flying.
 //! {3}, Return three lands you control to their owner's hand: Return

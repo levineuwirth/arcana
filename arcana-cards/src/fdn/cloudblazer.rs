@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloudblazer — `{3}{W}{U}` 2/2 Human Scout with Flying.
 //! "When this creature enters, you gain 2 life and draw two cards."
 

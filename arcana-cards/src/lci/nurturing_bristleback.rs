@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nurturing Bristleback — `{5}{G}{G}` 5/5 Dinosaur.
 //! "When this creature enters, create a 3/3 green Dinosaur creature token.
 //! Forestcycling {2}."

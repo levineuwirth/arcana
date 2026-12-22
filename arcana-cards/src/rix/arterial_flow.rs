@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arterial Flow — `{1}{B}{B}` sorcery. "Each opponent discards two
 //! cards. If you control a Vampire, each opponent loses 2 life and
 //! you gain 2 life."

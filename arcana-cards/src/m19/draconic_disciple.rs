@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Draconic Disciple — `{1}{R}{G}` 2/2 red/green Human Shaman.
 //!
 //! * `{T}: Add one mana of any color.`

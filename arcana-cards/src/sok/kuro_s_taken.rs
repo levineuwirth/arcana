@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kuro's Taken — `{1}{B}` 1/1 black Rat Samurai with Bushido 1.
 //! {1}{B}: Regenerate this creature.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stampeding Scurryfoot — `{G}` 1/1 green Mouse.
 //! Exhaust — `{3}{G}`: Put a +1/+1 counter on this creature. Create a 3/3
 //! green Elephant creature token. (Activate each exhaust ability only once.)

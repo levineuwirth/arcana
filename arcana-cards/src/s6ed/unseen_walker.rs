@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unseen Walker — `{1}{G}` 1/1 Dryad with Forestwalk.
 //! {1}{G}{G}: Target creature gains forestwalk until end of turn.
 

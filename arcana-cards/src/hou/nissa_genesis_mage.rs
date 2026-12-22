@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nissa, Genesis Mage — `{5}{G}{G}` Legendary Planeswalker — Nissa.
 //! Starting loyalty 5 (oracle).
 //!

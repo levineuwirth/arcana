@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Virulent Plague — `{2}{B}` enchantment. "Creature tokens get
 //! -2/-2."
 //!

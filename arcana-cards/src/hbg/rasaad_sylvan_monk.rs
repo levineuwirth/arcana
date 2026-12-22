@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rasaad, Sylvan Monk — `{2}{G}{W}` 4/4 legendary green/white Human Monk. "When
 //! Rasaad, Sylvan Monk dies, create two 2/2 green Boar creature tokens."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flitterwing Nuisance — `{U}` 2/2 Faerie Rogue (U) with Flying.
 //! This creature enters with a -1/-1 counter on it. (GAP — enters-with
 //! counter static not expressible.)

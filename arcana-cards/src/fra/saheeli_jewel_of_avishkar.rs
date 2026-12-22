@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saheeli, Jewel of Avishkar — `{2}{U}{R}` 2/4 Legendary Human Artificer.
 //! "Thopters you control have haste.
 //! Whenever you cast a noncreature spell, create a 1/1 colorless Thopter artifact creature token with flying."

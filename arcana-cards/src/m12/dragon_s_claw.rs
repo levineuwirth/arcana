@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon's Claw — `{2}` artifact (Mirrodin).
 //! "Whenever a player casts a red spell, you may gain 1 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forest — basic land. `{T}: Add {G}.`
 
 use arcana_core::effects::Effect;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightbringer — `{2}{W}` 2/2 Kor Rebel.
 //! `{T}, Sacrifice this creature: Exile target black creature.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akki Coalflinger — `{1}{R}{R}` 2/2 Goblin Shaman.
 //! First strike.
 //! {R}, {T}: Attacking creatures gain first strike until end of turn.

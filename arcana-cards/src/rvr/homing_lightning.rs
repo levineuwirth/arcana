@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Homing Lightning — `{2}{R}{R}` instant. "Homing Lightning deals 4
 //! damage to target creature and each other creature with the same
 //! name as that creature." 'Each creature with the same name' isn't

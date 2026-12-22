@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elspeth, Knight-Errant — `{2}{W}{W}` Legendary Planeswalker — Elspeth,
 //! starting loyalty 4.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Base Camp — nonbasic land (Alchemy rebalance).
 //! "{T}: Add {C}." and "{T}: Add one mana of any color. Spend this mana only
 //! to cast a Cleric, Rogue, Warrior, or Wizard spell or to activate an

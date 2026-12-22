@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hinterland Sanctifier — `{W}` 1/2 white Creature — Rabbit Cleric.
 //! "Whenever another creature you control enters, you gain 1 life."
 

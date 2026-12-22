@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravine Raider — `{B}` 1/1 Lizard Rogue with Menace.
 //! {1}{B}: This creature gets +1/+1 until end of turn.
 

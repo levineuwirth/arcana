@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ironroot Warlord — `{1}{G}{W}` */5 Treefolk Soldier.
 //!
 //! * "Ironroot Warlord's power is equal to the number of creatures you

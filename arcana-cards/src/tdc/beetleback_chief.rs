@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beetleback Chief — `{2}{R}{R}` 2/2 red creature (Goblin Warrior).
 //! "When this creature enters, create two 1/1 red Goblin creature
 //! tokens."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xenagos's Strike — sorcery. "Xenagos's Strike deals 4 damage to
 //! each player." A no-target each-player burn spell.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nyxborn Colossus — vanilla 6/7 green enchantment creature for `{3}{G}{G}{G}`.
 //! No abilities; pure stats.
 

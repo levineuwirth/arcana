@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elrond, Lord of Rivendell — `{2}{U}` 3/2 legendary blue Elf Noble creature.
 //! "Whenever Elrond or another creature you control enters, scry 1. If this
 //! is the second time this ability has resolved this turn, the Ring tempts you."

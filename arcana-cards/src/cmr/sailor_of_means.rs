@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sailor of Means — `{2}{U}` 1/4 blue Human Pirate. "When this creature
 //! enters, create a Treasure token."
 

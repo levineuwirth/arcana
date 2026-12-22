@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vengeful Townsfolk — `{2}{W}` 3/3 white Creature — Human Citizen.
 //! "Whenever one or more other creatures you control die, put a +1/+1 counter
 //! on this creature."

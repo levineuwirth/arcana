@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thran Tome — `{4}` artifact — Book.
 //! "{5}, {T}: Reveal the top three cards of your library. Target
 //! opponent chooses one of those cards. Put that card into your

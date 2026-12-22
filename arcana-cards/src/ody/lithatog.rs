@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lithatog — `{1}{R}{G}` 1/2 Creature — Atog.
 //! Sacrifice an artifact: This creature gets +1/+1 until end of turn.
 //! Sacrifice a land: This creature gets +1/+1 until end of turn.

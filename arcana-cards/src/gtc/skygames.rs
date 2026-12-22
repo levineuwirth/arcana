@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skygames — `{1}{U}` enchantment — Aura.
 //! "Enchant land. Enchanted land has \"{T}: Target creature gains flying
 //!  until end of turn. Activate only as a sorcery.\""

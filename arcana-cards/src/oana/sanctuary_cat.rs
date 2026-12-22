@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctuary Cat — vanilla 1/2 white creature for `{W}`.
 //! No abilities; pure stats.
 

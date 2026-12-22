@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Backup Agent — `{1}{W}` 1/1 white Creature — Human Citizen.
 //! "When this creature enters, put a +1/+1 counter on target creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sleeper's Guile — `{2}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has fear. When this Aura is put
 //!  into a graveyard from the battlefield, return it to its owner's hand."

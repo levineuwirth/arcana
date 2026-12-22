@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twisted Embrace — `{2}{B}{B}` enchantment — Aura.
 //! "Enchant artifact or creature you control. When this Aura enters, destroy
 //!  target creature or planeswalker an opponent controls. As long as enchanted

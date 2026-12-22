@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murasa Pyromancer — `{4}{R}{R}` 3/2 red Human Shaman Ally.
 //! "Whenever this creature or another Ally you control enters, you may have
 //! this creature deal damage to target creature equal to the number of Allies

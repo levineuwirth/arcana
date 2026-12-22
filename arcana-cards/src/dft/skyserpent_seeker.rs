@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyserpent Seeker — `{G}{U}` 1/1 Snake with Flying and Deathtouch.
 //! "Exhaust — {4}: Reveal cards from the top of your library until you reveal
 //! two land cards. Put those land cards onto the battlefield tapped and the

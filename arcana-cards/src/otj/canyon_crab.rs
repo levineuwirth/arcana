@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Canyon Crab — `{1}{U}` 0/5 Crab (U).
 //!
 //! * {1}{U}: This creature gets +2/-2 until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fallaji Archaeologist — `{1}{U}` 0/3 blue Creature — Human Scout.
 //! "When this creature enters, mill three cards. You may put a noncreature,
 //! nonland card from among the cards milled this way into your hand. If you

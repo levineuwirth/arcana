@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Water Maro — `{1}{W}{U}{G}` */* Legendary Creature — Elemental.
 //! "When you cast The Water Maro, create a token that's a copy of it, except
 //!  the copy isn't legendary."

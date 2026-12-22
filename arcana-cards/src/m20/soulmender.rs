@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulmender — `{W}` 1/1 Human Cleric.
 //! `{T}: You gain 1 life.`
 

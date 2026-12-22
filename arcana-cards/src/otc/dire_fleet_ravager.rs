@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dire Fleet Ravager — `{3}{B}{B}` 4/4 Orc Pirate Wizard with Menace
 //! and Deathtouch.
 //!

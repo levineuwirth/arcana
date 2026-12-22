@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zoetic Glyph — `{2}{U}` enchantment — Aura.
 //! "Enchant artifact. Enchanted artifact is a Golem creature with base
 //!  power and toughness 5/4 in addition to its other types. When this

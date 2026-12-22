@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Negate — `{1}{U}` instant. Counter target noncreature spell.
 
 use arcana_core::effects::Effect;

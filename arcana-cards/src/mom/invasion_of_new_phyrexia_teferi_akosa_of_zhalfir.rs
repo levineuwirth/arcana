@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of New Phyrexia // Teferi Akosa of Zhalfir
 //!
 //! Front: `{X}{W}{U}` Battle — Siege with 5 defense counters.

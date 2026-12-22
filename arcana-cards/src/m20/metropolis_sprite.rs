@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Metropolis Sprite — `{1}{U}` 1/2 blue Creature — Faerie Rogue.
 //!
 //! Flying

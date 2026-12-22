@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oros, the Avenger — `{3}{R}{W}{B}` 6/6 Legendary Dragon with Flying.
 //! "Whenever Oros deals combat damage to a player, you may pay {2}{W}.
 //! If you do, Oros deals 3 damage to each nonwhite creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectral Shepherd — `{2}{W}` 2/2 Creature — Spirit.
 //! Flying.
 //! {1}{U}: Return target Spirit you control to its owner's hand.

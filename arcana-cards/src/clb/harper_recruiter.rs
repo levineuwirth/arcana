@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harper Recruiter — `{2}{W}` 3/1 Human Warrior with Flying.
 //! "Whenever this creature attacks, look at the top four cards of your library.
 //!  You may reveal a Cleric card, a Rogue card, a Warrior card, and/or a Wizard

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vitu-Ghazi Guildmage — `{G}{W}` 2/2 Dryad Shaman.
 //! "{4}{G}{W}: Create a 3/3 green Centaur creature token."
 //! The "{2}{G}{W}: Populate" ability (copy a creature token you control,

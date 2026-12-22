@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horde of Boggarts — `{3}{R}` */* Goblin.
 //! Menace.
 //! "Horde of Boggarts's power and toughness are each equal to the

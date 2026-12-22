@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disciples of Gix — `{4}{B}{B}` 4/4 black Phyrexian Human. "When this creature
 //! enters, search your library for up to three artifact cards, put them into your
 //! graveyard, then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hei Bai, Spirit of Balance — `{2}{W/B}{W/B}` 3/3 Legendary Creature — Bear Spirit.
 //!
 //! * Whenever Hei Bai enters or attacks, you may sacrifice another creature or

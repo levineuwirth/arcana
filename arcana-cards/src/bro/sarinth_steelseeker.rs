@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarinth Steelseeker — `{1}{G}` 1/2 green Human Artificer Scout.
 //! "Whenever an artifact you control enters, look at the top card of
 //! your library. If it's a land card, you may reveal it and put it into

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rushwood Elemental — `{G}{G}{G}{G}{G}` 4/4 Elemental.
 //! Trample.
 //! At the beginning of your upkeep, you may put a +1/+1 counter on this

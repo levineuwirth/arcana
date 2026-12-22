@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tale's End — `{1}{U}` instant. "Counter target activated ability,
 //! triggered ability, or legendary spell."
 

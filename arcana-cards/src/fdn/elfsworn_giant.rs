@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elfsworn Giant — `{3}{G}{G}` 5/3 Giant with Reach.
 //! Landfall — "Whenever a land you control enters, create a 1/1 green
 //! Elf Warrior creature token."

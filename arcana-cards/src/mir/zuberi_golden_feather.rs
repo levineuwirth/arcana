@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zuberi, Golden Feather — `{4}{W}` 3/3 Legendary Creature — Griffin.
 //! Flying.
 //! Other Griffin creatures get +1/+1. (Static anthem — GAP'd: a pure

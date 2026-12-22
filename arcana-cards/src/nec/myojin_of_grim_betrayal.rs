@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myojin of Grim Betrayal — `{5}{B}{B}{B}` 5/2 Legendary Spirit.
 //! Enters with an indestructible counter if cast from hand.
 //! Remove an indestructible counter: put onto the battlefield under your

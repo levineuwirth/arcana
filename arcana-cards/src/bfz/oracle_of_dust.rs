@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oracle of Dust — `{4}{U}` 3/5 Eldrazi Processor (Devoid, colorless).
 //!
 //! Devoid (this card has no color)

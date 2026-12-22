@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dracoplasm — `{U}{R}` 0/0 Shapeshifter with Flying.
 //! "As this creature enters, sacrifice any number of creatures. This
 //! creature's power becomes the total power of those creatures and its

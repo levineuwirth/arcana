@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daxos, Blessed by the Sun — `{W}{W}` 2/* Legendary Enchantment Creature — Demigod.
 //! "Daxos's toughness is equal to your devotion to white." (Self-CDA wired
 //!  at Layer 7a via `ContinuousEffect::self_pt_cda`; power stays the printed 2.)

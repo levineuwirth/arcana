@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nyxborn Eidolon — `{1}{B}` 2/1 black Enchantment Creature — Spirit.
 //! GAP: Bestow is not in the usable KeywordAbility surface for this card
 //! class, and "Enchanted creature gets +2/+1" is a static aura buff with no

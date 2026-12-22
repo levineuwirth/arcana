@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulbound Guardians — `{4}{W}` 4/5 Kor Spirit with Defender and Flying.
 //! A large defensive flyer that cannot attack due to Defender.
 //!

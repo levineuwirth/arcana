@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xu-Ifit, Osteoharmonist — `{1}{B}{B}` 2/3 Legendary Creature — Human Wizard.
 //! `{T}: Return target creature card from your graveyard to the battlefield. It's a Skeleton
 //!  in addition to its other types and has no abilities. Activate only as a sorcery.`

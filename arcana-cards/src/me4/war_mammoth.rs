@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! War Mammoth — `{3}{G}` 3/3 Elephant with Trample.
 
 use arcana_core::effects::KeywordAbility;

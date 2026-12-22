@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightveil Sprite — `{1}{U}` 1/2 Creature — Faerie Rogue.
 //! Flying.
 //! Whenever this creature attacks, surveil 1.

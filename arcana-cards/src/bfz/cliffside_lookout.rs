@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cliffside Lookout — `{W}` 1/1 white Kor Scout Ally.
 //! "{4}{W}: Creatures you control get +1/+1 until end of turn."
 

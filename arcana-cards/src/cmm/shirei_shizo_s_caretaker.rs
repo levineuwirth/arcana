@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shirei, Shizo's Caretaker — `{4}{B}` 2/2 Legendary Spirit.
 //! "Whenever a creature with power 1 or less is put into your graveyard
 //! from the battlefield, you may return that card to the battlefield

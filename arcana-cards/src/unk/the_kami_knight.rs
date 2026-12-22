@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Kami Knight — `{2}{W}` 3/3 Legendary Creature — Spirit Warrior (W).
 //!
 //! Both printed abilities are pure static continuous abilities with no

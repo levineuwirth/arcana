@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gates Ablaze — `{2}{R}` sorcery. "Gates Ablaze deals X damage to
 //! each creature, where X is the number of Gates you control."
 

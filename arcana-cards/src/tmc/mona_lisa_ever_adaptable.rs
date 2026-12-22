@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mona Lisa, Ever Adaptable — `{3}{G}` 4/4 legendary green Lizard Mutant. "Whenever
 //! a player casts a creature spell, you create a Mutagen token. (It's an artifact…)"
 //! GAP: Mutagen token is not a standard token recipe; using a plain artifact token.

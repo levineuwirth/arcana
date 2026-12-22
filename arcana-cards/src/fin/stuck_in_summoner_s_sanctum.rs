@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stuck in Summoner's Sanctum — `{2}{U}` enchantment — Aura.
 //! "Flash. Enchant artifact or creature. When this Aura enters, tap enchanted
 //!  permanent. Enchanted permanent doesn't untap during its controller's untap

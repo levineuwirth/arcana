@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vraska's Conquistador — `{1}{B}` 2/1 black Creature — Vampire Soldier.
 //! "Whenever this creature attacks or blocks, if you control a Vraska
 //! planeswalker, target opponent loses 2 life and you gain 2 life."

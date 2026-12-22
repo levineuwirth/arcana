@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kalonian Twingrove — `{5}{G}` */* Treefolk Warrior.
 //!
 //! * Kalonian Twingrove's power and toughness are each equal to the number of

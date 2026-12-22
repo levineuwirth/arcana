@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mer-Ek Nightblade — `{3}{B}` 2/3 Creature — Orc Assassin.
 //!
 //! * Outlast {B} — "{B}, {T}: Put a +1/+1 counter on this creature. Outlast only

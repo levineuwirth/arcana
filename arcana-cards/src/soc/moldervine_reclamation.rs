@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moldervine Reclamation — `{3}{B}{G}` enchantment (Core Set 2020).
 //! "Whenever a creature you control dies, you gain 1 life and draw a
 //! card."

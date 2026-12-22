@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Denry Klin, Editor in Chief — `{2}{W}{U}` 2/2 Legendary Cat Advisor.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guise of Fire — `{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/-1 and attacks each
 //! combat if able."

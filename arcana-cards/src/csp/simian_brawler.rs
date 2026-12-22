@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Simian Brawler — `{3}{G}` 3/3 green Ape Warrior.
 //! "Discard a land card: This creature gets +1/+1 until end of turn."
 //! "Discard a land card" cost modeled via `discard_other` (land-card filter).

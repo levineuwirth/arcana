@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanguine Praetor — `{6}{B}{B}` 7/5 Avatar Praetor.
 //! `{B}, Sacrifice a creature: Destroy each creature with the same mana value as the sacrificed creature.`
 //! GAP: "sacrifice a creature" (not self) as cost — using self-sacrifice as approximation.

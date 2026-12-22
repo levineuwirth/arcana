@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vedalken Infuser — `{3}{U}` 1/4 blue creature. "At the beginning of your
 //! upkeep, you may put a charge counter on target artifact."
 

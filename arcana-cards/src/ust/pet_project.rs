@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pet Project — artifact — Contraption (no mana cost).
 //! "Whenever you crank this Contraption, put target creature card from
 //! an opponent's graveyard onto the battlefield under your control."

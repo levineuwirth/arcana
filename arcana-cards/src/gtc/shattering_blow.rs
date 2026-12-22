@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shattering Blow — `{1}{R/W}` instant. "Exile target artifact."
 
 use arcana_core::effects::Effect;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spike Breeder — `{3}{G}` 0/0 Spike. Enters with three +1/+1
 //! counters.
 //! "{2}, Remove a +1/+1 counter from this creature: Put a +1/+1

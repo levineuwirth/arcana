@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nefarious Imp — `{2}{B}` 2/1 Creature — Imp.
 //! Flying.
 //! Whenever one or more permanents you control leave the battlefield,

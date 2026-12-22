@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chartooth Cougar — `{5}{R}` 4/4 Creature — Cat Beast.
 //!
 //! Oracle:

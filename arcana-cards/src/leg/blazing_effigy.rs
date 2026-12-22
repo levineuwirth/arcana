@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blazing Effigy — `{1}{R}` 0/3 red Elemental creature. "When this
 //! creature dies, it deals X damage to target creature, where X is 3
 //! plus the amount of damage dealt to this creature this turn by other

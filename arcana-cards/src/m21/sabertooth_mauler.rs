@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sabertooth Mauler — `{3}{G}` 3/3 Cat.
 //! "At the beginning of your end step, if a creature died this turn, put
 //! a +1/+1 counter on this creature and untap it."

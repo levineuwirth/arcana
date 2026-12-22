@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kethis, the Hidden Hand — `{W}{B}{G}` 3/4 legendary Elf Advisor.
 //! "Legendary spells you cast cost {1} less to cast." "Exile two
 //! legendary cards from your graveyard: Until end of turn, each

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Masked Gorgon — `{4}{B}` 5/5 Gorgon.
 //! Green creatures and white creatures have protection from Gorgons. (static — GAP)
 //! Threshold — This creature has protection from green and from white as

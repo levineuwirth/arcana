@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overgrown Pest — `{2}{G}` 2/2 green Creature — Pest.
 //! When this creature enters, look at the top five cards of your library. You may reveal a land or
 //! double-faced card from among them and put that card into your hand. Put the rest on the bottom.

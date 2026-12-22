@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aerial Guide — `{2}{U}` 2/2 blue Drake with Flying.
 //!
 //! * Flying (keyword line).

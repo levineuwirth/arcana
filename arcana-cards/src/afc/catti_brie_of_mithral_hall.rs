@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Catti-brie of Mithral Hall — `{G}{W}` 2/2 Legendary Human Archer
 //! with First strike and Reach.
 //! "Whenever Catti-brie attacks, put a +1/+1 counter on it for each

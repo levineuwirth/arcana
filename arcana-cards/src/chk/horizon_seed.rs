@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horizon Seed — `{4}{W}` 2/1 Creature — Spirit.
 //! "Whenever you cast a Spirit or Arcane spell, regenerate target creature."
 //! GAP: Spirit/Arcane type filter not expressible; using Any-caster SpellCast as closest.

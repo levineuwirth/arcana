@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nesting Dragon — `{3}{R}{R}` 5/4 Creature — Dragon.
 //! Flying.
 //! Landfall — Whenever a land you control enters, create a 0/2 red Dragon

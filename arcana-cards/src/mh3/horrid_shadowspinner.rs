@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horrid Shadowspinner — `{1}{U}{B}` 2/3 Horror with Lifelink.
 //! "Whenever this creature attacks, you may draw cards equal to its
 //! power. If you do, discard that many cards."

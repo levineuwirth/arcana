@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Genestealer Patriarch — `{4}{U}` 4/4 Tyranid.
 //!
 //! Oracle:

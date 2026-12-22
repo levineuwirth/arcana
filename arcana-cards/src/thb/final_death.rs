@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Final Death — `{4}{B}` instant. "Exile target creature."
 
 use arcana_core::effects::Effect;

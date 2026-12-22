@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Rani — `{1}{U}{B}{R}` 3/4 Legendary Time Lord Scientist.
 //!
 //! Oracle:

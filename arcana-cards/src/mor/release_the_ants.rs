@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Release the Ants — `{1}{R}` instant. "Release the Ants deals 1
 //! damage to any target. Clash with an opponent. If you win, return
 //! Release the Ants to its owner's hand."

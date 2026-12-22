@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saprazzan Raider — `{2}{U}` 1/2 blue Merfolk.
 //! "When this creature becomes blocked, return it to its owner's hand."
 

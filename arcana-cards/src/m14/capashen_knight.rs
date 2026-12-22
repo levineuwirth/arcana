@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Capashen Knight — `{1}{W}` 1/1 Human Knight with First strike.
 //! `{1}{W}: This creature gets +1/+0 until end of turn.`
 

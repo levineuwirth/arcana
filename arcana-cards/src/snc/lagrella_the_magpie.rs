@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lagrella, the Magpie — `{G}{W}{U}` 2/3 Legendary Human Soldier.
 //! "When Lagrella enters, exile any number of other target creatures controlled by different players until Lagrella leaves the battlefield. When an exiled card enters under your control this way, put two +1/+1 counters on it."
 //! GAP: "any number of targets" and "until Lagrella leaves" replacement-exile pattern not fully expressible; using single target exile as approximation.

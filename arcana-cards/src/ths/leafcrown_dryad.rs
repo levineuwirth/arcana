@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leafcrown Dryad — `{1}{G}` 2/2 Enchantment Creature — Nymph Dryad
 //! with Reach.
 //!

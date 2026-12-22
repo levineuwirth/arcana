@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gandalf, White Rider — `{3}{W}` 3/3 Legendary Avatar Wizard.
 //!
 //! Vigilance.

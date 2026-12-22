@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistfire Adept — `{3}{U}` 3/3 Human Monk.
 //! Prowess. — GAP: Prowess is not in the implemented keyword surface for this
 //! card class.

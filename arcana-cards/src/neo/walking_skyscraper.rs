@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Walking Skyscraper — `{8}` 8/8 Artifact Creature — Construct with Trample.
 //! Cost-reduction static and conditional-hexproof static are GAPs.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Wise Mothman — `{1}{B}{G}{U}` 3/3 Legendary Insect Mutant. Flying.
 //! "Whenever The Wise Mothman enters or attacks, each player gets a rad counter."
 //!  — split into an enters trigger and an attacks trigger; rad counters go on

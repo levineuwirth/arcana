@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psychic Venom — `{1}{U}` enchantment — Aura.
 //! "Enchant land. Whenever enchanted land becomes tapped, this Aura deals
 //!  2 damage to that land's controller."

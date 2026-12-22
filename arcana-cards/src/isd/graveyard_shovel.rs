@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Graveyard Shovel — `{2}` artifact.
 //! "{2}, {T}: Target player exiles a card from their graveyard. If it's a
 //! creature card, you gain 2 life." The targeted player's own choice of a

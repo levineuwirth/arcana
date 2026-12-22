@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firion, Wild Rose Warrior — `{2}{R}` 3/3 Legendary Human Rebel Warrior (red).
 //! Equipped creatures you control have haste.
 //! Whenever a nontoken Equipment you control enters, create a token that's a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabaretti Courtyard — nonbasic land (Streets of New Capenna, 2022).
 //! "When this land enters, sacrifice it. When you do, search your
 //! library for a basic Mountain, Forest, or Plains card, put it onto

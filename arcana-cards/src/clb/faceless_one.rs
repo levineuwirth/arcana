@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faceless One — `{5}` 3/3 Legendary Enchantment Creature — Background.
 //!
 //! Oracle:

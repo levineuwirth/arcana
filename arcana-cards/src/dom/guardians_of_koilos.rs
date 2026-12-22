@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardians of Koilos — `{5}` 4/4 colorless Artifact Creature — Construct.
 //! "When this creature enters, you may return another target historic
 //! permanent you control to its owner's hand."

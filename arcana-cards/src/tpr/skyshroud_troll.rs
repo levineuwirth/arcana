@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyshroud Troll — `{2}{G}{G}` 3/3 Creature — Troll Giant.
 //! `{1}{G}: Regenerate this creature.`
 

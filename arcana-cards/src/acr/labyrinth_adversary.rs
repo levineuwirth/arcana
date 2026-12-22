@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Labyrinth Adversary — `{3}{R}` 4/3 red Minotaur.
 //! Trample.
 //! Whenever you attack, you may pay {1}{R}. When you do, target creature

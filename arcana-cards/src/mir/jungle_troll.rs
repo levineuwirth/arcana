@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jungle Troll — `{1}{R}{G}` 2/1 Creature — Troll.
 //!
 //! Oracle:

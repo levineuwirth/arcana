@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raucous Audience — `{1}{G}` 2/1 Human Citizen.
 //! `{T}: Add {G}. If you control a creature with power 4 or greater, add {G}{G} instead.`
 

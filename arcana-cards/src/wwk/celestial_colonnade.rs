@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celestial Colonnade — Worldwake-style creature-land. "This land enters tapped." Taps for
 //! its colors, and "{3}{W}{U}: until end of turn this land becomes a 4/4
 //! creature with flying, vigilance. It's still a land." Animation reuses the

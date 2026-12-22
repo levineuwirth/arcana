@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Omnath, Locus of Creation — `{R}{G}{W}{U}` 4/4 Legendary Creature — Elemental
 //! (colors G/R/U/W). Keyword: Landfall.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flourishing Defenses — `{4}{G}` enchantment.
 //! "Whenever a -1/-1 counter is put on a creature, you may create a 1/1
 //! green Elf Warrior creature token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vedalken Anatomist — `{2}{U}` 1/2 blue Phyrexian Vedalken Wizard.
 //! `{2}{U}, {T}: Put a -1/-1 counter on target creature. You may tap
 //! or untap that creature.`

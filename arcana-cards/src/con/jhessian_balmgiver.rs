@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jhessian Balmgiver — `{1}{W}{U}` 1/1 Human Cleric.
 //!
 //! Oracle:

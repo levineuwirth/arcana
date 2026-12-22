@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smoldering Egg // Ashmouth Dragon — `{1}{R}` Dragon Egg 0/4 with Defender (front).
 //! Whenever you cast an instant or sorcery spell, put ember counters on this creature
 //! equal to the mana spent to cast that spell. Then if it has 7+ ember counters,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torrential Gearhulk — `{4}{U}{U}` 5/6 Artifact Creature — Construct.
 //! Flash. When it enters, you may cast target instant card from your
 //! graveyard without paying its mana cost; if that spell would be put

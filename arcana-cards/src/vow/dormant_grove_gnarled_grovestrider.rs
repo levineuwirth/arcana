@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dormant Grove // Gnarled Grovestrider — `{3}{G}` transforming DFC.
 //! Front (Dormant Grove — Enchantment):
 //!   At the beginning of combat on your turn, put a +1/+1 counter on target

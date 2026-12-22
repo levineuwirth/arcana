@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyline Savior — `{1}{W}{W}` 3/4 white Angel.
 //! Flying.
 //! When this creature enters, return a permanent you control to its

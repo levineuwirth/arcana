@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tribune of Rot — `{1}{B/G}{B/G}` 3/3 Elf Shaman.
 //! Whenever this creature attacks, mill two cards. For each creature card
 //! milled this way, create a 1/1 green Saproling creature token.

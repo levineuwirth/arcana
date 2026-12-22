@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slitherwisp — `{U}{B}{B}` 3/2 Elemental Nightmare.
 //!
 //! Flash.

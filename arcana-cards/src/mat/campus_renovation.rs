@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Campus Renovation — `{3}{R}{W}` sorcery. "Return up to one target
 //! artifact or enchantment card from your graveyard to the
 //! battlefield. Exile the top two cards of your library. Until the

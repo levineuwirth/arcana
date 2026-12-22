@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nezumi Cutthroat — `{1}{B}` 2/1 Creature — Rat Warrior with Fear.
 //! "This creature can't block."
 

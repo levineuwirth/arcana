@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Etched Monstrosity — `{5}` 10/10 colorless Artifact Creature —
 //! Phyrexian Golem. "This creature enters with five -1/-1 counters on
 //! it. {W}{U}{B}{R}{G}, Remove five -1/-1 counters from this creature:

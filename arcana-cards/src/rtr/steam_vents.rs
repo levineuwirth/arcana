@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steam Vents — Ravnica shock land. "Land — Island Mountain", "({T}: Add {U}
 //! or {R}.)" and "As this land enters, you may pay 2 life. If you don't, it
 //! enters tapped." The shock clause is wired via

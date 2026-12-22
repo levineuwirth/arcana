@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Despondency — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -2/-0. When this Aura is
 //! put into a graveyard from the battlefield, return it to its owner's

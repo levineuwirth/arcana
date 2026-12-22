@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunder Shaman — `{R}{R}{G}{G}` 5/5 Giant Shaman.
 //! "This creature can't be blocked by more than one creature." /
 //! "Whenever this creature deals combat damage to a player, destroy target

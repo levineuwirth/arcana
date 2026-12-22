@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Campaign of Vengeance — `{3}{W}{B}` enchantment.
 //! "Whenever a creature you control attacks, defending player loses 1
 //! life and you gain 1 life."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani's Comrade — `{1}{G}` 2/2 Elf Soldier with Trample.
 //! "At the beginning of combat on your turn, if you control an Ajani
 //! planeswalker, put a +1/+1 counter on this creature." (Intervening-if

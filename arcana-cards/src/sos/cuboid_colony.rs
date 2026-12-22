@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cuboid Colony — `{G}{U}` 1/1 green-blue Insect.
 //!
 //! * Flash, Flying, Trample (keywords).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Predict — `{1}{U}` instant. "Choose a card name, then target
 //! player mills a card. If a card with the chosen name was milled
 //! this way, you draw two cards. Otherwise, you draw a card."

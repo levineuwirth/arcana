@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grasping Giant — `{5}{W}` 5/7 Giant with Vigilance.
 //! "Whenever this creature becomes blocked by a creature, exile that
 //! creature until this creature leaves the battlefield."

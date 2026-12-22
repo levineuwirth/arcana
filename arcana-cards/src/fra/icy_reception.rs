@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Icy Reception — `{1}{U}` Instant.
 //! "Choose one —
 //! • Counter target creature or legendary spell unless its controller pays {3}.

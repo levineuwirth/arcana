@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bellowing Tanglewurm — `{3}{G}{G}` 4/4 Wurm with Intimidate.
 //!
 //! Intimidate.

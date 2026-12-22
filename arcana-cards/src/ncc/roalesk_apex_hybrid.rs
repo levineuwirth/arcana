@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roalesk, Apex Hybrid — `{2}{G}{G}{U}` 4/5 Legendary Creature — Human Mutant.
 //!
 //! Flying, trample

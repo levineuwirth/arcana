@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bonded Fetch — `{2}{U}` 0/2 Homunculus with Defender and Haste.
 //! `{T}: Draw a card, then discard a card.`
 

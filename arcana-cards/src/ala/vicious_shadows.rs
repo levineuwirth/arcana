@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vicious Shadows — `{6}{R}` enchantment.
 //! "Whenever a creature dies, you may have this enchantment deal damage
 //! to target player equal to the number of cards in that player's hand."

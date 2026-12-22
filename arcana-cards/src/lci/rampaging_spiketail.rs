@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rampaging Spiketail — `{4}{B}{B}` 5/6 Dinosaur.
 //! "When this creature enters, target creature you control gets +2/+0 and gains
 //!  indestructible until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nicol Bolas, Planeswalker — `{4}{U}{B}{B}{R}` Legendary Planeswalker
 //! — Bolas, starting loyalty 5. U/B/R.
 //!

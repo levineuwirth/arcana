@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enemy of Enlightenment — `{5}{B}` 5/5 Enchantment Creature — Demon.
 //! Flying.
 //! This creature gets -1/-1 for each card in your opponents' hands (GAP —

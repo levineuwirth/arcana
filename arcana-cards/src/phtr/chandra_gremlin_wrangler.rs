@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra, Gremlin Wrangler — `{2}{R}{R}` Legendary Planeswalker — Chandra.
 //! Starting loyalty 4 (oracle).
 //!

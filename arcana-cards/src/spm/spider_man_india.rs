@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider-Man India — `{3}{G}{W}` 4/4 legendary Spider Human Hero.
 //! Web-slinging {1}{G}{W}. "Pavitr's Sevā — Whenever you cast a
 //! creature spell, put a +1/+1 counter on target creature you control.

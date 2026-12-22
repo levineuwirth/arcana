@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minamo Sightbender — `{1}{U}` 1/2 Human Wizard.
 //! `{X}, {T}:` Target creature with power X or less can't be blocked this
 //! turn.

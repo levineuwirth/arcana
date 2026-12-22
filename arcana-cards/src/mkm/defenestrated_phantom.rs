@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defenestrated Phantom — `{4}{W}{W}` 4/3 Spirit with Flying.
 //! Disguise {4}{W} (cast face down for {3} as a 2/2 with ward {2}).
 

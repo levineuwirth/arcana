@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Dreadlord — `{3}{B}{B}` 3/3 Zombie Elf with Deathtouch.
 //!
 //! "When this creature dies, non-Elf creatures get -3/-3 until end of

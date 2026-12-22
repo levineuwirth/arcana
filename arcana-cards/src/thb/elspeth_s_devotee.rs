@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elspeth's Devotee — `{2}{W}{W}` 3/3 white Human Soldier.
 //! "When this creature enters, you may search your library and/or graveyard for
 //! a card named Elspeth, Undaunted Hero, reveal it, and put it into your hand.

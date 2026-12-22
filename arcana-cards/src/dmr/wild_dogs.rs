@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Dogs — `{G}` 2/1 Dog with Cycling {2}.
 //! "At the beginning of your upkeep, if a player has more life than each other
 //! player, the player with the most life gains control of this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Needle Storm — `{2}{G}` sorcery. "Needle Storm deals 4 damage to
 //! each creature with flying."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Concealing Curtains // Revealing Eye — `{B}` Wall creature 0/4 with Defender.
 //! Front face: {2}{B}: Transform this creature. Activate only as a sorcery.
 //! Back face (Revealing Eye): Menace. When this creature transforms into

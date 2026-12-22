@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shaun & Rebecca, Agents — `{1}{G}{W}{U}` Legendary 4/4 Human Assassin
 //! Scientist with Vigilance.
 //!

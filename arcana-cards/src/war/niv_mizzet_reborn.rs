@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Niv-Mizzet Reborn — `{W}{U}{B}{R}{G}` 6/6 Legendary Dragon Avatar with Flying.
 //! "When Niv-Mizzet enters, reveal the top ten cards of your library. For each color
 //! pair, choose a card that's exactly those colors from among them. Put the chosen cards

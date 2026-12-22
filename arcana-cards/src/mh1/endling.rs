@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Endling — `{2}{B}{B}` 3/3 black Zombie Shapeshifter.
 //! {B}: gains menace EOT. {B}: gains deathtouch EOT. {B}: gains undying EOT.
 //! {1}: gets +1/-1 or -1/+1 until end of turn.

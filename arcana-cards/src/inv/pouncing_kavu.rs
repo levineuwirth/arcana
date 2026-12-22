@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pouncing Kavu — {1}{R} 1/1 Creature — Kavu.
 //! First strike.
 //! Kicker {2}{R}; if kicked, it enters with two +1/+1 counters and haste

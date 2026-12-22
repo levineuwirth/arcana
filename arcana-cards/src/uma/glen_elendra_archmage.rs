@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glen Elendra Archmage — `{3}{U}` 2/2 Faerie Wizard.
 //!
 //! Oracle:

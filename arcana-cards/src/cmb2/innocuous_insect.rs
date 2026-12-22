@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Innocuous Insect — `{1}{U}{U}` 2/1 Eldrazi Insect.
 //! Buyback {1}{U} (GAP'd — Buyback is not a usable KeywordAbility).
 //! Flash, Flying.

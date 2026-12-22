@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krotiq Nestguard — `{2}{G}` 4/4 Insect with Defender.
 //!
 //! Oracle:

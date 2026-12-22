@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Embalmed Ascendant — `{1}{W}{B}` 1/2 Zombie.
 //! Start your engines! / Max speed — neither is an expressible keyword.
 //! "When this creature enters, create a 2/2 black Zombie creature token."

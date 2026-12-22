@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Village Watch // Village Reavers — `{4}{R}` Human Werewolf creature 4/3.
 //! Front: Haste. Daybound.
 //! Back: Wolves and Werewolves you control have haste. Nightbound.

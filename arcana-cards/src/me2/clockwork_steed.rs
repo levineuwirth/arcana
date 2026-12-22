@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clockwork Steed — `{4}` 0/3 colorless Artifact Creature — Horse.
 //! "This creature enters with four +1/+0 counters on it." — +1/+0 has no dedicated
 //!  CounterKind, so a Named("+1/+0") counter is used; "enters with" is modeled as an

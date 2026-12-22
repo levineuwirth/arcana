@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Esper Valigarmanda — `{3}{R}` red Enchantment Creature — Saga Drake.
 //! Flying, haste.
 //! I — Exile an instant or sorcery card from each graveyard.

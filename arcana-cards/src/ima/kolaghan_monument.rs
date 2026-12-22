@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kolaghan Monument — `{3}` artifact (Dragons of Tarkir, 2015).
 //! "{T}: Add {B} or {R}." and "{4}{B}{R}: This artifact becomes a
 //! 4/4 black and red Dragon artifact creature with flying until end

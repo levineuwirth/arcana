@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Broadside Barrage — `{1}{U}{R}` instant. "Broadside Barrage deals
 //! 5 damage to target creature or planeswalker. Draw a card, then
 //! discard a card."

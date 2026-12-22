@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ingenious Artillerist — `{2}{R}` 3/1 red Human Artificer. "Whenever one or
 //! more artifacts you control enter, this creature deals that much damage to
 //! each opponent." ZoneChange trigger on friendly artifact ETB; deal damage

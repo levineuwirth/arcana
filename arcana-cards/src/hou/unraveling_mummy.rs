@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unraveling Mummy — `{1}{W}{B}` 2/3 Zombie.
 //!
 //! Oracle:

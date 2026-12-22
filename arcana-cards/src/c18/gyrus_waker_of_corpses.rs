@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gyrus, Waker of Corpses — `{X}{B}{R}{G}` 0/0 Legendary Hydra.
 //! GAP: "enters with +1/+1 counters equal to mana spent to cast it" —
 //! mana-spent ETB counters not expressible.

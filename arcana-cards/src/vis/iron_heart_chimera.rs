@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iron-Heart Chimera — `{4}` 2/2 Artifact Creature — Chimera.
 //! Vigilance.
 //! Sacrifice this creature: Put a +2/+2 counter on target Chimera

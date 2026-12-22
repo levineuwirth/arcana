@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pixie Queen — `{2}{G}{G}` 1/1 Faerie with Flying.
 //! "{G}{G}{G}, {T}: Target creature gains flying until end of turn."
 //!

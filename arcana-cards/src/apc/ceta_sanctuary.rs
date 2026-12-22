@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ceta Sanctuary — `{2}{U}` enchantment.
 //! "At the beginning of your upkeep, if you control a red or green
 //! permanent, draw a card, then discard a card. If you control a red

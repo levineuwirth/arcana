@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furnace Whelp — `{2}{R}{R}` 2/2 Dragon.
 //!
 //! Oracle:

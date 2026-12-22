@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Balloon Brigade — `{R}` 1/1 red Goblin Warrior. "{R}: This creature
 //! gains flying until end of turn."
 

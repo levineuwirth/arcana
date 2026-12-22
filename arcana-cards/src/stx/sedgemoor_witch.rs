@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sedgemoor Witch — `{2}{B}` 3/2 Human Warlock. Menace; Ward—Pay 3 life
 //! (non-mana ward, not expressible → GAP). Magecraft: whenever you cast or
 //! copy an instant or sorcery spell, create a 1/1 black-green Pest with

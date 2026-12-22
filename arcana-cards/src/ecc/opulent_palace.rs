@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Opulent Palace — nonbasic land (Khans of Tarkir, 2014).
 //! "This land enters tapped." and "{T}: Add {B}, {G}, or {U}." A
 //! Sultai trilands tapland: enters-tapped plus three mana abilities.

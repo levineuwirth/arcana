@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gild — `{3}{B}` sorcery. Exile target creature. Create a Gold token.
 //! (Gold mana ability not modeled — token is a plain Gold artifact.)
 

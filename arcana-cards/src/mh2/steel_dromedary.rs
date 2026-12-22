@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steel Dromedary — `{3}` 2/2 Artifact Creature — Camel.
 //! "This creature enters tapped with two +1/+1 counters on it.
 //!  This creature doesn't untap during your untap step if it has a +1/+1 counter on it.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myr Sire — `{2}` 1/1 Artifact Creature — Phyrexian Myr.
 //! "When this creature dies, create a 1/1 colorless Phyrexian Myr artifact creature token."
 

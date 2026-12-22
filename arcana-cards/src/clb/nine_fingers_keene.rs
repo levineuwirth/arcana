@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nine-Fingers Keene — `{1}{B}{G}{U}` 4/4 Legendary Creature —
 //! Human Rogue.
 //!

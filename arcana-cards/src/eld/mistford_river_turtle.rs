@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistford River Turtle — `{3}{U}` 1/5 Creature — Turtle.
 //! Whenever this creature attacks, another target attacking non-Human creature can't be blocked this turn.
 //! Uses SelfAttacks trigger + targeted non-Human attacking creature + CantBeBlocked.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foul Watcher — `{1}{U}` 1/2 blue Nightmare Bird.
 //! Flying.
 //! When this creature enters, surveil 1.

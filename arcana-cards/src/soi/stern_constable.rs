@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stern Constable — `{W}` 1/1 white Human Soldier. "{T}, Discard a card:
 //! Tap target creature."
 //!

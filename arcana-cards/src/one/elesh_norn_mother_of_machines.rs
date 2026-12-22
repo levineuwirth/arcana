@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elesh Norn, Mother of Machines — `{4}{W}` 4/7 Legendary Phyrexian Praetor
 //! with Vigilance.
 //!

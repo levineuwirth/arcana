@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Granitic Titan — `{4}{R}{R}` 5/4 Creature — Elemental with Menace and
 //! Cycling {2}. Both are keyword abilities; the engine synthesizes the
 //! Cycling activation from the keyword.

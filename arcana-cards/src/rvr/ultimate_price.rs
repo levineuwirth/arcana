@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ultimate Price — `{1}{B}` instant. "Destroy target monocolored
 //! creature."
 //!

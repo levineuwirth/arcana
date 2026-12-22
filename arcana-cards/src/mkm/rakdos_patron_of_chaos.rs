@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos, Patron of Chaos — `{4}{B}{R}` 6/6 Legendary Demon with Flying and
 //! Trample.
 //! "At the beginning of your end step, target opponent may sacrifice two

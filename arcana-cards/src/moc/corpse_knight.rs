@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corpse Knight — `{W}{B}` 2/2 Creature — Zombie Knight.
 //! "Whenever another creature you control enters, each opponent loses 1 life."
 

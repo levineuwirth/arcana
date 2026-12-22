@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Bus Runner — `{1}{B}{G}{U}` 3/4 Legendary Human Gamer.
 //!
 //! When The Bus Runner enters, create a 4/4 Desert Vehicle artifact land

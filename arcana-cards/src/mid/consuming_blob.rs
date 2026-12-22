@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Consuming Blob — `{3}{G}{G}` */*+1 Ooze.
 //! * "Consuming Blob's power is equal to the number of card types among
 //!   cards in your graveyard and its toughness is equal to that number

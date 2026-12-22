@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trueheart Duelist — `{1}{W}` 2/2 Human Warrior.
 //! "This creature can block an additional creature each combat." +
 //! Embalm {2}{W}. Both abilities are outside the demonstrated surface:

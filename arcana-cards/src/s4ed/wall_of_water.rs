@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Water — `{1}{U}{U}` 0/5 Wall.
 //! Defender.
 //! {U}: This creature gets +1/+0 until end of turn.

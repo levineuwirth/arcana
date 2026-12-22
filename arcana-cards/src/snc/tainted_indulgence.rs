@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tainted Indulgence — `{U}{B}` instant. "Draw two cards. Then
 //! discard a card unless there are five or more mana values among
 //! cards in your graveyard." The 'unless five-or-more-mana-values'

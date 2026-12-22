@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battlefield Percher — `{3}{B}{B}` 2/2 Bird.
 //! Flying.
 //! "This creature can block only creatures with flying." (GAP — static

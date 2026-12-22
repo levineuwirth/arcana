@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zendikar Farguide — `{4}{G}` 3/3 Elemental with Forestwalk.
 //! Zendikar common; a green elemental that can't be blocked as long
 //! as the defending player controls a Forest.

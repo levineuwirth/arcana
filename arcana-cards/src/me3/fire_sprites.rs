@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Sprites — `{1}{G}` 1/1 Faerie with Flying.
 //! "{G}, {T}: Add {R}."
 

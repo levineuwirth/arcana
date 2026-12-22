@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nullhide Ferox — `{2}{G}{G}` 6/6 Beast with Hexproof.
 //!
 //! Hexproof.

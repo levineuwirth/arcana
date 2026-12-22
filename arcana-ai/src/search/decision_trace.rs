@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! D42 step 4: decision identity on the teacher's path.
 //!
 //! Plays a fixed panel of games with the production policies and, for each

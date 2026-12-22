@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soltari Monk — `{W}{W}` 2/1 white Soltari Monk Cleric.
 //!
 //! Protection from black. (GAP — see below.)

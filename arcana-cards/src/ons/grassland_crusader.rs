@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grassland Crusader — `{5}{W}` 2/4 white Human Cleric Soldier.
 //! "{T}: Target Elf or Soldier creature gets +2/+2 until end of turn."
 

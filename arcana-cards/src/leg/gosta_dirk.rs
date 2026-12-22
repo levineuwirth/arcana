@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gosta Dirk — `{3}{W}{W}{U}{U}` 4/4 Legendary Human Warrior with First strike.
 //! Creatures with islandwalk can be blocked as though they didn't have islandwalk.
 

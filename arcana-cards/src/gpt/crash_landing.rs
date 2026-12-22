@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crash Landing — `{2}{G}` instant. "Target creature with flying
 //! loses flying until end of turn. Crash Landing deals damage to that
 //! creature equal to the number of Forests you control."

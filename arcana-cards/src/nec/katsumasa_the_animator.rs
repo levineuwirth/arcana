@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Katsumasa, the Animator — `{2}{U}{U}` 3/3 Legendary Moonfolk
 //! Artificer with Flying.
 //!

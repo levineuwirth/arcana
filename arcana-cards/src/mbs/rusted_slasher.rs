@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rusted Slasher — `{4}` 4/1 colorless Artifact Creature — Phyrexian Horror.
 //! "Sacrifice an artifact: Regenerate this creature."
 //!

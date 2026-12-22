@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Promised Kannushi — `{G}` 1/1 Human Druid with Soulshift 7.
 //! A druid pledged to guide fallen spirits back to the mortal realm.
 //!

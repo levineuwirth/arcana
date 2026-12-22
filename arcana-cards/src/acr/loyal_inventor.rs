@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loyal Inventor — `{2}{U}` 2/3 Human Artificer with Vigilance.
 //!
 //! "When this creature enters, you may search your library for an artifact card,

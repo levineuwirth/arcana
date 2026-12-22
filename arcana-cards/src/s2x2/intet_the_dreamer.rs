@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Intet, the Dreamer — `{3}{G}{U}{R}` 6/6 Legendary Dragon with Flying.
 //!
 //! Oracle:

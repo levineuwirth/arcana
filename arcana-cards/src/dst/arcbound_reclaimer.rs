@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Reclaimer — `{4}` 0/0 colorless Artifact Creature — Golem
 //! with Modular 2.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clarion Cathars — `{3}{W}` 3/3 white creature (Human Knight).
 //! "When this creature enters, create a 1/1 white Human creature token."
 

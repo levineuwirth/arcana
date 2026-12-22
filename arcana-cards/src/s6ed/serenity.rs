@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serenity — `{1}{W}` enchantment.
 //! "At the beginning of your upkeep, destroy all artifacts and
 //! enchantments. They can't be regenerated."

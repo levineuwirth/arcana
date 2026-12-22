@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overseer of the Damned — `{5}{B}{B}` 5/5 black Demon with Flying.
 //! "When this creature enters, you may destroy target creature.
 //! Whenever a nontoken creature an opponent controls dies, create a

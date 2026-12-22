@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Larger Than Life — `{1}{G}` sorcery. "Target creature gets +4/+4
 //! and gains trample until end of turn."
 

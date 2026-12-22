@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Airdrop Condor — `{4}{R}` 2/2 Bird.
 //! Flying.
 //! "{1}{R}, Sacrifice a Goblin creature: This creature deals damage equal to

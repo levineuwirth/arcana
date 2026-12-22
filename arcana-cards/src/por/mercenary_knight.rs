@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mercenary Knight — `{2}{B}` 4/4 black Human Mercenary Knight.
 //! "When this creature enters, sacrifice it unless you discard a creature card."
 //!

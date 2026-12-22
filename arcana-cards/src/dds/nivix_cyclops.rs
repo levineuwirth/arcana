@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nivix Cyclops — `{1}{U}{R}` 1/4 Creature — Cyclops.
 //! Defender.
 //! Whenever you cast an instant or sorcery spell, this creature gets +3/+0

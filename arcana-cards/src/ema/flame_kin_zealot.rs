@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flame-Kin Zealot — `{1}{R}{R}{W}` 2/2 red-white Creature — Elemental Berserker.
 //! "When this creature enters, creatures you control get +1/+1 and gain
 //! haste until end of turn."

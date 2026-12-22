@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infernal Vessel — `{2}{B}` 2/1 black Human Cleric. "When this creature dies, if it
 //! wasn't a Demon, return it to the battlefield under its owner's control with two
 //! +1/+1 counters on it. It's a Demon in addition to its other types."

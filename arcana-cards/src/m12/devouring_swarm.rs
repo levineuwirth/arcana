@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devouring Swarm — `{1}{B}{B}` 2/1 black Insect.
 //!
 //! Flying.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rancor — `{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+0 and has trample.
 //! When this Aura is put into a graveyard from the battlefield, return

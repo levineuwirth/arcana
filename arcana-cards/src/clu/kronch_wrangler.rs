@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kronch Wrangler — `{1}{G}` 2/1 green Human Warrior.
 //! Trample.
 //! Whenever a creature you control with power 4 or greater enters,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Molten Man, Inferno Incarnate — `{2}{R}` 0/0 Legendary Creature —
 //! Elemental Villain.
 //! When Molten Man enters, search your library for a basic Mountain card,

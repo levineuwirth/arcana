@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hour of Glory — `{3}{B}` instant. "Exile target creature. If that
 //! creature was a God, its controller reveals their hand and exiles
 //! all cards from it with the same name as that creature."

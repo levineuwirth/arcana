@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reassembling Skeleton — `{1}{B}` 1/1 black Skeleton Warrior.
 //! `{1}{B}: Return this card from your graveyard to the battlefield tapped.`
 

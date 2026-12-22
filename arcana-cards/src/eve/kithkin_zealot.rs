@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kithkin Zealot — `{1}{W}` 1/3 Kithkin Cleric. "When this creature enters,
 //! you gain 1 life for each black and/or red permanent target opponent
 //! controls."

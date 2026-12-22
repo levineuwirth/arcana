@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primal Cocoon — `{G}` enchantment — Aura.
 //! "Enchant creature. At the beginning of your upkeep, put a +1/+1 counter
 //!  on enchanted creature. When enchanted creature attacks or blocks,

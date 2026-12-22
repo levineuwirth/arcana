@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctum Weaver — `{1}{G}` 0/2 green Enchantment Creature — Dryad.
 //! "{T}: Add X mana of any one color, where X is the number of enchantments
 //! you control."

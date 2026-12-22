@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arbalest Engineers — `{1}{R}{G}` 2/2 red-green Human Artificer.
 //! When this creature enters, choose one —
 //! • This creature deals 1 damage to any target.

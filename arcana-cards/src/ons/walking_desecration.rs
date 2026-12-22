@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Walking Desecration — `{2}{B}` 1/1 black Zombie.
 //! "{B}, {T}: Creatures of the creature type of your choice attack this turn if able."
 //! GAP: the engine has `filtered_must_attack` for a FIXED filter, but there is

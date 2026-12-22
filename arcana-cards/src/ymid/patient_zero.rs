@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patient Zero — `{1}{B}` 2/2 black Zombie.
 //! Lifelink.
 //! Damage isn't removed from creatures your opponents control during

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! King Cheetah — `{3}{G}` 3/2 Cat with Flash.
 //! Visions uncommon; one of the early flash creatures that could ambush
 //! attacking creatures mid-combat.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Verge Rangers — `{2}{W}` 3/3 Human Scout Ranger.
 //! First strike. "You may look at the top card of your library any time."
 //! "As long as an opponent controls more lands than you, you may play

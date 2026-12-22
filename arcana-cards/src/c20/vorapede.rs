@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vorapede — `{2}{G}{G}{G}` 5/4 Insect with Vigilance, Trample, and
 //! Undying.
 //!

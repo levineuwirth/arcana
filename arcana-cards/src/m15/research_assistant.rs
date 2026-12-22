@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Research Assistant — `{1}{U}` 1/3 blue Human Wizard. "{3}{U}, {T}: Draw a
 //! card, then discard a card."
 

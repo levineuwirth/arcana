@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nantuko Shaman — `{2}{G}` 3/2 Creature — Insect Shaman.
 //! When this creature enters, if you control no tapped lands, draw a card.
 //! Suspend 1—{2}{G}{G} (Suspend is not in the usable keyword surface — GAP.)

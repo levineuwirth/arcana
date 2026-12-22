@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deception — `{2}{B}` sorcery. "Target opponent discards two
 //! cards."
 

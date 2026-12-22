@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Strike Force — `{4}{R}` 4/3 Dwarf Berserker.
 //! `Discard a card at random: This creature gains first strike and haste until end of turn.`
 //! GAP: "Discard a card at random" as activation cost — ActivationCost has no discard-other-random field; discard_self discards self from hand. Using discard_self as best effort.

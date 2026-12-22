@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greymond, Avacyn's Stalwart — `{2}{W}{W}` 3/4 Legendary Human
 //! Soldier.
 //! All three abilities are statics / ETB-choice and not expressible

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hostile Realm — `{2}{R}` enchantment — Aura.
 //! "Enchant land. Enchanted land has '{T}: Target creature can't block
 //!  this turn.'"

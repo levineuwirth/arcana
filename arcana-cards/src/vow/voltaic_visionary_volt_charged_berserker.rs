@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voltaic Visionary // Volt-Charged Berserker — `{1}{R}` Human Wizard 3/1 (front).
 //! Front face:
 //!   {T}: This creature deals 2 damage to you. Exile the top card of your library.

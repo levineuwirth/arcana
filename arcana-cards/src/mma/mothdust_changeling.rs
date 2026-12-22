@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mothdust Changeling — `{U}` 1/1 Shapeshifter with Changeling.
 //! "Tap an untapped creature you control: This creature gains flying
 //!  until end of turn."

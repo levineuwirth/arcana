@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Go-Shintai of Boundless Vigor — `{1}{G}` 1/1 Legendary Enchantment
 //! Creature — Shrine, with Trample.
 //! "At the beginning of your end step, you may pay {1}. When you do, put

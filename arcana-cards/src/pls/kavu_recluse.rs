@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kavu Recluse — `{2}{R}` 2/2 Kavu.
 //! `{T}: Target land becomes a Forest until end of turn.`
 //! GAP: "land becomes a Forest until end of turn" — no type-line mutation Effect with

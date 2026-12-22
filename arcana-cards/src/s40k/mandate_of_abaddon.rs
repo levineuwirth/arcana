@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mandate of Abaddon — `{3}{B}` sorcery. "Choose target creature you
 //! control. Destroy all creatures with power less than that
 //! creature's power."

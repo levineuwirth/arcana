@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Megrim — `{2}{B}` enchantment.
 //! "Whenever an opponent discards a card, this enchantment deals 2 damage
 //! to that player."

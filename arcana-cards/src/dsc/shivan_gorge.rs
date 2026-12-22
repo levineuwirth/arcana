@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shivan Gorge — legendary land (Urza's Saga, 1998).
 //! "{T}: Add {C}." and "{2}{R}, {T}: Shivan Gorge deals 1 damage to each
 //! opponent."

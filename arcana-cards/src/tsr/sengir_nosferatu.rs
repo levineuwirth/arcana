@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sengir Nosferatu — `{3}{B}{B}` 4/4 Vampire with Flying.
 //! `{1}{B}, Exile this creature: Create a 1/2 black Bat creature token with
 //! flying. It has "{1}{B}, Sacrifice this token: Return an exiled card named

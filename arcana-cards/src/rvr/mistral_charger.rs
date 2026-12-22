@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistral Charger — `{1}{W}` 2/1 Pegasus with Flying.
 //!
 //! # Rules references

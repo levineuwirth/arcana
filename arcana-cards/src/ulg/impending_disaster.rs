@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Impending Disaster — `{1}{R}` enchantment (Urza's Legacy, 1999).
 //! "At the beginning of your upkeep, if there are seven or more lands on
 //! the battlefield, sacrifice this enchantment and destroy all lands."

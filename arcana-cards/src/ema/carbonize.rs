@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carbonize — `{2}{R}` instant. "Carbonize deals 3 damage to any
 //! target. If it's a creature, it can't be regenerated this turn, and
 //! if it would die this turn, exile it instead."

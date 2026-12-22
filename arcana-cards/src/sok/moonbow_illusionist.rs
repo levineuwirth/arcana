@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonbow Illusionist — `{2}{U}` 2/1 Moonfolk Wizard.
 //! Flying.
 //! {2}, Return a land you control to its owner's hand: Target land

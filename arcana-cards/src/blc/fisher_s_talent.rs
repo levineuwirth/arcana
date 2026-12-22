@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fisher's Talent — `{2}{G}{U}` green/blue Enchantment — Class.
 //! Level 1: "At the beginning of your upkeep, look at top card. If it's a
 //!           land, reveal it and create a 1/1 blue Fish token. Then draw."

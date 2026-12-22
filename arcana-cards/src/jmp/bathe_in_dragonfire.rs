@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bathe in Dragonfire — `{2}{R}` sorcery. "Bathe in Dragonfire deals
 //! 4 damage to target creature."
 

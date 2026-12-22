@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of the Keep — vanilla 3/2 white creature for `{2}{W}`. Creature — Human Knight.
 //! No abilities; pure stats.
 

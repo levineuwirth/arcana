@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mogg Raider — `{R}` 1/1 Creature — Goblin.
 //! `Sacrifice a Goblin: Target creature gets +1/+1 until end of turn.`
 //! NOTE: "Sacrifice a Goblin" — ActivationCost.sacrifice = true sacrifices SELF.

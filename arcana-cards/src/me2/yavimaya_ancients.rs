@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yavimaya Ancients — `{3}{G}{G}` 2/7 Creature — Treefolk.
 //! `{G}: This creature gets +1/-2 until end of turn.`
 

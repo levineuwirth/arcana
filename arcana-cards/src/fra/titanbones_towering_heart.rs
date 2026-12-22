@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Titanbones, Towering Heart — `{3}{G}` 4/3 legendary green Skeleton Druid.
 //! Reach. Whenever you gain life, put two +1/+1 counters on Titanbones.
 //! When you discard this card, you gain 3 life.

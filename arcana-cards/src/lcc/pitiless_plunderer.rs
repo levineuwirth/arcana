@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pitiless Plunderer — `{3}{B}` 1/4 black Creature — Human Pirate.
 //! "Whenever another creature you control dies, create a Treasure token."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Journey for the Elixir — `{2}{G}` sorcery. "Search your library and
 //! graveyard for a basic land card and a card named Jiang Yanggu, reveal
 //! them, put them into your hand, then shuffle."

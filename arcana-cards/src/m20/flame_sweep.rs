@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flame Sweep — `{2}{R}` instant. "Flame Sweep deals 2 damage to each
 //! creature except for creatures you control with flying."
 

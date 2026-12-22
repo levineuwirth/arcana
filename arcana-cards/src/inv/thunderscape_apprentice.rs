@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunderscape Apprentice — `{R}` 1/1 red Human Wizard.
 //! {B}, {T}: Target player loses 1 life.
 //! {G}, {T}: Target creature gets +1/+1 until end of turn.

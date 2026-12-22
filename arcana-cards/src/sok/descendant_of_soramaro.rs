@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Descendant of Soramaro — `{3}{U}` 2/3 blue Human Wizard.
 //! "{1}{U}: Look at the top X cards of your library, where X is the number of cards
 //! in your hand, then put them back in any order."

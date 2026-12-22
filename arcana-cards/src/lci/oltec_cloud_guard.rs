@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oltec Cloud Guard — `{3}{W}` 3/2 Human Soldier.
 //! Flying.
 //! When this creature enters, create a 1/1 colorless Gnome artifact creature

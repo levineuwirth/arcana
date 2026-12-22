@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirrodin (MRD) — October 2003, the set that introduced the
 //! Equipment subtype (and Affinity, but that's for later). Bonesplitter
 //! is the seed's touchstone for the Equipment + Equip-cost + attach +

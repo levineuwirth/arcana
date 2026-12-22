@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brightstone Ritual — `{R}` instant. "Add {R} for each Goblin on
 //! the battlefield."
 

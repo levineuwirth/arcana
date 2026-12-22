@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mikey & Leo, Chaos & Order — `{G/W}{G/W}` 2/2 legendary green/white
 //! Mutant Ninja Turtle. "Whenever you put a counter on a creature you
 //! control, draw a card. This ability triggers only once each turn."

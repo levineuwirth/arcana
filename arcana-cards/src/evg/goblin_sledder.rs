@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Sledder — `{R}` 1/1 Goblin.
 //! `Sacrifice a Goblin: Target creature gets +1/+1 until end of turn.`
 //! GAP: "Sacrifice a Goblin" (not self) as cost — ActivationCost.sacrifice is self-sacrifice; sacrificing another Goblin not supported.

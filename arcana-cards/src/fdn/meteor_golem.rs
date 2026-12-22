@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meteor Golem — `{7}` 3/3 colorless Artifact Creature — Golem.
 //! "When this creature enters, destroy target nonland permanent an opponent
 //! controls."

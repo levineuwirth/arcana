@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Word of Undoing — `{U}` instant. "Return target creature and all white
 //! Auras you own attached to it to their owners' hands." Only the creature
 //! bounce is expressible; the attached-Aura sweep is gapped.

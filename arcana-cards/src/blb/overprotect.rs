@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overprotect — `{1}{G}` instant. "Target creature you control gets
 //! +3/+3 and gains trample, hexproof, and indestructible until end of
 //! turn."

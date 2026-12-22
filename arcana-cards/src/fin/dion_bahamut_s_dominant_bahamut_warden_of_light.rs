@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dion, Bahamut's Dominant // Bahamut, Warden of Light
 //!
 //! Front face: Legendary Creature — Human Noble Knight, 3/3, {3}{W}

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathreap Ritual — `{2}{B}{G}` enchantment.
 //! "Morbid — At the beginning of each end step, if a creature died this turn,
 //! you may draw a card."

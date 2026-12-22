@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crown of Empires — `{2}` artifact (Magic 2012).
 //! "{3}, {T}: Tap target creature. Gain control of that creature
 //! instead if you control artifacts named Scepter of Empires and

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Byway Courier — `{2}{G}` 3/2 green creature. "When this creature dies,
 //! investigate." (Keyword `Investigate` is not in the supported keyword list;
 //! emitting `keywords: vec![]`.)

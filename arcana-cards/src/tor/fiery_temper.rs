@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fiery Temper — `{1}{R}{R}` instant, "Fiery Temper deals 3
 //! damage to any target." Madness `{R}`. Torment common. The
 //! seed's touchstone for CR 702.34 Madness: a discard replacement

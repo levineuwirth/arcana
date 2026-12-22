@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Farsight Mask — `{5}` artifact (Mirrodin).
 //! "Whenever a source an opponent controls deals damage to you, if
 //! this artifact is untapped, you may draw a card."

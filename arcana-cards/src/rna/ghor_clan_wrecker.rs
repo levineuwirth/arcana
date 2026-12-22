@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghor-Clan Wrecker — `{3}{R}` 2/2 red Human Warrior with Riot and Menace.
 //! Riot (enters with your choice of a +1/+1 counter or haste) and Menace are
 //! both base keywords; nothing else is required.

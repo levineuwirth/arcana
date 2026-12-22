@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phytotitan — `{4}{G}{G}` 7/2 Plant Elemental.
 //! "When this creature dies, return it to the battlefield tapped under its owner's control at the beginning of their next upkeep."
 //! The return is scheduled via `ScheduleDelayedEffect` at the next

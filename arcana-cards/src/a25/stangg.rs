@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stangg — `{4}{R}{G}` 3/4 Legendary Human Warrior. "When Stangg
 //! enters, create Stangg Twin, a legendary 3/4 red and green Human
 //! Warrior creature token. Exile that token when Stangg leaves the

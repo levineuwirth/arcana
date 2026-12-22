@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Changeling Wayfinder — `{3}` 1/2 Creature — Shapeshifter.
 //!
 //! Oracle:

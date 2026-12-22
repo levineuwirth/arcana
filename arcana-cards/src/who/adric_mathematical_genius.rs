@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adric, Mathematical Genius — `{1}{U}` 1/1 Legendary Human Artificer.
 //! Two activated abilities operating on activated/triggered abilities on the
 //! stack — neither is expressible (GAP). Doctor's companion is not a usable

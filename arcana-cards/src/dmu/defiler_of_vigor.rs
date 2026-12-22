@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defiler of Vigor — `{3}{G}{G}` 6/6 Phyrexian Wurm.
 //! Trample.
 //! As an additional cost to cast green permanent spells, you may pay 2 life;

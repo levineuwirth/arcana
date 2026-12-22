@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karakyk Guardian — `{3}{G}{U}{R}` 6/5 Dragon.
 //! Flying, vigilance, trample.
 //! This creature has hexproof if it hasn't dealt damage yet.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Citanul Centaurs — `{3}{G}` 6/3 Centaur with Shroud.
 //!
 //! Echo {3}{G} is not part of the usable keyword surface (no

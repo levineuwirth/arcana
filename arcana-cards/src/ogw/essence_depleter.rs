@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Essence Depleter — `{2}{B}` 2/3 Eldrazi Drone with Devoid.
 //! "{1}{C}: Target opponent loses 1 life and you gain 1 life."
 //!

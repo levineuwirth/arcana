@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nessian Asp — `{4}{G}` 4/5 Snake with Reach.
 //!
 //! Reach

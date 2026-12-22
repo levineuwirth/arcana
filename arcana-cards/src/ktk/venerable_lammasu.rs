@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venerable Lammasu — `{6}{W}` 5/4 Lammasu with Flying.
 
 use arcana_core::effects::KeywordAbility;

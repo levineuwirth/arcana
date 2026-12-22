@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greasefang, Okiba Boss — `{1}{W}{B}` 4/3 legendary white/black Rat Pilot creature.
 //! "At the beginning of combat on your turn, return target Vehicle card from
 //! your graveyard to the battlefield. It gains haste. Return it to its owner's

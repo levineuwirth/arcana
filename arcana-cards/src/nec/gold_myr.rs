@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gold Myr — `{2}` 1/1 colorless Artifact Creature — Myr.
 //! `{T}: Add {W}.`
 

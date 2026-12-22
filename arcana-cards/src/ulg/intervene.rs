@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Intervene — `{U}` instant. "Counter target spell that targets a
 //! creature." GAP: 'spell that targets a creature' filter not in
 //! ObjectFilter. Fall back to counter any spell.

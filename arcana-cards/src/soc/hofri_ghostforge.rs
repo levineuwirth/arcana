@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hofri Ghostforge — `{3}{R}{W}` 4/5 Legendary Dwarf Cleric.
 //!
 //! * "Spirits you control get +1/+1 and have trample and haste." — a

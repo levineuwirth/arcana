@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pensive Professor — `{1}{U}{U}` 0/2 Creature — Human Wizard.
 //!
 //! Increment (Whenever you cast a spell, if the amount of mana you spent is

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bilbo, Retired Burglar — `{1}{U}{R}` 1/3 Legendary Halfling Rogue.
 //!
 //! Oracle:

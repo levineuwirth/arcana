@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wakestone Gargoyle — `{3}{W}` 3/4 Gargoyle with Defender and Flying.
 //! "{1}{W}: Creatures you control with defender can attack this turn as
 //!  though they didn't have defender."

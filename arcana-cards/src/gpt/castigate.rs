@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Castigate — `{W}{B}` sorcery, "Target opponent reveals their hand. You
 //! choose a nonland card from it and exile that card."
 

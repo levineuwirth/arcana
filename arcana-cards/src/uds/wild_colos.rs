@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Colos — `{2}{R}` 2/2 Goat Beast with Haste.
 //! Common from Onslaught (2002); a vanilla red creature notable
 //! for having two creature subtypes and the Haste keyword.

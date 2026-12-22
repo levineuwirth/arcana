@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nezumi Ronin — `{2}{B}` 3/1 Rat Samurai with Bushido 1.
 //! Betrayers of Kamigawa common; an aggressive rat samurai that gets
 //! +1/+1 whenever it blocks or becomes blocked.

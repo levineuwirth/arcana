@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Encase in Ice — `{1}{U}` enchantment — Aura.
 //! "Flash. Enchant red or green creature. When this Aura enters, tap
 //!  enchanted creature. Enchanted creature doesn't untap during its

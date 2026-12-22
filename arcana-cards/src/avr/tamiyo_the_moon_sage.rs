@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tamiyo, the Moon Sage — `{3}{U}{U}` Legendary Planeswalker — Tamiyo, starting loyalty 4.
 //!
 //! +1: Tap target permanent. It doesn't untap during its controller's

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Open the Armory — `{1}{W}` sorcery. Search your library for an Aura or
 //! Equipment card, reveal, put it in your hand, shuffle.
 

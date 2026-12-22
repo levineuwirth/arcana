@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! True-Name Nemesis — `{1}{U}{U}` 3/1 Creature — Merfolk Rogue.
 //! As this creature enters, choose a player.
 //! This creature has protection from the chosen player.

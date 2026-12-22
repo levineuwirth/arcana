@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Locust God — `{4}{U}{R}` 4/4 Legendary God.
 //! Flying.
 //! Whenever you draw a card, create a 1/1 blue and red Insect creature

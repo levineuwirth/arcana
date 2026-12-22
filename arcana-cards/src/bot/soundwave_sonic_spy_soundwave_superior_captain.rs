@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soundwave, Sonic Spy // Soundwave, Superior Captain
 //! `{1}{W}{U}{B}` Legendary Artifact Creature — Robot 5/4 (front)
 //! Legendary Artifact (back)

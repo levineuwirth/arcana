@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rilsa Rael, Kingpin — `{3}{U}{B}` 2/5 Legendary Human Rogue.
 //! Deathtouch.
 //! When Rilsa Rael enters, you take the initiative.

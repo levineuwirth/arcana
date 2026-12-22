@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duskworker — `{4}` 2/2 colorless Artifact Creature — Construct.
 //! "Whenever this creature becomes blocked, regenerate it."
 //! "{3}: This creature gets +1/+0 until end of turn."

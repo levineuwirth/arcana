@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clockwork Beetle — `{1}` 0/0 Artifact Creature — Insect.
 //! "This creature enters with two +1/+1 counters on it."
 //! "Whenever this creature attacks or blocks, remove a +1/+1 counter from it at

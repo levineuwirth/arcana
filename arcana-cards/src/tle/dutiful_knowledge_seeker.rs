@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dutiful Knowledge Seeker — `{2}{U}` 2/2 Fox Spirit.
 //! Whenever one or more cards are put into a library from anywhere, put a
 //! +1/+1 counter on this creature.

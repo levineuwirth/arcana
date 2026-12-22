@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lingering Mirage — `{1}{U}` enchantment — Aura.
 //! "Enchant land. Enchanted land is an Island. Cycling {2}."
 //!

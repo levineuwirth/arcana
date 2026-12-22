@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loran, Disciple of History — `{3}{W}` 3/3 legendary white Human Artificer.
 //! "Whenever Loran or another legendary creature you control enters, return
 //! target artifact card from your graveyard to your hand."

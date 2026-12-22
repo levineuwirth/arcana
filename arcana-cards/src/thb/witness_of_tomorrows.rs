@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witness of Tomorrows — `{4}{U}` 3/4 Enchantment Creature — Sphinx.
 //! "Flying"
 //! "{3}{U}: Scry 1."

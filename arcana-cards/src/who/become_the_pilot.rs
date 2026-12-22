@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Become the Pilot — `{3}{U}{U}` enchantment — Aura.
 //! "Enchant noncommander creature. You control enchanted creature. Enchanted
 //!  creature gets +2/+2 and can't be blocked unless it's attacking its owner or a

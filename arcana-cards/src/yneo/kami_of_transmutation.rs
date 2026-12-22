@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of Transmutation — `{1}{W}` 2/2 Creature — Spirit.
 //! When Kami of Transmutation enters or leaves the battlefield, choose one —
 //!   • Each permanent card in your hand perpetually becomes an artifact in

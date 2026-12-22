@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chitinous Crawler — `{2}{B}{B}` 4/4 Creature — Insect Horror.
 //! "At the beginning of combat on your turn, choose target creature card in
 //!  your graveyard. Conjure a duplicate of it into your graveyard."

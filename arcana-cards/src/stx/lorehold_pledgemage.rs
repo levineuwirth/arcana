@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lorehold Pledgemage — `{1}{R/W}{R/W}` 2/2 Kor Shaman with First strike.
 //!
 //! * First strike.

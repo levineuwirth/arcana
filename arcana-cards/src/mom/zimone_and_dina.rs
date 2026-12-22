@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zimone and Dina — `{B}{G}{U}` 3/4 Legendary Human Dryad.
 //!
 //! * Whenever you draw your second card each turn, target opponent

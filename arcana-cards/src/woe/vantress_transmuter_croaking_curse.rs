@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vantress Transmuter // Croaking Curse — `{3}{U}` / `{1}{U}` Adventure
 //!
 //! Creature: `{3}{U}` Creature — Human Wizard (3/4)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hidetsugu Consumes All // Vessel of the All-Consuming — {1}{B}{R} B/R transforming
 //! Saga (CR 716 / 712).
 //!

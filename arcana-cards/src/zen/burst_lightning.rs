@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burst Lightning — `{R}`, Kicker `{4}`. "Burst Lightning deals 2
 //! damage to any target. If Burst Lightning was kicked, it deals 4
 //! damage to that target instead." Zendikar common. The seed's

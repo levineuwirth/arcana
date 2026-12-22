@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foggy Swamp Spirit Keeper — `{1}{U}{B}` 2/4 blue/black Human Druid
 //! Ally with Lifelink.
 //!

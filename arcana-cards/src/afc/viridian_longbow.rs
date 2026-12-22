@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viridian Longbow — `{1}` artifact — Equipment.
 //! "Equipped creature has \"{T}: This creature deals 1 damage to any
 //! target.\" Equip {3}"

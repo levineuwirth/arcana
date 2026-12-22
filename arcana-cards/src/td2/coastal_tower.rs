@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coastal Tower — nonbasic land (Invasion, 2000).
 //! "This land enters tapped." and "{T}: Add {W} or {U}." The tapland
 //! shape: `EntersWithSpec::Tapped` plus a two-color mana choice

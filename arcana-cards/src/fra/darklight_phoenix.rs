@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darklight Phoenix — `{3}{B}` 3/2 Creature — Phoenix.
 //! Flying, haste. At the beginning of combat on your turn, if two or more
 //! creatures died this turn, return this card from your graveyard to the

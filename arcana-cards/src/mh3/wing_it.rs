@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wing It — `{1}{W}` instant. "Target creature gets +2/+2 until end
 //! of turn. Put a flying counter on it. Scry 1." 'Flying counter' is
 //! a counter kind not exposed (only PlusOnePlusOne). We pump +2/+2,

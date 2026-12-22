@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boneyard Scourge — `{2}{B}{B}` 4/3 Zombie Dragon with Flying.
 //! "Whenever a Dragon you control dies while this card is in your graveyard,
 //!  you may pay {1}{B}. If you do, return this card from your graveyard to the

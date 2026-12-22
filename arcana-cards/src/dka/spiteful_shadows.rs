@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiteful Shadows — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Whenever enchanted creature is dealt damage, it
 //!  deals that much damage to its controller."

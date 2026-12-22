@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bronzebeak Foragers — `{3}{W}` 3/4 Creature — Dinosaur.
 //! When it enters, for each opponent, exile up to one target nonland permanent
 //! that player controls until this creature leaves the battlefield.

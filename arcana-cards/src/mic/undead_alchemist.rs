@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undead Alchemist — `{3}{U}` 4/2 Zombie.
 //!
 //! * "If a Zombie you control would deal combat damage to a player,

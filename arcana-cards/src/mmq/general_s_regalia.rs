@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! General's Regalia — `{3}` artifact.
 //! "{3}: The next time a source of your choice would deal damage to
 //! you this turn, that damage is dealt to target creature you control

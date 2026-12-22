@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avacyn and Griselbrand — `{4}{W}{W}{B}{B}` 8/8 Legendary Angel Demon.
 //!
 //! Flying, vigilance, lifelink

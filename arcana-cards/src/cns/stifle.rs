@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stifle — `{U}` instant, "Counter target activated or triggered ability.
 //! (Mana abilities can't be targeted.)"
 

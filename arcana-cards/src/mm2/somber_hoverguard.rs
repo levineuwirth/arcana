@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Somber Hoverguard — `{5}{U}` 3/2 Drone with Flying.
 //! Affinity for artifacts (cost reduction — GAP; not an expressible keyword).
 

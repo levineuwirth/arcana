@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! M3C — set module. Auto-created by land_cards.py; add a proper set summary when curating.
 pub mod spawnbed_protector;
 pub mod inversion_behemoth;

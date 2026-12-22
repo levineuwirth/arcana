@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krovikan Mist — `{1}{U}` */* Creature — Illusion.
 //! "Flying
 //!  Krovikan Mist's power and toughness are each equal to the number of

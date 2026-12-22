@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Accursed Duneyard — nonbasic land.
 //! "{T}: Add {C}." and "{2}, {T}: Regenerate target Shade, Skeleton,
 //! Specter, Spirit, Vampire, Wraith, or Zombie."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deafening Clarion — `{1}{R}{W}` sorcery. "Choose one or both —
 //! Deafening Clarion deals 3 damage to each creature; or creatures you
 //! control gain lifelink until end of turn."

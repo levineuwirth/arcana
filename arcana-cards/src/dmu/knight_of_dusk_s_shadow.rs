@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of Dusk's Shadow — `{1}{B}` 2/2 Human Knight.
 //! "Menace
 //!  Your opponents can't gain life.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Skeleton — `{3}{R}` 2/1 Lizard Skeleton.
 //! `{1}{B}, Discard a card: Regenerate this creature.`
 //! Note: the discard cost is not expressible via ActivationCost (no discard_any field);

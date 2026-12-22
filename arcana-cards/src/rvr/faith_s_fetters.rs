@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faith's Fetters — `{3}{W}` enchantment — Aura.
 //! "Enchant permanent.
 //!  When this Aura enters, you gain 4 life.

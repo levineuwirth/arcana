@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kheru Bloodsucker — `{2}{B}` 2/2 Creature — Vampire.
 //! "Whenever a creature you control with toughness 4 or greater dies, each
 //!  opponent loses 2 life and you gain 2 life.

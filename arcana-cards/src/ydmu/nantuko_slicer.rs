@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nantuko Slicer — `{2}{G}{G}` 3/2 Insect. Kicker {B} (GAP — cast
 //! modifier). "When Nantuko Slicer enters, return target card from your
 //! graveyard to your hand. If this spell was kicked, conjure a duplicate…

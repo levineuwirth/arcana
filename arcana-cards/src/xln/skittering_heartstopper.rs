@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skittering Heartstopper — `{B}` 1/2 Insect.
 //! `{B}: This creature gains deathtouch until end of turn.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vesuvan Shapeshifter — `{3}{U}{U}` 0/0 Shapeshifter.
 //! As this creature enters or is turned face up, you may choose another
 //! creature on the battlefield. If you do, until this creature is turned

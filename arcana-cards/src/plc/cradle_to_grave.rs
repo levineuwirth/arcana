@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cradle to Grave — `{1}{B}` instant. "Destroy target nonblack
 //! creature that entered this turn."
 //!

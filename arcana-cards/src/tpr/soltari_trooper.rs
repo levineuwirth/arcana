@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soltari Trooper — `{1}{W}` 1/1 Soltari Soldier with Shadow.
 //!
 //! "Whenever this creature attacks, it gets +1/+1 until end of turn."

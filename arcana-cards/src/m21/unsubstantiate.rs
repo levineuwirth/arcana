@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unsubstantiate — `{1}{U}` instant. "Return target spell or creature
 //! to its owner's hand."
 

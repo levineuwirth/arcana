@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crypt Sliver — `{1}{B}` 1/1 Sliver.
 //! All Slivers have "{T}: Regenerate target Sliver."
 //! GAP: "All Slivers have" — continuous ability grant not expressible;

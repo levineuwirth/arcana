@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Park Bleater — `{2}{W}` 2/2 Goat Employee.
 //! "Whenever another creature you own enters, you get {TK}." (ticket — sticker mechanic)
 //! "{W}, {T}: You may put a sticker on a creature you own that entered this turn."

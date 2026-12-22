@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inspired Sphinx — `{5}{U}{U}` 5/5 Sphinx with Flying.
 //!
 //! "Flying. When this creature enters, draw cards equal to the number of

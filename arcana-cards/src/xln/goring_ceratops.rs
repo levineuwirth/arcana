@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goring Ceratops — `{5}{W}{W}` 3/3 Dinosaur.
 //! Double strike.
 //! Whenever this creature attacks, other creatures you control gain

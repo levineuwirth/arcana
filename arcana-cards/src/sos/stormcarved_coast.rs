@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormcarved Coast — nonbasic land (slow land).
 //! "This land enters tapped unless you control two or more other
 //! lands." and "{T}: Add {U} or {R}." The slow-land condition ("unless

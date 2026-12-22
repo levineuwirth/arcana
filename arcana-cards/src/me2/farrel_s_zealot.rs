@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Farrel's Zealot — `{1}{W}{W}` 2/2 white creature. "Whenever this creature
 //! attacks and isn't blocked, you may have it deal 3 damage to target creature.
 //! If you do, this creature assigns no combat damage this turn."

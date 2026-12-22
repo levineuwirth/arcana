@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Miming Slime — `{2}{G}` sorcery. "Create an X/X green Ooze
 //! creature token, where X is the greatest power among creatures you
 //! control."

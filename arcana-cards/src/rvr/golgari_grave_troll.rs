@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golgari Grave-Troll — `{4}{G}` 0/0 Troll Skeleton.
 //! "This creature enters with a +1/+1 counter on it for each creature
 //! card in your graveyard. {1}, Remove a +1/+1 counter from this

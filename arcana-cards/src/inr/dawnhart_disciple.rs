@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawnhart Disciple — `{1}{G}` 2/2 green creature. "Whenever another Human
 //! you control enters, this creature gets +1/+1 until end of turn."
 

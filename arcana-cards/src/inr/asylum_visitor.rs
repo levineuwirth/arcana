@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Asylum Visitor — `{1}{B}` 3/1 Vampire Wizard.
 //! Madness {1}{B} (not an expressible keyword — GAP).
 //! At the beginning of each player's upkeep, if that player has no cards in

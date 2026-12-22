@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Romantic Rendezvous — `{1}{R}` sorcery. "Discard a card, then draw
 //! two cards."
 

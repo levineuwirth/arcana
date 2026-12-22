@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saheeli Rai — `{1}{U}{R}` Legendary Planeswalker — Saheeli, starting
 //! loyalty 3.
 //!

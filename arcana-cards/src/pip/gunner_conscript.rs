@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gunner Conscript — `{1}{G}` 2/2 Human Mercenary with Trample.
 //! Gets +1/+1 for each Aura and Equipment attached to it. When it dies, if
 //! it was enchanted, create a Junk token. When it dies, if it was equipped,

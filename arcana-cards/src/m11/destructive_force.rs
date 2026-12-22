@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Destructive Force — `{5}{R}{R}` sorcery. "Each player sacrifices five
 //! lands of their choice. Destructive Force deals 5 damage to each
 //! creature."

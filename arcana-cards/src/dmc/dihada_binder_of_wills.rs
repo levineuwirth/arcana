@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dihada, Binder of Wills — `{1}{R}{W}{B}` Legendary Planeswalker — Dihada,
 //! starting loyalty 5.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian Augmenter — `{2}{G}` 2/2 Troll Wizard.
 //! Flash.
 //! Commander creatures you control get +2/+2.

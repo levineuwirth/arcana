@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Memory Guardian — `{4}{U}` 3/4 Artifact Creature — Robot Artificer.
 //! Affinity for artifacts.
 //! Flying.

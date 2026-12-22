@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timbermare — `{3}{G}` 5/5 Creature — Elemental Horse.
 //!
 //! Oracle:

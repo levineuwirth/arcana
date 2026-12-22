@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloud, Midgar Mercenary — `{W}{W}` 2/1 Legendary Human Soldier Mercenary.
 //! "When Cloud enters, search your library for an Equipment card, reveal it,
 //! put it into your hand, then shuffle."

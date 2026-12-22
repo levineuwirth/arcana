@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Parting of the Ways — `{4}{R}{R}` Enchantment — Saga
 //!
 //! I — Exile top 5 cards, each nonland card gains suspend with time counters

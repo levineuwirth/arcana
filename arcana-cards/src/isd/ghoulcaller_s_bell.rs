@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghoulcaller's Bell — `{1}` artifact (Innistrad, 2011).
 //! "{T}: Each player mills a card."
 //! Tap-only activation; the each-player sweep is built with

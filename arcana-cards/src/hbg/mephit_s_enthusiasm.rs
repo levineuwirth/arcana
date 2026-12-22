@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mephit's Enthusiasm — `{1}{R}` sorcery. "This sorcery deals 4
 //! damage to target creature or planeswalker. If excess damage was
 //! dealt this way, note that excess damage, then you get a one-time

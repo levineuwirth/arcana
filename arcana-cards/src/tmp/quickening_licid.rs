@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quickening Licid — `{1}{W}` 1/1 Creature — Licid.
 //! `{1}{W}, {T}`: This creature loses this ability and becomes an Aura
 //! enchantment with enchant creature. Attach it to target creature. You may

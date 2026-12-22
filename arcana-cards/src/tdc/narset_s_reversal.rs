@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Narset's Reversal — `{U}{U}` instant. "Copy target instant or sorcery
 //! spell, then return it to its owner's hand. You may choose new targets
 //! for the copy."

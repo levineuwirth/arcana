@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archon of Coronation — `{4}{W}{W}` 5/5 Creature — Archon.
 //!
 //! * Flying.

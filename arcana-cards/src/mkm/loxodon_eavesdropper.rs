@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loxodon Eavesdropper — `{3}{G}` 3/3 Elephant Detective.
 //! "When this creature enters, investigate." (Create a Clue token.)
 //! "Whenever you draw your second card each turn, this creature gets

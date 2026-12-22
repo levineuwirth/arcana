@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hogaak, Arisen Necropolis — `{5}{B/G}{B/G}` 8/8 Legendary Avatar.
 //! "You can't spend mana to cast this spell. Convoke, delve. You may cast
 //! this card from your graveyard. Trample."

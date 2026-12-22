@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruby Leech — `{1}{R}` 2/2 Leech with First strike.
 //!
 //! * First strike (keyword).

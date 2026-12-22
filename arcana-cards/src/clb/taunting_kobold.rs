@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taunting Kobold — `{R}` 0/1 Kobold with Haste.
 //!
 //! * Haste → keyword.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mutant Town Musicians — `{2}{R}` 2/4 Mutant Bard Performer with Trample.
 //! "Alliance — Whenever another creature you control enters, this creature
 //!  gets +1/+0 until end of turn."

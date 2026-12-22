@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kirri, Talented Sprout — `{1}{R}{G}{W}` 0/3 Legendary Plant Druid.
 //! Other Plants and Treefolk you control get +2/+0 (static — GAP).
 //! At the beginning of each of your postcombat main phases, return target

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Froghemoth — `{3}{G}{G}` 4/4 Frog Horror with Trample and Haste.
 //! Combat damage to a player → exile up to that many target cards from their
 //! graveyard. The per-card-type +1/+1 counter and lifegain riders are GAP'd

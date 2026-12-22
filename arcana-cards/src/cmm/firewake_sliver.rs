@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firewake Sliver — `{1}{R}{G}` 1/1 Sliver.
 //!
 //! * All Sliver creatures have haste.

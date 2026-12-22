@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rebuff the Wicked — `{W}` instant. "Counter target spell that targets
 //! a permanent you control." The "targets a permanent you control"
 //! restriction is not expressible; targets any spell.

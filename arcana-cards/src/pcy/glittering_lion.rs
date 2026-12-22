@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glittering Lion — `{2}{W}` 2/2 Cat.
 //!
 //! Prevent all damage that would be dealt to this creature.

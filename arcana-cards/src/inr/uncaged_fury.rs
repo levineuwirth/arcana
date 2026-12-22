@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uncaged Fury — `{2}{R}` instant. "Target creature gets +1/+1 and
 //! gains double strike until end of turn."
 

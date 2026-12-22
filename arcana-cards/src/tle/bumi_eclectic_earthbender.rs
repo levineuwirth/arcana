@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bumi, Eclectic Earthbender — `{3}{G}{G}` 4/4 Legendary Human Noble Ally.
 //!
 //! * "When Bumi enters, earthbend 1." — animate a target land into a 0/0

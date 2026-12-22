@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aminatou, the Fateshifter — `{W}{U}{B}` Legendary Planeswalker — Aminatou,
 //! starting loyalty 6.
 //!

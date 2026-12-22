@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wyll of the Celestial Pact — `{3}{R}{R}{W}` 5/5 Legendary red/white Human Warlock.
 //! When this creature specializes, you may sacrifice another creature or an artifact.
 //! When you do, return target creature card from your graveyard to the battlefield.

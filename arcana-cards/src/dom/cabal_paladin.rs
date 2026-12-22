@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabal Paladin — `{3}{B}` 4/2 black Human Knight.
 //! "Whenever you cast a historic spell, this creature deals 2 damage to each opponent."
 //! GAP: "historic" filter (artifact, legendary, or Saga) — no combined filter available;

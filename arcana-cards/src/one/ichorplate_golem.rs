@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ichorplate Golem — `{3}` 2/3 Artifact Creature — Phyrexian Golem.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Counterbore — `{3}{U}{U}` instant. "Counter target spell. Search
 //! its controller's graveyard, hand, and library for all cards with
 //! the same name as that spell and exile them. Then that player

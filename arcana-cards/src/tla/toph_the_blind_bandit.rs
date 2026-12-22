@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toph, the Blind Bandit — `{2}{G}` */3 Legendary Human Warrior Ally.
 //!
 //! Oracle:

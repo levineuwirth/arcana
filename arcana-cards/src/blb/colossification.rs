@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colossification — `{5}{G}{G}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, tap enchanted creature.
 //! Enchanted creature gets +20/+20."

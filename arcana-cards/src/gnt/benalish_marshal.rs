@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benalish Marshal — `{W}{W}{W}` 3/3 Human Knight. "Other creatures you
 //! control get +1/+1."
 

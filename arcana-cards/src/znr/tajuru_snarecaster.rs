@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tajuru Snarecaster — `{2}{G}` 1/4 Elf Rogue with Reach.
 //!
 //! # Rules references

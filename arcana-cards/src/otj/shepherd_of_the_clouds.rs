@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shepherd of the Clouds — `{4}{W}` 4/3 Creature — Pegasus.
 //!
 //! Oracle:

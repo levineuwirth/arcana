@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agent Venom — `{2}{B}` 2/3 Legendary Creature — Symbiote Soldier Hero.
 //! Flash, Menace.
 //! "Whenever another nontoken creature you control dies, you draw a card and lose 1 life."

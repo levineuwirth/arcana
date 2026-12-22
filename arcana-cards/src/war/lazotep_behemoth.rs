@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lazotep Behemoth — vanilla 5/4 black creature for `{4}{B}`. A
 //! Zombie Hippo with no abilities, pure stats.
 

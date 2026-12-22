@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fleeting Spirit — `{1}{W}` 3/1 Spirit.
 //! "{W}, Exile three cards from your graveyard: This creature gains first strike
 //!  until end of turn."

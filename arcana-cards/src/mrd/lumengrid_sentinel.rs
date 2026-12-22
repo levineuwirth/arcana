@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lumengrid Sentinel — `{2}{U}` 1/2 blue Human Wizard.
 //!
 //! Oracle:

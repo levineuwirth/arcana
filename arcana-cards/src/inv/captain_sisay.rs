@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captain Sisay — `{2}{G}{W}` 2/2 green/white Legendary Human Soldier.
 //! "{T}: Search your library for a legendary card, reveal that card, put
 //! it into your hand, then shuffle."

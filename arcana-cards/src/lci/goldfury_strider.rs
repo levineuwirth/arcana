@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goldfury Strider — `{4}{R}` 3/5 Artifact Creature — Golem with Trample.
 //! "Tap two untapped artifacts and/or creatures you control: Target creature
 //! gets +2/+0 until end of turn. Activate only as a sorcery."

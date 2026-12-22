@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Fiora // Marchesa, Resolute Monarch
 //!
 //! Front face: Battle — Siege, `{4}{B}{B}`, enters with 6 defense counters.

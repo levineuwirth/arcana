@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soaring Hope — `{4}{W}` enchantment — Aura (The Brothers' War).
 //! "Enchant creature. When this Aura enters, you gain 3 life. Enchanted
 //!  creature has flying. {W}: Put this Aura on top of its owner's library."

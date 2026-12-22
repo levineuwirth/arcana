@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Naktamun Shines Again — `{2}{W}` white Enchantment — Saga.
 //! I — All creature cards you own with MV 2 or less perpetually get +1/+0.
 //! II — Seek a creature card with MV 2 or less and put it on the battlefield.

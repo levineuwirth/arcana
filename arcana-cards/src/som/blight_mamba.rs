@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blight Mamba — `{1}{G}` 1/1 Creature — Phyrexian Snake.
 //!
 //! Oracle:

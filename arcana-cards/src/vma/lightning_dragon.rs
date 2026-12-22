@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Dragon — `{2}{R}{R}` 4/4 Dragon. Flying.
 //! Echo {2}{R}{R} — not in the usable keyword surface (GAP).
 //! "{R}: This creature gets +1/+0 until end of turn."

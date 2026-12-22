@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emcee — `{2}{W}` 0/1 white creature. "Whenever another creature enters, you
 //! may stand up and say in a deep, booming voice, \"Presenting . . . \" and
 //! that creature's name. If you do, put a +1/+1 counter on that creature."

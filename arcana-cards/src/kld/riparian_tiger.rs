@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riparian Tiger — `{3}{G}{G}` 4/4 Cat.
 //! Trample.
 //! When this creature enters, you get {E}{E} (two energy counters).

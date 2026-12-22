@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Specter of Mortality — `{3}{B}{B}` 3/3 Specter with Flying.
 //! When this enters, you may exile one or more creature cards from your graveyard.
 //! When you do, each other creature gets -X/-X until end of turn, where X is the

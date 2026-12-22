@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flameborn Viron — vanilla 6/4 red creature for `{4}{R}{R}`. A Phyrexian
 //! Insect with no abilities; a large aggressive body at six mana.
 

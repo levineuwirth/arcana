@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grim Poppet — `{7}` 4/4 Artifact Creature — Scarecrow.
 //! This creature enters with three -1/-1 counters on it.
 //! Remove a -1/-1 counter from this creature: Put a -1/-1 counter on another

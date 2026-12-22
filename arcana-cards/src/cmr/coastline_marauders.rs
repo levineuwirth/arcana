@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coastline Marauders — `{2}{R}` 0/3 Human Pirate with Trample.
 //! "Whenever this creature attacks, it gets +1/+0 until end of turn for each
 //! land defending player controls. Encore {4}{R}{R}."

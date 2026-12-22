@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veteran Beastrider — `{1}{G}{W}` 3/4 Human Knight.
 //! "At the beginning of your end step, untap each creature you control.
 //!  {2}{G}{W}: Creatures you control get +1/+1 until end of turn."

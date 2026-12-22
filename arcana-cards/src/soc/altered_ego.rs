@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Altered Ego — `{X}{2}{G}{U}` 0/0 Creature — Shapeshifter.
 //!
 //! * This spell can't be countered. (Casting static — not expressible;

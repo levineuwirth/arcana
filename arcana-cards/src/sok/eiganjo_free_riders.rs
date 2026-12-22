@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eiganjo Free-Riders — `{3}{W}` 3/4 Human Soldier.
 //!
 //! Oracle:

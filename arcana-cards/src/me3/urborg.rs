@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urborg — Legendary Land (Legends, 1994).
 //! "{T}: Add {B}." and "{T}: Target creature loses first strike or
 //! swampwalk until end of turn." The removal installs a targeted

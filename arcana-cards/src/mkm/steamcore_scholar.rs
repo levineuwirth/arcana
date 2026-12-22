@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steamcore Scholar — `{2}{U}` 2/2 Weird Detective with Flying and Vigilance.
 //! "When this creature enters, draw two cards. Then discard two cards unless you
 //! discard an instant or sorcery card or a creature card with flying."

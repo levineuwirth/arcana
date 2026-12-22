@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vastwood Gorger — vanilla 5/6 green creature for `{5}{G}`. A
 //! Wurm with no abilities, pure stats.
 

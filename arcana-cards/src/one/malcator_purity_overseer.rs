@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malcator, Purity Overseer — `{1}{W}{U}` 1/1 Legendary Phyrexian
 //! Elephant Wizard.
 //! "When Malcator enters, create a 3/3 colorless Phyrexian Golem

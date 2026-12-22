@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manor Guardian — `{2}{B}` 4/3 black Creature — Demon.
 //! "When Manor Guardian dies, each player seeks a nonland card with mana value 2 or less."
 //!

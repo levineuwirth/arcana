@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razorfield Thresher — vanilla 6/4 colorless artifact creature for `{7}`.
 //! No abilities; a large Construct that pays the full colorless rate for raw
 //! stats on an artifact body.

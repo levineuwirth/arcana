@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scourgemark — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw a card.
 //!  Enchanted creature gets +1/+0."

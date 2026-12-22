@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maw of the Obzedat — `{3}{W}{B}` 3/3 white/black Thrull.
 //! "Sacrifice a creature: Creatures you control get +1/+1 until end of turn."
 //!

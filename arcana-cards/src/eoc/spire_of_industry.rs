@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spire of Industry — nonbasic land. "{T}: Add {C}." and "{T}, Pay
 //! 1 life: Add one mana of any color. Activate only if you control an
 //! artifact." The any-color choice is modeled as five mana abilities,

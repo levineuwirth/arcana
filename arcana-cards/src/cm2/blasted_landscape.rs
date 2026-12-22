@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blasted Landscape — nonbasic land (Urza's Saga, 1998).
 //! "{T}: Add {C}." and "Cycling {2}."
 

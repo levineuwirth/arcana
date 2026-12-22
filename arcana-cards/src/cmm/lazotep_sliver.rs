@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lazotep Sliver — `{3}{B}` 4/4 Zombie Sliver.
 //!
 //! "Sliver creatures you control have afflict 2." (static keyword grant —

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feather, Radiant Arbiter — `{R}{W}{W}` 4/3 Legendary Angel.
 //! Flying, lifelink.
 //! "Whenever you cast a noncreature spell that targets only Feather, you may

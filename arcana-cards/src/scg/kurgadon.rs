@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kurgadon — `{4}{G}` 3/3 green creature. "Whenever you cast a creature
 //! spell with mana value 6 or greater, put three +1/+1 counters on this
 //! creature."

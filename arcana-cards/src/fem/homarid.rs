@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Homarid — `{2}{U}` 2/2 blue Homarid.
 //!
 //! * "This creature enters with a tide counter on it." Modeled as a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roil Cartographer — `{1}{U}` 1/3 Merfolk Rogue.
 //! Landfall — Whenever a land you control enters, you get {E}.
 //! {T}, Pay six {E}: Draw three cards.

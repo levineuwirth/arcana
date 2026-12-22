@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battle Hurda — `{4}{W}` 3/3 Giant with First Strike.
 
 use arcana_core::effects::KeywordAbility;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fetid Heath — nonbasic land (Eventide, 2008).
 //! "{T}: Add {C}." and "{W/B}, {T}: Add {W}{W}, {W}{B}, or {B}{B}."
 //! The three-way filter choice is modeled as three separate mana

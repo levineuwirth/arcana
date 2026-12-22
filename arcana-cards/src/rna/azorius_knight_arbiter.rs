@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azorius Knight-Arbiter — `{3}{W}{U}` 2/5 Human Knight.
 //! Vigilance.
 //! This creature can't be blocked.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Novice Knight — `{W}` 2/3 Human Knight with Defender.
 //!
 //! "Defender. As long as this creature is enchanted or equipped, it can

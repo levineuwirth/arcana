@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slate Street Ruffian — `{2}{B}` 2/2 Creature — Human Warrior.
 //! "Whenever this creature becomes blocked, defending player discards a card."
 

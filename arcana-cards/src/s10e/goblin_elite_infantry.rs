@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Elite Infantry — `{1}{R}` 2/2 red Goblin Warrior.
 //! "Whenever this creature blocks or becomes blocked, it gets -1/-1 until end of turn."
 

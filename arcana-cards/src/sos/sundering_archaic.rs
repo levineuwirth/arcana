@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sundering Archaic — `{6}` 3/3 Avatar (colorless).
 //! "Converge — When this creature enters, exile target nonland permanent an
 //! opponent controls with mana value <= the number of colors of mana spent

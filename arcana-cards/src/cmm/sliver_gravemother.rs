@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sliver Gravemother — `{W}{U}{B}{R}{G}` 6/6 Legendary Sliver with Encore.
 //!
 //! The "legend rule" doesn't apply to Slivers you control.

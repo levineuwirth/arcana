@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azorius Traffic Enforcement — `{2}{W}` 2/3 Creature — Human Soldier.
 //!
 //! * Creatures opponents control entering the battlefield don't cause

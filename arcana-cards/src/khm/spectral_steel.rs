@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectral Steel — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2. {1}{W}, Exile this card
 //!  from your graveyard: Return another target Aura or Equipment card from

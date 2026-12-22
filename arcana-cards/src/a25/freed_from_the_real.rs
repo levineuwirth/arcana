@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Freed from the Real — `{2}{U}` enchantment — Aura.
 //! "Enchant creature. {U}: Tap enchanted creature. {U}: Untap enchanted
 //!  creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weaver of Lightning — `{2}{R}` 1/4 Human Shaman with Reach.
 //! "Whenever you cast an instant or sorcery spell, this creature deals 1
 //! damage to target creature an opponent controls."

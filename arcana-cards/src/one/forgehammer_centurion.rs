@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forgehammer Centurion — `{2}{R}` 3/2 Phyrexian Warrior.
 //! "Whenever another creature or artifact you control is put into a graveyard
 //!  from the battlefield, put an oil counter on this creature.

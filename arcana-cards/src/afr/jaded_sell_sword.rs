@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jaded Sell-Sword — `{3}{R}` 4/3 red Dragon Warrior.
 //! "When this creature enters, if mana from a Treasure was spent to cast it, it gains first
 //! strike and haste until end of turn."

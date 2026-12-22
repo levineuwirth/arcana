@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Estwald Shieldbasher — `{3}{W}` 4/2 white Human Soldier.
 //! "Whenever Estwald Shieldbasher attacks, you may pay {1}. If you do,
 //! it gains indestructible until end of turn."

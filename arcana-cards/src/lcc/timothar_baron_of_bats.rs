@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timothar, Baron of Bats — `{4}{B}{B}` 4/4 Legendary Vampire Noble.
 //!
 //! * Ward—Discard a card. (Non-mana ward cost — NOT expressible; `KeywordAbility::Ward`

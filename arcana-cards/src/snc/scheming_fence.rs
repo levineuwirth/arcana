@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scheming Fence — `{W}{U}` 2/3 Human Citizen.
 //!
 //! Its entire rules text — choosing a nonland permanent as it enters, locking

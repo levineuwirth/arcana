@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pillar of Light — `{2}{W}` instant. "Exile target creature with toughness
 //! 4 or greater."
 

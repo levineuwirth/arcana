@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sun Clasp — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+3. {W}: Return
 //! enchanted creature to its owner's hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Vapor — `{3}{U}` 0/1 Creature — Wall.
 //! Defender.
 //! "Prevent all damage that would be dealt to this creature by

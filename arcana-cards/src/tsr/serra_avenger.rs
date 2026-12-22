@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serra Avenger — `{W}{W}` 3/3 white Angel with Flying and Vigilance.
 //! "You can't cast Serra Avenger during your first, second, or third turns of
 //!  the game."

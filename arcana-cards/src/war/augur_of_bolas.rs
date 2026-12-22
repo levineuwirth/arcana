@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Augur of Bolas — `{1}{U}` 1/3 blue Merfolk Wizard.
 //! "When this creature enters, look at the top three cards of your library. You may reveal
 //! an instant or sorcery card from among them and put it into your hand. Put the rest on

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ominous Cemetery — nonbasic land.
 //! "{T}: Add {C}." and "{5}, {T}, Exile this land: Target creature's
 //! owner shuffles it into their library."

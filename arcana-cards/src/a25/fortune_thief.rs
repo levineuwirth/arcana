@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fortune Thief — `{4}{R}` 0/1 Human Rogue with Morph {R}{R}.
 //! "Damage that would reduce your life total to less than 1 reduces it
 //! to 1 instead."

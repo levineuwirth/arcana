@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treetop Freedom Fighters — `{2}{R}` 2/1 red Human Rebel Ally with Haste.
 //! "When this creature enters, create a 1/1 white Ally creature token."
 

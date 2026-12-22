@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctum of Eternity — Land.
 //! "{T}: Add {C}." and "{2}, {T}: Return target commander you own from
 //! the battlefield to your hand. Activate only during your turn."

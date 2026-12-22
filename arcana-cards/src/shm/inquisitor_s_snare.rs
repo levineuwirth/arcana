@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inquisitor's Snare — `{1}{W}` instant. "Prevent all damage target
 //! attacking or blocking creature would deal this turn. If that creature
 //! is black or red, destroy it."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zombie Ogre — `{3}{B}{B}` 3/5 black Zombie Ogre. "At the beginning of
 //! your end step, if a creature died this turn, venture into the dungeon."
 //! The intervening-if is checked via `conditions::a_creature_died_this_turn`.

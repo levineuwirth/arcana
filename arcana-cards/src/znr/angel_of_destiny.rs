@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Destiny — `{3}{W}{W}` 2/6 Creature — Angel Cleric.
 //!
 //! Flying, double strike

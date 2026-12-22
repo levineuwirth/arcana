@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodfeather Phoenix — `{1}{R}` 2/2 Phoenix (R) with Flying.
 //!
 //! * Flying

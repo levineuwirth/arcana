@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unified Strike — `{W}` instant. Exile target attacking creature if
 //! its power is less than or equal to the number of Soldiers on the
 //! battlefield.

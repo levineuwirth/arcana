@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wavesifter — `{3}{G}{U}` 3/2 Elemental.
 //! Flying.
 //! When this creature enters, investigate twice. (Create two Clue tokens.)

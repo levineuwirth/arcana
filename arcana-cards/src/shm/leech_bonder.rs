@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leech Bonder — `{2}{U}` 3/3 Creature — Merfolk Soldier.
 //! This creature enters with two -1/-1 counters on it.
 //! {U}, {Q}: Move a counter from target creature onto a second target

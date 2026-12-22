@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 # Bake-off launcher for Brown CCV Oscar.
 #
 # Submit as a job array; each task runs one shard with a distinct

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Centaur's Herald — `{G}` 0/1 green Elf Scout.
 //! "{2}{G}, Sacrifice this creature: Create a 3/3 green Centaur creature token."
 

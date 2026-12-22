@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rime Tender — `{1}{G}` 2/2 green Snow Creature — Human Druid.
 //! "{T}: Untap another target snow permanent."
 

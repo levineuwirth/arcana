@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Priest of the Haunted Edge — `{1}{B}` 0/4 black Snow Creature — Zombie Cleric.
 //! `{T}, Sacrifice this creature: Target creature gets -X/-X until end
 //! of turn, where X is the number of snow lands you control. Activate

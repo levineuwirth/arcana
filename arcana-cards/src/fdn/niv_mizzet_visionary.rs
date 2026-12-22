@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Niv-Mizzet, Visionary — `{4}{U}{R}` 5/5 Legendary Creature — Dragon
 //! Wizard.
 //!

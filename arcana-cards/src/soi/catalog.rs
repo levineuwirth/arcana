@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Catalog — `{2}{U}` instant. "Draw two cards, then discard a card."
 
 use arcana_core::effects::{DiscardChoice, Effect};

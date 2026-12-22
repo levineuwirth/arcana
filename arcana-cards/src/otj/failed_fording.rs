@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Failed Fording — `{1}{U}` instant. "Return target nonland
 //! permanent to its owner's hand. If you control a Desert, surveil
 //! 1."

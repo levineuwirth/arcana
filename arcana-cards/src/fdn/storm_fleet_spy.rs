@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm Fleet Spy — `{2}{U}` 2/2 Human Pirate.
 //! "Raid — When this creature enters, if you attacked this turn, draw a card."
 

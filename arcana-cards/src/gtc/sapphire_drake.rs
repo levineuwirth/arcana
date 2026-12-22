@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sapphire Drake — `{5}{U}` 4/4 Drake.
 //! Flying.
 //! Each creature you control with a +1/+1 counter on it has flying. (static — GAP)

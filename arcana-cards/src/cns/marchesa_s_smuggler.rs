@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marchesa's Smuggler — `{U}{R}` 1/1 Human Rogue.
 //!
 //! Dethrone (keyword).

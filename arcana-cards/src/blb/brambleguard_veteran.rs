@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brambleguard Veteran — `{1}{G}{G}` 3/4 green Raccoon Warrior.
 //! "Whenever you expend 4, Raccoons you control get +1/+1 and gain vigilance
 //! until end of turn."

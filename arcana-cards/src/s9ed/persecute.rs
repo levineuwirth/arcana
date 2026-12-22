@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Persecute — `{2}{B}{B}` sorcery. "Choose a color. Target player
 //! reveals their hand and discards all cards of that color." Color
 //! choice + filtered discard isn't a catalog primitive; emit a single

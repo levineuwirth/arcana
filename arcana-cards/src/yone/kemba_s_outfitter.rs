@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kemba's Outfitter — `{W}` 2/1 Cat Artificer.
 //! When Kemba's Outfitter enters, choose one —
 //! • Choose an Equipment card in your hand. It perpetually gains equip {1}.

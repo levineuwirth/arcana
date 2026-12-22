@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Courageous Goblin — `{1}{R}` 2/2 red Creature — Goblin.
 //! "Whenever this creature attacks while you control a creature with power
 //! 4 or greater, this creature gets +1/+0 and gains menace until end of turn."

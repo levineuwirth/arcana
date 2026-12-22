@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodbriar — `{2}{G}` 2/3 green Plant Elemental.
 //! "Whenever you sacrifice another permanent, put a +1/+1 counter on this creature."
 

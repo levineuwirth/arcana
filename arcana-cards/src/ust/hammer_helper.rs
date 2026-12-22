@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hammer Helper — `{3}{R}` sorcery. "Gain control of target creature
 //! until end of turn. Untap that creature and roll a six-sided die.
 //! Until end of turn, it gains haste and gets +X/+0, where X is the

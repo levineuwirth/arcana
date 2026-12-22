@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gale, Primeval Conduit — `{3}{G}{U}` 4/5 Legendary green-blue Human Wizard.
 //! "Whenever you cast an instant or sorcery spell, put two +1/+1 counters on
 //! target creature." SpellCast trigger (instant or sorcery, you cast);

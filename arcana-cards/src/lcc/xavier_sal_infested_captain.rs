@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xavier Sal, Infested Captain — `{B}{G}{U}` 3/3 Legendary Creature — Human Fungus Pirate.
 //!
 //! Oracle:

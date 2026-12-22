@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani, Adversary of Tyrants — `{2}{W}{W}` Legendary Planeswalker — Ajani, starting loyalty 4.
 //!
 //! +1: Put a +1/+1 counter on each of up to two target creatures.

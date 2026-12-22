@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manta Riders — `{U}` 1/1 blue Merfolk.
 //! "{U}: This creature gains flying until end of turn."
 

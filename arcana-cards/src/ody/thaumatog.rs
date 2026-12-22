@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thaumatog — `{1}{G}{W}` 1/2 Atog.
 //!
 //! Oracle:

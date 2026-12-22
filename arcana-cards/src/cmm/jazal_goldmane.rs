@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jazal Goldmane — `{2}{W}{W}` 4/4 Legendary Cat Warrior with First strike.
 //!
 //! Oracle:

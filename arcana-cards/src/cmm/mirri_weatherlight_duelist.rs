@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirri, Weatherlight Duelist — `{1}{G}{W}` 3/2 Legendary Cat Warrior.
 //!
 //! * First strike.

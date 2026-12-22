@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spring Splasher — `{1}{U}` 2/1 blue Creature — Frog Beast.
 //! "Whenever this creature attacks, target creature defending player controls
 //! gets -3/-0 until end of turn."

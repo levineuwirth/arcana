@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heart-Piercer Manticore — `{2}{R}{R}` 4/3 Manticore.
 //! * "When this creature enters, you may sacrifice another creature.
 //!   When you do, this creature deals damage equal to that creature's

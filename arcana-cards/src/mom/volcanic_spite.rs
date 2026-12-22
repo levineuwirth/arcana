@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volcanic Spite — `{1}{R}` instant. "Volcanic Spite deals 3 damage
 //! to target creature, planeswalker, or battle. You may put a card
 //! from your hand on the bottom of your library. If you do, draw a

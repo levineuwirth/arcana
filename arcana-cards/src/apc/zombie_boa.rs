@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zombie Boa — `{4}{B}` 3/3 black Zombie Snake.
 //! `{1}{B}: Choose a color. Whenever this creature becomes blocked by a creature of that color this turn, destroy that creature. Activate only as a sorcery.`
 //! GAP: "choose a color; conditional block trigger" not modeled in engine effect catalog.

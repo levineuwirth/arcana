@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cynette, Jelly Drover — `{3}{U}` legendary 2/2 Human Wizard.
 //! "When Cynette enters or dies, create a 1/1 blue Jellyfish creature token
 //!  with flying."

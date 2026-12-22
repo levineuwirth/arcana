@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ley Weaver — `{3}{G}` 2/2 Human Druid.
 //!
 //! Oracle:

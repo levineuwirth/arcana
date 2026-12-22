@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meandered Towershell — `{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has islandwalk and \"Whenever
 //!  this creature attacks, exile it and Meandered Towershell. Return it to

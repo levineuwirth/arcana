@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Transluminant — `{1}{G}` 2/2 green Dryad Shaman. "{W}, Sacrifice this
 //! creature: Create a 1/1 white Spirit creature token with flying at the
 //! beginning of the next end step."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balamb T-Rexaur — `{4}{G}{G}` 6/6 Dinosaur with Trample.
 //! When this creature enters, you gain 3 life.
 //! Forestcycling {2} — modeled as generic Cycling {2} (typecycling search is not

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wring Flesh — `{B}` instant. Target creature gets -3/-1 until end of turn.
 
 use arcana_core::effects::Effect;

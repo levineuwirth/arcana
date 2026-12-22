@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devkarin Dissident — `{1}{G}` 2/2 green Elf Warrior.
 //! `{4}{G}: This creature gets +2/+2 until end of turn.`
 

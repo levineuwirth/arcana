@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pugnacious Hammerskull — `{2}{G}` 6/6 green Creature — Dinosaur.
 //! "Whenever this creature attacks while you don't control another
 //! Dinosaur, put a stun counter on it."

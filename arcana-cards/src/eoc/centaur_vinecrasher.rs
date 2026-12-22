@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Centaur Vinecrasher — `{3}{G}` Plant Centaur with Trample.
 //! Enters with +1/+1 counters equal to land cards in all graveyards (dynamic
 //! amount not computable here — GAP).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veinwitch Coven — `{2}{B}` 3/3 Creature — Vampire Warlock.
 //!
 //! Oracle:

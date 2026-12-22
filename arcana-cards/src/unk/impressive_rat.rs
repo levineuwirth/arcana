@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Impressive Rat — `{2}{B}` 3/2 black Rat. "When Impressive Rat dies,
 //! put a hole counter on target land you don't control. Whenever that
 //! land becomes tapped, you investigate."

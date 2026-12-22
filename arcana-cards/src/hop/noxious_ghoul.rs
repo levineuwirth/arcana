@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noxious Ghoul — `{3}{B}{B}` 3/3 black Zombie. "Whenever this creature or
 //! another Zombie enters, all non-Zombie creatures get -1/-1 until end of turn."
 //! ZoneChange trigger on any Zombie ETB; debuff all non-Zombie creatures.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Encumbered Reejerey — `{1}{W}` 5/4 Merfolk Soldier.
 //! This creature enters with three -1/-1 counters on it.
 //! Whenever this creature becomes tapped while it has a -1/-1 counter on it,

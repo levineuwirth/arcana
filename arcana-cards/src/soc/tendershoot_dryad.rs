@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tendershoot Dryad — `{4}{G}` 2/2 Dryad.
 //!
 //! Ascend — an ability-word/mechanic not in the usable KeywordAbility

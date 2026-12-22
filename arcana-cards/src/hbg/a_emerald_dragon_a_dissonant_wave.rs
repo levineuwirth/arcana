@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Emerald Dragon // A-Dissonant Wave — `{4}{G}{G}` / `{2}{G}` Adventure
 //!
 //! Creature: `{4}{G}{G}` Creature — Dragon (4/4)

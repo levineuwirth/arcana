@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Samut, Vizier of Naktamun — `{1}{R}{G}` 2/3 Legendary Human Warrior Cleric.
 //!
 //! * First strike, vigilance, haste.

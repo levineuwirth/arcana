@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brilliant Spectrum — `{3}{U}` sorcery. "Converge — Draw X cards,
 //! where X is the number of colors of mana spent to cast this spell.
 //! Then discard two cards."

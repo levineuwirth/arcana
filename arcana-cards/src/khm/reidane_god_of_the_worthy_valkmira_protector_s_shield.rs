@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reidane, God of the Worthy // Valkmira, Protector's Shield
 //!
 //! Front: Legendary Creature — God {2}{W} 2/3 (white)

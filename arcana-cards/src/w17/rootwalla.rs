@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rootwalla — `{2}{G}` 2/2 Creature — Lizard.
 //! `{1}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.`
 //! "Activate only once each turn" enforced via `ActivationCost::once_per_turn`.

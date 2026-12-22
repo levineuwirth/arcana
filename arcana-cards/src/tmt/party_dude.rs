@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Party Dude — `{G}` green Enchantment — Class.
 //! Level 1: When this Class enters, each player creates a Food token.
 //! Level 2 ({1}{G}): Whenever an artifact an opponent controls is put into a graveyard

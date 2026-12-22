@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scourge of Nel Toth — `{5}{B}{B}` 6/6 Zombie Dragon with Flying.
 //! "You may cast this creature from your graveyard by paying {B}{B} and
 //! sacrificing two creatures rather than paying its mana cost."

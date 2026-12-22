@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evendo Brushrazer — `{2}{R}` 2/2 Insect Warrior.
 //!
 //! Whenever you sacrifice a nontoken permanent, exile the top card of your

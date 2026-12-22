@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Withdraw — `{U}{U}` instant. "Return target creature to its
 //! owner's hand. Then return another target creature to its owner's
 //! hand unless its controller pays {1}."

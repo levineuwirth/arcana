@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grazilaxx, Illithid Scholar — `{1}{U}{U}` 3/2 Legendary Horror.
 //! "Whenever a creature you control becomes blocked, you may return it to its
 //! owner's hand.

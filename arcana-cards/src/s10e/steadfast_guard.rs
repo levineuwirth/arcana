@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steadfast Guard — `{W}{W}` 2/2 Human Rebel with Vigilance.
 //! A white creature that can attack without tapping, keeping it available
 //! to block on the opponent's turn as well.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sprouting Goblin — `{1}{R}` 2/2 Goblin Druid.
 //!
 //! Kicker {G}.

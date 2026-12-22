@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirror-Mad Phantasm — `{3}{U}{U}` 5/1 Spirit with Flying.
 //! "{1}{U}: This creature's owner shuffles it into their library. If that
 //! player does, they reveal cards from the top of that library until a card

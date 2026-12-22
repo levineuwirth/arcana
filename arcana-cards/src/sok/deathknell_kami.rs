@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathknell Kami — `{1}{B}` 0/1 Spirit with Flying and Soulshift 1.
 //! "{2}: This creature gets +1/+1 until end of turn. Sacrifice it at the
 //! beginning of the next end step.

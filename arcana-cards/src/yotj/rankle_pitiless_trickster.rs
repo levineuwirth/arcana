@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rankle, Pitiless Trickster — `{1}{B}{B}` Legendary 1/3 Faerie Rogue
 //! with Flying. "Rankle has lifelink and haste as long as an opponent
 //! controls no creatures." (static, GAP). "When Rankle enters, you may

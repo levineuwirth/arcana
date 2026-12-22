@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kavu Climber — `{3}{G}{G}` 3/3 Creature — Kavu.
 //! "When this creature enters, draw a card."
 

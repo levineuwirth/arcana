@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Triskelion — `{6}` 1/1 colorless Artifact Creature — Construct.
 //!
 //! Oracle:

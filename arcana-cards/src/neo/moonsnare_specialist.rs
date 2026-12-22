@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonsnare Specialist — `{3}{U}` 2/2 Human Ninja.
 //! "Ninjutsu {2}{U}" (not an expressible keyword — GAP)
 //! "When this creature enters, return up to one target creature to its

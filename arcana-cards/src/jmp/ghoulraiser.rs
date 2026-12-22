@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghoulraiser — `{1}{B}{B}` 2/2 black Zombie.
 //! "When this creature enters, return a Zombie card at random from your graveyard to your hand."
 //! Note: Reanimate puts to battlefield; "return to hand" uses ReturnFromGraveyardToHand.

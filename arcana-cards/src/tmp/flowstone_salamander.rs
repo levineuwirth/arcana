@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flowstone Salamander — `{3}{R}{R}` 3/4 red Salamander. "{R}: This creature
 //! deals 1 damage to target creature blocking it."
 //!

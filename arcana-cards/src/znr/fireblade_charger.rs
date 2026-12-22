@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fireblade Charger — `{R}` 1/1 Goblin Warrior.
 //! "As long as this creature is equipped, it has haste.
 //! When this creature dies, it deals damage equal to its power to any

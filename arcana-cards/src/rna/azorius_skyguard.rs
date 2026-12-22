@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azorius Skyguard — `{4}{W}{U}` 3/3 Human Knight with Flying and First strike.
 //!
 //! * Flying, First strike (keywords).

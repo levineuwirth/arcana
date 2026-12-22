@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inga and Esika — `{2}{G}{U}` 4/4 Legendary Human God (green/blue).
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Falkenrath Perforator — `{1}{R}` 2/1 red Vampire.
 //! "Whenever this creature attacks, it deals 1 damage to defending player."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grimlock, Dinobot Leader // Grimlock, Ferocious King — `{1}{R}{G}{W}` Legendary Artifact Creature
 //! — Autobot 4/4 (front) / Legendary Artifact Creature — Dinosaur (back).
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desert Sandstorm — `{2}{R}` sorcery. "Desert Sandstorm deals 1
 //! damage to each creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Galuf's Final Act — `{1}{G}` instant. "Until end of turn, target
 //! creature gets +1/+0 and gains 'When this creature dies, put a
 //! number of +1/+1 counters equal to its power on up to one target

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illuminated Folio — `{5}` artifact — Book.
 //! "{1}, {T}, Reveal two cards from your hand that share a color: Draw
 //! a card." The reveal-two-cards-that-share-a-color cost component is

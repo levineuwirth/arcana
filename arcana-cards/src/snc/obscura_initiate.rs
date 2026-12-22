@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obscura Initiate — `{2}{U}` 2/2 Bird Citizen with Flying.
 //!
 //! Oracle:

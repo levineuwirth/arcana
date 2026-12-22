@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necroblossom Snarl — nonbasic land (Strixhaven, 2021).
 //! "As this land enters, you may reveal a Swamp or Forest card from
 //! your hand. If you don't, this land enters tapped." and

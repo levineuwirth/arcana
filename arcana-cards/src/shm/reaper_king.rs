@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reaper King — `{2/W}{2/U}{2/B}{2/R}{2/G}` 6/6 Legendary Artifact Creature — Scarecrow.
 //! Other Scarecrow creatures you control get +1/+1.
 //! Whenever another Scarecrow you control enters, destroy target permanent.

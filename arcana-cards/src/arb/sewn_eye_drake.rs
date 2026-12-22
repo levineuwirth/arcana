@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sewn-Eye Drake — `{2}{U/R}{B}` 3/1 Zombie Drake with Flying and Haste.
 //! Shadowmoor common; a three-color (blue-red-black) creature with a
 //! hybrid mana symbol. Has evasion via Flying and immediate-attack

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Begin Anew — `{G}{G}{W}{W}` sorcery. "Destroy all creatures.
 //! Creature cards in your hand perpetually get +1/+1."
 

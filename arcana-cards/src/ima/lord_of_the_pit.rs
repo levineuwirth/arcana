@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lord of the Pit — `{4}{B}{B}{B}` 7/7 Demon.
 //!
 //! Flying, trample.

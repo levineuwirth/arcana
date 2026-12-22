@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yotian Dissident — `{G}{W}` 1/1 green/white Human Artificer. "Whenever an
 //! artifact you control enters, put a +1/+1 counter on target creature you control."
 

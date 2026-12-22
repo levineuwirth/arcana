@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devouring Sugarmaw // Have for Dinner — `{2}{B}{B}` Horror creature 6/6
 //! with Menace and Trample. At the beginning of your upkeep, you may
 //! sacrifice an artifact, enchantment, or token. If you don't, tap this

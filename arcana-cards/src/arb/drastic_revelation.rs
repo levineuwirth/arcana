@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drastic Revelation — `{2}{U}{B}{R}` sorcery. "Discard your hand. Draw
 //! seven cards, then discard three cards at random."
 

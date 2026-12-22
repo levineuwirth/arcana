@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azra Matchthrower — `{3}{R}` 4/4 red Azra Warrior.
 //! "Battlebond (pair with an unpaired battle you control …)"
 //! "As long as Azra Matchthrower is paired with a battle, each of

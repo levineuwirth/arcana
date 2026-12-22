@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horned Stoneseeker — `{1}{R}` 2/2 red Lizard with Menace.
 //!
 //! * Menace.

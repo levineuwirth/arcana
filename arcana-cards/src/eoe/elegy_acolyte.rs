@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elegy Acolyte — `{2}{B}{B}` 4/4 Creature — Human Cleric.
 //!
 //! Oracle:

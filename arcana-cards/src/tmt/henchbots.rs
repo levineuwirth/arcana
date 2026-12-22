@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Henchbots — `{4}` 2/3 colorless Artifact Creature — Robot.
 //! "When this creature enters, exile target tapped creature an opponent controls until
 //! this creature leaves the battlefield."

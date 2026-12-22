@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geode Rager — `{4}{R}{R}` 4/3 Elemental with First strike.
 //! "Landfall — Whenever a land you control enters, goad each creature
 //! target player controls."

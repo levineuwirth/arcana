@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fearsome Temper — `{2}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2 and has
 //!  \"{2}{R}: Target creature can't block this creature this turn.\""

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Screamer-Killer — `{4}{R}` 5/5 Tyranid with Trample.
 //! "Bio-Plasmic Scream — Whenever you cast a creature spell with mana
 //!  value 5 or greater, this creature deals 5 damage to any target."

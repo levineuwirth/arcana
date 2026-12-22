@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mind Rot — `{2}{B}` sorcery. "Target player discards two cards."
 
 use arcana_core::effects::{DiscardChoice, Effect};

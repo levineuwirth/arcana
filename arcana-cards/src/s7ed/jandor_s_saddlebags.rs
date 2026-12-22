@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jandor's Saddlebags — `{2}` artifact.
 //! "{3}, {T}: Untap target creature."
 

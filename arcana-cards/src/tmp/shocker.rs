@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shocker — `{1}{R}` 1/1 red Insect.
 //! "Whenever this creature deals damage to a player, that player discards all
 //! the cards in their hand, then draws that many cards."

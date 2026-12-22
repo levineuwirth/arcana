@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akki Underminer — `{3}{R}` 1/1 red Goblin Rogue Shaman creature.
 //! "Whenever this creature deals combat damage to a player, that player sacrifices a
 //! permanent of their choice."

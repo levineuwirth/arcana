@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brimaz, King of Oreskos — `{1}{W}{W}` 3/4 Legendary Cat Soldier with
 //! Vigilance. Attack/block triggers each mint a 1/1 white Cat Soldier
 //! token with vigilance — attacking on the attack trigger, "blocking

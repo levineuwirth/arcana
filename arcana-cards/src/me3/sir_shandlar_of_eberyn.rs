@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sir Shandlar of Eberyn — legendary vanilla 4/7 green/white creature for
 //! `{4}{G}{W}`. A Legendary Human Knight with no abilities, pure stats.
 

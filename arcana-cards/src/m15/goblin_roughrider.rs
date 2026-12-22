@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Roughrider — vanilla 3/2 red creature for `{2}{R}`. A
 //! Goblin Knight with no abilities; pure stats representing a swift
 //! mounted goblin raider.

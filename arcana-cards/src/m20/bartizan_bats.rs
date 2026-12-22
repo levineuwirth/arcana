@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bartizan Bats — `{3}{B}` 3/1 Bat with Flying.
 //!
 //! # Rules references

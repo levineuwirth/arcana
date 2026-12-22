@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deekah, Fractal Theorist — `{4}{U}` 3/3 Legendary Human Wizard.
 //! Magecraft: when you cast/copy an instant or sorcery, create a 0/0 green-blue
 //! Fractal with X +1/+1 counters (X = that spell's mana value).

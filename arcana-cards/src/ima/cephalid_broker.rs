@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cephalid Broker — `{3}{U}` 2/2 Octopus.
 //! `{T}: Target player draws two cards, then discards two cards.`
 

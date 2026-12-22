@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider-Man, Peter Parker — `{3}{W}{W}` 4/4 Legendary Spider Human Hero with Flying.
 //!
 //! Oracle:

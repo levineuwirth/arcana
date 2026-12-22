@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyre Spawn — `{4}{R}{R}` 6/4 red Elemental creature. "When this
 //! creature dies, it deals 3 damage to any target." Dies-trigger
 //! with an any-target damage effect.

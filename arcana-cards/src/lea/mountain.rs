@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mountain — basic land. `{T}: Add {R}.`
 
 use arcana_core::effects::Effect;

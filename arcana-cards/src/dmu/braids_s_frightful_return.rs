@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Braids's Frightful Return — `{2}{B}` Enchantment — Saga
 //!
 //! Read ahead — GAP: not modeled; using standard saga starting at chapter I.

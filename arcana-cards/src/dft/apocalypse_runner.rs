@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Apocalypse Runner — `{2}{B}{R}` 6/5 Artifact — Vehicle.
 //! "{T}: Target creature you control with power 2 or less gains lifelink
 //! until end of turn and can't be blocked this turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xathrid Slyblade — `{2}{B}` 2/1 Creature — Human Assassin.
 //! Hexproof.
 //! `{3}{B}: Until end of turn, this creature loses hexproof and gains

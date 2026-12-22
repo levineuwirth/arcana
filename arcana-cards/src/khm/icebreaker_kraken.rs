@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Icebreaker Kraken — `{10}{U}{U}` 8/8 Snow Creature — Kraken.
 //! "Affinity for snow lands" (cost reduction — not a usable keyword, GAP'd).
 //! "When this creature enters, artifacts and creatures target opponent

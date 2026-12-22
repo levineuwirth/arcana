@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Mystic — `{G}` 1/1 Creature — Elf Druid.
 //! `{T}: Add {G}.`
 

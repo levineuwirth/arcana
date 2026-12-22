@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jungle Weaver — `{5}{G}{G}` 5/6 Spider with Reach and Cycling {2}.
 //! "Reach"
 //! "Cycling {2}" — the engine synthesizes the discard-to-draw activated

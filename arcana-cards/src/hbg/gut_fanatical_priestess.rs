@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gut, Fanatical Priestess — `{4}{R}{R}` 4/3 Legendary Creature — Goblin Shaman.
 //! Specialize {5}.
 //! When Gut enters, up to one target creature you control fights target creature

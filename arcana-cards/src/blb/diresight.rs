@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diresight — `{2}{B}` sorcery. "Surveil 2, then draw two cards.
 //! You lose 2 life."
 

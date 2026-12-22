@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aurora Phoenix — `{4}{R}{R}` 5/3 Phoenix.
 //!
 //! Flying

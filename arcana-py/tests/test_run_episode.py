@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """Tests for `arcana.run_episode` — stateless self-play binding.
 
 Run with `maturin develop && pytest arcana-py/tests/`.

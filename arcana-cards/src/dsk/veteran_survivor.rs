@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veteran Survivor — `{W}` 2/1 Human Survivor.
 //! Survival — at your second main phase, if tapped, exile up to one target
 //! card from a graveyard. Static +3/+3 and hexproof while 3+ cards are exiled

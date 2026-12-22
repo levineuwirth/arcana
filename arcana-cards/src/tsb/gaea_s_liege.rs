@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gaea's Liege — `{3}{G}{G}{G}` */* Avatar. P/T equal to Forests you control
 //! (or, while attacking, Forests the defending player controls); `{T}: Target
 //! land becomes a Forest until this creature leaves the battlefield.`

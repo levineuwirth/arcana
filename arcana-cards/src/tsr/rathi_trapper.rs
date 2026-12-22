@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rathi Trapper — `{1}{B}` 1/2 black Human Rebel Rogue.
 //! "{B}, {T}: Tap target creature."
 

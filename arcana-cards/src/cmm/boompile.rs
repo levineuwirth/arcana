@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boompile — `{4}` artifact (Commander 2016).
 //! "{T}: Flip a coin. If you win the flip, destroy all nonland
 //! permanents." A coin flip whose win branch sweeps every nonland

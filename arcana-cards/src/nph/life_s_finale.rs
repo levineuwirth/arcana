@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Life's Finale — `{4}{B}{B}` sorcery. "Destroy all creatures, then
 //! search target opponent's library for up to three creature cards
 //! and put them into their graveyard. Then that player shuffles."

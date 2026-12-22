@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Settlement Blacksmith — `{2}{W}` 3/3 white Human Artificer.
 //! "When this creature enters, if you control an Equipment, draw a card."
 

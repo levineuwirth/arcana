@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Revel of the Fallen God — `{3}{R}{R}{G}{G}` sorcery. "Create four
 //! 2/2 red and green Satyr creature tokens with haste."
 

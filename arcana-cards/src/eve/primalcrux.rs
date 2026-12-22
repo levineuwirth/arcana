@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primalcrux — `{G}{G}{G}{G}{G}{G}` */* Elemental with Trample.
 //! "Chroma — This creature's power and toughness are each equal to the
 //!  number of green mana symbols in the mana costs of permanents you

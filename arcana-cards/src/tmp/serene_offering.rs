@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serene Offering — `{1}{W}` instant. "Destroy target enchantment.
 //! You gain life equal to its mana value."
 

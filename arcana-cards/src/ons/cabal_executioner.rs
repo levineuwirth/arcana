@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabal Executioner — `{2}{B}{B}` 2/2 black Human Cleric.
 //! "Whenever this creature deals combat damage to a player, that player
 //! sacrifices a creature of their choice." wired as a combat-damage

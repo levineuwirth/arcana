@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flamekin Spitfire — `{1}{R}` 1/1 Elemental Shaman.
 //! `{3}{R}: This creature deals 1 damage to any target.`
 //! A mana-only pinger activation with an any-target damage payload.

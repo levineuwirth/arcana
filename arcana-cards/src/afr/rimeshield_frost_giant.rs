@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rimeshield Frost Giant — `{3}{U}{U}` 4/5 Giant Warrior with Ward {3}.
 //! A blue defensive fatty whose Ward {3} taxes opponents for targeting it
 //! with spells or abilities.

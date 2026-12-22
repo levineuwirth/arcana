@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alpine Watchdog — `{1}{W}` 2/2 Dog with Vigilance.
 //! Attacking doesn't cause this creature to tap.
 //!

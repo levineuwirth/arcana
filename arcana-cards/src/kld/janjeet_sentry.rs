@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Janjeet Sentry — `{2}{U}` 2/3 Vedalken Soldier.
 //! When this creature enters, you get {E}{E} (two energy counters).
 //! `{T}`, Pay {E}{E}: You may tap or untap target artifact or creature.

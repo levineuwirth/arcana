@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lord Magnus — `{3}{G}{W}{W}` 4/3 Legendary Human Druid.
 //! First strike.
 //! "Creatures with plainswalk can be blocked as though they didn't have

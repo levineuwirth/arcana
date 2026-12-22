@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Peregrine Dynamo — `{3}` 1/5 Legendary Artifact Creature — Construct, Haste.
 //! `{1}, {T}: Copy target activated or triggered ability you control from another
 //! legendary source that's not a commander…` → GAP (no copy-ability Effect;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karplusan Hound — `{3}{R}` 3/3 red Dog.
 //! "Whenever this creature attacks, if you control a Chandra
 //! planeswalker, this creature deals 2 damage to any target."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hellkite Tyrant — `{4}{R}{R}` 6/5 Creature — Dragon with Flying and
 //! Trample.
 //! "Whenever this creature deals combat damage to a player, gain control

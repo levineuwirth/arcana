@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Okk — `{1}{R}` 4/4 Goblin.
 //!
 //! * This creature can't attack unless a creature with greater power

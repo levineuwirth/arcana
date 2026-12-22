@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Massacre Wurm — `{3}{B}{B}{B}` 6/5 Phyrexian Wurm.
 //! "When this creature enters, creatures your opponents control get
 //! -2/-2 until end of turn."

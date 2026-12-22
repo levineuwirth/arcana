@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skophos Warleader — `{4}{R}` 4/5 red Minotaur Warrior.
 //! "{R}, Sacrifice another creature or an enchantment: This creature gets +1/+0
 //! and gains menace until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ramosian Commander — `{2}{W}{W}` 2/4 white Human Rebel.
 //! "{6}, {T}: Search your library for a Rebel permanent card with mana value 5 or less,
 //! put it onto the battlefield, then shuffle."

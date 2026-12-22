@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulblade Renewer — `{4}{G}` 2/2 Creature — Elf Warrior.
 //!
 //! * Keywords Support / Partner with / Partner are not expressible

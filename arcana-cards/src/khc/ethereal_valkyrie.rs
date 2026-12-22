@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ethereal Valkyrie — `{4}{W}{U}` 4/4 Spirit Angel with Flying.
 //! "Whenever this creature enters or attacks, draw a card, then exile a card
 //! from your hand face down. It becomes foretold..." The draw is implemented;

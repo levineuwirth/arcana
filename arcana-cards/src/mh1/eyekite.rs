@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eyekite — `{1}{U}` 1/2 Drake with Flying.
 //! "This creature gets +2/+0 as long as you've drawn two or more cards
 //! this turn." (conditional static continuous — GAP)

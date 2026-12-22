@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodcurdler — `{1}{B}` 1/1 Horror with Flying.
 //!
 //! "Flying. At the beginning of your upkeep, mill a card. Threshold —

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodthrone Vampire — `{1}{B}` 1/1 Creature — Vampire.
 //! `Sacrifice a creature: This creature gets +2/+2 until end of turn.`
 //! NOTE: "Sacrifice a creature" as cost — ActivationCost.sacrifice = true sacrifices SELF.

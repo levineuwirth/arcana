@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nosy Goblin — `{2}{R}` 2/1 red Goblin.
 //! `{T}, Sacrifice this creature: Destroy target face-down creature.`
 //!

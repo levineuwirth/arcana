@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! ED-E, Lonesome Eyebot — `{3}` 2/1 Legendary Artifact Creature — Robot,
 //! Flying.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stumpsquall Hydra — `{X}{G}{G}{G}` 1/1 Hydra.
 //!
 //! "When this creature enters, distribute X +1/+1 counters among it and

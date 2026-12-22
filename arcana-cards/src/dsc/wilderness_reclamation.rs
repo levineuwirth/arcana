@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wilderness Reclamation — `{3}{G}` enchantment (Ravnica Allegiance).
 //! "At the beginning of your end step, untap all lands you control."
 

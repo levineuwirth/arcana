@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coastal Peak — nonbasic land, subtypes Island Mountain (Edge of
 //! Eternities, 2025). "({T}: Add {U} or {R}.)", "This land enters
 //! tapped." and "Cycling {2}".

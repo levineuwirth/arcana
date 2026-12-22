@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Char — `{2}{R}` instant. "Char deals 4 damage to any target and 2
 //! damage to you."
 

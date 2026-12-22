@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darkstar Augur — `{2}{B}` 2/3 Bat Warlock. Flying.
 //! Offspring {B} — an additional-cost casting keyword not in the usable surface (GAP'd).
 //! "At the beginning of your upkeep, reveal the top card of your library and put

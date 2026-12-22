@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thopter Squadron — `{5}` 0/0 Artifact Creature — Thopter with Flying.
 //! Enters with three +1/+1 counters.
 //! {1}, Remove a +1/+1 counter: Create a 1/1 colorless Thopter artifact

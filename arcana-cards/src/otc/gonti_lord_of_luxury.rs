@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gonti, Lord of Luxury — `{2}{B}{B}` 2/3 Legendary Aetherborn Rogue.
 //! Deathtouch.
 //! "When Gonti enters, look at the top four cards of target opponent's

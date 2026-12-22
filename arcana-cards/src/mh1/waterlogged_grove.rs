@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Waterlogged Grove — nonbasic land (Modern Horizons, 2019).
 //! "{T}, Pay 1 life: Add {G} or {U}." and "{1}, {T}, Sacrifice this
 //! land: Draw a card." The or-color mana ability is two separately

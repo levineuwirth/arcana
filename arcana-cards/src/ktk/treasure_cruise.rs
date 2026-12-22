@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treasure Cruise — `{7}{U}` sorcery with Delve. "Draw three cards." Delve is
 //! fully engine-wired (cast-time graveyard-exile generic reduction via the
 //! Delve keyword); the card just declares it and draws.

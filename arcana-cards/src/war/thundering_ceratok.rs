@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thundering Ceratok — `{4}{G}` 4/5 Rhino with Trample.
 //! "When this creature enters, other creatures you control gain trample
 //! until end of turn."

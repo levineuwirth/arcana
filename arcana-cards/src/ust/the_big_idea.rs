@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Big Idea — `{4}{R}{R}` 4/4 Legendary Brainiac Villain.
 //! {2}{B/R}{B/R}, {T}: Roll a six-sided die. Create a number of 1/1 red
 //! Brainiac creature tokens equal to the result.

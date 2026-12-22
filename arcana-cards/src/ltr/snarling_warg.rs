@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snarling Warg — `{3}{B}` 3/4 Wolf.
 //! Menace.
 //! As long as you control a Goblin or Orc, this creature gets +1/+0.

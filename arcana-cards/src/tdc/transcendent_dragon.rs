@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Transcendent Dragon — `{4}{U}{U}` 4/3 Dragon with Flash and Flying.
 //!
 //! Oracle:

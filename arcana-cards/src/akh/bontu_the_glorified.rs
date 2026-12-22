@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bontu the Glorified — `{2}{B}` 4/6 legendary God with Menace and
 //! Indestructible.
 //! "Bontu can't attack or block unless a creature died under your control

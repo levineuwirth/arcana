@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nessian Boar — `{3}{G}{G}` 10/6 Boar.
 //! "All creatures able to block this creature do so." (static lure — GAP'd)
 //! "Whenever this creature becomes blocked by a creature, that creature's

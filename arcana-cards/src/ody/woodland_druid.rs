@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodland Druid — vanilla 1/2 green creature for `{G}`.
 //! No abilities; pure stats.
 

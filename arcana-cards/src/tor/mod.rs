@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torment (TOR) — February 2002. Canonical printing for Fiery
 //! Temper, the seed's touchstone for CR 702.34 Madness.
 

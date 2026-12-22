@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faithless Looting — `{R}` sorcery.
 //! "Draw two cards, then discard two cards.
 //!  Flashback {2}{R} (You may cast this card from your graveyard for its

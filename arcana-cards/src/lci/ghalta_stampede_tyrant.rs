@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghalta, Stampede Tyrant — `{5}{G}{G}{G}` 12/12 Legendary Creature —
 //! Elder Dinosaur.
 //! Trample.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cerodon Yearling — `{R}{W}` 2/2 Beast with Vigilance and Haste.
 //!
 //! # Rules references

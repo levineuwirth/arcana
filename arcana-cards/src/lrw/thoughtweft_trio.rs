@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thoughtweft Trio — `{2}{W}{W}` 5/5 white Kithkin Soldier with First
 //! strike and Vigilance.
 //!

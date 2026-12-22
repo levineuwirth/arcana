@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mire's Grasp — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -3/-3."
 //!

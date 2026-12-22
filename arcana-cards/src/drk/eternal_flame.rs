@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eternal Flame — `{2}{R}{R}` sorcery. "Eternal Flame deals X damage to
 //! target opponent or planeswalker and half X damage, rounded up, to
 //! you, where X is the number of Mountains you control."

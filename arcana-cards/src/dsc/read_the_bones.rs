@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Read the Bones — `{2}{B}` sorcery. "Scry 2, then draw two cards. You
 //! lose 2 life."
 

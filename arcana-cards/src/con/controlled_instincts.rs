@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Controlled Instincts — `{U}` enchantment — Aura.
 //! "Enchant red or green creature. Enchanted creature doesn't untap
 //! during its controller's untap step."

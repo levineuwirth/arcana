@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Applied Aeronautics — artifact — Contraption (Unstable, 2017).
 //! "Whenever you crank this Contraption, until end of turn, target
 //! creature gets +1/+0, gains flying, and becomes an artifact in addition

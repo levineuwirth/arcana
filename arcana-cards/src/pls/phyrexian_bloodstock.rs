@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Bloodstock — `{4}{B}` 3/3 black Phyrexian Zombie.
 //! "When this creature leaves the battlefield, destroy target white creature.
 //! It can't be regenerated."

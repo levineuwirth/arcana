@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kjeldoran Escort — `{2}{W}{W}` 2/3 Human Soldier with Banding.
 //! An elite Kjeldoran soldier assigned to escort and protect key allies.
 //!

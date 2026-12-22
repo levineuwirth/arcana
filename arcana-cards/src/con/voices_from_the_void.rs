@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voices from the Void — `{4}{B}` sorcery. "Domain — Target player
 //! discards a card for each basic land type among lands you control."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clavileño, First of the Blessed — `{1}{W}{B}` 2/2 Legendary
 //! Vampire Cleric. "Whenever you attack, target attacking Vampire
 //! that isn't a Demon becomes a Demon in addition to its other types.

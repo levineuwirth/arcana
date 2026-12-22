@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swooping Pteranodon — `{3}{R}{W}` 3/3 Dinosaur with Flying and Haste.
 //! Whenever this or another Dinosaur you control with flying enters, gain
 //! control of target creature an opponent controls until end of turn,

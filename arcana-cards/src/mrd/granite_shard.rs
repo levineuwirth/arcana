@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Granite Shard — {3} artifact. "{3}, {T} or {R}, {T}: This artifact
 //! deals 1 damage to any target." The alternate cost is modeled as two
 //! separately activatable abilities, one per printed cost.

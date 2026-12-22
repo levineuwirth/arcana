@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Repeat Offender — `{1}{B}` 2/1 black Human Assassin.
 //! `{2}{B}: If this creature is suspected, put a +1/+1 counter on it.
 //! Otherwise, suspect it.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Channeling — `{2}{B}` enchantment — Aura.
 //! "Enchant creature. Pay 2 life: Regenerate enchanted creature."
 //!

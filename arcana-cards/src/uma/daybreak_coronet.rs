@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daybreak Coronet — `{W}{W}` enchantment — Aura.
 //! "Enchant creature with another Aura attached to it.
 //!  Enchanted creature gets +3/+3 and has first strike, vigilance, and

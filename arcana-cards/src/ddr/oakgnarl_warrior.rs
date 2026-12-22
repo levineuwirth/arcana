@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oakgnarl Warrior — `{5}{G}{G}` 5/7 Treefolk Warrior with Vigilance and Trample.
 //!
 //! # Rules references

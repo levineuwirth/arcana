@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flowstone Giant — `{2}{R}{R}` 3/3 red Giant.
 //! "{R}: This creature gets +2/-2 until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Death-Mask Duplicant — `{7}` 5/5 Artifact Creature — Shapeshifter.
 //! "Imprint — {1}: Exile target creature card from your graveyard." and a
 //! static granting this creature each keyword (flying, fear, first strike,

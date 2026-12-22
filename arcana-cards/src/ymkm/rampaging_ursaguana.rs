@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rampaging Ursaguana — `{4}{G}{G}` 4/4 Creature — Bear Lizard Mutant.
 //!
 //! Trample, ward {2}, haste.

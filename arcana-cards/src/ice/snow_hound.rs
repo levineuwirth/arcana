@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snow Hound — `{2}{W}` 1/1 white Dog.
 //! `{1}, {T}: Return this creature and target green or blue creature
 //! you control to their owner's hand.`

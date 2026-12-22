@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mage Tower Referee — `{2}` 2/1 Artifact Creature — Construct.
 //! "Whenever you cast a multicolored spell, put a +1/+1 counter on
 //! this creature."

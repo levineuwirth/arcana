@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sands of Delirium — `{3}` artifact (Magic 2013).
 //! "{X}, {T}: Target player mills X cards." An X-cost activation:
 //! the paid X is read from `ctx.x_value` at resolution.

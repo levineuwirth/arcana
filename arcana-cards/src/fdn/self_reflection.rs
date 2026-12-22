@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Self-Reflection — `{4}{U}{U}` sorcery, "Create a token that's a copy of
 //! target creature you control. Flashback {3}{U}."
 

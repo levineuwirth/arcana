@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thought-Knot Seer — `{3}{C}` 4/4 colorless Eldrazi.
 //! ETB: target opponent reveals their hand; you exile a nonland card.
 //! LTB: target opponent draws a card.

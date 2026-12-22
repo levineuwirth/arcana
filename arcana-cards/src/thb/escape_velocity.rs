@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Escape Velocity — `{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+0 and has haste.
 //!  Escape—{1}{R}, Exile two other cards from your graveyard."

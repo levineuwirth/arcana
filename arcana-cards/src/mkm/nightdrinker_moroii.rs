@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightdrinker Moroii — `{3}{B}` 4/2 Vampire.
 //! Flying.
 //! "When this creature enters, you lose 3 life."

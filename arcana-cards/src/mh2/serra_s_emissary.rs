@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serra's Emissary — `{4}{W}{W}{W}` 7/7 white Angel with Flying.
 //!
 //! * Flying — keyword line.

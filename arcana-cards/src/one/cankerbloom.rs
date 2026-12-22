@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cankerbloom — `{1}{G}` 3/2 Phyrexian Fungus.
 //! `{1}, Sacrifice this creature: Choose one —`
 //! • Destroy target artifact.

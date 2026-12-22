@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boros Signet — `{2}` artifact (Ravnica: City of Guilds, 2005).
 //! "{1}, {T}: Add {R}{W}." One mana ability whose cost combines mana
 //! and tap; the output is one red plus one white `ManaUnit`.

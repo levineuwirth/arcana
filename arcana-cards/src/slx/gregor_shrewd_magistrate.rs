@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gregor, Shrewd Magistrate — `{1}{W}{U}` 1/3 Legendary Creature — Human Advisor.
 //!
 //! * Skulk (keyword — can't be blocked by creatures with greater power).

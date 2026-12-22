@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rageblood Shaman — `{1}{R}{R}` 2/3 Minotaur Shaman with Trample.
 //!
 //! Oracle:

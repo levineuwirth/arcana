@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Night Clubber — `{1}{B}{B}` 2/2 Human Warrior.
 //! "When this creature enters, creatures your opponents control get -1/-1 until
 //! end of turn."

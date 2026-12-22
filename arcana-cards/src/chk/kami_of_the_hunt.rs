@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of the Hunt — `{2}{G}` 2/2 green Spirit.
 //! "Whenever you cast a Spirit or Arcane spell, this creature gets
 //! +1/+1 until end of turn."

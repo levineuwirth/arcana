@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glittermonger — `{3}{G}` 1/4 green Elf Rogue.
 //! "{T}: Create a Treasure token."
 

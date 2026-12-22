@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ogre Siegebreaker — `{2}{B}{R}` 4/3 black/red Ogre Berserker.
 //! "{2}{B}{R}: Destroy target creature that was dealt damage this turn."
 //!

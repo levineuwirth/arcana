@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gimbal, Gremlin Prodigy — `{2}{G}{U}{R}` 4/4 Legendary Gremlin
 //! Artificer. "Artifact creatures you control have trample" is a static
 //! anthem with no primitive — GAP'd. "At the beginning of your end step,

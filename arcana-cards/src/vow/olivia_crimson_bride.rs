@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Olivia, Crimson Bride — `{4}{B}{R}` 3/4 legendary Vampire Noble.
 //! Flying, haste.
 //! "Whenever Olivia attacks, return target creature card from your graveyard

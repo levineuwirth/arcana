@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spell Stutter — `{1}{U}` instant. "Counter target spell unless its
 //! controller pays {2} plus an additional {1} for each Faerie you
 //! control."

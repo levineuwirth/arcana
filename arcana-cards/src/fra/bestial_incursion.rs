@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bestial Incursion — `{3}{G}` Sorcery.
 //! "Create a 4/4 green Beast creature token with trample.
 //! Flashback {5}{G}"

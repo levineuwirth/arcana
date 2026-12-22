@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Search — `{W}{B}` sorcery.
 //! "Target opponent reveals their hand. You choose a nonland card from it.
 //! Exile that card. If the card's mana value is 1 or less, create a 1/1

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spitting Slug — `{1}{G}{G}` 2/4 green Slug.
 //! "Whenever this creature blocks or becomes blocked, you may pay
 //! {1}{G}. If you do, this creature gains first strike until end of

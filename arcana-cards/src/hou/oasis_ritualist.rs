@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oasis Ritualist — `{3}{G}` 2/4 Snake Druid.
 //! "{T}: Add one mana of any color."
 //! "{T}, Exert this creature: Add two mana of any one color."

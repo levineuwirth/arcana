@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foggy Swamp Vinebender — `{3}{G}` 4/3 green Human Plant Ally.
 //! "This creature can't be blocked by creatures with power 2 or less."
 //! "Waterbend {5}: Put a +1/+1 counter on this creature. Activate only during

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vault 13: Dweller's Journey — `{3}{W}` Enchantment — Saga
 //!
 //! I — For each player, exile up to one other target enchantment or creature

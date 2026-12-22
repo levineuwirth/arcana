@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syr Alin, the Lion's Claw — `{3}{W}{W}` Legendary 4/4 Human Knight
 //! with First strike.
 //! First strike.

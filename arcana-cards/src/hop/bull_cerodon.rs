@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bull Cerodon — `{4}{R}{W}` 5/5 Beast with Vigilance and Haste.
 //! Colors: R, W.
 //!

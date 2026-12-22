@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyresis Roach — `{G}` 1/1 green Phyrexian Insect.
 //! Toxic 1.
 //! Whenever Phyresis Roach deals combat damage to a player, Insects you

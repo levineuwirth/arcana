@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tibalt, Rakish Instigator — `{2}{R}` Legendary Planeswalker — Tibalt,
 //! starting loyalty 5.
 //!

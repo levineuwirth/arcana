@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arachnogenesis — `{2}{G}` instant. "Create X 1/2 green Spider
 //! creature tokens with reach, where X is the number of creatures
 //! attacking you. Prevent all combat damage that would be dealt this

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boldwyr Aggressor — `{3}{R}{R}` 2/5 Giant Warrior with Double strike.
 //! "Other Giants you control have double strike."
 //!

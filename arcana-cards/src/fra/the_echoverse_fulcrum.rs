@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Echoverse Fulcrum — `{2}` Legendary Artifact.
 //! "When The Echoverse Fulcrum enters, draw a card, then discard a card.
 //! {5}, {T}, Exile The Echoverse Fulcrum: Destroy all creatures. Activate

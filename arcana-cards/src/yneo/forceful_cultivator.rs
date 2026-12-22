@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forceful Cultivator — `{2}{G}{G}` 2/3 Snake Shaman.
 //! "This spell costs {2} less to cast if there are no land cards in your hand.
 //! When Forceful Cultivator enters the battlefield, search your library for a

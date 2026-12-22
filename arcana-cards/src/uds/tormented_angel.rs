@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tormented Angel — `{3}{W}` 1/5 Angel with Flying.
 //!
 //! # Rules references

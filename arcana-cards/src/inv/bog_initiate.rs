@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bog Initiate — `{1}{B}` 1/1 black Human Wizard. "{1}: Add {B}."
 
 use arcana_core::effects::Effect;

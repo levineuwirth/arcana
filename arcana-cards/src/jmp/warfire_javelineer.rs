@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warfire Javelineer — `{3}{R}` 2/3 Minotaur Warrior. "When this
 //! creature enters, it deals X damage to target creature an opponent
 //! controls, where X is the number of instant and sorcery cards in your

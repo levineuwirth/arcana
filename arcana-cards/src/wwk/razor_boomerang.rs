@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razor Boomerang — `{3}` Artifact — Equipment (Mirrodin Besieged).
 //! "Equipped creature has \"{T}, Unattach Razor Boomerang: It deals 1
 //! damage to any target. Return Razor Boomerang to its owner's hand.\""

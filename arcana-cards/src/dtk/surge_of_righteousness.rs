@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surge of Righteousness — `{1}{W}` instant. "Destroy target black or
 //! red creature that's attacking or blocking. You gain 2 life." The
 //! combat-state restriction is enforced via

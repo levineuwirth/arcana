@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silk, Web Weaver — `{2}{G}{W}` Legendary 3/5 Spider Human Hero.
 //! Web-slinging {1}{G}{W} (alternative cost — GAP; no KeywordAbility variant).
 //! "Whenever you cast a creature spell, create a 1/1 green and white

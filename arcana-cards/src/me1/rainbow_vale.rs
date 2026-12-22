@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rainbow Vale — nonbasic land (Fallen Empires).
 //! "{T}: Add one mana of any color. An opponent gains control of this
 //! land at the beginning of the next end step." The any-color choice is

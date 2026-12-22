@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Johann, Apprentice Sorcerer — `{2}{U}{R}` 2/5 Legendary Creature —
 //! Human Wizard Sorcerer.
 //!

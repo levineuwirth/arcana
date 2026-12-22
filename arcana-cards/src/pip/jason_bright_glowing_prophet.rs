@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jason Bright, Glowing Prophet — `{2}{U}` 2/3 Legendary Zombie Mutant
 //! Advisor (blue).
 //! "Whenever a Zombie or Mutant you control dies, if its power was different

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Salt Marsh — nonbasic land (Invasion).
 //! "This land enters tapped." and "{T}: Add {U} or {B}."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trespassing Souleater — `{3}` 2/2 Artifact Creature — Phyrexian Construct. Colorless.
 //! `{U/P}: This creature can't be blocked this turn.`
 //! GAP: "{U/P}" hybrid Phyrexian mana cost — using {U} as cost approximation (can't

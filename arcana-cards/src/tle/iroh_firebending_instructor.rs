@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iroh, Firebending Instructor — `{2}{R}` 2/2 red Legendary Human Noble Ally.
 //! "Whenever Iroh attacks, attacking creatures get +1/+1 until end of turn."
 

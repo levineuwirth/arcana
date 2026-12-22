@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sure-Footed Infiltrator — `{3}{U}` 2/3 Creature — Merfolk Rogue.
 //!
 //! * Tap another untapped Rogue you control: This creature can't be blocked

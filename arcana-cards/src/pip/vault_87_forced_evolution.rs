@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vault 87: Forced Evolution — `{3}{G}{U}` blue/green Enchantment — Saga.
 //! I — Gain control of target non-Mutant creature for as long as you control this Saga.
 //! II — Put a +1/+1 counter on target creature you control. It becomes a Mutant.

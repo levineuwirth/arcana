@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chapel Geist — `{1}{W}{W}` 2/3 Spirit with Flying.
 //! Can only be blocked by creatures with flying or reach.
 //!

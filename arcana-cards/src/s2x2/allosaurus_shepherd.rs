@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Allosaurus Shepherd — `{G}` 1/1 Elf Shaman.
 //! "This spell can't be countered.
 //!  Green spells you control can't be countered.

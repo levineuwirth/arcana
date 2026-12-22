@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nimraiser Paladin — `{4}{B}` 4/4 Creature — Phyrexian Knight with Toxic 2.
 //!
 //! Toxic 2.

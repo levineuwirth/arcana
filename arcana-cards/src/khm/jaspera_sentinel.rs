@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jaspera Sentinel — `{G}` 1/2 Elf Rogue with Reach.
 //! `{T}, Tap an untapped creature you control: Add one mana of any color.`
 //!

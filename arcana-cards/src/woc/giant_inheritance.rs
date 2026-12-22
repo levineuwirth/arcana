@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Inheritance — `{4}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +5/+5 and has 'Whenever this
 //!  creature attacks, create a Monster Role token attached to up to one

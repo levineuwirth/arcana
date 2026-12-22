@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrecking Ball — `{2}{B}{R}` instant. "Destroy target creature or
 //! land."
 

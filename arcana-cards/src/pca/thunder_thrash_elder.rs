@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunder-Thrash Elder — `{2}{R}` 1/1 Lizard Warrior with Devour 3.
 //! An elder lizard warrior who grows immensely powerful by devouring others.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Channel the Suns — `{3}{G}` sorcery. "Add {W}{U}{B}{R}{G}."
 
 use arcana_core::effects::Effect;

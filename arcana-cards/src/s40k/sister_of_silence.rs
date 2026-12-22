@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sister of Silence — `{4}{U}` 3/3 Human Knight with Flash.
 //! Psychic Abomination — When it enters, counter target instant or sorcery
 //! spell (the "or activated ability, or triggered ability" alternatives

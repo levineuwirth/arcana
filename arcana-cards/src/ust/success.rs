@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Success! — `{W}` instant. "Target creature gets +2/+2 until end of
 //! turn. If it's a host or has augment, it gains lifelink until end of
 //! turn." The host/augment check is not in the catalog; emit the base

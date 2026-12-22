@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Introduction to Annihilation — `{5}` sorcery (Lesson). Exile target
 //! nonland permanent. Its controller draws a card.
 

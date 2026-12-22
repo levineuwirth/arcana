@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vulshok Gauntlets — `{2}` artifact — Equipment (Mirrodin).
 //! "Equipped creature gets +4/+2 and doesn't untap during its
 //! controller's untap step. Equip {3}."

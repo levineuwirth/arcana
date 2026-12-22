@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sun Ce, Young Conquerer — `{3}{U}{U}` 3/3 Legendary Human Soldier with
 //! Horsemanship.
 //! "When Sun Ce enters, you may return target creature to its owner's hand."

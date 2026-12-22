@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karlach, Tiefling Zealot — `{1}{R}{W}` 4/4 Legendary Creature — Tiefling Barbarian.
 //! "First strike, haste
 //!  When this card specializes from your graveyard, return it from your graveyard

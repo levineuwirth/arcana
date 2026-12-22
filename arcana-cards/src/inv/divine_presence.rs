@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Divine Presence — `{2}{W}` enchantment. "If a source would deal 4
 //! or more damage to a permanent or player, that source deals 3
 //! damage to that permanent or player instead."

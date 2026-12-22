@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tymaret, the Murder King — `{B}{R}` 2/2 Legendary Zombie Warrior.
 //! "{1}{R}, Sacrifice another creature: Tymaret deals 2 damage to
 //! target player or planeswalker. {1}{B}, Sacrifice a creature: Return

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elemental Bond — `{2}{G}` enchantment.
 //! "Whenever a creature you control with power 3 or greater enters, draw
 //! a card."

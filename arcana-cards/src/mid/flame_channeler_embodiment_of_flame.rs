@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flame Channeler // Embodiment of Flame — `{1}{R}` Creature — Human Wizard
 //! 2/2 (front), transforms to Creature — Elemental Wizard (back).
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Song of the Worldsoul — `{4}{W}{W}` enchantment.
 //! "Whenever you cast a spell, populate. (Create a token that's a copy of
 //! a creature token you control.)"

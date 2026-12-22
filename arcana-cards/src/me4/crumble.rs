@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crumble — `{G}` instant. "Destroy target artifact. It can't be
 //! regenerated. That artifact's controller gains life equal to its
 //! mana value." We can't read an object's mana value from script

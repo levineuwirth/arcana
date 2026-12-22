@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Old Stickfingers — `{X}{B}{G}` */* Legendary black-green Horror.
 //!
 //! Oracle:

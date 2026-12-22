@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Opal Archangel — `{4}{W}` enchantment (Urza's Saga, 1998). "When an
 //! opponent casts a creature spell, if this permanent is an enchantment,
 //! it becomes a 5/5 Angel creature with flying and vigilance."

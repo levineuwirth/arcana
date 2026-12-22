@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mild-Mannered Librarian — `{G}` 1/1 green Human. "{3}{G}: This creature becomes a
 //! Werewolf. Put two +1/+1 counters on it and you draw a card. Activate only once."
 //! GAP: "This creature becomes a Werewolf" (subtype change) is not in the Effect

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adarkar Windform — `{4}{U}` 3/3 Snow Creature — Illusion.
 //! Flying.
 //! `{1}{S}: Target creature loses flying until end of turn.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adarkar Wastes — Land (painland).
 //! "{T}: Add {C}." and "{T}: Add {W} or {U}. This land deals 1 damage
 //! to you."

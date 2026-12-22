@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Branded Brawlers — `{R}` 2/2 red Creature — Human Soldier.
 //!
 //! This creature can't attack if defending player controls an untapped land.

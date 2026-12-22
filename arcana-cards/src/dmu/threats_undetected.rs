@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Threats Undetected — `{2}{G}` sorcery. "Search your library for up
 //! to four creature cards with different powers and reveal them. An
 //! opponent chooses two of those cards. Shuffle the chosen cards into

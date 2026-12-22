@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Segmented Wurm — `{3}{R}{G}` 5/5 red-green Wurm. "Whenever this creature
 //! becomes the target of a spell or ability, put a -1/-1 counter on it."
 //! Becomes-target trigger; add -1/-1 counter to self.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uktabi Kong — `{5}{G}{G}{G}` 8/8 green Ape.
 //! "Trample. When this creature enters, destroy all artifacts. Tap two
 //! untapped Apes you control: Create a 1/1 green Ape creature token."

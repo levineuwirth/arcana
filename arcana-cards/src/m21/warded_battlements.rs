@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warded Battlements — `{2}{W}` 0/3 Wall with Defender.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Setessan Starbreaker — `{3}{G}` 2/1 green Human Warrior.
 //! "When this creature enters, you may destroy target Aura."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Promising Duskmage — `{2}{B}` 2/3 black creature (Human Warlock).
 //! "When this creature dies, if it had a +1/+1 counter on it, draw a
 //! card."

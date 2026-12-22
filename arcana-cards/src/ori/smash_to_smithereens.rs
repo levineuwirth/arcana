@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smash to Smithereens — `{1}{R}` instant. "Destroy target artifact.
 //! Smash to Smithereens deals 3 damage to that artifact's
 //! controller."

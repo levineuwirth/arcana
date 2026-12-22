@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fanatic of Mogis — `{3}{R}` 4/2 Minotaur Shaman.
 //! "When this creature enters, it deals damage to each opponent equal
 //! to your devotion to red."

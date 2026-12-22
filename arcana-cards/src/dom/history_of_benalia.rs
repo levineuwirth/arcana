@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! History of Benalia — `{1}{W}{W}` Enchantment — Saga
 //!
 //! I, II — Create a 2/2 white Knight creature token with vigilance.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Void Grafter — `{1}{G}{U}` 2/4 Eldrazi Drone (colorless via Devoid).
 //! Flash. When it enters, another target creature you control gains
 //! hexproof until end of turn.

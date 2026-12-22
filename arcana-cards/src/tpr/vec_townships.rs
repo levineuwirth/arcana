@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vec Townships — nonbasic land (Exodus, 1998).
 //! "{T}: Add {C}." and "{T}: Add {G} or {W}. This land doesn't untap
 //! during your next untap step." The doesn't-untap restriction is not

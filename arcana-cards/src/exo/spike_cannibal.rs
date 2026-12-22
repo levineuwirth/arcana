@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spike Cannibal — `{1}{B}{B}` 0/0 Spike.
 //!
 //! This creature enters with a +1/+1 counter on it.

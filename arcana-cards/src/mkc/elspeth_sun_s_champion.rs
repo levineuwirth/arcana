@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elspeth, Sun's Champion — `{4}{W}{W}` Legendary Planeswalker — Elspeth, starting loyalty 4.
 //!
 //! +1: Create three 1/1 white Soldier creature tokens.

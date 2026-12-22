@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crumbling Colossus — `{5}` 7/4 colorless Artifact Creature — Golem
 //! with Trample.
 //! "When this creature attacks, sacrifice it at end of combat."

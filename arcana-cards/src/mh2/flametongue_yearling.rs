@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flametongue Yearling — `{R}{R}` 2/1 Kavu.
 //!
 //! Oracle:

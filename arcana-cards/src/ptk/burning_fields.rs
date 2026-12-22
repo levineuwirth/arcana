@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burning Fields — `{4}{R}` sorcery. "Burning Fields deals 5 damage
 //! to target opponent or planeswalker."
 

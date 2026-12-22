@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ash Zealot — `{R}{R}` 2/2 Human Warrior with First strike and Haste.
 //! "Whenever a player casts a spell from a graveyard, this creature deals
 //! 3 damage to that player."

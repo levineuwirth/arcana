@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riddlemaster Sphinx — `{4}{U}{U}` 5/5 blue Sphinx with Flying.
 //! "When this creature enters, you may return target creature an opponent
 //! controls to its owner's hand."

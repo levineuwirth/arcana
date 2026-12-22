@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goldspan Dragon — `{3}{R}{R}` 4/4 red Dragon.
 //! Flying, haste. "Whenever this creature attacks or becomes the target of a
 //! spell, create a Treasure token." The "Treasures you control have ..." static

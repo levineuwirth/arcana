@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kiora of Salt and Sand — `{1}{G}{U}` 2/4 legendary green/blue Merfolk Noble.
 //! Whenever you attack, if you've activated a loyalty ability this turn, untap
 //! target attacking creature. It can't be blocked this turn.

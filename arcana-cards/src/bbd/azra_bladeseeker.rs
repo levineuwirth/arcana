@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azra Bladeseeker — `{2}{R}` 3/2 red Azra Warrior. "When this creature
 //! enters, each player on your team may discard a card, then each player who
 //! discarded a card this way draws a card."

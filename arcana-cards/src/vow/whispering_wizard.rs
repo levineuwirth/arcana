@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whispering Wizard — `{3}{U}` 3/2 blue Human Wizard creature.
 //! "Whenever you cast a noncreature spell, create a 1/1 white Spirit creature token with
 //! flying. This ability triggers only once each turn."

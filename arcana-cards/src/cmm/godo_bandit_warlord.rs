@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Godo, Bandit Warlord — `{5}{R}` 3/3 Legendary Creature — Human Barbarian.
 //! When Godo enters, you may search your library for an Equipment card, put
 //! it onto the battlefield, then shuffle. Whenever Godo attacks for the first

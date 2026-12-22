@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lorescale Coatl — `{1}{G}{U}` 2/2 green-blue Snake creature.
 //! "Whenever you draw a card, put a +1/+1 counter on this creature."
 

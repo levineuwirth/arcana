@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sturmgeist — `{3}{U}{U}` */* blue Spirit.
 //! Flying. Its power and toughness are each equal to the number of cards
 //! in your hand (a CDA, installed as a Layer 7a self-CDA on ETB via

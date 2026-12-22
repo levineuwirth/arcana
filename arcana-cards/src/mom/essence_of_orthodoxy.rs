@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Essence of Orthodoxy — `{3}{W}{W}` 3/3 Phyrexian with Flying.
 //! "Whenever this creature or another Phyrexian you control enters,
 //! incubate 2." (Incubate / Transform are mechanics, not unit

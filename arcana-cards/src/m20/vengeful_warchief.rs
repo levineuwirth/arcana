@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vengeful Warchief — `{4}{B}` 4/4 black Orc Warrior.
 //! "Whenever you lose life for the first time each turn, put a +1/+1 counter on this creature."
 

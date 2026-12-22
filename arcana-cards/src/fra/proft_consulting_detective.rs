@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Proft, Consulting Detective — `{1}{U}` 2/2 Legendary Human Detective.
 //! "Whenever you scry or surveil, you may pay {2}. If you do, put a +1/+1
 //! counter on Proft and draw a card."

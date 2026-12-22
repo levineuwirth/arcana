@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master Pakku — `{1}{U}` 1/3 Legendary Creature — Human Advisor Ally.
 //!
 //! * Prowess — not in the usable keyword surface; GAP'd.

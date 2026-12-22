@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mogg Assassin — `{2}{R}` 2/1 red Goblin Assassin.
 //! `{T}: You choose target creature an opponent controls, and that
 //! opponent chooses target creature. Flip a coin. If you win the flip,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bog Gnarr — `{4}{G}` 2/2 green Beast creature. "Whenever a player casts
 //! a black spell, this creature gets +2/+2 until end of turn."
 

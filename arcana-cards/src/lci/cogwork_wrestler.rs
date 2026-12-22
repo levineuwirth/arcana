@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cogwork Wrestler — `{U}` 1/2 Artifact Creature — Gnome with Flash.
 //!
 //! Oracle:

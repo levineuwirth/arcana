@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wu Spy — `{1}{U}` 1/1 blue Human Soldier Rogue. "When this creature
 //! enters, look at the top two cards of target player's library. Put one
 //! of them into their graveyard."

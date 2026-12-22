@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Double Cross — `{3}{B}{B}` sorcery. "Choose another player. Look
 //! at that player's hand and choose a card other than a basic land
 //! card from it. They discard that card. At the beginning of the

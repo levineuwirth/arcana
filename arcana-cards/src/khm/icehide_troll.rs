@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Icehide Troll — `{2}{G}` 2/3 green Snow Troll Warrior.
 //! "{S}{S}: This creature gets +2/+0 and gains indestructible until end of turn. Tap it."
 //! GAP: {S} snow mana not representable; using {2} as placeholder.

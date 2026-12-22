@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistral Singer — `{2}{U}` 2/2 Creature — Siren.
 //!
 //! * Flying (keyword).

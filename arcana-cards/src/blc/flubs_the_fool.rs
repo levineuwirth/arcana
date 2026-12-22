@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flubs, the Fool — `{G}{U}{R}` 0/5 Legendary Frog Scout.
 //! You may play an additional land on each of your turns.
 //! Whenever you play a land or cast a spell, draw a card if you have no

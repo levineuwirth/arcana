@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wort, the Raidmother — `{4}{R/G}{R/G}` 3/3 Legendary Creature —
 //! Goblin Shaman.
 //!

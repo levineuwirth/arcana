@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haazda Marshal — `{W}` 1/1 white Human Soldier creature.
 //! "Whenever this creature and at least two other creatures attack, create a 1/1 white
 //! Soldier creature token with lifelink."

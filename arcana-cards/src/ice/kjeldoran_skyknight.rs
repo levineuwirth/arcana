@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kjeldoran Skyknight — `{2}{W}` 1/1 Human Knight with Flying, First strike, Banding.
 //! A disciplined aerial knight from the Kjeldoran order.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Child of Night — `{1}{B}` 2/1 Vampire with Lifelink.
 //! Damage this creature deals causes its controller to gain that much life.
 //!

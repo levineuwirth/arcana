@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enduring Friendship — `{1}{U}{R}` 2/2 red/blue Enchantment Creature —
 //! Otter Glimmer.
 //!

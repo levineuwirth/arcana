@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aang, A Lot to Learn — `{2}{G/W}` 3/2 Legendary Human Avatar Ally.
 //!
 //! Aang has vigilance as long as there's a Lesson card in your graveyard.

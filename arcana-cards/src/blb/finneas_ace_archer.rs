@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Finneas, Ace Archer — `{G}{W}` 2/2 Legendary Rabbit Archer.
 //! Vigilance, reach.
 //! "Whenever Finneas attacks, put a +1/+1 counter on each other creature

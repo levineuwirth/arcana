@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hammerheim — legendary nonbasic land.
 //! "{T}: Add {R}." and "{T}: Target creature loses all landwalk abilities
 //! until end of turn." The mana ability is faithful; the landwalk-removal

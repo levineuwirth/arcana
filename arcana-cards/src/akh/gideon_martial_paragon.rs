@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gideon, Martial Paragon — `{4}{W}` Legendary Planeswalker — Gideon,
 //! starting loyalty (printed) per spec.
 //!

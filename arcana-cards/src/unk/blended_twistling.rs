@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blended Twistling — `{2}{G/W}` 2/2 Creature — Shapeshifter with Changeling.
 //!
 //! Oracle:

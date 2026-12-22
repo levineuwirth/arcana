@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selvala, Explorer Returned — `{1}{G}{W}` 2/4 green/white Legendary Elf Scout.
 //! "Parley — {T}: Each player reveals the top card. For each nonland revealed, add {G}
 //! and gain 1 life. Then each player draws a card."

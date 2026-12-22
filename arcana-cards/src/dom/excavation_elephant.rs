@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Excavation Elephant — `{4}{W}` 3/5 Elephant.
 //!
 //! Kicker {1}{W}; when it enters, if it was kicked, return target

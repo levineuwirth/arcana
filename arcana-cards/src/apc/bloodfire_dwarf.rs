@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodfire Dwarf — `{R}` 1/1 Dwarf.
 //! `{R}, Sacrifice this creature: It deals 1 damage to each creature without flying.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boon-Bringer Valkyrie — `{3}{W}{W}` 4/4 white Angel Warrior with Flying,
 //! First strike, and Lifelink.
 //! "Backup 1 (When this creature enters, put a +1/+1 counter on target

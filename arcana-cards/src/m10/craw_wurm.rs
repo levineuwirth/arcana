@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Craw Wurm — vanilla 6/4 green creature for `{4}{G}{G}`. A classic
 //! Wurm with no abilities; a large, straightforward beater representing
 //! an enormous forest predator.

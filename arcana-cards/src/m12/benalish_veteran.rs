@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benalish Veteran — `{2}{W}` 2/2 white Human Soldier.
 //! "Whenever this creature attacks, it gets +1/+1 until end of turn."
 

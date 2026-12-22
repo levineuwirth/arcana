@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Banewasp Affliction — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. When enchanted creature dies, that creature's
 //!  controller loses life equal to its toughness."

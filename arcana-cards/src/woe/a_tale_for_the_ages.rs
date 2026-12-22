@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A Tale for the Ages — `{1}{W}` enchantment. "Enchanted creatures
 //! you control get +2/+2."
 //!

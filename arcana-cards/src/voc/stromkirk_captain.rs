@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stromkirk Captain — `{1}{B}{R}` 2/2 Vampire Soldier with First strike.
 //! "Other Vampire creatures you control get +1/+1 and have first strike."
 //! (static anthem — GAP)

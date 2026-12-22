@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feasting Hobbit — `{1}{G}` 2/2 Halfling Citizen.
 //! Devour Food 3 (As this creature enters, you may sacrifice any number of
 //! Foods. It enters with three times that many +1/+1 counters on it.)

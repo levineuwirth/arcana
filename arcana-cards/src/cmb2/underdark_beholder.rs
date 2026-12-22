@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Underdark Beholder — `{4}{B}{B}` 6/6 Beholder.
 //! Enters with ten eyestalk counters; a damage-replacement that removes
 //! eyestalk counters instead; and an attack trigger that reveals/casts a

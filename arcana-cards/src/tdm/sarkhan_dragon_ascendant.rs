@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarkhan, Dragon Ascendant — `{1}{R}` 2/2 Legendary Human Druid.
 //! When Sarkhan enters, you may behold a Dragon. If you do, create a
 //! Treasure token.

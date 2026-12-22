@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inkmoth Nexus — nonbasic land.
 //! "{T}: Add {C}." and "{1}: This land becomes a 1/1 Phyrexian
 //! Blinkmoth artifact creature with flying and infect until end of

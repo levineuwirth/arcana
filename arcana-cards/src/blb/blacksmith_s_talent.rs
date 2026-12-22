@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blacksmith's Talent — `{R}` red Enchantment — Class.
 //! Level 1 (ETB): Create a colorless Equipment artifact token named Sword
 //!                with "Equipped creature gets +1/+1" and equip {2}.

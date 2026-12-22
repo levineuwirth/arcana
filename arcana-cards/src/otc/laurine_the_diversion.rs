@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Laurine, the Diversion — `{2}{R}` 3/3 Legendary Creature — Human Rogue.
 //! First strike.
 //! Partner with Kamber, the Plunderer — ETB lets a target player tutor Kamber to hand.

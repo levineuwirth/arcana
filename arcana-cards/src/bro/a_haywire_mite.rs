@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Haywire Mite — `{1}` 1/2 colorless Artifact Creature — Insect.
 //! "When Haywire Mite dies, you gain 3 life." — SelfDies → GainLife 3.
 //! "{G}, Sacrifice Haywire Mite: Exile target noncreature artifact or

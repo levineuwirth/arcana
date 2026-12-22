@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Synapse Sliver — `{4}{U}` 3/3 Sliver. "Whenever a Sliver deals combat
 //! damage to a player, its controller may draw a card."
 //!

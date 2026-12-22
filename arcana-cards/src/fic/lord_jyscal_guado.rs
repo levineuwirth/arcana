@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lord Jyscal Guado — `{1}{W}` 2/1 Legendary Spirit Cleric with Flying.
 //!
 //! Oracle:

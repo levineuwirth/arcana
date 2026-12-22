@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celestus Sanctifier — `{2}{W}` 3/2 Creature — Human Cleric.
 //!
 //! Oracle:

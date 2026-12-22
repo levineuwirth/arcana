@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vito's Inquisitor — `{3}{B}` 3/3 Creature — Vampire Knight.
 //! `{B}, Sacrifice another creature or artifact: Put a +1/+1 counter on this creature.
 //!  It gains menace until end of turn.`

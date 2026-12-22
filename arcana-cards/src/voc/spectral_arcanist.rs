@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectral Arcanist — `{3}{U}` 3/2 Spirit Wizard with Flying.
 //! ETB: you may cast an instant/sorcery from a graveyard (mv <= Spirits you
 //! control) without paying its cost; exile-replace if it would be put in a

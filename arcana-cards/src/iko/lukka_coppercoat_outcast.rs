@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lukka, Coppercoat Outcast — `{3}{R}{R}` legendary planeswalker,
 //! starting loyalty 4. Subtype Lukka; mono-red.
 //!

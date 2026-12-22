@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coruscation Mage — `{1}{R}` 2/2 Otter Wizard.
 //! Offspring {2} (not an expressible KeywordAbility — GAP).
 //! "Whenever you cast a noncreature spell, this creature deals 1 damage to

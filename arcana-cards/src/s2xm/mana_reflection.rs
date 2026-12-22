@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mana Reflection — `{4}{G}{G}` enchantment. "If you tap a permanent
 //! for mana, it produces twice as much of that mana instead."
 //!

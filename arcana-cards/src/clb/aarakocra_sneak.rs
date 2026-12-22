@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aarakocra Sneak — {3}{U} 1/4 Creature — Bird Rogue.
 //! Flying.
 //! When this creature enters, you take the initiative (GAP — "take the

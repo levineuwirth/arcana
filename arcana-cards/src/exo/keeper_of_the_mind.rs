@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keeper of the Mind — `{U}{U}` 1/2 Human Wizard.
 //! `{U}, {T}: Choose target opponent who has at least two more cards in hand than you do as
 //! you activate this ability. Draw a card.`

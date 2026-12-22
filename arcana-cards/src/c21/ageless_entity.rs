@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ageless Entity — `{3}{G}{G}` 4/4 green Elemental.
 //! "Whenever you gain life, put that many +1/+1 counters on this creature."
 //! GAP: no trig.life_gained_amount() accessor documented for LifeGained trigger —

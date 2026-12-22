@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Curse of Chains — `{1}{W/U}` enchantment — Aura.
 //! "Enchant creature. At the beginning of each upkeep, tap enchanted
 //!  creature."

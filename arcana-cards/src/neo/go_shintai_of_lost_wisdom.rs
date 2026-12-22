@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Go-Shintai of Lost Wisdom — `{1}{U}` Legendary Enchantment Creature 0/4
 //! Shrine with Flying.
 //! At the beginning of your end step, you may pay {1}. When you do, target

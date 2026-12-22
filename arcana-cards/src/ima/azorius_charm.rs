@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azorius Charm — `{W}{U}` instant.
 //! Choose one —
 //! • Creatures you control gain lifelink until end of turn.

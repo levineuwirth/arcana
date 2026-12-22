@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gimli's Fury — `{1}{R}` instant. "Target creature gets +3/+2
 //! until end of turn. If it's legendary, it also gains trample until
 //! end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Incite Rebellion — `{4}{R}{R}` sorcery. For each player, deals
 //! damage to that player and each creature they control equal to the
 //! number of creatures they control.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arms Dealer — `{2}{R}` 1/1 red Goblin Rogue.
 //! `{1}{R}, Sacrifice a Goblin: This creature deals 4 damage to target creature.`
 //! GAP: ActivationCost has no "sacrifice a Goblin" cost field (only sacrifice self).

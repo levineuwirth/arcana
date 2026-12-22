@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Samite Archer — `{1}{W}{U}` 1/1 white/blue Human Cleric Archer.
 //!
 //! Oracle:

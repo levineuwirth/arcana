@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormkeld Curator // Giant Secrets
 //!
 //! Creature face: `{4}{W}{W}` Creature — Giant 6/6.

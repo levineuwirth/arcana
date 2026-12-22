@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhox Bodyguard — `{3}{G}{W}` 2/3 Creature — Rhino Monk Soldier. G/W.
 //!
 //! Oracle text:

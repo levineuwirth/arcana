@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Braidwood Sextant — `{1}` artifact.
 //! "{2}, {T}, Sacrifice this artifact: Search your library for a basic
 //! land card, reveal that card, put it into your hand, then shuffle."

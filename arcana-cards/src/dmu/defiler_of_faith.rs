@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defiler of Faith — `{3}{W}{W}` 5/5 Phyrexian Human with Vigilance.
 //! "As an additional cost to cast white permanent spells, you may pay 2 life.
 //! Those spells cost {W} less to cast if you paid life this way." (static — GAP)

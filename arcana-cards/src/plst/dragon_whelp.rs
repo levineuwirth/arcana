@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Whelp — `{2}{R}{R}` 2/3 Dragon with Flying.
 //! {R}: This creature gets +1/+0 until end of turn. (The "if this ability has
 //! been activated four or more times this turn, sacrifice it" rider is GAP'd.)

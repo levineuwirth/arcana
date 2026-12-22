@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Contagious Vorrac — `{2}{G}` 3/3 green Phyrexian Boar Beast.
 //! "When this creature enters, look at the top four cards of your library.
 //! You may reveal a land card from among them and put it into your hand.

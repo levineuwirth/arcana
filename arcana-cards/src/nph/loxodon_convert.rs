@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loxodon Convert — vanilla 4/2 white creature for `{3}{W}`.
 //! A Phyrexian Elephant Soldier with no abilities; pure stats.
 

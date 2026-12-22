@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Bangchuckers — `{2}{R}{R}` 2/2 Creature — Goblin Warrior.
 //! `{T}: Flip a coin. If you win the flip, this creature deals 2 damage to any target.
 //!  If you lose the flip, this creature deals 2 damage to itself.`

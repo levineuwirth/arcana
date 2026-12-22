@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bulwark Giant — `{5}{W}` 3/6 white Giant Soldier. "When this creature
 //! enters, you gain 5 life."
 

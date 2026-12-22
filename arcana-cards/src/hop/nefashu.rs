@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nefashu — `{4}{B}{B}` 5/3 black Zombie Mutant. "Whenever this creature
 //! attacks, up to five target creatures each get -1/-1 until end of turn."
 //! Attack trigger; pump up to 5 targets -1/-1.

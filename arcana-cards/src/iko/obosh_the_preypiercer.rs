@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obosh, the Preypiercer — `{3}{B/R}{B/R}` 3/5 Legendary Hellion
 //! Horror.
 //! Companion — odd-mana-value-only deck.

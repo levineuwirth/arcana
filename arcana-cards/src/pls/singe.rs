@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Singe — `{R}` instant. "Singe deals 1 damage to target creature.
 //! That creature becomes black until end of turn."
 

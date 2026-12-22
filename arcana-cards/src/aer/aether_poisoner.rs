@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Poisoner — `{1}{B}` 1/1 Human Artificer. Deathtouch.
 //! "When this creature enters, you get {E}{E}." "Whenever this creature
 //! attacks, you may pay {E}{E}. If you do, create a 1/1 colorless Servo

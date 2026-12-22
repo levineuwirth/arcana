@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyline Scout — `{1}{W}` 2/1 white Human Scout.
 //! "Whenever Skyline Scout attacks, you may pay {1}{W}. If you do,
 //! Skyline Scout gains flying until end of turn."

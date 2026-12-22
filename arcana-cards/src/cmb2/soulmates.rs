@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulmates — `{2}{G}` enchantment — Aura.
 //! "Enchant two creatures
 //!  Enchanted creatures each get +1/+1 and have hexproof.

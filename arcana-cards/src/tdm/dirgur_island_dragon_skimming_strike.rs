@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dirgur Island Dragon // Skimming Strike — `{5}{U}` 4/4 blue Dragon.
 //! Flying, ward {2}.
 //! Omen face "Skimming Strike" (`{1}{U}` Instant):

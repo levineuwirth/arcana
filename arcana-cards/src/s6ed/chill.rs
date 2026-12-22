@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chill — `{1}{U}` enchantment. "Red spells cost {2} more to cast."
 //!
 //! Implementation: ETB installs

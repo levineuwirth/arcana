@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tooth of Ramos — `{3}` artifact.
 //! "{T}: Add {W}." and "Sacrifice this artifact: Add {W}."
 //! Two mana abilities: tap-for-white and sacrifice-self-for-white.

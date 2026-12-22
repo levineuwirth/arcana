@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ma Chao, Western Warrior — `{3}{R}{R}` 3/3 Legendary Human Soldier
 //! Warrior with Horsemanship.
 //! "Whenever Ma Chao attacks alone, it can't be blocked this combat."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kenrith's Transformation — `{1}{G}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw a card. Enchanted
 //!  creature loses all abilities and is a green Elk creature with base

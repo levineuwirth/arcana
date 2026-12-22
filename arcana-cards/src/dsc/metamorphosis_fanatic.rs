@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Metamorphosis Fanatic — `{4}{B}{B}` 4/4 black Human Cleric.
 //!
 //! Oracle:

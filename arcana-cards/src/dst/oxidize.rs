@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oxidize — `{G}` instant. "Destroy target artifact. It can't be
 //! regenerated."
 

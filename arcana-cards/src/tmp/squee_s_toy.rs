@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squee's Toy — `{1}` artifact (Mercadian Masques).
 //! "{T}: Prevent the next 1 damage that would be dealt to target
 //! creature this turn."

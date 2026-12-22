@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage of the Beyond — `{5}{U}{U}` 5/5 Spirit Giant with Flying.
 //! Spells you cast from anywhere other than your hand cost {2} less.
 //! Foretell {4}{U}.

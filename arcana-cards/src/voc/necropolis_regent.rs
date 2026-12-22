@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necropolis Regent — `{3}{B}{B}{B}` 6/5 Vampire with Flying.
 //! Whenever a creature you control deals combat damage to a player, put that
 //! many +1/+1 counters on it.

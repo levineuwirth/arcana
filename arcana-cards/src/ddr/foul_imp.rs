@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foul Imp — `{B}{B}` 2/2 Imp with Flying.
 //! When this creature enters, you lose 2 life.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gideon, Ally of Zendikar — `{2}{W}{W}` Legendary Planeswalker — Gideon, starting loyalty 4.
 //!
 //! +1: Until end of turn, Gideon becomes a 5/5 Human Soldier Ally creature

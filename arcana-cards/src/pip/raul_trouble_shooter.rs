@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raul, Trouble Shooter — `{1}{U}{B}` 1/4 Legendary Zombie Mutant Rogue.
 //! Once during each of your turns, you may cast a spell from among cards in
 //! your graveyard that were milled this turn. (Static — GAP'd.)

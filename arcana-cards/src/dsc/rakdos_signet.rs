@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos Signet — `{2}` artifact (Ravnica signet cycle).
 //! "{1}, {T}: Add {B}{R}." A single mana ability whose cost combines
 //! mana and tap, producing one black and one red mana.

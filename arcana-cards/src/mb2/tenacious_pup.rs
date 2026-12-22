@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tenacious Pup — `{G}` 1/2 green Wolf creature.
 //! "When Tenacious Pup enters the battlefield, you gain 1 life. You get a one-time boon
 //! with 'When you cast a creature spell, that creature enters the battlefield with an

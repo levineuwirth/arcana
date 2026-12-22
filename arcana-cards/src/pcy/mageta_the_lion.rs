@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mageta the Lion — `{3}{W}{W}` 3/3 Legendary white Human Spellshaper.
 //! "{2}{W}{W}, {T}, Discard two cards: Destroy all creatures except for Mageta.
 //! Those creatures can't be regenerated."

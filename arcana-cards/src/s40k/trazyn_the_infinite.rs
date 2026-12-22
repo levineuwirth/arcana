@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trazyn the Infinite — `{4}{B}{B}` 4/6 Legendary Artifact Creature —
 //! Necron with Deathtouch.
 //! "Prismatic Gallery — As long as Trazyn is on the battlefield, it has all

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tavern Swindler — `{1}{B}` 2/2 Human Rogue.
 //! `{T}, Pay 3 life: Flip a coin. If you win the flip, you gain 6 life.`
 //! GAP: "flip a coin" — no Effect::FlipCoin variant; emitting Vec::new().

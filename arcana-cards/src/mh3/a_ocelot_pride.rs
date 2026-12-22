@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Ocelot Pride — `{1}{W}` 1/1 Cat with First strike and Lifelink.
 //!
 //! Oracle:

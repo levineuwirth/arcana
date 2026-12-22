@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Living Totem — `{3}{G}` 2/3 Creature — Plant Elemental.
 //! Convoke — not in the usable keyword surface; GAP'd.
 //! "When this creature enters, you may put a +1/+1 counter on another target

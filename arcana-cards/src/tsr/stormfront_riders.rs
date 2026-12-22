@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormfront Riders — `{4}{W}` 4/3 white Human Soldier with Flying.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Civic Stalwart — `{3}{W}` 3/3 white creature. "When this creature enters,
 //! creatures you control get +1/+1 until end of turn."
 

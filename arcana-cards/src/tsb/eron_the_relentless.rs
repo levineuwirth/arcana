@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eron the Relentless — `{3}{R}{R}` 5/2 Legendary Human Rogue.
 //! Haste. `{R}{R}{R}: Regenerate Eron.`
 

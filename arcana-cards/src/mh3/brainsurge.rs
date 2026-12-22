@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brainsurge — `{2}{U}` instant. "Draw four cards, then put two
 //! cards from your hand on top of your library in any order."
 

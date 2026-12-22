@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pedantic Learning — `{U}{U}` enchantment (Odyssey, 2001).
 //! "Whenever a land card is put into your graveyard from your library, you
 //! may pay {1}. If you do, draw a card."

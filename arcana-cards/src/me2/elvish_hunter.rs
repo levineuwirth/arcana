@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Hunter — `{1}{G}` 1/1 green Elf Archer. "{1}{G}, {T}: Target creature
 //! doesn't untap during its controller's next untap step."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nameless One — `{3}{U}` */* Wizard Avatar.
 //!
 //! Oracle:

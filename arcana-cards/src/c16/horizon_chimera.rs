@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horizon Chimera — `{2}{G}{U}` 3/2 Chimera with Flash, Flying, Trample.
 //! "Whenever you draw a card, you gain 1 life."
 

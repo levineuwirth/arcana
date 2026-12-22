@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightshade Stinger — `{B}` 1/1 Faerie Rogue with Flying.
 //! "This creature can't block."
 //!

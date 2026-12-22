@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Canopy Gorger — vanilla 6/5 green creature for `{4}{G}{G}`.
 //! No abilities; pure stats.
 

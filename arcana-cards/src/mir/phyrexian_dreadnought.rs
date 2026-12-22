@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Dreadnought — `{1}` 12/12 Artifact Creature — Phyrexian Dreadnought.
 //!
 //! Trample

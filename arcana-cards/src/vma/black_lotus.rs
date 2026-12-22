@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Black Lotus — `{0}` artifact.
 //! "{T}, Sacrifice this artifact: Add three mana of any one color."
 //! Modeled per the catalog-wide color-choice idiom: one mana ability per

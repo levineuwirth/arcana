@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Banishing Light — `{2}{W}` enchantment (Journey into Nyx, 2014).
 //! "When this enchantment enters, exile target nonland permanent an
 //! opponent controls until this enchantment leaves the battlefield."

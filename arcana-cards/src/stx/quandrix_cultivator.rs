@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quandrix Cultivator — `{1}{G}{G/U}{U}` 3/4 green-blue Creature — Turtle Druid.
 //! "When this creature enters, you may search your library for a basic Forest
 //! or Island card, put it onto the battlefield, then shuffle."

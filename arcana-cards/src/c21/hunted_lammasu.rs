@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hunted Lammasu — `{2}{W}{W}` 5/5 Lammasu with Flying.
 //!
 //! Oracle:

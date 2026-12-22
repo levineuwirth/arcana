@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cathar Commando — `{1}{W}` 3/1 Human Soldier.
 //! Flash.
 //! {1}, Sacrifice this creature: Destroy target artifact or enchantment.

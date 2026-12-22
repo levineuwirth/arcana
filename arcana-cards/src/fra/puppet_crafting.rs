@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Puppet Crafting — `{1}{G}` Enchantment — Aura.
 //! "Enchant artifact or non-Aura enchantment
 //! Enchanted permanent is a Construct creature with base power and

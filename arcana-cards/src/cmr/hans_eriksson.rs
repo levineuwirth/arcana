@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hans Eriksson — `{2}{R}{G}` 1/4 Legendary Human Scout.
 //! "Whenever Hans Eriksson attacks, reveal the top card of your library.
 //! If it's a creature card, put it onto the battlefield tapped and attacking

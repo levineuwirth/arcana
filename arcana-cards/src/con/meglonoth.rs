@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meglonoth — `{3}{R}{G}{W}` 6/6 Beast with Vigilance and Trample.
 //! "Whenever this creature blocks a creature, this creature deals damage
 //! to that creature's controller equal to this creature's power."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectral Shield — `{1}{W}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +0/+2 and can't be the
 //!  target of spells."

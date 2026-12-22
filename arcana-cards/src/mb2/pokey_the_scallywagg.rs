@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pokey, the Scallywagg — `{U}{R}` 2/2 Legendary Brushwagg Pirate
 //! with Menace.
 //! The coin-flip / d20 substitution replacement abilities are GAP'd

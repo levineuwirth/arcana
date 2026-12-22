@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orysa, Tide Choreographer — `{4}{U}` Legendary 2/2 Merfolk Bard.
 //! "This spell costs {3} less to cast if creatures you control have total toughness 10 or greater."
 //! "When Orysa enters, draw two cards."

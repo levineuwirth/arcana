@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani, Outland Chaperone — `{1}{W}{W}` Legendary Planeswalker — Ajani.
 //! Starting loyalty inferred 4.
 //! +1: Create a 1/1 green and white Kithkin creature token.

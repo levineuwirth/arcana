@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild-Field Scarecrow — `{3}` 1/4 Artifact Creature — Scarecrow with Defender.
 //! {2}, Sacrifice this creature: Search your library for up to two basic land
 //! cards, reveal them, put them into your hand, then shuffle.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Energy Tap — `{U}` sorcery. "Tap target untapped creature you
 //! control. If you do, add an amount of {C} equal to that creature's
 //! mana value." Mana value of a permanent isn't exposed via script::*;

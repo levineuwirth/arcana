@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ingenious Skaab — `{2}{U}` 2/3 Zombie Horror.
 //! Prowess.
 //! "{U}: This creature gets +1/-1 until end of turn."

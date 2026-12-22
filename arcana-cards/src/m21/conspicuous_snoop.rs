@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conspicuous Snoop — `{R}{R}` 2/2 Goblin Rogue.
 //! "Play with the top card of your library revealed. You may cast Goblin
 //! spells from the top of your library. As long as the top card of your

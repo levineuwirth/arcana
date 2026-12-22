@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Puppet's Verdict — `{1}{R}{R}` instant. "Flip a coin. If you win the
 //! flip, destroy all creatures with power 2 or less. If you lose the
 //! flip, destroy all creatures with power 3 or greater."

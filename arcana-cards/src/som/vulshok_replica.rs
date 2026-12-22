@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vulshok Replica — `{3}` 3/1 colorless Artifact Creature — Berserker.
 //! "{1}{R}, Sacrifice this creature: It deals 3 damage to target player or
 //! planeswalker."

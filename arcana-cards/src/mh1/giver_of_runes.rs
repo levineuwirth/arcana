@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giver of Runes — `{W}` 1/2 white Kor Cleric.
 //! "{T}: Another target creature you control gains protection from colorless or
 //! from the color of your choice until end of turn."

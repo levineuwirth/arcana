@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dramatic Rescue — `{W}{U}` instant. "Return target creature to
 //! its owner's hand. You gain 2 life."
 

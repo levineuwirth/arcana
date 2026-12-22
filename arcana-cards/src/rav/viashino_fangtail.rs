@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Fangtail — `{2}{R}{R}` 3/3 red Lizard Warrior.
 //! "{T}: This creature deals 1 damage to any target."
 

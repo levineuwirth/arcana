@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chakram Retriever — `{4}{U}` 2/4 Elemental Dog.
 //! "Partner with Chakram Slinger. Whenever you cast a spell during your
 //! turn, untap target creature."

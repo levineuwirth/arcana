@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myojin of Towering Might — `{5}{G}{G}{G}` 8/8 Legendary Spirit.
 //!
 //! Oracle:

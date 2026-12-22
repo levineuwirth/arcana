@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tainted Aether — `{2}{B}{B}` enchantment.
 //! "Whenever a creature enters, its controller sacrifices a creature or
 //! land of their choice."

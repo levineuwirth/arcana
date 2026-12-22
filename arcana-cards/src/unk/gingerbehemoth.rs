@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gingerbehemoth — `{6}` 6/6 Artifact Creature — Food Golem with
 //! Vigilance and Trample.
 //! "Gingerbehemoth costs {2} less to cast for each Food you've

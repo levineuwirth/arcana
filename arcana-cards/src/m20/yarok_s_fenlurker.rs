@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yarok's Fenlurker — `{B}{B}` 1/1 Horror.
 //! When this creature enters, each opponent exiles a card from their hand.
 //! `{2}{B}: This creature gets +1/+1 until end of turn.`

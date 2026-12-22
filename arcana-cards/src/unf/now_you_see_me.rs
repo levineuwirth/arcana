@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Now You See Me . . . — `{W}` instant (Unfinity). "Exile target
 //! creature you control, then return it to the battlefield under its
 //! owner's control with X +1/+1 counters on it, where X is the number

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! King Suleiman — `{1}{W}` 1/1 white Human Noble.
 //! "{T}: Destroy target Djinn or Efreet."
 //! GAP: ObjectFilter does not support subtype OR (Djinn or Efreet) using

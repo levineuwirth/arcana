@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Piru, the Volatile — `{2}{R}{R}{W}{W}{B}{B}` 7/7 Legendary Elder
 //! Dragon with Flying and Lifelink.
 //! "At the beginning of your upkeep, sacrifice Piru unless you pay

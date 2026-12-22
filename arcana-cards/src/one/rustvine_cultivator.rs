@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rustvine Cultivator — `{G}` 1/2 Phyrexian Elf Druid.
 //! `{T}: Put an oil counter on this creature.`
 //! `{T}, Remove an oil counter from this creature: Untap target land.`

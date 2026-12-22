@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radha, Heir to Keld — `{R}{G}` 2/2 Legendary Elf Warrior.
 //! "Whenever Radha attacks, you may add {R}{R}." (the optional "may" is a
 //! fidelity gap — the mana is added unconditionally.)

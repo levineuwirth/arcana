@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Insight — `{2}{U}` enchantment.
 //! "Whenever an opponent casts a green spell, you draw a card."
 //!

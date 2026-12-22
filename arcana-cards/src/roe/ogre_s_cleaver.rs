@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ogre's Cleaver — `{2}` artifact — Equipment.
 //! "Equipped creature gets +5/+0. Equip {5}."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistform Skyreaver — `{5}{U}{U}` 6/6 Illusion with Flying.
 //!
 //! "{1}: This creature becomes the creature type of your choice until end

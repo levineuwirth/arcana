@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloudshift — `{W}` instant. "Exile target creature you control,
 //! then return that card to the battlefield under your control."
 

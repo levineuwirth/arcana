@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monk Idealist — `{2}{W}` 2/2 white Human Monk Cleric. "When this creature enters,
 //! return target enchantment card from your graveyard to your hand."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sontaran General — `{4}{R}` 5/5 Alien Soldier with Trample, Haste.
 //!
 //! Oracle:

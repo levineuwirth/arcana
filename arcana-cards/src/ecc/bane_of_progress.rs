@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bane of Progress — `{4}{G}{G}` 2/2 green Elemental. "When this creature enters,
 //! destroy all artifacts and enchantments. Put a +1/+1 counter on this creature for
 //! each permanent destroyed this way."

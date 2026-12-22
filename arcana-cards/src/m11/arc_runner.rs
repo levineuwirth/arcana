@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arc Runner — `{2}{R}` 5/1 Elemental Ox with Haste.
 //! "At the beginning of the end step, sacrifice this creature."
 

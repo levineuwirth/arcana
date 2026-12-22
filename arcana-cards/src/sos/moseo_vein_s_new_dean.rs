@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moseo, Vein's New Dean — `{2}{B}` 2/1 Legendary Bird Skeleton Warlock.
 //! Flying.
 //! When Moseo enters, create a 1/1 black and green Pest creature token with

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goatnapper — `{2}{R}` 2/2 red Creature — Goblin Rogue.
 //! "When this creature enters, untap target Goat and gain control of it until
 //! end of turn. It gains haste until end of turn."

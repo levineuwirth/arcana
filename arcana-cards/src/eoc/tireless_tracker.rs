@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tireless Tracker — `{2}{G}` 3/2 Human Scout.
 //! Landfall — "Whenever a land you control enters, investigate" (create a Clue).
 //! "Whenever you sacrifice a Clue, put a +1/+1 counter on this creature."

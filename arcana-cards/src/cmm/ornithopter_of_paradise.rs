@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ornithopter of Paradise — `{2}` 0/2 colorless Artifact Creature — Thopter,
 //! with Flying.
 //!

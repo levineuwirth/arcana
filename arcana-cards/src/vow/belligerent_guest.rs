@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Belligerent Guest — `{2}{R}` 3/2 Vampire.
 //! - Trample.
 //! - Whenever this creature deals combat damage to a player, create a

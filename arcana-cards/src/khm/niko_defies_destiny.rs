@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Niko Defies Destiny — `{1}{W}{U}` white/blue Enchantment — Saga.
 //! I — You gain 2 life for each foretold card you own in exile.
 //! II — Add {W}{U}. Spend this mana only to foretell cards or cast foretell spells.

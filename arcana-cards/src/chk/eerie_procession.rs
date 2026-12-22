@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eerie Procession — `{2}{U}` sorcery — Arcane. "Search your library
 //! for an Arcane card, reveal that card, put it into your hand, then
 //! shuffle."

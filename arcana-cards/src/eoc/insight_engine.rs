@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Insight Engine — `{2}{U}` artifact (Mirrodin Besieged, 2011).
 //! "{2}, {T}: Put a charge counter on this artifact, then draw a card for
 //! each charge counter on it."

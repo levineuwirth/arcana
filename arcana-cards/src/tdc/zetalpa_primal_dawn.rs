@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zetalpa, Primal Dawn — `{6}{W}{W}` 4/8 Legendary Elder Dinosaur with
 //! Flying, Double Strike, Vigilance, Trample, and Indestructible.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Air Servant — `{4}{U}` 4/3 Elemental with Flying.
 //!
 //! Oracle:

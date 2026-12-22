@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spontaneous Artist — `{3}{R}` 3/3 Human Rogue.
 //! "When this creature enters, you get {E} (an energy counter)."
 //! "Pay {E}: Target creature gains haste until end of turn." (energy-spend cost

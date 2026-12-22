@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Supreme Phantom — `{1}{U}` Spirit, 1/3, flying.
 //! Other Spirits you control get +1/+1 (A1.5bq), a printed static the
 //! engine installs as the Phantom enters (A1.5br).

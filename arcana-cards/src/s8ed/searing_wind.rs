@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Searing Wind — `{8}{R}` instant. "Searing Wind deals 10 damage to
 //! any target."
 

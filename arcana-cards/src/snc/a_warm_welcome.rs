@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Warm Welcome — `{3}{G}` sorcery. Look at top 5; may reveal a creature
 //! card and put it in hand; rest on bottom in random order. Create two 1/1
 //! green-and-white Citizen tokens.

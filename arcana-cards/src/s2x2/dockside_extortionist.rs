@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dockside Extortionist — `{1}{R}` 1/2 red Goblin Pirate.
 //! "When this creature enters, create X Treasure tokens, where X is the number of
 //! artifacts and enchantments your opponents control."

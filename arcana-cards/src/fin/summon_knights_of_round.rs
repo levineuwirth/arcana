@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Knights of Round — `{6}{W}{W}` white Enchantment Creature — Saga Knight.
 //! Indestructible. 3/3.
 //! I, II, III, IV — Create three 2/2 white Knight creature tokens.

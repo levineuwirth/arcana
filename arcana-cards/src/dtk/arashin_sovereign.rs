@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arashin Sovereign — `{5}{G}{W}` 6/6 Dragon with Flying.
 //! "When this creature dies, you may put it on your choice of the top
 //! or bottom of its owner's library."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feast of Worms — `{3}{G}{G}` sorcery — Arcane. "Destroy target
 //! land. If that land was legendary, its controller sacrifices
 //! another land of their choice."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mind Sludge — `{4}{B}` sorcery. "Target player discards a card for
 //! each Swamp you control."
 

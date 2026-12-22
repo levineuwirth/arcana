@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Celebrants — `{3}{R}{R}` 5/3 red Satyr.
 //! "When this creature enters, you may destroy target artifact."
 

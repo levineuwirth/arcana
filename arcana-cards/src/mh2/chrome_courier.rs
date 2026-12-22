@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chrome Courier — `{1}{W}{U}` 1/1 Artifact Creature — Thopter with
 //! Flying.
 //! "When this creature enters, reveal the top two cards of your library.

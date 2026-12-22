@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haunting Figment — `{1}{U}` 2/1 Illusion.
 //! Vigilance.
 //! "This creature can't be blocked as long as you've cast an instant or sorcery

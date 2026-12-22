@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tractor Beam — `{2}{U}{U}` enchantment — Aura (Edge of Eternities).
 //! "Enchant creature or Spacecraft. When this Aura enters, tap enchanted
 //!  permanent. You control enchanted permanent. Enchanted permanent

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blightsteel Colossus — `{12}` 11/11 Artifact Phyrexian Golem with Trample,
 //! Infect, and Indestructible. If it would be put into a graveyard from
 //! anywhere, reveal it and shuffle it into its owner's library instead.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pulsar Squadron Ace — `{1}{W}` 1/2 Human Pilot.
 //! "When this creature enters, look at the top five cards of your
 //! library. You may reveal a Spacecraft card from among them and put

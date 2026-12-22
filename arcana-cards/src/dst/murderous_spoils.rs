@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murderous Spoils — `{5}{B}` instant. Destroy target nonblack
 //! creature. It can't be regenerated. You gain control of all
 //! Equipment that were attached to it.

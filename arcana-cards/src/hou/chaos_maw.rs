@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chaos Maw — `{5}{R}{R}` 6/6 red Hellion creature. "When this
 //! creature enters, it deals 3 damage to each other creature." A
 //! single ETB-trigger that enumerates every other creature on the

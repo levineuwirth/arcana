@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rabid Bloodsucker — `{4}{B}` 3/2 Vampire with Flying.
 //! "When this creature enters, each player loses 2 life."
 

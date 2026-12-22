@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Narset, Enlightened Master — `{3}{U}{R}{W}` 3/2 Legendary Human Monk
 //! with First strike and Hexproof. "Whenever Narset attacks, exile the
 //! top four cards of your library. Until end of turn, you may cast

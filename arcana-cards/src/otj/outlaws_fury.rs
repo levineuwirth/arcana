@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Outlaws' Fury — `{2}{R}` instant. "Creatures you control get +2/+0
 //! until end of turn. If you control an outlaw, exile the top card of
 //! your library. Until the end of your next turn, you may play that

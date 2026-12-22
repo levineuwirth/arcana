@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loose Lips — `{U}` enchantment — Aura.
 //! "Enchant creature. As this Aura enters, choose a sentence with eight
 //!  or fewer words. Enchanted creature has flying. Whenever enchanted

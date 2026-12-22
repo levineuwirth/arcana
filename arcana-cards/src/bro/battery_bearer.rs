@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battery Bearer — `{2}{G}{U}` 3/4 Human Artificer.
 //! Creatures you control have "{T}: Add {C}. This mana can't be spent to cast a
 //! nonartifact spell."

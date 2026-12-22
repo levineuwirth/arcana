@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demon of Dark Schemes — `{3}{B}{B}{B}` 5/5 Creature — Demon.
 //! Flying.
 //! When this creature enters, all other creatures get -2/-2 until end

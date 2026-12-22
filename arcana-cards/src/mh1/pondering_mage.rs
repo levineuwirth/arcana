@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pondering Mage — `{3}{U}{U}` 3/4 blue Human Wizard. "When this creature
 //! enters, look at the top three cards of your library, then put them back
 //! in any order. You may shuffle. Draw a card." ETB trigger; scry 3 then

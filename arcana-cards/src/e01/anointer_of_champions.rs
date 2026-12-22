@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anointer of Champions — `{W}` 1/1 white Human Cleric.
 //! "{T}: Target attacking creature gets +1/+1 until end of turn."
 

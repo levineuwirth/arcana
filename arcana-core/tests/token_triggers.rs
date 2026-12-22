@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5bg: a token's triggered ability that targets gets its target. A
 //! token's printed triggers live on the object, in the granted range, and
 //! the engine looked target requirements up only in the registry, so the

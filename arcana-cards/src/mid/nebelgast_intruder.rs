@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nebelgast Intruder — `{2}{U}` 2/1 Spirit with Flash and Flying.
 //!
 //! ETB: "up to one target creature an opponent controls gets -2/-0 until end of

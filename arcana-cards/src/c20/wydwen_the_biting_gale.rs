@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wydwen, the Biting Gale — `{2}{U}{B}` 3/3 Legendary Faerie Wizard.
 //! Flash, Flying.
 //! "{U}{B}, Pay 1 life: Return Wydwen to its owner's hand."

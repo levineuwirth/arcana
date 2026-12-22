@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prideful Feastling — `{2}{W/B}` 2/3 Shapeshifter with Changeling and
 //! Lifelink. White/black hybrid (colors W and B).
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lifebane Zombie — `{1}{B}{B}` 3/1 Zombie Warrior with Intimidate.
 //!
 //! * Intimidate — base keyword.

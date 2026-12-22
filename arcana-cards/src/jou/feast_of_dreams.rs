@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feast of Dreams — `{1}{B}` instant. "Destroy target enchanted
 //! creature or enchantment creature." GAP: 'enchanted' filter not in
 //! ObjectFilter; falling back to target creature.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Headwater Sentries — vanilla 2/5 blue creature for `{3}{U}`.
 //! No abilities; pure stats. Creature types: Merfolk Warrior.
 

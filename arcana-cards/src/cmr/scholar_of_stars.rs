@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scholar of Stars — `{3}{U}` 3/2 blue Creature — Human Artificer.
 //! "When this creature enters, if you control an artifact, draw a card."
 

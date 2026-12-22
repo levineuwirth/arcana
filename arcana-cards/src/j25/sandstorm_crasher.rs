@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sandstorm Crasher — `{3}{R}` 3/4 Minotaur Berserker Wizard with Trample.
 //! "You may exert this creature as it attacks. When you do, create a tapped and
 //! attacking token that's a copy of target creature you control. Sacrifice the

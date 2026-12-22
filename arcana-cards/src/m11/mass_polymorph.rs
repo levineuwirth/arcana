@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mass Polymorph — `{5}{U}` sorcery. "Exile all creatures you control,
 //! then reveal cards from the top of your library until you reveal that
 //! many creature cards. Put all creature cards revealed this way onto

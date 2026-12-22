@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firefiend Elemental — `{3}{R}` 3/2 Elemental.
 //! Haste, Renown 1.
 //!

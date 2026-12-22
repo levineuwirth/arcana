@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xiahou Dun, the One-Eyed — `{2}{B}{B}` 3/2 Legendary Human Soldier with
 //! Horsemanship.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boldwyr Intimidator — `{5}{R}{R}` 5/5 Giant Warrior.
 //! "Cowards can't block Warriors." (static — GAP)
 //! "{R}: Target creature becomes a Coward until end of turn."

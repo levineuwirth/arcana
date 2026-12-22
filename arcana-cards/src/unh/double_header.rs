@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Double Header — `{3}{U}{U}` 2/3 Drake with Flying.
 //! "When this creature enters, you may return target permanent with a two-word
 //! name to its owner's hand."

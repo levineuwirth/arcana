@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shredder, Shadow Master — `{3}{B}{B}` 5/5 Legendary Human Ninja.
 //!
 //! Oracle:

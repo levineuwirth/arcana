@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dross Golem — `{5}` 3/2 Artifact Creature — Golem.
 //!
 //! Affinity for Swamps. (GAP — cost-reduction static; "Affinity" is not a

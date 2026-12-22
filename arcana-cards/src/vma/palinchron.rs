@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Palinchron — `{5}{U}{U}` 4/5 Illusion with Flying.
 //! Flying
 //! When this creature enters, untap up to seven lands.

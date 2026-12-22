@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaervek the Merciless — `{5}{B}{R}` 5/4 Legendary Human Shaman.
 //! "Whenever an opponent casts a spell, Kaervek deals damage equal to that spell's mana value to any target."
 //! GAP: "damage equal to that spell's mana value" — no accessor for triggering spell's CMC; emitting 1 damage as placeholder.

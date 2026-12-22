@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rot-Curse Rakshasa — `{1}{B}` 5/5 Demon (black).
 //!
 //! Oracle:

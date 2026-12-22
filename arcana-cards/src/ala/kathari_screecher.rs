@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kathari Screecher — `{2}{U}` 2/2 Bird Soldier with Flying.
 //! Unearth {2}{U} is not in the usable keyword surface for this card
 //! class, so it is GAP'd below.

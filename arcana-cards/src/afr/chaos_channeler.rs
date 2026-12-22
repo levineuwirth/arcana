@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chaos Channeler — `{2}{R}{R}` 4/3 Creature — Human Shaman.
 //! "Wild Magic Surge — Whenever this creature attacks, roll a d20.
 //!  1—9  | Exile the top card of your library. You may play it this turn.

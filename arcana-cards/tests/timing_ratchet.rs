@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! CI GATE — activated-ability timing (A1.5s). An ability its text does not
 //! restrict can be activated whenever its controller has priority (CR 602.2),
 //! so an ability is gated to sorcery timing (`is_instant_speed: false`)

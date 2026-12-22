@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lantern Kami — `{W}` 1/1 Spirit with Flying.
 //!
 //! # Rules references

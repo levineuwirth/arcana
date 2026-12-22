@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obsidian Acolyte — `{1}{W}` 1/1 Human Cleric.
 //! Protection from black.
 //! `{W}: Target creature gains protection from black until end of turn.`

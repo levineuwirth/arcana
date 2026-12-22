@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wizard Replica — `{3}` 1/3 Artifact Creature — Wizard with Flying.
 //! "{U}, Sacrifice this creature: Counter target spell unless its
 //! controller pays {2}."

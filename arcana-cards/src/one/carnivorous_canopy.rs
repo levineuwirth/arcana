@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carnivorous Canopy — `{2}{G}` sorcery. "Destroy target artifact,
 //! enchantment, or creature with flying. If that permanent's mana
 //! value was 3 or less, proliferate."

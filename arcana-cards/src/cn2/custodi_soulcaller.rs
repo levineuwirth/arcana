@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Custodi Soulcaller — `{1}{W}{W}` 1/2 Human Cleric.
 //!
 //! Melee.

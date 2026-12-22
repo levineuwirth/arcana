@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marauding Looter — `{2}{U}{R}` 4/3 Human Pirate.
 //! "Raid — At the beginning of your end step, if you attacked this turn, you
 //! may draw a card. If you do, discard a card."

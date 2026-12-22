@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Effortless Master — `{2}{U}{R}` 4/3 Orc Monk with Vigilance and Menace.
 //! "This creature enters with two +1/+1 counters on it if you've cast
 //! two or more spells this turn."

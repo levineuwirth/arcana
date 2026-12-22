@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tower Geist — `{3}{U}` 2/2 blue Creature — Spirit.
 //!
 //! Flying

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Burst — `{1}{U}` instant. "Return up to X target creatures
 //! to their owners' hands, where X is one plus the number of cards
 //! named Aether Burst in all graveyards as you cast this spell."

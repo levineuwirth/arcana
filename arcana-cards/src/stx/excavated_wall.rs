@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Excavated Wall — `{1}` 0/4 Artifact Creature — Wall.
 //! Defender. `{1}, {T}: Mill a card.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeskai Windscout — `{2}{U}` 2/1 Bird Scout.
 //!
 //! Rules text:

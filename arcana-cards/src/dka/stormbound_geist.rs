@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormbound Geist — `{1}{U}{U}` 2/2 blue Spirit.
 //! Flying.
 //! "This creature can block only creatures with flying." (static block

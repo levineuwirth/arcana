@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vigilant Drake — `{4}{U}` 3/3 blue Drake.
 //!
 //! Oracle:

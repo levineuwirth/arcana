@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blinding Powder — `{1}` artifact — Equipment.
 //! "Equipped creature has 'Unattach Blinding Powder: Prevent all
 //! combat damage that would be dealt to this creature this turn.'

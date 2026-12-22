@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corpse Harvester — `{3}{B}{B}` 3/3 black Zombie Wizard.
 //! "{1}{B}, {T}, Sacrifice a creature: Search your library for a Zombie card
 //! and a Swamp card, reveal them, put them into your hand, then shuffle."

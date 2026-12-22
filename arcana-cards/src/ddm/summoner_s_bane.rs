@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summoner's Bane — `{2}{U}{U}` instant. Counter target creature
 //! spell. Create a 2/2 blue Illusion creature token.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Star Athlete — `{1}{R}{R}` 3/2 Human Warrior with Menace.
 //! 1. "Whenever this creature attacks, choose up to one target nonland
 //!    permanent. Its controller may sacrifice it. If they don't, this

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Intrepid Hero — `{2}{W}` 1/1 Human Soldier.
 //! `{T}:` Destroy target creature with power 4 or greater.
 

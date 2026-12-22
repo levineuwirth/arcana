@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aysen Highway — `{3}{W}{W}{W}` enchantment. "White creatures have
 //! plainswalk. (They can't be blocked as long as defending player
 //! controls a Plains.)"

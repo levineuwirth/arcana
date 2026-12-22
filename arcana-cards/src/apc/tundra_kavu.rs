@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tundra Kavu — `{2}{R}` 2/2 red Kavu.
 //! "{T}: Target land becomes a Plains or an Island until end of turn."
 //! GAP: "Target land becomes a Plains or Island until end of turn" — there is no

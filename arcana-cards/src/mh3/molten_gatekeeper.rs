@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Molten Gatekeeper — `{2}{R}` 2/3 Artifact Creature — Golem.
 //!
 //! * Whenever another creature you control enters, this creature deals 1 damage

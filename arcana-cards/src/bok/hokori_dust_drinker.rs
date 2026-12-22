@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hokori, Dust Drinker — `{2}{W}{W}` 2/2 Legendary Spirit (W).
 //!
 //! * "Lands don't untap during their controllers' untap steps."

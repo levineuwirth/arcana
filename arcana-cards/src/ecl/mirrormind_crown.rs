@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirrormind Crown — `{4}` artifact — Equipment.
 //! "As long as this Equipment is attached to a creature, the first time you
 //! would create one or more tokens each turn, you may instead create that

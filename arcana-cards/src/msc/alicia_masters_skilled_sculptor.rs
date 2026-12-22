@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alicia Masters, Skilled Sculptor — `{1}{R}` 0/4 Legendary Human Artificer.
 //! "At the beginning of combat on your turn, if you've cast a noncreature
 //! spell this turn, create a Treasure token.

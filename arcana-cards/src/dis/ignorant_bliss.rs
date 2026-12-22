@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ignorant Bliss — `{1}{R}` instant. Exile all cards from your hand
 //! face down. At the beginning of the next end step, return those
 //! cards to your hand, then draw a card.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snake of the Golden Grove — `{4}{G}` 4/4 Snake.
 //!
 //! Oracle:

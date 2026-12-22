@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cosmic Sovereign — `{3}{R}{R}` 3/4 Dragon.
 //!
 //! * Flying, Haste — base keyword characteristics.

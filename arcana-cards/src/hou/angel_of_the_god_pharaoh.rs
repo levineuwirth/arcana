@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of the God-Pharaoh — `{4}{W}{W}` 4/4 Angel with Flying and
 //! Cycling {2}. The engine synthesizes the cycling activated ability
 //! from the keyword.

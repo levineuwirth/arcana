@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skystinger — `{2}{G}` 3/3 green Insect Warrior with Reach.
 //! "Whenever this creature blocks a creature with flying, this creature
 //! gets +5/+0 until end of turn."

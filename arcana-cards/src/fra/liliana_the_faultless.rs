@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana the Faultless — `{W}` 1/1 legendary white Human Cleric.
 //! Whenever another creature or planeswalker you control enters, you gain 1
 //! life.

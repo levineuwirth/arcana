@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bilbo, Luckwearer // Burglar's Plot — `{1}{U}` // `{4}{U}` blue Adventure creature.
 //! Legendary Creature — Halfling Rogue. 1/1. Bilbo can't be blocked.
 //! Whenever Bilbo deals combat damage to a player, draw a card, then discard a card.

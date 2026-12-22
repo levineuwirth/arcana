@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maelstrom Archangel — `{W}{U}{B}{R}{G}` 5/5 Angel with Flying.
 //! Whenever this deals combat damage to a player, you may cast a spell from your
 //! hand without paying its mana cost. (GAP — free cast from hand)

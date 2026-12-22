@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nine-Tail White Fox — `{2}{U}` 2/2 blue Fox Spirit. "Whenever this creature
 //! deals combat damage to a player, draw a card." DamageDealt trigger (combat,
 //! target=player); draw a card.

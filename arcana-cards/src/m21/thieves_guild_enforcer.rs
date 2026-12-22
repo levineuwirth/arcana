@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thieves' Guild Enforcer — `{B}` 1/1 Human Rogue with Flash.
 //! "Whenever this creature or another Rogue you control enters, each
 //!  opponent mills two cards.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Semester's End — `{3}{W}` instant. "Exile any number of target
 //! creatures and/or planeswalkers you control. At the beginning of the
 //! next end step, return each of them to the battlefield under its

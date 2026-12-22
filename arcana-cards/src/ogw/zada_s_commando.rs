@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zada's Commando — `{1}{R}` 2/1 Goblin Archer Ally with First strike.
 //! "Cohort — {T}, Tap an untapped Ally you control: This creature deals 1
 //!  damage to target opponent or planeswalker."

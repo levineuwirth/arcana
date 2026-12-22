@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darkwater Catacombs — nonbasic land (Odyssey filterland).
 //! "{1}, {T}: Add {U}{B}."
 //!

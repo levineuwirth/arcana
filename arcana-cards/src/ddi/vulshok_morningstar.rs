@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vulshok Morningstar — {2} artifact — Equipment. "Equipped creature
 //! gets +2/+2. Equip {2}" The canonical Equipment pattern: equip
 //! builder + an ETB-installed attached +2/+2 continuous effect.

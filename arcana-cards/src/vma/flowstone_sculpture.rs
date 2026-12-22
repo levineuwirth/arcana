@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flowstone Sculpture — `{6}` 4/4 Artifact Creature — Shapeshifter. Colorless.
 //! `{2}, Discard a card: Put a +1/+1 counter on this creature or this creature gains
 //! flying, first strike, or trample. (This effect lasts indefinitely.)`

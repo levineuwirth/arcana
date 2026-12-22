@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akroan Hoplite — `{R}{W}` 1/2 red-white Creature — Human Soldier.
 //! "Whenever this creature attacks, it gets +X/+0 until end of turn, where
 //! X is the number of attacking creatures you control."

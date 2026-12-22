@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cost of Brilliance — `{2}{B}` sorcery. "Target player draws two
 //! cards and loses 2 life. Put a +1/+1 counter on up to one target
 //! creature."

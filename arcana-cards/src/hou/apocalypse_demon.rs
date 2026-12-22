@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Apocalypse Demon — `{4}{B}{B}` */* Demon with Flying.
 //!
 //! Oracle:

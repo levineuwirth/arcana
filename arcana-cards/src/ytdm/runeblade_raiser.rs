@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Runeblade Raiser — `{B}` 2/1 Human Warrior.
 //! "This creature enters tapped." (enters-tapped static — GAP)
 //! "When this creature dies, return it to the battlefield under its owner's

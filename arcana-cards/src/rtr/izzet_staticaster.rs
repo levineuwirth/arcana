@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Izzet Staticaster — `{1}{U}{R}` 0/3 Human Wizard with Flash and Haste.
 //! "{T}: This creature deals 1 damage to target creature and each other
 //!  creature with the same name as that creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Screeching Silcaw — `{1}{U}` 1/2 Bird with Flying.
 //! Metalcraft — Whenever this creature deals combat damage to a player,
 //! if you control three or more artifacts, that player mills four cards.

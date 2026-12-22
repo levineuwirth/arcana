@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anep, Vizier of Hazoret — `{2}{R}` 4/2 Legendary Creature — Jackal Warrior
 //! with Trample.
 //!

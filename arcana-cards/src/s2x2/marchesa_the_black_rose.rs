@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marchesa, the Black Rose — `{1}{U}{B}{R}` 3/3 Legendary Human Wizard with
 //! Dethrone.
 //!

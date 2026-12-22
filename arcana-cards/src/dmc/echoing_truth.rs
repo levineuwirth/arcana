@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Echoing Truth — `{1}{U}` instant. "Return target nonland
 //! permanent and all other permanents with the same name as that
 //! permanent to their owners' hands."

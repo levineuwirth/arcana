@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodfall Primus — `{5}{G}{G}{G}` 6/6 Treefolk Shaman.
 //! Trample, Persist.
 //! When this creature enters, destroy target noncreature permanent.

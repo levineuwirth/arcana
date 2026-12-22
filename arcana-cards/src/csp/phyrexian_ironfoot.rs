@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Ironfoot — `{3}` 3/4 Snow Artifact Creature — Phyrexian Construct.
 //!
 //! Oracle:

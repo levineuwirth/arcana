@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moogles' Valor — `{3}{W}{W}` instant. "For each creature you
 //! control, create a 1/2 white Moogle creature token with lifelink.
 //! Then creatures you control gain indestructible until end of turn."

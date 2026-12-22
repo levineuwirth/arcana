@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shizo, Death's Storehouse — legendary land.
 //! "{T}: Add {B}." and "{B}, {T}: Target legendary creature gains fear
 //! until end of turn."

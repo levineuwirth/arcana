@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonlight Geist — `{2}{W}` 2/1 Spirit with Flying.
 //! "{3}{W}: Prevent all combat damage that would be dealt to and dealt
 //! by this creature this turn."

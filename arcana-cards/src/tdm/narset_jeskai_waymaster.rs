@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Narset, Jeskai Waymaster — `{U}{R}{W}` 3/4 Legendary blue/red/white
 //! Human Monk. "At the beginning of your end step, you may discard your
 //! hand. If you do, draw cards equal to the number of spells you've

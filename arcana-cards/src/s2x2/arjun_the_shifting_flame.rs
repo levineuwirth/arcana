@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arjun, the Shifting Flame — `{4}{U}{R}` 5/5 Legendary Creature —
 //! Sphinx Wizard.
 //! Flying.

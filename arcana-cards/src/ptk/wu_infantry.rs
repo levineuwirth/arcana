@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wu Infantry — vanilla 2/1 blue creature for `{1}{U}`.
 //! Human Soldier with no abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonglove Extractor — `{2}{B}` 2/1 black creature (Elf Warlock).
 //! "Whenever this creature attacks, you draw a card and lose 1 life."
 

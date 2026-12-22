@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Joust — `{1}{R}` sorcery. "Choose target creature you control and
 //! target creature you don't control. The creature you control gets
 //! +2/+1 until end of turn if it's a Knight. Then those creatures

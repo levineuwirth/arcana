@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrounging Skyray — `{1}{U}` 1/2 Fish Pirate with Flying and
 //! Cycling {2}.
 //! "Whenever you discard one or more cards, put that many +1/+1

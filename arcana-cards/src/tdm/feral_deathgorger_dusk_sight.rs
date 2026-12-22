@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feral Deathgorger // Dusk Sight — `{5}{B}` // `{1}{B}` black Adventure creature.
 //! Creature: 3/5 Dragon. Flying, deathtouch. When this creature enters, exile up to two target cards from a single graveyard.
 //! Adventure (Dusk Sight — Sorcery): Put a +1/+1 counter on up to one target creature. Draw a card.

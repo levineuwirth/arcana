@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Ur-Dragon — `{4}{W}{U}{B}{R}{G}` 10/10 Legendary Dragon Avatar
 //! (WUBRG) with Flying.
 //!

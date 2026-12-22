@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yuan Shao's Infantry — `{3}{R}` 2/2 red Human Soldier.
 //! "Whenever this creature attacks alone, this creature can't be blocked this combat."
 //!

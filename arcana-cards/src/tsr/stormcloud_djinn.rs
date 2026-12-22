@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormcloud Djinn — `{4}{U}` 3/3 Djinn with Flying.
 //! "This creature can block only creatures with flying.
 //!  {R}{R}: This creature gets +2/+0 until end of turn and deals 1

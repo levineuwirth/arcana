@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyhunter Patrol — `{2}{W}{W}` 2/3 Cat Knight with Flying and First Strike.
 //! Can only be blocked by creatures with flying or reach; deals combat
 //! damage before creatures without first strike.

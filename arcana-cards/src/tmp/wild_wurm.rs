@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Wurm — `{3}{R}` 5/4 Wurm.
 //! `When this creature enters, flip a coin. If you lose the flip, return this creature to its owner's hand.`
 

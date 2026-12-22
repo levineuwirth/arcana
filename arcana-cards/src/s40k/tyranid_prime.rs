@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyranid Prime — `{1}{G}{U}` 0/4 Creature — Tyranid.
 //! Evolve.
 //! Synapse Creature — Other creatures you control have evolve. (Static keyword-granting

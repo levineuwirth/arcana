@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """Rank-correlate gauntlet point-rate against MTGTop8 recorded-finish conversion
 (rl-status §6.5 #4, the external validation sanity check).
 

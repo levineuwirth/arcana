@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wolverine, Best There Is — `{1}{R}{G}` 2/2 Legendary Mutant Berserker Hero.
 //!
 //! * Unrivaled Lethality — Double all damage Wolverine would deal.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Midnight Guard — `{2}{W}` 2/3 white Human Soldier.
 //! "Whenever another creature enters, untap this creature."
 

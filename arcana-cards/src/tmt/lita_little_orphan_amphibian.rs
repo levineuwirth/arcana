@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lita, Little Orphan Amphibian — `{1}{W}` 2/1 Legendary Mutant Ninja
 //! Turtle.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dual-Sun Technique — `{1}{W}` instant. "Target creature you control
 //! gains double strike until end of turn. If it has a +1/+1 counter on
 //! it, draw a card." Conditional rider on +1/+1 counter presence is

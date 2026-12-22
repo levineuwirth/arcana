@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nita, Forum Conciliator — `{1}{W}{B}` 2/3 Legendary Human Advisor.
 //! "Whenever you cast a spell you don't own, put a +1/+1 counter on each
 //! creature you control." (the "you don't own" qualifier is a fidelity

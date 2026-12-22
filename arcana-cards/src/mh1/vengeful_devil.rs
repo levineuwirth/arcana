@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vengeful Devil — `{1}{R}` 1/1 Devil with Haste.
 //! "Morbid — {T}: This creature deals 1 damage to any target. Activate only if
 //! a creature died this turn."

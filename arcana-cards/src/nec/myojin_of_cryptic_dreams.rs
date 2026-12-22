@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myojin of Cryptic Dreams — `{5}{U}{U}{U}` 3/3 Legendary Spirit.
 //!
 //! * "Enters with an indestructible counter on it if you cast it from

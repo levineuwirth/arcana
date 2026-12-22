@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Worker — `{1}` 0/0 Artifact Creature — Construct with Modular 1.
 //! Darksteel common; enters with a +1/+1 counter and transfers its
 //! counters to another artifact creature when it dies.

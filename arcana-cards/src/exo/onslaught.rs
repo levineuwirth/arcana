@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Onslaught — `{R}` enchantment (Onslaught).
 //! "Whenever you cast a creature spell, tap target creature."
 

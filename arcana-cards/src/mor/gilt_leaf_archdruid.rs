@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilt-Leaf Archdruid — `{3}{G}{G}` 3/3 Elf Druid.
 //!
 //! Oracle:

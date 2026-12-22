@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swirling Spriggan — `{2}{G}{G}` 3/3 Goblin Shaman.
 //! `{G/U}{G/U}: Target creature you control becomes the color or colors of your choice until end of turn.`
 //! GAP: "becomes the color or colors of your choice" — no Effect for changing a permanent's color; emitting Vec::new().

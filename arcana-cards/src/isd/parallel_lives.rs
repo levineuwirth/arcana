@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Parallel Lives — `{3}{G}` enchantment. "If an effect would create
 //! one or more tokens under your control, it creates twice that many
 //! of those tokens instead."

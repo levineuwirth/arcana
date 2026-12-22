@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Song of Blood — `{1}{R}` sorcery. "Mill four cards. Whenever a
 //! creature attacks this turn, it gets +1/+0 until end of turn for
 //! each creature card put into your graveyard this way."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Old Man Willow — `{2}{B}{G}` */* Legendary Creature — Treefolk.
 //! P/T each equal to the number of lands you control (CDA).
 //! Whenever it attacks, you may sacrifice another creature or a token;

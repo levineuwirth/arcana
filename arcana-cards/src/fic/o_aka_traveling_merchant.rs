@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! O'aka, Traveling Merchant — `{1}{U}` 1/2 blue Legendary Human Citizen.
 //! "{T}, Remove a counter from a nonland permanent you control: Draw a card."
 //! GAP: "Remove a counter from a nonland permanent you control" —

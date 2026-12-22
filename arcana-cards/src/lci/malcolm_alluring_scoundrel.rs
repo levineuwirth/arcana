@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malcolm, Alluring Scoundrel — `{1}{U}` 2/1 Legendary Siren Pirate.
 //!
 //! Flash, Flying.

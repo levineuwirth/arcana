@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Relentless Dead — `{B}{B}` 2/2 Creature — Zombie.
 //!
 //! Oracle:

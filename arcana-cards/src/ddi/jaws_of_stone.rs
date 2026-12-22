@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jaws of Stone — `{5}{R}` sorcery, "Jaws of Stone deals X damage
 //! divided as you choose among any number of targets, where X is the
 //! number of Mountains you control as you cast this spell."

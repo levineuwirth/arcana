@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glorybringer — `{3}{R}{R}` 4/4 red Dragon with Flying and Haste.
 //! "You may exert this creature as it attacks. When you do, it deals 4
 //! damage to target non-Dragon creature an opponent controls."

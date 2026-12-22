@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moraug, Fury of Akoum — `{4}{R}{R}` 6/6 Legendary Minotaur Warrior.
 //! "Each creature you control gets +1/+0 for each time it has attacked
 //! this turn." (dynamic continuous anthem — GAP'd)

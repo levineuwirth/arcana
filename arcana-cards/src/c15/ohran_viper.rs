@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ohran Viper — `{1}{G}{G}` Snow 1/3 Snake.
 //! "Whenever this creature deals combat damage to a creature, destroy
 //!  that creature at end of combat." (GAP — no accessor for the

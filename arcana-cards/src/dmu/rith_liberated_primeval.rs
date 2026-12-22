@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rith, Liberated Primeval — `{2}{R}{G}{W}` 5/5 Legendary Creature — Dragon.
 //!
 //! Oracle:

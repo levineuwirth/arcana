@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Indatha Triome — nonbasic land, subtypes Plains Swamp Forest (Ikoria:
 //! Lair of Behemoths, 2020). "({T}: Add {W}, {B}, or {G}.)" / "This land
 //! enters tapped." / "Cycling {3}"

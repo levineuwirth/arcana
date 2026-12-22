@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phobian Phantasm — `{1}{B}{B}` 3/3 Illusion (B).
 //!
 //! * Flying; fear.

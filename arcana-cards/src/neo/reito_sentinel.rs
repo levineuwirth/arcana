@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reito Sentinel — `{3}` 3/3 Artifact Creature — Construct with Defender.
 //!
 //! * When this creature enters, target player mills three cards.

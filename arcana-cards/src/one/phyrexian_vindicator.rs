@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Vindicator — `{W}{W}{W}{W}` 5/5 Phyrexian Horror with Flying.
 //! "If damage would be dealt to this creature, prevent that damage. When damage
 //! is prevented this way, this creature deals that much damage to any other target."

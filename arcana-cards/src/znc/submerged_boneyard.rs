@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Submerged Boneyard — nonbasic land (tapland).
 //! "This land enters tapped." and "{T}: Add {U} or {B}." Enters-tapped via
 //! `EntersWithSpec::Tapped`; the two-color choice is modeled as TWO mana

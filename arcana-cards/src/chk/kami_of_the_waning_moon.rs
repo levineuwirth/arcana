@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of the Waning Moon — `{2}{B}` 1/1 Spirit. Flying. Whenever you
 //! cast a Spirit or Arcane spell, target creature gains fear until end of
 //! turn.

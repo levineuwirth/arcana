@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merchant's Dockhand — `{1}` 1/2 colorless Artifact Creature — Construct.
 //! "{3}{U}, {T}, Tap X untapped artifacts you control: Look at the top X cards
 //! of your library. Put one of them into your hand and the rest on the bottom

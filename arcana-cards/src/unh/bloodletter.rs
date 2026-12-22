@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodletter — `{2}{B}` 2/3 Zombie. "When the names of three or
 //! more nonland permanents begin with the same letter, sacrifice this
 //! creature. If you do, it deals 2 damage to each creature and each

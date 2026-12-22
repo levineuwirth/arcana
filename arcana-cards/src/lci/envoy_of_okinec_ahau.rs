@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Envoy of Okinec Ahau — `{2}{W}` 3/3 white Cat Advisor.
 //! `{4}{W}: Create a 1/1 colorless Gnome artifact creature token.`
 

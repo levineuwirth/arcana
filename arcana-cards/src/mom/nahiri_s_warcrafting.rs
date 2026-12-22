@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nahiri's Warcrafting — `{1}{R}{R}` sorcery. "Nahiri's Warcrafting
 //! deals 5 damage to target creature, planeswalker, or battle. Look at
 //! the top X cards of your library, where X is the excess damage dealt

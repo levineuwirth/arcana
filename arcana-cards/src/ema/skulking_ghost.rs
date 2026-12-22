@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skulking Ghost — `{1}{B}` 2/1 Creature — Spirit.
 //! Flying.
 //! When this creature becomes the target of a spell or ability,

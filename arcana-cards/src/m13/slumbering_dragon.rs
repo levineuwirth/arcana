@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slumbering Dragon — `{R}` 3/3 Dragon.
 //! Flying.
 //! This creature can't attack or block unless it has five or more +1/+1

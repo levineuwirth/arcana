@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marwyn, the Clearcutter — `{R}` 2/1 Legendary Creature — Elf Warrior.
 //! "{2}, {T}, Sacrifice an artifact or land: Draw a card."
 

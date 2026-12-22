@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gravel Slinger — `{3}{W}` 1/3 Human Soldier.
 //! `{T}: This creature deals 1 damage to target attacking or blocking creature.`
 //! Morph `{1}{W}` (face-down cast mechanic is not modeled here).

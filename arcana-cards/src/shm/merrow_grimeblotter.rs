@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merrow Grimeblotter — `{3}{U/B}` 2/2 blue/black Merfolk Wizard.
 //! "{1}{U/B}, {Q}: Target creature gets -2/-0 until end of turn."
 //! ({Q} is the untap symbol — untap this creature as a cost.)

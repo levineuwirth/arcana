@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kite Shield — `{0}` artifact — Equipment (Mirrodin, 2003).
 //! "Equipped creature gets +0/+3. Equip {3}."
 

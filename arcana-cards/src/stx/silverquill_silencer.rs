@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silverquill Silencer — `{W}{B}` 3/2 Human Cleric (B/W).
 //!
 //! * "As this creature enters, choose a nonland card name." — GAP (no

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thundering Sparkmage — `{3}{R}` 2/2 red Human Wizard. "When this
 //! creature enters, it deals X damage to target creature or planeswalker,
 //! where X is the number of creatures in your party."

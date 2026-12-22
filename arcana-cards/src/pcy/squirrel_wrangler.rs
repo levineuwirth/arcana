@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squirrel Wrangler — `{2}{G}{G}` 2/2 Human Druid.
 //! `{1}{G}, Sacrifice a land: Create two 1/1 green Squirrel creature tokens.`
 //! `{1}{G}, Sacrifice a land: Squirrel creatures get +1/+1 until end of turn.`

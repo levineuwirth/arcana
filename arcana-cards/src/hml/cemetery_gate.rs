@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cemetery Gate — `{2}{B}` 0/5 Wall.
 //! Defender; Protection from black.
 //!

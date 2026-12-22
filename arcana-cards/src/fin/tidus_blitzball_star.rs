@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tidus, Blitzball Star — `{1}{W}{U}` 2/1 Legendary Creature — Human Warrior (U/W).
 //! Whenever an artifact you control enters, put a +1/+1 counter on Tidus.
 //! Whenever Tidus attacks, tap target creature an opponent controls.

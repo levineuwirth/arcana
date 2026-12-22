@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mnemonic Deluge — `{6}{U}{U}{U}` sorcery. "Exile target instant or
 //! sorcery card from a graveyard. Copy that card three times. You may
 //! cast the copies without paying their mana costs. Exile Mnemonic

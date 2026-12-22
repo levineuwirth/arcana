@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stoic Builder — `{2}{G}` 2/3 green Human.
 //! "When this creature enters, you may return target land card from
 //! your graveyard to your hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cinder Shade — `{1}{B}{R}` 1/1 Shade.
 //! `{B}: This creature gets +1/+1 until end of turn.`
 //! `{R}, Sacrifice this creature: It deals damage equal to its power to target creature.`

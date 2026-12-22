@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cleanse — `{2}{W}{W}` sorcery. "Destroy all black creatures."
 
 use arcana_core::effects::Effect;

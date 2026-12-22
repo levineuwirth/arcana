@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ezio Auditore da Firenze — `{1}{B}` 3/2 Legendary Creature — Human
 //! Assassin with Menace.
 //!

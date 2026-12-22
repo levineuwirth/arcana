@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Come Back Wrong — `{2}{B}` sorcery. "Destroy target creature. If a
 //! creature card is put into a graveyard this way, return it to the
 //! battlefield under your control. Sacrifice it at the beginning of

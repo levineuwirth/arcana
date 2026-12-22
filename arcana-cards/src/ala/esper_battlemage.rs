@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Esper Battlemage — `{2}{U}` 2/2 Artifact Creature — Human Wizard.
 //! `{W}, {T}: Prevent the next 2 damage that would be dealt to you this turn.`
 //! `{B}, {T}: Target creature gets -1/-1 until end of turn.`

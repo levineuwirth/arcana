@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kitsune Dawnblade — `{4}{W}` 2/3 Fox Samurai with Bushido 1.
 //!
 //! * Bushido 1.

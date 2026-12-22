@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hollowhenge Wrangler — `{3}{G}{G}` 6/6 Creature — Elemental.
 //! "When Hollowhenge Wrangler enters the battlefield, seek a land card."
 //! "Discard a land card: Conjure a card named Hollowhenge Beast into your hand.

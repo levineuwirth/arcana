@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cosmos Charger — `{3}{U}` 3/3 Horse Spirit with Flash and Flying.
 //! Foretelling cards from your hand costs {1} less and can be done on any
 //! player's turn. Foretell {2}{U}.

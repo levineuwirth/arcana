@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mwonvuli Beast Tracker — `{1}{G}{G}` 2/1 green Human Scout.
 //! Keywords: Reach, Hexproof (printed on card).
 //! "When this creature enters, search your library for a creature card with deathtouch,

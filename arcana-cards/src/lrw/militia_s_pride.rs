@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Militia's Pride — `{1}{W}` Kindred Enchantment — Kithkin (Lorwyn, 2007).
 //! "Whenever a nontoken creature you control attacks, you may pay {W}. If
 //! you do, create a 1/1 white Kithkin Soldier creature token that's tapped

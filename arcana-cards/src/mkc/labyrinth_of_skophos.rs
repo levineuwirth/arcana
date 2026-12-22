@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Labyrinth of Skophos — nonbasic land. "{T}: Add {C}." and
 //! "{4}, {T}: Remove target attacking or blocking creature from combat."
 //!

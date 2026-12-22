@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cleaver Skaab — `{3}{U}` 2/4 blue Zombie Horror. "{3}, {T}, Sacrifice another
 //! Zombie: Create two tokens that are copies of the sacrificed creature."
 //! GAP: "Sacrifice another Zombie" is not in ActivationCost. CopyPermanent targets

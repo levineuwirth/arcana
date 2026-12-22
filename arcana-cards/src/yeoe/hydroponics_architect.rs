@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hydroponics Architect — `{U}` 1/2 Insect with Flying.
 //! "Whenever this creature attacks, a random land card in your library
 //! perpetually becomes a basic Island in addition to its other types and gains

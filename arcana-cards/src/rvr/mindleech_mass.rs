@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindleech Mass — `{5}{U}{B}{B}` 6/6 Horror with Trample.
 //! "Whenever this creature deals combat damage to a player, you may look at
 //! that player's hand. If you do, you may cast a spell from among those cards

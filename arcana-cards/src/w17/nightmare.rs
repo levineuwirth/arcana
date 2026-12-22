@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightmare — `{5}{B}` */* Nightmare Horse with Flying.
 //! "Nightmare's power and toughness are each equal to the number of
 //! Swamps you control."

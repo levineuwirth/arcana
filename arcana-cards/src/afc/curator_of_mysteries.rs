@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Curator of Mysteries — `{2}{U}{U}` 4/4 Sphinx with Flying and Cycling {U}.
 //! "Whenever you cycle or discard another card, scry 1."
 //! Modeled via CardDiscarded (cycling discards the card, so it fires there too);

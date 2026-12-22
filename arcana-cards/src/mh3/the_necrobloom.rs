@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Necrobloom — `{1}{W}{B}{G}` 2/7 Legendary Plant.
 //! "Landfall — Whenever a land you control enters, create a 0/1 green Plant
 //!  creature token. If you control seven or more lands with different

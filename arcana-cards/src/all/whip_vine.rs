@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whip Vine — `{2}{G}` 1/4 Plant Wall with Defender and Reach.
 //! "You may choose not to untap this creature during your untap step."
 //! "{T}: Tap target creature with flying blocked by this creature. That creature

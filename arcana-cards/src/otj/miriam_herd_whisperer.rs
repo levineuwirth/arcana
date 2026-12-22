@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Miriam, Herd Whisperer — `{G}{W}` 3/2 Legendary Creature — Human Druid.
 //! "During your turn, Mounts and Vehicles you control have hexproof.
 //!  Whenever a Mount or Vehicle you control attacks, put a +1/+1 counter

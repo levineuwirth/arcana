@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kitsune Palliator — `{2}{W}` 0/2 Fox Cleric.
 //! `{T}: Prevent the next 1 damage that would be dealt to each creature and each player this turn.`
 //! GAP: "prevent 1 damage to EACH creature and EACH player" — PreventDamage targets a single object/player; board-wide prevention requires ForEach over all permanents+players which is not expressible cleanly.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Figment — `{1}{U}` 1/1 Creature — Illusion.
 //! Kicker {3} — not in the usable keyword surface; GAP'd.
 //! "If this creature was kicked, it enters with two +1/+1 counters on it." —

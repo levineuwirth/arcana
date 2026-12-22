@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viscerid Armor — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1.
 //!  {1}{U}: Return this Aura to its owner's hand."

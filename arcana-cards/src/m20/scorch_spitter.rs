@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scorch Spitter — `{R}` 1/1 Creature — Elemental Lizard.
 //! "Whenever this creature attacks, it deals 1 damage to the player or planeswalker it's attacking."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos, the Muscle — `{2}{B}{B}{R}` 6/5 legendary Demon Mercenary
 //! with Flying and Trample.
 //! - Whenever you sacrifice another creature, exile cards equal to its

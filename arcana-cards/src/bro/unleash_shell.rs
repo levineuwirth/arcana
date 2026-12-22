@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unleash Shell — `{3}{R}{R}` instant. "Deals 5 damage to target
 //! creature or planeswalker and 2 damage to that permanent's
 //! controller."

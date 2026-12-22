@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adventuring Gear — `{1}` artifact — Equipment.
 //! "Landfall — Whenever a land you control enters, equipped creature
 //! gets +2/+2 until end of turn. Equip {1}"

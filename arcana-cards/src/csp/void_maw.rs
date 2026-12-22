@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Void Maw — `{4}{B}{B}` 4/5 Horror with Trample.
 //! "If another creature would die, exile it instead.
 //!  Put a card exiled with this creature into its owner's graveyard:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Branchblight Stalker — `{1}{G}` 3/1 Phyrexian Elf Scout with Toxic 2.
 //! March of the Machine common; a green Toxic 2 creature at 2 mana.
 //!

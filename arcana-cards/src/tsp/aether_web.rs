@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Web — `{1}{G}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets +1/+1, has reach, and can
 //!  block creatures with shadow as though they didn't have shadow."

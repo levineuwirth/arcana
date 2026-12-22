@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blim, Comedic Genius — `{2}{B}{R}` 4/3 Legendary Imp with Flying.
 //! "Whenever Blim deals combat damage to a player, that player gains control
 //!  of target permanent you control. Then each player loses life and discards

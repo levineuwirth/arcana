@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thought Harvester — `{3}{U}` 2/4 Creature — Eldrazi Drone.
 //!
 //! Oracle:

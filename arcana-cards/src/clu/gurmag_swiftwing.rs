@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gurmag Swiftwing — `{1}{B}` 1/2 Bat with Flying, First strike, and Haste.
 //! A black Bat combining three aggressive keywords for a cost-efficient threat.
 //!

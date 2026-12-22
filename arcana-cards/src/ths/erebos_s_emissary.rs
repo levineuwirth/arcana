@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Erebos's Emissary — `{3}{B}` 3/3 Enchantment Creature — Snake.
 //! "Bestow {5}{B}
 //!  Discard a creature card: This creature gets +2/+2 until end of turn.

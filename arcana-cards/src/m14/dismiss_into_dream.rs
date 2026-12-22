@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dismiss into Dream — `{6}{U}` enchantment. "Each creature your
 //! opponents control is an Illusion in addition to its other types
 //! and has 'When this creature becomes the target of a spell or

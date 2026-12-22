@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temp of the Damned — `{2}{B}` 3/3 Creature — Zombie.
 //! As this creature enters, roll a six-sided die. This creature enters with a
 //! number of funk counters on it equal to the result.

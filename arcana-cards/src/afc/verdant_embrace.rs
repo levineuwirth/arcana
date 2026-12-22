@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Verdant Embrace — `{3}{G}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+3 and has 'At the beginning
 //!  of each upkeep, create a 1/1 green Saproling creature token.'"

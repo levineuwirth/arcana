@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voidpouncer — `{1}{R}` 3/1 Eldrazi.
 //! "Devoid (This card has no color.)"
 //! "Kicker {2}{C}"

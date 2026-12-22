@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ice Cream Kitty — `{1}{B/G}` 1/3 Artifact Creature — Food Cat Mutant.
 //!
 //! * `{2}, Sacrifice another creature or token: Draw a card. Activate only as a sorcery.`

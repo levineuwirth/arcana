@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thresher Beast — `{3}{G}{G}` 4/4 Beast.
 //! "Whenever this creature becomes blocked, defending player
 //! sacrifices a land of their choice."

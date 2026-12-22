@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boundary Lands Ranger — `{1}{R}` 2/2 red Human Ranger.
 //! "At the beginning of combat on your turn, if you control a creature with power 4 or greater, you may discard a card. If you do, draw a card."
 //! Intervening-if "if you control a creature with power 4 or greater" modeled via

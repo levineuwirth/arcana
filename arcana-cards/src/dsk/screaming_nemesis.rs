@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Screaming Nemesis — `{2}{R}` 3/3 Spirit with Haste.
 //! "Whenever this creature is dealt damage, it deals that much damage to any
 //! other target. If a player is dealt damage this way, they can't gain life for

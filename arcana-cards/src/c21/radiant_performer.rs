@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radiant Performer — `{3}{R}{R}` 2/2 Human Wizard with Flash.
 //! "When this creature enters, if you cast it from your hand, choose
 //! target spell or ability that targets only a single permanent or

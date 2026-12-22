@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arthur, Marigold Knight — `{2}{U}{R}{W}` 4/5 Legendary Mouse Knight
 //! with Haste. "Whenever Arthur and at least one other creature
 //! attack, look at the top six cards of your library, put a creature

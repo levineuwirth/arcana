@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marionette Master — `{4}{B}{B}` 1/3 Human Artificer.
 //!
 //! "Fabricate 3 (When this creature enters, put three +1/+1 counters on

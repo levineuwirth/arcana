@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conscripted Infantry — `{2}{R}` 3/1 red Human Soldier creature.
 //! "When this creature dies, create a 1/1 colorless Soldier artifact creature token."
 

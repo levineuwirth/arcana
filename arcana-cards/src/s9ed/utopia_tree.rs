@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Utopia Tree — `{1}{G}` 0/2 Plant.
 //! "{T}: Add one mana of any color." — modeled as five mana abilities, one per
 //! WUBRG color (the player picks the color by choosing which ability to

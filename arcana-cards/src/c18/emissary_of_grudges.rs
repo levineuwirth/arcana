@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emissary of Grudges — `{5}{R}` 6/5 red Efreet.
 //! Flying, haste.
 //! As this creature enters, secretly choose an opponent.

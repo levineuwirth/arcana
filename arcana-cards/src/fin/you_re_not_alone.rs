@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! You're Not Alone — `{W}` instant. "Target creature gets +2/+2
 //! until end of turn. If you control three or more creatures, it
 //! gets +4/+4 until end of turn instead."

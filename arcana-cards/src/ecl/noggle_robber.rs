@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noggle Robber — `{1}{R/G}{R/G}` 3/3 red/green Noggle Rogue.
 //! "When this creature enters or dies, create a Treasure token."
 

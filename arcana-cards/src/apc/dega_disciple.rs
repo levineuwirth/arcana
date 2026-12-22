@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dega Disciple — `{W}` 1/1 Creature — Human Wizard.
 //!
 //! * {B}, {T}: Target creature gets -2/-0 until end of turn.

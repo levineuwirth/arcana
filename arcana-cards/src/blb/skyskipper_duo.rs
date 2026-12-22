@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyskipper Duo — `{4}{U}` 3/3 Bird Frog with Flying.
 //! "When this creature enters, exile up to one other target creature
 //! you control. Return it to the battlefield under its owner's control

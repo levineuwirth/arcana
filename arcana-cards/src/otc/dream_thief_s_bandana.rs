@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dream-Thief's Bandana — `{2}` artifact — Equipment.
 //! "Whenever equipped creature deals combat damage to a player, look at
 //! the top card of their library, then exile it face down. For as long

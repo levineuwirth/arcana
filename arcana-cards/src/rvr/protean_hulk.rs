@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Protean Hulk — `{5}{G}{G}` 6/6 green creature (Beast).
 //! "When this creature dies, search your library for any number of creature
 //! cards with total mana value 6 or less, put them onto the battlefield,

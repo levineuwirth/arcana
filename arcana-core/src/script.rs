@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Card-scripting prelude (engine-gap Tier 1).
 //!
 //! A small, **total, panic-free, read-only** query surface a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reach of Shadows — `{4}{B}` instant. "Destroy target creature that's one
 //! or more colors."
 

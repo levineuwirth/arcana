@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iname, Life Aspect — `{4}{G}{G}` 4/4 legendary green Spirit. "When Iname dies,
 //! you may exile it. If you do, return any number of target Spirit cards from your
 //! graveyard to your hand."

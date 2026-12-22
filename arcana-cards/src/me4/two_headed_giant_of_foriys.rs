@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Two-Headed Giant of Foriys — `{4}{R}` 4/4 Creature — Giant.
 //! Trample. "This creature can block an additional creature each combat."
 

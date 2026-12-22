@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kranioceros — `{4}{R}` 5/2 red Beast.
 //! "{1}{W}: This creature gets +0/+3 until end of turn."
 

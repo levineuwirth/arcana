@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wood Sage — `{G}{U}` 1/1 Human Druid.
 //! `{T}:` Choose a creature card name. Reveal the top four cards of your
 //! library and put all of them with that name into your hand. Put the rest

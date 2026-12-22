@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inkrise Infiltrator — `{1}{B}` 1/2 Human Ninja with Flying.
 //! `{3}{B}: This creature gets +2/+2 until end of turn.`
 

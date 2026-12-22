@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teething Wurmlet — `{G}` 1/1 Wurm.
 //! "This creature has deathtouch as long as you control three or more
 //! artifacts."

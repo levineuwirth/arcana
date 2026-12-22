@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master the Way — `{3}{U}{R}` sorcery. Draw a card. Deals damage to
 //! any target equal to the number of cards in your hand.
 

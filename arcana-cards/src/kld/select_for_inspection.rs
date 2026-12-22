@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Select for Inspection — `{U}` instant. "Return target tapped
 //! creature to its owner's hand. Scry 1."
 

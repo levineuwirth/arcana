@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos Pit Dragon — `{2}{R}{R}` 3/3 Dragon.
 //! "{R}{R}: This creature gains flying until end of turn."
 //! "{R}: This creature gets +1/+0 until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mijo, the Bull — `{2}{R}` Legendary 2/3 Ox Athlete.
 //! "When Mijo enters, create a colorless Equipment artifact token named
 //! Rock with [granted ability] and equip {1}."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archon of Justice — `{3}{W}{W}` 4/4 white Archon with Flying.
 //! "When this creature dies, exile target permanent."
 

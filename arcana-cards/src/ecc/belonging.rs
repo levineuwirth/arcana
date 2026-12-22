@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Belonging — `{5}{W}` 6/6 Elemental Incarnation.
 //! "When this creature enters, create three 1/1 colorless Shapeshifter creature
 //! tokens with changeling."

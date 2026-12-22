@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crosstown Courier — `{1}{U}` 2/1 blue Vedalken.
 //! "Whenever this creature deals combat damage to a player, that player mills
 //! that many cards."

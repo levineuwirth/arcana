@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elder Gargaroth — `{3}{G}{G}` 6/6 Beast with Vigilance, Reach,
 //! Trample. "Whenever this creature attacks or blocks, choose one —
 //! create a 3/3 green Beast token; you gain 3 life; draw a card."

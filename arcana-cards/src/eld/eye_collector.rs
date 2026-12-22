@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eye Collector — `{B}` 1/1 Faerie with Flying.
 //! Whenever this creature deals combat damage to a player, each player
 //! mills a card.

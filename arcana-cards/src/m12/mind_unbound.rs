@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mind Unbound — `{4}{U}{U}` enchantment (Theros, 2013).
 //! "At the beginning of your upkeep, put a lore counter on this
 //! enchantment, then draw a card for each lore counter on this

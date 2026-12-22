@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infuriate — `{R}` instant. "Target creature gets +3/+2 until end of
 //! turn."
 

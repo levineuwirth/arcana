@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani Resolute — `{1}{W}` legendary white Planeswalker — Ajani, starting
 //! loyalty 2.
 //! Whenever you gain life, put a loyalty counter on Ajani.

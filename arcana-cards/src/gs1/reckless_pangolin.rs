@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Pangolin — `{2}{G}` 2/2 green Pangolin creature.
 //! "Whenever this creature attacks, it gets +1/+1 until end of turn."
 

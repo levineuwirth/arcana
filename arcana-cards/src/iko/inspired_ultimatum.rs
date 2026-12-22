@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inspired Ultimatum — `{U}{U}{R}{R}{R}{W}{W}` sorcery. "Target
 //! player gains 5 life, Inspired Ultimatum deals 5 damage to any
 //! target, then you draw five cards." Three-effect sequence with

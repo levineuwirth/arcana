@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Time to Feed — `{2}{G}` sorcery. "Choose target creature an opponent
 //! controls. When that creature dies this turn, you gain 3 life. Target
 //! creature you control fights that creature."

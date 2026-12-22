@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anthem of Champions — `{G}{W}` enchantment. "Creatures you control
 //! get +1/+1." Canonical layer-7c anthem in Selesnya colors.
 //!

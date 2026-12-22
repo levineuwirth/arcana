@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nyxborn Brute — vanilla 7/3 red enchantment creature for `{3}{R}{R}`.
 //! Enchantment Creature — Cyclops. No abilities, pure stats.
 

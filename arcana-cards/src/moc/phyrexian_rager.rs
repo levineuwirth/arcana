@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Rager — `{2}{B}` 2/2 black Phyrexian Horror.
 //! "When this creature enters, you draw a card and you lose 1 life."
 

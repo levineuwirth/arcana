@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Event sinks attached to a [`GameSession`].
 //!
 //! Observers receive the [`GameEvent`]s emitted by each engine step,

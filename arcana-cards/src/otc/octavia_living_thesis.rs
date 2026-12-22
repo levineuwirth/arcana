@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Octavia, Living Thesis — `{8}{U}{U}` 8/8 Legendary Elemental Octopus.
 //! This spell costs {8} less if you have eight+ instant/sorcery cards in
 //! your graveyard. (GAP'd — static cost reduction.)

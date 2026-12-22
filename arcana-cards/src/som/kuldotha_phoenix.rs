@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kuldotha Phoenix — `{2}{R}{R}{R}` 4/4 Creature — Phoenix.
 //! Flying, haste. Metalcraft — {4}: Return this card from your graveyard to the
 //! battlefield. Activate only during your upkeep and only if you control three

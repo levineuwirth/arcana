@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vona de Iedo, the Antifex — `{2}{W}{B}{B}` 4/2 Legendary Vampire
 //! Cleric Knight.
 //! Menace.

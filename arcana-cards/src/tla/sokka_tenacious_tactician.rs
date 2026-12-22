@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sokka, Tenacious Tactician — `{1}{U}{R}{W}` 3/3 Legendary Human
 //! Warrior Ally.
 //!

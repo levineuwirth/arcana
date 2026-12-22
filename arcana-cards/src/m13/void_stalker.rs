@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Void Stalker — `{1}{U}` 2/1 blue Elemental.
 //! "{2}{U}, {T}: Put this creature and target creature on top of their owners'
 //! libraries, then those players shuffle their libraries."

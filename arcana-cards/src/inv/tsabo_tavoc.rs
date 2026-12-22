@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tsabo Tavoc — `{5}{B}{R}` 7/4 Legendary Phyrexian Horror with First
 //! strike.
 //! Protection from legendary creatures (keyword unsupported — GAP).

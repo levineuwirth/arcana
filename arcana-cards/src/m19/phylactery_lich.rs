@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phylactery Lich — `{B}{B}{B}` 5/5 Zombie with Indestructible.
 //! "As this creature enters, put a phylactery counter on an artifact you
 //!  control."

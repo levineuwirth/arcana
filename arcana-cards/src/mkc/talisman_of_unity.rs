@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talisman of Unity — {2} artifact (Modern Horizons 2, 2021).
 //! "{T}: Add {C}." and "{T}: Add {G} or {W}. This artifact deals 1
 //! damage to you." The talisman: the colorless ability is a pure mana

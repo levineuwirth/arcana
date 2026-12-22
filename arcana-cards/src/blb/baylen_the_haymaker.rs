@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baylen, the Haymaker — `{R}{G}{W}` 4/3 Legendary Rabbit Warrior.
 //!
 //! Tap two untapped tokens you control: Add one mana of any color.

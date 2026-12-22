@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Revel Ruiner — `{3}{B}` 3/1 Octopus Rogue.
 //! Menace.
 //! When this creature enters, it connives. (Draw a card, then discard a

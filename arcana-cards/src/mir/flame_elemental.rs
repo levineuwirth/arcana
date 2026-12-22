@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flame Elemental — `{2}{R}{R}` 3/2 red Elemental.
 //! "{R}, {T}, Sacrifice this creature: It deals damage equal to its power to target creature."
 

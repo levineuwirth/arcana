@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marang River Prowler — `{2}{U}` 2/1 Creature — Human Rogue.
 //!
 //! Oracle:

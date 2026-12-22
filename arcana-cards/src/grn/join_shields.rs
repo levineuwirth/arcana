@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Join Shields — `{3}{G}{W}` instant. "Untap all creatures you
 //! control. They gain hexproof and indestructible until end of turn."
 

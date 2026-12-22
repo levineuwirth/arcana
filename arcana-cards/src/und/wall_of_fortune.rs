@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Fortune — `{1}{U}` 0/4 blue Artifact Creature — Wall with Defender.
 //! "You may tap an untapped Wall you control to have any player reroll a die
 //! that player rolled."

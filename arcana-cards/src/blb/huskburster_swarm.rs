@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Huskburster Swarm — `{7}{B}` 6/6 Elemental Insect.
 //! "This spell costs {1} less to cast for each creature card you own in
 //!  exile and in your graveyard. Menace, deathtouch."

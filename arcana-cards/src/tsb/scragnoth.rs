@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scragnoth — `{4}{G}` 3/4 Beast. "This spell can't be countered."
 //! "Protection from blue."
 //!

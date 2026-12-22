@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hedron Archive — `{4}` artifact (Battle for Zendikar, 2015).
 //! "{T}: Add {C}{C}." and "{2}, {T}, Sacrifice this artifact: Draw two
 //! cards."

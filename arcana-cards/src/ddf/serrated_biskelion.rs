@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serrated Biskelion — `{3}` 2/2 colorless Artifact Creature — Construct.
 //! "{T}: Put a -1/-1 counter on this creature and a -1/-1 counter on
 //! target creature."

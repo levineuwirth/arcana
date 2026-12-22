@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Animus — `{1}{G}` instant. "Put a +1/+1 counter on target
 //! creature you control if it's legendary. Then it fights target
 //! creature an opponent controls."

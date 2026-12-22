@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psychomancer — `{1}{B}` 1/1 Artifact Creature — Necron Wizard with
 //! Flying.
 //! "Harbinger of Despair — Whenever this creature or another nontoken

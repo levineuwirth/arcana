@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scion of Vitu-Ghazi — `{3}{W}{W}` 4/4 white Elemental creature.
 //! "When this creature enters, if you cast it from your hand, create
 //! a 1/1 white Bird creature token with flying, then populate."

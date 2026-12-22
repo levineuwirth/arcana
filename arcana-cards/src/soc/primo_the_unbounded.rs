@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primo, the Unbounded — `{X}{G}{G}{U}` 0/0 Legendary Fractal Wolf with Trample.
 //! Primo enters with twice X +1/+1 counters on it.
 //! Whenever one or more creatures you control with base power 0 deal combat

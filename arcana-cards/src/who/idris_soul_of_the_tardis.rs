@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Idris, Soul of the TARDIS — `{1}{U}{R}` 3/3 Legendary Human Incarnation
 //! with Vanishing 3.
 //! "Imprint — When Idris enters, exile another artifact you control until

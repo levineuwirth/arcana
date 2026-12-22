@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lesser Werewolf — `{3}{B}` 2/4 black Werewolf.
 //! "{B}: If this creature's power is 1 or more, it gets -1/-0 until end of
 //! turn and put a -0/-1 counter on target creature blocking or blocked by

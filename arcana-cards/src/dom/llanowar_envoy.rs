@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Llanowar Envoy — `{2}{G}` 3/2 green Elf Scout.
 //! "{1}{G}: Add one mana of any color."
 //! Modeled as five mana abilities, one per WUBRG color; the player picks

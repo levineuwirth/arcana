@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illvoi Infiltrator — `{2}{U}` 1/3 Jellyfish Rogue.
 //! This creature can't be blocked if you've cast two or more spells this turn.
 //! Whenever this creature deals combat damage to a player, draw a card.

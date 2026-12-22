@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Massacre Girl — `{3}{B}{B}` 4/4 Legendary Creature — Human Assassin.
 //! Menace.
 //! When Massacre Girl enters, each other creature gets -1/-1 until end of turn.

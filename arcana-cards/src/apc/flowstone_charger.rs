@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flowstone Charger — `{2}{R}{W}` 2/5 red/white Beast.
 //! "Whenever this creature attacks, it gets +3/-3 until end of turn."
 

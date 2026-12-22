@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Neriv, Crackling Vanguard — `{2}{R}{W}{B}` 4/4 Legendary red-white-black
 //! Spirit Dragon.
 //!

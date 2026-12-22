@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adanto Vanguard — `{1}{W}` 1/1 Creature — Vampire Soldier.
 //!
 //! * Static: "As long as this creature is attacking, it gets +2/+0." — a

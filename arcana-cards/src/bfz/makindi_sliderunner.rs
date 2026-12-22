@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Makindi Sliderunner — `{1}{R}` 2/1 Beast with Trample.
 //!
 //! Oracle:

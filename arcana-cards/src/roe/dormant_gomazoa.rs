@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dormant Gomazoa — `{1}{U}{U}` 5/5 Creature — Jellyfish.
 //! Flying.
 //! This creature enters tapped. (entry replacement — GAP)

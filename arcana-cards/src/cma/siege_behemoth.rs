@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Siege Behemoth — `{5}{G}{G}` 7/4 Beast with Hexproof.
 //! "As long as this creature is attacking, for each creature you control, you
 //! may have that creature assign its combat damage as though it weren't

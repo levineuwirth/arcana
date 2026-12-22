@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tel-Jilad Fallen — `{2}{G}{G}` 3/1 Phyrexian Elf Warrior.
 //!
 //! "Protection from artifacts

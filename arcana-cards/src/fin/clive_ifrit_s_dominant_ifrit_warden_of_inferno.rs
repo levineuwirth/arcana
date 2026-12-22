@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clive, Ifrit's Dominant // Ifrit, Warden of Inferno — `{4}{R}{R}` Legendary Human Noble
 //! Warrior 5/5 (front).
 //!

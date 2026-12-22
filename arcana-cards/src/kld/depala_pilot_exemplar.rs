@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Depala, Pilot Exemplar — `{1}{R}{W}` 3/3 Legendary Dwarf Pilot (R/W).
 //! Two anthem statics (Other Dwarves +1/+1; each Vehicle +1/+1 while a creature) are
 //! GAP'd. The becomes-tapped "pay {X}, reveal X, take Dwarf/Vehicle cards" trigger has

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ogre Gatecrasher — `{3}{R}` 3/3 red Ogre Rogue creature. "When this
 //! creature enters, destroy target creature with defender."
 //! The defender restriction is enforced via

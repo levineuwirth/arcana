@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyrranax Atrocity — `{3}{G}{G}` 4/4 Creature — Phyrexian Dinosaur.
 //! Haste. Toxic 3.
 

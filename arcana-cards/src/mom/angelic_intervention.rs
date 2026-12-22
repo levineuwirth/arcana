@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Intervention — `{1}{W}` instant. "Target creature or
 //! planeswalker you control gains protection from colorless or from the
 //! color of your choice until end of turn. If it's a creature, put a

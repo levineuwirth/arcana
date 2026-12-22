@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bamboo Grove Archer — `{1}{G}` 3/3 Enchantment Creature — Snake Archer.
 //!
 //! Defender, reach.

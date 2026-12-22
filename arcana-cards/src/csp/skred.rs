@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skred — `{R}` instant. "Skred deals damage to target creature
 //! equal to the number of snow permanents you control."
 

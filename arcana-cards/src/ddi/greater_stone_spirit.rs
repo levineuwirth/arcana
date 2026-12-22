@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greater Stone Spirit — `{4}{R}{R}` 4/4 Creature — Elemental Spirit.
 //!
 //! Oracle text:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maalfeld Twins — `{5}{B}` 4/4 black Zombie.
 //! "When this creature dies, create two 2/2 black Zombie creature tokens."
 

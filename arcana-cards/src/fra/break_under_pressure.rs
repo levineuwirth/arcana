@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Break Under Pressure — `{2}{B}` instant.
 //! "Target opponent sacrifices a creature or planeswalker with the greatest
 //! mana value among creatures and planeswalkers they control. You gain 2 life."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selesnya Signet — `{2}` artifact.
 //! "{1}, {T}: Add {G}{W}." The classic guild signet: one mana ability
 //! whose cost is mana plus tap and whose effect adds one green and one

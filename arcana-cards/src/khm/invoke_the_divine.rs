@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invoke the Divine — `{2}{W}` instant. "Destroy target artifact or
 //! enchantment. You gain 4 life."
 

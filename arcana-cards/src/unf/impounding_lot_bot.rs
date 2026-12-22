@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Impounding Lot-Bot — `{3}{W}` 3/4 Artifact Creature — Robot.
 //! "When this creature enters, you may say "INCARCERATE!" in a robot
 //! voice. If you do, exile another target artifact or enchantment

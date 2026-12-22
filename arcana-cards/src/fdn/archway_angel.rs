@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archway Angel — `{5}{W}` 3/4 Angel with Flying.
 //! ETB: gain 2 life for each Gate you control.
 

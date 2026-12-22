@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keyword-ability expansions: builders that convert a
 //! [`crate::effects::KeywordAbility`] into the concrete
 //! [`TriggeredAbilityDef`] / replacement / static-ability objects the

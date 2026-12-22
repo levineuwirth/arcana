@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Macetail Hystrodon — `{6}{R}` 4/4 Beast.
 //!
 //! First strike, haste.

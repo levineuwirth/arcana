@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Portcullis — `{4}` artifact (Stronghold, 1998).
 //! "Whenever a creature enters, if there are two or more other creatures
 //! on the battlefield, exile that creature. Return that card to the

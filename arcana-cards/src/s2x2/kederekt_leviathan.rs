@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kederekt Leviathan — `{6}{U}{U}` 5/5 blue Leviathan.
 //! When this creature enters, return all other nonland permanents to their
 //! owners' hands.

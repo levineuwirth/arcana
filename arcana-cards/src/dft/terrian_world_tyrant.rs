@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terrian, World Tyrant — vanilla 9/7 legendary green creature for `{2}{G}{G}{G}`.
 //! No abilities; pure stats.
 

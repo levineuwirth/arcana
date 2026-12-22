@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreamstone Hedron — `{6}` artifact (Rise of the Eldrazi, 2010).
 //! "{T}: Add {C}{C}{C}." and "{3}, {T}, Sacrifice this artifact: Draw
 //! three cards."

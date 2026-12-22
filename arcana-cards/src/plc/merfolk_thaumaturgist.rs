@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk Thaumaturgist — `{2}{U}` 1/2 blue Merfolk Wizard.
 //! "{T}: Switch target creature's power and toughness until end of turn."
 //! GAP: "switch power and toughness" — no Effect::SwitchPT variant in catalog.

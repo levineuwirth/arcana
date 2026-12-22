@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Threads of Disloyalty — `{1}{U}{U}` enchantment — Aura.
 //! "Enchant creature with mana value 2 or less. You control enchanted
 //!  creature."

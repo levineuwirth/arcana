@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Llanowar Augur — `{G}` 0/3 Elf Shaman.
 //! `Sacrifice this creature: Target creature gets +3/+3 and gains trample until end of turn.
 //! Activate only during your upkeep.`

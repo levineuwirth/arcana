@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deep-Slumber Titan — `{2}{R}{R}` 7/7 Giant Warrior.
 //! Enters tapped. Doesn't untap during your untap step.
 //! Whenever this creature is dealt damage, untap it.

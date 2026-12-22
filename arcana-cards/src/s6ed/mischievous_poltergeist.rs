@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mischievous Poltergeist — `{2}{B}` 1/1 Creature — Spirit.
 //!
 //! Flying

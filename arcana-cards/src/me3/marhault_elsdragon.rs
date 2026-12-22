@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marhault Elsdragon — `{3}{R}{R}{G}` 4/6 Legendary Elf Warrior with Rampage 1.
 //! Legends rare (1994); a red-green multicolor creature that grows larger
 //! the more it is blocked.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krosan Wayfarer — `{G}` 1/1 green Human Druid.
 //! `Sacrifice this creature: You may put a land card from your hand onto the battlefield.`
 //! GAP: "put a land from hand to battlefield" not modeled in engine effect catalog; using TutorToBattlefield from library.

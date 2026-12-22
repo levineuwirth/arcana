@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kor Halberd — `{W}` artifact — Equipment (Zendikar Rising).
 //! "Equipped creature gets +1/+1 and has vigilance. Equip {1}". The
 //! Equip builder plus an ETB-installed attached +1/+1 pump and an

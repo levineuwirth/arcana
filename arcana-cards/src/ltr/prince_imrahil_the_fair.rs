@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prince Imrahil the Fair — `{W}{U}` 2/2 legendary white/blue Human Noble
 //! creature. "Whenever you draw your second card each turn, create a 1/1
 //! white Human Soldier creature token."

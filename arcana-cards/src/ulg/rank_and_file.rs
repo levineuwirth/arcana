@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rank and File — `{2}{B}{B}` 3/3 black Zombie.
 //! "When this creature enters, green creatures get -1/-1 until end of
 //! turn."

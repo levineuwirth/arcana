@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dewdrop Spy — `{1}{U}{U}` 2/2 Faerie Rogue with Flash and Flying.
 //!
 //! * Flash, Flying — keyword line.

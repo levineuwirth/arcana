@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadly Grub — `{2}{B}` 3/1 black Insect with Vanishing 3.
 //!
 //! Vanishing 3 (enters with three time counters; remove one each

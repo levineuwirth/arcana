@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fog — `{G}` instant, "Prevent all combat damage that would be dealt this turn."
 
 use arcana_core::effects::Effect;

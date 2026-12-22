@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Megatron, Tyrant // Megatron, Destructive Force — {3}{R}{W}{B}
 //! Legendary Artifact Creature — Robot (7/5), transforming ("convert") into
 //! Legendary Artifact — Vehicle (Megatron, Destructive Force).

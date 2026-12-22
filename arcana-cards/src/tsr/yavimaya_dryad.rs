@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yavimaya Dryad — `{1}{G}{G}` 2/1 Dryad with Forestwalk.
 //! ETB: "you may search your library for a Forest card, put it onto
 //! the battlefield tapped under target player's control, then

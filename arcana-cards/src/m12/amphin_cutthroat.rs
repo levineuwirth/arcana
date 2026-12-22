@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amphin Cutthroat — vanilla 2/4 blue creature for `{3}{U}`. No
 //! abilities; pure stats. A Salamander Rogue from the Magic 2015 set.
 

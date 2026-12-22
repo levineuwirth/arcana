@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grafted Identity — `{2}{U}{U}` enchantment — Aura.
 //! "As an additional cost to cast this spell, sacrifice a creature.
 //!  Enchant creature. You control enchanted creature. Enchanted creature gets +1/+1."

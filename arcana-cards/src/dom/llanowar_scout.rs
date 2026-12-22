@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Llanowar Scout — `{1}{G}` 1/3 green Elf Scout.
 //! "{T}: You may put a land card from your hand onto the battlefield."
 

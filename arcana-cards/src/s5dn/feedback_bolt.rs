@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feedback Bolt — `{4}{R}` instant. "Feedback Bolt deals damage to
 //! target player or planeswalker equal to the number of artifacts
 //! you control."

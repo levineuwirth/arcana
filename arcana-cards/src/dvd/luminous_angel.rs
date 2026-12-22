@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Luminous Angel — `{4}{W}{W}{W}` 4/4 Angel.
 //! Flying.
 //! At the beginning of your upkeep, you may create a 1/1 white Spirit

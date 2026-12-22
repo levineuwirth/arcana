@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reveille Squad — `{2}{W}{W}` 3/3 Human Rebel. "Whenever one or more
 //! creatures attack you, if this creature is untapped, you may untap all
 //! creatures you control."

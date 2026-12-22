@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hydromorph Gull — `{3}{U}{U}` 3/3 blue Elemental Bird.
 //!
 //! Oracle:

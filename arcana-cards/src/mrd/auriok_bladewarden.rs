@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auriok Bladewarden — `{1}{W}` 1/1 white Human Soldier. "{T}: Target
 //! creature gets +X/+X until end of turn, where X is this creature's power."
 

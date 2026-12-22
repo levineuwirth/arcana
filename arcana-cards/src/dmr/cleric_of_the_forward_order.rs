@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cleric of the Forward Order — `{1}{W}` 2/2 white Creature — Human Cleric.
 //! "When this creature enters, you gain 2 life for each creature you control
 //! named Cleric of the Forward Order."

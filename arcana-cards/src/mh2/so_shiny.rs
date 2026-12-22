@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! So Shiny — `{2}{U}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, if you control a token, tap
 //!  enchanted creature, then scry 2. Enchanted creature doesn't untap

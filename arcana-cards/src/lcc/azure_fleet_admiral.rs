@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azure Fleet Admiral — `{3}{U}` 3/3 Human Pirate.
 //!
 //! When this creature enters, you become the monarch.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Insatiable Gorgers — `{2}{R}{R}` 5/3 Vampire Berserker.
 //! "This creature attacks each combat if able." (SELF must-attack, installed on ETB)
 //! "Madness {3}{R}." (GAP — Madness not in the usable keyword surface)

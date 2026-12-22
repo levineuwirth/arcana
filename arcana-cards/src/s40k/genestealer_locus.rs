@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Genestealer Locus — `{3}{U}` 3/3 Creature — Tyranid Human.
 //! "Neurotraumal Rod — Whenever a creature attacks you, it gets -1/-0 until end
 //! of turn." "Whenever a creature attacks one of your opponents, it gets +0/+1

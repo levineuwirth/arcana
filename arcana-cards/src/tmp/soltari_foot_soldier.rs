@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soltari Foot Soldier — `{W}` 1/1 Soltari Soldier with Shadow.
 //!
 //! # Rules references

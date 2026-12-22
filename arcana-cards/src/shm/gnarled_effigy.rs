@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnarled Effigy — `{4}` artifact.
 //! "{4}, {T}: Put a -1/-1 counter on target creature." A targeted
 //! counter activation.

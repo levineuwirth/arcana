@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feral Lightning — `{3}{R}{R}{R}` sorcery. Create three 3/1 red Elemental
 //! creature tokens with haste. Exile them at the beginning of the next end
 //! step. (Modeled with `CreateTokenSacEot` since the engine can't reference

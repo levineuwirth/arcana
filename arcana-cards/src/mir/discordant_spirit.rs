@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Discordant Spirit — `{2}{B}{R}` 2/2 Spirit.
 //!
 //! Oracle:

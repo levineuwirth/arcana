@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Banewhip Punisher — `{2}{B}` 2/2 Human Warrior.
 //!
 //! * When this creature enters, you may put a -1/-1 counter on target

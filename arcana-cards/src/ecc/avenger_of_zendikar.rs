@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avenger of Zendikar — `{5}{G}{G}` 5/5 Elemental.
 //!
 //! * "When this creature enters, create a 0/1 green Plant creature token

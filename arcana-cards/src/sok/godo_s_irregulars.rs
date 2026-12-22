@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Godo's Irregulars — `{R}` 1/1 red Human Warrior.
 //! "{R}: This creature deals 1 damage to target creature blocking it."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pale Bears — `{2}{G}` 2/2 Bear with Islandwalk.
 //!
 //! # Rules references

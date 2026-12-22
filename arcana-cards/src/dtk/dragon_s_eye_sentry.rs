@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon's Eye Sentry — `{W}` 1/3 Human Monk with Defender and First Strike.
 //! A cheap white wall-like creature that uses martial discipline to strike
 //! first while holding the line; cannot attack due to Defender.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alaborn Zealot — `{W}` 1/1 white Human Soldier.
 //! "When this creature blocks a creature, destroy both creatures."
 

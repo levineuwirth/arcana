@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ethercaste Knight — `{W}{U}` 1/3 Artifact Creature — Human Knight with Exalted.
 //! Common from Alara Reborn (2009); a white-blue artifact creature that rewards
 //! attacking alone with the Exalted trigger.

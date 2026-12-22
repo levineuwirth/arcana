@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demon Detective — `{1}{B}` 4/4 Demon Detective with Flying.
 //! "You can't cast Demon Detective unless all of your commanders have been
 //! revealed."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hollowsage — `{3}{B}` 2/2 Merfolk Wizard.
 //! "Whenever this creature becomes untapped, you may have target player
 //! discard a card."

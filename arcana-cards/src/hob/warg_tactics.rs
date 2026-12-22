@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warg Tactics — `{1}{G}` instant.
 //! Choose one —
 //! • Destroy target creature with flying.

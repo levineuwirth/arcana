@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fleshtaker — `{W}{B}` 2/2 Human Assassin.
 //!
 //! Whenever you sacrifice another creature, you gain 1 life and scry 1.

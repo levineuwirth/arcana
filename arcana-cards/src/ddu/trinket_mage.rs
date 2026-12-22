@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trinket Mage — `{2}{U}` 2/2 blue Creature — Human Wizard.
 //! "When this creature enters, you may search your library for an artifact card
 //! with mana value 1 or less, reveal that card, put it into your hand, then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Matsu-Tribe Birdstalker — `{2}{G}{G}` 2/2 green Snake Warrior Archer.
 //! Combat-damage tap-down trigger + "{G}: gains reach until end of turn".
 

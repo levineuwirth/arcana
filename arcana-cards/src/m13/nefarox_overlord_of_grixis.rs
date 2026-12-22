@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nefarox, Overlord of Grixis — `{4}{B}{B}` 5/5 Legendary Demon with
 //! Flying and Exalted.
 //! "Whenever Nefarox attacks alone, defending player sacrifices a creature

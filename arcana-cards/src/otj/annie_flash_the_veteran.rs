@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Annie Flash, the Veteran — `{3}{R}{G}{W}` 4/5 Legendary Human Rogue.
 //! Flash.
 //! "When Annie Flash enters, if you cast it, return target permanent card

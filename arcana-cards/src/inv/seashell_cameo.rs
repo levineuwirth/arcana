@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seashell Cameo — {3} artifact (Mercadian Masques, 1999).
 //! "{T}: Add {W} or {U}." Two mana abilities, one per color.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foot Ninjas — `{4}{W/B}{W/B}` 5/5 Human Ninja.
 //! "Sneak {3}{W/B}" — GAP (the Sneak alternative-cast mechanic is not a
 //! usable KeywordAbility, and no alt-cast primitive is available).

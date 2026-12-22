@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tune Up — `{3}{W}` sorcery. "Return target artifact card from your
 //! graveyard to the battlefield. If it's a Vehicle, it becomes an
 //! artifact creature." The becomes-artifact-creature overlay isn't

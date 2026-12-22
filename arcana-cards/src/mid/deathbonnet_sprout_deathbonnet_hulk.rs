@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathbonnet Sprout // Deathbonnet Hulk — `{G}` 1/1 green Fungus.
 //!
 //! Front face (Deathbonnet Sprout):

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirror-Sigil Sergeant — `{5}{W}` 4/4 Creature — Rhino Soldier.
 //! Trample.
 //! "At the beginning of your upkeep, if you control a blue permanent,

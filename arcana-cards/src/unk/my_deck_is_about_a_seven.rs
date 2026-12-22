@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! My Deck is About a Seven — `{3}{R}` instant. "Choose a number
 //! between 6 and 8. My Deck is About a Seven deals that much damage to
 //! target creature."

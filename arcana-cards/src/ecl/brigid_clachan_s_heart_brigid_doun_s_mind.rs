@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brigid, Clachan's Heart // Brigid, Doun's Mind — `{2}{W}` Legendary Kithkin Warrior 3/2.
 //! Front: Whenever this enters or transforms into Brigid, Clachan's Heart, create a
 //! 1/1 green and white Kithkin creature token.

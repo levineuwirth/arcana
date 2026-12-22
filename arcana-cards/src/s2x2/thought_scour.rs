@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thought Scour — `{U}` instant, "Target player mills two cards. Draw a
 //! card."
 

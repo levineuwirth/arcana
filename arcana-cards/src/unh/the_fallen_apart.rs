@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Fallen Apart — `{2}{B}{B}` 4/4 Zombie (black).
 //! "This creature enters with two arms and two legs."
 //! "Whenever damage is dealt to this creature, remove an arm or a leg from it." (GAP — choice)

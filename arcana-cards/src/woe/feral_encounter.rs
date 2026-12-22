@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feral Encounter — `{G}{G}` sorcery. "Look at the top five cards of your
 //! library. You may exile a creature card from among them. Put the rest on the
 //! bottom of your library in a random order. You may cast the exiled card this

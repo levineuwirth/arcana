@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liturgy of Blood — `{3}{B}{B}` sorcery. "Destroy target creature. Add
 //! {B}{B}{B}."
 

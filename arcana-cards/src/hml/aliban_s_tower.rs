@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aliban's Tower — `{1}{R}` instant. "Target blocking creature gets
 //! +3/+1 until end of turn."
 

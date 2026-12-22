@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witch-king, Sky Scourge — `{5}{B}{R}` 5/5 Legendary Wraith Noble (B/R).
 //! Flying, Undying. Whenever you attack with one or more Wraiths, exile the
 //! top X cards of your library (X = their total power); you may play them

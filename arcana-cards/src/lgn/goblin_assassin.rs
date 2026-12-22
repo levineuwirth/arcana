@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Assassin — `{3}{R}{R}` 2/2 Goblin Assassin.
 //! Whenever this creature or another Goblin enters, each player flips a coin.
 //! Each player whose coin comes up tails sacrifices a creature of their choice.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Choking Restraints — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack or block. {3}{W}{W},
 //!  Sacrifice this Aura: Exile enchanted creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voracious Bibliophile — `{3}{U}` 3/3 Dragon with Flying and Vigilance.
 //! "Whenever you cast a spell with one or more targets, draw that many cards."
 

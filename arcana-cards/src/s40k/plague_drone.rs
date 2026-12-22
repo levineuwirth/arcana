@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plague Drone — `{3}{B}` 3/3 Demon with Flying.
 //! "Rot Fly — If an opponent would gain life, that player loses that much life
 //! instead." This is a static replacement effect with no triggered/activated

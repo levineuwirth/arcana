@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rootcoil Creeper — `{G}{U}` 2/2 Plant Horror.
 //! "{T}: Add one mana of any color."
 //! "{T}: Add two mana of any one color. Spend this mana only to cast

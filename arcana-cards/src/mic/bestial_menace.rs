@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bestial Menace — `{3}{G}{G}` sorcery. "Create a 1/1 green Snake
 //! creature token, a 2/2 green Wolf creature token, and a 3/3 green
 //! Elephant creature token."

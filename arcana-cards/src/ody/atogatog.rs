@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atogatog — `{W}{U}{B}{R}{G}` 5/5 Legendary Creature — Atog.
 //! `Sacrifice an Atog creature: Atogatog gets +X/+X until end of turn, where X is the
 //!  sacrificed creature's power.`

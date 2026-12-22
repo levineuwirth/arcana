@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aerathi Berserker — `{2}{R}{R}{R}` 2/4 Creature — Human Berserker with Rampage 3.
 //! Legends uncommon (1994); a mono-red Human Berserker with one of the highest
 //! Rampage values printed on a card.

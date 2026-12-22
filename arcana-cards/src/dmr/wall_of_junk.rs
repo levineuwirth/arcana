@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Junk — `{2}` 0/7 Artifact Creature — Wall with Defender.
 //!
 //! Oracle:

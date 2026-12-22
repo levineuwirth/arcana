@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Interjection — `{W}` instant. Target creature gets +2/+2 and gains
 //! first strike until end of turn.
 

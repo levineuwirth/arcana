@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ridgetop Raptor — `{3}{R}` 2/1 Dinosaur Beast with Double Strike.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saw in Half — `{2}{B}` instant. "Destroy target creature. If that
 //! creature dies this way, its controller creates two tokens that are
 //! copies of that creature, except their power is half that

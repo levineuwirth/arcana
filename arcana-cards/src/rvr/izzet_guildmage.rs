@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Izzet Guildmage — `{U/R}{U/R}` 2/2 Human Wizard (red/blue).
 //! {2}{U}: Copy target instant spell you control with mana value 2 or less.
 //!         You may choose new targets for the copy.

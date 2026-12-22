@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frilled Sea Serpent — `{4}{U}{U}` 4/6 blue Serpent. "{5}{U}{U}: This
 //! creature can't be blocked this turn."
 //!

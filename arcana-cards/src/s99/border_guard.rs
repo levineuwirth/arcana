@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Border Guard — vanilla 1/4 white creature for `{2}{W}`. A Human Soldier
 //! with no abilities; a defensive body with high toughness.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foreboding Statue // Forsaken Thresher — `{3}` colorless Artifact Creature
 //! — Construct 1/2. Transforms to Artifact Creature — Construct (back face).
 //!

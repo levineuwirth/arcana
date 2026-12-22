@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shimmerwing Chimera — `{3}{U}` 3/2 blue Enchantment Creature — Chimera.
 //!
 //! Oracle:

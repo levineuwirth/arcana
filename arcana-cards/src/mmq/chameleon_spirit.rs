@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chameleon Spirit — `{3}{U}` */* blue Illusion Spirit.
 //! As it enters, choose a color; its power and toughness each equal the number
 //! of permanents of the chosen color your opponents control.

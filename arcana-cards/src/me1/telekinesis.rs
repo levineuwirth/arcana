@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Telekinesis — `{U}{U}` instant. Tap target creature; prevent all
 //! combat damage it would deal this turn; it doesn't untap during its
 //! controller's next two untap steps.

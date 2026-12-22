@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Singing Tree — `{3}{G}` 0/3 green Plant.
 //! "{T}: Target attacking creature has base power 0 until end of turn."
 

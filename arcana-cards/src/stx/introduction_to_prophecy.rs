@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Introduction to Prophecy — `{3}` sorcery — Lesson. "Scry 2, then
 //! draw a card."
 

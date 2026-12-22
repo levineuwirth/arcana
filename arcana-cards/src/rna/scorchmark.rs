@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scorchmark — `{1}{R}` instant. "Scorchmark deals 2 damage to
 //! target creature. If that creature would die this turn, exile it
 //! instead."

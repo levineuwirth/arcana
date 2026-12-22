@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Simulacrum — `{1}{B}` instant.
 //! "You gain life equal to the damage dealt to you this turn. Simulacrum deals
 //! damage to target creature you control equal to the damage dealt to you this

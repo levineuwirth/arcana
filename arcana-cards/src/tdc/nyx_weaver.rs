@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nyx Weaver — `{1}{B}{G}` 2/3 Enchantment Creature — Spider with Reach.
 //!
 //! * "At the beginning of your upkeep, mill two cards." — wired via

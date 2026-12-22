@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vanguard of Brimaz — `{W}{W}` 2/2 Cat Soldier with Vigilance.
 //! "Heroic — Whenever you cast a spell that targets this creature, create a
 //!  1/1 white Cat Soldier creature token with vigilance."

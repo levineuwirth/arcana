@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zhang Fei, Fierce Warrior — `{4}{W}{W}` 4/4 Legendary Human Soldier Warrior
 //! with Vigilance and Horsemanship.
 //! Portal Three Kingdoms rare; Zhang Fei from Romance of the Three

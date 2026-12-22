@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rat King, Verminister — `{1}{B}` 1/1 legendary Rat Avatar (B).
 //!
 //! * Disappear — At the beginning of your end step, if a permanent

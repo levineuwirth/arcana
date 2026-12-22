@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strider Harness — `{3}` artifact — Equipment (Onslaught, 2002).
 //! "Equipped creature gets +1/+1 and has haste. Equip {1}."
 //! The +1/+1 static is installed via `ContinuousEffect::attached_pt`;

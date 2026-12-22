@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hag Hedge-Mage — `{2}{B/G}` 2/2 Hag Shaman (black/green).
 //! "When this creature enters, if you control two or more Swamps, you may
 //! have target player discard a card."

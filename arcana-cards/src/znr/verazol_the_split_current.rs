@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Verazol, the Split Current — `{X}{G}{U}` 0/0 Legendary Serpent.
 //! "Verazol enters with a +1/+1 counter on it for each mana spent to cast it."
 //! "Whenever you cast a kicked spell, you may remove two +1/+1 counters from

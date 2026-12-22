@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obscura Storefront — nonbasic land.
 //! "When this land enters, sacrifice it. When you do, search your
 //! library for a basic Plains, Island, or Swamp card, put it onto the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haunted Library — `{1}{W}` enchantment.
 //! "Whenever a creature an opponent controls dies, you may pay {1}. If
 //! you do, create a 1/1 white Spirit creature token with flying."

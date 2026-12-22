@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obstinate Baloth — `{2}{G}{G}` 4/4 Creature — Beast.
 //!
 //! Oracle:

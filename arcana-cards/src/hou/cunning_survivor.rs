@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cunning Survivor — `{1}{U}` 1/3 blue Human Warrior creature. "Whenever
 //! you cycle or discard a card, this creature gets +1/+0 until end of turn
 //! and can't be blocked this turn."

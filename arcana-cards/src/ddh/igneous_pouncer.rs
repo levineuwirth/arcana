@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Igneous Pouncer — `{4}{B}{R}` 5/1 black/red Elemental with Haste.
 //! "Swampcycling {2}, mountaincycling {2}" — the type-search cycling variants
 //! aren't separately modeled; emitted as generic Cycling {2}.

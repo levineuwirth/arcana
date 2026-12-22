@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clockwork Avian — `{5}` 0/4 Artifact Creature — Bird with Flying.
 //! "Enters with four +1/+0 counters. At end of combat, if it attacked or
 //! blocked this combat, remove a +1/+0 counter from it. {X}, {T}: Put up to X

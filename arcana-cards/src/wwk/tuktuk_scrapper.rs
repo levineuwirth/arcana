@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tuktuk Scrapper — `{3}{R}` 2/2 Goblin Artificer Ally.
 //! Whenever this creature or another Ally you control enters, you may destroy
 //! target artifact. If that artifact is put into a graveyard this way, this

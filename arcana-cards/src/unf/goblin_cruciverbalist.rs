@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Cruciverbalist — `{2}{R}` 1/4 Goblin Wizard Guest with Haste.
 //! "When this creature enters, create a colorless artifact token named
 //! your choice of A, E, I, O, or U." plus an un-set "spell a word"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Niblis of the Urn — `{1}{W}` 1/1 Spirit with Flying.
 //! "Whenever this creature attacks, you may tap target creature."
 //!

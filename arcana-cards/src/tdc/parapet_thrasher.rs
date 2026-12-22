@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Parapet Thrasher — `{2}{R}{R}` 4/3 Creature — Dragon.
 //!
 //! * Flying.

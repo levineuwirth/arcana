@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enthralling Victor — `{3}{R}` 3/2 red Human Warrior. "When this
 //! creature enters, gain control of target creature an opponent
 //! controls with power 2 or less until end of turn. Untap that

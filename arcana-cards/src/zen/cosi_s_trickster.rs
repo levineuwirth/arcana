@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cosi's Trickster — `{U}` 1/1 blue Merfolk Wizard creature.
 //! "Whenever an opponent shuffles their library, you may put a +1/+1 counter on this creature."
 //!

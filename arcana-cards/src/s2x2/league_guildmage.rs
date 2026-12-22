@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! League Guildmage — `{U}{R}` 2/2 Human Wizard.
 //! "{3}{U}, {T}: Draw a card."
 //! "{X}{R}, {T}: Copy target instant or sorcery spell you control with

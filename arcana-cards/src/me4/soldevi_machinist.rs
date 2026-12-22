@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soldevi Machinist — `{1}{U}` 1/1 Human Wizard Artificer.
 //! `{T}: Add {C}{C}. Spend this mana only to activate abilities of artifacts.`
 //! GAP: "Spend this mana only to activate abilities of artifacts" — mana restriction not modeled; emitting plain {C}{C} mana.

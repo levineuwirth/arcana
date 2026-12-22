@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stern Dismissal — `{U}` instant. "Return target creature or
 //! enchantment an opponent controls to its owner's hand."
 

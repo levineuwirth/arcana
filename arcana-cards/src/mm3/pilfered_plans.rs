@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pilfered Plans — `{1}{U}{B}` sorcery. "Target player mills two
 //! cards. Draw two cards."
 

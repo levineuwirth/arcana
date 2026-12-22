@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ridge Rannet — `{5}{R}{R}` 6/4 Beast with Cycling `{2}`.
 //! A fearsome beast of the ridges that can be cycled away.
 //!

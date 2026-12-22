@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archon of Emeria — `{2}{W}` 2/3 Archon with Flying.
 //! "Each player can't cast more than one spell each turn.
 //!  Nonbasic lands your opponents control enter tapped."

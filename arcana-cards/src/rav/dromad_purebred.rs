@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dromad Purebred — `{4}{W}` 1/5 white Camel Beast. "Whenever
 //! this creature is dealt damage, you gain 1 life." Damage-taken
 //! self-trigger that gains a flat 1 life regardless of amount.

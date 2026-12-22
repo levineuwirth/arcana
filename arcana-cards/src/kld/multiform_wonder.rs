@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Multiform Wonder — `{5}` 3/3 Artifact Creature — Construct.
 //!
 //! * When this creature enters, you get {E}{E}{E} (three energy counters).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boom Box — {2} artifact (Jumpstart 2022).
 //! "{6}, {T}, Sacrifice this artifact: Destroy up to one target
 //! artifact, up to one target creature, and up to one target land."

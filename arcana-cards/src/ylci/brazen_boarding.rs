@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brazen Boarding — `{2}{U}{R}` sorcery. "Brazen Boarding deals 4
 //! damage to target creature or planeswalker. If excess damage is
 //! dealt this way, conjure a card ... onto the battlefield."

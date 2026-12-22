@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mijae Djinn — `{R}{R}{R}` 6/3 red Djinn.
 //! "Whenever this creature attacks, flip a coin. If you lose the flip, remove
 //! this creature from combat and tap it."

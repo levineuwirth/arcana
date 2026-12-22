@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mercadian Atlas — `{5}` artifact — Book.
 //! "At the beginning of your end step, if you didn't play a land this
 //! turn, you may draw a card."

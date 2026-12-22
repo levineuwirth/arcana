@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Narset of the Ancient Way — `{1}{U}{R}{W}` Legendary Planeswalker — Narset, starting loyalty 5.
 //!
 //! +1: You gain 2 life. Add {U}, {R}, or {W} (spend only on noncreature

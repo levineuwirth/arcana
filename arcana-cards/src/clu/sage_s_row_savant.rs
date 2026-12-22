@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage's Row Savant — `{1}{U}` 2/1 blue creature. "When this creature
 //! enters, scry 2."
 

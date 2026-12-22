@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight Exemplar — `{1}{W}{W}` 2/2 Human Knight.
 //! First strike.
 //! Other Knight creatures you control get +1/+1 and have indestructible.

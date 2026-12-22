@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keeper of the Beasts — `{G}{G}` 1/2 green Human Wizard.
 //! "{G}, {T}: Choose target opponent who controls more creatures than you do as you
 //! activate this ability. Create a 2/2 green Beast creature token."

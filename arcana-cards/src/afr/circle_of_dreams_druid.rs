@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Circle of Dreams Druid — `{G}{G}{G}` 2/1 green Elf Druid.
 //! "{T}: Add {G} for each creature you control."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Old-Growth Dryads — `{G}` 3/3 green Dryad.
 //! "When this creature enters, each opponent may search their library for a basic
 //! land card, put it onto the battlefield tapped, then shuffle."

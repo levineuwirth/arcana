@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Juniper Order Druid — `{2}{G}` 1/1 Human Cleric Druid.
 //! `{T}: Untap target land.`
 

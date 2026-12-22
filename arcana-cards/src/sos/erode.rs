@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Erode — `{W}` instant. "Destroy target creature or planeswalker.
 //! Its controller may search their library for a basic land card,
 //! put it onto the battlefield tapped, then shuffle."

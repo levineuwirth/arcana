@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrubland — original dual land. "Land — Plains Swamp", "({T}: Add {W} or
 //! {B}.)". Enters untapped with no drawback (no `enters_with`); two basic
 //! land subtypes plus the two mana abilities.

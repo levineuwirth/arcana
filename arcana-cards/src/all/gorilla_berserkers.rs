@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gorilla Berserkers — `{3}{G}{G}` 2/3 Ape Berserker with Trample and Rampage 2.
 //! Can't be blocked except by three or more creatures.
 //!

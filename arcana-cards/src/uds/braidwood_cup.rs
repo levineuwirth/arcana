@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Braidwood Cup — `{3}` artifact.
 //! "{T}: You gain 1 life."
 //! A single tap activation (NOT a mana ability — it gains life).

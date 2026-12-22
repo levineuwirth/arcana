@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindspring Merfolk — `{U}` 1/1 blue Merfolk Wizard.
 //! "Exhaust — {X}{U}{U}, {T}: Draw X cards. Put a +1/+1 counter on each Merfolk
 //! creature you control. (Activate each exhaust ability only once.)"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of the Dawn — `{4}{W}` 3/3 Angel.
 //!
 //! Flying.

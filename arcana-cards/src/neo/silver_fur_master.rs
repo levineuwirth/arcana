@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silver-Fur Master — `{U}{B}` 2/2 Rat Ninja.
 //! Ninjutsu {U}{B}.
 //! Ninjutsu abilities you activate cost {1} less to activate.

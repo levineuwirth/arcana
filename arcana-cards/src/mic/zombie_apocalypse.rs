@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zombie Apocalypse — `{3}{B}{B}{B}` sorcery. "Return all Zombie
 //! creature cards from your graveyard to the battlefield tapped,
 //! then destroy all Humans."

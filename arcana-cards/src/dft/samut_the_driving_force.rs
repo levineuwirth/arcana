@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Samut, the Driving Force — `{3}{R}{G}{W}` 4/5 Legendary Human Warrior
 //! Cleric.
 //!

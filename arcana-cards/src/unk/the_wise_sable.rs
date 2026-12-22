@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Wise Sable — `{4}{R}{G}{W}` 5/5 Legendary Elder Sable Judge.
 //! Judge Call! — When The Wise Sable enters the battlefield, choose one
 //! of six named cards at random and create a token that's a copy of it.

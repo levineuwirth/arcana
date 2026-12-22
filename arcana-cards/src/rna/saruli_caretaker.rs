@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saruli Caretaker — `{G}` 0/3 green Dryad with Defender.
 //! "{T}, Tap an untapped creature you control: Add one mana of any color."
 //!

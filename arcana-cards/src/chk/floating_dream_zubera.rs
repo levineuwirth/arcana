@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Floating-Dream Zubera — `{1}{U}` 1/2 blue Zubera Spirit.
 //! "When this creature dies, draw a card for each Zubera that died this turn."
 

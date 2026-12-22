@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Most Wanted — `{2}{G}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets +2/+2. When
 //!  enchanted creature dies, create two Treasure tokens."

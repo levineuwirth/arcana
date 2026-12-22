@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The River Warlock — `{1}{B}{R}{G}` 1/1 Legendary Human Warlock.
 //!
 //! Oracle:

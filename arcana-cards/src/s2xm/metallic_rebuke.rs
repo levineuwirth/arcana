@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Metallic Rebuke — `{2}{U}` instant. "Improvise. Counter target spell
 //! unless its controller pays {3}."
 

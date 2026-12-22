@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sultai Soothsayer — `{2}{B}{G}{U}` 2/5 B/G/U Snake Shaman.
 //! "When this creature enters, look at the top four cards of your library.
 //! Put one of them into your hand and the rest into your graveyard."

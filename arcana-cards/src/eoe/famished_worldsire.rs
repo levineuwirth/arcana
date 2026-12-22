@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Famished Worldsire — `{5}{G}{G}{G}` 0/0 Leviathan with Ward {3} and
 //! Devour 3.
 //! "When this creature enters, look at the top X cards of your library,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forced Fruition — `{4}{U}{U}` enchantment (Lorwyn, 2007).
 //! "Whenever an opponent casts a spell, that player draws seven
 //! cards."

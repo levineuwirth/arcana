@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hypnotic Sprite // Mesmeric Glare — `{U}{U}` 2/1 blue Faerie.
 //! Flying.
 //! Adventure face "Mesmeric Glare" (`{2}{U}` Instant):

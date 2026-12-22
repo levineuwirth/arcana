@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Great Oak Guardian — `{5}{G}` 4/5 green Treefolk with Flash and Reach.
 //!
 //! Oracle:

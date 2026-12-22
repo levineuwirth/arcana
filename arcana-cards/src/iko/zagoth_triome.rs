@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zagoth Triome — nonbasic land, subtypes Swamp Forest Island (Ikoria:
 //! Lair of Behemoths, 2020). "({T}: Add {B}, {G}, or {U}.)" / "This land
 //! enters tapped." / "Cycling {3}"

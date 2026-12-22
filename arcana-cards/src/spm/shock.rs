@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shock — `{R}` instant. "Shock deals 2 damage to any target."
 
 use arcana_core::effects::Effect;

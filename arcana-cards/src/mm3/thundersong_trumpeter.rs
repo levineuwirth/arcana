@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thundersong Trumpeter — `{R}{W}` 2/1 red/white Human Soldier.
 //! `{T}: Target creature can't attack or block this turn.`
 //!

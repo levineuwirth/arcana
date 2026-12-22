@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deb Thomas — `{3}{R}` Legendary Planeswalker — Deb, starting loyalty 4.
 //!
 //! Static/triggered:

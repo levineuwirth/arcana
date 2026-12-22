@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bruse Tarl, Boorish Herder — `{2}{R}{W}` 3/3 Legendary Human Ally.
 //!
 //! * Whenever Bruse Tarl enters or attacks, target creature you control

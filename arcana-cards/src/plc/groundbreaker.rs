@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Groundbreaker — `{G}{G}{G}` 6/1 Elemental with Trample and Haste.
 //! "At the beginning of the end step, sacrifice this creature."
 //! (Modeled as a self-sacrifice via Effect::Sacrifice, mirroring Blistering

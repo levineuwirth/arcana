@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Old Ghastbark — vanilla 3/6 green/white creature for `{3}{G/W}{G/W}`.
 //! Treefolk Warrior with no abilities; a high-toughness hybrid-mana blocker
 //! used to stress multicolor cost parsing and color-identity checks.

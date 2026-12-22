@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Revolutionary Rebuff — `{1}{U}` instant. "Counter target nonartifact
 //! spell unless its controller pays {2}."
 

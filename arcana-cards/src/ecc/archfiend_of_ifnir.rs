@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archfiend of Ifnir — `{3}{B}{B}` 5/4 Demon with Flying.
 //! "Whenever you cycle or discard another card, put a -1/-1 counter on
 //! each creature your opponents control."

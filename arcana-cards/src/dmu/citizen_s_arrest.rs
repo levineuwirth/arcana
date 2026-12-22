@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Citizen's Arrest — `{1}{W}{W}` enchantment.
 //! "When this enchantment enters, exile target creature or planeswalker an
 //! opponent controls until this enchantment leaves the battlefield."

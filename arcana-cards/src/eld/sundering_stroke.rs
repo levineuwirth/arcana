@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sundering Stroke — `{6}{R}` sorcery. "Sundering Stroke deals 7
 //! damage divided as you choose among one, two, or three targets. If
 //! at least seven red mana was spent to cast this spell, instead

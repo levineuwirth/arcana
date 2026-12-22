@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Double Play — `{3}{G}{G}` sorcery. "Choose another player. Search your
 //! library for a basic land card, put it onto the battlefield, then shuffle.
 //! At the beginning of the first upkeep in your next game with that player,

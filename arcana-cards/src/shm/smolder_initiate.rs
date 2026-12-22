@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smolder Initiate — `{B}` 1/1 black Creature — Elemental Shaman.
 //! "Whenever a player casts a black spell, you may pay {1}. If you do,
 //! target player loses 1 life."

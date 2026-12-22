@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeskai Barricade — `{1}{W}` 0/4 Wall with Flash and Defender.
 //! "When this creature enters, you may return another target creature you
 //!  control to its owner's hand."

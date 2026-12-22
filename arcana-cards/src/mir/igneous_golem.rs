@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Igneous Golem — `{5}` 3/4 colorless Artifact Creature — Golem.
 //! "{2}: This creature gains trample until end of turn."
 

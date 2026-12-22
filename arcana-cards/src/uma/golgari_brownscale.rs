@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golgari Brownscale — `{1}{G}{G}` 2/3 green Lizard.
 //!
 //! * When this card is put into your hand from your graveyard, you

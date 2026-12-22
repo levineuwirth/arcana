@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grinding Station — `{2}` Artifact.
 //! "{T}, Sacrifice an artifact: Target player mills three cards.
 //! Whenever an artifact enters, you may untap this artifact."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Autumnal Gloom // Ancient of the Equinox — `{2}{G}` transforming DFC.
 //! Front (Autumnal Gloom — Enchantment, G):
 //!   {B}: Mill a card.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Osai Vultures — `{1}{W}` 1/1 Creature — Bird.
 //!
 //! Oracle:

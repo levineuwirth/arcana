@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glamer Gifter — `{1}{U}` 1/2 Faerie Wizard with Flash and Flying.
 //!
 //! "When this creature enters, choose up to one other target creature. Until

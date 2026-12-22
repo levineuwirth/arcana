@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Morselhoarder — `{4}{R/G}{R/G}` 6/4 Creature — Elemental.
 //! "This creature enters with two -1/-1 counters on it."
 //! "Remove a -1/-1 counter from this creature: Add one mana of any color."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trostani, Selesnya's Voice — `{G}{G}{W}{W}` 2/5 Legendary Dryad.
 //! "Whenever another creature you control enters, you gain life equal to that
 //! creature's toughness."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless One — `{3}{R}` Goblin Avatar with Haste.
 //! Power and toughness are each equal to the number of Goblins on the
 //! battlefield (a characteristic-defining ability, modeled as a 0/0 base).

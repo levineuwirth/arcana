@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hullcarver — `{B}` 1/1 Artifact Creature — Robot Assassin with Deathtouch.
 
 use arcana_core::effects::KeywordAbility;

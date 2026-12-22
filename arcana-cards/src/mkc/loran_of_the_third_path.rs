@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loran of the Third Path — `{2}{W}` Legendary 2/1 Human Artificer with
 //! Vigilance.
 //! Vigilance

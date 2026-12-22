@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! One Ring to Rule Them All — `{2}{B}{B}` black Enchantment — Saga.
 //! I — The Ring tempts you, then each player mills cards equal to your
 //!     Ring-bearer's power.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thornplate Intimidator — `{3}{B}` 4/3 Rat Rogue.
 //! "Offspring {3}. When this creature enters, target opponent loses 3
 //!  life unless they sacrifice a nonland permanent of their choice or

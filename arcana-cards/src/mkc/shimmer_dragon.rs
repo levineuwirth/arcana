@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shimmer Dragon — `{4}{U}{U}` 5/6 Dragon with Flying.
 //! "As long as you control four or more artifacts, this creature has hexproof."
 //! (conditional static, GAP'd.)

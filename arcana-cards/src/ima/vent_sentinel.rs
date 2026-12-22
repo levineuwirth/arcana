@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vent Sentinel — `{3}{R}` 2/4 Elemental with Defender.
 //! "{1}{R}, {T}: This creature deals damage to target player or
 //! planeswalker equal to the number of creatures you control with

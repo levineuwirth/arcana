@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ley Line — `{3}{G}` enchantment (Homelands, 1995).
 //! "At the beginning of each player's upkeep, that player may put a +1/+1
 //! counter on target creature of their choice."

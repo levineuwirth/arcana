@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akki Ember-Keeper — `{1}{R}` 2/1 red Enchantment Creature — Goblin Warrior.
 //! "Whenever a nontoken modified creature you control dies, create a 1/1
 //! colorless Spirit creature token."

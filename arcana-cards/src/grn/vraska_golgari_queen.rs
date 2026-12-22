@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vraska, Golgari Queen — `{2}{B}{G}` Legendary Planeswalker — Vraska, starting loyalty 4.
 //!
 //! +2: You may sacrifice another permanent. If you do, you gain 1 life and draw a

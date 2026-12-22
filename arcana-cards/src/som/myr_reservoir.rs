@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myr Reservoir — `{3}` artifact.
 //! "{T}: Add {C}{C}. Spend this mana only to cast Myr spells or
 //! activate abilities of Myr." and "{3}, {T}: Return target Myr card

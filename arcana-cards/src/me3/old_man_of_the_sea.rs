@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Old Man of the Sea — `{1}{U}{U}` 2/3 blue Djinn.
 //! "You may choose not to untap this creature during your untap step."
 //! "{T}: Gain control of target creature with power less than or equal to this

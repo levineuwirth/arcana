@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza's Tower — nonbasic land, subtypes Urza's Tower (Antiquities,
 //! 1994). "{T}: Add {C}. If you control an Urza's Mine and an Urza's
 //! Power-Plant, add {C}{C}{C} instead." One mana ability whose output

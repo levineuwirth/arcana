@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! King Darien XLVIII — `{1}{G}{W}` 2/3 Legendary Human Soldier.
 //! Other creatures you control get +1/+1 (static anthem — GAP).
 //! {3}{G}{W}: Put a +1/+1 counter on King Darien and create a 1/1 white

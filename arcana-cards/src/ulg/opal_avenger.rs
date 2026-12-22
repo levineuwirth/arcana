@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Opal Avenger — `{2}{W}` enchantment (Prophecy).
 //! "When you have 10 or less life, if this permanent is an
 //! enchantment, it becomes a 3/5 Soldier creature."

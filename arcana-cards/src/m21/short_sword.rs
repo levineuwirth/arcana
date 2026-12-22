@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Short Sword — `{1}` artifact — Equipment (Dominaria).
 //! "Equipped creature gets +1/+1. Equip {1}." The +1/+1 static is
 //! installed as an attached-P/T continuous effect via the ETB

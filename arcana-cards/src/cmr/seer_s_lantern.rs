@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seer's Lantern — `{3}` artifact (Oath of the Gatewatch, 2016).
 //! "{T}: Add {C}." and "{2}, {T}: Scry 1."
 

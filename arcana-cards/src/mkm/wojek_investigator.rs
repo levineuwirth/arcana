@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wojek Investigator — `{2}{W}` 2/4 Creature — Angel Detective.
 //!
 //! Oracle:

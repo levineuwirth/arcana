@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clay Revenant — `{1}` 1/2 colorless Artifact Creature — Golem.
 //!
 //! Oracle text:

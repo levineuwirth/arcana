@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Windy City Aven — `{2}{U}{U}` 4/3 Bird Warrior with Flying.
 //! Ascend MagicCon: Chicago (a bespoke city's-blessing trigger).
 //! Whenever this creature attacks, if you have the Windy City's blessing,

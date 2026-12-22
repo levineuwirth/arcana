@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Collector Protector — `{3}{W}{W}` 2/5 white Creature — Human Gamer.
 //! {W}, Give an opponent a nonland card you own from outside the game: Prevent the next 1 damage that would be dealt to you or this creature this turn.
 //! GAP: "give an opponent a card from outside the game" — cost not in ActivationCost catalog.

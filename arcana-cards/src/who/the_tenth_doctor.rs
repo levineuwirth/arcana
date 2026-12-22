@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Tenth Doctor — `{3}{U}{R}` 3/5 Legendary Time Lord Doctor (U/R).
 //! Allons-y! — Whenever you attack, exile cards from the top of your library
 //!   until you exile a nonland card. Put three time counters on it. If it

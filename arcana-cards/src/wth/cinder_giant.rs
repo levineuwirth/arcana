@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cinder Giant — `{3}{R}` 5/3 Giant. "At the beginning of your upkeep,
 //! this creature deals 2 damage to each other creature you control."
 

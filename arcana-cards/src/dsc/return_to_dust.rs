@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Return to Dust — `{2}{W}{W}` instant. "Exile target artifact or
 //! enchantment. If you cast this spell during your main phase, you may
 //! exile up to one other target artifact or enchantment."

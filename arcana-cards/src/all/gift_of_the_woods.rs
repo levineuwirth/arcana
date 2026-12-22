@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gift of the Woods — `{G}` enchantment — Aura.
 //! "Enchant creature. Whenever enchanted creature blocks or becomes blocked,
 //!  it gets +0/+3 until end of turn and you gain 1 life."

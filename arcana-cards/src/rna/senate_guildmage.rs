@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Senate Guildmage — `{W}{U}` 2/2 Human Wizard (white/blue).
 //!
 //! * "{W}, {T}: You gain 2 life." → an activated ability.

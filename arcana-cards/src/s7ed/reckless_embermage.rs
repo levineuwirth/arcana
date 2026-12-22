@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Embermage — `{3}{R}` 2/2 red Human Wizard.
 //! "{1}{R}: This creature deals 1 damage to any target and 1 damage to itself."
 

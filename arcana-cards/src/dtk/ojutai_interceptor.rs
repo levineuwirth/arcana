@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ojutai Interceptor — `{3}{U}` 3/1 Creature — Bird Soldier.
 //! Flying.
 //! Megamorph {3}{U} — NOT in the usable keyword surface (the face-down

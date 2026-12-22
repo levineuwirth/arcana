@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wings of Hope — `{W}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+3 and has flying."
 //!

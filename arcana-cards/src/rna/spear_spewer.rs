@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spear Spewer — `{R}` 0/2 Creature — Goblin Warrior (R).
 //!
 //! * Defender — base keyword.

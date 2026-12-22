@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seed the Land — `{2}{G}{G}` enchantment (Saviors of Kamigawa, 2005).
 //! "Whenever a land enters, its controller creates a 1/1 green Snake
 //! creature token."

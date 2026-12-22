@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clockwork Condor — `{4}` 0/0 Artifact Creature — Bird.
 //!
 //! * Flying.

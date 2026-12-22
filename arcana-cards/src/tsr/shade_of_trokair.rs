@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shade of Trokair — `{3}{W}` 1/2 white Shade.
 //! "{W}: This creature gets +1/+1 until end of turn." (canonical Shade pump)
 //! GAP: Suspend is not in the usable KeywordAbility surface.

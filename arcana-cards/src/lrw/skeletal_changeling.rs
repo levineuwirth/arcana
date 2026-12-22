@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skeletal Changeling — `{1}{B}` 1/1 black Shapeshifter.
 //! Changeling.
 //! {1}{B}: Regenerate this creature.

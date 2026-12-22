@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eel-Hounds — `{3}{G}` 4/2 Fish Dog with Trample.
 //!
 //! * Trample → keyword.

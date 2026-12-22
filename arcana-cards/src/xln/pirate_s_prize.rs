@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pirate's Prize — `{3}{U}` sorcery. "Draw two cards. Create a Treasure
 //! token."
 

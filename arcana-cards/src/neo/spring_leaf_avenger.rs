@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spring-Leaf Avenger — `{3}{G}{G}` 6/5 Insect Ninja.
 //!
 //! * "Ninjutsu {3}{G}" — GAP: Ninjutsu is not in the KeywordAbility surface

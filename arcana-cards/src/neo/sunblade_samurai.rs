@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunblade Samurai — `{4}{W}` 4/4 Enchantment Creature — Human Samurai.
 //!
 //! * Vigilance.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flamekin Gildweaver — `{3}{R}` 4/3 Elemental Sorcerer with Trample.
 //! When this creature enters, create a Treasure token.
 

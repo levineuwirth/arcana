@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peregrine Griffin — `{4}{W}` 2/4 Griffin with Flying and First strike.
 //! Both abilities are base keyword characteristics; no triggered or
 //! activated abilities are needed.

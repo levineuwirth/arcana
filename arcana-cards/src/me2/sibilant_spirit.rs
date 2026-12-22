@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sibilant Spirit — `{5}{U}` 5/6 Creature — Spirit.
 //! Flying.
 //! "Whenever this creature attacks, defending player may draw a card."

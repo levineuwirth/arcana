@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colossal Dreadmaw — `{4}{G}{G}` 6/6 Dinosaur with Trample.
 //! A massive green beatstick; the canonical "big dumb Trample creature"
 //! used as an evergreen combat tutorial card.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! No More Lies — `{W}{U}` instant. "Counter target spell unless its
 //! controller pays {3}. If that spell is countered this way, exile it
 //! instead of putting it into its owner's graveyard." The exile-on-

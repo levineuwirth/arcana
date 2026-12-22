@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roc Hatchling — `{R}` 0/1 Bird.
 //! This creature enters with four shell counters on it.
 //! At the beginning of your upkeep, remove a shell counter from this

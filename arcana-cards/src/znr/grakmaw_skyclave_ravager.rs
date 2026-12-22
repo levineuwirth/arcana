@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grakmaw, Skyclave Ravager — `{1}{B}{G}` 0/0 Legendary Creature — Hydra Horror.
 //!
 //! * Grakmaw enters with three +1/+1 counters on it. (Modeled as an

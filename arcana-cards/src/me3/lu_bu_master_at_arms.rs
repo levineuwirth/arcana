@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lu Bu, Master-at-Arms — `{5}{R}` 4/3 Legendary Human Soldier Warrior
 //! with Haste and Horsemanship.
 //! Portal Three Kingdoms rare; one of the iconic horsemanship legends

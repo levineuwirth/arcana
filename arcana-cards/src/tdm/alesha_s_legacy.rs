@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alesha's Legacy — `{1}{B}` instant. "Target creature you control
 //! gains deathtouch and indestructible until end of turn."
 

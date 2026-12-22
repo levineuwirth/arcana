@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sedraxis Alchemist — `{2}{B}` 2/2 black Zombie Wizard.
 //! "When this creature enters, if you control a blue permanent, return
 //! target nonland permanent to its owner's hand."

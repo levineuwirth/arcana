@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Princess Lucrezia — `{3}{U}{U}{B}` 5/4 Legendary Human Wizard.
 //! `{T}: Add {U}.`
 

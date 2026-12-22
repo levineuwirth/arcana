@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arvad the Cursed — `{3}{W}{B}` 3/3 Legendary Vampire Knight with
 //! Deathtouch and Lifelink.
 //!

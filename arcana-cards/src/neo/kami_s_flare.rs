@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami's Flare — `{1}{R}` instant. "Kami's Flare deals 3 damage to
 //! target creature or planeswalker. Kami's Flare also deals 2 damage
 //! to that permanent's controller if you control a modified creature."

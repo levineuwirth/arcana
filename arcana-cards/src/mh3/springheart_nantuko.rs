@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Springheart Nantuko — `{1}{G}` 1/1 green Enchantment Creature — Insect Monk.
 //! Bestow {1}{G} (enchanted creature gets +1/+1).
 //! Landfall — Whenever a land you control enters, you may pay {1}{G} if this

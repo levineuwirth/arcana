@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Compilation + smoke test runner for generated card code.
 //!
 //! v1 is **layer 1 only** — a `cargo check` runner against the

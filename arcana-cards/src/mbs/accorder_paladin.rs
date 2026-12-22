@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Accorder Paladin — `{1}{W}` 3/1 Human Knight with Battle Cry.
 //! Mirrodin Besieged uncommon; a two-drop aggressive creature that
 //! pumps the rest of the attacking team via Battle Cry.

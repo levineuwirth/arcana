@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tin Street Dodger — `{R}` 1/1 Goblin Rogue.
 //! Haste.
 //! {R}: This creature can't be blocked this turn except by creatures with

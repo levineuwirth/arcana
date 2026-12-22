@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bill the Pony — `{3}{W}` Legendary 1/4 Horse.
 //! "When Bill the Pony enters, create two Food tokens."
 //! "Sacrifice a Food: Until end of turn, target creature you control assigns

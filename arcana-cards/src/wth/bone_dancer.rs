@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bone Dancer — `{1}{B}{B}` 2/2 black Zombie. "Whenever this creature
 //! attacks and isn't blocked, you may put the top creature card of defending
 //! player's graveyard onto the battlefield under your control. If you do,

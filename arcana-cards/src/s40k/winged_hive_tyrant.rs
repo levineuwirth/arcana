@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Winged Hive Tyrant — `{3}{U}{R}` 4/4 Tyranid with Flying and Haste.
 //!
 //! Oracle:

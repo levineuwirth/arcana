@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawnstrike Vanguard — `{5}{W}` 4/5 Human Knight with Lifelink.
 //! At the beginning of your end step, if you control two or more tapped
 //! creatures, put a +1/+1 counter on each creature you control other than this

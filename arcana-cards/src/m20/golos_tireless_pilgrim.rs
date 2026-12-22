@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golos, Tireless Pilgrim — `{5}` 3/5 Legendary Artifact Creature — Scout.
 //! When Golos enters, you may search your library for a land card, put it
 //! onto the battlefield tapped, then shuffle.

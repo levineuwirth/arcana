@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Override — `{2}{U}` instant. "Counter target spell unless its
 //! controller pays {1} for each artifact you control."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kuldotha Forgemaster — `{5}` 3/5 colorless Artifact Creature — Construct.
 //! "{T}, Sacrifice three artifacts: Search your library for an artifact card,
 //! put it onto the battlefield, then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jori En, Ruin Diver — `{1}{U}{R}` 2/3 blue-red Legendary Creature — Merfolk Wizard.
 //! "Whenever you cast your second spell each turn, draw a card."
 

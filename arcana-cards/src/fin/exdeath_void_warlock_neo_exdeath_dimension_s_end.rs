@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exdeath, Void Warlock // Neo Exdeath, Dimension's End
 //!
 //! Front face: Legendary Creature — Spirit Warlock, {1}{B}{G}, 3/3.

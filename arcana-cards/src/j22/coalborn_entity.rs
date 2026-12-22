@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coalborn Entity — `{4}{R}` 4/4 red Elemental.
 //! "{2}{R}: This creature deals 1 damage to target creature token, player, or planeswalker."
 //!

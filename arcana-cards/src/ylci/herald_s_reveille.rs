@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herald's Reveille — `{U}` sorcery. "Draw a card. If a permanent
 //! you controlled explored this turn, seek a Merfolk card instead."
 //! Explore-history predicate and the Seek primitive aren't in the

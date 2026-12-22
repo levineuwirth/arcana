@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! No Way Out — `{2}{B}` sorcery. "Target opponent discards two cards.
 //! You create a 2/2 black Zombie creature token with decayed." Decayed
 //! (can't block + sac-on-attack) isn't an evergreen KeywordAbility, so

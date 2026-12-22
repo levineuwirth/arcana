@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oreplate Pangolin — `{1}{R}` 2/2 red Artifact Creature — Robot Pangolin.
 //! "Whenever another artifact you control enters, you may pay {1}. If you do,
 //! put a +1/+1 counter on this creature."

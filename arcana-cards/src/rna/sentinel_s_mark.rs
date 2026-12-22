@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sentinel's Mark — `{1}{W}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets +1/+2 and has vigilance.
 //!  Addendum — When this Aura enters, if you cast it during your main phase,

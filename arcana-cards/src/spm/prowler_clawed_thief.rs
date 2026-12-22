@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prowler, Clawed Thief — `{1}{U}{B}` 2/3 Legendary Human Rogue Villain.
 //! Menace. Whenever another Villain you control enters, Prowler connives —
 //! modeled as draw a card then discard a card. The "if you discarded a

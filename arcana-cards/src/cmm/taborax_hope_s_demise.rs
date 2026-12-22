@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taborax, Hope's Demise — `{2}{B}` 2/2 Legendary Demon Cleric with
 //! Flying.
 //!

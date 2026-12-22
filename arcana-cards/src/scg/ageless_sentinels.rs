@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ageless Sentinels — `{3}{W}` 4/4 Wall with Flying and Defender.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonin Armorguard — `{2}{G}{W}` 3/3 green-white creature (Cat Soldier).
 //! "When this creature enters, creatures you control get +1/+1 until end
 //! of turn."

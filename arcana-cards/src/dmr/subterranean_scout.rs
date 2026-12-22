@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Subterranean Scout — `{1}{R}` 2/1 red Goblin Scout. "When this
 //! creature enters, target creature with power 2 or less can't be
 //! blocked this turn."

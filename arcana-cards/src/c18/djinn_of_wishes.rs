@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Djinn of Wishes — `{3}{U}{U}` 4/4 Djinn with Flying.
 //! "This creature enters with three wish counters on it."
 //! "{2}{U}{U}, Remove a wish counter from this creature: Reveal the top card

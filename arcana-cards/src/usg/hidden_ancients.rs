@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hidden Ancients — `{1}{G}` enchantment.
 //! "When an opponent casts an enchantment spell, if this permanent is
 //! an enchantment, it becomes a 5/5 Treefolk creature."

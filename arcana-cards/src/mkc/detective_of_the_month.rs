@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Detective of the Month — `{2}{U}` 2/3 Human Detective.
 //! Ascend — not in the usable keyword surface (GAP).
 //! "As long as you have the city's blessing, Detectives you control can't be

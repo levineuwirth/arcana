@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Supply-Line Cranes — `{3}{W}{W}` 2/4 white Bird with Flying.
 //!
 //! * Flying — keyword.

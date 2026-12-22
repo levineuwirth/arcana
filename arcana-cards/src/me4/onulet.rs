@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Onulet — `{3}` 2/2 colorless Artifact Creature — Construct.
 //! "When this creature dies, you gain 2 life."
 

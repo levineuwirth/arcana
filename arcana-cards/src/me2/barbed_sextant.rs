@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barbed Sextant — `{1}` artifact.
 //! "{1}, {T}, Sacrifice this artifact: Add one mana of any color.
 //! Draw a card at the beginning of the next turn's upkeep." The

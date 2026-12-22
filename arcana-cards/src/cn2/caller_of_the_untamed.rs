@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caller of the Untamed — `{3}{G}` 2/4 Elf Shaman.
 //!
 //! "Before you shuffle your deck to start the game, you may reveal this

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Staunch Shieldmate — vanilla 1/3 white creature for `{W}`.
 //! No abilities; a Dwarf Soldier with above-rate toughness for one white mana.
 

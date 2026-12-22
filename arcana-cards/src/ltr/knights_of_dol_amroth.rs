@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knights of Dol Amroth — `{3}{U}` 3/3 Human Knight.
 //! "Whenever you draw your second card each turn, put a +1/+1 counter
 //! on this creature."

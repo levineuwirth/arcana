@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blex, Vexing Pest // Search for Blex — `{2}{G}` Legendary Creature — Pest 3/2.
 //!
 //! Front face: Other Pests, Bats, Insects, Snakes, and Spiders you control get +1/+1.

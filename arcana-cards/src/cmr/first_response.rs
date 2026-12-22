@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! First Response — `{3}{W}` enchantment.
 //! "At the beginning of each upkeep, if you lost life last turn,
 //! create a 1/1 white Soldier creature token."

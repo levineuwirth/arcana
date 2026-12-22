@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Dilu Horse — `{2}{G}` 2/2 Legendary Horse with Horsemanship.
 //! "Commanders you control have horsemanship. Partner."
 //!

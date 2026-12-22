@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oracle of Nectars — `{2}{G/W}` 2/2 Elf Cleric.
 //! `{X}, {T}:` You gain X life.
 //! Wired as an `{X}, {T}` activated ability; X is read from `ctx.x_value`.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire-Field Ogre — `{1}{U}{B}{R}` 4/2 Ogre Mutant with First strike.
 //!
 //! Oracle:

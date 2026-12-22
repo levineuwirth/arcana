@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnarlid Pack — `{1}{G}` 2/2 green Beast.
 //!
 //! Multikicker {1}{G}. This creature enters with a +1/+1 counter on it

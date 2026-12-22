@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noxious Dragon — `{4}{B}{B}` 4/4 Dragon with Flying.
 //! "When this creature dies, you may destroy target creature with mana
 //! value 3 or less."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cruel Deceiver — `{1}{B}` 2/1 Spirit.
 //! "{1}: Look at the top card of your library.
 //!  {2}: Reveal the top card of your library. If it's a land card,

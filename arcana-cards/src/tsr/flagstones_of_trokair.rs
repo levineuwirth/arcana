@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flagstones of Trokair — Legendary Land.
 //! "{T}: Add {W}." and "When Flagstones of Trokair is put into a
 //! graveyard from the battlefield, you may search your library for a

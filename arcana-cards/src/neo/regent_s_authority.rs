@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Regent's Authority — `{W}` instant. Target creature gets +2/+2
 //! until end of turn. If it's an enchantment creature or legendary
 //! creature, instead +1/+1 counter and +1/+1 until end of turn.

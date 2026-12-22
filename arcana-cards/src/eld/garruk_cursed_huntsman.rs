@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garruk, Cursed Huntsman — `{4}{B}{G}` Legendary Planeswalker — Garruk,
 //! starting loyalty 5.
 //!

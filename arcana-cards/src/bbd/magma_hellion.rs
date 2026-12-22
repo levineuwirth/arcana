@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magma Hellion — `{6}{R}` 5/4 Hellion with Trample and Haste.
 //! Assist (another player can pay up to {6} of this spell's cost). (GAP — not modeled)
 

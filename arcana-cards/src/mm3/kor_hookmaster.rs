@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kor Hookmaster — `{2}{W}` 2/2 Kor Soldier. "When this creature
 //! enters, tap target creature an opponent controls. That creature
 //! doesn't untap during its controller's next untap step."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duelist of Deep Faith — `{1}{W}` 2/2 Phyrexian Soldier with Toxic 1.
 //! During your turn, this creature has first strike. (conditional static — GAP'd)
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grindstone — `{1}` artifact.
 //! "{3}, {T}: Target player mills two cards. If two cards that share a
 //! color were milled this way, repeat this process."

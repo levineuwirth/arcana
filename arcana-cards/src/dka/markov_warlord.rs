@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Markov Warlord — `{5}{R}` 4/4 red Vampire Warrior with Haste.
 //! "When this creature enters, up to two target creatures can't block
 //! this turn."

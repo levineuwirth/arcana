@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Limestone Golem — `{6}` 3/4 colorless Artifact Creature — Golem.
 //! "{2}, Sacrifice this creature: Target player draws a card."
 

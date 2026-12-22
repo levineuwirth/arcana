@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Windgrace Acolyte — `{4}{B}` 3/2 Cat Warrior.
 //! Flying.
 //! When this creature enters, mill three cards and you gain 3 life.

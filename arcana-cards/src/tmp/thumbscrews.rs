@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thumbscrews — `{2}` artifact (Darksteel).
 //! "At the beginning of your upkeep, if you have five or more cards in
 //! hand, this artifact deals 1 damage to target opponent or

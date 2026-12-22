@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Puppet Conjurer — `{1}{B}` 1/2 Artifact Creature — Human Wizard.
 //! "{U}, {T}: Create a 0/1 blue Homunculus artifact creature token."
 //! "At the beginning of your upkeep, sacrifice a Homunculus."

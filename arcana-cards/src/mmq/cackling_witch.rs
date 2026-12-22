@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cackling Witch — `{1}{B}` 1/1 black Human Spellshaper.
 //! "{X}{B}, {T}, Discard a card: Target creature gets +X/+0 until end of turn."
 //! GAP: X-cost not representable in ManaCost::parse (no X variable); using {B}.

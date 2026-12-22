@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Freya Crescent — `{R}` 1/1 Legendary Rat Knight.
 //! "Jump — During your turn, Freya Crescent has flying." (conditional static — GAP)
 //! "{T}: Add {R}. Spend this mana only to cast an Equipment spell or activate an

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viridian Acolyte — `{G}` 1/1 green Elf Shaman.
 //! "{1}, {T}: Add one mana of any color."
 //! Modeled as five mana abilities, one per WUBRG color; the player picks

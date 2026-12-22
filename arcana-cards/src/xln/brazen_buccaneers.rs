@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brazen Buccaneers — `{3}{R}` 2/2 Human Pirate with Haste.
 //! When it enters, it explores.
 

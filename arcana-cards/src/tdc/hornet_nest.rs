@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hornet Nest — `{2}{G}` 0/2 Creature — Insect with Defender.
 //! "Whenever this creature is dealt damage, create that many 1/1 green Insect
 //! creature tokens with flying and deathtouch."

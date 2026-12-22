@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serra Paladin — `{2}{W}{W}` 2/2 Human Knight.
 //! "{T}: Prevent the next 1 damage that would be dealt to any target
 //! this turn."

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """Event-bootstrap MTGTop8 recorded-conversion buckets used for validation.
 
 This reports uncertainty for the external validation proxy used by

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kyodai, Soul of Kamigawa — `{3}{W}` 3/3 Legendary Dragon Spirit.
 //! Flash, Flying.
 //! "When Kyodai enters, another target permanent gains indestructible

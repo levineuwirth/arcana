@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liesa, Shroud of Dusk — `{2}{W}{W}{B}` 5/5 Legendary Creature — Angel.
 //! Flying, lifelink.
 //! Whenever a player casts a spell, they lose 2 life.

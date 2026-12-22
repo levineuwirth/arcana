@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Icecave Crasher — `{3}{G}` 4/4 Beast.
 //!
 //! * Trample.

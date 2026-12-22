@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shivan Raptor — `{2}{R}` 3/1 Dinosaur with First strike and Haste.
 //! "Echo {2}{R}" — not a usable KeywordAbility variant; GAP'd.
 

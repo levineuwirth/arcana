@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hag of Twisted Visions — `{2}{B}` 2/2 Creature — Hag Warlock.
 //! "At the beginning of your upkeep, scry 2."
 

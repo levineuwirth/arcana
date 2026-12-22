@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabal Surgeon — `{2}{B}{B}` 2/1 black Human Minion.
 //! "{2}{B}{B}, {T}, Exile two cards from your graveyard: Return target creature card
 //! from your graveyard to your hand."

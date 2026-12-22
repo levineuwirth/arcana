@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loam Dryad — `{G}` 1/2 green Dryad Horror.
 //! "{T}, Tap an untapped creature you control: Add one mana of any color."
 //! "Add one mana of any color" is modeled as five mana abilities, one per WUBRG

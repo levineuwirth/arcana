@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Fury — `{4}{W}{W}` 3/5 Angel with Flying.
 //! "When this creature dies, you may shuffle it into its owner's
 //! library."

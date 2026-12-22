@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Puncture Bolt — `{1}{R}` instant. "Puncture Bolt deals 1 damage to
 //! target creature. Put a -1/-1 counter on that creature."
 

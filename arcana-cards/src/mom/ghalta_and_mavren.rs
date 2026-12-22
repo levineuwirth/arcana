@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghalta and Mavren — `{3}{G}{G}{W}{W}` 12/12 Legendary Dinosaur Vampire
 //! with Trample.
 //! "Whenever you attack, choose one —

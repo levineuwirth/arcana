@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Notion Thief — `{2}{U}{B}` 3/1 Human Rogue with Flash.
 //! "Flash
 //!  If an opponent would draw a card except the first one they draw in

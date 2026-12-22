@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lagomos, Hand of Hatred — `{1}{B}{R}` 1/3 Legendary Human Shaman.
 //! "At the beginning of combat on your turn, create a 2/1 red Elemental
 //! creature token with trample and haste. Sacrifice it at the beginning of the

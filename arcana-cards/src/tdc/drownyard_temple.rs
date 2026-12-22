@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drownyard Temple — nonbasic land.
 //! "{T}: Add {C}." and "{3}: Return this card from your graveyard to the
 //! battlefield tapped." The recursion activation is wired from the graveyard

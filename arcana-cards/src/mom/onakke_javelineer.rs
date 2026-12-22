@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Onakke Javelineer — `{4}{R}` 5/4 Ogre Spirit (R). Reach.
 //! `{T}: This creature deals 2 damage to target player or battle.`
 //!

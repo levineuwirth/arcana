@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swift Spinner — `{3}{G}` 2/3 Spider with Flash and Reach.
 
 use arcana_core::effects::KeywordAbility;

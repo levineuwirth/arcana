@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teyo's Lightshield — `{2}{W}` 0/3 white creature (Illusion).
 //! "When this creature enters, put a +1/+1 counter on target creature you
 //! control."

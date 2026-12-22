@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kor Cartographer — `{3}{W}` 2/2 Kor Scout.
 //! "When this creature enters, you may search your library for a
 //! Plains card, put it onto the battlefield tapped, then shuffle."

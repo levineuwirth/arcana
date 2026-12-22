@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adarkar Sentinel — `{5}` 3/3 colorless Artifact Creature — Soldier. "{1}:
 //! This creature gets +0/+1 until end of turn."
 

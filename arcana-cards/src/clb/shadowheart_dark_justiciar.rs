@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadowheart, Dark Justiciar — `{3}{B}` 3/4 legendary black Human Elf
 //! Cleric.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ringwarden Owl — `{3}{U}{U}` 3/3 Bird with Flying.
 //! Prowess is not an available keyword for this card class.
 

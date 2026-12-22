@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vorstclaw — vanilla 7/7 green creature for `{4}{G}{G}`.
 //! No abilities; pure stats.
 

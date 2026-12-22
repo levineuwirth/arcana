@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marsh Threader — `{1}{W}` 2/1 Kor Scout with Swampwalk.
 //!
 //! # Rules references

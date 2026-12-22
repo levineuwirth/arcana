@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cobblebrute — vanilla 5/2 red creature for `{3}{R}`.
 //! An Elemental with no abilities — aggressive stat line.
 

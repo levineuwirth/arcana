@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emissary of Hope — `{1}{W}{W}` 2/1 Spirit with Flying.
 //! "Whenever this creature deals combat damage to a player, you gain 1 life
 //! for each artifact that player controls."

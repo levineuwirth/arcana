@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nearheath Chaplain — `{3}{W}` 3/1 Human Cleric with Lifelink.
 //!
 //! "{2}{W}, Exile this card from your graveyard: Create two 1/1 white Spirit

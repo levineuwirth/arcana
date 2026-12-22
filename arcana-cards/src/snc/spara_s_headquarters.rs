@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spara's Headquarters — nonbasic land — Forest Plains Island (Streets of
 //! New Capenna triome). "({T}: Add {G}, {W}, or {U}.)", "This land enters
 //! tapped.", "Cycling {3}". The basic-land subtypes are interned; the

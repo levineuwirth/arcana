@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zurgo, Thunder's Decree — `{R}{W}{B}` 2/4 legendary Orc Warrior.
 //! "Mobilize 2 (Whenever this creature attacks, create two tapped and
 //!  attacking 1/1 red Warrior creature tokens. Sacrifice them at the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirit of Malevolence — `{1}{B}` 2/1 black Spirit.
 //! "When this creature dies, each opponent loses 1 life and you gain 1 life."
 

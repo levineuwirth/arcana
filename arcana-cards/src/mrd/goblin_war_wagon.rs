@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin War Wagon — `{4}` 3/3 Artifact Creature — Juggernaut.
 //!
 //! Oracle:

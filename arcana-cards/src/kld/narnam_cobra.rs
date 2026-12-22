@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Narnam Cobra — `{2}` 2/1 colorless Artifact Creature — Snake.
 //! "{G}: This creature gains deathtouch until end of turn."
 

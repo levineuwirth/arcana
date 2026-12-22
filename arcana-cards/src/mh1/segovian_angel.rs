@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Segovian Angel — `{W}` 1/1 Angel with Flying and Vigilance.
 //!
 //! # Rules references

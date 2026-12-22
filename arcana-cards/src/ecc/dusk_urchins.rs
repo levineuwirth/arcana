@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dusk Urchins — `{2}{B}` 4/3 Ouphe.
 //! Whenever this creature attacks or blocks, put a -1/-1 counter on it.
 //! When this creature dies, draw a card for each -1/-1 counter on it.

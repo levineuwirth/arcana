@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Presence of Gond — `{2}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has
 //!  '{T}: Create a 1/1 green Elf Warrior creature token.'"

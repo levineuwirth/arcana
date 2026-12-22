@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whirlwind of Thought — `{1}{U}{R}{W}` enchantment (Ikoria, 2020).
 //! "Whenever you cast a noncreature spell, draw a card."
 //!

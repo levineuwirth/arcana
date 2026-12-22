@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grazing Gladehart — `{2}{G}` 2/2 Antelope creature.
 //! "Landfall — Whenever a land you control enters, you may gain 2 life."
 

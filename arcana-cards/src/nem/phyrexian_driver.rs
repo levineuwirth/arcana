@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Driver — `{2}{B}` 1/1 black Phyrexian Zombie Mercenary.
 //! "When this creature enters, other Mercenary creatures get +1/+1 until
 //! end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hasran Ogress — `{B}{B}` 3/2 black Creature — Ogre.
 //! "Whenever this creature attacks, it deals 3 damage to you unless you pay {2}."
 //!

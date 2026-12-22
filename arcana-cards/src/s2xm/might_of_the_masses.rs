@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Might of the Masses — `{G}` instant. Target creature gets +1/+1
 //! until end of turn for each creature you control.
 

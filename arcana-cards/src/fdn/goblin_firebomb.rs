@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Firebomb — `{1}` artifact (Foundations).
 //! "Flash. {7}, {T}, Sacrifice this artifact: Destroy target permanent."
 

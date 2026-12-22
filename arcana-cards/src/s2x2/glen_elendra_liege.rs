@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glen Elendra Liege — `{1}{U/B}{U/B}{U/B}` 2/3 Faerie Knight (black/blue).
 //! Flying.
 //! Other blue creatures you control get +1/+1.

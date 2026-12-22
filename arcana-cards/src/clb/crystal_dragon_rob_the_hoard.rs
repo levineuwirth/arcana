@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crystal Dragon // Rob the Hoard — `{4}{W}{W}` / `{1}{W}` Adventure
 //!
 //! Creature: `{4}{W}{W}` Creature — Dragon (4/4)

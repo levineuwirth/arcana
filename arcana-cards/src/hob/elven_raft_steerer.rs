@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elven Raft-Steerer — `{2}{U}` 3/2 Elf Pilot.
 //! "Landfall — Whenever a land you control enters, choose one —
 //! • Tap target creature an opponent controls.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hall of the Bandit Lord — Legendary Land (Champions of Kamigawa).
 //! "Hall of the Bandit Lord enters tapped." and "{T}, Pay 3 life:
 //! Add {C}. If that mana is spent on a creature spell, it gains

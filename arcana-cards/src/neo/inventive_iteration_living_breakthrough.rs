@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inventive Iteration // Living Breakthrough — `{3}{U}` blue Enchantment — Saga.
 //! (As this Saga enters and after your draw step, add a lore counter.)
 //! I — Return up to one target creature or planeswalker to its owner's hand.

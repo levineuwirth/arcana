@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire at Will — `{R/W}{R/W}{R/W}` instant. "Fire at Will deals 3
 //! damage divided as you choose among one, two, or three target
 //! attacking or blocking creatures."

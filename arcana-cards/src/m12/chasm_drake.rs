@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chasm Drake — `{4}{U}` 3/3 Drake with Flying.
 //! Flying
 //! Whenever this creature attacks, target creature you control gains flying

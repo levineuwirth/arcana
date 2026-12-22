@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skanos, Black Dragon Vassal — `{4}{B}{G}` 5/5 Legendary Dragon Ranger with Menace.
 //! "Whenever Skanos attacks, another target attacking creature gains menace and gets
 //!  +X/+0 until end of turn, where X is Skanos's power."

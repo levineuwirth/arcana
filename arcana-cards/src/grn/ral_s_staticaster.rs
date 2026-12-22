@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ral's Staticaster — `{2}{U}{R}` 3/3 Creature — Lizard Wizard.
 //!
 //! Oracle:

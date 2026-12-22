@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Junún Efreet — `{1}{B}{B}` 3/3 black Efreet.
 //!
 //! * Flying.

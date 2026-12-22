@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karlach, Tiefling Spellrager — `{1}{U}{R}` 4/4 Legendary Tiefling
 //! Barbarian with First strike and Haste.
 //! "When this card specializes from your graveyard, return it from your

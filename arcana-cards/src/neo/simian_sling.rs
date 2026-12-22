@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Simian Sling — `{R}` 1/1 red Artifact Creature — Equipment Monkey.
 //!
 //! Oracle:

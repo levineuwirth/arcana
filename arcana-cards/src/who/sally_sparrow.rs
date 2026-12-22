@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sally Sparrow — `{2}{W}{U}` 2/3 Legendary Creature — Human Detective. W/U.
 //!
 //! Oracle text:

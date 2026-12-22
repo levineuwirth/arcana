@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wellgabber Apothecary — `{4}{W}` 2/3 Merfolk Cleric.
 //! `{1}{W}: Prevent all damage that would be dealt to target tapped Merfolk or Kithkin creature this turn.`
 //! Note: Target is "tapped Merfolk or Kithkin" — using a filter for tapped creatures with

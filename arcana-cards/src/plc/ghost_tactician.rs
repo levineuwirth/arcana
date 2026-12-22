@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghost Tactician — `{4}{W}` 2/5 Spirit Spellshaper.
 //! `{W}, {T}, Discard a card:` Creatures you control get +1/+0 until end
 //! of turn.

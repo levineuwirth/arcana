@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wyluli Wolf — `{1}{G}` 1/1 green Wolf. "{T}: Target creature gets +1/+1
 //! until end of turn."
 

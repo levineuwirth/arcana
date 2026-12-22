@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cadira, Caller of the Small — `{1}{G}{W}` 3/3 Legendary Creature —
 //! Orc Ranger. G/W. Trample.
 //! "Whenever Cadira deals combat damage to a player, for each token you

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magma Phoenix — `{3}{R}{R}` 3/3 Phoenix.
 //!
 //! * Flying.

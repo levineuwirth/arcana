@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Red Herring — `{1}{R}` 2/2 Creature — Fish.
 //! `{1}{U}: Exchange Red Herring from your hand with a permanent you control on the battlefield or a spell on the stack.`
 //! GAP: "exchange from hand with permanent/spell" — no Effect for this.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Authority of the Consuls — `{W}` enchantment.
 //! "Creatures your opponents control enter tapped.
 //! Whenever a creature an opponent controls enters, you gain 1 life."

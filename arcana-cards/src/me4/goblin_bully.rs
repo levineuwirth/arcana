@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Bully — vanilla 2/1 red creature for `{1}{R}`.
 //! A Goblin with no abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pearl Shard — `{3}` artifact (Mirrodin, 2003).
 //! "{3}, {T} or {W}, {T}: Prevent the next 2 damage that would be
 //! dealt to any target this turn." The or-cost is modeled as two

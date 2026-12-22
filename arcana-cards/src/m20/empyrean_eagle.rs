@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Empyrean Eagle — `{1}{W}{U}` Creature — Bird Spirit, 2/3, Flying.
 //! "Other creatures you control with flying get +1/+1." — a printed static
 //! `ContinuousEffect::filtered_pump` (creatures you control with Flying)

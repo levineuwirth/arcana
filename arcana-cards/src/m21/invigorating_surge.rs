@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invigorating Surge — `{2}{G}` instant. "Put a +1/+1 counter on
 //! target creature you control, then double the number of +1/+1
 //! counters on that creature."

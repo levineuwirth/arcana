@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minion of the Wastes — `{3}{B}{B}{B}` */* Minion with Trample.
 //! "As this creature enters, pay any amount of life. Minion of the
 //! Wastes's power and toughness are each equal to the life paid as it

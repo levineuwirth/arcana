@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Live Fast — `{2}{B}` sorcery. "You draw two cards, lose 2 life,
 //! and get {E}{E} (two energy counters)." Energy counters aren't in
 //! the catalog — best effort: draw and lose life.

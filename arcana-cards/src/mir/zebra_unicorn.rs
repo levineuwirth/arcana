@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zebra Unicorn — `{2}{G}{W}` 2/2 green-white Unicorn. "Whenever this
 //! creature deals damage, you gain that much life." Damage-dealt trigger;
 //! gain life equal to damage dealt. Amount is dynamic (from trig.damage_amount).

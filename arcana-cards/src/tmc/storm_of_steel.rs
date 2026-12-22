@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm of Steel — `{3}{R}` sorcery. "Storm of Steel deals 2 damage to each
 //! of one or two targets."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Extinguish — `{1}{U}` instant. "Counter target sorcery spell."
 
 use arcana_core::effects::Effect;

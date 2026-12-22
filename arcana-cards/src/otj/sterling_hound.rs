@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sterling Hound — `{3}` 3/2 colorless Artifact Creature — Dog. "When this creature
 //! enters, surveil 2."
 

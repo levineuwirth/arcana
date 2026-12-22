@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aquatic Alchemist // Bubble Up — `{1}{U}` Creature — Elemental 1/3 with
 //! Adventure face "Bubble Up" (`{2}{U}` sorcery).
 //!

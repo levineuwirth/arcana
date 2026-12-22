@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spawning Kraken — `{5}{U}` 6/6 blue Kraken. "Whenever a Kraken, Leviathan,
 //! Octopus, or Serpent you control deals combat damage to a player, create a 9/9
 //! blue Kraken creature token."

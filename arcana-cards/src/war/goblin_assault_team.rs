@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Assault Team — `{3}{R}` 4/1 red Goblin Warrior with Haste.
 //!
 //! Haste

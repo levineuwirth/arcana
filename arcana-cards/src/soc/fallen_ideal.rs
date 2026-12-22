@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fallen Ideal — `{2}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has flying and 'Sacrifice a
 //! creature: This creature gets +2/+1 until end of turn.' When this Aura

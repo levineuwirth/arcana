@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Niblis of the Breath — `{2}{U}` 2/1 Spirit.
 //!
 //! * Flying.

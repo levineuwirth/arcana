@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warden of the Chained — `{1}{R}{G}` 4/4 Minotaur Warrior with Trample.
 //! "This creature can't attack unless you control another creature with power
 //! 4 or greater."

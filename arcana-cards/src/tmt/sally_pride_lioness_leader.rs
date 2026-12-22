@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sally Pride, Lioness Leader — `{3}{W}{W}` 2/4 Legendary Cat Mutant Rebel.
 //!
 //! Oracle:

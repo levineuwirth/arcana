@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Korvold, Fae-Cursed King — `{2}{B}{R}{G}` 4/4 Legendary Dragon Noble with Flying.
 //! "Whenever Korvold enters or attacks, sacrifice another permanent."
 //! "Whenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card."

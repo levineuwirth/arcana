@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Dwarfhold Champion — `{1}{W}` 3/1 Creature — Dwarf Warrior.
 //!
 //! Oracle:

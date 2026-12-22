@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Interceptor, Shadow's Hound — `{2}{B}{B}` 4/3 Legendary Dog.
 //!
 //! * Menace.

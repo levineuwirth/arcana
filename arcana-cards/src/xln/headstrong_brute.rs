@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Headstrong Brute — `{2}{R}` 3/3 Orc Pirate.
 //! "This creature can't block." and "has menace as long as you control
 //! another Pirate" are both pure static continuous abilities with no

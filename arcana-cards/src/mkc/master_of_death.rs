@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master of Death — `{1}{U}{B}` 3/1 Zombie Wizard.
 //! ETB: surveil 2.
 //! At your upkeep, if this card is in your graveyard, you may pay 1 life;

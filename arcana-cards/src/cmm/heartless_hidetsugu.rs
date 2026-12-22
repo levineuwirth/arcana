@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heartless Hidetsugu — `{3}{R}{R}` 4/3 Legendary Ogre Shaman.
 //! `{T}: Heartless Hidetsugu deals damage to each player equal to half that player's life
 //! total, rounded down.`

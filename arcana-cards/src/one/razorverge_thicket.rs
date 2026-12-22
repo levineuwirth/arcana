@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razorverge Thicket — nonbasic land. "This land enters tapped
 //! unless you control two or fewer other lands." and "{T}: Add {G}
 //! or {W}." The fast-land condition is wired via

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Calamitous Cave-In — `{3}{R}` sorcery. "Calamitous Cave-In deals X
 //! damage to each creature and each planeswalker, where X is the
 //! number of Caves you control plus the number of Cave cards in your

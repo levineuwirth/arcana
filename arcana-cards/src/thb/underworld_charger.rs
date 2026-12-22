@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Underworld Charger — `{2}{B}` 3/3 Nightmare Horse.
 //! "This creature can't block."
 //! "Escape—{4}{B}, Exile three other cards from your graveyard."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malach of the Dawn — `{2}{W}{W}` 2/4 Angel with Flying.
 //! `{W}{W}{W}: Regenerate this creature.`
 

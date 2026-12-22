@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avenging Huntbonder — `{3}{W}{W}` 3/3 Human Warrior with Double strike.
 //! "Whenever this creature attacks, put a double strike counter on another
 //! target attacking creature."

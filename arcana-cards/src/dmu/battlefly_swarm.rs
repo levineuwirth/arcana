@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battlefly Swarm — `{B}` 1/1 Phyrexian Insect with Flying.
 //!
 //! "{B}: This creature gains deathtouch until end of turn."

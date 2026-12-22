@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Citanul Stalwart — `{G}` 1/1 green Elf Druid Soldier.
 //! "{T}, Tap an untapped artifact or creature you control: Add one mana
 //! of any color."

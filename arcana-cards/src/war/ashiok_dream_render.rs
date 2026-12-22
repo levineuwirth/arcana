@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashiok, Dream Render — `{1}{U/B}{U/B}` legendary planeswalker, starting
 //! loyalty 5. Subtype Ashiok; blue-black. (The static "opponents can't
 //! search" is a continuous ability, not a loyalty ability — not modeled

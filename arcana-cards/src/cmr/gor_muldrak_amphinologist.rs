@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gor Muldrak, Amphinologist — `{1}{G}{U}` 3/2 Legendary Creature — Human Scout (G/U).
 //!
 //! * "You and permanents you control have protection from Salamanders." — a

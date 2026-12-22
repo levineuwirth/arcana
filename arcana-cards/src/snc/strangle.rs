@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strangle — `{R}` sorcery. "Strangle deals 3 damage to target
 //! creature or planeswalker."
 

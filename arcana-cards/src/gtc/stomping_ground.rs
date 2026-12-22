@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stomping Ground — Ravnica shock land. "Land — Mountain Forest", "({T}: Add {R}
 //! or {G}.)" and "As this land enters, you may pay 2 life. If you don't, it
 //! enters tapped." The shock clause is wired via

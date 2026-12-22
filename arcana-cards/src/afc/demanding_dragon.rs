@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demanding Dragon — `{3}{R}{R}` 5/5 red Dragon with Flying.
 //! "When this creature enters, it deals 5 damage to target opponent unless
 //! that player sacrifices a creature of their choice."

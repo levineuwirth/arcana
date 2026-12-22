@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flamerush Rider — `{4}{R}` 3/3 Human Warrior.
 //!
 //! * GAP (keyword): Dash is not a usable `KeywordAbility` variant; the dash

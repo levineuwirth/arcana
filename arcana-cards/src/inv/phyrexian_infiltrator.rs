@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Infiltrator — `{2}{B}` 2/2 black Phyrexian Minion.
 //! "{2}{U}{U}: Exchange control of this creature and target creature."
 

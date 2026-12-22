@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orzhov Signet — `{2}` artifact.
 //! "{1}, {T}: Add {W}{B}."
 //! One mana ability: mana + tap cost producing one white and one black

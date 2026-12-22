@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sharuum the Hegemon — `{3}{W}{U}{B}` Legendary Artifact Creature — Sphinx,
 //! 5/5, with Flying.
 //!

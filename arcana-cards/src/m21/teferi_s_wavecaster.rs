@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teferi's Wavecaster — `{3}{U}{U}` 3/3 Merfolk Wizard with Flash.
 //! ETB: you may search your library and/or graveyard for a card named
 //!   "Teferi, Timeless Voyager", reveal it, put into hand (shuffle if library).

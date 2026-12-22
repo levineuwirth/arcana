@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Steadfast Unicorn — `{W}` 1/2 Unicorn.
 //! `{4}{W}: Creatures you control get +1/+1 and gain vigilance until end of turn.
 //! Activate only during your turn.`

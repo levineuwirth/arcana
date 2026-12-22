@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! B.O.B. (Bevy of Beebles) — `{3}{U}{U}` Legendary Planeswalker — B.O.B.,
 //! starting loyalty 4 (best-effort: it enters making four Beebles and its
 //! loyalty mirrors its Beeble count). Mono-blue. An Un-set planeswalker.

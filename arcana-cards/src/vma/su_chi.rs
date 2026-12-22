@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Su-Chi — `{4}` 4/4 colorless Artifact Creature — Construct.
 //! "When this creature dies, add {C}{C}{C}{C}."
 

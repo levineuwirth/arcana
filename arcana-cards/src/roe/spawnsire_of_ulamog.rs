@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spawnsire of Ulamog — `{10}` 7/11 Eldrazi.
 //! Annihilator 1; "{4}: Create two 0/1 colorless Eldrazi Spawn tokens with
 //! 'Sacrifice this token: Add {C}.'"; "{20}: Cast any number of Eldrazi spells

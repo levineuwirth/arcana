@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rampaging Brontodon — `{5}{G}{G}` 7/7 Dinosaur with Trample.
 //! "Whenever this creature attacks, it gets +1/+1 until end of turn for
 //! each land you control."

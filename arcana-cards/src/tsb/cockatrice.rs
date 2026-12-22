@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cockatrice — `{3}{G}{G}` 2/4 green Cockatrice with Flying.
 //! "Whenever this creature blocks or becomes blocked by a non-Wall
 //! creature, destroy that creature at end of combat."

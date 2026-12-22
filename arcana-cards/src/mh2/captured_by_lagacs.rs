@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captured by Lagacs — `{1}{G}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack or block. When this
 //!  Aura enters, support 2. (Put a +1/+1 counter on each of up to two

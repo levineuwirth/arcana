@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primordial Wurm — vanilla 7/6 green creature for `{4}{G}{G}`.
 //! No abilities; pure stats.
 

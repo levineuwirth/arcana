@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strength of the Harvest // Haven of the Harvest — `{2}{G/W}` enchantment —
 //! Aura // Land (a modal double-faced card).
 //! Front: "Enchant creature. Enchanted creature gets +1/+1 for each creature

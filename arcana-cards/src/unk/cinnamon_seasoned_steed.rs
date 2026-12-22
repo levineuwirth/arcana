@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cinnamon, Seasoned Steed — `{1}` 1/1 Legendary Artifact Creature — Food
 //! Horse (colorless).
 //!

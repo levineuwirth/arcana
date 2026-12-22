@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Echoing Deeps — land — Cave (The Lost Caverns of Ixalan, 2023).
 //! "You may have this land enter tapped as a copy of any land card in
 //! a graveyard, except it's a Cave in addition to its other types."

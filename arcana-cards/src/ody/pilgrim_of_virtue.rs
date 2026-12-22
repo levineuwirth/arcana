@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pilgrim of Virtue — `{2}{W}` 1/3 Human Cleric.
 //! "Protection from black"
 //! "{W}, Sacrifice this creature: The next time a black source of your choice

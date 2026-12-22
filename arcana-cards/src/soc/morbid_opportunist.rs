@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Morbid Opportunist — `{2}{B}` 1/3 black Human Rogue.
 //! "Whenever one or more other creatures die, draw a card. This
 //! ability triggers only once each turn."

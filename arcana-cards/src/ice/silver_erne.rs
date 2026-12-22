@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silver Erne — `{3}{U}` 2/2 Bird with Flying and Trample.
 //!
 //! # Rules references

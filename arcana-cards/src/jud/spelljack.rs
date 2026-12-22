@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spelljack — `{3}{U}{U}{U}` instant. Counter target spell. If
 //! countered this way, exile it instead. You may play it without
 //! paying its mana cost for as long as it remains exiled.

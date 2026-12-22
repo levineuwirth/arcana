@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rohirrim Lancer — `{R}` 1/1 Human Knight (R).
 //!
 //! * Menace.

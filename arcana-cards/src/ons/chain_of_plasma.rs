@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chain of Plasma — `{1}{R}` instant. "Chain of Plasma deals 3
 //! damage to any target. Then that player or that permanent's
 //! controller may discard a card. If the player does, they may copy

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ankh of Mishra — `{2}` artifact.
 //! "Whenever a land enters, this artifact deals 2 damage to that
 //! land's controller."

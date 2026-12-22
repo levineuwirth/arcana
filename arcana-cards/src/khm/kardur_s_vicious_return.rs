@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kardur's Vicious Return — `{2}{B}{R}` black/red Enchantment — Saga.
 //! I — You may sacrifice a creature. When you do, this Saga deals 3 damage to any target.
 //! II — Each player discards a card.

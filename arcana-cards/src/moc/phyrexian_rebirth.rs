@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Rebirth — `{4}{W}{W}` sorcery. "Destroy all creatures,
 //! then create an X/X colorless Phyrexian Horror artifact creature
 //! token, where X is the number of creatures destroyed this way."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aragorn, King of Gondor — `{1}{U}{R}{W}` 4/4 Legendary Human Noble.
 //! Vigilance, lifelink.
 //! When Aragorn enters, you become the monarch.

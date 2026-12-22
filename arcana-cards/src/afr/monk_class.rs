@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monk Class — `{W}{U}` blue/white Enchantment — Class.
 //!
 //! Level 1 (base): The second spell you cast each turn costs {1} less to cast.

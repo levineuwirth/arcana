@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seraph of the Masses — `{5}{W}{W}` */* Angel with Flying.
 //!
 //! Oracle: "Convoke. Flying. Seraph of the Masses's power and toughness are

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dive Bomber — `{3}{W}` 2/2 Creature — Bird Soldier. Flying.
 //! {T}, Sacrifice this creature: It deals 2 damage to target attacking or blocking
 //! creature.

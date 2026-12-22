@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambergris, Agent of Progress — `{2}{U}{R}` 4/3 Legendary Creature — Dwarf Cleric.
 //! Haste.
 //! Whenever Ambergris attacks, you may discard your hand and draw three cards.

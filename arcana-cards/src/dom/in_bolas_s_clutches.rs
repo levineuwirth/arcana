@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! In Bolas's Clutches — `{4}{U}{U}` legendary enchantment — Aura.
 //! "Enchant permanent. You control enchanted permanent. Enchanted
 //!  permanent is legendary."

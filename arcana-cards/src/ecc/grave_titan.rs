@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grave Titan — `{4}{B}{B}` 6/6 Giant with Deathtouch.
 //! Whenever it enters or attacks, create two 2/2 black Zombie tokens.
 

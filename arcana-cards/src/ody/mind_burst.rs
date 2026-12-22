@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mind Burst — `{1}{B}` sorcery. "Target player discards X cards, where X
 //! is one plus the number of cards named Mind Burst in all graveyards."
 //!

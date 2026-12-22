@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lozhan, Dragons' Legacy — `{3}{U}{R}` 4/2 Legendary Dragon Shaman with Flying.
 //! "Whenever you cast an Adventure or Dragon spell, Lozhan deals damage equal
 //!  to that spell's mana value to any target that isn't a commander."

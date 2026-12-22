@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seraph of the Scales — `{2}{W}{B}` 4/3 Angel.
 //!
 //! * Flying, Afterlife 2.

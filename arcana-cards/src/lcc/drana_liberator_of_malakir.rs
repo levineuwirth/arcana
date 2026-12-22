@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drana, Liberator of Malakir — `{1}{B}{B}` 2/3 Legendary Vampire
 //! Ally with Flying and First strike.
 //! "Whenever Drana deals combat damage to a player, put a +1/+1

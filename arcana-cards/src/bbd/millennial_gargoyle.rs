@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Millennial Gargoyle — `{4}` 2/2 Artifact Creature — Gargoyle with Flying.
 //!
 //! Colorless artifact creature. Flying is a base characteristic.

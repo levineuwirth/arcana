@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chancellor of the Spires — `{4}{U}{U}{U}` 5/7 Creature — Phyrexian Sphinx.
 //!
 //! Oracle:

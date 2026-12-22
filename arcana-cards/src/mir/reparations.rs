@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reparations — `{1}{W}{U}` enchantment (Mirage, 1996).
 //! "Whenever an opponent casts a spell that targets you or a creature you
 //! control, you may draw a card."

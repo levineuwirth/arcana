@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tradewind Rider — `{3}{U}` 1/4 blue Spirit.
 //! Flying.
 //! {T}, Tap two untapped creatures you control: Return target permanent to its

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fangkeeper's Familiar — `{1}{B}{G}{U}` 3/3 Sultai Snake.
 //!
 //! Oracle:

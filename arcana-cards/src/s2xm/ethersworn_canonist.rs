@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ethersworn Canonist — `{1}{W}` 2/2 Artifact Creature — Human Cleric.
 //! "Each player who has cast a nonartifact spell this turn can't cast
 //! additional nonartifact spells."

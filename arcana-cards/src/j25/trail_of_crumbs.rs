@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trail of Crumbs — `{1}{G}` enchantment.
 //! "When this enchantment enters, create a Food token."
 //! "Whenever you sacrifice a Food, you may pay {1}. If you do, look at

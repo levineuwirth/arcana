@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brood Astronomer — `{1}{G}` 2/2 green Insect Scientist.
 //!
 //! "When this creature enters, you may sacrifice a land. If you do, draft a card

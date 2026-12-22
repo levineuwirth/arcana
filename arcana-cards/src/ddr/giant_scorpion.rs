@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Scorpion — `{2}{B}` 1/3 Scorpion with Deathtouch.
 //! A classic black defensive creature; any amount of damage
 //! it deals destroys the target creature outright.

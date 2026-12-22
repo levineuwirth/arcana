@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodsworn Steward — `{2}{R}{R}` 4/4 Vampire Knight.
 //!
 //! Oracle:

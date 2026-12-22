@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jackknight — `{1}{W}` 1/1 white Artifact Creature — Cyborg Knight.
 //! "Whenever another artifact you control enters, put a +1/+1 counter
 //! on this creature. If that artifact is a Contraption, this creature

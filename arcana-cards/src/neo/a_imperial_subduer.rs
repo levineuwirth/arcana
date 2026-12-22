@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Imperial Subduer — `{1}{W}` 3/1 Human Samurai. "Whenever a Samurai
 //! or Warrior you control attacks alone, tap target creature you don't
 //! control."

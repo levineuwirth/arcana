@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gale Force — `{4}{G}` sorcery. "Gale Force deals 5 damage to each creature
 //! with flying."
 

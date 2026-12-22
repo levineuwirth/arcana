@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hunted Dragon — `{3}{R}{R}` 6/6 Dragon (R) with Flying and Haste.
 //! ETB: target opponent creates three 2/2 white Knight tokens with first strike.
 

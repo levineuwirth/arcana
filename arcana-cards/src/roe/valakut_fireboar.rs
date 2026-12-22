@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valakut Fireboar — `{4}{R}` 1/7 Elemental Boar.
 //! Whenever this creature attacks, switch its power and toughness until end of turn.
 //! The switch is modeled as SetBasePT with the inverted values (7/1) until end of turn.

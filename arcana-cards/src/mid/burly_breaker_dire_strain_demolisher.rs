@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burly Breaker // Dire-Strain Demolisher — {3}{G}{G} Human Werewolf 6/5
 //!
 //! Front face: Ward {1}, Daybound

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pest Rescuer — `{2}{G}` 2/2 green Dryad Druid.
 //! At the beginning of each upkeep, if you don't control a Pest creature token,
 //! create a 1/1 black and green Pest creature token with "When this token dies,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jhessian Lookout — vanilla 2/1 blue creature for `{1}{U}`.
 //! A Human Scout with no abilities — efficient early-curve body.
 

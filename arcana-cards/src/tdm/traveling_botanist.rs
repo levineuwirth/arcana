@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Traveling Botanist — `{1}{G}` 2/3 green Dog Scout.
 //! "Whenever this creature becomes tapped, look at the top card of your
 //! library. If it's a land card, you may reveal it and put it into your

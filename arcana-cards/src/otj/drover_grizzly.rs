@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drover Grizzly — `{2}{G}` 4/2 green Creature — Bear Mount.
 //!
 //! Whenever this creature attacks while saddled, creatures you control

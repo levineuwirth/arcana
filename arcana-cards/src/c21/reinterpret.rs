@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reinterpret — `{2}{U}{R}` instant. Counter target spell. You may
 //! cast a spell with equal or lesser mana value from your hand without
 //! paying its mana cost.

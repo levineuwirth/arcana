@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horned Cheetah — `{2}{G}{W}` 2/2 green/white Cat.
 //! "Whenever this creature deals damage, you gain that much life."
 

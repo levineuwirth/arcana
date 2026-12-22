@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cursed Land — `{2}{B}{B}` enchantment — Aura.
 //! "Enchant land. At the beginning of the upkeep of enchanted land's
 //!  controller, this Aura deals 1 damage to that player."

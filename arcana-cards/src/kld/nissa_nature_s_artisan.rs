@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nissa, Nature's Artisan — `{4}{G}{G}` Legendary Planeswalker — Nissa.
 //! Starting loyalty 5 (oracle).
 //!

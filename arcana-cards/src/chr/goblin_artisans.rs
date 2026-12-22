@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Artisans — `{R}` 1/1 red Goblin Artificer.
 //! "{T}: Flip a coin. If you win the flip, draw a card. If you lose the flip, counter
 //! target artifact spell you control that isn't the target of an ability from another

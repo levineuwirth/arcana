@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celestial Sword — `{6}` artifact.
 //! "{3}, {T}: Target creature you control gets +3/+3 until end of
 //! turn. Its controller sacrifices it at the beginning of the next end

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imperial Oath — `{5}{W}` sorcery. "Create three 2/2 white Samurai creature
 //! tokens with vigilance. Scry 3."
 

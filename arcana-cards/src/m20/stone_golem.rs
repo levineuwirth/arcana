@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stone Golem — vanilla 4/4 colorless artifact creature for `{5}`.
 //! Artifact Creature — Golem. No abilities, pure stats.
 

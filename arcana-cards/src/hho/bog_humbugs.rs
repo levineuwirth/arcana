@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bog Humbugs — `{1}{B}` 1/1 Creature — Insect.
 //! Flying.
 //! "Whenever Bog Humbugs deals combat damage, hum that many notes of a

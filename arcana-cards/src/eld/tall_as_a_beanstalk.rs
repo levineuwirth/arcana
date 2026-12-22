@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tall as a Beanstalk — `{3}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+3, has reach, and is a
 //! Giant in addition to its other types."

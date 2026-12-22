@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thalakos Lowlands — nonbasic land (Tempest, 1997).
 //! "{T}: Add {C}." and "{T}: Add {W} or {U}. This land doesn't untap
 //! during your next untap step."

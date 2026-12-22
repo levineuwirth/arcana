@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crow Scarer — `{4}` 2/4 Creature — Scarecrow.
 //! When this creature enters, each player creates two 1/1 black Bird
 //! creature tokens with flying.

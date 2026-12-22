@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kraul Swarm — `{4}{B}` 4/1 black Insect Warrior.
 //! Flying.
 //! {2}{B}, Discard a creature card: Return this card from your graveyard to

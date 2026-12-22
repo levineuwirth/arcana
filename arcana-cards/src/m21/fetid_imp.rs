@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fetid Imp — `{1}{B}` 1/2 Imp, flying.
 //! "{B}: This creature gains deathtouch until end of turn."
 

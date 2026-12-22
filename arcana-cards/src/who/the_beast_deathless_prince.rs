@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Beast, Deathless Prince — `{2}{B}{R}` 6/6 Legendary Creature — Demon.
 //! When you cast this spell, gain control of target creature until end of turn,
 //! untap it, it gains menace and haste (GAP: no "when you cast this spell"

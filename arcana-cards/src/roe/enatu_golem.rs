@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enatu Golem — `{6}` 3/5 colorless Artifact Creature — Golem.
 //! "When this creature dies, you gain 4 life."
 

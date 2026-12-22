@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Preacher — `{1}{W}{W}` 1/1 Human Cleric.
 //! "You may choose not to untap this creature during your untap step."
 //! (don't-untap optional — GAP).

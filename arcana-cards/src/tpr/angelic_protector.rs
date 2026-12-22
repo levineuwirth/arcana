@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Protector — `{3}{W}` 2/2 Angel.
 //!
 //! * Flying.

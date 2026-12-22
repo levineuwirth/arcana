@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Engulf the Shore — `{3}{U}` instant. Return to their owners' hands
 //! all creatures with toughness less than or equal to the number of
 //! Islands you control.

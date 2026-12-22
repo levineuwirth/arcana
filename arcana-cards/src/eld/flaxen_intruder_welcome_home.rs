@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flaxen Intruder // Welcome Home — `{G}` Human Berserker creature 1/2.
 //! Whenever this creature deals combat damage to a player, you may sacrifice it.
 //! When you do, destroy target artifact or enchantment.

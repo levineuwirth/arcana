@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beast Walkers — `{1}{W}{W}` 2/2 white Human Beast Soldier.
 //! "{G}: This creature gains banding until end of turn."
 //! GAP: Banding keyword not in KeywordAbility catalog.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zone system: `Zone` enum and zone-taxonomy query helpers.
 //!
 //! Addendum Section 2, Phase 1 Task #3. Depends only on Task #1.

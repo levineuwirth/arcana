@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loamcrafter Faun — `{2}{G}` 3/3 green Satyr Druid. "When this
 //! creature enters, you may discard one or more land cards. When you
 //! do, return up to that many target nonland permanent cards from your

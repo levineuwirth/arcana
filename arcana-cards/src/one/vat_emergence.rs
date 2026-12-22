@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vat Emergence — `{4}{B}` sorcery. "Put target creature card from
 //! a graveyard onto the battlefield under your control. Proliferate."
 //! Express the reanimate; GAP proliferate (not in catalog).

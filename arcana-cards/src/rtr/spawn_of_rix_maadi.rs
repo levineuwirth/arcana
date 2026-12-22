@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spawn of Rix Maadi — `{3}{B}{R}` 5/3 Horror with Unleash.
 //! A monstrous horror spawned from the Rakdos guildhall.
 //!

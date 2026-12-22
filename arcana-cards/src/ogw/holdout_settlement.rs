@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Holdout Settlement — nonbasic land.
 //! "{T}: Add {C}." and "{T}, Tap an untapped creature you control: Add one
 //! mana of any color." The any-color choice is modeled as FIVE mana

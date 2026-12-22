@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hinder — `{1}{U}{U}` instant. Counter target spell. If countered
 //! this way, put the card on the top or bottom of its owner's library
 //! instead of into the graveyard.

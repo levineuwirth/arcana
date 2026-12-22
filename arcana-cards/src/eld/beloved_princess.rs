@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beloved Princess — `{W}` 1/1 Creature — Human Noble with Lifelink.
 //! "This creature can't be blocked by creatures with power 3 or greater."
 //!

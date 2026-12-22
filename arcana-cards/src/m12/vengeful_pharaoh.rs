@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vengeful Pharaoh — `{2}{B}{B}{B}` 5/4 black Zombie with Deathtouch.
 //!
 //! Oracle:

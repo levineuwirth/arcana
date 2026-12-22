@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Port Razer — `{3}{R}{R}` 4/4 Creature — Orc Pirate.
 //! Whenever this creature deals combat damage to a player, untap each creature
 //! you control. After this phase, there is an additional combat phase.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mikokoro, Center of the Sea — Legendary Land (Saviors of Kamigawa).
 //! "{T}: Add {C}." and "{2}, {T}: Each player draws a card." The
 //! group-draw activation enumerates every player at resolution and

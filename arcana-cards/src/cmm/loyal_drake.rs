@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loyal Drake — `{2}{U}` 2/2 Drake with Flying.
 //! "Lieutenant — At the beginning of combat on your turn, if you control your
 //! commander, draw a card."

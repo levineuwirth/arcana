@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bonehoard Dracosaur — `{3}{R}{R}` 5/5 Dinosaur Dragon with Flying
 //! and First strike.
 //!

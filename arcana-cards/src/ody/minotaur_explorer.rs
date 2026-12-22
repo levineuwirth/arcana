@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minotaur Explorer — `{1}{R}` 3/3 red creature. "When this creature
 //! enters, sacrifice it unless you discard a card at random."
 

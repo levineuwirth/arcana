@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roc Charger — `{2}{W}` 1/3 Bird with Flying.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raphael, Ninja Destroyer — `{2}{R}{R}` 4/4 Legendary Mutant Ninja Turtle.
 //!
 //! * "Raphael must be blocked if able." — a static combat-restriction

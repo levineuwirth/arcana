@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geist Trappers — `{4}{G}` 3/5 Human Warrior.
 //! "Soulbond. As long as this creature is paired with another
 //! creature, both creatures have reach."

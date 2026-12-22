@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jhessian Thief — `{2}{U}` 1/3 blue Human Rogue.
 //! "Prowess. Whenever this creature deals combat damage to a player,
 //! draw a card."

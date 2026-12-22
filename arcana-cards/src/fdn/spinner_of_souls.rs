@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spinner of Souls — `{2}{G}` 4/3 Spider Spirit with Reach.
 //! "Whenever another nontoken creature you control dies, you may reveal
 //! cards from the top of your library until you reveal a creature card.

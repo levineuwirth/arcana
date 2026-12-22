@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suppression Field — `{1}{W}` enchantment. "Activated abilities cost
 //! {2} more to activate unless they're mana abilities."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oracle's Insight — `{3}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has '{T}: Scry 1, then draw a
 //!  card.'"

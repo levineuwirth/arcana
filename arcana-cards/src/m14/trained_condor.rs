@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trained Condor — `{2}{U}` 2/1 Bird with Flying.
 //! "Whenever this creature attacks, another target creature you control
 //! gains flying until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! War Barge — `{4}` artifact.
 //! "{3}: Target creature gains islandwalk until end of turn. When this
 //! artifact leaves the battlefield this turn, destroy that creature.

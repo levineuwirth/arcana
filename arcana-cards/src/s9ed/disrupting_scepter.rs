@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disrupting Scepter — `{3}` artifact (Limited Edition Alpha, 1993).
 //! "{3}, {T}: Target player discards a card. Activate only during your
 //! turn." Sorcery-speed targeted discard.

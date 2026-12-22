@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crooked Scales — `{4}` artifact.
 //! "{4}, {T}: Flip a coin. If you win the flip, destroy target
 //! creature an opponent controls. If you lose the flip, destroy

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trophy Mage — `{2}{U}` 2/2 blue Human Wizard.
 //! "When this creature enters, you may search your library for an artifact card with mana
 //! value 3, reveal it, put it into your hand, then shuffle."

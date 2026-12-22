@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Staff of the Death Magus — `{3}` artifact.
 //! "Whenever you cast a black spell or a Swamp you control enters, you gain
 //! 1 life." The single printed trigger has two firing conditions (you cast a

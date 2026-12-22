@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Astor, Bearer of Blades — `{2}{R}{W}` 4/4 Legendary Human Warrior.
 //! "When Astor enters, look at the top seven cards of your library. You
 //!  may reveal an Equipment or Vehicle card from among them and put it

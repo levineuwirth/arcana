@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Codie, Vociferous Codex — `{3}` 1/4 Legendary Artifact Creature — Book Construct.
 //! "You can't cast permanent spells.
 //!  {4}, {T}: Add {W}{U}{B}{R}{G}. When you next cast a spell this turn, exile cards

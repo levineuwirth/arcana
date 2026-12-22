@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreamwinder — `{3}{U}` 4/3 Serpent.
 //! "This creature can't attack unless defending player controls an
 //! Island."

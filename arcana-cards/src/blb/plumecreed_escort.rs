@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plumecreed Escort — `{1}{U}` 2/1 Bird Scout with Flash and Flying.
 //! "When this creature enters, target creature you control gains
 //! hexproof until end of turn."

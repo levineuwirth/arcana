@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flowstone Shambler — `{2}{R}` 2/2 Beast.
 //! `{R}: This creature gets +1/-1 until end of turn.`
 

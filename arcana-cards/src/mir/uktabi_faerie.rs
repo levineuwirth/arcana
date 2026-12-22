@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uktabi Faerie — `{1}{G}` 1/1 Faerie.
 //! Flying.
 //! {3}{G}, Sacrifice this creature: Destroy target artifact.

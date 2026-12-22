@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volatile Arsonist // Dire-Strain Anarchist
 //!
 //! Front face: Creature — Human Werewolf, {3}{R}{R}, 4/4, Menace, Haste.

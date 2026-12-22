@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Windrider Patrol — `{3}{U}{U}` 4/3 Merfolk Wizard.
 //! Flying.
 //! Whenever this creature deals combat damage to a player, scry 2.

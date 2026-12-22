@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demilich — `{U}{U}{U}{U}` 4/3 Skeleton Wizard.
 //! This spell costs {U} less for each instant/sorcery spell you've cast
 //! this turn. (GAP'd — static cost reduction.)

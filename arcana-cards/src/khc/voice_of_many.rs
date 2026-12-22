@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voice of Many — `{2}{G}{G}` 3/3 green Creature — Elf Druid.
 //! "When this creature enters, draw a card for each opponent who controls
 //! fewer creatures than you."

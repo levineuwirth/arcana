@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tectonic Hazard — `{R}` sorcery. "Deals 1 damage to each opponent
 //! and each creature they control."
 

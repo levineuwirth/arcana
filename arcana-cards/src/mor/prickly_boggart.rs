@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prickly Boggart — `{B}` 1/1 Goblin Rogue with Fear.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boggart Brute — `{2}{R}` 3/2 Goblin Warrior with Menace.
 //!
 //! # Rules references

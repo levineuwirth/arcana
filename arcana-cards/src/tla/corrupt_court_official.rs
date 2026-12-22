@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corrupt Court Official — `{1}{B}` 1/1 black creature. "When this creature
 //! enters, target opponent discards a card."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zephyr Net — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has defender and flying."
 //!

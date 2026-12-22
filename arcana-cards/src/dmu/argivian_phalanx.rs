@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Argivian Phalanx — `{5}{W}` 4/4 Human Kor Soldier with Vigilance.
 //! Affinity for creatures; Vigilance.
 //!

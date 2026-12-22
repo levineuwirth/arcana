@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodhall Priest — `{2}{B}{R}` 4/4 Vampire Cleric (black/red).
 //! Whenever this creature enters or attacks, if you have no cards in hand, this
 //! creature deals 2 damage to any target.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Motivated Pony — `{4}{G}` 3/3 Horse.
 //! Trample, haste.
 //! Whenever this creature attacks, attacking creatures get +1/+1 until

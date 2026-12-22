@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eye of Jace — `{1}` Artifact.
 //! "At the beginning of your upkeep, surveil 1. Then if there are seven
 //! or more cards in your graveyard, sacrifice this artifact, it deals 2

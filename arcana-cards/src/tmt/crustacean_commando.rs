@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crustacean Commando — `{1}{U}` 0/3 blue Crab Mutant Soldier.
 //! "When this creature enters, create a Mutagen token."
 //!

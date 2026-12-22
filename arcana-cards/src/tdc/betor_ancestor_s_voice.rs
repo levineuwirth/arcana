@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Betor, Ancestor's Voice — `{2}{W}{B}{G}` 3/5 Legendary Creature —
 //! Spirit Dragon. Flying, lifelink.
 //! "At the beginning of your end step, put a number of +1/+1 counters

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spellrune Painter // Spellrune Howler — `{2}{R}` Human Shaman Werewolf 2/3 (front) /
 //! Werewolf (back).
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kuldotha Flamefiend — `{4}{R}{R}` 4/4 red Elemental. "When this creature
 //! enters, you may sacrifice an artifact. If you do, this creature deals 4
 //! damage divided as you choose among any number of targets."

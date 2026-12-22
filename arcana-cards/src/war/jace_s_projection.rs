@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jace's Projection — `{2}{U}{U}` 2/2 Wizard Illusion.
 //! "Whenever you draw a card, put a +1/+1 counter on this creature."
 //! "{3}{U}: Put a loyalty counter on target Jace planeswalker."

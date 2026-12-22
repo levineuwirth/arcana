@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rarity — `{1}{W}{U}` 2/2 Legendary Unicorn.
 //! Both abilities are GAP'd:
 //!  - "Rare and mythic rare spells you cast cost {1} less" is a static cost

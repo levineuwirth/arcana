@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duergar Mine-Captain — `{2}{R/W}` 2/1 red/white Dwarf Soldier.
 //! "{1}{R/W}, {Q}: Attacking creatures get +1/+0 until end of turn."
 //! ({Q} is the untap symbol.)

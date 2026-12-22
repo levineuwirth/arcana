@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undersea Invader — `{4}{U}{U}` 5/6 Creature — Giant Rogue. Mono-blue.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ayesha Tanaka — `{W}{W}{U}{U}` 2/2 Legendary Human Artificer with Banding.
 //!
 //! Banding.

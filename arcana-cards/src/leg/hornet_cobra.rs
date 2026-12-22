@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hornet Cobra — `{1}{G}{G}` 2/1 Snake with First Strike.
 //!
 //! # Rules references

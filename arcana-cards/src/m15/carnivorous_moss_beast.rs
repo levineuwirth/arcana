@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carnivorous Moss-Beast — `{4}{G}{G}` 4/5 green Plant Elemental Beast.
 //! `{5}{G}{G}: Put a +1/+1 counter on this creature.`
 

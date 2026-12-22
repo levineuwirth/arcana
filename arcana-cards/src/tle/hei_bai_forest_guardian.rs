@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hei Bai, Forest Guardian — `{3}{G}` 4/4 Legendary Bear Spirit.
 //! "When Hei Bai enters, reveal cards from the top of your library until you reveal
 //!  a Shrine card. You may put that card onto the battlefield. Then shuffle."

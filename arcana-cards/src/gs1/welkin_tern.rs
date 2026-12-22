@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Welkin Tern — `{1}{U}` 2/1 Bird. Flying.
 //! This creature can block only creatures with flying.
 

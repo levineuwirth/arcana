@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lost Legacy — `{1}{B}{B}` sorcery. "Choose a nonartifact, nonland card
 //! name. Search target player's graveyard, hand, and library for any number
 //! of cards with that name and exile them. That player shuffles, then draws a

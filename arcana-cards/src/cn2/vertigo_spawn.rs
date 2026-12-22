@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vertigo Spawn — `{1}{U}` 0/3 Creature — Illusion.
 //! Defender. Whenever this creature blocks a creature, tap that creature.
 //! That creature doesn't untap during its controller's next untap step.

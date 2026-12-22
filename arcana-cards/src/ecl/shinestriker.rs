@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shinestriker — `{4}{U}{U}` 3/3 Creature — Elemental.
 //! Flying.
 //! Vivid — When this creature enters, draw cards equal to the number of

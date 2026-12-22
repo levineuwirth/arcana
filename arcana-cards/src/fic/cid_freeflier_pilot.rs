@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cid, Freeflier Pilot — `{1}{W}` 2/2 Legendary Human Warrior Pilot.
 //!
 //! "Equipment and Vehicle spells you cast cost {1} less to cast." (static

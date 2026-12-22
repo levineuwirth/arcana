@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cho-Arrim Bruiser — `{5}{W}` 3/4 white Creature — Ogre Rebel.
 //! "Whenever this creature attacks, you may tap up to two target creatures."
 

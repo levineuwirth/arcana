@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squad Captain — `{4}{W}` 2/2 Human Soldier with Vigilance.
 //! "This creature enters with a +1/+1 counter on it for each other
 //! creature you control." Modeled as an ETB trigger that adds the

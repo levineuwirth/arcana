@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Birthing Boughs — `{3}` artifact (Modern Horizons, 2019).
 //! "{4}, {T}: Create a 2/2 colorless Shapeshifter creature token with
 //! changeling." One token-minting activated ability; the token carries

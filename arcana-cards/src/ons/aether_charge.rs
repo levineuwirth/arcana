@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Charge — `{4}{R}` enchantment.
 //! "Whenever a Beast you control enters, you may have it deal 4 damage
 //! to target opponent or planeswalker."

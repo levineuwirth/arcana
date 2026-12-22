@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Somberwald Stag — `{3}{G}{G}` 4/3 green Creature — Elk.
 //! "When this creature enters, you may have it fight target creature
 //! you don't control."

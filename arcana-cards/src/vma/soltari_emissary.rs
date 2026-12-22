@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soltari Emissary — `{1}{W}` 2/1 Soltari Soldier.
 //! `{W}:` This creature gains shadow until end of turn.
 

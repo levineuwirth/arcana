@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Griffnaut Tracker — `{3}{W}` 3/2 Human Detective with Flying.
 //! When this creature enters, exile up to two target cards from a single
 //! graveyard.

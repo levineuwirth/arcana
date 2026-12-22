@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bruce Banner // The Incredible Hulk — `{U}` Legendary Creature — Human Scientist Hero 1/1
 //! Front face: {X}{X}, {T}: Draw X cards (sorcery speed). {2}{R}{R}{G}{G}: Transform (sorcery speed).
 //! Back face (The Incredible Hulk): Reach, trample.

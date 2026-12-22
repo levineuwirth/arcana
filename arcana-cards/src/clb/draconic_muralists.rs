@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Draconic Muralists — `{3}{G}` 4/3 green Dragon Bard creature. "When
 //! this creature dies, you may search your library for a Dragon card,
 //! reveal it, put it into your hand, then shuffle."

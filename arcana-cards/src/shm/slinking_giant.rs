@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slinking Giant — `{2}{R}{R}` 4/4 Creature — Giant Rogue with Wither.
 //!
 //! Wither.

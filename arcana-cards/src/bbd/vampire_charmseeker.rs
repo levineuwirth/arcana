@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Charmseeker — `{6}{U}{B}` 3/4 black/blue Vampire Wizard with
 //! Flying.
 //!

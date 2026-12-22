@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brambleguard Captain — `{3}{R}` 2/3 red Mouse Soldier. "At the beginning of
 //! combat on your turn, target creature you control gets +X/+0 until end of turn,
 //! where X is this creature's power."

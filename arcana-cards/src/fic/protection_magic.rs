@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Protection Magic — `{1}{W}` instant. "Put a shield counter on each
 //! of up to three target creatures." (A shield counter is removed
 //! instead of the creature being dealt damage or destroyed.)

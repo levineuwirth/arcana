@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slumbering Keepguard — `{W}` 1/1 Human Knight.
 //! "Whenever an enchantment you control enters, scry 1."
 //! "{2}{W}: This creature gets +1/+1 until end of turn for each

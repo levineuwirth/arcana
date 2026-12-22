@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Death Begets Life — `{5}{B}{G}{U}` sorcery. "Destroy all
 //! creatures and enchantments. Draw a card for each permanent
 //! destroyed this way."

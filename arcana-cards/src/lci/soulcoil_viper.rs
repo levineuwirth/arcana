@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulcoil Viper — `{2}{B}` 2/3 black Snake.
 //! "{B}, {T}, Sacrifice this creature: Return target creature card from your
 //! graveyard to the battlefield with a finality counter on it. Activate only

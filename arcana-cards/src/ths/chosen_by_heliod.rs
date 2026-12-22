@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chosen by Heliod — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw a card. Enchanted creature
 //!  gets +0/+2."

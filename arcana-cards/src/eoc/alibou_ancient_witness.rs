@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alibou, Ancient Witness — `{3}{R}{W}` 4/5 Legendary Artifact Creature — Golem.
 //! "Other artifact creatures you control have haste.
 //!  Whenever one or more artifact creatures you control attack, Alibou deals X damage

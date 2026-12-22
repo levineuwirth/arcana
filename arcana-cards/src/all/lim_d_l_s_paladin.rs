@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lim-Dûl's Paladin — `{2}{B}{R}` 0/3 Human Knight.
 //! Trample.
 //! "At the beginning of your upkeep, you may discard a card. If you

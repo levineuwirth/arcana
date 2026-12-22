@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hoverguard Sweepers — `{6}{U}{U}` 5/6 blue Drone with Flying.
 //!
 //! Oracle:

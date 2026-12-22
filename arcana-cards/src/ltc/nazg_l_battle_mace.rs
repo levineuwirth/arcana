@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nazgûl Battle-Mace — `{5}` artifact — Equipment.
 //! "Equipped creature has menace, deathtouch, annihilator 1, and 'Whenever
 //! an opponent sacrifices a nontoken permanent, put that card onto the

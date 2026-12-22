@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Nourishment — `{4}{B}` instant. "Dark Nourishment deals 3
 //! damage to any target. You gain 3 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pardic Swordsmith — `{2}{R}` 1/1 Creature — Dwarf.
 //! `{R}, Discard a card at random: This creature gets +2/+0 until end of turn.`
 

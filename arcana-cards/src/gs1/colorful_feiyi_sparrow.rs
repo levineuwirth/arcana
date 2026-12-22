@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colorful Feiyi Sparrow — `{1}{W}` 1/3 Bird with Flying.
 //!
 //! # Rules references

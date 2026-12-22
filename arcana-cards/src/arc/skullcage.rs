@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skullcage — `{4}` artifact (Darksteel, 2004).
 //! "At the beginning of each opponent's upkeep, this artifact deals 2
 //! damage to that player unless they have exactly three or exactly four

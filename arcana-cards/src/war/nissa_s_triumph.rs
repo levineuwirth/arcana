@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nissa's Triumph — `{G}{G}` sorcery. "Search your library for up to
 //! two basic Forest cards. If you control a Nissa planeswalker,
 //! instead search for up to three land cards. Reveal those cards, put

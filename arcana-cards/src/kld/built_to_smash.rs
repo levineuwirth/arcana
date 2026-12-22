@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Built to Smash — `{R}` instant. "Target attacking creature gets
 //! +3/+3 until end of turn. If it's an artifact creature, it gains
 //! trample until end of turn."

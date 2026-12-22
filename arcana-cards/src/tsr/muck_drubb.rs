@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Muck Drubb — `{3}{B}{B}` 3/3 Beast with Flash.
 //! When this creature enters, change the target of target spell that targets
 //! only a single creature to this creature.

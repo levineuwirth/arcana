@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Utvara Hellkite — `{6}{R}{R}` 6/6 Dragon with Flying.
 //! "Whenever a Dragon you control attacks, create a 6/6 red Dragon creature
 //!  token with flying."

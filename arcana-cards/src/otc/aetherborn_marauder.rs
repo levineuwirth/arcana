@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aetherborn Marauder — `{3}{B}` 2/2 Aetherborn Rogue with Flying and
 //! Lifelink.
 //!

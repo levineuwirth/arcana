@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lutri, Pauper Otter — `{3}{U/R}{U/R}` 3/4 Legendary Elemental Otter.
 //!
 //! * Companion — not in the usable keyword surface; the deck-building

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Brontodon — vanilla 9/9 green creature for `{6}{G}{G}`.
 //! No abilities; a Dinosaur with enormous stats for its eight-mana cost.
 

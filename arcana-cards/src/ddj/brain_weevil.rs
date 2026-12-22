@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brain Weevil — `{3}{B}` 1/1 Creature — Insect.
 //!
 //! * Intimidate (keyword).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Professor Zei, Anthropologist — `{U/R}{U/R}` 0/3 Legendary Creature —
 //! Human Advisor Ally.
 //! {T}, Discard a card: Draw a card.

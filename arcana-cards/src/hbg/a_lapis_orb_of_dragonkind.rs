@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Lapis Orb of Dragonkind — `{2}{U}` artifact (blue).
 //! "{T}: Add one mana of any color. When you spend this mana to cast a
 //! Dragon creature spell, scry 2."

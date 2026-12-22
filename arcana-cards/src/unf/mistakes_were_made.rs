@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistakes Were Made — `{1}{G}` instant. "Destroy target artifact
 //! or enchantment. Create a 1/1 green Squirrel creature token for each
 //! fire extinguisher you can see from your seat." The destroy clause is

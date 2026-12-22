@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forked-Branch Garami — `{3}{G}{G}` 4/4 Spirit with Soulshift 4.
 //! A branching spirit who returns fallen companions; printed "soulshift 4" appears
 //! twice on the physical card, but Scryfall records a single keyword entry — emitted once.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pillaging Horde — `{2}{R}{R}` 5/5 red creature (Human Barbarian).
 //! "When this creature enters, sacrifice it unless you discard a card
 //! at random."

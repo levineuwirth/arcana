@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Intrepid Tenderfoot — `{1}{G}` 2/2 green Insect Citizen.
 //! "{3}: Put a +1/+1 counter on this creature. Activate only as a sorcery."
 

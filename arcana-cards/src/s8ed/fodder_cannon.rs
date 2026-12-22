@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fodder Cannon — `{4}` artifact (Urza's Destiny, 1999).
 //! "{4}, {T}, Sacrifice a creature: This artifact deals 4 damage to
 //! target creature." The sacrificed creature is a chosen cost

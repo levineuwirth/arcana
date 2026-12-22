@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cirith Ungol Patrol — `{4}{B}` 4/5 black Orc Soldier.
 //! "{1}, {T}, Sacrifice another creature: Draw a card, then create a Food token."
 //!

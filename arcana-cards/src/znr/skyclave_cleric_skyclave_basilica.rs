@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyclave Cleric // Skyclave Basilica — `{1}{W}` Kor Cleric creature 1/3 with MDFC
 //! back face "Skyclave Basilica" (land: enters tapped, {T}: Add {W}).
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Opening Ceremony — `{4}{R}{R}` sorcery. "Add {W}{U}{B}{R}{G}{C}.
 //! You may open a sealed Magic booster pack. Until end of turn, you
 //! may cast spells from among the cards in that booster pack." The

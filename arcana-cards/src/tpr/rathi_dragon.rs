@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rathi Dragon — `{2}{R}{R}` 5/5 Dragon with Flying.
 //! "When this creature enters, sacrifice it unless you sacrifice two Mountains."
 //!

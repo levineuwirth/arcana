@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sun-Dappled Celebrant — `{4}{W}{W}` 5/6 Creature — Treefolk Cleric.
 //! Convoke.
 //! Vigilance.

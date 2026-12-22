@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Breathe Your Last — `{1}{B}{B}` instant. "Destroy target creature
 //! or planeswalker. You gain 1 life for each of its colors."
 //!

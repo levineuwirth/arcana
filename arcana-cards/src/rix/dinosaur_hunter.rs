@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dinosaur Hunter — `{1}{B}` 2/2 black creature (Human Pirate).
 //! "Whenever this creature deals damage to a Dinosaur, destroy that creature."
 

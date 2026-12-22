@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nerd Rage — `{2}{U}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw two cards. Enchanted
 //!  creature has \"You have no maximum hand size\" and \"Whenever this

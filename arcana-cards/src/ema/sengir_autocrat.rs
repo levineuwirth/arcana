@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sengir Autocrat — `{3}{B}` 2/2 Human.
 //!
 //! "When this creature enters, create three 0/1 black Serf creature

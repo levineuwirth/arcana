@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scroll of Isildur — `{2}{U}` Enchantment — Saga
 //!
 //! I — Gain control of target artifact for as long as you control this Saga.

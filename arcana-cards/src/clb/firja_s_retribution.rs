@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firja's Retribution — `{1}{W}{W}{B}` white/black Enchantment — Saga.
 //! I — Create a 4/4 white Angel Warrior creature token with flying and vigilance.
 //! II — Until end of turn, Angels you control gain "{T}: Destroy target creature with power less than this creature's power."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Returned Pastcaller — `{3}{R}{R/W}{W}` 4/2 Spirit Cleric with Flying.
 //! "When this creature enters, return target Spirit, instant, or sorcery card
 //! from your graveyard to your hand."

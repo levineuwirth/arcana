@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pain Distributor — `{2}{R}` 2/3 Devil Citizen with Menace.
 //! "Whenever a player casts their first spell each turn, they create a Treasure token."
 //! "Whenever an artifact an opponent controls is put into a graveyard from the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krosan Avenger — `{2}{G}` 3/1 Human Druid with Trample.
 //! "Threshold — {1}{G}: Regenerate this creature. Activate only if there are
 //! seven or more cards in your graveyard."

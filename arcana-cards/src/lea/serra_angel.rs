@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serra Angel — `{3}{W}{W}` 4/4 Angel with Flying and Vigilance.
 //! Alpha rare (1993); the canonical Flying+Vigilance creature and
 //! the reason "Serra Angel test" is shorthand for evergreen-combat

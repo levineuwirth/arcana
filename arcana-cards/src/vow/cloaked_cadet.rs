@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloaked Cadet — `{4}{G}` 2/4 green Human Ranger.
 //! Training. (keyword not in usable surface — GAP)
 //! Whenever one or more +1/+1 counters are put on one or more Humans you

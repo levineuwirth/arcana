@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moss Kami — `{5}{G}` 5/5 Spirit with Trample.
 //!
 //! # Rules references

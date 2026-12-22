@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arashin Cleric — `{1}{W}` 1/3 white Creature — Human Cleric.
 //! "When this creature enters, you gain 3 life."
 

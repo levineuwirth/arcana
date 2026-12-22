@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Decorated Champion — `{1}{G}` 2/2 green Creature — Elf Warrior.
 //! "Whenever another Warrior your team controls enters, put a +1/+1 counter on this creature."
 //! GAP: "your team" (teammate) distinction not in ControllerConstraint; using You.

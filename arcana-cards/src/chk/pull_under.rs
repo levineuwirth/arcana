@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pull Under — `{5}{B}` instant. Target creature gets -5/-5 until
 //! end of turn. (Arcane subtype not modeled.)
 

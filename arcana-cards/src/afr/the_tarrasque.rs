@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Tarrasque — `{6}{G}{G}{G}` 10/10 Legendary Dinosaur.
 //! The Tarrasque has haste and ward {10} as long as it was cast. (GAP:
 //! conditional "as long as it was cast" static — not expressible.)

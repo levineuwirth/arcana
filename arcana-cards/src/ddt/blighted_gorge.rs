@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blighted Gorge — nonbasic land (Battle for Zendikar, 2015).
 //! "{T}: Add {C}." and "{4}{R}, {T}, Sacrifice this land: It deals 2
 //! damage to any target."

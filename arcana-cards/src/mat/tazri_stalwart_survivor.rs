@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tazri, Stalwart Survivor — `{2}{W}` 3/3 Legendary Human Warrior.
 //! "Each creature you control has '{T}: Add one mana of any of this
 //!   creature's colors. ...'" — GAP (a static ability-granting effect, not

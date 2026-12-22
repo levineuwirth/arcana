@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hungry Mist — `{2}{G}{G}` 6/2 green Elemental creature.
 //! "At the beginning of your upkeep, sacrifice this creature unless you pay {G}{G}."
 //! GAP: "unless you pay" (optional mana payment to avoid sacrifice) is not expressible;

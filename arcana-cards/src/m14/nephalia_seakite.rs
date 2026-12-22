@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nephalia Seakite — `{3}{U}` 2/3 Bird with Flash and Flying.
 //! A flash flyer; no triggered or activated abilities beyond its
 //! evergreen keyword line.

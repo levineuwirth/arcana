@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corrupted Conscience — `{3}{U}{U}` enchantment — Aura.
 //! "Enchant creature. You control enchanted creature. Enchanted creature has infect."
 //!

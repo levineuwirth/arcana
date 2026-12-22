@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twinblade Paladin — `{3}{W}` 3/3 Human Knight. Whenever you gain life,
 //! put a +1/+1 counter on this creature. As long as you have 25+ life, it
 //! has double strike (conditional static → GAP).

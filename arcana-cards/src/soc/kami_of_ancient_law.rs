@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of Ancient Law — `{1}{W}` 2/2 white Spirit. "Sacrifice this creature:
 //! Destroy target enchantment."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bartered Cow — `{3}{W}` 3/3 white Ox.
 //! "When this creature dies and when you discard this card, create a Food token."
 //! GAP: "when you discard this card" trigger (fires from hand/graveyard context)

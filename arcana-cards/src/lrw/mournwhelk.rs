@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mournwhelk — `{6}{B}` 3/3 Elemental.
 //! "When this creature enters, target player discards two cards."
 //! "Evoke {3}{B}" (alternative cast cost — GAP)

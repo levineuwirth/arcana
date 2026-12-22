@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disappear — `{2}{U}{U}` enchantment — Aura.
 //! "Enchant creature. {U}: Return enchanted creature and this Aura to their
 //!  owners' hands."

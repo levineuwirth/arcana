@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambassador Blorpityblorpboop — `{3}{G}{U}` 3/3 Legendary Alien Advisor Guest.
 //! "When ~ enters, you get {TK}{TK}{TK}, then you may put a sticker on a
 //!  nonland permanent you own."

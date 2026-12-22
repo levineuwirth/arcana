@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loyal Fire Sage — `{2}{R}` 3/3 Human Cleric Ally.
 //!
 //! Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts

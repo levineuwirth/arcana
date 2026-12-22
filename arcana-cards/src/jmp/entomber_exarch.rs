@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Entomber Exarch — `{2}{B}{B}` 2/2 Phyrexian Cleric.
 //! When this creature enters, choose one —
 //!   • Return target creature card from your graveyard to your hand.

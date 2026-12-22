@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arni Metalbrow — `{2}{R}` 3/3 Legendary Creature — Human Berserker.
 //! Whenever a creature you control attacks or enters attacking, you may pay {1}{R}. If you do,
 //! you may put a creature card with mana value less than that creature's mana value from your

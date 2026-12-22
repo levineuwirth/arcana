@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Isperia, Supreme Judge — `{2}{W}{W}{U}{U}` 6/4 Legendary Sphinx with Flying.
 //! "Whenever a creature attacks you or a planeswalker you control, you may draw
 //! a card."

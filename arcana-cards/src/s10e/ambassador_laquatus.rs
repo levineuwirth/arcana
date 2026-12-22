@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambassador Laquatus — `{1}{U}{U}` 1/3 Legendary Merfolk Wizard.
 //! `{3}: Target player mills three cards.`
 

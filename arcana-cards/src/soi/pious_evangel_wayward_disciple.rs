@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pious Evangel // Wayward Disciple — `{2}{W}` transforming DFC (Human Cleric).
 //! Front (Pious Evangel — Creature — Human Cleric, 2/2):
 //!   Whenever this creature or another creature you control enters, you gain 1 life.

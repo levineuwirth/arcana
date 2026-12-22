@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tangled Florahedron // Tangled Vale — ZNR common MDFC. Front face
 //! is a 1/1 green Elf Druid for `{G}`; back face is a tapped land
 //! that taps for `{G}`. The seed's touchstone for CR 712.4 Modal

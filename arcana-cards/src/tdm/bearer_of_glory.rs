@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bearer of Glory — `{1}{W}` 2/1 Human Soldier.
 //! During your turn, this creature has first strike (GAP: conditional static).
 //! {4}{W}: Creatures you control get +1/+1 until end of turn.

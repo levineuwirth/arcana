@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scream Puff — `{4}{B}` 4/5 Horror with Deathtouch.
 //! "Whenever this creature deals combat damage to a player, create a
 //! Food token."

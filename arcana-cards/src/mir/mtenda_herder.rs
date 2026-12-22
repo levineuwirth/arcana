@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mtenda Herder — `{W}` 1/1 Human Scout with Flanking.
 //! Mirage common; a cheap white flanker that punishes blockers
 //! without flanking by giving them -1/-1 until end of turn.

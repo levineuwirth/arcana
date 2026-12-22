@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Solemn Simulacrum — `{4}` 2/2 colorless Artifact Creature — Golem.
 //! ETB: you may search your library for a basic land card, put it onto the
 //! battlefield tapped, then shuffle. When it dies, you may draw a card.

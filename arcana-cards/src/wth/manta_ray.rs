@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manta Ray — `{1}{U}{U}` 3/3 Fish.
 //! "This creature can't attack unless defending player controls an Island.
 //!  This creature can't be blocked except by blue creatures.

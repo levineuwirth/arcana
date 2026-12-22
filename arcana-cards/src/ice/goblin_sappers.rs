@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Sappers — `{1}{R}` 1/1 Goblin with two activated abilities.
 //! "{R}{R}, {T}: Target creature you control can't be blocked this turn.
 //!  Destroy it and this creature at end of combat."

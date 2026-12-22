@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauntless Scrapbot — `{3}` 3/1 colorless Artifact Creature — Robot.
 //! "When this creature enters, exile each opponent's graveyard. Create a
 //! Lander token. (It's an artifact with '{2}, {T}, Sacrifice this token:

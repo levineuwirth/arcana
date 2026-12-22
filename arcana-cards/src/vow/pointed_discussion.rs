@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pointed Discussion — `{2}{B}` sorcery. "You draw two cards, lose 2
 //! life, then create a Blood token."
 

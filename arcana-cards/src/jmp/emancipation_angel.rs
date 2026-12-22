@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emancipation Angel — `{1}{W}{W}` 3/3 Angel with Flying.
 //! "When this creature enters, return a permanent you control to its owner's hand."
 

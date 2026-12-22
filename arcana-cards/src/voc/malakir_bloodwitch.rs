@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malakir Bloodwitch — `{3}{B}{B}` 4/4 Creature — Vampire Shaman.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ivora, Insatiable Heir — `{1}{R}` 1/1 Legendary Creature — Vampire Warrior.
 //! Trample. When it enters and whenever it deals combat damage to a player,
 //! create a Blood token. Whenever you discard a card, put a +1/+1 counter on it.

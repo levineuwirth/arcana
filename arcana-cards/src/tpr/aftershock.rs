@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aftershock — `{2}{R}{R}` sorcery. "Destroy target artifact,
 //! creature, or land. Aftershock deals 3 damage to you."
 

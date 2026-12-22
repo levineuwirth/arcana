@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torpor Dust — `{2}{U/B}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets -3/-0."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gyre Engineer — `{1}{G}{U}` 1/1 green/blue Vedalken Wizard.
 //! "{T}: Add {G}{U}."
 

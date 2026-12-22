@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cult of Skaro — `{1}{U}{B}{R}` 4/4 Legendary Artifact Creature — Dalek.
 //!
 //! Whenever Cult of Skaro attacks, choose one at random —

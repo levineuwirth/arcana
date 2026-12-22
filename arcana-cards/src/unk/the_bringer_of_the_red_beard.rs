@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Bringer of the Red Beard — `{1}{R}` Legendary 1/1 Human Warrior.
 //!
 //! "When The Bringer of the Red Beard enters, create a red Equipment

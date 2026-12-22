@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prophet of Kruphix — `{3}{G}{U}` 2/3 Human Wizard.
 //! "Untap all creatures and lands you control during each other player's untap
 //! step."

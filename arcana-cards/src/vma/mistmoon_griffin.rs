@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistmoon Griffin — `{3}{W}` 2/2 white Griffin with Flying.
 //! When this creature dies, exile it, then return the top creature card of your
 //! graveyard to the battlefield.

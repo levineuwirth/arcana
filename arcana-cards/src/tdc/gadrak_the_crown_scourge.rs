@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gadrak, the Crown-Scourge — `{2}{R}` Legendary 5/4 Dragon.
 //!
 //! * Flying.

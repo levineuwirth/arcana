@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abyssal Hunter — `{3}{B}` 1/1 black Human Assassin.
 //! "{B}, {T}: Tap target creature. This creature deals damage equal to its
 //! power to that creature."

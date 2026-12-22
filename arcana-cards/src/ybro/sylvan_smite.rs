@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sylvan Smite — `{1}{G}` instant. "Put a +1/+1 counter on target
 //! creature you control if you weren't the starting player. Then that
 //! creature deals damage equal to its power to target creature you

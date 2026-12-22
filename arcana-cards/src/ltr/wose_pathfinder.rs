@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wose Pathfinder — `{1}{G}` 1/1 Human Shaman.
 //! "{T}: Add one mana of any color."
 //! "{6}{G}, {T}: Another target creature gets +3/+3 and gains trample until

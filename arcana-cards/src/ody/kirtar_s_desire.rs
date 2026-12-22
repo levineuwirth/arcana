@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kirtar's Desire — `{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack. Threshold — Enchanted
 //!  creature can't block as long as there are seven or more cards in your

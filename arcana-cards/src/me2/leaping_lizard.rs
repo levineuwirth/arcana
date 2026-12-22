@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leaping Lizard — `{1}{G}{G}` 2/3 Lizard.
 //! `{1}{G}: This creature gets -0/-1 and gains flying until end of turn.`
 

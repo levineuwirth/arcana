@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duskmantle Guildmage — `{U}{B}` 2/2 Human Wizard.
 //! "{1}{U}{B}: Whenever a card is put into an opponent's graveyard from
 //! anywhere this turn, that player loses 1 life."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sandstone Oracle — `{7}` 4/4 colorless Artifact Creature — Sphinx with
 //! Flying. When it enters, choose an opponent; if that player has more
 //! cards in hand than you, draw cards equal to the difference.

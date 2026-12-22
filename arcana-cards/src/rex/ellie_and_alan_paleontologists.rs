@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ellie and Alan, Paleontologists — `{2}{G}{W}{U}` 2/5 Legendary
 //! green/white/blue Human Scientist.
 //! `{T}, Exile a creature card from your graveyard: Discover X, where

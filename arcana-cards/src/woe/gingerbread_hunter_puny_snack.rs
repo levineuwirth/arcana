@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gingerbread Hunter // Puny Snack — `{4}{G}` // `{2}{B}` green Adventure creature.
 //! Creature: 5/5 Giant. When this creature enters, create a Food token.
 //! Adventure (Puny Snack — Instant): Target creature gets -2/-2 until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Korvold, Gleeful Glutton — `{5}{B}{R}{G}` 4/4 Legendary Dragon Noble
 //! with Flying, Trample, Haste. Its cost-reduction static is GAP'd. When
 //! it deals combat damage to a player, put X +1/+1 counters on it and draw

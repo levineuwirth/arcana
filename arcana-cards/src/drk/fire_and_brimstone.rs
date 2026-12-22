@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire and Brimstone — `{3}{W}{W}` instant. Deals 4 damage to target
 //! player who attacked this turn and 4 damage to you. (Attacked-this-
 //! turn predicate not modeled; emit player damage + self damage.)

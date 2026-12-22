@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Banishing Slash — `{W}{W}` sorcery. "Destroy up to one target
 //! artifact, enchantment, or tapped creature. Then if you control an
 //! artifact and an enchantment, create a 2/2 white Samurai creature

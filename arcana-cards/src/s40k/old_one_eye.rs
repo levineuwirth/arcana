@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Old One Eye — `{5}{G}` 6/6 Legendary Creature — Tyranid with
 //! Trample.
 //! "Other creatures you control have trample.

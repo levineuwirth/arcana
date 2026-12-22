@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Khenra Scrapper — `{2}{R}` 2/3 Jackal Warrior with Menace.
 //! "You may exert this creature as it attacks. When you do, it gets
 //! +2/+0 until end of turn."

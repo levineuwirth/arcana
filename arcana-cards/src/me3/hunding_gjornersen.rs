@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hunding Gjornersen — `{3}{W}{U}{U}` 5/4 Legendary Creature — Human Warrior with Rampage 1.
 //! Legends rare (1994); a white-blue multicolor Legendary Human Warrior.
 //!

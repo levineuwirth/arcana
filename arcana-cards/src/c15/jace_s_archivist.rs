@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jace's Archivist — `{1}{U}{U}` 2/2 Vedalken Wizard.
 //! `{U}, {T}: Each player discards their hand, then draws cards equal to the greatest number
 //! of cards a player discarded this way.`

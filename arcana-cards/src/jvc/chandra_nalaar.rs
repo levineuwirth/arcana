@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra Nalaar — `{3}{R}{R}` Legendary Planeswalker — Chandra, starting loyalty 6.
 //!
 //! Loyalty abilities:

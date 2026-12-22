@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brineborn Cutthroat — `{1}{U}` 2/1 Merfolk Pirate with Flash.
 //! "Whenever you cast a spell during an opponent's turn, put a +1/+1 counter
 //! on this creature." (the "during an opponent's turn" timing restriction is

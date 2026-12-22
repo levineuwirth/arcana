@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prowler's Helm — `{2}` artifact — Equipment.
 //! "Equipped creature can't be blocked except by Walls. Equip {2}"
 //! The Equip activation is real; the conditional evasion static has no

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zealous Conscripts — `{4}{R}` 3/3 red Human Warrior.
 //! Haste.
 //! When this creature enters, gain control of target permanent until end of

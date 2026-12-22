@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jund Battlemage — `{2}{R}` 2/2 Human Shaman.
 //! "{B}, {T}: Target player loses 1 life. {G}, {T}: Create a 1/1 green
 //! Saproling creature token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Ancient Dingus — `{2}{R}{G}` 4/4 Legendary Artifact Creature — Elder Construct.
 //!
 //! Oracle:

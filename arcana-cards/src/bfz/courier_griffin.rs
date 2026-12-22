@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Courier Griffin — `{3}{W}` 2/3 Griffin with Flying.
 //! "When this creature enters, you gain 2 life."
 

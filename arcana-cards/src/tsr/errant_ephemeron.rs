@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Errant Ephemeron — `{6}{U}` 4/4 blue Illusion.
 //!
 //! * Flying.

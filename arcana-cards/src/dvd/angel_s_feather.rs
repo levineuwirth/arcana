@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel's Feather — `{2}` artifact (Darksteel, 2004).
 //! "Whenever a player casts a white spell, you may gain 1 life."
 //!

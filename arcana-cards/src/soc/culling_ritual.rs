@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Culling Ritual — `{2}{B}{G}` sorcery. "Destroy each nonland permanent with
 //! mana value 2 or less. Add {B} or {G} for each permanent destroyed this
 //! way."

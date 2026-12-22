@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soldier Replica — `{3}` 1/3 Artifact Creature Soldier.
 //! `{1}{W}, Sacrifice this creature: It deals 3 damage to target attacking or blocking creature.`
 

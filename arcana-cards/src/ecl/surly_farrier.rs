@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surly Farrier — `{1}{G}` 2/2 green Kithkin Citizen.
 //! `{T}: Target creature you control gets +1/+1 and gains vigilance until end of turn. Activate only as a sorcery.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firebending Student — `{1}{R}` 1/2 Human Monk.
 //! Prowess; "Firebending X, where X is this creature's power."
 

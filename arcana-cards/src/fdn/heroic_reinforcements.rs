@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heroic Reinforcements — `{2}{R}{W}` sorcery. "Create two 1/1 white
 //! Soldier creature tokens. Until end of turn, creatures you control
 //! get +1/+1 and gain haste."

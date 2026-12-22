@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eight-and-a-Half-Tails — `{W}{W}` 2/2 Legendary Fox Cleric.
 //! `{1}{W}: Target permanent you control gains protection from white until end of turn.`
 //! `{1}: Target spell or permanent becomes white until end of turn.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Double Cleave — `{1}{R/W}` instant. "Target creature gains double
 //! strike until end of turn."
 

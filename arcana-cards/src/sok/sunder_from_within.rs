@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunder from Within — `{2}{R}{R}` sorcery. Destroy target artifact or
 //! land.
 

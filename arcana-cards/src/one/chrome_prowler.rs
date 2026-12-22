@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chrome Prowler — `{2}{U}` 3/2 Artifact Creature — Phyrexian Cat with Flash.
 //! "When this creature enters, tap target creature an opponent controls."
 

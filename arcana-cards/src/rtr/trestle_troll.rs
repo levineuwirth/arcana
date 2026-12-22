@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trestle Troll — `{1}{B}{G}` 1/4 Troll with Defender and Reach.
 //!
 //! Oracle:

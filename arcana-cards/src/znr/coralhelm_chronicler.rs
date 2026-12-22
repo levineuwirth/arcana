@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coralhelm Chronicler — `{2}{U}` 2/2 Merfolk Wizard.
 //! Whenever you cast a kicked spell, draw a card, then discard a card.
 //!   (GAP — "kicked spell" is not an expressible spell filter.)

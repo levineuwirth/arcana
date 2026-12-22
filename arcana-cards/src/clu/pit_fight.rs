@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pit Fight — `{1}{R/G}` instant. "Target creature you control
 //! fights another target creature." Each deals damage equal to its
 //! power to the other.

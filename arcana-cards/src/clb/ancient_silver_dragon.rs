@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Silver Dragon — `{6}{U}{U}` 8/8 Elder Dragon with Flying.
 //! "Whenever this creature deals combat damage to a player, roll a
 //! d20. Draw cards equal to the result. You have no maximum hand size

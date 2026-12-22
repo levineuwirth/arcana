@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragonlord Kolaghan — `{4}{B}{R}` 6/5 Legendary Elder Dragon with Flying
 //! and Haste.
 //! "Other creatures you control have haste." (static — GAP)

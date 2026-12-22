@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zealot's Conviction — `{W}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets +1/+1. Corrupted —
 //!  As long as an opponent has three or more poison counters, enchanted

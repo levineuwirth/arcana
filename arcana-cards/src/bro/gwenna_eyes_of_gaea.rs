@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gwenna, Eyes of Gaea — `{2}{G}` 2/3 Legendary Elf Druid Scout.
 //! "{T}: Add two mana in any combination of colors. Spend this mana only to
 //! cast creature spells or activate abilities of creature sources. Whenever

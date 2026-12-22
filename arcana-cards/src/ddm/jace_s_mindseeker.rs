@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jace's Mindseeker — `{4}{U}{U}` 4/4 Fish Illusion with Flying.
 //! "When this creature enters, target opponent mills five cards. You may
 //! cast an instant or sorcery spell from among them without paying its

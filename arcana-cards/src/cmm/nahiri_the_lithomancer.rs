@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nahiri, the Lithomancer — `{3}{W}{W}` Legendary Planeswalker — Nahiri,
 //! starting loyalty 3.
 //!

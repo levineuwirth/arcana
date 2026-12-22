@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nashi, Moon Sage's Scion — `{1}{B}{B}` 3/2 Legendary Creature — Rat
 //! Ninja. Black.
 //! Ninjutsu {3}{B} (GAP'd — no KeywordAbility::Ninjutsu variant in the

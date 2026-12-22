@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lost Days — `{4}{U}` instant — Lesson. The owner of target creature
 //! or enchantment puts it into their library second from the top or on
 //! the bottom. You create a Clue token.

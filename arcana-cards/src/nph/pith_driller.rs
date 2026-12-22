@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pith Driller — `{4}{B/P}` 2/4 Artifact Creature — Phyrexian Horror.
 //! "When this creature enters, put a -1/-1 counter on target creature."
 //!

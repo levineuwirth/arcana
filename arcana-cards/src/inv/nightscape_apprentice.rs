@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightscape Apprentice — `{B}` 1/1 Zombie Wizard.
 //! {U}, {T}: Put target creature you control on top of its owner's library.
 //! {R}, {T}: Target creature gains first strike until end of turn.

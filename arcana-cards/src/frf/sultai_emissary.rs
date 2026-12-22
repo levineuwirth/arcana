@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sultai Emissary — `{1}{B}` 1/1 black creature. "When this creature dies,
 //! manifest the top card of your library." Keyword `Manifest` listed on
 //! Scryfall but not in the supported keyword list; emitting `keywords: vec![]`.

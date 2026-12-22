@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daggerback Basilisk — `{2}{G}` 2/2 Basilisk with Deathtouch.
 //! A green Basilisk; any damage it deals to a creature destroys it.
 //!

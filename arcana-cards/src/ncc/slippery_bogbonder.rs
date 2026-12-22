@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slippery Bogbonder — `{3}{G}` 3/3 green Human Druid with Flash and
 //! Hexproof. When it enters, put a hexproof counter on target creature, then
 //! move any number of counters from among creatures you control onto that

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Collector's Vault — `{2}` artifact.
 //! "{2}, {T}: Draw a card, then discard a card. Create a Treasure
 //! token."

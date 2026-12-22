@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Allied Reinforcements — `{3}{W}` sorcery. Create two 2/2 white
 //! Knight Ally creature tokens.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whisper Squad — `{B}` 1/1 black Human Soldier.
 //! "{1}{B}: Search your library for a card named Whisper Squad, put it onto the
 //! battlefield tapped, then shuffle."

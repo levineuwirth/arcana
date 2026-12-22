@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celestial Gatekeeper — `{3}{W}{W}` 2/2 Bird Cleric with Flying.
 //!
 //! "When this creature dies, exile it, then return up to two target

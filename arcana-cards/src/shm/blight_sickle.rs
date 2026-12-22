@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blight Sickle — `{2}` artifact — Equipment (Shadowmoor, 2008).
 //! "Equipped creature gets +1/+0 and has wither." and "Equip {2}".
 //! The +1/+0 static is installed as an attached-P/T continuous effect;

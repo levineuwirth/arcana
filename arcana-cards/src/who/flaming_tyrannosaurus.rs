@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flaming Tyrannosaurus — `{5}{R}{R}` 5/5 red Dinosaur with Menace.
 //! "Menace. Paradox — Whenever you cast a spell from anywhere other than
 //! your hand, this creature deals 3 damage to any target. Then put a +1/+1

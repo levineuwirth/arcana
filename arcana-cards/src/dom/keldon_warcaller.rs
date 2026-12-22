@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keldon Warcaller — `{1}{R}` 2/2 red Human Warrior.
 //! "Whenever this creature attacks, put a lore counter on target Saga you control."
 

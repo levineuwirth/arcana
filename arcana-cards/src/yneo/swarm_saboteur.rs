@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swarm Saboteur — `{1}{B}` 2/2 Human Ninja with Deathtouch.
 //! Ninjutsu {B} (not an expressible keyword — GAP'd).
 //! "Whenever this creature deals combat damage to a player, conjure a

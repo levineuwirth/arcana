@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Epic Downfall — `{1}{B}` sorcery. "Exile target creature with mana
 //! value 3 or greater."
 

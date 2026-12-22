@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Realm-Scorcher Hellkite — `{4}{R}{R}` 4/6 Dragon with Flying and Haste.
 //!
 //! Oracle:

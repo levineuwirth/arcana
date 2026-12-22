@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quill-Slinger Boggart — `{3}{B}` 3/2 black creature. "Whenever a player casts
 //! a Kithkin spell, you may have target player lose 1 life."
 

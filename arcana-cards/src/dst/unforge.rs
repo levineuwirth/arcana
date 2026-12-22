@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unforge — `{2}{R}` instant. "Destroy target Equipment. If that
 //! Equipment was attached to a creature, Unforge deals 2 damage to that
 //! creature."

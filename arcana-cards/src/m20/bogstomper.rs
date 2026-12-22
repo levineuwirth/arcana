@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bogstomper — vanilla 6/5 black creature for `{4}{B}{B}`.
 //! A Beast with no abilities; pure stats.
 

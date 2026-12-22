@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Equilibrium — `{1}{U}{U}` enchantment (Exodus, 1998).
 //! "Whenever you cast a creature spell, you may pay {1}. If you do, return
 //! target creature to its owner's hand."

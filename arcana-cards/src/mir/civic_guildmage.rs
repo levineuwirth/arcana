@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Civic Guildmage — `{W}` 1/1 Human Wizard.
 //! "{G}, {T}: Target creature gets +0/+1 until end of turn.
 //!  {U}, {T}: Put target creature you control on top of its owner's library."

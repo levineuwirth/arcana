@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Withering Torment — `{2}{B}` instant. "Destroy target creature or
 //! enchantment. You lose 2 life."
 

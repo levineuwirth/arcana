@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slumbering Cerberus — `{1}{R}` 4/2 Dog.
 //! "This creature doesn't untap during your untap step."
 //! "Morbid — At the beginning of each end step, if a creature died this turn,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fear of Fear Itself — `{2}{B}{B}` 4/4 black Enchantment Creature — Nightmare.
 //! "{2}: Target creature gains fear until end of turn."
 

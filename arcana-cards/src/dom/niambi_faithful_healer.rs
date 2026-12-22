@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Niambi, Faithful Healer — `{1}{W}{U}` 2/2 Legendary white/blue Human Cleric.
 //! "When Niambi enters, you may search your library and/or graveyard for a
 //! card named Teferi, Timebender, reveal it, and put it into your hand. If

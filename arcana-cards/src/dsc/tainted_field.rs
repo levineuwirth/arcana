@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tainted Field — nonbasic land (Torment).
 //! "{T}: Add {C}." and "{T}: Add {W} or {B}. Activate only if you
 //! control a Swamp."

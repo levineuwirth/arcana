@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brass-Talon Chimera — `{4}` 2/2 colorless Artifact Creature — Chimera.
 //! First strike.
 //! Sacrifice this creature: Put a +2/+2 counter on target Chimera creature.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scryb Sprites — `{G}` 1/1 Faerie with Flying.
 //! A classic green one-drop flyer from Alpha; the
 //! smallest evasive threat in the color and a staple

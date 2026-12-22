@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krovikan Sorcerer — `{2}{U}` 1/1 Human Wizard Sorcerer.
 //!
 //! Oracle:

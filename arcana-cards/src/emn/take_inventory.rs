@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Take Inventory — `{1}{U}` sorcery. Draw a card, then draw cards equal to
 //! the number of cards named Take Inventory in your graveyard.
 

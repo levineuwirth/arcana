@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exuberant Wolfbear — `{3}{G}` 4/4 green creature (Wolf Bear).
 //! "Whenever this creature attacks, you may change the base power and
 //! toughness of target Human you control to this creature's power and

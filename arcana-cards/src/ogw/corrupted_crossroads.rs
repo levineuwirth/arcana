@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corrupted Crossroads — nonbasic land.
 //! "{T}: Add {C}." and "{T}, Pay 1 life: Add one mana of any color.
 //! Spend this mana only to cast a spell with devoid." The any-color

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sandblast — `{2}{W}` instant. "Sandblast deals 5 damage to target
 //! attacking or blocking creature." The combat-state restriction is
 //! enforced via `ObjectFilter::creature().attacking_or_blocking_only()`.

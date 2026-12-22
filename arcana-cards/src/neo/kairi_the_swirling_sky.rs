@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kairi, the Swirling Sky — `{4}{U}{U}` 6/6 Legendary Dragon Spirit.
 //!
 //! Flying, ward {3}

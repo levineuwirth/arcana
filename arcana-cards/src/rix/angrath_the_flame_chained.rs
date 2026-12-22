@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angrath, the Flame-Chained — `{3}{B}{R}` Legendary Planeswalker — Angrath, loyalty 6.
 //!
 //! +1: Each opponent discards a card and loses 2 life.

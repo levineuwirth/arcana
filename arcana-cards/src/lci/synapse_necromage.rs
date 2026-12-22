@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Synapse Necromage — `{2}{B}` 3/1 black creature (Fungus Wizard).
 //! "When this creature dies, create two 1/1 black Fungus creature
 //! tokens with 'This token can't block.'"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreamcatcher — `{U}` 1/1 Creature — Spirit.
 //! "Whenever you cast a Spirit or Arcane spell, you may sacrifice this creature. If you do, draw a card."
 //! GAP: Spirit/Arcane type filter not expressible; using Any-caster SpellCast as closest.

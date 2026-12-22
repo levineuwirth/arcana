@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Person of Interest — `{3}{R}` 2/2 Human Rogue.
 //! Keywords: Suspect (not in catalog — keywords: vec![])
 //! "When this creature enters, suspect it. Create a 2/2 white and

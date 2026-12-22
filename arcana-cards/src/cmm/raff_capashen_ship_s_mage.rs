@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raff Capashen, Ship's Mage — `{2}{W}{U}` 3/3 Legendary Human Wizard.
 //! Flash and Flying. The static "you may cast historic spells as though they
 //! had flash" is GAP'd (no static-casting-permission primitive).

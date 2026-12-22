@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dega Sanctuary — `{2}{W}` enchantment (Apocalypse, 2001).
 //! "At the beginning of your upkeep, if you control a black or red
 //! permanent, you gain 2 life. If you control a black permanent and a

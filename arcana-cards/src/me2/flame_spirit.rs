@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flame Spirit — `{4}{R}` 2/3 red Elemental Spirit. "{R}: This creature gets
 //! +1/+0 until end of turn."
 

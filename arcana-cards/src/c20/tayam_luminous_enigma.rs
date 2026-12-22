@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tayam, Luminous Enigma — `{1}{W}{B}{G}` 3/3 Legendary Nightmare Beast.
 //! "Each other creature you control enters with an additional vigilance counter
 //!  on it."

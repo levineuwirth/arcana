@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soldier of the Pantheon — `{W}` 2/1 Human Soldier.
 //! "Protection from multicolored" (Protection not supported — GAP'd)
 //! "Whenever an opponent casts a multicolored spell, you gain 1 life."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tarfire — `{R}` Kindred Instant — Goblin. "Tarfire deals 2 damage
 //! to any target." Kindred typeline is not in the catalog; emit a
 //! plain INSTANT and GAP the Kindred / Goblin tribal type.

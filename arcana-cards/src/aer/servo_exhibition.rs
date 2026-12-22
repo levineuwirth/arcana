@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Servo Exhibition — Aether Revolt uncommon. `{1}{W}` sorcery,
 //! "Create two 1/1 colorless Servo artifact creature tokens." The
 //! seed's touchstone for CR 111 / CR 704.5d token creation: a pure

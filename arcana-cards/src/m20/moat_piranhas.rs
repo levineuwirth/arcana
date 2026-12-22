@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moat Piranhas — `{1}{U}` 3/3 Fish with Defender.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stadium Tidalmage — `{2}{U}{R}` 4/4 Djinn Sorcerer. "Whenever this
 //! creature enters or attacks, you may draw a card. If you do,
 //! discard a card." Two triggered abilities sharing one effect fn:

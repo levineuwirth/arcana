@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Architect of the Untamed — `{2}{G}` 2/3 Elf Artificer Druid.
 //! "Landfall — Whenever a land you control enters, you get {E}."
 //! "Pay eight {E}: Create a 6/6 colorless Beast artifact creature token."

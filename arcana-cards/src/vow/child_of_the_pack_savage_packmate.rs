@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Child of the Pack // Savage Packmate — `{2}{R}{G}` Human Werewolf 2/5.
 //! Front face: `{2}{R}{G}`: Create a 2/2 green Wolf creature token.
 //! Daybound (GAP: day/night cycle not modeled).

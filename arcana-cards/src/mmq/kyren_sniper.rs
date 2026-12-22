@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kyren Sniper — `{2}{R}` 1/1 red Goblin.
 //! "At the beginning of your upkeep, you may have this creature deal
 //! 1 damage to target player or planeswalker."

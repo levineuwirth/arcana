@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geist of Regret — `{4}{U}` 5/5 Creature — Spirit.
 //!
 //! * Flying.

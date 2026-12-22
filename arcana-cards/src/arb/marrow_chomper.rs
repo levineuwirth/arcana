@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marrow Chomper — `{3}{B}{G}` 3/3 Zombie Lizard with Devour 2.
 //! "Devour 2 (As this creature enters, you may sacrifice any number of
 //!  creatures. It enters with twice that many +1/+1 counters on it.)"

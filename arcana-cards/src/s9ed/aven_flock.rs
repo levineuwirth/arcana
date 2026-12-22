@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Flock — `{4}{W}` 2/3 Bird Soldier with Flying.
 //! {W}: This creature gets +0/+1 until end of turn.
 

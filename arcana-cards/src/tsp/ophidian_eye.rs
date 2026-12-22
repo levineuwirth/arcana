@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ophidian Eye — `{2}{U}` enchantment — Aura.
 //! "Flash.
 //! Enchant creature.

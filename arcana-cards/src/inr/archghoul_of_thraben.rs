@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archghoul of Thraben — `{2}{B}` 3/2 black Creature — Zombie Cleric.
 //! "Whenever this creature or another Zombie you control dies, look at the top card of your
 //! library. If it's a Zombie card, you may reveal it and put it into your hand. If you don't

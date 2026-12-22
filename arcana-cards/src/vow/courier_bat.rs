@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Courier Bat — `{2}{B}` 2/2 Bat.
 //! Flying.
 //! When this creature enters, if you gained life this turn, return up to

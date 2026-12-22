@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Penumbra Spider — `{2}{G}{G}` 2/4 green Spider with Reach.
 //! "When this creature dies, create a 2/4 black Spider creature token
 //! with reach."

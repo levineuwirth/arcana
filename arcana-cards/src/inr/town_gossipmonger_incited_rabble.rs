@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Town Gossipmonger // Incited Rabble — `{W}` Human 1/1 transform creature.
 //! Front face: `{T}, Tap an untapped creature you control: Transform this creature.`
 //! Back face (Incited Rabble): `This creature attacks each combat if able.`

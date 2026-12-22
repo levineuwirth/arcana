@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Fat Chocobo — `{4}{G}` green Enchantment Creature — Saga Bird. 4/4. 4 chapters.
 //! I — Wark — Create a 2/2 green Bird creature token with "Whenever a land you control enters, this token gets +1/+0 until end of turn."
 //! II, III, IV — Kerplunk — Creatures you control gain trample until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulblade Corrupter — `{4}{B}` 3/3 Human Warrior.
 //! Deathtouch.
 //! Partner with Soulblade Renewer (ETB: target player may tutor Soulblade

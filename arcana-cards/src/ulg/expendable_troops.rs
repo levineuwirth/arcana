@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Expendable Troops — `{1}{W}` 2/1 white Human Soldier.
 //! "{T}, Sacrifice this creature: It deals 2 damage to target attacking or blocking creature."
 //! The combat-state restriction is expressed via

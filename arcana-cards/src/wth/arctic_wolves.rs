@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arctic Wolves — `{3}{G}{G}` 4/5 green Wolf.
 //! Cumulative upkeep {2} (GAP: not an expressible keyword/cost on this card class).
 //! "When this creature enters, draw a card."

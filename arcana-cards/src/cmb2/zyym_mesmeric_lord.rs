@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zyym, Mesmeric Lord — `{1}{U}{B}{B}` 3/4 Legendary Vampire Wizard with
 //! Flying and Deathtouch.
 //! ETB: "target opponent ... discards the most recently revealed card."

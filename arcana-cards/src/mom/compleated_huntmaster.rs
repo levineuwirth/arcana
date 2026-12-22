@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Compleated Huntmaster — `{2}{B}` 2/3 black Phyrexian Elf Warrior.
 //! "{1}, {T}, Sacrifice another creature or artifact: Incubate 3."
 

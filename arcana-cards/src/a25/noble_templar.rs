@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noble Templar — `{5}{W}` 3/6 Human Cleric Soldier.
 //! Vigilance.
 //! Plainscycling {2} — modeled as generic Cycling {2} (the type-search

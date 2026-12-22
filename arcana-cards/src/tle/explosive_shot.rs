@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Explosive Shot — `{1}{R}` sorcery. "Explosive Shot deals 4 damage to
 //! target creature."
 

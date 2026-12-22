@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venomspout Brackus — `{6}{G}` 5/5 Beast. Morph {3}{G}{G}.
 //! {1}{G}, {T}: deals 5 damage to target attacking or blocking creature with
 //! flying.

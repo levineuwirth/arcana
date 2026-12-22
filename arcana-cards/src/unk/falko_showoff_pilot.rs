@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Falko, Showoff Pilot — `{U}{R}{W}` 3/3 Legendary Bird Pilot (U/R/W).
 //!
 //! Oracle:

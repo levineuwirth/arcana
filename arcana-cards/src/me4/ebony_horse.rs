@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ebony Horse — `{3}` artifact (Arabian Nights).
 //! "{2}, {T}: Untap target attacking creature you control. Prevent all
 //! combat damage that would be dealt to and dealt by that creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inventive Wingsmith — `{2}{W}` 2/4 white Dwarf Artificer creature.
 //! "At the beginning of your end step, if you haven't cast a spell from your hand this turn
 //! and this creature doesn't have a flying counter on it, put a flying counter on it."

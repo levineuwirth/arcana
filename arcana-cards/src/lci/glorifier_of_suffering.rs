@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glorifier of Suffering — `{2}{W}` 3/2 Vampire Soldier.
 //! "When this creature enters, you may sacrifice another creature or
 //! artifact. When you do, put a +1/+1 counter on each of up to two

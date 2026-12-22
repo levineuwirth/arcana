@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slaughter-Priest of Mogis — `{B}{R}` 2/2 Creature — Minotaur Shaman.
 //! "Whenever you sacrifice a permanent, this creature gets +2/+0 until end of turn.
 //!  {2}, Sacrifice another creature or an enchantment: This creature gains first strike

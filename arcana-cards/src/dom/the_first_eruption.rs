@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The First Eruption — `{2}{R}` Enchantment — Saga
 //!
 //! I — Deals 1 damage to each creature without flying.

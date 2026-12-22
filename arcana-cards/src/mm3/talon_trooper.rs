@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talon Trooper — `{1}{W}{U}` 2/3 Bird Scout with Flying.
 //!
 //! # Rules references

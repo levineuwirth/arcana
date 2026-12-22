@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Growth Spasm — `{2}{G}` sorcery. "Search your library for a basic land
 //! card, put it onto the battlefield tapped, then shuffle. Create a 0/1
 //! colorless Eldrazi Spawn creature token. It has 'Sacrifice this token:

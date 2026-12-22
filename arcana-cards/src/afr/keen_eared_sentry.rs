@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keen-Eared Sentry — `{1}{W}` 2/1 white Human Soldier.
 //!
 //! * "You have hexproof." — a static granting hexproof to the player; not

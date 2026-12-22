@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghost Warden — `{1}{W}` 1/1 white Spirit.
 //! "{T}: Target creature gets +1/+1 until end of turn."
 

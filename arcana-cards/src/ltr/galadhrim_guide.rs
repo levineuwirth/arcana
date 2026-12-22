@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Galadhrim Guide — `{3}{G}` 3/4 green creature. "When this creature enters,
 //! scry 2." Keyword `Scry` is not in the supported keyword list; emitting
 //! `keywords: vec![]`.

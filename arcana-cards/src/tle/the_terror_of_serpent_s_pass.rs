@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Terror of Serpent's Pass — `{5}{U}{U}` 8/8 Legendary Serpent with Hexproof.
 //! This creature can't be the target of spells or abilities your
 //! opponents control.

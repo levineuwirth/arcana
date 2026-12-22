@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Michiko's Reign of Truth // Portrait of Michiko (transforming Saga).
 //!
 //! Front: Enchantment — Saga, {1}{W}, white.

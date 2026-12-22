@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Circuit Mender — `{3}` 2/3 colorless Artifact Creature — Insect.
 //! "When Circuit Mender enters, you gain 3 life."
 //! "When Circuit Mender leaves the battlefield, draw a card."

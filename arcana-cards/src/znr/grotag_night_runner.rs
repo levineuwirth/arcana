@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grotag Night-Runner — `{2}{R}` 2/3 red Goblin Rogue. "Whenever this
 //! creature deals combat damage to a player, exile the top card of your
 //! library. You may play that card this turn."

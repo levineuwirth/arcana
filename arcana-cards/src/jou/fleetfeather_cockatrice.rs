@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fleetfeather Cockatrice — `{3}{G}{U}` 3/3 Cockatrice with Flash, Flying,
 //! Deathtouch. "{5}{G}{U}: Monstrosity 3." There is no Monstrosity effect, so
 //! the becomes-monstrous flag is GAP'd; the mechanical payload (put three

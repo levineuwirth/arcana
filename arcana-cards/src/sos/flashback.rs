@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flashback — `{R}` instant, "Target instant or sorcery card in your graveyard gains flashback
 //! until end of turn. The flashback cost is equal to its mana cost. (You may cast that card from
 //! your graveyard for its flashback cost. Then exile it.)"

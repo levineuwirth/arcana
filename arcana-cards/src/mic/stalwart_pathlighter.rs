@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stalwart Pathlighter — `{2}{W}` 3/1 Creature — Human Soldier.
 //!
 //! Oracle:

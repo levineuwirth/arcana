@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wirewood Guardian — `{5}{G}{G}` 6/6 Elf Mutant with Cycling `{2}` (forestcycling).
 //! A massive elf mutant of the Wirewood forest; can be cycled to search for a Forest.
 //!

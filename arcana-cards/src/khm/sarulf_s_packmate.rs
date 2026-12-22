@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarulf's Packmate — `{3}{G}` 3/3 Creature — Wolf.
 //! "When this creature enters, draw a card.
 //!  Foretell {1}{G}"

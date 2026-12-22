@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Irencrag — `{2}` Legendary Artifact.
 //! "{T}: Add {C}." and "Whenever a legendary creature you control
 //! enters, you may have The Irencrag become a legendary Equipment

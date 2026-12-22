@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Pathcutter — `{3}{G}` 1/2 Elf Scout.
 //! `{2}{G}: Target Elf creature gains forestwalk until end of turn.`
 //! Forestwalk = `KeywordAbility::Landwalk(Forest_subtype_id)`.

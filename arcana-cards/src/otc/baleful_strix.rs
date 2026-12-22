@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baleful Strix — `{U}{B}` 1/1 Artifact Creature — Bird.
 //!
 //! Flying, deathtouch.

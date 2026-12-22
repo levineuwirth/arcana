@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fell Stinger — `{2}{B}` 3/2 Zombie Scorpion with Deathtouch.
 //! Exploit: ETB sacrifice a creature, then target player draws two cards and
 //! loses 2 life. Modeled as one ETB trigger (the "may" / reflexive

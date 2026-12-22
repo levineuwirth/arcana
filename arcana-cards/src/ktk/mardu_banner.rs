@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mardu Banner — `{3}` artifact.
 //! "{T}: Add {R}, {W}, or {B}." and "{R}{W}{B}, {T}, Sacrifice this
 //! artifact: Draw a card."

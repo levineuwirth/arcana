@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hall of Oracles — nonbasic land.
 //! "{T}: Add {C}."
 //! "{1}, {T}: Add one mana of any color."

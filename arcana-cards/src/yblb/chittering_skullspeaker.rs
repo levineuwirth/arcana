@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chittering Skullspeaker — `{1}{B}` 1/1 Squirrel Warlock.
 //!
 //! Oracle:

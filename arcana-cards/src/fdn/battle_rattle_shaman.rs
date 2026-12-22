@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battle-Rattle Shaman — `{3}{R}` 2/2 red Goblin Shaman. "At the
 //! beginning of combat on your turn, you may have target creature get
 //! +2/+0 until end of turn."

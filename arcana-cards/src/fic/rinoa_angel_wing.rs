@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rinoa, Angel Wing — `{2}{W}` 2/4 Legendary Human Rebel Warlock.
 //! * "At the beginning of combat on your turn, creatures you control
 //!   with flying get +1/+1 and gain vigilance until end of turn."

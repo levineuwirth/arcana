@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loxodon Restorer — `{4}{W}{W}` 3/4 Elephant Cleric (W).
 //! Convoke (not in the supported keyword surface — GAP).
 //! When this creature enters, you gain 4 life.

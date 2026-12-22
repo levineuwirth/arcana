@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hidden Guerrillas — `{G}` enchantment.
 //! "When an opponent casts an artifact spell, if this permanent is an
 //! enchantment, it becomes a 5/3 Soldier creature with trample."

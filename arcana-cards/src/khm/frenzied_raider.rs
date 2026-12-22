@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frenzied Raider — `{1}{R}` 2/2 red Demon Berserker creature.
 //! "Whenever you activate a boast ability, put a +1/+1 counter on this creature."
 //! GAP: trigger — "activate a boast ability" is not a TriggerCondition variant;

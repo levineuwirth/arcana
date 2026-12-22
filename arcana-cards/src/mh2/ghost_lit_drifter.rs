@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghost-Lit Drifter — `{2}{U}` 2/2 Spirit with Flying.
 //! "{2}{U}: Another target creature gains flying until end of turn."
 //! "Channel — {X}{U}, Discard this card: X target creatures gain flying

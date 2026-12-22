@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seasoned Hallowblade — `{1}{W}` 3/1 Human Warrior.
 //! `Discard a card:` Tap this creature. It gains indestructible until end
 //! of turn.

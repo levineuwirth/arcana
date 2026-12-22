@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warleader's Helix — `{2}{R}{W}` instant. Deals 4 damage to any target;
 //! you gain 4 life.
 

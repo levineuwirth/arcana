@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Flux — `{2}{R}{R}` Enchantment — Saga
 //!
 //! I — Deals 4 damage to target creature an opponent controls.

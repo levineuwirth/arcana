@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veteran Warleader — `{1}{G}{W}` */* Human Soldier Ally.
 //! Veteran Warleader's power and toughness are each equal to the number of
 //! creatures you control.

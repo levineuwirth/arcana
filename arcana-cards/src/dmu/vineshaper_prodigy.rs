@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vineshaper Prodigy — `{1}{G}` 2/2 Elf Druid.
 //! Kicker {1}{U}. (GAP — Kicker not in usable keyword surface)
 //! When this creature enters, if it was kicked, look at the top three cards of

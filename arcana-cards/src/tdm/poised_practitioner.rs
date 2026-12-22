@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Poised Practitioner — `{2}{W}` 2/3 Human Monk.
 //! "Flurry — Whenever you cast your second spell each turn, put a +1/+1 counter
 //! on this creature. Scry 1."

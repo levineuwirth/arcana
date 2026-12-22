@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabal Pit — nonbasic land. "{T}: Add {B}. This land deals 1
 //! damage to you." and "Threshold — {B}, {T}, Sacrifice this land:
 //! Target creature gets -2/-2 until end of turn. Activate only if

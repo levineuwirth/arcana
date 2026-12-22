@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boggart Shenanigans — `{2}{R}` Kindred Enchantment — Goblin.
 //! "Whenever another Goblin you control is put into a graveyard from
 //! the battlefield, you may have this enchantment deal 1 damage to

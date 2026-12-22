@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blooming Cactusfolk — `{3}{G}{G}` 5/5 Plant Druid.
 //! Trample.
 //! At the beginning of your end step, nonland cards in your hand perpetually

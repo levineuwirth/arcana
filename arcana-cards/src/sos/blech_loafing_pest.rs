@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blech, Loafing Pest — `{1}{B}{G}` 3/4 Legendary Pest.
 //! "Whenever you gain life, put a +1/+1 counter on each Pest, Bat,
 //! Insect, Snake, and Spider you control."

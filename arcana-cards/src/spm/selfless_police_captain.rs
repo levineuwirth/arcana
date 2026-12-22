@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selfless Police Captain — `{1}{W}` 1/1 Creature — Human Detective.
 //!
 //! * "This creature enters with a +1/+1 counter on it." — modeled as an ETB

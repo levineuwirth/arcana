@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindwhisker — `{2}{U}` 3/2 blue Rat Wizard.
 //!
 //! At the beginning of your upkeep, surveil 1.

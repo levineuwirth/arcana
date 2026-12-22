@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Karsus // Refraction Elemental — {2}{R}{R} Battle — Siege (red).
 //!
 //! Front (Siege): When this Siege enters, it deals 3 damage to each creature

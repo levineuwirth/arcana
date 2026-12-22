@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rimehorn Aurochs — `{4}{G}` 3/3 Snow Creature — Aurochs with Trample.
 //! "Whenever this creature attacks, it gets +1/+0 until end of turn for each
 //! other attacking Aurochs."

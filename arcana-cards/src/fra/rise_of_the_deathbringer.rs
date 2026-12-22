@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rise of the Deathbringer — `{4}{B}` Instant.
 //! "Choose one —
 //! • Draw cards equal to the greatest power among creatures you control.

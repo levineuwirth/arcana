@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akki Raider — `{1}{R}` 2/1 Goblin Warrior.
 //! "Whenever a land is put into a graveyard from the battlefield, this
 //! creature gets +1/+0 until end of turn."

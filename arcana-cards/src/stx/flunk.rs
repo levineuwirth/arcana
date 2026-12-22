@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flunk — `{1}{B}` instant. Target creature gets -X/-X until end of
 //! turn, X = 7 minus that creature's controller's hand size.
 

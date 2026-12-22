@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teacher's Pest — `{B}{G}` 1/1 Skeleton Pest with Menace.
 //! Whenever this creature attacks, you gain 1 life.
 //! `{B}{G}: Return this card from your graveyard to the battlefield tapped.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Planetary Annihilation — `{3}{R}{R}` sorcery. Each player chooses
 //! six lands they control then sacrifices the rest; deals 6 to each
 //! creature.

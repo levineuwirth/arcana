@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Colossus — `{7}` 8/8 Artifact Creature — Phyrexian Golem
 //! (colorless).
 //! "This creature doesn't untap during your untap step.

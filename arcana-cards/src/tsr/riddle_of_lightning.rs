@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riddle of Lightning — `{3}{R}{R}` instant. "Choose any target.
 //! Scry 3, then reveal the top card of your library. Riddle of
 //! Lightning deals damage equal to that card's mana value to that

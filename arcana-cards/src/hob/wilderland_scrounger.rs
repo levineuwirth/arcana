@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wilderland Scrounger — `{4}{G}` 3/6 Wolf.
 //! "Ferocious — Whenever this creature attacks while you control a creature
 //! with power 4 or greater, put a +1/+1 counter on each creature you control."

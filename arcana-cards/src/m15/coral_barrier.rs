@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coral Barrier — `{2}{U}` 1/3 Wall.
 //!
 //! Defender.

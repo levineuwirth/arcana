@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burrenton Shield-Bearers — `{4}{W}` 3/3 Creature — Kithkin Soldier.
 //! "Whenever this creature attacks, target creature gets +0/+3 until end of turn."
 

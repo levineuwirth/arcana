@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slithering Shade — `{B}` 0/1 Shade with Defender.
 //! "{B}: This creature gets +1/+1 until end of turn."
 //! "Hellbent — This creature can attack as though it didn't have defender as long

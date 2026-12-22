@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prowcatcher Specialist — `{1}{R}` 2/1 Goblin Warrior (R) with Haste.
 //! Exhaust — {3}{R}: Put two +1/+1 counters on this creature.
 //! (Exhaust = activate only once ever; that once-only restriction is GAP'd —

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noxious Hatchling — `{3}{B/G}` 6/6 Elemental (black/green).
 //! "This creature enters with four -1/-1 counters on it." — GAP: no
 //!  enters-with-counters primitive in the available surface.

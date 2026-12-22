@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rend Spirit — `{2}{B}` instant. "Destroy target Spirit."
 
 use arcana_core::effects::Effect;

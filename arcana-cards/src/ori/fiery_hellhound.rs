@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fiery Hellhound — `{1}{R}{R}` 2/2 red Elemental Dog.
 //! "{R}: This creature gets +1/+0 until end of turn."
 

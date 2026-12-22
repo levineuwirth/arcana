@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prosperous Bandit — `{2}{R}` 2/2 Raccoon Rogue.
 //!
 //! * Offspring {1}, First strike. (Scryfall "Treasure" is a token tag,

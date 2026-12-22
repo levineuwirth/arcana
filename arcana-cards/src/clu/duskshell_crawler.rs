@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duskshell Crawler — `{1}{G}` 0/3 Creature — Insect.
 //! "When this creature enters, put a +1/+1 counter on target creature."
 //! "Each creature you control with a +1/+1 counter on it has trample."

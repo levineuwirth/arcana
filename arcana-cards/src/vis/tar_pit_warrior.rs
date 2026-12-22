@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tar Pit Warrior — `{2}{B}` 3/4 black Cyclops Warrior.
 //! "When this creature becomes the target of a spell or ability, sacrifice it."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani, Nacatl Pariah // Ajani, Nacatl Avenger — `{1}{W}` Legendary Creature // Legendary PW.
 //!
 //! Front: Legendary Creature — Cat Warrior 1/2

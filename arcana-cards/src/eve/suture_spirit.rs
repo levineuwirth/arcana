@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suture Spirit — `{1}{W}` 1/1 Spirit with Flying.
 //! "{W/B}{W/B}{W/B}: Regenerate target creature."
 

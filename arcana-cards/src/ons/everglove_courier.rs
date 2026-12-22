@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Everglove Courier — `{2}{G}` 2/1 green Creature — Elf.
 //! You may choose not to untap this creature during your untap step.
 //! {2}{G}, {T}: Target Elf creature gets +2/+2 and has trample for as long

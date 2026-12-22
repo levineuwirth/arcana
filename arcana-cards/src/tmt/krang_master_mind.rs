@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krang, Master Mind — `{6}{U}{U}` 1/4 Legendary Artifact Creature — Utrom
 //! Warrior.
 //! "When Krang enters, if you have fewer than four cards in hand, draw cards

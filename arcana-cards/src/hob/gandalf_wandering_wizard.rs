@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gandalf, Wandering Wizard — `{4}{U}` 4/5 Legendary Avatar Wizard with Ward {3}.
 //! "Ward {3}
 //! {6}: Gandalf's owner shuffles him into their library and draws three cards."

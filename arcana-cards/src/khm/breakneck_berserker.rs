@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Breakneck Berserker — `{2}{R}` 3/2 Dwarf Berserker with Haste.
 //!
 //! # Rules references

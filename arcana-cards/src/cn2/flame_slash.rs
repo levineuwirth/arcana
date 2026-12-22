@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flame Slash — `{R}` sorcery. "Flame Slash deals 4 damage to target
 //! creature."
 

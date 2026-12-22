@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rasputin, the Oneiromancer — `{1}{W}{U}` 4/1 Legendary Human Wizard.
 //! ETB: a dream counter for each opponent + each opponent makes a Goblin.
 //! Two tap activations spend dream counters; the variable-count mana

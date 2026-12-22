@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thoughtweft Charge — `{1}{G}` instant. "Target creature gets +3/+3
 //! until end of turn. If a creature entered the battlefield under
 //! your control this turn, draw a card." The conditional draw is gated

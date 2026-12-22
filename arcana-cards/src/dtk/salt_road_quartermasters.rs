@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Salt Road Quartermasters — `{2}{G}` 1/1 Human Soldier.
 //! Enters with two +1/+1 counters on it (modeled as an ETB counter add).
 //! {2}{G}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on

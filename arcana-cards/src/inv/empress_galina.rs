@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Empress Galina — `{3}{U}{U}` 1/3 Legendary blue Merfolk Noble.
 //! `{U}{U}, {T}: Gain control of target legendary permanent.`
 

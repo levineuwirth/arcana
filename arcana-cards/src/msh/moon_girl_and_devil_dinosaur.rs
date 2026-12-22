@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moon Girl and Devil Dinosaur — `{1}{G}{U}` 2/2 Legendary Creature —
 //! Human Dinosaur Hero.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Misthollow Griffin — `{2}{U}{U}` 3/3 Creature — Griffin.
 //! Flying.
 //! "You may cast this card from exile."

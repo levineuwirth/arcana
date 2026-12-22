@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eyeblight Cullers — `{4}{B}` 3/3 black creature. "When this creature dies,
 //! create three 1/1 green Elf Warrior creature tokens, then mill three cards."
 

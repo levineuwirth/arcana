@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burdened Stoneback — `{1}{W}` 4/4 Giant Warrior.
 //! "This creature enters with two -1/-1 counters on it."
 //! "{1}{W}, Remove a counter from this creature: Target creature gains

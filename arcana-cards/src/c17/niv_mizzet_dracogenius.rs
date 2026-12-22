@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Niv-Mizzet, Dracogenius — `{2}{U}{U}{R}{R}` 5/5 Legendary Dragon Wizard.
 //! "Flying. Whenever Niv-Mizzet deals damage to a player, you may draw a card.
 //! {U}{R}: Niv-Mizzet deals 1 damage to any target."

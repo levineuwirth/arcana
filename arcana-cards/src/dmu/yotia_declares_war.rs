@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yotia Declares War — `{1}{R}` red Enchantment — Saga.
 //! Read ahead (choose a chapter). Three chapters:
 //! I — Create a 0/2 colorless Thopter artifact creature token with flying

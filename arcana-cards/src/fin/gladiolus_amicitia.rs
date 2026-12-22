@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gladiolus Amicitia — `{4}{R}{G}` 6/6 Legendary red/green Human Warrior.
 //! When Gladiolus Amicitia enters, search your library for a land card, put
 //! it onto the battlefield tapped, then shuffle.

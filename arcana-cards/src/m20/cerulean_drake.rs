@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cerulean Drake — `{1}{U}` 1/1 Drake with Flying.
 //! "Protection from red" (Protection is not an available KeywordAbility — GAP)
 //! "Sacrifice this creature: Counter target spell that targets you." (the "that

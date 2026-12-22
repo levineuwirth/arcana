@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shauku, Endbringer — `{5}{B}{B}` 5/5 Legendary Vampire with Flying.
 //! "Shauku can't attack if there's another creature on the battlefield."
 //! "At the beginning of your upkeep, you lose 3 life."

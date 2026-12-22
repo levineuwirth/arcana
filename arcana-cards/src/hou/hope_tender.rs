@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hope Tender — `{1}{G}` 2/2 Human Druid.
 //! "{1}, {T}: Untap target land."
 //! "{1}, {T}, Exert this creature: Untap two target lands."

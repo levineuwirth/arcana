@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chastise — `{3}{W}` instant. "Destroy target attacking creature. You
 //! gain life equal to its power."
 

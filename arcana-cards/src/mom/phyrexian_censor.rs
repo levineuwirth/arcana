@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Censor — `{2}{W}` 3/3 Phyrexian Wizard.
 //! "Each player can't cast more than one non-Phyrexian spell each turn.
 //!  Non-Phyrexian creatures enter tapped."

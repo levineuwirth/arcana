@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silent Arbiter — `{4}` 1/5 Artifact Creature — Construct.
 //! No more than one creature can attack each combat.
 //! No more than one creature can block each combat.

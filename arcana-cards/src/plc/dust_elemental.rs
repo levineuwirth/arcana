@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dust Elemental — `{2}{W}{W}` 6/6 white Elemental.
 //! Flash.
 //! Flying, fear.

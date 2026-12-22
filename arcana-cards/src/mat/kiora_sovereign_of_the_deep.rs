@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kiora, Sovereign of the Deep — `{3}{G}{U}` 4/5 Legendary Merfolk Noble.
 //! Vigilance, ward {3}.
 //! "Whenever you cast a Kraken, Leviathan, Octopus, or Serpent spell from your

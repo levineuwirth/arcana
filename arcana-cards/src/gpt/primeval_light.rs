@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primeval Light — `{3}{G}` sorcery. "Destroy all enchantments target
 //! player controls."
 

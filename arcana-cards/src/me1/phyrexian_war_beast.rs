@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian War Beast — `{3}` 3/4 colorless artifact creature. "When this
 //! creature leaves the battlefield, sacrifice a land and this creature deals 1
 //! damage to you."

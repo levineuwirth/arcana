@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quick-Stick Lick Trick — Artifact — Contraption (no mana cost).
 //! "Whenever you crank this Contraption, target creature gets +1/+1
 //! and gains lifelink until end of turn." The crank mechanic (Unstable

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selesnya Cluestone — `{3}` artifact.
 //! "{T}: Add {G} or {W}." and "{G}{W}, {T}, Sacrifice this artifact:
 //! Draw a card."

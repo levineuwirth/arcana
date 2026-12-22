@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oviya Pashiri, Sage Lifecrafter — `{G}` 1/2 Legendary Human Artificer.
 //! "{2}{G}, {T}: Create a 1/1 colorless Servo artifact creature token."
 //! "{4}{G}, {T}: Create an X/X colorless Construct artifact creature token,

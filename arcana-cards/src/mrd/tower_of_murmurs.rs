@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tower of Murmurs — `{4}` artifact (Urza's Legacy, 1999).
 //! "{8}, {T}: Target player mills eight cards."
 //!

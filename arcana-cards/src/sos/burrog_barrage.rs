@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burrog Barrage — `{1}{G}` instant. "Target creature you control gets +1/+0
 //! until end of turn if you've cast another instant or sorcery spell this
 //! turn. Then it deals damage equal to its power to up to one target creature

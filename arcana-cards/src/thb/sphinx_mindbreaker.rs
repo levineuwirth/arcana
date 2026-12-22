@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphinx Mindbreaker — `{5}{U}{U}` 6/6 Creature — Sphinx with Flying.
 //! "When this creature enters, each opponent mills ten cards."
 //!

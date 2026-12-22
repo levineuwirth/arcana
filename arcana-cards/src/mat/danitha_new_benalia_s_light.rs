@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Danitha, New Benalia's Light — `{1}{G}{W}` 2/2 Legendary Human Knight
 //! with Vigilance, Trample, and Lifelink. "Once during each of your turns,
 //! you may cast an Aura or Equipment spell from your graveyard." is a

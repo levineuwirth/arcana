@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pallid Mycoderm — `{3}{W}` 2/4 Fungus.
 //! "At the beginning of your upkeep, put a spore counter on this creature."
 //! "Remove three spore counters from this creature: Create a 1/1 green Saproling

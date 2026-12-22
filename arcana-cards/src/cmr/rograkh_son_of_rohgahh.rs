@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rograkh, Son of Rohgahh — `{0}` 0/1 Legendary Kobold Warrior.
 //! First strike, menace, trample.
 //! Partner — a commander-deck-construction keyword not in the usable surface (GAP'd).

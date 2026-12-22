@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paladin of Atonement — `{1}{W}` 1/1 Vampire Knight.
 //! "At the beginning of each upkeep, if you lost life last turn, put a
 //!  +1/+1 counter on this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demon's Grasp — `{4}{B}` sorcery. "Target creature gets -5/-5
 //! until end of turn."
 

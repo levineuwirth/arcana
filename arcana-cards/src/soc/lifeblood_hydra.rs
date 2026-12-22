@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lifeblood Hydra — `{X}{G}{G}{G}` 0/0 Hydra with Trample.
 //! "Enters with X +1/+1 counters on it" (X-from-cost enters-with, not
 //! expressible) + "When this creature dies, you gain life and draw cards

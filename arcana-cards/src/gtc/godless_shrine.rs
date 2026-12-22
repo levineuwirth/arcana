@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Godless Shrine — Ravnica shock land. "Land — Plains Swamp", "({T}: Add {W}
 //! or {B}.)" and "As this land enters, you may pay 2 life. If you don't, it
 //! enters tapped." The shock clause is wired via

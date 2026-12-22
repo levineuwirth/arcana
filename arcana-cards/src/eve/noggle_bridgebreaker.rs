@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noggle Bridgebreaker — `{2}{U/R}{U/R}` 4/3 blue/red Noggle Rogue.
 //! "When this creature enters, return a land you control to its owner's hand."
 

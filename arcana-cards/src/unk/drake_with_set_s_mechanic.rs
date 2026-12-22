@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drake with Set's Mechanic — `{2}{U}` 2/2 Drake with Flying.
 //! "Poison Tolerance +2 (It takes two additional poison counters for you to
 //! lose the game to poison.)"

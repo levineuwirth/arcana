@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kutzil, Malamet Exemplar — `{1}{G}{W}` Legendary 3/3 Cat Warrior.
 //! Your opponents can't cast spells during your turn.
 //! Whenever one or more creatures you control each with power greater

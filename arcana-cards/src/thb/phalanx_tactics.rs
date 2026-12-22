@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phalanx Tactics — `{1}{W}` instant. "Target creature you control
 //! gets +2/+1 until end of turn. Each other creature you control
 //! gets +1/+1 until end of turn."

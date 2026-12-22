@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keen-Eyed Archers — `{2}{W}` 2/2 Elf Archer with Reach.
 //! A white Elf Archer with Reach to block flying creatures.
 //!

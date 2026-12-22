@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreadhorde Twins — `{3}{R}` 2/2 Zombie Jackal Warrior.
 //! "When this creature enters, amass Zombies 2. Zombie tokens you control
 //! have trample."

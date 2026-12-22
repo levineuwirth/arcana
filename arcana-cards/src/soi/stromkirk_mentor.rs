@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stromkirk Mentor — `{3}{B}` 4/2 black Vampire Soldier.
 //! "When this creature enters, put a +1/+1 counter on another target Vampire
 //! you control."

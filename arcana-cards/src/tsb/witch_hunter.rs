@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witch Hunter — `{2}{W}{W}` 1/1 white Human Cleric.
 //!
 //! Oracle:

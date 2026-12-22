@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lapis Lazuli Talisman — `{2}` artifact (Mirage, 1996).
 //! "Whenever a player casts a blue spell, you may pay {3}. If you do,
 //! untap target permanent." A spell-cast trigger (any caster, blue

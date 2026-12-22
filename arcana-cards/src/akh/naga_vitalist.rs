@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Naga Vitalist — `{1}{G}` 1/2 Creature — Snake Druid.
 //! `{T}: Add one mana of any type that a land you control could produce.`
 //! GAP: "one mana of any type that a land you control could produce" — no script helper for

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glint-Sleeve Artisan — `{2}{W}` 2/2 Dwarf Artificer with Fabricate 1.
 //!
 //! # Rules references

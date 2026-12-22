@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Structural Distortion — `{3}{R}` sorcery. "Exile target artifact or
 //! land. Structural Distortion deals 2 damage to that permanent's
 //! controller."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Graceful Cat — `{2}{W}` 2/2 white Cat. "Whenever this creature attacks, it
 //! gets +1/+1 until end of turn." Attack trigger; pump self +1/+1.
 

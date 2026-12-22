@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bartz and Boko — `{3}{G}{G}` Legendary 4/3 green Human Bird.
 //!
 //! Rules text:

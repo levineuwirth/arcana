@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rogue Elephant — `{G}` 3/3 Creature — Elephant.
 //! When this creature enters, sacrifice it unless you sacrifice a Forest.
 //! NOTE: pay = sacrifice a land (SacrificeFilter::Land over-includes lands that

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tsunami — `{3}{G}` sorcery. "Destroy all Islands."
 
 use arcana_core::effects::Effect;

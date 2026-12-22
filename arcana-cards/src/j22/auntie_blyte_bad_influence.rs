@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auntie Blyte, Bad Influence — `{2}{R}` 2/2 Legendary Devil Advisor.
 //! Flying.
 //! Whenever a source you control deals damage to you, put that many

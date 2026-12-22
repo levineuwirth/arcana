@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakshasa Deathdealer — `{B}{G}` 2/2 Demon.
 //! `{B}{G}: This creature gets +2/+2 until end of turn.`
 //! `{B}{G}: Regenerate this creature.`

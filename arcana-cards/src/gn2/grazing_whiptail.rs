@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grazing Whiptail — `{2}{G}{G}` 3/4 Dinosaur with Reach.
 //!
 //! # Rules references

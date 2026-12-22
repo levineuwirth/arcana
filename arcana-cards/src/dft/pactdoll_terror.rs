@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pactdoll Terror — `{3}{B}` 3/4 black artifact creature. "Whenever this
 //! creature or another artifact you control enters, each opponent loses 1 life
 //! and you gain 1 life."

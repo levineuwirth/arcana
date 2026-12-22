@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! CR 603.4: a triggered ability with an intervening "if" clause is checked as
 //! it triggers and again as it resolves (A1.5ea), and what only looks like
 //! such a clause is checked once.

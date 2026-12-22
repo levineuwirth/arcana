@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viral Drake — `{3}{U}` 1/4 Phyrexian Drake.
 //! Flying. Infect.
 //! `{3}{U}: Proliferate.`

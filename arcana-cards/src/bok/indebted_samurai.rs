@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Indebted Samurai — `{3}{W}` 2/3 Human Samurai with Bushido 1.
 //!
 //! Oracle:

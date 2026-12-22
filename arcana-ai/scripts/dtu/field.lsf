@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 # field.lsf — A2.2's field arms, one pair shard per task.
 #
 #   cd ~/arcana-runs && bsub -J "arcana-<tag>[1-K]%24" -env "all, ..." < ~/Repos/arcana/arcana-ai/scripts/dtu/field.lsf

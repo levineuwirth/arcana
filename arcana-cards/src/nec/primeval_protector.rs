@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primeval Protector — `{10}{G}` 10/10 Creature — Avatar.
 //!
 //! * This spell costs {1} less to cast for each creature your opponents

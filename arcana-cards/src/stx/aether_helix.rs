@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Helix — `{3}{G}{U}` sorcery. "Return target permanent to
 //! its owner's hand. Return target permanent card from your
 //! graveyard to your hand."

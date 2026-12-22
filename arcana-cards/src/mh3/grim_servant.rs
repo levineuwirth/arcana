@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grim Servant — `{3}{B}` 3/2 black Zombie Warlock with Menace.
 //!
 //! Oracle:

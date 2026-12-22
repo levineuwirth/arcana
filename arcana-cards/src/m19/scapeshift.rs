@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scapeshift — `{2}{G}{G}` sorcery. "Sacrifice any number of lands. Search
 //! your library for up to that many land cards, put them onto the battlefield
 //! tapped, then shuffle."

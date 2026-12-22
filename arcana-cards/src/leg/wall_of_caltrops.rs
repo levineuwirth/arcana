@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Caltrops — `{1}{W}` 2/1 Wall with Defender.
 //! Whenever this creature blocks a creature, [if at least one other Wall
 //! is blocking that creature and no non-Wall creatures are], it gains

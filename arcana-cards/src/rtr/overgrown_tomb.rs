@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overgrown Tomb — Ravnica shock land. "Land — Swamp Forest", "({T}: Add {B}
 //! or {G}.)" and "As this land enters, you may pay 2 life. If you don't, it
 //! enters tapped." The shock clause is wired via

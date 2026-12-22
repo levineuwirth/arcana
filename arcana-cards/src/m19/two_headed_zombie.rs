@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Two-Headed Zombie — `{3}{B}` 4/2 Zombie with Menace.
 //!
 //! # Rules references

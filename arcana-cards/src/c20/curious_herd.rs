@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Curious Herd — `{3}{G}` instant. "Choose target opponent. You
 //! create X 3/3 green Beast creature tokens, where X is the number of
 //! artifacts that player controls." We approximate the per-target

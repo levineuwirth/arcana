@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serum Powder — `{3}` artifact (Darksteel, 2004).
 //! "{T}: Add {C}." and "Any time you could mulligan and this card is
 //! in your hand, you may exile all the cards from your hand, then

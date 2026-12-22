@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Dragonborn Looter — `{U}` 1/2 Dragon Rogue.
 //! `{1}, {T}: Draw a card, then discard a card.`
 

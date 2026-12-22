@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hunter of Eyeblights — `{3}{B}{B}` 3/3 Creature — Elf Assassin.
 //! When this creature enters, put a +1/+1 counter on target creature you don't
 //! control.

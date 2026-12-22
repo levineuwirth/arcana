@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Gagglemaster — `{3}{W}{W}` 4/3 Bird Warrior with Flying.
 //! "When this creature enters, you gain 2 life for each creature you control
 //! with flying."

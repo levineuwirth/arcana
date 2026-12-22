@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reverent Howl — `{2}{B}` instant.
 //! "Choose one —
 //! • Target player draws two cards and loses 2 life.

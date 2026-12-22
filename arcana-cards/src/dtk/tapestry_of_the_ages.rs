@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tapestry of the Ages — {4} artifact (Magic Origins, 2015).
 //! "{2}, {T}: Draw a card. Activate only if you've cast a noncreature
 //! spell this turn." The cast-a-noncreature-spell activation gate is

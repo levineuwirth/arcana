@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gila Courser — `{2}{R}` 4/2 Lizard Mount.
 //! "Whenever this creature attacks while saddled, exile the top card of your
 //! library. Until the end of your next turn, you may play that card."

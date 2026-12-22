@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quilled Greatwurm — `{4}{G}{G}` 7/7 green Wurm with Trample.
 //!
 //! * Trample — keyword line.

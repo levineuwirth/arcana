@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jorubai Murk Lurker — `{2}{U}` 1/3 Leech.
 //! "This creature gets +1/+1 as long as you control a Swamp." (static — GAP'd)
 //! "{1}{B}: Target creature gains lifelink until end of turn."

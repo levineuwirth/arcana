@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bureau Headmaster — `{R}{W}` 2/2 Human Assassin.
 //! "Equipment spells you cast cost {1} less to cast."
 //! "Equip abilities you activate cost {1} less to activate."

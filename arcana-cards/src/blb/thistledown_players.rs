@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thistledown Players — `{2}{W}` 3/3 white Mouse Bard. "Whenever this creature
 //! attacks, untap target nonland permanent." Attack trigger targeting a nonland
 //! permanent; untap it.

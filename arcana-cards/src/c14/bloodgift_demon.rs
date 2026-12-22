@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodgift Demon — `{3}{B}{B}` 5/4 Creature — Demon with Flying.
 //!
 //! Oracle:

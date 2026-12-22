@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Parcel Myr — `{1}{U}` 2/1 blue Artifact Creature — Clue Myr.
 //! `{2}, Sacrifice this creature: Draw a card.`
 

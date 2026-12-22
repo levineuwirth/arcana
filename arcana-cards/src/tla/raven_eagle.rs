@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raven Eagle — `{2}{B}` 2/3 Bird Assassin with Flying.
 //! "Whenever this creature enters or attacks, exile up to one target card from a
 //! graveyard. If a creature card is exiled this way, create a Clue token."

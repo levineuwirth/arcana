@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Casey Jones, Back Alley Brute — `{3}{R}` 4/2 Legendary Human
 //! Berserker with Menace.
 //! "Whenever Casey Jones attacks, put a +1/+1 counter on target

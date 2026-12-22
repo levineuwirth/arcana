@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ezrim, Agency Chief — `{1}{W}{W}{U}{U}` 5/5 Legendary Archon Detective.
 //!
 //! Flying.

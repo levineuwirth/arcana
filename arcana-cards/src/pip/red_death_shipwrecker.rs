@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Red Death, Shipwrecker — `{U}{R}` 1/3 legendary red/blue Crab Mutant.
 //! Alluring Eyes — "{T}: Goad target creature an opponent controls. That
 //! player draws a card. You add {R}."

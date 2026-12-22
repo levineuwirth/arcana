@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sculptor of Winter — `{1}{G}` 2/2 green Snow Elf Rogue.
 //! "{T}: Untap target snow land."
 //! GAP: Snow land filter not in ObjectFilter (no "is snow" predicate).

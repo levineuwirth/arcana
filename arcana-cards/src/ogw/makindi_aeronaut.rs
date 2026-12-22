@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Makindi Aeronaut — `{1}{W}` 1/3 Kor Scout Ally with Flying.
 //!
 //! # Rules references

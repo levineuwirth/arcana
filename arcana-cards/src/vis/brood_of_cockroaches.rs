@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brood of Cockroaches — `{1}{B}` 1/1 black Creature — Insect.
 //! "When this creature is put into your graveyard from the battlefield, at the
 //! beginning of the next end step, you lose 1 life and return this card to

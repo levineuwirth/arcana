@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mikaeus, the Lunarch — `{X}{W}` Legendary 0/0 Human Cleric.
 //!
 //! Oracle:

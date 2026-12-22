@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marwyn, the Preserver — `{1}{G}` 3/2 legendary green Elf Druid.
 //! Lands you control have hexproof.
 //! {2}: Return target land card from your graveyard to your hand.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fathom Feeder — `{U}{B}` 1/1 Eldrazi Drone. Devoid (colorless),
 //! Deathtouch, Ingest (combat damage to a player → that player exiles the
 //! top card of their library — no exile-top-of-library effect available →

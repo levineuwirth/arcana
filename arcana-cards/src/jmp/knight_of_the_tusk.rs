@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of the Tusk — `{4}{W}{W}` 3/7 Human Knight with Vigilance.
 //!
 //! # Rules references

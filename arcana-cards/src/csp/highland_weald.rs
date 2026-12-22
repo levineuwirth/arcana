@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Highland Weald — Snow Land.
 //! "This land enters tapped." and "{T}: Add {R} or {G}."
 //! Snow tapland: `EntersWithSpec::Tapped` plus two mana abilities (one

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crossroads Village — nonbasic land, subtype Town (Bloomburrow,
 //! 2024). "This land enters tapped. As it enters, choose a color.
 //! {T}: Add one mana of the chosen color." The as-enters color choice

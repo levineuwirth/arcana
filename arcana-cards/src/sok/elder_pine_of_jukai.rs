@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elder Pine of Jukai — `{2}{G}` 2/1 Spirit with Soulshift 2.
 //! "Whenever you cast a Spirit or Arcane spell, reveal the top three cards
 //! of your library. Put all land cards revealed this way into your hand

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonework Packbeast — `{2}` 2/1 Artifact Creature — Beast.
 //!
 //! * "Stonework Packbeast is also a Cleric, Rogue, Warrior, and Wizard."

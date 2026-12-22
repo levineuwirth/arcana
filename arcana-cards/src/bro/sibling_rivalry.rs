@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sibling Rivalry — `{3}{R}` sorcery. "Gain control of target
 //! artifact or creature until end of turn. Untap it. It gains haste
 //! until end of turn. Create a tapped Powerstone token." Threaten-

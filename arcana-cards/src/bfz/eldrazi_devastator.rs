@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eldrazi Devastator — `{8}` 8/9 Eldrazi with Trample.
 //!
 //! # Rules references

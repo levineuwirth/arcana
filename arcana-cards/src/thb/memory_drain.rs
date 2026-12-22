@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Memory Drain — `{2}{U}{U}` instant. "Counter target spell. Scry 2."
 
 use arcana_core::effects::Effect;

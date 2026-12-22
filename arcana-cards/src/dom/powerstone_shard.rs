@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Powerstone Shard — `{3}` artifact (Dominaria, 2018).
 //! "{T}: Add {C} for each artifact you control named Powerstone
 //! Shard." A mana ability with a dynamic amount: the colorless pip

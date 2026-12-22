@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bounteous Kirin — `{5}{G}{G}` 4/4 legendary Kirin Spirit with Flying.
 //! "Whenever you cast a Spirit or Arcane spell, you may gain life equal
 //! to that spell's mana value."

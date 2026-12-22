@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fang Dragon // Forktail Sweep — `{5}{R}{R}` / `{1}{R}` Adventure
 //!
 //! Creature: `{5}{R}{R}` Creature — Dragon (6/3)

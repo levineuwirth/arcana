@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Powerleech — `{G}{G}` enchantment (Antiquities, 1994).
 //! "Whenever an artifact an opponent controls becomes tapped or an
 //! opponent activates an artifact's ability without {T} in its

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myra the Magnificent — `{2}{U}{R}` 2/4 Legendary Human Performer.
 //!
 //! Whenever you cast an instant or sorcery spell from your hand, open an

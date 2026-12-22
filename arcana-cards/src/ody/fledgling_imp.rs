@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fledgling Imp — `{2}{B}` 2/2 black Imp.
 //! `{B}, Discard a card: This creature gains flying until end of turn.`
 //! GAP: ActivationCost has no Discard cost field; using mana only as approximation.

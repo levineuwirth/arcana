@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vengeful Strangler // Strangling Grasp
 //!
 //! Front: {1}{B} Creature — Human Rogue 2/1

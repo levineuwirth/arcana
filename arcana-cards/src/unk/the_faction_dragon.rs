@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Faction Dragon — Legendary Creature — Dragon, 4/3, with Flying.
 //! A commander whose mana cost is chosen during deck building (a faction's mana
 //! symbols); spells with the chosen watermark cost {1} less and other creatures

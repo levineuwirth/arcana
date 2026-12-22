@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Intangible Virtue — `{1}{W}` enchantment. "Creature tokens you
 //! control get +1/+1 and have vigilance."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Basilica Guards — `{2}{W}` 1/4 Creature — Human Soldier.
 //! Defender.
 //! Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fall of the Impostor — `{1}{G}{W}` Enchantment — Saga
 //!
 //! I, II — Put a +1/+1 counter on up to one target creature.

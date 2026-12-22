@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rumbling Sentry — `{3}{W}{W}` 3/6 Giant.
 //! Keywords: Scry (not as a keyword ability — it's the trigger effect)
 //! "When this creature enters, scry 1."

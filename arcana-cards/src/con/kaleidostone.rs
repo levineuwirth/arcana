@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaleidostone — `{2}` artifact.
 //! "When this artifact enters, draw a card." and "{5}, {T}, Sacrifice this
 //! artifact: Add {W}{U}{B}{R}{G}."

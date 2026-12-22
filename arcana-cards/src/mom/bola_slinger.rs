@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bola Slinger — `{3}{W}` 2/2 Cat Soldier.
 //! Backup 1 (ETB +1/+1 counter + grant; keyword not in usable surface — GAP).
 //! "Whenever this creature attacks, tap target artifact or creature an

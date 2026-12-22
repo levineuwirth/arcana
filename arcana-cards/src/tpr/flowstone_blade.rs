@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flowstone Blade — `{R}` enchantment — Aura.
 //! "Enchant creature. {R}: Enchanted creature gets +1/-1 until end of turn."
 //!

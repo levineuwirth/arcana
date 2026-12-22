@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auriok Salvagers — `{3}{W}` 2/4 white Human Soldier.
 //! "{1}{W}: Return target artifact card with mana value 1 or less from your
 //! graveyard to your hand."

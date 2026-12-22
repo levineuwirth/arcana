@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightmine Field — `{2}{W}{W}` white Enchantment.
 //! "Whenever one or more creatures attack, this enchantment deals damage to each of those
 //! creatures equal to the number of attacking creatures."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Amonkhet // Lazotep Convert — `{1}{U}{B}` Battle — Siege.
 //! Enters with 4 defense counters.
 //! ETB: each player mills 3, then each opponent discards 1, you draw 1.

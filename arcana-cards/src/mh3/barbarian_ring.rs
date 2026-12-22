@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barbarian Ring — nonbasic land.
 //! "{T}: Add {R}. This land deals 1 damage to you." and
 //! "Threshold — {R}, {T}, Sacrifice this land: It deals 2 damage to

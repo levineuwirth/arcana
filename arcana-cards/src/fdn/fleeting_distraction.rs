@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fleeting Distraction — `{U}` instant.
 //! "Target creature gets -1/-0 until end of turn.
 //! Draw a card."

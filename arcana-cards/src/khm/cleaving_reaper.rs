@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cleaving Reaper — `{3}{B}{B}` 5/3 Angel Berserker with Flying and Trample.
 //! "Pay 3 life: Return this card from your graveyard to your hand. Activate only if
 //!  you had an Angel or Berserker enter the battlefield under your control this turn."

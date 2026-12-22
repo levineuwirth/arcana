@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blight Titan — `{4}{B}{B}` 6/6 Phyrexian Giant.
 //! Deathtouch.
 //! Whenever this creature enters or attacks, mill two cards, then incubate

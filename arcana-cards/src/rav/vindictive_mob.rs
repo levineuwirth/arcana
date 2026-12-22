@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vindictive Mob — `{4}{B}{B}` 5/5 Creature — Human Berserker.
 //! When this creature enters, sacrifice a creature.
 //! This creature can't be blocked by Saprolings.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Old Rutstein — `{1}{B}{G}` 1/4 legendary black-green Human Peasant.
 //! "When Old Rutstein enters and at the beginning of your upkeep, mill
 //! a card. If a land card is milled this way, create a Treasure token.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rain of Tears — `{1}{B}{B}` sorcery. "Destroy target land."
 
 use arcana_core::effects::Effect;

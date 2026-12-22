@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haldan, Avid Arcanist — `{2}{U}` 1/4 Legendary Human Wizard.
 //! Partner with Pako, and a static play-permission for exiled fetch-counter cards.
 //! Both non-bones abilities are GAPs (see below).

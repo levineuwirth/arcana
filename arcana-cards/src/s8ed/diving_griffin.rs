@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diving Griffin — `{1}{W}{W}` 2/2 Griffin with Flying and Vigilance.
 //!
 //! # Rules references

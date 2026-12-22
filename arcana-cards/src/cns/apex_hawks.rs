@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Apex Hawks — `{2}{W}` 2/2 Bird with Flying.
 //! Multikicker {1}{W} and "enters with a +1/+1 counter for each time it
 //! was kicked" — kicker is unmodeled, so only Flying is expressible.

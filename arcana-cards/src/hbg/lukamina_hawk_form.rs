@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lukamina, Hawk Form — `{2}{G}{W}` 4/4 Legendary Bird Druid.
 //! "Flying, lifelink
 //!  When Lukamina, Hawk Form dies, it unspecializes. If it unspecializes

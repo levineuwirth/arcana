@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sun-Spider, Nimble Webber — `{3}{W/U}` 3/2 Legendary Spider Human
 //! Hero. During your turn, Sun-Spider has flying (static — GAP).
 //! When Sun-Spider enters, search your library for an Aura or

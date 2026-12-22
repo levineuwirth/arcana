@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sagu Pummeler — `{3}{G}` 4/4 Beast with Reach.
 //! Reach
 //! Renew — {4}{G}, Exile this card from your graveyard: Put two +1/+1

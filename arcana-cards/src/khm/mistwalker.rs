@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistwalker — `{2}{U}` 1/4 blue Shapeshifter.
 //! Changeling, Flying. "{1}{U}: This creature gets +1/-1 until end of turn."
 

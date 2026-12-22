@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaito, Dancing Shadow — `{2}{U}{B}` Legendary Planeswalker — Kaito.
 //! Starting loyalty 3.
 //! Triggered: whenever creatures you control deal combat damage to a player,

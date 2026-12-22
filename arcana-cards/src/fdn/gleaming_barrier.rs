@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gleaming Barrier — `{2}` 0/4 Artifact Creature — Wall.
 //! Defender.
 //! When this creature dies, create a Treasure token.

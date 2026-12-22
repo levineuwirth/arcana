@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gargoyle Castle — nonbasic land.
 //! "{T}: Add {C}." and "{5}, {T}, Sacrifice this land: Create a 3/4
 //! colorless Gargoyle artifact creature token with flying."

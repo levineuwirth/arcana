@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ojer Taq, Deepest Foundation // Temple of Civilization
 //!
 //! Front: `{4}{W}{W}` Legendary Creature — God 6/6

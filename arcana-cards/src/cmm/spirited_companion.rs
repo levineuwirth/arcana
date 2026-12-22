@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirited Companion — `{1}{W}` 1/1 white Enchantment Creature — Dog.
 //! "When this creature enters, draw a card." A straightforward ETB
 //! cantrip on an enchantment-creature chassis.

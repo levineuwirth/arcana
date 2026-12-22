@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rummaging Wizard — `{3}{U}` 2/2 blue Human Wizard.
 //! "{2}{U}: Surveil 1."
 

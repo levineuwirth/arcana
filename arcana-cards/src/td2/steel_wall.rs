@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steel Wall — `{1}` 0/4 Artifact Creature — Wall with Defender.
 //! Colorless artifact creature.
 //!

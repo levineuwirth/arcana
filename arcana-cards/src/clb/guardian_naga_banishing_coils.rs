@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian Naga // Banishing Coils — `{5}{W}{W}` // `{2}{W}` white Adventure creature.
 //! Creature: 5/6 Snake. Vigilance. "During your turn, prevent all damage that would be dealt to this creature."
 //! Adventure (Banishing Coils — Instant): Exile target artifact or enchantment.

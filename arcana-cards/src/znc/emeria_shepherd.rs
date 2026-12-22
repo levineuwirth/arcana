@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emeria Shepherd — `{5}{W}{W}` 4/4 Creature — Angel.
 //! Flying.
 //! Landfall — Whenever a land you control enters, you may return target nonland permanent

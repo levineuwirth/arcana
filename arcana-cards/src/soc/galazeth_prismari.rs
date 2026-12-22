@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Galazeth Prismari — `{2}{U}{R}` 3/4 Legendary Elder Dragon with Flying.
 //!
 //! Oracle:

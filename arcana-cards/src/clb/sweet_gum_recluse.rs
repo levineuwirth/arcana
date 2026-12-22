@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sweet-Gum Recluse — `{4}{G}{G}` 0/3 Spider with Flash, Cascade, Reach.
 //!
 //! * Flash, Cascade, Reach.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vessel of Nascency — `{G}` enchantment.
 //! "{1}{G}, Sacrifice this enchantment: Reveal the top four cards of
 //! your library. You may put an artifact, creature, enchantment, land,

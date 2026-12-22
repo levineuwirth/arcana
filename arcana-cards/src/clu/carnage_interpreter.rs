@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carnage Interpreter — `{1}{B/R}{B/R}` 3/3 Devil Detective.
 //! "When this creature enters, discard your hand, then investigate four
 //!  times."

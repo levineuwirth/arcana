@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bin Chicken — `{3}{B}{B}` 3/2 Bird Pest.
 //!
 //! * "You may treat Food tokens as though they were Junk tokens and vice

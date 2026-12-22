@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skywarp Skaab — `{3}{U}{U}` 2/5 Zombie Drake with Flying.
 //! "Flying. When this creature enters, you may exile two creature cards from
 //! your graveyard. If you do, draw a card."

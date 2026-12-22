@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani's Chosen — `{2}{W}{W}` 3/3 white Cat Soldier. "Whenever an enchantment
 //! you control enters, create a 2/2 white Cat creature token. If that
 //! enchantment is an Aura, you may attach it to the token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Redemption Arc — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has indestructible and is goaded.
 //!  {1}{W}: Exile enchanted creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caldaia Strongarm — `{4}{G}` 2/3 green Human Warrior.
 //! "When this creature enters, put two +1/+1 counters on target creature."
 //! Blitz {3}{G} is not an available keyword (see GAP).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Goggles of Night — `{1}{U}` Artifact — Equipment (Alchemy rebalance,
 //! SNC). "Whenever equipped creature deals combat damage to a player,
 //! scry 1, then draw a card." and "Equip {1}".

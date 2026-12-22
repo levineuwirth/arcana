@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Red XIII, Proud Warrior — `{1}{R}{G}` 3/3 Legendary Beast Warrior.
 //!
 //! Oracle:

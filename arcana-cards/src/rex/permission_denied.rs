@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Permission Denied — `{W}{U}` instant. "Counter target noncreature
 //! spell. Your opponents can't cast noncreature spells this turn."
 //! The 'cant-cast' rider isn't in the catalog — best effort:

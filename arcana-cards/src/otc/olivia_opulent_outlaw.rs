@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Olivia, Opulent Outlaw — `{1}{R}{W}{B}` 3/3 Legendary Vampire Assassin.
 //! Flying, lifelink.
 //! "Whenever one or more outlaws you control deal combat damage to a player,

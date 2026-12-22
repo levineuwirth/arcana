@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grist, Voracious Larva // Grist, the Plague Swarm
 //! Front: `{G}` Legendary Creature — Insect 1/2 with Deathtouch.
 //! Whenever Grist or another creature you control enters, if it entered from your graveyard

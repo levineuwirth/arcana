@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lineprancers — `{1}{G}` 2/2 Centaur Performer.
 //! "When Lineprancers enters, you get {TK}{TK}, then you may put a power and
 //! toughness sticker on a creature you own. {3}{G}: Target creature you don't

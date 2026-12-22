@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Living Airship — `{3}{U}` 2/3 Metathran with Flying.
 //! "{2}{G}: Regenerate this creature."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glade of the Pump Spells — land (Mystery Booster playtest card).
 //! "(You have to pay {2}{G} to play this land as your land drop. It's
 //! green.)" — per the spec's bones this land carries a printed mana cost

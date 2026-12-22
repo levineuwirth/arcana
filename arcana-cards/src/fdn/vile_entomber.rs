@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vile Entomber — `{2}{B}{B}` 2/2 Zombie Warlock.
 //! Deathtouch.
 //! "When this creature enters, search your library for a card, put that

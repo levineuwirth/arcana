@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venomized Cat — `{2}{B}` 2/3 Symbiote Cat Villain with Deathtouch.
 //! "When this creature enters, mill two cards."
 //! (Scryfall lists "Mill" as a parsed keyword, but it is not a standalone

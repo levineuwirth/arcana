@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rowdy Crew — `{2}{R}{R}` 3/3 Human Pirate with Trample.
 //! "When this creature enters, draw three cards, then discard two cards at
 //! random. If two cards that share a card type are discarded this way, put two

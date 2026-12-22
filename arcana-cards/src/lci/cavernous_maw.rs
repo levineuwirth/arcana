@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cavernous Maw — nonbasic land — Cave (The Lost Caverns of Ixalan,
 //! 2023). "{T}: Add {C}." and "{2}: This land becomes a 3/3 Elemental
 //! creature until end of turn. It's still a Cave land. Activate only if

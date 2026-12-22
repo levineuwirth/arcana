@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rottenheart Ghoul — `{3}{B}` 2/4 black Zombie. "When this creature dies,
 //! target player discards a card." Dies trigger; target player discards 1.
 

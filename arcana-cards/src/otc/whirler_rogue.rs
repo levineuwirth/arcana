@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whirler Rogue — `{2}{U}{U}` 2/2 Human Rogue Artificer.
 //! "When this creature enters, create two 1/1 colorless Thopter artifact creature
 //!  tokens with flying."

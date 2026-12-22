@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faith Healer — `{1}{W}` 1/1 Creature — Human Cleric.
 //! Sacrifice an enchantment: You gain life equal to the sacrificed enchantment's mana value.
 //! "Sacrifice an enchantment" cost modeled via `sacrifice_other` (enchantment

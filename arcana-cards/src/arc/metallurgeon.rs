@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Metallurgeon — `{1}{W}` 1/2 white Artifact Creature — Human Artificer.
 //! "{W}, {T}: Regenerate target artifact."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stinkweed Imp — `{2}{B}` 1/2 black Imp with Flying.
 //! "Whenever this creature deals combat damage to a creature, destroy that
 //! creature.

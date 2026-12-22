@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Safehold Sentry — `{1}{W}` 2/2 white Elf Warrior.
 //! "{2}{W}, {Q}: This creature gets +0/+2 until end of turn. ({Q} is the untap symbol.)"
 //! GAP: {Q} (untap symbol) is not modeled in ActivationCost; approximated as mana-only.

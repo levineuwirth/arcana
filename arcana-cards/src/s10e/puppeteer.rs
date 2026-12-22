@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Puppeteer — `{2}{U}` 1/2 blue Human Wizard.
 //! "{U}, {T}: You may tap or untap target creature."
 //! GAP: "tap or untap" interactive choice not modeled; emitting Tap as default.

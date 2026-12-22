@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quest for the Goblin Lord — `{R}` enchantment.
 //! "Whenever a Goblin you control enters, you may put a quest counter on this
 //! enchantment."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawnhart Rejuvenator — `{3}{G}` 2/4 green Human Warlock.
 //! "When this creature enters, you gain 3 life.
 //!  {T}: Add one mana of any color."

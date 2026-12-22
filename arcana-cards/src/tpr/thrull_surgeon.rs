@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrull Surgeon — `{1}{B}` 1/1 black Thrull.
 //! "{1}{B}, Sacrifice this creature: Look at target player's hand and choose a card from it.
 //! That player discards that card. Activate only as a sorcery."

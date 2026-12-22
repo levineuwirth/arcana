@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Praetor's Counsel — `{5}{G}{G}{G}` sorcery. "Return all cards from your
 //! graveyard to your hand. Exile Praetor's Counsel. You have no maximum hand
 //! size for the rest of the game."

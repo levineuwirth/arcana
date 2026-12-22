@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ultima — `{3}{W}{W}` sorcery. "Destroy all artifacts and
 //! creatures. End the turn." GAP: 'End the turn' primitive isn't in
 //! the catalog.

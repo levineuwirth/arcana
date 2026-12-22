@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heliod, Sun-Crowned — `{2}{W}` 5/5 Legendary Enchantment Creature —
 //! God with Indestructible.
 //! * Static: isn't a creature unless devotion to white >= 5 (GAP).

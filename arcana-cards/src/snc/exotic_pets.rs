@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exotic Pets — `{1}{W}{U}` instant. "Create two 1/1 blue Fish
 //! creature tokens with \"This token can't be blocked.\" Then for each
 //! kind of counter among creatures you control, put a counter of that

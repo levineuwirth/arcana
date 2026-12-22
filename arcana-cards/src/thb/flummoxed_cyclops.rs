@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flummoxed Cyclops — `{3}{R}` 4/4 Creature — Cyclops. R.
 //! Reach.
 //! "Whenever two or more creatures your opponents control attack, this

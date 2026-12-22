@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voice of the Provinces — `{4}{W}{W}` 3/3 Angel with Flying.
 //!
 //! Flying

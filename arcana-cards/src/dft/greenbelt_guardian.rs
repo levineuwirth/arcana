@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greenbelt Guardian — `{1}{G}` 2/2 green Elf Ranger.
 //! "{G}: Target creature gains trample until end of turn."
 //! "Exhaust — {3}{G}: Put three +1/+1 counters on this creature."

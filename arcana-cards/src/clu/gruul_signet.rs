@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gruul Signet — `{2}` artifact (Guildpact, 2006).
 //! "{1}, {T}: Add {R}{G}." A single mana ability whose cost combines
 //! mana and tap; the effect adds one red and one green pip.

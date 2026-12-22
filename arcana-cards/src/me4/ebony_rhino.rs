@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ebony Rhino — `{7}` 4/5 Artifact Creature — Rhino with Trample.
 //!
 //! # Rules references

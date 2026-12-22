@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coiled Tinviper — `{3}` 2/1 Artifact Creature — Snake with First Strike.
 //! A colorless artifact creature from the Arcana card set; a mechanical
 //! serpent that strikes before most creatures can retaliate, making it

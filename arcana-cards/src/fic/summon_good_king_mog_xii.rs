@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Good King Mog XII — `{4}{W}` white Enchantment Creature — Saga Moogle.
 //! Flying, lifelink. 4/4. 4 chapters.
 //! I — Create two 1/2 white Moogle creature tokens with lifelink.

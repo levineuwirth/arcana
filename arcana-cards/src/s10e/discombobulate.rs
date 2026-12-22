@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Discombobulate — `{2}{U}{U}` instant. "Counter target spell. Look
 //! at the top four cards of your library, then put them back in any
 //! order." The 'look + reorder top N' is a Scry-family op; closest

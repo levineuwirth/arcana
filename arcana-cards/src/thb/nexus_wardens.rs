@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nexus Wardens — `{2}{G}` 1/4 Creature — Satyr Archer with Reach.
 //!
 //! Oracle:

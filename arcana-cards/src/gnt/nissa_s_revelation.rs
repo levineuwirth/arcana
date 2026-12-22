@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nissa's Revelation — `{5}{G}{G}` sorcery. "Scry 5, then reveal the
 //! top card of your library. If it's a creature card, you draw cards
 //! equal to its power and you gain life equal to its toughness."

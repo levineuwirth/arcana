@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wildgrove Summoner — {2}{G}{G}{G} 4/7 Creature — Treefolk Druid.
 //! Seek (not an expressible KeywordAbility — GAP).
 //! When this enters, Forest cards in hand/library perpetually become 3/4

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Experiment One — `{G}` 1/1 Human Ooze with Evolve.
 //!
 //! Evolve (Whenever a creature you control enters, if that creature

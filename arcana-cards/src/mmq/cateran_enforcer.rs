@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cateran Enforcer — `{3}{B}{B}` 4/3 Horror Mercenary. Fear.
 //! `{4}, {T}: Search your library for a Mercenary permanent card with
 //! mana value 4 or less, put it onto the battlefield, then shuffle.`

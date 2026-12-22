@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcanist's Owl — `{W/U}{W/U}{W/U}{W/U}` 3/3 artifact Bird with Flying.
 //! When it enters, look at the top four cards of your library; you may put an
 //! artifact or enchantment card from among them into your hand, then put the

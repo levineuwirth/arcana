@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hazezon, Shaper of Sand — `{R}{G}{W}` 3/3 Legendary Human Warrior.
 //! "Desertwalk" — GAP: nonbasic/type landwalk other than the five basic
 //!  land subtypes is not supported; emitted with no keyword.

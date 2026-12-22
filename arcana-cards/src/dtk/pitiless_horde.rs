@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pitiless Horde — `{2}{B}` 5/3 Orc Berserker.
 //! At the beginning of your upkeep, you lose 2 life.
 //! Dash {2}{B}{B}.

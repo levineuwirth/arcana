@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seascape Aerialist — `{4}{U}` 2/3 blue Merfolk Wizard Ally creature.
 //! "Whenever this creature or another Ally you control enters, you may have
 //! Ally creatures you control gain flying until end of turn."

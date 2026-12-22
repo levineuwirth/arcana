@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thalakos Deceiver — `{3}{U}` 1/1 Thalakos Wizard with Shadow.
 //! Whenever it attacks and isn't blocked, you may sacrifice it; if you do, gain
 //! control of target creature.

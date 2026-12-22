@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blister Beetle — `{1}{B}` 1/1 black Insect. "When this creature enters, target
 //! creature gets -1/-1 until end of turn."
 

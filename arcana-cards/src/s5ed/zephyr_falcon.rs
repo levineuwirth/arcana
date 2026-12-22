@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zephyr Falcon — `{1}{U}` 1/1 Bird with Flying and Vigilance.
 //! Ice Age common (1995); a small blue bird that can attack every turn
 //! without tapping, keeping itself available to block flying threats

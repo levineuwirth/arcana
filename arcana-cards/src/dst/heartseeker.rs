@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heartseeker — `{4}` artifact — Equipment (Betrayers of Kamigawa).
 //! "Equipped creature gets +2/+1 and has \"{T}, Unattach Heartseeker:
 //! Destroy target creature.\" Equip {5}."

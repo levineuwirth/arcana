@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stupefying Touch — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw a card. Enchanted
 //!  creature's activated abilities can't be activated."

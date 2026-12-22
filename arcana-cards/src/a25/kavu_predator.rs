@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kavu Predator — `{1}{G}` 2/2 Kavu with Trample.
 //! "Whenever an opponent gains life, put that many +1/+1 counters on
 //! this creature."

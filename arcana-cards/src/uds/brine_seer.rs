@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brine Seer — `{3}{U}` 1/1 Human Wizard.
 //! `{2}{U}, {T}: Reveal any number of blue cards in your hand. Counter target spell unless its controller pays {1} for each card revealed this way.`
 //! GAP: "reveal any number of blue cards in your hand" — no hand-reveal cost/effect; dynamic counter-cost based on reveal count not modeled.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disciplined Duelist — `{G}{W}{U}` 2/1 Human Citizen.
 //! Double strike.
 //! This creature enters with a shield counter on it.

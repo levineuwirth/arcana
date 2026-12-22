@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slinza, the Spiked Stampede — `{4}{G}` 5/5 Legendary Beast (green).
 //!
 //! Oracle:

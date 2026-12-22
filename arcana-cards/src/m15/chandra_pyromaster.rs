@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra, Pyromaster — `{2}{R}{R}` planeswalker, starting loyalty 4.
 //! M15 mythic. The seed's touchstone for CR 606 loyalty abilities:
 //! `+1`-cost (add Loyalty counter) and the once-per-turn-per-PW

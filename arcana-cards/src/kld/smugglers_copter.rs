@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smuggler's Copter — `{2}` Artifact — Vehicle, 3/3, Flying, Crew 1.
 //! "Whenever Smuggler's Copter attacks or blocks, you may draw a card. If you
 //!  do, discard a card." — WIRED as two loot triggers (SelfAttacks + SelfBlocks:

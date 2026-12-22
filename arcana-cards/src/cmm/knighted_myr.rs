@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knighted Myr — `{2}{W}` 2/2 Artifact Creature — Myr Knight.
 //! `{2}{W}: Adapt 1.` (If this creature has no +1/+1 counters on it, put a
 //! +1/+1 counter on it.)

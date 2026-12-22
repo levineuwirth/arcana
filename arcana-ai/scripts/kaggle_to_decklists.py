@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """Convert the Kaggle MTGTop8 dataset (camilonunez) into Arena/MTGO decklist
 text files the arcana-ai deck_corpus loader consumes.
 

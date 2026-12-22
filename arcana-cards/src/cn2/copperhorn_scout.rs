@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Copperhorn Scout — `{G}` 1/1 green Elf Scout. "Whenever this creature
 //! attacks, untap each other creature you control." Attack trigger; untap
 //! all other friendly creatures.

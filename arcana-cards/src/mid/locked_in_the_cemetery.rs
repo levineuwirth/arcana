@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Locked in the Cemetery — `{1}{U}` enchantment — Aura.
 //! "Enchant creature.
 //!  When this Aura enters, if there are five or more cards in your

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Surveyor — `{3}{U}{U}` 2/2 Bird Scout with Flying.
 //!
 //! Oracle:

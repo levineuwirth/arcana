@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ivory Tower — `{1}` artifact.
 //! "At the beginning of your upkeep, you gain X life, where X is the
 //! number of cards in your hand minus 4."

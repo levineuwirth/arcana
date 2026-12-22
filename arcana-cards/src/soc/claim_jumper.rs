@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Claim Jumper — `{2}{W}` 3/3 Rabbit Mercenary. Vigilance.
 //! "When this creature enters, if an opponent controls more lands than you, you
 //! may search your library for a Plains card and put it onto the battlefield

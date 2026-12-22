@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crystalline Nautilus — `{2}{U}` 4/4 Enchantment Creature — Nautilus.
 //! Bestow {3}{U}{U} — NOT in the supported keyword surface (GAP).
 //! "When this permanent becomes the target of a spell or ability, sacrifice it."

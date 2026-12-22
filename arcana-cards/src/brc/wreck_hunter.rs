@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wreck Hunter — `{B}{B}` 2/2 Creature — Human Artificer.
 //! Flash.
 //! When this creature enters, choose target player. You create a tapped Powerstone token

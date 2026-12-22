@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faerie Squadron — `{U}` 1/1 Faerie.
 //! Kicker {3}{U}. If kicked, it enters with two +1/+1 counters and with flying.
 //!

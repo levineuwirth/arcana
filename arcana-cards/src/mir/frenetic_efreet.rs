@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frenetic Efreet — `{1}{U}{R}` 2/1 Efreet with Flying.
 //! {0}: Flip a coin. If you win the flip, this creature phases out. If you
 //! lose the flip, sacrifice this creature.

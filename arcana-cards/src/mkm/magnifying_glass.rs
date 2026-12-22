@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magnifying Glass — `{3}` artifact.
 //! "{T}: Add {C}." and "{4}, {T}: Investigate." A mana rock plus an
 //! investigate activation (`Effect::CreateCommodityToken` minting a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Embraal Gear-Smasher — `{2}{R}` 2/3 red Human Warrior. "{T}, Sacrifice an
 //! artifact: This creature deals 2 damage to each opponent."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Neheb, the Worthy — `{1}{B}{R}` 2/2 Legendary Minotaur Warrior
 //! (black/red).
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silent Specter — `{4}{B}{B}` 4/4 Specter with Flying.
 //! "Whenever this creature deals combat damage to a player, that player discards
 //! two cards. Morph {3}{B}{B}."

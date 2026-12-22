@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gobland — Land Creature — Mountain Goblin, 2/1 (red).
 //! (Gobland isn't a spell, it's affected by summoning sickness, and it has
 //!  "{T}: Add {R}.")

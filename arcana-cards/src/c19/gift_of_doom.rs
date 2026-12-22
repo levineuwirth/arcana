@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gift of Doom — `{4}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has deathtouch and indestructible.
 //!  Morph—Sacrifice another creature. As this Aura is turned face up,

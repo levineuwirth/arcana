@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frantic Search — `{2}{U}` instant. "Draw two cards, then discard two
 //! cards. Untap up to three lands."
 

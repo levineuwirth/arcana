@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magda, Brazen Outlaw — `{1}{R}` 2/1 Legendary Dwarf Berserker.
 //! "Other Dwarves you control get +1/+0." (static — GAP)
 //! "Whenever a Dwarf you control becomes tapped, create a Treasure token."

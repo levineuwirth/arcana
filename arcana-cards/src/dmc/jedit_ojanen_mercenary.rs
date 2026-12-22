@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jedit Ojanen, Mercenary — `{1}{W}{U}` 3/3 Legendary white/blue Cat Mercenary.
 //! "Whenever Jedit Ojanen or another legendary creature you control enters, you may pay {G}.
 //! If you do, create a 2/2 green Cat Warrior creature token with forestwalk."

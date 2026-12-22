@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jhoira's Toolbox — `{2}` 1/1 colorless Artifact Creature — Insect.
 //! "{2}: Regenerate target artifact creature."
 

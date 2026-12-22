@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sharkey, Tyrant of the Shire — `{2}{U}{B}` 2/4 Legendary Avatar Rogue.
 //! Activated abilities of lands your opponents control can't be activated
 //!   unless they're mana abilities.

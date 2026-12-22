@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saprazzan Outrigger — `{3}{U}` 5/5 Merfolk.
 //! "When this creature attacks or blocks, put it on top of its
 //! owner's library at end of combat."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pia's Revolution — `{2}{R}` enchantment.
 //! "Whenever a nontoken artifact is put into your graveyard from the
 //! battlefield, return that card to your hand unless target opponent

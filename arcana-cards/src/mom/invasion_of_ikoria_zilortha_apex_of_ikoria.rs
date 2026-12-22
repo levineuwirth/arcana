@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Ikoria // Zilortha, Apex of Ikoria
 //!
 //! Front face: `{X}{G}{G}` Battle — Siege (green) with 7 defense counters.

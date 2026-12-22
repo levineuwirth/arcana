@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tidal Wave — `{2}{U}` instant. "Create a 5/5 blue Wall creature token
 //! with defender. Sacrifice it at the beginning of the next end step."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Field of the Dead — M19 land. "This land enters tapped." "{T}: Add {C}."
 //! (The "whenever a land you control enters, if you control 7+ lands with
 //! different names, create a 2/2 Zombie" trigger is GAP'd — colorless source +

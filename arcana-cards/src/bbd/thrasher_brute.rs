@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrasher Brute — `{3}{B}` 4/3 black Orc Warrior. "Whenever this
 //! creature or another Warrior your team controls enters, target
 //! opponent loses 1 life and you gain 1 life." Modeled as a generic

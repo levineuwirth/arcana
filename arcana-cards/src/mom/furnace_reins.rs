@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furnace Reins — `{2}{R}` sorcery. "Gain control of target creature
 //! until end of turn. Untap that creature. Until end of turn, it gains
 //! haste and 'Whenever this creature deals combat damage to a player or

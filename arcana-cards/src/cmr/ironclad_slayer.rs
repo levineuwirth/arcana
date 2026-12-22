@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ironclad Slayer — `{2}{W}` 3/2 white Human Warrior.
 //! "When this creature enters, you may return target Aura or Equipment card
 //! from your graveyard to your hand."

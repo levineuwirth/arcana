@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunfire Torch — `{R}` artifact — Equipment (Duskmourn: House of
 //! Horror, 2024). "Equipped creature gets +1/+0 and has \"Whenever
 //! this creature attacks, you may sacrifice Sunfire Torch. When you

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avalanche Riders — `{3}{R}` 2/2 Human Nomad with Haste.
 //! Echo {3}{R}; "When this creature enters, destroy target land."
 //!

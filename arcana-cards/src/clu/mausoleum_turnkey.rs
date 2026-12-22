@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mausoleum Turnkey — `{3}{B}` 3/2 black Ogre Rogue. "When this creature
 //! enters, return target creature card of an opponent's choice from your
 //! graveyard to your hand."

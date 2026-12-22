@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pia Nalaar, Consul of Revival — `{R}{W}` 2/3 Legendary Human Artificer.
 //!
 //! "Thopters you control have haste." — WIRED as an ETB-installed

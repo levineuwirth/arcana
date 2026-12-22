@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tilonalli's Knight — `{1}{R}` 2/2 red Human Knight. "Whenever this creature
 //! attacks, if you control a Dinosaur, this creature gets +1/+1 until end of
 //! turn."

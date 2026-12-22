@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Camel — `{W}` 0/1 Creature — Camel with Banding.
 //! "As long as this creature is attacking, prevent all damage Deserts would
 //!  deal to this creature and to creatures banded with this creature."

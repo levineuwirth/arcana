@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Halana, Kessig Ranger — `{3}{G}` 3/4 Legendary Human Archer Ranger.
 //!
 //! Oracle:

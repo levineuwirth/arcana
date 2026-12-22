@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Interceptor Mechan — `{2}{B}{R}` 2/2 Artifact Creature — Robot with
 //! Flying.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rankle, Master of Pranks — `{2}{B}{B}` Legendary 3/3 Faerie Rogue.
 //! Flying, haste. "Whenever Rankle deals combat damage to a player, choose any
 //! number —" of three symmetric modes. The "choose any number" modal payload

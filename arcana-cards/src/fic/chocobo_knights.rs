@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chocobo Knights — `{3}{W}` 3/3 white Creature — Human Knight.
 //! "Whenever you attack, creatures you control with counters on them gain
 //! double strike until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inundate — `{3}{U}{U}{U}` sorcery. "Return all nonblue creatures
 //! to their owners' hands."
 

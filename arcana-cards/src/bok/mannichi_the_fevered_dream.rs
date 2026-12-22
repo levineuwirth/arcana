@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mannichi, the Fevered Dream — `{2}{R}` 1/2 Legendary Spirit.
 //! `{1}{R}: Switch each creature's power and toughness until end of turn.`
 //! GAP: "switch each creature's power and toughness" — no ForEach + SetBasePT with current values; emitting Vec::new().

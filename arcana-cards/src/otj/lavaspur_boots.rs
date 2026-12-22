@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lavaspur Boots — `{1}` artifact — Equipment (Outlaws of Thunder
 //! Junction, 2024). "Equipped creature gets +1/+0 and has haste and
 //! ward {1}. Equip {1}."

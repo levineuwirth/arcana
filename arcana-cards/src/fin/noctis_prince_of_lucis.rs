@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noctis, Prince of Lucis — `{1}{W}{U}{B}` 4/3 Legendary Human Noble.
 //! "Lifelink.
 //!  You may cast artifact spells from your graveyard by paying 3 life in

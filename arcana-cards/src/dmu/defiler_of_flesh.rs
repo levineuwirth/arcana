@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defiler of Flesh — `{2}{B}{B}` 4/4 Phyrexian Horror.
 //! Menace.
 //! As an additional cost to cast black permanent spells, you may pay 2

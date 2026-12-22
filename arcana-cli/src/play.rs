@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Interactive human-play frontend — a thin CLI over the UI-agnostic
 //! [`arcana_ai::session::Session`]. All game logic lives in the session; this
 //! file only renders the view and reads choices from stdin, so a future GUI can

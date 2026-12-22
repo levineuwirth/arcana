@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firmament Sage — {3}{U} 2/3 Human Wizard.
 //! "If it's neither day nor night, it becomes day as this creature enters.
 //!  Whenever day becomes night or night becomes day, draw a card."

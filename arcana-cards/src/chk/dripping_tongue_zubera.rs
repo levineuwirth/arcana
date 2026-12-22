@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dripping-Tongue Zubera — `{1}{G}` 1/2 green Zubera Spirit.
 //! "When this creature dies, create a 1/1 colorless Spirit creature token for each
 //! Zubera that died this turn."

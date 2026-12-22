@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crowd of Cinders — `{3}{B}` */* Elemental with Fear.
 //! P/T are each equal to the number of black permanents you control.
 //!

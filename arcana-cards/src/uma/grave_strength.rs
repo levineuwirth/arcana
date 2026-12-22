@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grave Strength — `{1}{B}` sorcery. Choose target creature. Mill three
 //! cards, then put a +1/+1 counter on that creature for each creature
 //! card in your graveyard.

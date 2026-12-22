@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rust Harvester — `{R}` 1/1 Artifact Creature — Robot.
 //! Menace.
 //! "{2}, {T}, Exile an artifact card from your graveyard: Put a +1/+1 counter

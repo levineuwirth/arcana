@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lae'zel, Illithid Thrall — `{3}{W}{U}` 3/6 Legendary Creature — Gith Horror Warrior.
 //! Double strike.
 //! When this creature enters or specializes, conjure a duplicate of a random

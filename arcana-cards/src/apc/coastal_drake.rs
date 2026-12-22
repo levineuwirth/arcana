@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coastal Drake — `{2}{U}` 2/1 Drake.
 //! Flying.
 //! `{1}{U}, {T}: Return target Kavu to its owner's hand.`

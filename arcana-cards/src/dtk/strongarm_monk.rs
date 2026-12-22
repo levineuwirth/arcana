@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strongarm Monk — `{4}{W}` 3/3 white Creature — Human Monk.
 //! "Whenever you cast a noncreature spell, creatures you control get +1/+1
 //! until end of turn."

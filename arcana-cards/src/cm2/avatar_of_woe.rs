@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avatar of Woe — `{6}{B}{B}` 6/5 Creature — Avatar.
 //!
 //! * "If there are ten or more creature cards total in all graveyards, this

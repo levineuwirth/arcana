@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frostling — `{R}` 1/1 Creature — Spirit.
 //! Sacrifice this creature: It deals 1 damage to target creature.
 

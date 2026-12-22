@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teferi, Druid of Argoth — `{2}{G}{G}{G}` 3/4 Legendary Human Druid.
 //! Flash.
 //! Creature cards you own off the battlefield have flash (static — GAP).

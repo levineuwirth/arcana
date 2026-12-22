@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wu Elite Cavalry — `{3}{U}` 2/3 Human Soldier with Horsemanship.
 //! Portal Three Kingdoms common; cavalry unit from the Wu kingdom with
 //! the horsemanship evasion keyword.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wei Assassins — `{3}{B}{B}` 3/2 black creature (Human Soldier
 //! Assassin). "When this creature enters, target opponent chooses a
 //! creature they control. Destroy that creature."

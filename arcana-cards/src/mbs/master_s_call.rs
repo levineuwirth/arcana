@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master's Call — `{2}{W}` instant. "Create two 1/1 colorless Myr artifact
 //! creature tokens."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vexing Scuttler — `{8}` 4/5 Eldrazi Crab.
 //!
 //! Emerge {6}{U}.

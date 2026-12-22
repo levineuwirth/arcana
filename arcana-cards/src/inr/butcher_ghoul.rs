@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Butcher Ghoul — `{1}{B}` 1/1 Zombie with Undying.
 //! When Butcher Ghoul dies, if it had no +1/+1 counters on it, return
 //! it to the battlefield under its owner's control with a +1/+1 counter.

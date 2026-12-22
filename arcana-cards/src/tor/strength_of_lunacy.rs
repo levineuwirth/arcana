@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strength of Lunacy — `{1}{B}` enchantment — Aura (Time Spiral).
 //! "Enchant creature. Enchanted creature gets +2/+1 and has protection
 //!  from white. Madness {B}."

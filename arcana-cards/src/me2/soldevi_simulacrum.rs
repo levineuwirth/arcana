@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soldevi Simulacrum — `{4}` 2/4 Artifact Creature — Soldier.
 //! Cumulative upkeep {1} (GAP — not an expressible keyword/ability).
 //! {1}: This creature gets +1/+0 until end of turn.

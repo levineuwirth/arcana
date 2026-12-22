@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Belligerent of the Ball — `{2}{R}` 3/3 red Ogre Warrior.
 //! "Celebration — At the beginning of combat on your turn, if two or more
 //! nonland permanents entered the battlefield under your control this turn,

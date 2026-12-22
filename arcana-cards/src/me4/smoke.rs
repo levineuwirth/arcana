@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smoke — `{R}{R}` enchantment. "Players can't untap more than one
 //! creature during their untap steps."
 //!

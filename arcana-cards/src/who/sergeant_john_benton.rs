@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sergeant John Benton — `{1}{G}{W}` 2/4 Legendary Human Soldier.
 //!
 //! * Trample, haste.

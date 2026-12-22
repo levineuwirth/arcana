@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Contortionist Troupe — `{X}{G}` 0/0 Creature — Human.
 //!
 //! Oracle:

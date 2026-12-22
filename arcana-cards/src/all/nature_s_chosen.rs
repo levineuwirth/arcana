@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nature's Chosen — `{G}` enchantment — Aura.
 //! "Enchant creature you control. {0}: Untap enchanted creature. Activate
 //!  only during your turn and only once each turn. Tap enchanted creature:

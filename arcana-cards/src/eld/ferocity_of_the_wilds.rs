@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ferocity of the Wilds — `{2}{R}` enchantment. "Attacking non-Human
 //! creatures you control get +1/+0 and have trample."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sight of the Scalelords — `{4}{G}` enchantment.
 //! "At the beginning of combat on your turn, creatures you control with
 //! toughness 4 or greater get +2/+2 and gain vigilance until end of

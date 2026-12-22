@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pentavus — `{7}` 0/0 Artifact Creature — Construct.
 //! "This creature enters with five +1/+1 counters on it."
 //! "{1}, Remove a +1/+1 counter from this creature: Create a 1/1

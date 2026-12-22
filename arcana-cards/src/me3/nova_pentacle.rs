@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nova Pentacle — `{4}` artifact.
 //! "{3}, {T}: The next time a source of your choice would deal damage
 //! to you this turn, that damage is dealt to target creature of an

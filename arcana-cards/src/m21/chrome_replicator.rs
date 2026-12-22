@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chrome Replicator — `{5}` (colorless) 4/4 Artifact Creature — Construct.
 //! "When this creature enters, if you control two or more nonland, nontoken
 //! permanents with the same name as one another, create a 4/4 colorless

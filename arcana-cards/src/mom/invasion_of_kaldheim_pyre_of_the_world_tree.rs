@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Kaldheim // Pyre of the World Tree — `{3}{R}` red Battle — Siege with 6 defense.
 //!
 //! Front ETB: Exile all cards from your hand, then draw that many cards.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harold and Bob, First Numens — `{2}{G}` 3/3 Legendary Treefolk Mutant with
 //! Vigilance and Reach.
 //!

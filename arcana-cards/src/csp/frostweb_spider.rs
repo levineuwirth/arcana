@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frostweb Spider — `{2}{G}` 1/3 Snow Spider with Reach.
 //! Whenever this creature blocks a creature with flying, put a +1/+1 counter
 //! on this creature at end of combat.

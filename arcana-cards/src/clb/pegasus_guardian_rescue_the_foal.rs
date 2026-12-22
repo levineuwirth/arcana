@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pegasus Guardian // Rescue the Foal — `{5}{W}` 3/3 white Pegasus.
 //! Flying. "At the beginning of your end step, if a permanent you controlled
 //! left the battlefield this turn, create a 1/1 white Pegasus creature token

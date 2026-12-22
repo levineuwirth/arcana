@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raise the Past — `{2}{W}{W}` sorcery, "Return all creature cards with mana value 2 or
 //! less from your graveyard to the battlefield."
 

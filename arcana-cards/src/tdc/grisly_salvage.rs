@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grisly Salvage — `{B}{G}` instant.
 //! Reveal the top five cards of your library. You may put a creature or land
 //! card from among them into your hand. Put the rest into your graveyard.

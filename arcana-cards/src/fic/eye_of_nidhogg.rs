@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eye of Nidhogg — `{2}{B}` legendary enchantment — Aura.
 //! "Enchant creature. Enchanted creature is a black Dragon with base power and
 //!  toughness 4/2, has flying and deathtouch, and is goaded. When Eye of

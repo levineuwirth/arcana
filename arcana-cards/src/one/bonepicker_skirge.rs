@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bonepicker Skirge — `{2}{B}` 2/2 Phyrexian Imp with Flying.
 //! "Corrupted — As long as an opponent has three or more poison counters, this
 //!  creature has deathtouch and lifelink."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scalding Salamander — `{2}{R}` 2/1 red Salamander creature.
 //! "Whenever this creature attacks, you may have it deal 1 damage to each creature
 //! without flying defending player controls."

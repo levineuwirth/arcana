@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swiftfoot Boots — `{2}` artifact — Equipment.
 //! "Equipped creature has hexproof and haste. Equip {1}."
 //! The Equip half is wired via `with_equip`; the hexproof and haste

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ian Malcolm, Chaotician — `{1}{U}{R}` 2/2 Legendary Human Scientist.
 //! "Whenever a player draws their second card each turn, that player exiles
 //! the top card of their library."

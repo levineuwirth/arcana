@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zodiac Tiger — `{2}{G}{G}` 3/4 Cat with Forestwalk.
 //! Portal: Three Kingdoms uncommon; a green cat that can't be
 //! blocked as long as the defending player controls a Forest.

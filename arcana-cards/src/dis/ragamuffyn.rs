@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ragamuffyn — `{2}{B}` 2/2 black Zombie Cleric.
 //! "Hellbent — {T}, Sacrifice a creature or land: Draw a card. Activate only if you have no cards in hand."
 //!

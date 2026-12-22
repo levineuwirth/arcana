@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathbloom Ritualist — `{3}{B}{G}` 3/5 black/green Elf Warlock.
 //! `{T}: Add X mana of any one color, where X is the number of creature
 //! cards in your graveyard.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Welcoming Vampire — `{2}{W}` 2/3 Vampire with Flying.
 //!
 //! "Whenever one or more other creatures you control with power 2 or less

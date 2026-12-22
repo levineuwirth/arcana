@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eriette of the Charmed Apple — `{1}{W}{B}` 2/4 Legendary Creature —
 //! Human Warlock.
 //!

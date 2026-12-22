@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burn the Impure — `{1}{R}` instant. "Burn the Impure deals 3
 //! damage to target creature. If that creature has infect, Burn the
 //! Impure deals 3 damage to that creature's controller." Has-infect

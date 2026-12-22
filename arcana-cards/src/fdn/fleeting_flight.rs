@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fleeting Flight — `{W}` instant. Put a +1/+1 counter on target
 //! creature. It gains flying until end of turn. Prevent all combat
 //! damage that would be dealt to it this turn. (Combat-damage-only

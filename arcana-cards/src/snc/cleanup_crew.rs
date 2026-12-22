@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cleanup Crew — `{4}{G}{G}` 6/6 Human Citizen.
 //! When this creature enters, choose one —
 //! • Destroy target artifact. • Destroy target enchantment.

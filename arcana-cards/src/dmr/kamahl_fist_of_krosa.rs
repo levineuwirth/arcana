@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kamahl, Fist of Krosa — `{4}{G}{G}` 4/3 Legendary Human Druid.
 //!
 //! "{G}: Target land becomes a 1/1 creature until end of turn. It's

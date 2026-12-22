@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fighting Drake — `{2}{U}{U}` 2/4 Drake with Flying.
 //! A mono-blue flier with above-average toughness for its cost;
 //! a sturdy aerial blocker.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wildfire Wickerfolk — `{R}{G}` 3/2 Artifact Creature — Scarecrow.
 //!
 //! Haste.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murktide Regent — `{3}{U}{U}` flying Dragon with delve. Enters
 //! with a +1/+1 counter for each card exiled with it (the delve
 //! payment). The canonical test for delve-count → ETB P/T.

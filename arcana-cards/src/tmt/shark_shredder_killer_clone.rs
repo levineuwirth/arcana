@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shark Shredder, Killer Clone — `{2}{B}{B}` 4/4 Legendary Shark
 //! Octopus Ninja with First strike.
 //! "Sneak {3}{B}{B}

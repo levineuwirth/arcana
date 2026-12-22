@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glademuse — `{2}{G}` 2/4 green Creature — Beast.
 //! "Whenever a player casts a spell, if it's not their turn, that player
 //! draws a card."

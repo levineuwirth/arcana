@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gold-Forged Sentinel — `{6}` 4/4 Artifact Creature — Chimera with Flying.
 //! A colorless artifact chimera with flying; a solid evasive body
 //! for a pure colorless investment.

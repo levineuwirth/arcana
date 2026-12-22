@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ersta, Friend to All — `{W}{U}{B}{R}{G}` Legendary Planeswalker — Ersta, starting loyalty 6.
 //! +1: Create a 1/1 Human Wizard creature token that's all colors.
 //! −3: Choose a card name from a list, create a copy with that name, may cast it for free. —

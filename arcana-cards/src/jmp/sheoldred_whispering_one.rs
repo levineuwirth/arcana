@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sheoldred, Whispering One — `{5}{B}{B}` 6/6 Legendary Phyrexian Praetor.
 //!
 //! Oracle:

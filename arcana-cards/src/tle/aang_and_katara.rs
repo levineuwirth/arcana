@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aang and Katara — `{3}{G}{W}{U}` 5/5 legendary green/white/blue Human
 //! Avatar Ally. "Whenever Aang and Katara enter or attack, create X 1/1
 //! white Ally creature tokens, where X is the number of tapped artifacts

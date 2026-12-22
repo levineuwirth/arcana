@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arni, Humble Scribe — `{2}{U}` 3/2 Legendary Creature — Human Wizard.
 //! "Whenever another nontoken creature you control enters, untap Arni.
 //! {T}: Draw a card, then discard a card."

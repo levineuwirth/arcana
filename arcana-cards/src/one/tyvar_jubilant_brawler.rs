@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyvar, Jubilant Brawler — `{1}{B}{G}` Legendary Planeswalker — Tyvar,
 //! starting loyalty 3.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wing Storm — `{2}{G}` sorcery. "Wing Storm deals damage to each
 //! player equal to twice the number of creatures that player controls
 //! with flying."

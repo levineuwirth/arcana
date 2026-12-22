@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disciple of Perdition — `{1}{B}` 1/3 Human Warlock.
 //! "When this creature dies, choose one. If you have exactly 13 life, you may
 //! choose both instead.

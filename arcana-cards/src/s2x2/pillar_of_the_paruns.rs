@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pillar of the Paruns — nonbasic land.
 //! "{T}: Add one mana of any color. Spend this mana only to cast a
 //! multicolored spell."

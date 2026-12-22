@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hashaton, Scarab's Fist — `{W}{B}` 1/3 Legendary Zombie Wizard.
 //! "Whenever you discard a creature card, you may pay {2}{U}. If you
 //! do, create a tapped token that's a copy of that card, except it's a

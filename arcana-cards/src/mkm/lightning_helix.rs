@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Helix — `{R}{W}` instant. "Lightning Helix deals 3
 //! damage to any target and you gain 3 life."
 

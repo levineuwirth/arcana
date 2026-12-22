@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chimeric Staff — `{4}` artifact (Urza's Saga, 1998).
 //! "{X}: This artifact becomes an X/X Construct artifact creature until
 //! end of turn." X-cost activation; the animation is AddType + SetBasePT

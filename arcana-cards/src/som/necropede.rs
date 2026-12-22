@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necropede — `{2}` 1/1 Artifact Creature — Phyrexian Insect with Infect.
 //! "When this creature dies, you may put a -1/-1 counter on target creature."
 

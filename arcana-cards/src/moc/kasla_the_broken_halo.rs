@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kasla, the Broken Halo — `{3}{U}{R}{W}` 5/4 Legendary Angel Ally.
 //! Convoke (GAP — not in the usable keyword surface). Flying, vigilance,
 //! haste. "Whenever you cast another spell that has convoke, scry 2,

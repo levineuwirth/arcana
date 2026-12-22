@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhox Meditant — `{3}{W}` 2/4 white creature. "When this creature enters, if
 //! you control a green permanent, draw a card."
 //!

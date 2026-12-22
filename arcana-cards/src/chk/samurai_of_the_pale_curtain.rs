@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Samurai of the Pale Curtain — `{W}{W}` 2/2 white Fox Samurai.
 //! Bushido 1.
 //! If a permanent would be put into a graveyard, exile it instead.

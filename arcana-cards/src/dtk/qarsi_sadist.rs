@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Qarsi Sadist — `{1}{B}` 1/3 Creature — Human Cleric.
 //! Exploit (When this creature enters, you may sacrifice a creature.)
 //! When this creature exploits a creature, target opponent loses 2 life

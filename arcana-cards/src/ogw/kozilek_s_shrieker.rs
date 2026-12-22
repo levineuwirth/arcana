@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kozilek's Shrieker — `{2}{B}` 3/2 Eldrazi Drone. Devoid (colorless).
 //! `{C}: This creature gets +1/+0 and gains menace until end of turn.`
 //! GAP: Devoid is not a supported KeywordAbility variant; modeled as the

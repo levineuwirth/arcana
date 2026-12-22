@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deck / card POWER-RANKING harness — the empirical data foundation for an
 //! MTGA-style "suggested cards" feature and for deck testing.
 //!

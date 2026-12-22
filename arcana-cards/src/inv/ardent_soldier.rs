@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ardent Soldier — `{1}{W}` 1/2 Human Soldier with Vigilance.
 //! Kicker {2}. (GAP: Kicker is not an available KeywordAbility.)
 //! If this creature was kicked, it enters with a +1/+1 counter on it. (GAP:

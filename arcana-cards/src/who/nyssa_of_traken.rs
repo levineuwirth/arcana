@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nyssa of Traken — `{3}{U}` 3/4 Legendary Human Scientist.
 //!
 //! Oracle:

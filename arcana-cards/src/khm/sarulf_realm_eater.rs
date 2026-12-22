@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarulf, Realm Eater — `{1}{B}{G}` 3/3 Legendary Wolf.
 //!
 //! * Whenever a permanent an opponent controls is put into a graveyard from

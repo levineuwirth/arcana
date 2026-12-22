@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riptide Survivor — `{2}{U}` 2/1 Human Wizard.
 //! Morph {1}{U}{U}.
 //! "When this creature is turned face up, discard two cards, then

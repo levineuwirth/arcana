@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Resurrected Cultist — `{2}{B}` 4/1 black Human Cleric. "Delirium —
 //! {2}{B}{B}: Return this card from your graveyard to the battlefield with
 //! a finality counter on it. Activate only if there are four or more card

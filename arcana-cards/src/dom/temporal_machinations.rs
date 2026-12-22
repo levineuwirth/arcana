@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temporal Machinations — `{2}{U}` sorcery. "Return target creature
 //! to its owner's hand. If you control an artifact, draw a card."
 

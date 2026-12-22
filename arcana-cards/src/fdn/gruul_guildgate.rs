@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gruul Guildgate — nonbasic land, subtype Gate (Gatecrash, 2013).
 //! "This land enters tapped." and "{T}: Add {R} or {G}."
 

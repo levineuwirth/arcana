@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warclamp Mastiff — `{W}` 1/1 Dog with First Strike.
 //! A cheap white creature with first strike, representing
 //! a trained war dog that strikes before most opponents.

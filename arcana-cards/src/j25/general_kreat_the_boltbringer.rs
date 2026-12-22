@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! General Kreat, the Boltbringer — `{2}{R}` Legendary 2/2 Goblin Soldier.
 //! "Whenever one or more Goblins you control attack, create a 1/1 red
 //!  Goblin creature token that's tapped and attacking.

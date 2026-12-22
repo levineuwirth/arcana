@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master of Waves — `{3}{U}` 2/1 Merfolk Wizard.
 //!
 //! Oracle:

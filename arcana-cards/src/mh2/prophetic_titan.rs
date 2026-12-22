@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prophetic Titan — `{4}{U}{R}` 4/4 Giant Wizard.
 //! Delirium — When this creature enters, choose one. If there are four or
 //! more card types among cards in your graveyard, choose both instead.

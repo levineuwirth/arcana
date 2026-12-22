@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood Ogre — `{2}{R}` 2/2 Ogre Warrior.
 //! Bloodthirst 1, first strike.
 //!

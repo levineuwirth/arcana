@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golgari Guildmage — `{B/G}{B/G}` 2/2 Creature — Elf Shaman.
 //! {4}{B}, Sacrifice a creature: Return target creature card from your
 //!   graveyard to your hand.

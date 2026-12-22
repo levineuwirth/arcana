@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shinka, the Bloodsoaked Keep — Legendary Land.
 //! "{T}: Add {R}." and "{R}, {T}: Target legendary creature gains first
 //! strike until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Autarch Mammoth — `{4}{G}{G}` 5/5 Elephant Mount.
 //! "When this creature enters and whenever it attacks while saddled,
 //! create a 3/3 green Elephant creature token."

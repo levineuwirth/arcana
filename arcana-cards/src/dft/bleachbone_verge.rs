@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bleachbone Verge — nonbasic land (verge).
 //! "{T}: Add {B}." and "{T}: Add {W}. Activate only if you control a Plains
 //! or a Swamp." The white ability's activation restriction is approximated

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obzedat, Ghost Council — `{1}{W}{W}{B}{B}` 5/5 Legendary Spirit Advisor.
 //! When Obzedat enters, target opponent loses 2 life and you gain 2 life.
 //! At the beginning of your end step, you may exile Obzedat. If you do, return

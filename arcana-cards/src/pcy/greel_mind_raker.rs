@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greel, Mind Raker — `{3}{B}{B}` 3/3 Legendary Horror Spellshaper.
 //! `{X}{B}, {T}, Discard two cards: Target player discards X cards at random.`
 //! GAP: ActivationCost has no field for "discard N cards" (non-self discard cost);

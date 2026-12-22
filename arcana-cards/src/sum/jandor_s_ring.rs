@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jandor's Ring — `{6}` artifact.
 //! "{2}, {T}, Discard the last card you drew this turn: Draw a card."
 //! Modeled as mana + tap + discard-a-card cost, drawing a card.

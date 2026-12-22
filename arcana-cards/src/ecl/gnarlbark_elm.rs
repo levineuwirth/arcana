@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnarlbark Elm — `{2}{B}` 3/4 Treefolk Warlock.
 //! "This creature enters with two -1/-1 counters on it.
 //!  {2}{B}, Remove two counters from this creature: Target creature gets -2/-2

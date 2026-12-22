@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oracle of the Alpha — `{2}{U}` 2/3 Bird Wizard with Flying.
 //! "When Oracle of the Alpha enters the battlefield, conjure the Power
 //! Nine into your library, then shuffle."

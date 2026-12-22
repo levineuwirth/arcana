@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marauder's Axe — `{2}` artifact — Equipment.
 //! "Equipped creature gets +2/+0." and "Equip {2}".
 //!

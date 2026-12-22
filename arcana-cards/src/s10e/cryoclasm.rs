@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cryoclasm — `{2}{R}` sorcery. "Destroy target Plains or Island.
 //! Cryoclasm deals 3 damage to that land's controller." The 'Plains or
 //! Island' subtype-disjunction isn't a direct ObjectFilter primitive

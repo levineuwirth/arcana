@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wingnut, Bat on the Belfry — `{1}{R}` 1/2 Legendary Bat Mutant with
 //! Menace.
 //! "Alliance — Whenever another creature you control enters, Wingnut

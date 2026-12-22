@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sulam Djinn — `{5}{G}` 6/6 green Djinn with Trample.
 //! "This creature gets -2/-2 as long as green is the most common color
 //! among all permanents or is tied for most common."

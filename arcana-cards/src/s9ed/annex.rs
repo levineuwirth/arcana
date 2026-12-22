@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Annex — `{2}{U}{U}` enchantment — Aura.
 //! "Enchant land. You control enchanted land."
 //!

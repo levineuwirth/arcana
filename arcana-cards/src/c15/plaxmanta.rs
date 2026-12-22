@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plaxmanta — `{1}{U}` 2/2 Beast with Flash.
 //! "When this creature enters, creatures you control gain shroud until end
 //!  of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amorphous Axe — {2} artifact — Equipment. "Equipped creature gets
 //! +3/+0 and is every creature type. Equip {3}"
 //!

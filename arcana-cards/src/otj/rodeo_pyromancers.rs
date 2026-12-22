@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rodeo Pyromancers — `{3}{R}` 3/4 red Human Mercenary creature.
 //! "Whenever you cast your first spell each turn, add {R}{R}."
 

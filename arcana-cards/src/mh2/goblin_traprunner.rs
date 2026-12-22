@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Traprunner — `{3}{R}` 4/2 red Creature — Goblin.
 //! "Whenever this creature attacks, flip three coins. For each flip you win,
 //! create a 1/1 red Goblin creature token that's tapped and attacking."

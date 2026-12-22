@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burning-Tree Emissary — `{R/G}{R/G}` 2/2 red/green creature. "When this
 //! creature enters, add {R}{G}."
 

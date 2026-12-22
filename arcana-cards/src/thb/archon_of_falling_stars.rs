@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archon of Falling Stars — `{4}{W}{W}` 4/4 Archon.
 //!
 //! * Flying.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aron, Benalia's Ruin — `{W}{W}{B}` 3/3 Legendary Phyrexian Human with
 //! Menace.
 //!

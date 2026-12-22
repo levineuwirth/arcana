@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Revered Elder — `{2}{W}` 1/2 Human Cleric.
 //! `{1}:` Prevent the next 1 damage that would be dealt to this creature
 //! this turn.

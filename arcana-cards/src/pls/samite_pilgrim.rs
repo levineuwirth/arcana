@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Samite Pilgrim — `{1}{W}` 1/1 Creature — Human Cleric.
 //! Domain — `{T}: Prevent the next X damage that would be dealt to target creature this turn,
 //! where X is the number of basic land types among lands you control.`

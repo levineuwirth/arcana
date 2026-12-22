@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The World Spell — `{5}{G}{G}` green Enchantment — Saga.
 //! Read ahead (not modeled).
 //! I, II — Look at top 7, reveal a non-Saga permanent and put it to hand;

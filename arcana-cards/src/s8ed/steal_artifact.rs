@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steal Artifact — `{2}{U}{U}` enchantment — Aura.
 //! "Enchant artifact. You control enchanted artifact."
 //!

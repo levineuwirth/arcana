@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Morkrut Necropod — `{5}{B}` 7/7 Creature — Slug Horror.
 //!
 //! Oracle:

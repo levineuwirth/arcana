@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! ETB, dies, attack triggers. APNAP ordering of simultaneous triggers.
 
 use arcana_core::actions::ChoiceResponse;

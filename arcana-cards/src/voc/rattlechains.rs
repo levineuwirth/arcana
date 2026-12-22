@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rattlechains — `{1}{U}` 2/1 Spirit with Flash and Flying.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auriok Transfixer — `{W}` 1/1 Human Scout.
 //! `{W}, {T}: Tap target artifact.`
 

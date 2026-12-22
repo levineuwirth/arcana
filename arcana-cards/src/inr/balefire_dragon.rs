@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balefire Dragon — `{5}{R}{R}` 6/6 Dragon with Flying.
 //! "Whenever this creature deals combat damage to a player, it deals
 //! that much damage to each creature that player controls."

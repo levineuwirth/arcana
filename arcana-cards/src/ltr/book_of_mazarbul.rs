@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Book of Mazarbul — `{2}{R}` red Enchantment — Saga.
 //! I — Amass Orcs 1.
 //! II — Amass Orcs 2.

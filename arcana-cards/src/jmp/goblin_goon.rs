@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Goon — `{3}{R}` 6/6 Goblin Mutant.
 //! * "This creature can't attack unless you control more creatures than
 //!   defending player."

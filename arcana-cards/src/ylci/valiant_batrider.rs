@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valiant Batrider — `{2}{W}` 3/3 Human Knight with Flying.
 //! "Whenever Valiant Batrider deals combat damage to a player, that
 //! player gets a one-time boon with 'When you cast a noncreature spell,

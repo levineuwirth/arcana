@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Deathraiders — `{B}{R}` 3/1 Goblin Warrior with Trample.
 //! Shards of Alara common; a two-color aggressive creature that can
 //! punch through blockers via Trample, dealing excess damage to

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Despondent Killbot — vanilla 2/1 colorless artifact creature for `{2}`.
 //! Killbot with no abilities; used to exercise artifact-creature dual type
 //! registration and colorless cost parsing in the seed set.

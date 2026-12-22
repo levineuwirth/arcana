@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whipkeeper — `{2}{R}{R}` 1/1 red Dwarf.
 //! "{T}: This creature deals damage to target creature equal to the damage already dealt to it this turn."
 //!

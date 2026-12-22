@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corpse Appraiser — `{U}{B}{R}` 3/3 blue/black/red Vampire Rogue. "When this
 //! creature enters, exile up to one target creature card from a graveyard. If a
 //! card is put into exile this way, look at the top three cards of your library,

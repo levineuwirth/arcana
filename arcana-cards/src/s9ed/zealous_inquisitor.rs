@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zealous Inquisitor — `{2}{W}` 2/2 Human Cleric.
 //! `{1}{W}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature instead.`
 //! GAP: "next 1 damage redirected to target creature" — no Effect for damage-redirection replacement; emitting Vec::new().

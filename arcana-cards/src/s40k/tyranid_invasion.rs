@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyranid Invasion — `{3}{G}` sorcery. "Create a number of 3/3 green
 //! Tyranid Warrior creature tokens with trample equal to the number of
 //! opponents you have."

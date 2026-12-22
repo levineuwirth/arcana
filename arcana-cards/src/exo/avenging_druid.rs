@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avenging Druid — `{2}{G}` 1/3 green Human Druid creature.
 //! "Whenever this creature deals damage to an opponent, you may reveal cards from the top
 //! of your library until you reveal a land card. If you do, put that card onto the

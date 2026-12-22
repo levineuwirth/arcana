@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hoarding Dragon — `{3}{R}{R}` 4/4 Dragon with Flying.
 //! ETB: search library for an artifact card, exile it.
 //! Dies: you may put the exiled card into its owner's hand.

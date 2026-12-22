@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Front Porch Sentries — `{1}{B}` 2/2 Goblin Soldier.
 //! "When this creature dies, target creature an opponent controls gets -1/-1
 //! until end of turn."

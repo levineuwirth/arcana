@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Covert Technician — `{2}{U}` 2/4 Artifact Creature — Human Ninja.
 //! Ninjutsu {1}{U}.
 //! "Whenever this creature deals combat damage to a player, you may put an

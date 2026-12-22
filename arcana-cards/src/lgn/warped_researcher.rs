@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warped Researcher — `{4}{U}` 3/4 blue Creature — Human Wizard Mutant.
 //! "Whenever a player cycles a card, this creature gains flying and shroud
 //! until end of turn."

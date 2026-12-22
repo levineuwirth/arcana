@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rend Flesh — `{2}{B}` instant — Arcane. "Destroy target non-Spirit
 //! creature."
 

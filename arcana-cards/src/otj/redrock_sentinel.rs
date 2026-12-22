@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Redrock Sentinel — `{3}` 2/4 Artifact Creature — Golem.
 //!
 //! Defender.

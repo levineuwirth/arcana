@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gallowbraid — `{3}{B}{B}` 5/5 Legendary Phyrexian Horror.
 //! Trample.
 //! Cumulative upkeep—Pay 1 life.

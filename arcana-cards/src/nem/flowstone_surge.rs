@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flowstone Surge — `{1}{R}` enchantment. "Creatures you control get
 //! +1/-1."
 //!

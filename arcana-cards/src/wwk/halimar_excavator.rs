@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Halimar Excavator — `{1}{U}` 1/3 blue Human Wizard Ally.
 //! "Whenever this creature or another Ally you control enters, target player mills X cards, where X is the number of Allies you control."
 

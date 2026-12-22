@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lichenthrope — `{3}{G}{G}` 5/5 Plant Fungus.
 //!
 //! Oracle:

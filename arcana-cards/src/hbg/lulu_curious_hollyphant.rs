@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lulu, Curious Hollyphant — `{2}{W}{U}` 2/4 Legendary Creature — Elephant Angel.
 //! Flying.
 //! Whenever you attack with one or more other creatures with flying, draw that many

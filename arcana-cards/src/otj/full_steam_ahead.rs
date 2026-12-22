@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Full Steam Ahead — `{3}{G}{G}` sorcery. "Until end of turn, each
 //! creature you control gets +2/+2 and gains trample and 'This
 //! creature can't be blocked by more than one creature.'" Granting

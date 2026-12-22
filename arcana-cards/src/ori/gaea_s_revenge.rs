@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gaea's Revenge — `{5}{G}{G}` 8/5 Elemental with Haste.
 //! "This spell can't be countered."
 //! "Haste"

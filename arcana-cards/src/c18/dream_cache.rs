@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dream Cache — `{2}{U}` sorcery. "Draw three cards, then put two cards from
 //! your hand both on top of your library or both on the bottom of your library."
 //!

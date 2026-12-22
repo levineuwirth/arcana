@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tokka & Rahzar, Unsupervised — `{2}{R}` 3/3 Legendary Turtle Wolf Mutant.
 //! "First strike. Whenever another nontoken creature you control leaves the
 //! battlefield, put a +1/+1 counter on Tokka & Rahzar and create a Treasure

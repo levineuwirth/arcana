@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Il Mheg Pixie — `{1}{U}` 2/1 Faerie with Flying.
 //! "Whenever this creature attacks, surveil 1."
 

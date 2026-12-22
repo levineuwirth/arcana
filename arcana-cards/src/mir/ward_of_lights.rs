@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ward of Lights — `{W}{W}` enchantment — Aura.
 //! "You may cast this spell as though it had flash... Enchant creature. As this
 //!  Aura enters, choose a color. Enchanted creature has protection from the

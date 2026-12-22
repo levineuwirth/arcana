@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tribute to Horobi // Echo of Death's Wail — transforming Saga // creature DFC.
 //!
 //! Front (Tribute to Horobi): {1}{B} Enchantment — Saga.

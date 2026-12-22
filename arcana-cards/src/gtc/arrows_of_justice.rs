@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arrows of Justice — `{2}{R/W}` instant. "Arrows of Justice deals 4 damage
 //! to target attacking or blocking creature." The combat-state restriction
 //! is expressed via ObjectFilter::attacking_or_blocking_only.

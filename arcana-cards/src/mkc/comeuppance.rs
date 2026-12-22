@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Comeuppance — `{3}{W}` instant. "Prevent all damage that would be
 //! dealt to you and planeswalkers you control this turn by sources
 //! you don't control. ..."

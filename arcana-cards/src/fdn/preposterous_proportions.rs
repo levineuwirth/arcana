@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Preposterous Proportions — `{5}{G}{G}` sorcery, "Creatures you control get
 //! +10/+10 and gain vigilance until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rot Hulk — `{5}{B}{B}` 5/5 Zombie with Menace.
 //! "When this creature enters, return up to X target Zombie cards from your
 //!  graveyard to the battlefield, where X is the number of opponents you have."

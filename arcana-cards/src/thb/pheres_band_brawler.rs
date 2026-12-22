@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pheres-Band Brawler — `{4}{G}{G}` 4/4 green creature. "When this creature
 //! enters, it fights up to one target creature you don't control."
 //!

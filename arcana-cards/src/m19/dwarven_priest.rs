@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Priest — `{3}{W}` 2/4 white Dwarf Cleric. "When this
 //! creature enters, you gain 1 life for each creature you control."
 

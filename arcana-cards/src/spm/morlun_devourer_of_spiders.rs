@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Morlun, Devourer of Spiders — `{X}{B}{B}` 2/1 Legendary Vampire Villain.
 //!
 //! Oracle:

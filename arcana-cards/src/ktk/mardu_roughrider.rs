@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mardu Roughrider — `{2}{R}{W}{B}` 5/4 black-red-white Creature — Orc Warrior.
 //! "Whenever this creature attacks, target creature can't block this turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Patrician Geist — `{2}{U}` 2/2 Spirit Knight with Flying.
 //! "Other Spirits you control get +1/+1." → GAP (continuous anthem static).
 //! "Spells you cast from your graveyard cost {U} less to cast." → GAP

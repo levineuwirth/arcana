@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cultist's Staff — {2} artifact — Equipment. "Equipped creature
 //! gets +2/+2. Equip {3}"
 

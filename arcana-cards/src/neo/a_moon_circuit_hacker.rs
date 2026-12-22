@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Moon-Circuit Hacker — `{1}{U}` 2/1 Enchantment Creature — Human Ninja.
 //! Ninjutsu {U}. Whenever it deals combat damage to a player, scry 2, then
 //! draw a card. Discard a card unless it entered this turn.

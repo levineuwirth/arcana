@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Luminous Wake — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. Whenever enchanted creature attacks or blocks,
 //!  you gain 4 life."

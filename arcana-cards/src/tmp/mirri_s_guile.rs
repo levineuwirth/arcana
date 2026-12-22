@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirri's Guile — `{G}` enchantment.
 //! "At the beginning of your upkeep, you may look at the top three
 //! cards of your library, then put them back in any order."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psionic Blast — `{2}{U}` instant. Deals 4 damage to any target and
 //! 2 damage to you.
 

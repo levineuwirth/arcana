@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twilight Mire — Land (Eventide filter land).
 //! "{T}: Add {C}." and "{B/G}, {T}: Add {B}{B}, {B}{G}, or {G}{G}."
 //! One colorless mana ability plus the three-way filter choice

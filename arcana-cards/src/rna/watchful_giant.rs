@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Watchful Giant — `{5}{W}` 3/6 white Creature — Giant Soldier.
 //! "When this creature enters, create a 1/1 white Human creature token."
 

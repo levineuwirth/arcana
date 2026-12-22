@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The inspector's screen: the board, the decision with the teacher's scores,
 //! and the value curve across the game.
 

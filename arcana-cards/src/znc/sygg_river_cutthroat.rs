@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sygg, River Cutthroat — `{U/B}{U/B}` 1/3 black/blue Legendary Merfolk Rogue.
 //! "At the beginning of each end step, if an opponent lost 3 or more life this turn,
 //! you may draw a card."

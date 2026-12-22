@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghostway — `{2}{W}` instant. Exile each creature you control; return
 //! at the beginning of the next end step.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Willow Priestess — `{2}{G}{G}` 2/2 Faerie Druid.
 //! "{T}: You may put a Faerie permanent card from your hand onto the
 //!  battlefield."

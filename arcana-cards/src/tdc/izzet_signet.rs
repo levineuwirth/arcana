@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Izzet Signet — {2} artifact (Guildpact, 2006).
 //! "{1}, {T}: Add {U}{R}." A single signet mana ability producing one
 //! blue and one red mana.

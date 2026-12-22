@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sazh Katzroy — `{3}{G}` legendary 3/3 Human Pilot.
 //! ETB: search your library for a Bird or basic land card to hand
 //! (best-effort: searches for a Bird; the "or basic land" disjunction and

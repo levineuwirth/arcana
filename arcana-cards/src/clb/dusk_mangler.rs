@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dusk Mangler — `{5}{B}{B}` 5/4 Horror.
 //!
 //! As an additional cost to cast this spell, sacrifice a creature,

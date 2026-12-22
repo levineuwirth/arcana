@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kytheon, Hero of Akros // Gideon, Battle-Forged — `{W}` Legendary Human Soldier 2/1.
 //!
 //! Front face (Kytheon):

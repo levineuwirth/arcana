@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loxodon Mender — `{5}{W}` 3/3 white Elephant Cleric.
 //! "{W}, {T}: Regenerate target artifact."
 

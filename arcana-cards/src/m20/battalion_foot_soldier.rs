@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battalion Foot Soldier — `{2}{W}` 2/2 white Human Soldier.
 //! "When this creature enters, you may search your library for any number of
 //! cards named Battalion Foot Soldier, reveal them, put them into your hand,

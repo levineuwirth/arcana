@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weave Fate — `{3}{U}` instant. "Draw two cards."
 
 use arcana_core::effects::Effect;

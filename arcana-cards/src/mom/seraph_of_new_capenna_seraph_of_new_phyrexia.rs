@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seraph of New Capenna // Seraph of New Phyrexia
 //!
 //! Front face: {2}{W} Creature — Angel Soldier 2/2, Flying. Activated ability:

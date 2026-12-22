@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Universal Solvent — `{1}` artifact.
 //! "{7}, {T}, Sacrifice this artifact: Destroy target permanent."
 //!

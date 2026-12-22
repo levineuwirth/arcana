@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goham Djinn — `{5}{B}` 5/5 Djinn.
 //! "{1}{B}: Regenerate this creature. This creature gets -2/-2 as long as
 //! black is the most common color among all permanents or is tied for most

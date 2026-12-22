@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Grand Goatnapper — `{2}{B}{R}` 3/4 Legendary Creature — Goblin Rogue.
 //!
 //! Oracle:

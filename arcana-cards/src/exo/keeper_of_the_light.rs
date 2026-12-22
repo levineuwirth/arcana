@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keeper of the Light — `{W}{W}` 1/2 white Human Wizard.
 //! "{W}, {T}: Choose target opponent who has more life than you do as you
 //! activate this ability. You gain 3 life."

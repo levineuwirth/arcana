@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nemata, Grove Guardian — `{4}{G}{G}` 4/5 Legendary Creature — Treefolk (green).
 //!
 //! Two activated abilities:

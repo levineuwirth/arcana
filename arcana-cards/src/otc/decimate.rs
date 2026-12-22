@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Decimate — `{2}{R}{G}` sorcery. "Destroy target artifact, target
 //! creature, target enchantment, and target land."
 

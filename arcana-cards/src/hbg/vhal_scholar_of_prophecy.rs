@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vhal, Scholar of Prophecy — `{2}{U}{U}` 4/4 Legendary Human Wizard.
 //!
 //! Oracle:

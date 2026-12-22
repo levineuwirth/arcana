@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treasured Find — `{B}{G}` sorcery. Return target card from your
 //! graveyard to your hand. Exile Treasured Find.
 

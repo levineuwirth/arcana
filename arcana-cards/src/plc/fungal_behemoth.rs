@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fungal Behemoth — `{3}{G}` */* Creature — Fungus.
 //!
 //! Oracle:

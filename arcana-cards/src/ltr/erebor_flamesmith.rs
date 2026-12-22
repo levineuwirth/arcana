@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Erebor Flamesmith — `{1}{R}` 2/1 red creature. "Whenever you cast an
 //! instant or sorcery spell, this creature deals 1 damage to each opponent."
 

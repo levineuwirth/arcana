@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boundless Realms — `{6}{G}` sorcery. "Search your library for up
 //! to X basic land cards, where X is the number of lands you control,
 //! put them onto the battlefield tapped, then shuffle." X is the

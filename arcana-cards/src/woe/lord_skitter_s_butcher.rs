@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lord Skitter's Butcher — `{2}{B}` 2/3 black Rat Peasant.
 //! "When this creature enters, choose one —
 //!  • Create a 1/1 black Rat creature token with 'This token can't block.'

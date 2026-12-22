@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sludge Monster — `{3}{U}{U}` 5/5 Horror.
 //! "Whenever this creature enters or attacks, put a slime counter on up to one
 //! other target creature."

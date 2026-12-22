@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! New Prahv Guildmage — `{W}{U}` 2/2 Human Wizard.
 //! "{W}{U}: Target creature gains flying until end of turn.
 //!  {3}{W}{U}: Detain target nonland permanent an opponent controls."

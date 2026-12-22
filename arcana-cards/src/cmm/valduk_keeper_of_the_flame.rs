@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valduk, Keeper of the Flame — `{2}{R}` 3/2 legendary red Human Shaman. "At the
 //! beginning of combat on your turn, for each Aura and Equipment attached to Valduk,
 //! create a 3/1 red Elemental creature token with trample and haste. Exile those tokens

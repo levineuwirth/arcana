@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whirler Virtuoso — `{1}{U}{R}` 2/3 Vedalken Artificer.
 //! "When this creature enters, you get {E}{E}{E} (three energy counters)."
 //! "Pay {E}{E}{E}: Create a 1/1 colorless Thopter artifact creature token

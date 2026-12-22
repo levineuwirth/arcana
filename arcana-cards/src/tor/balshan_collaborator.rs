@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balshan Collaborator — `{3}{U}` 2/2 blue Bird Soldier with Flying.
 //! "{B}: This creature gets +1/+1 until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Blossoms — `{1}{G}` 0/4 Plant Wall with Defender.
 //! "When this creature enters, draw a card."
 

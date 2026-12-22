@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gristle Grinner — `{4}{B}` 3/3 black Zombie creature.
 //! "Whenever a creature dies, this creature gets +2/+2 until end of turn."
 

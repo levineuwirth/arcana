@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Acclaimed Contender — `{2}{W}` 3/3 white creature. "When this creature
 //! enters, if you control another Knight, look at the top five cards of your
 //! library. You may reveal a Knight, Aura, Equipment, or legendary artifact

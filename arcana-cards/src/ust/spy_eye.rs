@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spy Eye — `{2}{U}{U}` 1/3 Eye Spy with Flying.
 //! "Whenever this creature deals combat damage to a player, you may
 //! draw a card from that player's library." — GAP (no effect for

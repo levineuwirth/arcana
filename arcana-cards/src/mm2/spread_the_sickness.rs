@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spread the Sickness — `{4}{B}` sorcery. "Destroy target creature,
 //! then proliferate."
 

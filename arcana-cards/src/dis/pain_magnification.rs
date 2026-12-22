@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pain Magnification — `{1}{B}{R}` enchantment.
 //! "Whenever an opponent is dealt 3 or more damage by a single source,
 //! that player discards a card."

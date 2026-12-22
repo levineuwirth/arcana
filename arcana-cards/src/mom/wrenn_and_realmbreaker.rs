@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrenn and Realmbreaker — `{1}{G}{G}` Legendary Planeswalker — Wrenn,
 //! starting loyalty 5.
 //!

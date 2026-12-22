@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kari Zev, Skyship Raider — `{1}{R}` 1/3 legendary Human Pirate with
 //! first strike and menace. "Whenever Kari Zev attacks, create Ragavan, a
 //! legendary 2/1 red Monkey creature token. Ragavan enters tapped and

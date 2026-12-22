@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hooded Kavu — `{2}{R}` 2/2 Kavu.
 //! `{B}: This creature gains fear until end of turn.`
 

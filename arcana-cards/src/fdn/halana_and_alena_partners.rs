@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Halana and Alena, Partners — `{2}{R}{G}` 2/3 Legendary Human Ranger.
 //! First strike, reach.
 //! At the beginning of combat on your turn, put X +1/+1 counters on

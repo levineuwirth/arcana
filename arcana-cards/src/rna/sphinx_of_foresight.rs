@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphinx of Foresight — `{2}{U}{U}` 4/4 Sphinx.
 //!
 //! Oracle:

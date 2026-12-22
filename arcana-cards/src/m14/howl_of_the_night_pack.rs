@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Howl of the Night Pack — `{6}{G}` sorcery. "Create a 2/2 green Wolf
 //! creature token for each Forest you control."
 

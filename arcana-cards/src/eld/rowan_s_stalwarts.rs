@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rowan's Stalwarts — `{4}{R}` 5/2 red Human Knight. "When this creature enters,
 //! you may search your library and/or graveyard for a card named Rowan, Fearless
 //! Sparkmage, reveal it, and put it into your hand. If you search your library this

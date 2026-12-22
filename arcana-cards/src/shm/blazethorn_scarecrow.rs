@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blazethorn Scarecrow — `{5}` 3/3 colorless Artifact Creature —
 //! Scarecrow.
 //! "This creature has haste as long as you control a red creature."

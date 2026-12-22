@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mishra's Bauble — `{0}` artifact.
 //! "{T}, Sacrifice this artifact: Look at the top card of target player's
 //! library. Draw a card at the beginning of the next turn's upkeep."

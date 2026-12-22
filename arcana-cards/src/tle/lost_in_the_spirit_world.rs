@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lost in the Spirit World — `{2}{U}` sorcery. "Return up to one
 //! target creature to its owner's hand. Create a 1/1 colorless Spirit
 //! creature token with \"This token can't block or be blocked by

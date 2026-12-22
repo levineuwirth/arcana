@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Impeccable Timing — `{1}{W}` instant. "Impeccable Timing deals 3
 //! damage to target attacking or blocking creature." The
 //! "attacking/blocking" target restriction is not in the ObjectFilter

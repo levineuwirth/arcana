@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Case File Auditor — `{2}{W}` 1/4 Human Detective.
 //! "When this creature enters and whenever you solve a Case, look at the top
 //! six cards of your library. You may reveal an enchantment card from among

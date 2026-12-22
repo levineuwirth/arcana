@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tifa, Martial Artist — `{1}{R}{G}{W}` 4/4 Legendary Human Monk.
 //!
 //! Melee. (GAP — Melee is not in the usable KeywordAbility surface for

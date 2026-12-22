@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hillcomber Giant — `{2}{W}{W}` 3/3 Giant Scout with Mountainwalk.
 //!
 //! # Rules references

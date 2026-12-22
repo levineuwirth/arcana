@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Impetuous Sunchaser — `{1}{R}` 1/1 Human Soldier.
 //!
 //! Oracle:

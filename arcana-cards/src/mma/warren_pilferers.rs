@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warren Pilferers — `{4}{B}` 3/3 black Goblin Rogue.
 //! "When this creature enters, return target creature card from your graveyard to your
 //! hand. If that card is a Goblin card, this creature gains haste until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uninvited Geist // Unimpeded Trespasser
 //!
 //! Front: `{2}{U}` Creature — Spirit 2/2

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fathom Seer — `{1}{U}` 1/3 Illusion.
 //! Morph—Return two Islands you control to their owner's hand.
 //! When this creature is turned face up, draw two cards.

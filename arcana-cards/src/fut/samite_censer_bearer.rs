@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Samite Censer-Bearer — `{W}` 1/1 white Human Rebel Cleric.
 //! "{W}, Sacrifice this creature: Prevent the next 1 damage that would be
 //! dealt to each creature you control this turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ettercap // Web Shot — `{4}{G}` / `{2}{G}` Adventure
 //!
 //! Creature: `{4}{G}` Creature — Spider Beast (2/5)

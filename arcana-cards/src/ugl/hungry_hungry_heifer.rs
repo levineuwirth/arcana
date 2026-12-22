@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hungry Hungry Heifer — `{2}{G}` 3/3 green Cow.
 //! "At the beginning of your upkeep, you may remove a counter from a permanent you
 //! control. If you don't, sacrifice this creature."

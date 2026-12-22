@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thing from the Deep — `{6}{U}{U}{U}` 9/9 blue creature. "Whenever this
 //! creature attacks, sacrifice it unless you sacrifice an Island."
 

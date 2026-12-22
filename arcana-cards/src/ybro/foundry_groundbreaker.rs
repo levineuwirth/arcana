@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foundry Groundbreaker — `{3}{G}` 3/4 green Human Artificer. "When Foundry
 //! Groundbreaker enters, sacrifice a land. Then conjure two cards named
 //! Mishra's Foundry onto the battlefield tapped." ETB trigger; sacrifice a land

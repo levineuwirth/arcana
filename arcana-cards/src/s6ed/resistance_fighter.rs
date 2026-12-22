@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Resistance Fighter — `{W}` 1/1 white Human Soldier.
 //! "Sacrifice this creature: Prevent all combat damage target creature would deal this turn."
 

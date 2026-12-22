@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunken Field — `{1}{U}` enchantment — Aura.
 //! "Enchant land. Enchanted land has \"{T}: Counter target spell unless
 //!  its controller pays {1}.\""

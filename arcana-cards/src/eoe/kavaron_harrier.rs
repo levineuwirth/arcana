@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kavaron Harrier — `{R}` 2/1 red Artifact Creature — Robot Soldier.
 //! "Whenever this creature attacks, you may pay {2}. If you do, create a
 //! 2/2 colorless Robot artifact creature token that's tapped and attacking.

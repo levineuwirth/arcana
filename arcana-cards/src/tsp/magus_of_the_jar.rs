@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Jar — `{3}{U}{U}` 3/3 Creature — Human Wizard.
 //! `{T}, Sacrifice this creature: Each player exiles all cards from their hand face down and
 //!  draws seven cards. At the beginning of the next end step, each player discards their hand

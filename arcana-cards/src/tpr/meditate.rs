@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meditate — `{2}{U}` instant. Draw four cards. You skip your next
 //! turn. (Skip-turn rider not modeled.)
 

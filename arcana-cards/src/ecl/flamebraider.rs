@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flamebraider — `{1}{R}` 2/2 red Elemental Bard. "{T}: Add two mana in
 //! any combination of colors. Spend this mana only to cast Elemental spells
 //! or activate abilities of Elemental sources."

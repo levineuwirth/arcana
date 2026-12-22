@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plated Seastrider — vanilla 1/4 blue creature for `{U}{U}`.
 //! No abilities; pure stats.
 

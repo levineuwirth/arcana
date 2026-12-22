@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tatsunari, Toad Rider — `{2}{B}` 3/3 legendary Human Ninja.
 //!
 //! Rules text:

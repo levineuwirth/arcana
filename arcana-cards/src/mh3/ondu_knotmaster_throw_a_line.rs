@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ondu Knotmaster // Throw a Line — `{2}{W}{B}` 2/2 white/black Kor Rogue.
 //! Lifelink. "Whenever another modified creature you control dies, put two
 //! +1/+1 counters on this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Floodwater Dam — `{3}` artifact (Mirage, 1996).
 //! "{X}{X}{1}, {T}: Tap X target lands."
 

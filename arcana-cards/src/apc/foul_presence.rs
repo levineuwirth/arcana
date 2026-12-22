@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foul Presence — `{2}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -1/-1 and has \"{T}: Target
 //!  creature gets -1/-1 until end of turn.\""

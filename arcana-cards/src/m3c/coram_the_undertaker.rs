@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coram, the Undertaker — `{1}{B}{R}{G}` 0/5 Legendary Human Warrior.
 //! "Whenever Coram attacks, each player mills a card."
 //! GAP: "Coram gets +X/+0, where X is the greatest power among creature cards

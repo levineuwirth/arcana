@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5bw: target prompts use the stack entry’s controller and real source.
 use arcana_core::actions::{Action, ChoiceKind, ChoiceResponse};
 use arcana_core::effects::{Effect, KeywordAbility, ProtectionQuality};

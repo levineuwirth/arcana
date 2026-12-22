@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Sandscout — `{1}{R}` 2/1 Lizard Scout with Haste.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeskai Ascendancy — `{U}{R}{W}` enchantment.
 //! "Whenever you cast a noncreature spell, creatures you control get +1/+1 until end of turn. Untap those creatures."
 //! "Whenever you cast a noncreature spell, you may draw a card. If you do, discard a card."

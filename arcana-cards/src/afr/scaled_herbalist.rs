@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scaled Herbalist — `{1}{G}` 1/3 green Lizard Druid.
 //! "{T}: You may put a land card from your hand onto the battlefield."
 

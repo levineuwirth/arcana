@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rosa, Resolute White Mage — `{3}{W}` 2/3 Legendary Human Noble Cleric.
 //!
 //! * Reach — keyword.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Workshop Elders — `{6}{U}` 4/4 blue Human Artificer.
 //!
 //! Artifact creatures you control have flying.

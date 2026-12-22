@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Varina, Lich Queen — `{1}{W}{U}{B}` 4/4 Legendary Zombie Wizard (W/U/B).
 //!
 //! Oracle:

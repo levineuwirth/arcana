@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emrakul and Chatterfang — `{8}{G}{G}{G}` 15/15 Legendary Eldrazi Squirrel.
 //! * Devoid — the card is colorless (modeled via ColorSet::colorless()).
 //! * Flying, Trample, Forestwalk — base keywords (Forestwalk →

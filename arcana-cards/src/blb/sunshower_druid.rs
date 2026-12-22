@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunshower Druid — `{G}` 0/2 green creature. "When this creature enters, put
 //! a +1/+1 counter on target creature and you gain 1 life."
 

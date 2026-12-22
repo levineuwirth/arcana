@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyclaw Thrash — `{3}{U}{R}` 4/4 blue/red Artifact Creature — Lizard Warrior.
 //! "Whenever this creature attacks, flip a coin. If you win the flip, this
 //! creature gets +1/+1 and gains flying until end of turn."

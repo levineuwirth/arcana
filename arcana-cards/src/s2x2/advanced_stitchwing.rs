@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Advanced Stitchwing — `{3}{U}{U}` 3/4 Zombie Horror with Flying.
 //! "{2}{U}, Discard two cards: Return this card from your graveyard to the
 //!  battlefield tapped."

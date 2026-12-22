@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saberclaw Golem — `{5}` 4/2 Artifact Creature — Golem.
 //! `{R}:` This creature gains first strike until end of turn.
 

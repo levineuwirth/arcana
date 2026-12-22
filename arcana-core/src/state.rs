@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Top-level game state and player state.
 //!
 //! Addendum Section 4.1 / Listing 1, Phase 1 Task #6. Depends on tasks 1–5.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raucous Entertainer — `{1}{G}` 2/2 green Plant Bard.
 //! `{1}, {T}: Put a +1/+1 counter on each creature you control that
 //! entered this turn.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Humble Naturalist — `{1}{G}` 1/3 green Human Druid.
 //! "{T}: Add one mana of any color. Spend this mana only to cast a creature spell."
 //! GAP: "spend only to cast a creature spell" restriction not modeled in ManaUnit.

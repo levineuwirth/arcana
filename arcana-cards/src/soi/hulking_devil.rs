@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hulking Devil — vanilla 5/2 red creature for `{3}{R}`.
 //! A Devil with no abilities; pure stats.
 

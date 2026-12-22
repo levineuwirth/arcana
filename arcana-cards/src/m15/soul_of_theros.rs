@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul of Theros — `{4}{W}{W}` 6/6 Avatar with Vigilance.
 //! "{4}{W}{W}: Creatures you control get +2/+2 and gain first strike and
 //! lifelink until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bilious Skulldweller — `{B}` 1/1 Phyrexian Insect.
 //! Deathtouch.
 //! Toxic 1.

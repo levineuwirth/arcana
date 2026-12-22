@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tar Pitcher — `{3}{R}` 2/2 red Goblin Shaman. "{T}, Sacrifice a Goblin: This
 //! creature deals 2 damage to any target."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mothers Yamazaki — `{2}{R}{W}` 2/2 Legendary Human Samurai.
 //! Partner with itself.
 //! As long as you control exactly two permanents named Mothers Yamazaki, the

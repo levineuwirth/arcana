@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Knight of Land Drops — `{1}{R}` 1/1 Legendary Human Knight.
 //! Partner with Knight (GAP). Static: Knights you control gain haste and a
 //! granted end-step ability (GAP — pure continuous anthem-style static).

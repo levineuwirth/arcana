@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Draugr Recruiter — `{3}{B}` 3/3 black Zombie Cleric.
 //! "Boast — {3}{B}: Return target creature card from your graveyard to your hand.
 //! (Activate only if this creature attacked this turn and only once each turn.)"

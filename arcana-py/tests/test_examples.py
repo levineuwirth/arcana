@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """Smoke tests for runnable examples under arcana-py/examples/.
 
 Each example is imported, has its hyperparameters shrunk to a tiny

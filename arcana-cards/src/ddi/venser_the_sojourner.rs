@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venser, the Sojourner — `{3}{W}{U}` Legendary Planeswalker — Venser, starting loyalty 3.
 //!
 //! +2: Exile target permanent you own. Return it to the battlefield under your

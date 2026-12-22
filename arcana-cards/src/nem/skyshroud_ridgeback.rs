@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyshroud Ridgeback — `{G}` 2/3 Beast with Fading 2.
 //! Nemesis common; a green beast that enters with two fade counters
 //! and is sacrificed when no fade counters remain at the beginning

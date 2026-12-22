@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blur of Blades — `{1}{R}` instant. "Put a -1/-1 counter on target
 //! creature. Blur of Blades deals 2 damage to that creature's
 //! controller." GAP: -1/-1 counter kind not in catalog (only

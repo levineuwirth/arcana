@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Make a Stand — `{2}{W}` instant. "Creatures you control get +1/+0 and
 //! gain indestructible until end of turn."
 

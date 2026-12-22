@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sidar Kondo of Jamuraa — `{2}{G}{W}` 2/5 Legendary Creature — Human
 //! Knight (green/white). Keywords: Flanking.
 //!

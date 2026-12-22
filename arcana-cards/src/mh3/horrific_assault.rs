@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horrific Assault — `{G}` sorcery. Target creature you control deals
 //! damage = its power to target creature/planeswalker you don't control.
 //! If you control an Eldrazi, gain 3 life.

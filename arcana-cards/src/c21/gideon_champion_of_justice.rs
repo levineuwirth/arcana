@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gideon, Champion of Justice — `{2}{W}{W}` Legendary Planeswalker — Gideon, starting loyalty 1.
 //!
 //! +1: Put a loyalty counter on Gideon for each creature target opponent

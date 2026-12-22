@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Black Cat — `{1}{B}` 1/1 black Creature — Zombie Cat.
 //! "When this creature dies, target opponent discards a card at random."
 

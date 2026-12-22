@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hellion Eruption — `{5}{R}` sorcery. "Sacrifice all creatures you
 //! control, then create that many 4/4 red Hellion creature tokens."
 //! Sacrifice-all isn't a primitive — we count creatures you control

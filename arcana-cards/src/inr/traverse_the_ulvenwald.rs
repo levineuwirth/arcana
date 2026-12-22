@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Traverse the Ulvenwald — `{G}` sorcery.
 //! Search your library for a basic land card, reveal it, put it into your hand,
 //! then shuffle.

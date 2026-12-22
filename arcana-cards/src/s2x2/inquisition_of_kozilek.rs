@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inquisition of Kozilek — `{B}` sorcery. "Target player reveals
 //! their hand. You choose a nonland card from it with mana value 3
 //! or less. That player discards that card."

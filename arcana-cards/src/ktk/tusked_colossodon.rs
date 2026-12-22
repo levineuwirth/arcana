@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tusked Colossodon — vanilla 6/5 green creature for `{4}{G}{G}`.
 //! Beast with no abilities; pure stats.
 

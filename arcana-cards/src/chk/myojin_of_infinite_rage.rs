@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myojin of Infinite Rage — `{7}{R}{R}{R}` 7/4 Legendary Spirit.
 //! "Enters with a divinity counter on it if you cast it from your
 //! hand." — the cast-from-hand condition has no ETB accessor → GAP'd.

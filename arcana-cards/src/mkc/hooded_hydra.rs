@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hooded Hydra — `{X}{G}{G}` 0/0 green Snake Hydra.
 //! "Enters with X +1/+1 counters. When this creature dies, create a 1/1 green
 //! Snake creature token for each +1/+1 counter on it. Morph {3}{G}{G}. As this

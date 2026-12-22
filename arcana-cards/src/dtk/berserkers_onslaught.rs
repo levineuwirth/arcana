@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Berserkers' Onslaught — `{3}{R}{R}` enchantment.
 //! "Attacking creatures you control have double strike."
 //!

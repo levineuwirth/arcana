@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hordeling Outburst — `{1}{R}{R}` sorcery. Create three 1/1 red
 //! Goblin creature tokens.
 

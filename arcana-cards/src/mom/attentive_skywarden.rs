@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Attentive Skywarden — `{2}{W}` 2/2 white Phyrexian Kor with Flying.
 //!
 //! Oracle:

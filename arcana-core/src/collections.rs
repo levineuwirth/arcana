@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Engine-wide collection type aliases.
 //!
 //! Every `HashMap` and `HashSet` in `arcana-core` resolves to the

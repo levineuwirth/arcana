@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coffin Puppets — `{3}{B}{B}` 3/3 Creature — Zombie.
 //! `Sacrifice two lands: Return this card from your graveyard to the battlefield. Activate
 //!  only during your upkeep and only if you control a Swamp.`

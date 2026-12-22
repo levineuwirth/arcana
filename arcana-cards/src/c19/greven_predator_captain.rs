@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greven, Predator Captain — `{3}{B}{R}` 5/5 Legendary Phyrexian Human
 //! Warrior with Menace.
 //!

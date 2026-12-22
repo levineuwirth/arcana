@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timeless Witness — `{2}{G}{G}` 2/1 Human Shaman.
 //! ETB: return target card from your graveyard to your hand.
 //! Eternalize {5}{G}{G} — GAP: Eternalize keyword is not a supported

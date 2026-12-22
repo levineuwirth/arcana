@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kezzerdrix — `{2}{B}{B}` 4/4 Rabbit Beast with First strike.
 //! "At the beginning of your upkeep, if your opponents control no
 //!  creatures, this creature deals 4 damage to you."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rise from the Wreck — `{2}{G}` sorcery. "Return up to one target
 //! creature card, up to one target Mount card, up to one target
 //! Vehicle card, and up to one target creature card with no abilities

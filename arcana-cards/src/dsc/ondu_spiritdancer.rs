@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ondu Spiritdancer — `{4}{W}` 3/3 white Creature — Kor Cleric.
 //! "Whenever an enchantment you control enters, you may create a token that's
 //! a copy of it. Do this only once each turn."

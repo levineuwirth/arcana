@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cyclops of One-Eyed Pass — vanilla 5/2 red creature for `{2}{R}{R}`.
 //! A Cyclops with no abilities; pure stats.
 

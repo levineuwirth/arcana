@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warmth — `{1}{W}` enchantment.
 //! "Whenever an opponent casts a red spell, you gain 2 life."
 

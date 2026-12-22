@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elder Auntie — `{2}{R}` 2/2 red Goblin Warlock.
 //! "When this creature enters, create a 1/1 black and red Goblin creature token."
 

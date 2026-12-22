@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kindle the Carnage — `{1}{R}{R}` sorcery. "Discard a card at
 //! random. If you do, Kindle the Carnage deals damage equal to that
 //! card's mana value to each creature. You may repeat this process

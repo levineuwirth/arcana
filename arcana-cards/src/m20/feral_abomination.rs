@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feral Abomination — `{5}{B}` 5/5 Thrull with Deathtouch.
 //! A large black thrull that destroys any creature it damages,
 //! no matter how little damage it deals.

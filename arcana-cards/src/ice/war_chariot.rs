@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! War Chariot — `{3}` artifact.
 //! "{3}, {T}: Target creature gains trample until end of turn."
 

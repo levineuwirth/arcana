@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wallop — `{1}{G}` sorcery. "Destroy target blue or black creature
 //! with flying." Color disjunction (blue OR black) + flying-keyword
 //! filter combine awkwardly: `with_colors(blue|black)` matches

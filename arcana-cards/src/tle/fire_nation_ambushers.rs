@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Nation Ambushers — `{2}{B}` 3/2 Human Soldier with Flash.
 //! A black creature; can be cast at instant speed to ambush opponents.
 //!

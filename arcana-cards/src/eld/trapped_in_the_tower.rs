@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trapped in the Tower — `{1}{W}` enchantment — Aura.
 //! "Enchant creature without flying. Enchanted creature can't attack or block,
 //!  and its activated abilities can't be activated."

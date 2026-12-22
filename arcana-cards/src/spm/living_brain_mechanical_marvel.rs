@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Living Brain, Mechanical Marvel — `{4}` 3/3 colorless legendary
 //! artifact creature (Robot Villain). "At the beginning of combat on
 //! your turn, target non-Equipment artifact you control becomes an

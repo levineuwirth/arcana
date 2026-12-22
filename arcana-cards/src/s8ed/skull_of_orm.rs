@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skull of Orm — `{3}` artifact (Legends, 1994; Chronicles).
 //! "{5}, {T}: Return target enchantment card from your graveyard to
 //! your hand."

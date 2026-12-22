@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overwhelming Instinct — `{2}{G}` green Enchantment.
 //! "Whenever you attack with three or more creatures, draw a card."
 //!

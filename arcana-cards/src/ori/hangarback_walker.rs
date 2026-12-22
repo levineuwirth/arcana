@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hangarback Walker — `{X}{X}` Artifact Creature — Construct, 0/0 that enters
 //! with X +1/+1 counters (EntersWithSpec::CountersFromX).
 //! "{1}, {T}: Put a +1/+1 counter on Hangarback Walker."

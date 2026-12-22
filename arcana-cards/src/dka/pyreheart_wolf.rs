@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyreheart Wolf — `{2}{R}` 1/1 red Wolf with Undying.
 //! "Whenever this creature attacks, creatures you control gain menace until
 //! end of turn. Undying."

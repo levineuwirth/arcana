@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Bath Song — `{3}{U}` blue Enchantment — Saga.
 //! I, II — Draw two cards, then discard a card.
 //! III — Shuffle any number of target cards from your graveyard into your

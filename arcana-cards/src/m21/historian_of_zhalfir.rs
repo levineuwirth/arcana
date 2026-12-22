@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Historian of Zhalfir — `{2}{U}{U}` 3/3 blue Human Wizard.
 //! "Whenever this creature attacks, if you control a Teferi planeswalker,
 //! draw a card."

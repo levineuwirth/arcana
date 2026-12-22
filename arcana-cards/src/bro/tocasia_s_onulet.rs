@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tocasia's Onulet — `{5}` 4/4 Artifact Creature — Construct.
 //! "When this creature leaves the battlefield, you gain 2 life."
 //! "Unearth {3}{W}"

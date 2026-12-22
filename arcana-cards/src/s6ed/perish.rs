@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Perish — `{2}{B}` sorcery. "Destroy all green creatures. They
 //! can't be regenerated."
 

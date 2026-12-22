@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Destiny — `{2}{W}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +4/+4, has flying and first
 //!  strike, and is an Angel in addition to its other types. When enchanted

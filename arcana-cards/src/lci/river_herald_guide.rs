@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! River Herald Guide — `{2}{G}` 3/1 Creature — Merfolk Scout with Vigilance.
 //!
 //! Vigilance.

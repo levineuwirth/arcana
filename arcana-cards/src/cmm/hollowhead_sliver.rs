@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hollowhead Sliver — `{2}{R}` 2/2 red Sliver. "Sliver creatures you control
 //! have '{T}, Discard a card: Draw a card.'"
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dr. Madison Li — `{U}{R}{W}` 2/3 Legendary Human Scientist.
 //! Whenever you cast an artifact spell, you get {E}.
 //! Three `{T}, Pay {E}...` activated abilities. Energy as a COST is not an

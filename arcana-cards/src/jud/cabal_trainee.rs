@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabal Trainee — `{B}` 1/1 black Human Minion.
 //! "Sacrifice this creature: Target creature gets -2/-0 until end of turn."
 

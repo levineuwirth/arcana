@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myrsmith — `{1}{W}` 2/1 Human Artificer. "Whenever you cast an
 //! artifact spell, you may pay {1}. If you do, create a 1/1
 //! colorless Myr artifact creature token."

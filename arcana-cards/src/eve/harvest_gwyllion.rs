@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harvest Gwyllion — `{2}{W/B}{W/B}` 2/4 Hag with Wither.
 //! Eventide uncommon; a white-black hybrid creature that deals damage
 //! to creatures as -1/-1 counters.

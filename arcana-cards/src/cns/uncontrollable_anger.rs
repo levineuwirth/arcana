@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uncontrollable Anger — `{2}{R}{R}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets +2/+2 and attacks each
 //!  combat if able."

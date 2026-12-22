@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhox Maulers — `{4}{G}` 4/4 Rhino Soldier. Trample, Renown 2.
 //! The Renown reminder text is the keyword's built-in behavior (combat damage to
 //! a player → if not renowned, two +1/+1 counters and become renowned).

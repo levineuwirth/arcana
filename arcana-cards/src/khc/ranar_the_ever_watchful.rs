@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ranar the Ever-Watchful — `{2}{W}{U}` 2/3 Legendary Spirit Warrior.
 //! Flying, vigilance. Whenever one or more cards are put into exile from your
 //! hand (the battlefield-exile half of the disjunction is GAP'd — a single

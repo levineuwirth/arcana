@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Psychopath — `{3}{R}` 5/5 Goblin Mutant. "Whenever this creature attacks or
 //! blocks, flip a coin. If you lose the flip, the next time it would deal combat damage
 //! this turn, it deals that damage to you instead."

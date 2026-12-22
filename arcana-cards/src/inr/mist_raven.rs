@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mist Raven — `{2}{U}{U}` 2/2 Bird with Flying.
 //! "When this creature enters, return target creature to its owner's hand."
 

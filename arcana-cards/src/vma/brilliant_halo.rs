@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brilliant Halo — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+2.
 //!  When this Aura is put into a graveyard from the battlefield, return it

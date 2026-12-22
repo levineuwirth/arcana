@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodvine Elemental — `{4}{G}{W}` 4/4 Creature — Elemental.
 //!
 //! Trample

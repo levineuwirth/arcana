@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hero's Uncle — `{1}{W}` 2/2 white Human.
 //! "When Hero's Uncle dies, you may search your library for a legendary
 //! team-up creature, reveal it, put it into your hand, then shuffle."

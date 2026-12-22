@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Birgi, God of Storytelling // Harnfel, Horn of Bounty — `{2}{R}` Legendary
 //! Creature — God 3/3 (MDFC).
 //!

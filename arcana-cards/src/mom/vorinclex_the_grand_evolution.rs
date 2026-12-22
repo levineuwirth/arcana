@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vorinclex // The Grand Evolution — `{3}{G}{G}` Legendary Creature — Phyrexian Praetor 6/6.
 //! Trample, reach. ETB: search library for up to two Forest cards, reveal them, put into hand.
 //! {6}{G}{G}: Exile Vorinclex, return transformed (sorcery speed).

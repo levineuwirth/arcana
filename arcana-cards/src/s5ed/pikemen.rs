@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pikemen — `{1}{W}` 1/1 Human Soldier with First strike, Banding.
 //! A disciplined unit of pike-bearing soldiers that strikes first and fights in formation.
 //!

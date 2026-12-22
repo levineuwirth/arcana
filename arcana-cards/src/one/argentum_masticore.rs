@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Argentum Masticore — `{5}` 5/5 Artifact Creature — Phyrexian Masticore.
 //! First strike, protection from multicolored.
 //! At the beginning of your upkeep, sacrifice this creature unless you

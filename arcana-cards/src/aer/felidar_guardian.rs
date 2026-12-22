@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Felidar Guardian — `{3}{W}` 1/4 white Cat Beast.
 //! "When this creature enters, you may exile another target permanent you
 //! control, then return that card to the battlefield under its owner's control."

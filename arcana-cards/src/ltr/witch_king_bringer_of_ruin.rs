@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witch-king, Bringer of Ruin — `{4}{B}{B}` 5/3 Legendary Wraith Noble.
 //! Flying.
 //! "Whenever Witch-king attacks, defending player sacrifices a creature with

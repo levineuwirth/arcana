@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Norin and Feldon — `{1}{R}` 2/2 Legendary red Human Warrior Artificer.
 //! "{2}{R}, {T}: Create a token that's a copy of target creature card in your
 //! graveyard, except it's an artifact in addition to its other types, gains haste,

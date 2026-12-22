@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cooped Up — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack or block.
 //!  {2}{W}: Exile enchanted creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rosethorn Acolyte // Seasonal Ritual — `{2}{G}` / `{G}` Adventure
 //!
 //! Creature: `{2}{G}` Creature — Elf Druid (2/3)

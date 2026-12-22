@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Revelation of Power — `{1}{W}` instant. "Target creature gets
 //! +2/+2 until end of turn. If it has a counter on it, it also gains
 //! flying and lifelink until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faultgrinder — `{6}{R}` 4/4 red Elemental.
 //!
 //! * Trample — base keyword.

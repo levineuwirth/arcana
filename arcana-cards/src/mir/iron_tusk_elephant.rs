@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iron Tusk Elephant — `{4}{W}` 3/3 Elephant with Trample.
 //!
 //! # Rules references

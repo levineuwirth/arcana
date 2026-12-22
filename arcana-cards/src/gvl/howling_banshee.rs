@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Howling Banshee — `{2}{B}{B}` 3/3 Spirit with Flying. "When this
 //! creature enters, each player loses 3 life."
 

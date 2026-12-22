@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tovolar's Huntmaster // Tovolar's Packleader — {4}{G}{G} green transforming DFC
 //! (CR 712, layout "transform"), Daybound/Nightbound werewolf.
 //!

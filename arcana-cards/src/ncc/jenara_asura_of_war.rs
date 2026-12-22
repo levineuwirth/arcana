@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jenara, Asura of War — `{G}{W}{U}` 3/3 Legendary Angel with Flying.
 //! "{1}{W}: Put a +1/+1 counter on Jenara."
 

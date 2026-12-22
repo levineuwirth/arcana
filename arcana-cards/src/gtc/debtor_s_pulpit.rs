@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Debtor's Pulpit — `{4}{W}` enchantment — Aura.
 //! "Enchant land. Enchanted land has \"{T}: Tap target creature.\""
 //!

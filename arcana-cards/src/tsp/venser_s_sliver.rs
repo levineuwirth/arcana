@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venser's Sliver — vanilla 3/3 colorless artifact creature for `{5}`. A
 //! Sliver with no abilities; a colorless body with no color identity.
 

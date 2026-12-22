@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wandering Archaic // Explore the Vastlands
 //! Front: {5} Creature — Avatar 4/4
 //! Whenever an opponent casts an instant or sorcery spell, they may pay {2}.

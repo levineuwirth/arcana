@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blazing Rootwalla — `{R}` 1/1 red Lizard.
 //!
 //! `{R}`: This creature gets +2/+0 until end of turn. Activate only

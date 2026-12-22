@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Byrke, Long Ear of the Law — `{4}{G}{W}` 4/4 Legendary Rabbit
 //! Soldier with Vigilance.
 //! "When Byrke enters, put a +1/+1 counter on each of up to two target

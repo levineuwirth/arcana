@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kjeldoran Dead — `{B}` 3/1 black Skeleton.
 //!
 //! * When this creature enters, sacrifice a creature.

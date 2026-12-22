@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blue, Loyal Raptor — `{2}{G}{U}` 5/4 Legendary Dinosaur.
 //!
 //! * "Partner with Owen Grady, Raptor Trainer (When this creature enters, target player

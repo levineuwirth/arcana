@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sloppity Bilepiper — `{3}{B}` 3/3 black Demon.
 //! "Jolly Gutpipes — {2}, {T}, Sacrifice a creature: The next creature spell you cast
 //! this turn has cascade."

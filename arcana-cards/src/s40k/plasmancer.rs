@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plasmancer — `{2}{B}{B}` 3/3 Artifact Creature — Necron Wizard with Flying.
 //!
 //! * Dynastic Advisor — When this enters, search your library for a basic Swamp

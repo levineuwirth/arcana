@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Core Prowler — `{4}` 2/2 Artifact Creature — Phyrexian Horror
 //! (colorless) with Infect.
 //! "Infect

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Makindi Shieldmate — `{2}{W}` 0/3 Kor Soldier Ally.
 //! "Defender
 //!  Whenever this creature or another Ally you control enters, you may

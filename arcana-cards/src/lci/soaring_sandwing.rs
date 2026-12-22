@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soaring Sandwing — `{4}{W}{W}` 3/5 Dinosaur.
 //! "Flying. When this creature enters, you gain 3 life. Plainscycling {2}."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Gobakhan // Lightshield Array
 //!
 //! Front face: {1}{W} Battle — Siege with 4 defense counters.

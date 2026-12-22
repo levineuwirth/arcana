@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nature's Way — `{1}{G}` sorcery. "Target creature you control
 //! gains vigilance and trample until end of turn. It deals damage
 //! equal to its power to target creature you don't control." Use a

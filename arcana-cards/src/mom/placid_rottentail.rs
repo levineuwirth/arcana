@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Placid Rottentail — `{G}` 1/1 Fungus Rabbit with Vigilance.
 //!
 //! Oracle:

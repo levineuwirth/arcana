@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burrowguard Mentor — `{G}{W}` */* Rabbit Soldier with Trample.
 //! "Burrowguard Mentor's power and toughness are each equal to the number of
 //! creatures you control." This characteristic-defining ability is installed

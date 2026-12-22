@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bronze Horse — `{7}` 4/4 Artifact Creature — Horse.
 //!
 //! Trample

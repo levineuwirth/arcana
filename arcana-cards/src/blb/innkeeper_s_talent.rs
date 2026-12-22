@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Innkeeper's Talent — `{1}{G}` green Enchantment — Class.
 //! Level 1: At the beginning of combat on your turn, put a +1/+1 counter on target creature you control.
 //! Level 2 ({G}): Permanents you control with counters on them have ward {1}.

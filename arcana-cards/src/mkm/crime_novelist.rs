@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crime Novelist — `{2}{R}` 1/3 red Goblin Bard.
 //! "Whenever you sacrifice an artifact, put a +1/+1 counter on this
 //! creature and add {R}."

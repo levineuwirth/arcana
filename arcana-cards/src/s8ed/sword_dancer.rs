@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sword Dancer — `{1}{W}` 1/2 Human Rebel.
 //! `{W}{W}: Target attacking creature gets -1/-0 until end of turn.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ardenvale Tactician // Dizzying Swoop — `{1}{W}{W}` / `{1}{W}` Adventure
 //!
 //! Creature: `{1}{W}{W}` Creature — Human Knight (2/3)

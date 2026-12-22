@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radiant Kavu — `{R}{G}{W}` 3/3 Kavu.
 //! `{R}{G}{W}: Prevent all combat damage blue creatures and black creatures would deal this turn.`
 //! GAP: "prevent all combat damage blue and black creatures would deal" — PreventDamage targets a specific permanent, not a color-based blanket prevention.

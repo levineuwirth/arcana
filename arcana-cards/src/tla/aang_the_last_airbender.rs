@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aang, the Last Airbender — `{3}{W}` 3/2 Legendary Creature — Human Avatar Ally.
 //!
 //! * Flying (keyword).

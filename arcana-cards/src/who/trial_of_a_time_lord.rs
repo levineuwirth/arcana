@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trial of a Time Lord — `{1}{W}{W}` Enchantment — Saga
 //!
 //! I, II, III — Exile target nontoken creature an opponent controls until this

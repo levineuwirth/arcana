@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paupers' Cage — `{3}` artifact (Mercadian Masques, 1999).
 //! "At the beginning of each opponent's upkeep, if that player has two
 //! or fewer cards in hand, this artifact deals 2 damage to that

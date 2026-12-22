@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whispering Shade — `{3}{B}` 1/1 Creature — Shade.
 //! Swampwalk. {B}: This creature gets +1/+1 until end of turn.
 

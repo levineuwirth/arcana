@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witch's Cauldron — {B} artifact. "{1}{B}, {T}, Sacrifice a
 //! creature: You gain 1 life and draw a card." A sacrifice-outlet
 //! artifact: the sacrificed creature is a chosen permanent

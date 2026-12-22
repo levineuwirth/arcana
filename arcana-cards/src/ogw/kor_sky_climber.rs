@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kor Sky Climber — `{2}{W}` 3/2 white Kor Soldier Ally.
 //! "{1}{W}: This creature gains flying until end of turn."
 

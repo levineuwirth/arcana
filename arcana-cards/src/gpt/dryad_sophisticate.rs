@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dryad Sophisticate — `{1}{G}` 2/1 Dryad with Nonbasic landwalk.
 //! Nonbasic landwalk (Landwalk) is not in the demonstrated `KeywordAbility` API;
 //! flagged for the verify pipeline. Keywords list is empty as a best-effort.

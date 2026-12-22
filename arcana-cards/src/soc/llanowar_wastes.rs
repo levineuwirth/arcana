@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Llanowar Wastes — nonbasic land (pain land).
 //! "{T}: Add {C}." and "{T}: Add {B} or {G}. This land deals 1 damage to
 //! you." The colorless ability is a pure mana ability; the B/G choice is

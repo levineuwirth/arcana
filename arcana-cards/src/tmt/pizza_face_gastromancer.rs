@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pizza Face, Gastromancer — `{3}{B}{G}` 2/4 Legendary Artifact
 //! Creature — Food Mutant.
 //! When Pizza Face enters, create a Food token.

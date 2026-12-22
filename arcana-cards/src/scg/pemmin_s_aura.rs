@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pemmin's Aura — `{1}{U}{U}` enchantment — Aura.
 //! "Enchant creature.
 //!  {U}: Untap enchanted creature.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shoreline Looter — `{1}{U}` 1/1 Rat Rogue.
 //! "This creature can't be blocked.
 //!  Threshold — Whenever this creature deals combat damage to a player,

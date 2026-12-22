@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elder Arthur Maxson — `{1}{W}{B}` 4/2 Legendary Human Knight.
 //!
 //! Creature tokens you control have training. (GAP — static continuous

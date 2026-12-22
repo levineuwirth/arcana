@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tasha, Unholy Archmage — `{2}{U}{B}` Legendary Planeswalker — Tasha,
 //! starting loyalty 3.
 //!

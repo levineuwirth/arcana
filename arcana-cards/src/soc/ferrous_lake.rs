@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ferrous Lake — nonbasic land. "{1}, {T}: Add {U}{R}." One mana
 //! ability whose cost combines mana + tap and whose effect adds one
 //! blue and one red pip.

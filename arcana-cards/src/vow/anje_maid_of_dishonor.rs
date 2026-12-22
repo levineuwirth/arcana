@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anje, Maid of Dishonor — `{2}{B}{R}` 4/5 Legendary Vampire (B/R).
 //! Whenever Anje and/or one or more other Vampires you control enter, create a Blood
 //! token (once each turn). {2}, Sacrifice another creature: each opponent loses 2 life

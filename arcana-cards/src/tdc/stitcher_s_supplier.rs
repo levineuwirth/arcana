@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stitcher's Supplier — `{B}` 1/1 black Creature — Zombie.
 //! "When this creature enters or dies, mill three cards."
 

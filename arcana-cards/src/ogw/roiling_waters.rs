@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roiling Waters — `{5}{U}{U}` sorcery. "Return up to two target
 //! creatures your opponents control to their owners' hands. Target
 //! player draws two cards."

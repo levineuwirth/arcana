@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daggermaw Megalodon — `{4}{U}{U}` 5/7 blue Shark with Vigilance.
 //! "Islandcycling {2}" — a typecycling variant, emitted as generic Cycling {2}.
 

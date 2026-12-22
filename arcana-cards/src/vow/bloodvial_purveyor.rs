@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodvial Purveyor — `{2}{B}{B}` 5/6 Creature — Vampire with Flying, Trample.
 //!
 //! * "Whenever an opponent casts a spell, that player creates a Blood token."

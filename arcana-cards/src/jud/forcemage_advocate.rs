@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forcemage Advocate — `{1}{G}` 2/1 green Centaur Shaman.
 //! "{T}: Return target card from an opponent's graveyard to their hand.
 //! Put a +1/+1 counter on target creature."

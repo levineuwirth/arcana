@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Badger — `{1}{G}{G}` 2/2 green Badger. "Whenever this creature blocks, it
 //! gets +2/+2 until end of turn."
 

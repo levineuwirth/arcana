@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clash of Titans — `{3}{R}{R}` instant, "Target creature fights
 //! another target creature. (Each deals damage equal to its power to
 //! the other.)"

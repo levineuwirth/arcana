@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm Caller — `{2}{R}` 3/2 red Ogre Shaman. "When this
 //! creature enters, it deals 2 damage to each opponent." ETB
 //! trigger that enumerates opponents at resolution and emits one

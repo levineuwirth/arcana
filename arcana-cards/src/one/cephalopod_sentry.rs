@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cephalopod Sentry — `{2}{W}{U}` */5 Artifact Creature — Phyrexian Squid.
 //!
 //! Oracle:

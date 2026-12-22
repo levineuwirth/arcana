@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilded Ghoda — `{1}{R}` 2/2 Creature — Horse Mount.
 //!
 //! * Whenever this creature attacks while saddled, create a Treasure token.

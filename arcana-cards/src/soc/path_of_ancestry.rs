@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Path of Ancestry — nonbasic land.
 //! "This land enters tapped." and "{T}: Add one mana of any color in
 //! your commander's color identity. When that mana is spent to cast a

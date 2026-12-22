@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selesnya Evangel — `{G}{W}` 1/2 green/white Elf Shaman.
 //! "{1}, {T}, Tap an untapped creature you control: Create a 1/1 green Saproling creature token."
 //! GAP: "Tap an untapped creature you control" as part of activation cost — not in ActivationCost.

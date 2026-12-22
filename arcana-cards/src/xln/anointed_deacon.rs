@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anointed Deacon — `{4}{B}` 3/3 black Creature — Vampire Cleric.
 //! "At the beginning of combat on your turn, you may have target Vampire get
 //! +2/+0 until end of turn."

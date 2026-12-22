@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyline Predator — `{4}{U}{U}` 3/4 Drake with Flash and Flying.
 //! A pure keyword creature; both keywords are base characteristics.
 

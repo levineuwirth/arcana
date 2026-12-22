@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alpine Guide — `{2}{R}` 3/3 Snow Human Scout.
 //! When this creature enters, you may search your library for a Mountain
 //! card, put that card onto the battlefield tapped, then shuffle.

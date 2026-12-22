@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blue Ward — `{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has protection from blue. This
 //!  effect doesn't remove this Aura."

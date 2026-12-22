@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Innocuous Researcher — `{3}{G}` 3/4 Centaur Detective (green).
 //! "Parley — Whenever this creature attacks, each player reveals the top card
 //!  of their library. For each nonland card revealed this way, you

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hidden Gibbons — `{G}` enchantment (Urza's Saga, 1998).
 //! "When an opponent casts an instant spell, if this permanent is an
 //! enchantment, it becomes a 4/4 Ape creature."

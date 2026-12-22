@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burning-Eye Zubera — `{2}{R}{R}` 3/3 Zubera Spirit.
 //! "When this creature dies, if 4 or more damage was dealt to it this
 //! turn, this creature deals 3 damage to any target."

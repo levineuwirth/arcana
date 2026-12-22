@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crested Herdcaller — `{3}{G}{G}` 3/3 green Dinosaur.
 //! Trample. When this creature enters, create a 3/3 green Dinosaur
 //! creature token with trample.

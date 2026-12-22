@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectral Interference — `{1}{U}` instant. "Counter target artifact or
 //! creature spell unless its controller pays {4}."
 

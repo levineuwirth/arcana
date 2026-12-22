@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Honey Mammoth — `{4}{G}{G}` 6/6 green creature. "When this creature enters,
 //! you gain 4 life."
 

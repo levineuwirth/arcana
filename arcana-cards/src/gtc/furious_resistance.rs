@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furious Resistance — `{R}` instant. "Target blocking creature gets
 //! +3/+0 and gains first strike until end of turn."
 

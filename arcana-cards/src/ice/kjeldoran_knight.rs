@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kjeldoran Knight — `{W}{W}` 1/1 white Creature — Human Knight.
 //! Banding.
 //! {1}{W}: This creature gets +1/+0 until end of turn.

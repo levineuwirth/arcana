@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riot Ringleader — `{2}{R}` 2/2 red Human Warrior. "Whenever this creature
 //! attacks, Human creatures you control get +1/+0 until end of turn."
 

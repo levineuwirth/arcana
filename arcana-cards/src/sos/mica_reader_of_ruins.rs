@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mica, Reader of Ruins — `{3}{R}` 4/4 Legendary Human Artificer.
 //!
 //! Oracle:

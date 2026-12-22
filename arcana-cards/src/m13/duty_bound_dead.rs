@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duty-Bound Dead — `{B}` 0/2 Skeleton with Exalted.
 //! `{3}{B}`: Regenerate this creature.
 

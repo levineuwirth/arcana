@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Underrealm Lich — `{3}{B}{G}` 4/3 Zombie Elf Shaman.
 //! Draw-replacement (look at top three, one to hand, rest to graveyard).
 //! Pay 4 life: this creature gains indestructible until end of turn. Tap it.

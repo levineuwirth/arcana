@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightkeeper of Emeria — `{3}{W}` 2/4 Creature — Angel.
 //! Multikicker {W}.
 //! Flying.

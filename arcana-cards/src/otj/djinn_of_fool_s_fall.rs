@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Djinn of Fool's Fall — `{4}{U}` 4/3 Djinn with Flying.
 //! Plot {3}{U} (GAP — not a usable keyword).
 

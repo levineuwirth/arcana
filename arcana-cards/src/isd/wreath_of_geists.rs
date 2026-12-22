@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wreath of Geists — `{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +X/+X, where X is the number of
 //!  creature cards in your graveyard."

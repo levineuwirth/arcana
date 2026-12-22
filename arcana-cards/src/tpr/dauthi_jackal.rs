@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauthi Jackal — `{2}{B}` 2/1 Dauthi Jackal with Shadow.
 //! "{B}{B}, Sacrifice this creature: Destroy target blocking creature."
 

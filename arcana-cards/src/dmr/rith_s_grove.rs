@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rith's Grove — Land — Lair (Planeshift).
 //! "When this land enters, sacrifice it unless you return a non-Lair land
 //! you control to its owner's hand." and "{T}: Add {R}, {G}, or {W}."

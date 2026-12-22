@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doomed Artisan — `{2}{W}` 1/1 Human Artificer.
 //!
 //! Oracle:

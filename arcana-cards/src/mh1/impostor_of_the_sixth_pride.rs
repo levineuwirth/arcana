@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Impostor of the Sixth Pride — `{1}{W}` 3/1 Shapeshifter with Changeling.
 //! Modern Horizons common; a white Shapeshifter that is every
 //! creature type simultaneously due to the Changeling ability.

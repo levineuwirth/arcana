@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paradoxical Outcome — `{3}{U}` instant. "Return any number of
 //! target nonland, nontoken permanents you control to their owners'
 //! hands. Draw a card for each card returned to your hand this way."

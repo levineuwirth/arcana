@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Edgewall Innkeeper — `{G}` 1/1 green Human Peasant.
 //! "Whenever you cast a creature spell that has an Adventure, draw a card."
 //! GAP: "has an Adventure" spell filter not in SpellCast ObjectFilter;

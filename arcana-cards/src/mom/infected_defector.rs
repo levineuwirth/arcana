@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infected Defector — `{4}{W}` 4/3 white Phyrexian Knight.
 //! "When this creature dies, incubate 3."
 

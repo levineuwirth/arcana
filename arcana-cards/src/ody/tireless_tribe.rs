@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tireless Tribe — `{W}` 1/1 white Human Nomad.
 //! "Discard a card: This creature gets +0/+4 until end of turn."
 

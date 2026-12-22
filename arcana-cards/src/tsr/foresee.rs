@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foresee — `{3}{U}` sorcery. "Scry 4, then draw two cards."
 
 use arcana_core::effects::Effect;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Armaments — `{3}` artifact — Equipment.
 //! "Equipped creature gets +2/+2, has flying, and is a white Angel in
 //! addition to its other colors and types. Equip {4}"

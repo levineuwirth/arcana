@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vow of Torment — `{2}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2, has menace, and can't
 //! attack you or planeswalkers you control."

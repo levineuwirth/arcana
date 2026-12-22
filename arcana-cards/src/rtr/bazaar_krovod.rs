@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bazaar Krovod — `{4}{W}` 2/5 white Creature — Beast.
 //! "Whenever this creature attacks, another target attacking creature gets
 //! +0/+2 until end of turn. Untap that creature."

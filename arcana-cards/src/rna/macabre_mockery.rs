@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Macabre Mockery — `{2}{B}{R}` instant. "Put target creature card from
 //! an opponent's graveyard onto the battlefield under your control. It
 //! gets +2/+0 and gains haste until end of turn. Sacrifice it at the

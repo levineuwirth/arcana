@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jadecraft Artisan — `{3}{G}` 3/3 green Merfolk Shaman.
 //! "When this creature enters, target creature gets +2/+2 until end
 //! of turn."

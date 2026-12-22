@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabal Conditioning — `{6}{B}` sorcery. "Any number of target players
 //! each discard a number of cards equal to the greatest mana value among
 //! permanents you control."

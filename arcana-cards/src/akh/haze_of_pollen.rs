@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haze of Pollen — `{1}{G}` instant, "Prevent all combat damage that would be
 //! dealt this turn. Cycling {3}."
 

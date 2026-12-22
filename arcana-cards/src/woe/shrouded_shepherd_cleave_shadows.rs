@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shrouded Shepherd // Cleave Shadows — `{1}{W}` white Spirit Warrior creature 2/2.
 //! When this creature enters, target creature you control gets +2/+2 until end of turn.
 //! Adventure face "Cleave Shadows" (`{1}{B}` Sorcery):

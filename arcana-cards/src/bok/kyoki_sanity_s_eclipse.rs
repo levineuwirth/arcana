@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kyoki, Sanity's Eclipse — `{4}{B}{B}` 6/4 legendary black Demon Spirit.
 //! "Whenever you cast a Spirit or Arcane spell, target opponent exiles a card
 //! from their hand."

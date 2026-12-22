@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Altar's Light — `{2}{W}{W}` instant. "Exile target artifact or
 //! enchantment."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volatile Stormdrake — `{1}{U}` 3/2 Drake with Flying and Hexproof
 //! from activated and triggered abilities.
 //! "When this creature enters, exchange control of this creature and

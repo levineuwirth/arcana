@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Salvager of Ruin — `{3}` 2/1 Artifact Creature — Construct.
 //! Sacrifice this creature: Choose target permanent card in your graveyard that was put there from the battlefield this turn. Return it to your hand.
 //! GAP: "was put there from the battlefield this turn" — no filter for this condition.

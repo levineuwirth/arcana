@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Night's Whisper — `{1}{B}` sorcery. You draw two cards and lose 2
 //! life.
 

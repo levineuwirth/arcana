@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skirsdag Cultist — `{2}{R}{R}` 2/2 red Human Shaman. "{R}, {T},
 //! Sacrifice a creature: This creature deals 2 damage to any target."
 //! An activated pinger whose activation cost includes a chosen

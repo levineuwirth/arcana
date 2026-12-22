@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bishop of Wings — `{W}{W}` 1/4 Human Cleric.
 //! - "Whenever an Angel you control enters, you gain 4 life."
 //! - "Whenever an Angel you control dies, create a 1/1 white Spirit

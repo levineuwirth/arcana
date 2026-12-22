@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Werefox Bodyguard — `{1}{W}{W}` 2/2 Elf Fox Knight with Flash.
 //! When this creature enters, exile up to one other target non-Fox creature
 //! until this creature leaves the battlefield.

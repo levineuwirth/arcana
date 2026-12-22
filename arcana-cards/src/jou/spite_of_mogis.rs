@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spite of Mogis — `{R}` sorcery. "Spite of Mogis deals damage to
 //! target creature equal to the number of instant and sorcery cards
 //! in your graveyard. Scry 1."

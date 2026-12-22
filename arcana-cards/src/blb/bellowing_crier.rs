@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bellowing Crier — `{1}{U}` 2/1 blue Creature — Frog Advisor.
 //! "When this creature enters, draw a card, then discard a card."
 

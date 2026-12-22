@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tribal Golem — `{6}` 4/4 colorless Artifact Creature — Golem. "This creature
 //! has trample as long as you control a Beast, haste as long as you control a
 //! Goblin, first strike as long as you control a Soldier, flying as long as

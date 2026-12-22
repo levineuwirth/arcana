@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aligned Hedron Network — `{4}` artifact (Battle for Zendikar, 2015).
 //! "When this artifact enters, exile all creatures with power 5 or
 //! greater until this artifact leaves the battlefield." Board-wide

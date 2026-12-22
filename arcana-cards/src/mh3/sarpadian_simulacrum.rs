@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarpadian Simulacrum — `{R}` 1/1 Artifact Creature — Goblin (red).
 //! Haste.
 //! `{3}{R}, Sacrifice this creature: It deals 4 damage to target creature.`

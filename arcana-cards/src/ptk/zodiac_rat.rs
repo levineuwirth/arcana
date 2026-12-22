@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zodiac Rat — `{B}` 1/1 Rat with Swampwalk.
 //! Portal: Three Kingdoms common; a cheap black rat that can't be
 //! blocked as long as the defending player controls a Swamp.

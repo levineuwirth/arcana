@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Escarpment Fortress — `{4}{W}` 3/5 Wall with Defender and Reach.
 //!
 //! "Other creatures you control get +1/+0." — WIRED as an ETB-installed

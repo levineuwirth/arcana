@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gran-Gran — {U} 1/2 Legendary Human Peasant Ally.
 //! Whenever Gran-Gran becomes tapped, draw a card, then discard a card.
 //! Noncreature spells you cast cost {1} less while 3+ Lesson cards are in your

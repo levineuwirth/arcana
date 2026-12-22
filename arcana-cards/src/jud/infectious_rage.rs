@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infectious Rage — `{1}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/-1. When enchanted
 //!  creature dies, choose a creature at random this Aura can enchant.

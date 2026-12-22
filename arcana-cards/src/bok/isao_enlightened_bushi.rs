@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Isao, Enlightened Bushi — `{2}{G}` 2/1 Legendary Human Samurai.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Durable Coilbug — `{1}{B}` 2/2 Insect.
 //! `{4}{B}: Return this card from your graveyard to your hand.`
 

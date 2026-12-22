@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fledgling Djinn — `{1}{B}` 2/2 Djinn with Flying.
 //! "At the beginning of your upkeep, this creature deals 1 damage to you."
 

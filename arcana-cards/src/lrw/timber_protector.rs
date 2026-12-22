@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timber Protector — `{4}{G}` 4/6 Treefolk Warrior.
 //! Other Treefolk creatures you control get +1/+1. (static — GAP)
 //! Other Treefolk and Forests you control have indestructible. (static — GAP)

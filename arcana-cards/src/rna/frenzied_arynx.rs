@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frenzied Arynx — `{2}{R}{G}` 3/3 Cat Beast with Trample and Riot.
 //!
 //! Rules text:

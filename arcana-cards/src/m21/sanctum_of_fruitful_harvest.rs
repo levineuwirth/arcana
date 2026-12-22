@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctum of Fruitful Harvest — `{2}{G}` Legendary Enchantment — Shrine.
 //! "At the beginning of your first main phase, add X mana of any one
 //! color, where X is the number of Shrines you control."

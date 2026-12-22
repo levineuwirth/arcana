@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Targeted regression tests for Wave 2 Foundations cards.
 
 use arcana_core::effects::Effect;

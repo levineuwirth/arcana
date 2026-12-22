@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Dark-Dwellers — `{3}{R}{R}` 4/4 Goblin with Menace.
 //! "When this creature enters, you may cast target instant or sorcery
 //! card with mana value 3 or less from your graveyard without paying

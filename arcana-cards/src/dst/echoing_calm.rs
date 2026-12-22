@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Echoing Calm — `{1}{W}` instant. "Destroy target enchantment and
 //! all other enchantments with the same name as that enchantment."
 //! "Same name as target" comparison not in catalog; emit destroy

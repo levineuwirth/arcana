@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flight of Fancy — `{3}{U}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw two cards. Enchanted
 //!  creature has flying."

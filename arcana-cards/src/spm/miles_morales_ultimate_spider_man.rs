@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Miles Morales // Ultimate Spider-Man — MDFC.
 //! Front: `{1}{G}` Legendary Creature — Human Citizen Hero 1/2 (green).
 //!   When Miles Morales enters, put a +1/+1 counter on each of up to two target creatures.

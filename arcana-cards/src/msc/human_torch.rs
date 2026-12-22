@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Human Torch — `{3}{R}` 3/2 Legendary Human Hero.
 //! At the beginning of combat on your turn, if you've cast a noncreature
 //! spell this turn, Human Torch gains flying, double strike, and haste

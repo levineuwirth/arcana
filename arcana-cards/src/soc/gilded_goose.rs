@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilded Goose — `{G}` 0/2 Creature — Bird with Flying.
 //! "When this creature enters, create a Food token."
 //! "{1}{G}, {T}: Create a Food token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krark-Clan Grunt — `{2}{R}` 2/2 red Goblin Warrior.
 //! `Sacrifice an artifact: This creature gets +1/+0 and gains first
 //! strike until end of turn.`

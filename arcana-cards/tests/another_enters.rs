@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! "Whenever another ... enters": the cards whose printed text leaves their
 //! own entry out, and which once answered it because an arrival's filter could
 //! not say so. The list was taken from the printed text. "This creature or

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sandals of Abdallah — `{4}` artifact (Arabian Nights, 1993).
 //! "{2}, {T}: Target creature gains islandwalk until end of turn.
 //! When that creature dies this turn, destroy this artifact."

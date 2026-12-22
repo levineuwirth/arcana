@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Honored Hierarch — `{G}` 1/1 Human Druid.
 //! Renown 1.
 //! "As long as this creature is renowned, it has vigilance and

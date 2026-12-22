@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Singer of Swift Rivers — `{1}{G}{U}` 3/2 Merfolk Shaman with Flash.
 //! "Flash.
 //!  When this creature enters, put a shield counter on another target

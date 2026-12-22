@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Centaur Veteran — `{5}{G}` 3/3 Centaur with Trample.
 //! "{G}, Discard a card: Regenerate this creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantasmal Bear — `{U}` 2/2 blue creature (Bear Illusion).
 //! "When this creature becomes the target of a spell or ability,
 //! sacrifice it."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Martyr of Ashes — `{R}` 1/1 Human Shaman.
 //! `{2}, Reveal X red cards from your hand, Sacrifice this creature:` This
 //! creature deals X damage to each creature without flying.

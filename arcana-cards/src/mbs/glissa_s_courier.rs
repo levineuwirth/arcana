@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glissa's Courier — `{1}{G}{G}` 2/3 Phyrexian Horror with Mountainwalk.
 //!
 //! # Rules references

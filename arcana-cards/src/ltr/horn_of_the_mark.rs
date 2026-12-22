@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horn of the Mark — `{2}` Legendary Artifact (LTR).
 //! "Whenever two or more creatures you control attack a player, look
 //! at the top five cards of your library. You may reveal a creature

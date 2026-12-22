@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Davriel's Shadowfugue — `{3}{B}` sorcery. "Target player discards
 //! two cards and loses 2 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shoot the Sheriff — `{1}{B}` instant. "Destroy target non-outlaw
 //! creature." The non-outlaw qualifier (excluding Assassins, Mercenaries,
 //! Pirates, Rogues, Warlocks) cannot be filtered, so the target is a plain

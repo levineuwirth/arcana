@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vivien's Grizzly — `{2}{G}` 2/3 green Bear Spirit.
 //! `{3}{G}: Look at the top card of your library. If it's a creature
 //! or planeswalker card, you may reveal it and put it into your hand.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Budding Insurgent — `{2}{G}` 3/3 Creature — Dryad Scout.
 //! "Vigilance
 //! Sacrifice this creature: Destroy target artifact or enchantment. If that

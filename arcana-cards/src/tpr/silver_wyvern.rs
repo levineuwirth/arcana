@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silver Wyvern — `{3}{U}{U}` 4/3 blue Drake with Flying.
 //! "{U}: Change the target of target spell or ability that targets only
 //! this creature. The new target must be a creature."

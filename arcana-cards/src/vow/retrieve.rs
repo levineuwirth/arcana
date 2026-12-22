@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Retrieve — `{2}{G}` sorcery. "Return up to one target creature
 //! card and up to one target noncreature permanent card from your
 //! graveyard to your hand. Exile Retrieve." 'Exile this spell' is not

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaya, Ghost Haunter — `{2}{W}{B}` Legendary Planeswalker — Kaya, starting loyalty 5.
 //!
 //! 0: Exile Kaya, Ghost Haunter haunting target creature for as long as

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fractured Powerstone — `{2}` artifact.
 //! "{T}: Add {C}." and "{T}: Roll the planar die. Activate only as a
 //! sorcery." The mana ability is faithful; rolling the planar die is a

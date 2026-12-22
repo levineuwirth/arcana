@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectacle Mage — `{1}{U}{R}` 2/2 blue-red Bird Shaman with Flying.
 //! "Instant and sorcery spells you cast with mana value 5 or greater
 //! cost {1} less to cast." — GAP: this is a static cost-reduction

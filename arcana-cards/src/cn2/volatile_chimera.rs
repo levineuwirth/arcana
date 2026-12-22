@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volatile Chimera — `{2}{R}` 3/2 red Elemental Chimera.
 //!
 //! Rules text:

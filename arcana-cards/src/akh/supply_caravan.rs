@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Supply Caravan — `{4}{W}` 3/5 white Camel.
 //! "When this creature enters, if you control a tapped creature, create a 1/1 white
 //! Warrior creature token with vigilance."

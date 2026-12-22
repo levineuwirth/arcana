@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Level Up — `{1}{G}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, put a +1/+1 counter on enchanted
 //! creature. Enchanted creature has \"Whenever this creature attacks, double

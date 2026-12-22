@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Acorn Catapult — `{4}` artifact.
 //! "{1}, {T}: This artifact deals 1 damage to any target. That permanent's
 //! controller or that player creates a 1/1 green Squirrel creature token."

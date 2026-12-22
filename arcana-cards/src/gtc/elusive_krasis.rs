@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elusive Krasis — `{1}{G}{U}` 0/4 Fish Mutant.
 //! This creature can't be blocked.
 //! Evolve.

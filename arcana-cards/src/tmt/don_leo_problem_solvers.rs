@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Don & Leo, Problem Solvers — `{3}{W/U}{W/U}` 4/6 Legendary Mutant Ninja Turtle
 //! with Vigilance.
 //! "At the beginning of your end step, exile up to one target artifact you

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Metalhead — `{4}{U}` 4/4 Legendary Artifact Creature — Robot Turtle.
 //!
 //! When Metalhead enters, return up to one other target artifact or creature

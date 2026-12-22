@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Koh, the Face Stealer — `{4}{B}{B}` 6/6 Legendary Shapeshifter Spirit.
 //!
 //! * "When Koh enters, exile up to one other target creature."

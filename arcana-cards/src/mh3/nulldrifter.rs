@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nulldrifter — `{7}` 4/4 Eldrazi Elemental with Flying.
 //! "When you cast this spell, draw two cards. Annihilator 1. Evoke {2}{U}."
 //!

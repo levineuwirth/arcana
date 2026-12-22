@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Felisa, Fang of Silverquill — `{2}{W}{B}` 3/2 Legendary Vampire Wizard.
 //! Flying, Mentor.
 //! Whenever a nontoken creature you control dies, if it had counters on it,

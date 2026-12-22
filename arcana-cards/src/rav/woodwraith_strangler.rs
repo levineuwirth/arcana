@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodwraith Strangler — `{2}{B}{G}` 2/2 black/green Plant Zombie.
 //! "Exile a creature card from your graveyard: Regenerate this creature."
 

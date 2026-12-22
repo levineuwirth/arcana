@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torbran, Thane of Red Fell — `{1}{R}{R}{R}` Legendary Creature — Dwarf
 //! Noble, 2/4. (GAP: "if a red source you control would deal damage to an
 //! opponent or a permanent an opponent controls, it deals that much plus 2

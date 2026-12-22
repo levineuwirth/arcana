@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Runeforge Champion — `{2}{W}` 2/3 Dwarf Warrior.
 //! ETB: search library and/or graveyard for a Rune card to hand.
 //! Static cost-reduction for Rune spells (GAP).

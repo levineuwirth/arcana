@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corpsehatch — `{3}{B}{B}` sorcery. "Destroy target nonblack creature.
 //! Create two 0/1 colorless Eldrazi Spawn creature tokens. They have
 //! 'Sacrifice this token: Add {C}.'"

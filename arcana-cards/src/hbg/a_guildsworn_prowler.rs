@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Guildsworn Prowler — `{1}{B}` 1/1 Tiefling Rogue Assassin.
 //! Deathtouch.
 //! When Guildsworn Prowler dies, if it wasn't blocking, draw a card.

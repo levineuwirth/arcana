@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Termagant Swarm — `{X}{G}` 0/0 Tyranid.
 //! "Ravenous" — GAP (enters-with-X-counters + conditional-draw ETB
 //! replacement, not a modeled keyword).

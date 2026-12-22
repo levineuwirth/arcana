@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rampaging Growth — `{3}{G}` instant. "Search your library for a
 //! basic land card, put it onto the battlefield, then shuffle. Until
 //! end of turn, that land becomes a 4/3 Insect creature with reach and

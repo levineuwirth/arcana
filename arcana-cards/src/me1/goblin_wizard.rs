@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Wizard — `{2}{R}{R}` 1/1 Creature — Goblin Wizard. Mono-red.
 //!
 //! Oracle:

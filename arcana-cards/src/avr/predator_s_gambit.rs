@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Predator's Gambit — `{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+1. Enchanted creature has
 //!  intimidate as long as its controller controls no other creatures."

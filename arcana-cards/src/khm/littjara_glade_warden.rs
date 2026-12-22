@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Littjara Glade-Warden — `{3}{G}` 3/3 Shapeshifter with Changeling.
 //! "Changeling (This card is every creature type.)
 //!  {2}{G}, {T}, Exile a creature card from your graveyard: Put two +1/+1

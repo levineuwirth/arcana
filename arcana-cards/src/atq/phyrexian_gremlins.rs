@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Gremlins — `{2}{B}` 1/1 Phyrexian Gremlin.
 //!
 //! "You may choose not to untap this creature during your untap step.

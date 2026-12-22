@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marshland Hordemaster — `{B}{R}` 2/2 Lizard Warlock.
 //! Whenever this creature or another Lizard you control enters, this
 //! creature perpetually gains battle cry.

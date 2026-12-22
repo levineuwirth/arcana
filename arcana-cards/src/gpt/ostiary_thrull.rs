@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ostiary Thrull — `{3}{B}` 2/2 black Thrull.
 //! `{W}, {T}: Tap target creature.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coastal Wizard — `{2}{U}{U}` 1/1 Human Wizard.
 //! `{T}: Return this creature and another target creature to their owners' hands.
 //! Activate only during your turn, before attackers are declared.`

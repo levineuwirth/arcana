@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gorn Captain — `{3}{G}` 4/3 Creature — Gorn Soldier with Trample.
 //! "Trample (This creature can deal excess combat damage to the player it's attacking.)"
 

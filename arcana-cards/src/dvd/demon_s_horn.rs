@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demon's Horn — `{2}` artifact.
 //! "Whenever a player casts a black spell, you may gain 1 life."
 //! A lucky-charm artifact: a spell-cast trigger filtered to black

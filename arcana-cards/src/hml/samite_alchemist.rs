@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Samite Alchemist — `{3}{W}` 0/2 white Human Cleric.
 //! "{W}{W}, {T}: Prevent the next 4 damage that would be dealt this turn to target
 //! creature you control. Tap that creature. It doesn't untap during your next untap step."

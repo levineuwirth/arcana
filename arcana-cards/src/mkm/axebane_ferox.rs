@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Axebane Ferox — `{2}{G}{G}` 4/4 Beast with Deathtouch and Haste.
 //! "Ward—Collect evidence 4."
 

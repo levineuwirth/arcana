@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonveil Dragon — `{3}{R}{R}{R}` 5/5 Dragon.
 //! Flying.
 //! "{R}: Each creature you control gets +1/+0 until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fallen Cleric — `{4}{B}` 4/2 black Zombie Cleric.
 //!
 //! Oracle:

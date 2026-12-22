@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Digsite Engineer — `{2}{W}` 3/3 white Dwarf Artificer.
 //! "Whenever you cast an artifact spell, you may pay {2}. If you do,
 //! create a 0/0 colorless Construct artifact creature token with

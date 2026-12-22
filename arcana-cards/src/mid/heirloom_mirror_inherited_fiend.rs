@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heirloom Mirror // Inherited Fiend (transforming DFC, layout "transform")
 //!
 //! Front face: Heirloom Mirror — {1}{B} Artifact.

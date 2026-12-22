@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Transplant Theorist — `{3}{U}` 2/4 Phyrexian Artificer (Artifact
 //! Creature).
 //! - Whenever this creature or another artifact you control enters, you

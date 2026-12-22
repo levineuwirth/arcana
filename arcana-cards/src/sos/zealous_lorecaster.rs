@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zealous Lorecaster — `{5}{R}` 4/4 red Giant Sorcerer.
 //! "When this creature enters, return target instant or sorcery card
 //! from your graveyard to your hand."

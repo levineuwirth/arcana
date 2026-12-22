@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Femeref Enchantress — `{G}{W}` 1/2 Creature — Human Druid.
 //! "Whenever an enchantment is put into a graveyard from the battlefield, draw a card."
 

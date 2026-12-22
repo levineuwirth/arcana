@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lona, Tracker of the Known — `{1}{G}` 1/1 Legendary Elf Ranger.
 //! "Spells you cast that have been printed in at least five different English
 //! language Magic releases cost {W}, {U}, {B}, {R}, or {G} less to cast."

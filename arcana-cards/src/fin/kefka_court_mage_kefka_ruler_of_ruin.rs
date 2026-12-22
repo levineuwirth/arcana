@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kefka, Court Mage // Kefka, Ruler of Ruin — `{2}{U}{B}{R}` Legendary Creature — Human Wizard 4/5 (U/B/R).
 //! Flying.
 //! Whenever Kefka enters or attacks, each player discards a card. Then you draw a card for each

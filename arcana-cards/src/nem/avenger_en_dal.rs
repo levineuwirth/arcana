@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avenger en-Dal — `{1}{W}` 1/1 white Human Spellshaper. "{2}{W}, {T}, Discard a
 //! card: Exile target attacking creature. Its controller gains life equal to its
 //! toughness."

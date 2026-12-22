@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snooping Newsie — `{U}{B}` 2/2 Creature — Human Rogue.
 //!
 //! * "When this creature enters, mill two cards." — an ETB trigger milling 2.

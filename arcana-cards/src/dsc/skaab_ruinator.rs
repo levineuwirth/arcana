@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skaab Ruinator — `{1}{U}{U}` 5/6 Zombie Horror with Flying.
 //!
 //! 1. "As an additional cost to cast this spell, exile three creature

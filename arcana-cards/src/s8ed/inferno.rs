@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inferno — `{5}{R}{R}` instant. "Inferno deals 6 damage to each
 //! creature and each player."
 

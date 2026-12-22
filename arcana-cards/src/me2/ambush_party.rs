@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambush Party — `{4}{R}` 3/1 Human Rogue with First Strike and Haste.
 //! From the Portal set; a red aggro creature that hits hard on the first
 //! swing and can attack the turn it enters the battlefield.

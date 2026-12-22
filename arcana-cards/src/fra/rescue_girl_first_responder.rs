@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rescue Girl, First Responder — `{2}{W}` 1/3 Legendary Human Cleric with Flying.
 //! "Flying
 //! {T}: Return another target permanent you control to its owner's hand. Activate only during your turn."

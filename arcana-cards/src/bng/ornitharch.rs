@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ornitharch — `{3}{W}{W}` 3/3 Archon with Flying.
 //! Tribute 2 (not an available KeywordAbility variant — GAP).
 //! "When this creature enters, if tribute wasn't paid, create two 1/1 white

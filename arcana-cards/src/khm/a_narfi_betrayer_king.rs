@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Narfi, Betrayer King — `{2}{U}{B}` 4/3 Legendary Snow Creature — Zombie Wizard.
 //!
 //! Oracle:

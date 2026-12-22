@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Konstrari Annex — nonbasic land.
 //! "This land enters tapped unless you control a planeswalker."
 //! "{T}: Add {R} or {G}."

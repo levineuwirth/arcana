@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Artifact Unknown Shores — Artifact Land. "{T}: Add {C}." and
 //! "{1}, {T}: Add one mana of any color." The any-color choice is
 //! modeled as five separately activatable mana abilities, one per

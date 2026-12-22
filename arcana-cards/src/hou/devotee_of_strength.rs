@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devotee of Strength — `{2}{G}` 3/2 green Snake Wizard.
 //! "{4}{G}: Target creature gets +2/+2 until end of turn."
 

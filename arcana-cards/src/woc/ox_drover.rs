@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ox Drover — `{3}{W}` 4/4 Creature — Human Peasant.
 //! Vigilance.
 //! This creature can't be blocked by Oxen. (subtype-restricted evasion — GAP)

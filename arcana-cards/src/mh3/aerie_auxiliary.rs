@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aerie Auxiliary — `{3}{W}` 3/3 Bird Soldier with Flying.
 //! "When this creature enters, support 2. (Put a +1/+1 counter on each
 //!  of up to two other target creatures.)"

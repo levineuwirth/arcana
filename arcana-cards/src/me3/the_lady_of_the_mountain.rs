@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Lady of the Mountain — vanilla 5/5 legendary red-green creature for `{4}{R}{G}`.
 //! Legendary Creature — Giant. No abilities; pure stats.
 

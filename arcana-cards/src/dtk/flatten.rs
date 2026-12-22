@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flatten — `{3}{B}` instant. "Target creature gets -4/-4 until end
 //! of turn."
 

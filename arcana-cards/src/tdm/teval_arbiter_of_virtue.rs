@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teval, Arbiter of Virtue — `{2}{B}{G}{U}` 6/6 Legendary Spirit Dragon
 //! with Flying and Lifelink.
 //! Spells you cast have delve. Whenever you cast a spell, you lose life

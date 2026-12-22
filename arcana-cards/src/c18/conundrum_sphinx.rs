@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conundrum Sphinx — `{2}{U}{U}` 4/4 Sphinx with Flying.
 //! Attack trigger present; GAP: "each player chooses a card name, reveals
 //! the top of their library, keeps it if it matches else bottoms it" —

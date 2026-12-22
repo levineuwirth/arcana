@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Egon, God of Death // Throne of Death — `{2}{B}` Legendary Creature — God (MDFC)
 //! Front: 6/6 with Deathtouch. At the beginning of your upkeep, exile two cards from your
 //! graveyard. If you can't, sacrifice Egon and draw a card.

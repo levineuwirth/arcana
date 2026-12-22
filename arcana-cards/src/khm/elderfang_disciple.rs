@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elderfang Disciple — `{1}{B}` 1/1 black Elf Cleric.
 //! "When this creature enters, each opponent discards a card."
 

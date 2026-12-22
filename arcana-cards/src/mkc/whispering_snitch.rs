@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whispering Snitch — `{1}{B}` 1/3 black Vampire Rogue creature.
 //! "Whenever you surveil for the first time each turn, this creature
 //! deals 1 damage to each opponent and you gain 1 life."

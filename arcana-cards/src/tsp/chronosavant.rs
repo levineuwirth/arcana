@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chronosavant — `{5}{W}` 5/5 Giant.
 //! `{1}{W}:` Return this card from your graveyard to the battlefield tapped.
 //! You skip your next turn.

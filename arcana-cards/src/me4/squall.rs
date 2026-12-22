@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squall — `{2}{G}` sorcery. "Squall deals 2 damage to each creature with
 //! flying."
 

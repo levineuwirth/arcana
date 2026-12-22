@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devour in Shadow — `{B}{B}` instant. "Destroy target creature. It
 //! can't be regenerated. You lose life equal to that creature's
 //! toughness."

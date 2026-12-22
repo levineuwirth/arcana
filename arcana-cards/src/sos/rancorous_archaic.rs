@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rancorous Archaic — `{5}` 2/2 Avatar.
 //! Trample, reach.
 //! Converge — enters with a +1/+1 counter for each color of mana spent to cast it. (GAP)

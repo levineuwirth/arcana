@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravos, Soultender — `{3}{W}{B}` 2/2 Legendary Human Cleric with Flying.
 //!
 //! * Flying.

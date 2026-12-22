@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hibernation — `{2}{U}` instant. Return all green permanents to their
 //! owners' hands.
 

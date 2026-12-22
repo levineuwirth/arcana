@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Umara Mystic — `{1}{U}{R}` 1/3 Merfolk Wizard with Flying and Haste.
 //! Whenever you cast an instant, sorcery, or Wizard spell, Umara Mystic
 //! gets +2/+0 until end of turn.

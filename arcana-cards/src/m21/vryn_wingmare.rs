@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vryn Wingmare — `{2}{W}` 2/1 Pegasus with Flying.
 //! Noncreature spells cost {1} more to cast.
 

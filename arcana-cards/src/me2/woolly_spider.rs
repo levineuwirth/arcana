@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woolly Spider — `{1}{G}{G}` 2/3 Creature — Spider with Reach.
 //!
 //! Oracle text:

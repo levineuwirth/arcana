@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Cutthroat — `{B}` 1/1 Creature — Vampire Rogue.
 //! Skulk, Lifelink. Both are base keywords; no other abilities.
 

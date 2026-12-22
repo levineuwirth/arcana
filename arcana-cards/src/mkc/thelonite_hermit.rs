@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thelonite Hermit — `{3}{G}` 1/1 green Elf Shaman.
 //!
 //! Oracle:

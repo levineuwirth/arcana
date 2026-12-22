@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Animal Sanctuary — nonbasic land (M21).
 //! "{T}: Add {C}." and "{2}, {T}: Put a +1/+1 counter on target Bird, Cat,
 //! Dog, Goat, Ox, or Snake."

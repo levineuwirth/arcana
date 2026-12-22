@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wick, the Whorled Mind — `{3}{B}` 2/4 Legendary Creature — Rat Warlock.
 //! Black.
 //! "Whenever Wick or another Rat you control enters, create a 1/1 black Snail

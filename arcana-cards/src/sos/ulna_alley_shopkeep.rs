@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ulna Alley Shopkeep — `{2}{B}` 2/3 Goblin Warlock (B) with Menace.
 //! Infusion is a mechanic word, not a usable KeywordAbility. The "+2/+0 as long as
 //! you gained life this turn" body is a conditional continuous static, not a

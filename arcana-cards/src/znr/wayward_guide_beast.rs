@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wayward Guide-Beast — `{R}` 2/2 red Beast with Trample and Haste.
 //! "Whenever this creature deals combat damage to a player, return a land you
 //! control to its owner's hand." Modeled as a combat-damage-to-a-player trigger

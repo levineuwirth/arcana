@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Etherium-Horn Sorcerer — `{4}{U}{R}` 3/6 Artifact Creature — Minotaur Wizard
 //! Sorcerer.
 //!

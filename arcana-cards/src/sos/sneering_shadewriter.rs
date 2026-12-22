@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sneering Shadewriter — `{4}{B}` 3/3 Vampire Warlock with Flying.
 //!
 //! Oracle:

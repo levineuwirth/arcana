@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faerie Vandal — `{1}{U}` 1/2 Faerie Rogue with Flash and Flying.
 //! "Whenever you draw your second card each turn, put a +1/+1 counter
 //! on this creature."

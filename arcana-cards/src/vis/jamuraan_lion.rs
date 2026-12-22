@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jamuraan Lion — `{2}{W}` 3/1 white Cat.
 //! "{W}, {T}: Target creature can't block this turn."
 

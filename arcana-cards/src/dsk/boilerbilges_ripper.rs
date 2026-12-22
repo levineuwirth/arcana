@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boilerbilges Ripper — `{4}{R}` 4/4 red Human Assassin.
 //! "When this creature enters, you may sacrifice another creature or enchantment.
 //! When you do, this creature deals 2 damage to any target."

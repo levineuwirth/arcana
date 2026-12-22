@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sangrophage — `{B}{B}` 3/3 black Zombie.
 //! "At the beginning of your upkeep, tap this creature unless you pay 2 life."
 

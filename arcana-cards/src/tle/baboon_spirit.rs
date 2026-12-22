@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baboon Spirit — `{2}{U}` 2/4 Monkey Spirit.
 //! - "Whenever another nontoken Spirit you control enters, create a 1/1
 //!   colorless Spirit creature token …" The token's printed "can't block or

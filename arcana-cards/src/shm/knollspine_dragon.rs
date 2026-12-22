@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knollspine Dragon — `{5}{R}{R}` 7/5 Creature — Dragon. Red.
 //! Flying.
 //! "When this creature enters, you may discard your hand and draw cards equal

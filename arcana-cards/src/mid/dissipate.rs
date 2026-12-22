@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dissipate — `{1}{U}{U}` instant. "Counter target spell. If that
 //! spell is countered this way, exile it instead of putting it into
 //! its owner's graveyard." We express the counter; the exile-instead

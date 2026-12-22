@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Electrostatic Field — `{1}{R}` 0/4 Wall with Defender.
 //!
 //! Oracle: "Defender. Whenever you cast an instant or sorcery spell, this

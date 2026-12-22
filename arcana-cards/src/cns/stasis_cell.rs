@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stasis Cell — `{4}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature doesn't untap during its
 //!  controller's untap step. {3}{U}: Attach this Aura to target creature."

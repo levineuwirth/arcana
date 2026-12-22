@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sylvok Explorer — `{1}{G}` 1/1 Human Druid.
 //! `{T}: Add one mana of any color that a land an opponent controls could produce.`
 //! GAP: "any color that a land an opponent controls could produce" — no mechanism to query opponent's land mana production; emitting plain {G} mana as best effort.

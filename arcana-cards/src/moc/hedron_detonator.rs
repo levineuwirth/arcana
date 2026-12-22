@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hedron Detonator — `{2}{R}` 2/3 red Goblin Artificer.
 //!
 //! Oracle:

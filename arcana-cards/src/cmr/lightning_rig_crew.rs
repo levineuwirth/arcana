@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning-Rig Crew — `{2}{R}` 0/5 Goblin Pirate.
 //! "{T}: This creature deals 1 damage to each opponent. Whenever you cast a
 //! Pirate spell, untap this creature."

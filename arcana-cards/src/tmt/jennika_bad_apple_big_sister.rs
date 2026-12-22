@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jennika, Bad Apple Big Sister — `{4}{W}` Legendary 3/3 Mutant Ninja Turtle.
 //! When Jennika enters, create a 2/2 red Mutant creature token.
 //! Plainscycling {2} (a typecycling variant; modeled as generic Cycling

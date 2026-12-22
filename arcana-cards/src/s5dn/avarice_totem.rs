@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avarice Totem — `{1}` artifact (Fifth Dawn, 2004).
 //! "{5}: Exchange control of Avarice Totem and target nonland
 //! permanent."

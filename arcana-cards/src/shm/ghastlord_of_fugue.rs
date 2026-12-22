@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghastlord of Fugue — `{U/B}{U/B}{U/B}{U/B}{U/B}` 4/4 Spirit Avatar.
 //! "This creature can't be blocked. Whenever this creature deals combat
 //! damage to a player, that player reveals their hand. You choose a

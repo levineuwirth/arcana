@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whetstone — `{3}` artifact (Urza's Saga, 1998).
 //! "{3}: Each player mills two cards."
 //! A mana-only activation; the each-player sweep is built with

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Durnan of the Yawning Portal — `{3}{G}` 3/3 Legendary Human Warrior.
 //! "Whenever Durnan attacks, look at the top four cards of your library. You may
 //! exile a creature card from among them. Put the rest on the bottom of your

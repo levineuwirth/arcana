@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sky Ruin Drake — `{4}{U}` 2/5 Drake with Flying.
 //! Can only be blocked by creatures with flying or reach.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Migrating Ketradon — `{4}{G}{G}` 6/6 Dinosaur with Reach and Cycling {2}.
 //! "Reach. When this creature enters, you gain 4 life. Cycling {2}."
 

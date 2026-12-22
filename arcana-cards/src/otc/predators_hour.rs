@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Predators' Hour — `{1}{B}` sorcery. "Until end of turn, creatures
 //! you control gain menace and 'Whenever this creature deals combat
 //! damage to a player, exile the top card of that player's library

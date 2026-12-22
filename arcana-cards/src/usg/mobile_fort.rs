@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mobile Fort — `{4}` 0/6 Artifact Creature — Wall with Defender.
 //! "{3}: This creature gets +3/-1 until end of turn and can attack this turn as
 //! though it didn't have defender. Activate only once each turn."

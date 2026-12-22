@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whitemane Lion — `{1}{W}` 2/2 Cat with Flash.
 //! "When this creature enters, return a creature you control to its
 //!  owner's hand."

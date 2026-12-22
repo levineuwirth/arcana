@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wojek Apothecary — `{2}{W}{W}` 1/1 white Human Cleric.
 //! "Radiance — {T}: Prevent the next 1 damage that would be dealt to target creature
 //! and each other creature that shares a color with it this turn."

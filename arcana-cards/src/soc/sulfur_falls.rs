@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sulfur Falls — Land.
 //! "This land enters tapped unless you control an Island or a
 //! Mountain." and "{T}: Add {U} or {R}."

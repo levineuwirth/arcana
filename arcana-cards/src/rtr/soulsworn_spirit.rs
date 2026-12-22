@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulsworn Spirit — `{3}{U}` 2/1 Spirit.
 //! 1. "This creature can't be blocked." (Static, modeled as a self-
 //!    applied CantBeBlocked on ETB for the duration it's on the

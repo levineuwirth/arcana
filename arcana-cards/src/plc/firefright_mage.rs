@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firefright Mage — `{R}` 1/1 red Goblin Spellshaper.
 //! "{1}{R}, {T}, Discard a card: Target creature can't be blocked this turn except by
 //! artifact creatures and/or red creatures."

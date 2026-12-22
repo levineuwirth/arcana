@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Standstill — `{1}{U}` enchantment.
 //! "When a player casts a spell, sacrifice this enchantment. If you do,
 //! each of that player's opponents draws three cards."

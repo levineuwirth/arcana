@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hope Against Hope — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 for each creature you
 //!  control. As long as enchanted creature is a Human, it has first strike."

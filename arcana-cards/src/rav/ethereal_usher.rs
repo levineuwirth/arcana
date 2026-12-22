@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ethereal Usher — `{5}{U}` 2/3 Spirit.
 //! "{U}, {T}: Target creature can't be blocked this turn.
 //!  Transmute {1}{U}{U}." (Transmute is not a usable KeywordAbility variant —

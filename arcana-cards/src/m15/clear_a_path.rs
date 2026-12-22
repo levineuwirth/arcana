@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clear a Path — `{R}` sorcery. "Destroy target creature with
 //! defender." The 'with defender' refinement is approximated via a
 //! plain creature target — no ObjectFilter for keyword presence.

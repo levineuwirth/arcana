@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mana Cylix — `{1}` artifact.
 //! "{1}, {T}: Add one mana of any color."
 //! Five mana abilities, one per WUBRG color (the any-color idiom —

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garna, Bloodfist of Keld — `{1}{B}{R}{R}` 4/3 legendary black/red Human
 //! Berserker. "Whenever another creature you control dies, draw a card if it
 //! was attacking. Otherwise, Garna deals 1 damage to each opponent."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Titan of Industry — `{4}{G}{G}{G}` 7/7 Elemental with Reach and Trample.
 //! "Reach, trample.
 //!  When this creature enters, choose two —

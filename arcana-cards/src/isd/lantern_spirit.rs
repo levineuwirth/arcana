@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lantern Spirit — `{2}{U}` 2/1 Spirit with Flying.
 //!
 //! * Flying

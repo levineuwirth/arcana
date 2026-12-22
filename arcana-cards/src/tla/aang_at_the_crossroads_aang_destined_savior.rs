@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aang, at the Crossroads // Aang, Destined Savior
 //! Front: `{2}{G}{W}{U}` Legendary Creature — Human Avatar Ally 3/3
 //!   Flying

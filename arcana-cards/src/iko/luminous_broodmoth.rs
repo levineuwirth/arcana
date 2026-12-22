@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Luminous Broodmoth — `{2}{W}{W}` 3/4 Insect with Flying.
 //! "Whenever a creature you control without flying dies, return it to
 //!  the battlefield under its owner's control with a flying counter on

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Perilous Myr — `{2}` 1/1 Artifact Creature — Phyrexian Myr.
 //! "When this creature dies, it deals 2 damage to any target."
 

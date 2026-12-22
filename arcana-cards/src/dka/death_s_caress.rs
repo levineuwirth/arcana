@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Death's Caress — `{3}{B}{B}` sorcery. "Destroy target creature. If
 //! that creature was a Human, you gain life equal to its toughness."
 //! The post-destroy 'was a Human' subtype memory + its toughness needs

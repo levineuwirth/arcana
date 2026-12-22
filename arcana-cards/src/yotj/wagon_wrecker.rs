@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wagon Wrecker — `{1}{R}` 2/1 Ogre Mercenary with Menace.
 //! Whenever Wagon Wrecker deals combat damage to a player, a random nonland
 //! card in that player's hand perpetually gains a downside trigger.

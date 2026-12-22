@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blighted Bat — `{2}{B}` 2/1 Zombie Bat with Flying.
 //! {1}: This creature gains haste until end of turn.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evil Eye of Orms-by-Gore — `{4}{B}` 3/6 Eye.
 //! Both abilities are static and not expressible:
 //!   GAP: "Non-Eye creatures you control can't attack" — global attack

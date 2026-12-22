@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necravolver — `{2}{B}` 2/2 Volver.
 //! "Kicker {1}{G} and/or {W}. If kicked with its {1}{G} kicker, it enters
 //! with two +1/+1 counters and trample. If kicked with its {W} kicker, it

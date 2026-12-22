@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Neurok Commando — `{1}{U}{U}` 2/1 Human Rogue with Shroud.
 //! "Whenever this creature deals combat damage to a player, you may draw
 //!  a card."

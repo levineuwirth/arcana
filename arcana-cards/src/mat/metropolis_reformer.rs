@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Metropolis Reformer — `{2}{W}` 2/3 Angel Cleric with Flying and
 //! Vigilance.
 //! "You have hexproof." — a static ability granting hexproof to the

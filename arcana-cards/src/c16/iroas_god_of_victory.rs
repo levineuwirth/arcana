@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iroas, God of Victory — `{2}{R}{W}` 7/4 Legendary Enchantment Creature — God,
 //! with Indestructible. The three remaining lines are pure static abilities with no
 //! expressible primitive on the MultiAbilityCreature surface, so they are GAP'd:

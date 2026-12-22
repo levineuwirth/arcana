@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moorland Haunt — nonbasic land (Innistrad).
 //! "{T}: Add {C}." and "{W}{U}, {T}, Exile a creature card from your
 //! graveyard: Create a 1/1 white Spirit creature token with flying."

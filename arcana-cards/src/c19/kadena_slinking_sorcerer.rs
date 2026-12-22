@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kadena, Slinking Sorcerer — `{1}{B}{G}{U}` 3/3 Legendary Snake Wizard
 //! Sorcerer. The first face-down creature spell you cast each turn costs {3}
 //! less (cost-reduction static — GAP'd). Whenever a face-down creature you

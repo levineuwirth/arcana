@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Unseen — `{1}{U}` 1/1 blue Human Wizard. "{1}{U}, {T}: Untap
 //! target artifact an opponent controls and gain control of it until end of
 //! turn. It gains haste until end of turn. When you lose control of the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Song of the Dryads — `{2}{G}` enchantment — Aura.
 //! "Enchant permanent. Enchanted permanent is a colorless Forest land."
 //!

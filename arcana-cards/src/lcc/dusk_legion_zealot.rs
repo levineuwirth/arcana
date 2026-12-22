@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dusk Legion Zealot — `{1}{B}` 1/1 black Vampire Soldier. "When this
 //! creature enters, you draw a card and you lose 1 life." ETB trigger;
 //! draw a card then lose 1 life.

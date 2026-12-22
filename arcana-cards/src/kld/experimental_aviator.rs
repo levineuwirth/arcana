@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Experimental Aviator — `{3}{U}{U}` 0/3 blue Human Artificer.
 //!
 //! Oracle:

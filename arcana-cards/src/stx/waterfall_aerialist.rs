@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Waterfall Aerialist — `{3}{U}` 3/1 blue Djinn Wizard with Flying and Ward {2}.
 //! Both are base keywords (Ward is the parametrized mana form).
 

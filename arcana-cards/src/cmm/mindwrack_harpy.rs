@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindwrack Harpy — `{3}{B}` 3/2 Enchantment Creature — Harpy.
 //! Flying.
 //! "At the beginning of combat on your turn, each player mills three cards."

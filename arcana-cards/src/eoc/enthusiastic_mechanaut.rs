@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enthusiastic Mechanaut — `{U}{R}` 2/2 red/blue Artifact Creature
 //! (Goblin Artificer) with Flying.
 //! Artifact spells you cast cost {1} less to cast (static cost reduction — GAP).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cackling Imp — `{2}{B}{B}` 2/2 Imp with Flying.
 //!
 //! Oracle:

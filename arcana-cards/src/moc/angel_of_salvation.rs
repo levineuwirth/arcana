@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Salvation — `{6}{W}{W}` 5/5 Angel with Flash and Flying.
 //!
 //! * Flash; convoke (GAP: Convoke is not a modeled keyword).

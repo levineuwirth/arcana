@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tahngarth, Talruum Hero — `{3}{R}{R}` 4/4 Legendary Minotaur Warrior
 //! with Vigilance.
 //! "{1}{R}, {T}: Tahngarth deals damage equal to its power to target

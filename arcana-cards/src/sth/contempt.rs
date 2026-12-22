@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Contempt — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. When enchanted creature attacks, return it and this
 //! Aura to their owners' hands at end of combat."

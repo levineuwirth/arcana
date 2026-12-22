@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul-Scar Mage — `{R}` Creature — Human Wizard, 1/2, Prowess. (GAP: "if a
 //! source you control would deal noncombat damage to a creature an opponent
 //! controls, put that many -1/-1 counters on it instead" — a damage

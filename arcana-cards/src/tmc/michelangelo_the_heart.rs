@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Michelangelo, the Heart — `{1}{G}` 2/1 Legendary Mutant Ninja
 //! Turtle with Trample. "Raid — At the beginning of your second main
 //! phase, if you attacked this turn, put a +1/+1 counter on target

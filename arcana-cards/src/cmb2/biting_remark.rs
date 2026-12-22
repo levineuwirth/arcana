@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Biting Remark — `{3}{U}` 3/3 blue Elemental with Flying.
 //! Scrycast {0} is an alternative casting mechanic (not a modeled keyword);
 //! only Flying is expressible.

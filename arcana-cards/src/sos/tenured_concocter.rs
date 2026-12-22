@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tenured Concocter — `{4}{G}` 4/5 green Troll Druid. Vigilance.
 //! "Whenever this creature becomes the target of a spell or ability an
 //!  opponent controls, you may draw a card.

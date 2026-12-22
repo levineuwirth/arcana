@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Instigator — `{1}{B}` 1/1 Human Spellshaper.
 //! `{1}{B}{B}, {T}, Discard a card: Creatures target player controls attack this turn if able.`
 //! The "Discard a card" cost is the `discard_other` activation cost; the

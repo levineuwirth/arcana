@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trolls of Tel-Jilad — `{5}{G}{G}` 5/6 Troll Shaman.
 //! `{1}{G}: Regenerate target green creature.`
 

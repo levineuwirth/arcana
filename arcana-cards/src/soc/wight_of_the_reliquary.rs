@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wight of the Reliquary — `{B}{G}` 2/2 Zombie Knight with Vigilance.
 //! "This creature gets +1/+1 for each creature card in your graveyard."
 //! "{T}, Sacrifice another creature: Search your library for a land card,

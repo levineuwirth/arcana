@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Siren of the Silent Song — `{1}{U}{B}` 2/1 Zombie Siren.
 //!
 //! * Flying (keyword).

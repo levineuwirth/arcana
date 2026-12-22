@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Biophagus — `{1}{G}` 1/3 green Human Tyranid Wizard.
 //! "Genomic Enhancement — {T}: Add one mana of any color. If this mana is spent to cast a creature
 //! spell, that creature enters with an additional +1/+1 counter on it."

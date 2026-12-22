@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illusory Angel — `{2}{U}` 4/4 Creature — Angel Illusion with Flying.
 //!
 //! Oracle:

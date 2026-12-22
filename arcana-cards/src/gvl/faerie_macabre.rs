@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faerie Macabre — `{1}{B}{B}` 2/2 Faerie Rogue.
 //! Flying.
 //! "Discard this card: Exile up to two target cards from graveyards."

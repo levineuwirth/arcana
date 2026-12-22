@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! First Stage of Magic Design — `{W}{U}{B}{R}{G}` instant. Gain 3 life,
 //! draw three cards, add {B}{B}{B}, deal 3 damage to any target, and
 //! target creature gets +3/+3 until end of turn.

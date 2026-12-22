@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Will-Forged Golem — `{6}` 4/4 Artifact Creature — Golem with Convoke.
 //! Convoke is not expressible with the current demonstrated KeywordAbility API;
 //! the verify pipeline should flag this for manual wiring.

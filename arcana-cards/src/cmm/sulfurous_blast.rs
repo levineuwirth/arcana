@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sulfurous Blast — `{2}{R}{R}` instant. "Sulfurous Blast deals 2
 //! damage to each creature and each player. If you cast this spell
 //! during your main phase, Sulfurous Blast deals 3 damage to each

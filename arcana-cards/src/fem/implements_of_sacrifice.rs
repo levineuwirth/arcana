@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Implements of Sacrifice — `{2}` artifact.
 //! "{1}, {T}, Sacrifice this artifact: Add two mana of any one color."
 //! Modeled as FIVE mana abilities (one per WUBRG color), each adding

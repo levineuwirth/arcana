@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Archer — `{3}{W}{W}` 2/2 Bird Soldier Archer with Flying.
 //! "{2}{W}, {T}: This creature deals 2 damage to target attacking or blocking
 //! creature."

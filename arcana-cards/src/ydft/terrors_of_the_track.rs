@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terrors of the Track — `{1}{B}` 2/1 black Dinosaur.
 //!
 //! Oracle:

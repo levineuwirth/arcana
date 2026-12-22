@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Castle Embereth — ELD utility land. "This land enters tapped unless you
 //! control a Mountain" (`EntersWithSpec::TappedUnlessControl`), "{T}: Add {R}",
 //! and "{1}{R}{R}, {T}: Creatures you control get +1/+0 until end of turn"

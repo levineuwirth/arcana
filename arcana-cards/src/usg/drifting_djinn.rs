@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drifting Djinn — `{4}{U}{U}` 5/5 Djinn with Flying.
 //! "At the beginning of your upkeep, sacrifice this creature unless you
 //! pay {1}{U}."

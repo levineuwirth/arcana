@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charging Paladin — `{2}{W}` 2/2 white Human Knight. "Whenever this creature attacks,
 //! it gets +0/+3 until end of turn."
 

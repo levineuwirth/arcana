@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vicious Rumors — `{B}` sorcery. "Vicious Rumors deals 1 damage to
 //! each opponent. Each opponent discards a card, then mills a card.
 //! You gain 1 life."

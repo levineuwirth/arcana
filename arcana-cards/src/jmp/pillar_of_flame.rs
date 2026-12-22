@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pillar of Flame — `{R}` sorcery. Deals 2 to any target; if creature
 //! would die this turn, exile instead (rider not expressible).
 

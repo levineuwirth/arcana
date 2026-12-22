@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of Sorrows — `{4}{W}` 3/3 Human Knight.
 //!
 //! This creature can block an additional creature each combat. (static —

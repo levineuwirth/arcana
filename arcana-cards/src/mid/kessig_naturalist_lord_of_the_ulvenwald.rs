@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kessig Naturalist // Lord of the Ulvenwald
 //!
 //! Front (Kessig Naturalist, {R}{G}, 2/2 Human Werewolf):

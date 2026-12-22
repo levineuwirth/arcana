@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rotfeaster Maggot — `{4}{B}` 3/5 black Insect creature. "When
 //! this creature enters, exile target creature card from a
 //! graveyard. You gain life equal to that card's toughness." ETB

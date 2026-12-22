@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stiltstrider — `{3}{G}{G}` 5/4 green Rhino Performer with Reach.
 //! "When Stiltstrider enters, you get {TK}{TK}, then you may put a sticker
 //! on a nonland permanent you own." (ticket tokens + stickers are an

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barbarian Horde — vanilla 3/3 red creature for `{3}{R}`. No
 //! abilities; pure stats. A Human Barbarian Soldier from Odyssey.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fated Intervention — `{2}{G}{G}{G}` instant. "Create two 3/3
 //! green Centaur enchantment creature tokens. If it's your turn,
 //! scry 2."

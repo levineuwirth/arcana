@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Halo Forager — `{1}{U}{B}` 3/1 Faerie Rogue with Flying.
 //!
 //! Oracle:

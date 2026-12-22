@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cosmogrand Zenith — `{2}{W}` 2/4 Human Soldier.
 //!
 //! Oracle:

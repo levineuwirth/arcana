@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illusory Gains — `{3}{U}{U}` enchantment — Aura.
 //! "Enchant creature. You control enchanted creature. Whenever a creature
 //!  an opponent controls enters, attach this Aura to that creature."

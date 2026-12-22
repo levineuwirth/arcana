@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thorna and Twigtooth — `{1}{R}{W}{B}` 6/7 Legendary Giant Treefolk.
 //! Enters with two -1/-1 counters on it.
 //! Whenever it attacks, remove all counters from target creature you

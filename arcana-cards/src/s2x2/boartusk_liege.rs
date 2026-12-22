@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boartusk Liege — `{1}{R/G}{R/G}{R/G}` 3/4 Goblin Knight with Trample.
 //! "Other red creatures you control get +1/+1."
 //! "Other green creatures you control get +1/+1."

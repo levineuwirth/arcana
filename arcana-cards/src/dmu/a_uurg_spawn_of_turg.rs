@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Uurg, Spawn of Turg — `{B}{B}{G}` */5 Legendary Frog Beast.
 //!
 //! Oracle:

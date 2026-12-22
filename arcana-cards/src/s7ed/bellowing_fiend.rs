@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bellowing Fiend — `{4}{B}` 3/3 Spirit with Flying.
 //! "Whenever this creature deals damage to a creature, this creature deals 3
 //! damage to that creature's controller and 3 damage to you."

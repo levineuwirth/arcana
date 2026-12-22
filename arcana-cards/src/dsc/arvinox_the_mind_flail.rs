@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arvinox, the Mind Flail — `{4}{B}{B}{B}` 9/9 Legendary Enchantment
 //! Creature — Horror.
 //!

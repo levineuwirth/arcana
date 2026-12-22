@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mercurial Geists — `{2}{U}{R}` 1/3 Spirit with Flying.
 //!
 //! Oracle:

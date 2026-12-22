@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Graveyard Busybody — `{4}{U}{U}` */* Human Spy.
 //! "All graveyards are also your graveyards.
 //!  Graveyard Busybody's power and toughness are each equal to the number of

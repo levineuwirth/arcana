@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Granulate — `{2}{R}{R}` sorcery. Destroy each nonland artifact with
 //! mana value 4 or less.
 

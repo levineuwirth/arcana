@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anzrag's Rampage — `{3}{R}{R}` sorcery. "Destroy all artifacts you
 //! don't control, then exile the top X cards of your library, where X
 //! is the number of artifacts that were put into graveyards from the

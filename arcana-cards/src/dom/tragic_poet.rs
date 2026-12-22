@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tragic Poet — `{W}` 1/1 white Human.
 //! "{T}, Sacrifice this creature: Return target enchantment card from your
 //! graveyard to your hand."

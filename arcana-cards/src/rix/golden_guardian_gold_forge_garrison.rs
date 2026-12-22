@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golden Guardian // Gold-Forge Garrison
 //!
 //! Front face: `{4}` Artifact Creature — Golem 4/4.

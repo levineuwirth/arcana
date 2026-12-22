@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tiller of Flesh — `{3}{W}` 2/4 white Phyrexian Knight.
 //! "Whenever you cast a spell that targets one or more permanents, incubate 2."
 //! GAP: TriggerCondition::SpellCast does not filter for "targets one or more permanents";

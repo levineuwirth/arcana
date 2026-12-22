@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mu Yanling, Wind Rider — `{2}{U}{U}` 2/4 Legendary Human Wizard Pilot.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sandstalker Moloch — `{1}{G}{G}` 4/2 Lizard with Flash.
 //! "When this creature enters, if an opponent cast a blue and/or black
 //! spell this turn, look at the top four cards of your library. You may

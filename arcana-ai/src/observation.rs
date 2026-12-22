@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Observation encoding (feature vectors for neural networks).
 //!
 //! Implements the E2 strategy from spec §14.2 — fixed-length

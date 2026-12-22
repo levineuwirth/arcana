@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whirling Dervish — `{G}{G}` 1/1 Human Monk.
 //! "Protection from black.
 //!  At the beginning of each end step, if this creature dealt damage to an

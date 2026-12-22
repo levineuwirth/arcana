@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ichorclaw Myr — `{2}` 1/1 Artifact Creature — Phyrexian Myr with
 //! Infect.
 //!

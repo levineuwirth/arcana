@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of the Palace Fields — `{5}{W}` 3/2 Spirit.
 //! Flying, first strike
 //! Soulshift 5 (When this creature dies, you may return target Spirit card

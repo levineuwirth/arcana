@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Piker — vanilla 2/1 red creature for `{1}{R}`. No
 //! abilities; pure stats. A Goblin Warrior reprinted across many
 //! core sets.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maelstrom Pulse — `{1}{B}{G}` sorcery. "Destroy target nonland
 //! permanent and all other permanents with the same name as that
 //! permanent."

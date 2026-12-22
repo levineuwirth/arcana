@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hell Mongrel — `{3}{B}` 4/3 Nightmare Dog.
 //! "Discard a card: This creature gets +1/+1 until end of turn.
 //! Madness {2}{B}."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempered in Solitude — `{1}{R}` enchantment (Kamigawa: Neon Dynasty,
 //! 2022). "Whenever a creature you control attacks alone, exile the top
 //! card of your library. You may play that card this turn."

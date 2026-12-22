@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Breath Weapon — `{2}{R}` instant. "Breath Weapon deals 2 damage to
 //! each non-Dragon creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tomakul Phoenix — `{1}{R}{R}` 2/2 Phoenix with Flying and Haste.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Masked Bandits — `{3}{B}{R}{G}` 5/6 Raccoon Rogue.
 //! Vigilance, Menace.
 //! "{1}, Exile Masked Bandits from your hand: Target land gains

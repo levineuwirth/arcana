@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archetype of Aggression — `{1}{R}{R}` 3/2 Enchantment Creature — Human Warrior.
 //!
 //! Creatures you control have trample.

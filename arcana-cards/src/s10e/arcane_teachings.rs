@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcane Teachings — `{2}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2 and has \"{T}: This
 //! creature deals 1 damage to any target.\""

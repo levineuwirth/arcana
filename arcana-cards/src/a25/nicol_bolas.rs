@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nicol Bolas — `{2}{U}{U}{B}{B}{R}{R}` 7/7 Legendary Creature — Elder Dragon.
 //!
 //! Flying.

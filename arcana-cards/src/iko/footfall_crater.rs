@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Footfall Crater — `{R}` enchantment — Aura.
 //! "Enchant land. Enchanted land has '{T}: Target creature gains trample and
 //!  haste until end of turn.' Cycling {1}."

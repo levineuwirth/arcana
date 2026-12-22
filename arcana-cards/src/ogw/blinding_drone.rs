@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blinding Drone — `{1}{U}` 1/3 Eldrazi Drone (colorless via Devoid).
 //!
 //! Oracle:

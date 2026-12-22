@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vibrant Outburst — `{U}{R}` instant. "Vibrant Outburst deals 3
 //! damage to any target. Tap up to one target creature."
 

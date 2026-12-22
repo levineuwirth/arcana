@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ephara's Enlightenment — `{1}{W}{U}` enchantment — Aura (Theros Beyond Death).
 //! "Enchant creature. When this Aura enters, put a +1/+1 counter on
 //!  enchanted creature. Enchanted creature has flying. Whenever a

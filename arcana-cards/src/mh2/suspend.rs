@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suspend — `{U}` instant. "Exile target creature and put two time
 //! counters on it. If it doesn't have suspend, it gains suspend."
 

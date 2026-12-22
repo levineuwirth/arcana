@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oracle en-Vec — `{1}{W}` 1/1 white Human Wizard.
 //! "{T}: Target opponent chooses any number of creatures they control. During
 //! that player's next turn, the chosen creatures attack if able, and other

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Youthful Valkyrie — `{1}{W}` 1/3 white Angel with Flying.
 //!
 //! * Flying — keyword.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Starke of Rath — `{1}{R}{R}` 2/2 Legendary Human Rogue.
 //! `{T}: Destroy target artifact or creature. That permanent's controller gains control of Starke.`
 

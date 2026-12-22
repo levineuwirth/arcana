@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wyll, Pact-Bound Duelist — `{3}{R}{R}` 4/4 Legendary Human Warlock (red).
 //!
 //! Oracle:

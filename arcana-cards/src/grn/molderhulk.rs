@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Molderhulk — `{7}{B}{G}` 6/6 Fungus Zombie.
 //! Undergrowth — costs {1} less for each creature card in your graveyard (GAP).
 //! When this creature enters, return target land card from your graveyard to

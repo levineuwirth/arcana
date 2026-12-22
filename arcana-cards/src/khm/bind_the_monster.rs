@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bind the Monster — `{U}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, tap enchanted creature. It
 //!  deals damage to you equal to its power. Enchanted creature doesn't

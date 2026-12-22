@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarkhan, Wanderer to Shiv — `{3}{R}` Legendary Planeswalker — Sarkhan,
 //! starting loyalty 5.
 //!

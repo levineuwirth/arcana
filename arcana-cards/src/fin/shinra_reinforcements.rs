@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shinra Reinforcements — `{2}{B}` 2/3 Human Soldier.
 //! Keywords: Mill
 //! "When this creature enters, mill three cards and you gain 3 life."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fangblade Brigand // Fangblade Eviscerator — `{3}{R}` 3/4 red Human Werewolf.
 //!
 //! Front face (Fangblade Brigand):

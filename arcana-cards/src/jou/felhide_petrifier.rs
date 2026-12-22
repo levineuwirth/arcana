@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Felhide Petrifier — `{2}{B}` 2/3 black Minotaur Warrior with Deathtouch.
 //! "Other Minotaur creatures you control have deathtouch."
 

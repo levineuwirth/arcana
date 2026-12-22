@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Game Trail — nonbasic land (Shadows over Innistrad, 2016).
 //! "As this land enters, you may reveal a Mountain or Forest card from
 //! your hand. If you don't, this land enters tapped." and

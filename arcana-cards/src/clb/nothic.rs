@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nothic — `{4}{B}` 4/3 black Horror.
 //!
 //! Oracle:

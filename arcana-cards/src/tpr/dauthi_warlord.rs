@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauthi Warlord — `{1}{B}` */1 Dauthi Soldier with Shadow.
 //!
 //! Oracle:

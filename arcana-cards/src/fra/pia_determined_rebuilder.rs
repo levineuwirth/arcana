@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pia, Determined Rebuilder — `{2}{R}` 2/2 Legendary Human Artificer.
 //! "When Pia enters, create a 1/1 colorless Thopter artifact creature token with flying.
 //! {5}{R}: Target creature gets +X/+0 until end of turn, where X is the number of artifacts you control."

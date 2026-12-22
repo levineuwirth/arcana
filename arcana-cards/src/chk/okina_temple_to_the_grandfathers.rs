@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Okina, Temple to the Grandfathers — legendary land (Champions of
 //! Kamigawa, 2004). "{T}: Add {G}." and "{G}, {T}: Target legendary
 //! creature gets +1/+1 until end of turn."

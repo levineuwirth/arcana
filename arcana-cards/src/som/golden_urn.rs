@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golden Urn — `{1}` artifact.
 //! "At the beginning of your upkeep, you may put a charge counter on this artifact."
 //! "{T}, Sacrifice this artifact: You gain life equal to the number of charge counters on this artifact."

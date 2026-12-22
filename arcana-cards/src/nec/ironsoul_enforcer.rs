@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ironsoul Enforcer — `{4}{W}` 4/4 white artifact creature (Human Samurai).
 //! "Whenever this creature or a commander you control attacks alone, return
 //! target artifact card from your graveyard to the battlefield."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mana-Charged Dragon — `{4}{R}{R}` 5/5 Dragon with Flying and Trample.
 //! Join forces ("Whenever this attacks or blocks, each player starting
 //! with you may pay any amount of mana; this gets +X/+0 where X is the

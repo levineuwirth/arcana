@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agonizing Remorse — `{1}{B}` sorcery. "Target opponent reveals
 //! their hand. You choose a nonland card from it or a card from
 //! their graveyard. Exile that card. You lose 1 life." GAP:

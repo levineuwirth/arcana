@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Watchers of the Dead — `{2}` 2/2 Artifact Creature — Cat.
 //! `Exile this creature: Each opponent chooses two cards in their graveyard and exiles the rest.`
 //! GAP: "chooses two cards in their graveyard and exiles the rest" — no Effect for opponent-choice graveyard selection.

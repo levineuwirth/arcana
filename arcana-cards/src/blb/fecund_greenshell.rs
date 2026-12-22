@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fecund Greenshell — {3}{G}{G} 4/6 Creature — Elemental Turtle.
 //! Reach.
 //! As long as you control ten or more lands, creatures you control get +2/+2

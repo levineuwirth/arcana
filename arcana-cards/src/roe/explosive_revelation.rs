@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Explosive Revelation — `{3}{R}{R}` sorcery. "Choose any target. Reveal
 //! cards from the top of your library until you reveal a nonland card.
 //! Explosive Revelation deals damage equal to that card's mana value to that

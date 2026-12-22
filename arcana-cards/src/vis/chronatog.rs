@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chronatog — `{1}{U}` 1/2 Atog.
 //! `{0}: This creature gets +3/+3 until end of turn. You skip your next turn. Activate
 //! only once each turn.`

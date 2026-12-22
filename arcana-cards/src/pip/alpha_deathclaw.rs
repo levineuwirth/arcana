@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alpha Deathclaw — `{4}{B}{G}` 6/6 Lizard Mutant with Menace and Trample.
 //! "When this creature enters or becomes monstrous, destroy target permanent."
 //! "{5}{B}{G}: Monstrosity 4. (If this creature isn't monstrous, put four

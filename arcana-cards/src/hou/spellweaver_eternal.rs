@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spellweaver Eternal — `{1}{U}` 2/1 Zombie Snake Wizard.
 //! Prowess.
 //! Afflict 2.

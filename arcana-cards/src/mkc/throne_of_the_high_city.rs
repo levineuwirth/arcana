@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Throne of the High City — Land (Conspiracy: Take the Crown).
 //! "{T}: Add {C}." and "{4}, {T}, Sacrifice this land: You become the
 //! monarch." The monarch mechanic is unmodeled, so the second

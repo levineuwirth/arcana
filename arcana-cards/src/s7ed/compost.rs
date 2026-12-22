@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Compost — `{1}{G}` enchantment.
 //! "Whenever a black card is put into an opponent's graveyard from
 //! anywhere, you may draw a card."

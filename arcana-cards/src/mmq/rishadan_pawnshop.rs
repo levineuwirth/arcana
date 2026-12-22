@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rishadan Pawnshop — `{2}` artifact (Mercadian Masques, 1999).
 //! "{2}, {T}: Shuffle target nontoken permanent you control into its
 //! owner's library."

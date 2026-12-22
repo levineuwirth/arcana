@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambulatory Edifice — `{2}{B}` 3/2 black Artifact Creature — Phyrexian Construct.
 //! "When this creature enters, you may pay 2 life. When you do,
 //! target creature gets -1/-1 until end of turn."

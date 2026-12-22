@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magnigoth Sentry — `{3}{G}` 4/4 Treefolk with Reach.
 //!
 //! # Rules references

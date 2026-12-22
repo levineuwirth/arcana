@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frostwalla — `{2}{G}` 2/2 Snow Creature — Lizard.
 //! `{S}: This creature gets +2/+2 until end of turn. Activate only once each turn.`
 //! GAP: Snow mana symbol {S} not representable via ManaCost::parse; using {1} as placeholder.

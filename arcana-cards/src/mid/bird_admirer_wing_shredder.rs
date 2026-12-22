@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bird Admirer // Wing Shredder — `{2}{G}` Human Archer Werewolf creature 1/4
 //! with Reach and Daybound/Nightbound (transform layout).
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Freerunner — `{3}{R}` 3/2 Creature — Goblin Warrior Ally.
 //!
 //! Oracle:

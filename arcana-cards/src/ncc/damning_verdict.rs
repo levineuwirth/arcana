@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Damning Verdict — `{3}{W}{W}` sorcery. "Destroy all creatures with no
 //! counters on them." The "no counters" qualifier cannot be filtered, so
 //! this destroys all creatures.

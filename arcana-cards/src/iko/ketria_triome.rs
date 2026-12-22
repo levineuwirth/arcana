@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ketria Triome — nonbasic land — Forest Island Mountain (Ikoria,
 //! 2020). "({T}: Add {G}, {U}, or {R}.)", "This land enters tapped.",
 //! "Cycling {3}". The triland shape: three basic-land subtypes, enters

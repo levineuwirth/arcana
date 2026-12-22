@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wayta, Trainer Prodigy — `{R}{G}{W}` 1/5 Legendary Human Warrior with Haste.
 //!
 //! * Haste (keyword).

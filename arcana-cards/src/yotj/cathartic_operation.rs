@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cathartic Operation — `{3}{U}{B}` instant. "Return up to two
 //! target creature cards from your graveyard to your hand, then seek
 //! two noncreature, nonland cards."

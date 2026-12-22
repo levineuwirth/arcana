@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defy Death — `{3}{W}{W}` sorcery. "Return target creature card from
 //! your graveyard to the battlefield. If it's an Angel, put two +1/+1
 //! counters on it."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lumbering Battlement — `{4}{W}` 4/5 Beast with Vigilance.
 //! "When this creature enters, exile any number of other nontoken creatures
 //! you control until it leaves the battlefield. This creature gets +2/+2 for

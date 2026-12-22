@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kobolds of Kher Keep — vanilla 0/1 red creature for `{0}`. A Kobold
 //! with no abilities; a free 0/1 representing the iconic zero-cost
 //! kobold token from Kher Keep.

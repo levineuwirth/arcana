@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moriok Rigger — `{2}{B}` 2/2 black Human Rogue Rigger.
 //! "Whenever an artifact is put into a graveyard from the battlefield, you may put a +1/+1
 //! counter on this creature."

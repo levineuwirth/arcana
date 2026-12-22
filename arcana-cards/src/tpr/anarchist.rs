@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anarchist — `{4}{R}` 2/2 Creature — Human Wizard.
 //! "When this creature enters, you may return target sorcery card from your graveyard to your hand."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tresserhorn Sinks — Snow Land (Kaldheim).
 //! "This land enters tapped." and "{T}: Add {B} or {R}."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ironroot Treefolk — vanilla 3/5 green creature for `{4}{G}`.
 //! Treefolk with no abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! You, Iterative Playtester — `{1}{W}` 1/3 Legendary Human Gamer.
 //!
 //! Oracle:

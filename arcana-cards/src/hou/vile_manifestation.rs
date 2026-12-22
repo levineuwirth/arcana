@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vile Manifestation — `{1}{B}` 0/4 Horror (B).
 //! This creature gets +1/+0 for each card with cycling in your graveyard.
 //! (GAP — dynamic static power boost.)

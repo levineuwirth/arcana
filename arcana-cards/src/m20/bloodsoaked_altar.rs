@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodsoaked Altar — `{4}{B}{B}` artifact.
 //! "{T}, Pay 2 life, Discard a card, Sacrifice a creature: Create a 5/5
 //! black Demon creature token with flying. Activate only as a sorcery."

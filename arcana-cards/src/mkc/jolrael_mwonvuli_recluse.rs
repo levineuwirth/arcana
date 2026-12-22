@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jolrael, Mwonvuli Recluse — `{1}{G}` 1/2 Legendary Human Druid.
 //! Whenever you draw your second card each turn, create a 2/2 green Cat.
 //! {4}{G}{G}: Until end of turn, creatures you control have base power and

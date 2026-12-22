@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hellcarver Demon — `{3}{B}{B}{B}` 6/6 Demon with Flying.
 //! Whenever this creature deals combat damage to a player, sacrifice all other
 //! permanents you control and discard your hand. Exile the top six cards of

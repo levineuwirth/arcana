@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nivix Guildmage — `{U}{R}` 2/2 Creature — Human Wizard.
 //!
 //! Oracle:

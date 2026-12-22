@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Adept — `{1}{U}{U}` 2/2 blue Human Wizard.
 //! "When this creature enters, return target creature to its owner's
 //! hand."

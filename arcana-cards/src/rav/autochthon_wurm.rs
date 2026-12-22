@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Autochthon Wurm — `{10}{G}{G}{G}{W}{W}` 9/14 Wurm. Trample, Convoke.
 //! Convoke is a cast-time cost-reduction mechanic not in the supported
 //! keyword surface — GAP'd. Trample is a base keyword.

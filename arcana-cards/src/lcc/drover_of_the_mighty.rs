@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drover of the Mighty — `{1}{G}` 1/1 Human Druid.
 //! "This creature gets +2/+2 as long as you control a Dinosaur."
 //! "{T}: Add one mana of any color."

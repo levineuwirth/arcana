@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tribute to the World Tree — `{G}{G}{G}` enchantment (March of the
 //! Machine, 2023).
 //! "Whenever a creature you control enters, draw a card if its power is 3

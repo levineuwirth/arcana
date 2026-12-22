@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Matsu-Tribe Decoy — `{2}{G}` 1/3 Snake Warrior.
 //!
 //! {2}{G}: Target creature blocks this creature this turn if able.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Attack-in-the-Box — `{3}` 2/4 colorless artifact creature (Toy).
 //! "Whenever this creature attacks, you may have it get +4/+0 until
 //! end of turn. If you do, sacrifice it at the beginning of the next

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oakshade Stalker // Moonlit Ambusher
 //!
 //! Front face: Creature — Human Ranger Werewolf {2}{G}, 3/3, green.

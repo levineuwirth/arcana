@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paladin of the Bloodstained — `{3}{W}` 3/2 white Vampire Knight.
 //! "When this creature enters, create a 1/1 white Vampire creature token with lifelink."
 

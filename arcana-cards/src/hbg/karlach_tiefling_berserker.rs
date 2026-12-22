@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karlach, Tiefling Berserker — `{1}{R}{R}` 4/4 Legendary Tiefling Barbarian.
 //! First strike, haste.
 //! When this card specializes from your graveyard, return it from your

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blizzard Specter — `{2}{U}{B}` 2/3 Snow Creature — Specter (U/B). Flying.
 //! "Whenever this creature deals combat damage to a player, choose one —
 //!  • That player returns a permanent they control to its owner's hand.

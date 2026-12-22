@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steamflogger Boss — `{3}{R}` 3/3 red Goblin Rigger.
 //!
 //! * Assemble — not in the usable keyword surface, GAP'd.

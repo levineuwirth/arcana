@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shire Shirriff — `{1}{W}` 2/2 Halfling Soldier with Vigilance.
 //! "When this creature enters, you may sacrifice a token. When you do, exile
 //! target creature an opponent controls until this creature leaves the

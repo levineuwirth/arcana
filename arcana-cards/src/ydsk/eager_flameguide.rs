@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eager Flameguide — `{2}{R}` 3/3 Enchantment Creature — Raccoon Glimmer.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vector Asp — `{1}` 1/1 Artifact Creature Phyrexian Snake.
 //! `{B}: This creature gains infect until end of turn.`
 

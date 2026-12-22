@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kardum, Patron of Flames — `{2}{R}{R}` 4/3 Legendary Creature — Demon, red.
 //! Haste.
 //! Whenever Kardum attacks, put a flame counter on it, then seek a card with

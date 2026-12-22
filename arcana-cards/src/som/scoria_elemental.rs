@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scoria Elemental — vanilla 6/1 red creature for `{4}{R}`.
 //! An Elemental with no abilities — glass-cannon stats.
 

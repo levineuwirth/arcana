@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Luxury Suite — nonbasic land (Battlebond, 2018).
 //! "This land enters tapped unless you have two or more opponents."
 //! and "{T}: Add {B} or {R}." Modeled as enters-tapped (faithful in

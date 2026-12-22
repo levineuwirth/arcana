@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Celestial Toymaker — `{W}{U}{B}` 2/4 Legendary Rogue Artificer.
 //! 1. Attack trigger: look at top three, pile-split face-up/down, defending
 //!    player picks a pile to your hand — the pile/guess mechanic is unmodeled

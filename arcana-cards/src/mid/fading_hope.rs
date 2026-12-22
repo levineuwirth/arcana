@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fading Hope — `{U}` instant. "Return target creature to its owner's
 //! hand. If its mana value was 3 or less, scry 1."
 

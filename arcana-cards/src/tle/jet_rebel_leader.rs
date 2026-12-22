@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jet, Rebel Leader — `{3}{W}` 3/4 legendary white Human Rebel Ally.
 //! "Whenever Jet attacks, look at the top five cards of your library. You
 //! may put a creature card with mana value 3 or less from among them onto

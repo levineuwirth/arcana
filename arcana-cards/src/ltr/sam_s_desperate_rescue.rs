@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sam's Desperate Rescue — `{B}` sorcery. "Return target creature
 //! card from your graveyard to your hand. The Ring tempts you." The
 //! Ring-tempts-you mechanic isn't a catalog primitive; only the

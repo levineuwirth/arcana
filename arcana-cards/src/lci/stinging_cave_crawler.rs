@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stinging Cave Crawler — `{2}{B}` 1/3 Insect Horror. Deathtouch.
 //! "Descend 4 — Whenever this creature attacks, if there are four or more permanent cards
 //! in your graveyard, you draw a card and you lose 1 life." (Intervening-if approximated

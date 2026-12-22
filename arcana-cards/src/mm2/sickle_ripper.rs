@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sickle Ripper — `{1}{B}` 2/1 Elemental Warrior with Wither.
 //! Eventide common; an aggressive black Wither creature at 2 mana.
 //!

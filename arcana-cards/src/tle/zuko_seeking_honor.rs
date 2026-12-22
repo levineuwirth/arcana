@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zuko, Seeking Honor — `{2}{B/R}` 2/2 black/red Legendary Creature — Human Noble.
 //!
 //! Firebending 1 (Whenever this creature attacks, add {R}. ...)

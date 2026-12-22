@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battleground Geist — `{4}{U}` 3/3 Spirit.
 //! Flying.
 //! Other Spirit creatures you control get +1/+0. (static anthem — GAP)

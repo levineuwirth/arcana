@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilded Sentinel — vanilla 3/3 colorless artifact creature for `{4}`. Artifact Creature — Golem.
 //! No abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glint-Nest Crane — `{1}{U}` 1/3 Bird with Flying.
 //!
 //! * Flying.

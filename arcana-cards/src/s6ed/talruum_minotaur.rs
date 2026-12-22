@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talruum Minotaur — `{2}{R}{R}` 3/3 Minotaur Berserker with Haste.
 //!
 //! # Rules references

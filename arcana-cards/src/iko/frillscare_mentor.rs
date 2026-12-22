@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frillscare Mentor — `{2}{R}` 3/2 Human Warrior.
 //! "When this creature enters, put a menace counter on target non-Human
 //! creature you control."

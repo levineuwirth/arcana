@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrapbasket — `{4}` 3/2 colorless Artifact Creature — Scarecrow.
 //! "{1}: This creature becomes all colors until end of turn."
 //! GAP: "becomes all colors" — no SetColors effect in the catalog;

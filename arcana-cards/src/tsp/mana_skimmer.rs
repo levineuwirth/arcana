@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mana Skimmer — `{3}{B}` 2/2 Leech with Flying.
 //!
 //! Oracle:

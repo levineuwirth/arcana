@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Opal Titan — `{2}{W}{W}` enchantment.
 //! "When an opponent casts a creature spell, if this permanent is an
 //! enchantment, it becomes a 4/4 Giant creature with protection from each

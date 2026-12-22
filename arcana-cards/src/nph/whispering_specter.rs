@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whispering Specter — `{1}{B}{B}` 1/1 Phyrexian Specter with Flying and Infect.
 //! "Flying. Infect.
 //!  Whenever this creature deals combat damage to a player, you may sacrifice

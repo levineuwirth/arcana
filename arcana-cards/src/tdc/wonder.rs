@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wonder — `{3}{U}` 2/2 Incarnation with Flying.
 //! "As long as this card is in your graveyard and you control an Island,
 //! creatures you control have flying." (graveyard static — GAP)

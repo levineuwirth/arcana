@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Combat: declare-attackers, declare-blockers, damage assignment,
 //! and the damage-dealing pipeline.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nantuko Mentor — `{2}{G}` 1/1 green Insect Druid.
 //! "{2}{G}, {T}: Target creature gets +X/+X until end of turn, where X is that creature's power."
 

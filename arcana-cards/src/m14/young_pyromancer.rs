@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Young Pyromancer — Magic 2014 uncommon. `{1}{R}` 2/1 Human
 //! Shaman. "Whenever you cast an instant or sorcery spell, create a
 //! 1/1 red Elemental creature token." The seed's touchstone for the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magmaw — `{3}{R}{R}` 4/4 red Elemental. "{1}, Sacrifice a nonland permanent:
 //! This creature deals 1 damage to any target."
 //!

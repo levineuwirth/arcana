@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beregond of the Guard — `{3}{W}` 3/3 Legendary Human Soldier.
 //! "Whenever Beregond or another Human you control enters, creatures
 //! you control get +1/+1 and gain vigilance until end of turn."

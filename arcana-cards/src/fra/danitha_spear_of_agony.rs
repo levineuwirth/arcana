@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Danitha, Spear of Agony — `{2}{B}` 2/2 Legendary Creature — Human Knight.
 //! First strike. Whenever you cast a spell that targets an opponent or a
 //! creature an opponent controls, put a +1/+1 counter on Danitha.

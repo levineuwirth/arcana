@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undead Warchief — `{2}{B}{B}` 1/1 Zombie.
 //! "Zombie spells you cast cost {1} less to cast. Zombie creatures you control
 //! get +2/+1."

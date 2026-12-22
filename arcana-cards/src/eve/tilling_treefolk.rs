@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tilling Treefolk — `{2}{G}` 1/3 green Treefolk Druid. "When this
 //! creature enters, you may return up to two target land cards from
 //! your graveyard to your hand." ETB trigger that targets up to two

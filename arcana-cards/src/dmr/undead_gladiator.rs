@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undead Gladiator — `{1}{B}{B}` 3/1 black Zombie Barbarian.
 //!
 //! {1}{B}, Discard a card: Return this card from your graveyard to your

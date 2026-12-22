@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demolisher Spawn — `{5}{G}{G}` 7/7 Enchantment Creature — Horror.
 //! Trample, haste. Delirium — "Whenever this creature attacks, if there
 //! are four or more card types among cards in your graveyard, other

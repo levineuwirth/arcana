@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wormhole Serpent — `{4}{U}` 3/5 Serpent.
 //! `{3}{U}: Target creature can't be blocked this turn.`
 //! GAP: No Effect variant for "can't be blocked this turn".

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodshot Cyclops — `{5}{R}` 4/4 Cyclops Giant.
 //! `{T}, Sacrifice a creature: This creature deals damage equal to the sacrificed creature's
 //! power to any target.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Mutant — `{2}{R}{R}` 5/3 red Goblin Mutant.
 //! Trample.
 //! This creature can't attack if defending player controls an untapped creature

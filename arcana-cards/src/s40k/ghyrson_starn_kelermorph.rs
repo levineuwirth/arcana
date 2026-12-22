@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghyrson Starn, Kelermorph — `{1}{U}{R}` 3/2 Legendary Creature —
 //! Tyranid Human (R/U).
 //!

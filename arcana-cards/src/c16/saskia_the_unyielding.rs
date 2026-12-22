@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saskia the Unyielding — `{B}{R}{G}{W}` 3/4 Legendary Human Soldier
 //! with Vigilance and Haste.
 //! "As Saskia enters, choose a player."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drider — `{4}{B}` 4/3 Creature — Elf Spider (black).
 //!
 //! * Reach.

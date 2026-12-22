@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kinbinding — `{3}{W}{W}` enchantment.
 //! "Creatures you control get +X/+X, where X is the number of creatures that
 //! entered the battlefield under your control this turn."

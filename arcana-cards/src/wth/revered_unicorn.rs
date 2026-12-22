@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Revered Unicorn — `{1}{W}` 2/3 Unicorn. Cumulative upkeep {1} (not an
 //! expressible keyword → GAP). When it leaves the battlefield, you gain life
 //! equal to the number of age counters on it.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrill-Kill Disciple — `{2}{R}` 3/2 Human Mercenary.
 //! Squad—{1}, Discard a card. (ETB: create that many token copies of it.)
 //! "When this creature dies, create a Junk token."

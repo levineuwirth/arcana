@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hexing Squelcher — `{1}{R}` 2/2 Goblin Sorcerer.
 //! All text is static / non-mana Ward, none expressible:
 //!   GAP: "This spell can't be countered."

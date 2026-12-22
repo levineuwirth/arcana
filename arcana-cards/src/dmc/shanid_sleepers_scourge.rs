@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shanid, Sleepers' Scourge — `{1}{R}{W}{B}` 2/4 Legendary Human Knight.
 //! Menace.
 //! Other legendary creatures you control have menace. (static — GAP)

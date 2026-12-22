@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yoshimaru, Scrappy Stray — `{1}{G}` 1/1 legendary green Dog.
 //! When Yoshimaru enters, another target creature you control fights up to one
 //! target creature an opponent controls.

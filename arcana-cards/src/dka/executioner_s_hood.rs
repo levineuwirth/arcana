@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Executioner's Hood — `{2}` artifact — Equipment (Dark Ascension,
 //! 2012). "Equipped creature has intimidate." and "Equip {2}".
 //!

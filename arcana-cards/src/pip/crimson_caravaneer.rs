@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crimson Caravaneer — `{2}{R}` 1/2 Creature — Human Scout.
 //! Double strike, trample.
 //! Whenever this creature deals combat damage to a player, create a Junk

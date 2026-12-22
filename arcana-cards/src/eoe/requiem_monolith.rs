@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Requiem Monolith — `{2}{B}` artifact.
 //! "{T}: Until end of turn, target creature gains 'Whenever this creature
 //! is dealt damage, you draw that many cards and lose that much life.'

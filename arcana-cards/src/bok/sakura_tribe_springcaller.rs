@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sakura-Tribe Springcaller — `{3}{G}` 2/4 green Snake Shaman. "At the
 //! beginning of your upkeep, add {G}. Until end of turn, you don't lose this
 //! mana as steps and phases end."

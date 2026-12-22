@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strength in Numbers — `{1}{G}` instant. "Until end of turn, target
 //! creature gains trample and gets +X/+X, where X is the number of
 //! attacking creatures."

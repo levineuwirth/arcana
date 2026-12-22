@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valakut Invoker — `{2}{R}` 2/3 red Creature — Human Shaman.
 //! {8}: This creature deals 3 damage to any target.
 

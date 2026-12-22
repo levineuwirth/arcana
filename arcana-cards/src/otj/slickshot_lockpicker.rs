@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slickshot Lockpicker — `{2}{U}` 2/3 Creature — Human Rogue.
 //! When this creature enters, target instant or sorcery card in your
 //! graveyard gains flashback until end of turn (flashback cost = its

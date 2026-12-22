@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadowmage Infiltrator — `{1}{U}{B}` 1/3 Human Wizard with Fear.
 //! "Whenever this creature deals combat damage to a player, you may draw a
 //!  card."

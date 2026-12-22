@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Arena — `{1}{B}{B}` enchantment (Apocalypse, 2001).
 //! "At the beginning of your upkeep, you draw a card and you lose 1 life."
 //!

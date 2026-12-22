@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eldest Dragon Highlander — `{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}` 7/7 Legendary
 //! Elder Dragon (WUBRG) with Flying, Trample, Rampage 2.
 //!

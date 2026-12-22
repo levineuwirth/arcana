@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonlit Wake — `{2}{W}` enchantment.
 //! "Whenever a creature dies, you gain 1 life."
 //!

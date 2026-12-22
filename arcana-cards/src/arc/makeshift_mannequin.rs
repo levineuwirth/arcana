@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Makeshift Mannequin — `{3}{B}` instant. "Return target creature
 //! card from your graveyard to the battlefield with a mannequin
 //! counter on it. For as long as that creature has a mannequin

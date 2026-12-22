@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrashing Mudspawn — `{3}{B}{B}` 4/4 Beast.
 //! "Whenever this creature is dealt damage, you lose that much life."
 //! Morph {1}{B}{B} (face-down casting not a modeled keyword — GAP'd).

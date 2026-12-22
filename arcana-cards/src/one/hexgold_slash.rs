@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hexgold Slash — `{R}` instant. "Hexgold Slash deals 2 damage to
 //! target creature. If that creature has toxic, Hexgold Slash deals 4
 //! damage to that creature instead."

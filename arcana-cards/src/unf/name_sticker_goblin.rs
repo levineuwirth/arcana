@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! "Name Sticker" Goblin — `{2}{R}` 2/2 Goblin Guest.
 //! "When this creature enters from anywhere other than a graveyard or exile,
 //!  if it's on the battlefield and you control 9 or fewer creatures named

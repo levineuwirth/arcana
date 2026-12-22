@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inzerva, Master of Insights — `{1}{2/U}{2/R}` Legendary Planeswalker —
 //! Inzerva, starting loyalty 5. Colors R/U.
 //!

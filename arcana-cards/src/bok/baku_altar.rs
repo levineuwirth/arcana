@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baku Altar — `{2}` artifact.
 //! "Whenever you cast a Spirit or Arcane spell, you may put a ki counter on this artifact."
 //! "{2}, {T}, Remove a ki counter from this artifact: Create a 1/1 colorless Spirit creature token."

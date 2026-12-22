@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Changeling Titan — `{4}{G}` 7/7 green Shapeshifter with Changeling.
 //! "Champion a creature (When this enters, sacrifice it unless you exile another
 //!  creature you control. When this leaves the battlefield, that card returns.)"

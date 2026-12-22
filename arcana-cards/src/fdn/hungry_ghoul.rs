@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hungry Ghoul — `{1}{B}` 2/2 black Zombie. "{1}, Sacrifice another creature:
 //! Put a +1/+1 counter on this creature."
 

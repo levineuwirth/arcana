@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wolf Strike — `{2}{G}` instant. "Target creature you control gets
 //! +2/+0 until end of turn if it's night. Then it deals damage equal
 //! to its power to target creature you don't control." Day/night state

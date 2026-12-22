@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chivalrous Chevalier — `{4}{W}` 3/3 Artifact Creature — Cyborg Knight.
 //!
 //! Flying.

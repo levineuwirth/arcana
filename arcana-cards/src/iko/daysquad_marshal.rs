@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daysquad Marshal — `{3}{W}` 3/3 white Human Soldier.
 //! "When Daysquad Marshal enters the battlefield, create a 1/1 white Human
 //! Soldier creature token."

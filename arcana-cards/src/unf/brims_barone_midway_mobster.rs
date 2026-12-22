@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! "Brims" Barone, Midway Mobster — `{3}{W}{B}` 5/4 Legendary Human Rogue.
 //!
 //! Oracle:

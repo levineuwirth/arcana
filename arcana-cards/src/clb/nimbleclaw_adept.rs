@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nimbleclaw Adept — `{3}{U}` 2/3 Dragon Wizard.
 //! Bigby's Hand — `{T}: Untap two other target permanents. Activate only as a sorcery and only once each turn.`
 

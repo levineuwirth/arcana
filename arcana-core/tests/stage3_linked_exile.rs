@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Linked exile: Bomat Courier. "Whenever this creature attacks, exile the
 //! top card of your library face down. {R}, Discard your hand, Sacrifice
 //! this creature: Put all cards exiled with this creature into their

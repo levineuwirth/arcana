@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horseshoe Crab — `{2}{U}` 1/3 Creature — Crab.
 //! `{U}: Untap this creature.`
 

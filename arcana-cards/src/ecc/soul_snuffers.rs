@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Snuffers — `{2}{B}{B}` 3/3 black Elemental Shaman.
 //! "When this creature enters, put a -1/-1 counter on each creature."
 

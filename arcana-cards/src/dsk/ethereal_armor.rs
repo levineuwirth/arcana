@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ethereal Armor — `{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 for each enchantment
 //!  you control and has first strike."

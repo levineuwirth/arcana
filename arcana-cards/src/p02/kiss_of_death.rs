@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kiss of Death — `{4}{B}{B}` sorcery. "Kiss of Death deals 4 damage to
 //! target opponent or planeswalker. You gain 4 life."
 

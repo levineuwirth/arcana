@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rubblebelt Rioters — `{1}{R}{G}` 0/4 Human Berserker.
 //!
 //! * Haste.

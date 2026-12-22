@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Midnight Haunting — `{2}{W}` instant. "Create two 1/1 white Spirit
 //! creature tokens with flying."
 

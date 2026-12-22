@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keeper of Tresserhorn — `{5}{B}` 6/6 black Avatar. "Whenever this creature
 //! attacks and isn't blocked, it assigns no combat damage this turn and the
 //! defending player loses 2 life."

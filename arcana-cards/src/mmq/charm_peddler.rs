@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charm Peddler — `{W}` 1/1 Creature — Human Spellshaper.
 //! `{W}, {T}, Discard a card: The next time a source of your choice would deal damage to target
 //!  creature this turn, prevent that damage.`

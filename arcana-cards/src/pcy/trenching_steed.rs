@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trenching Steed — `{3}{W}` 2/3 Creature — Horse Rebel.
 //! Sacrifice a land: This creature gets +0/+3 until end of turn.
 //! "Sacrifice a land" cost modeled via `sacrifice_other` (land filter).

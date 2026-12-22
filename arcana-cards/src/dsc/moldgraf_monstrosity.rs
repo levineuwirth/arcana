@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moldgraf Monstrosity — `{4}{G}{G}{G}` 8/8 green Insect with Trample.
 //! When this creature dies, exile it, then return two creature cards at random
 //! from your graveyard to the battlefield.

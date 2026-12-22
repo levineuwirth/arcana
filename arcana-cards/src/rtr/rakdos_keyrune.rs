@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos Keyrune — `{3}` artifact.
 //! "{T}: Add {B} or {R}." and "{B}{R}: This artifact becomes a 3/1
 //! black and red Devil artifact creature with first strike until end

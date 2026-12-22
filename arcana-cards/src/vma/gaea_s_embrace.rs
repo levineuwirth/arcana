@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gaea's Embrace — `{2}{G}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+3 and has trample.
 //!  {G}: Regenerate enchanted creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sharding Sphinx — `{4}{U}{U}` 4/4 Artifact Creature — Sphinx. Flying.
 //! Whenever an artifact creature you control deals combat damage to a player, you
 //! may create a 1/1 blue Thopter artifact creature token with flying.

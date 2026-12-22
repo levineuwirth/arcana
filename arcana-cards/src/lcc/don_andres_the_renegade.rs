@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Don Andres, the Renegade — `{1}{U}{B}{R}` 4/3 Legendary Vampire Pirate.
 //!
 //! Oracle:

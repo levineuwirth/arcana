@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Artisan's Sorrow — `{3}{G}` instant. "Destroy target artifact or
 //! enchantment. Scry 2."
 

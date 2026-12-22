@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desperate Bloodseeker — `{1}{B}` 2/2 black Vampire with Lifelink.
 //! "When this creature enters, target player mills two cards."
 

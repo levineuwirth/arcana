@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tadeas, Juniper Ascendant — `{2}{G}{W}` 1/3 Legendary Human Monk.
 //! Reach; "Tadeas has hexproof unless it's attacking."
 //! "Whenever a creature you control with reach attacks, untap it and it

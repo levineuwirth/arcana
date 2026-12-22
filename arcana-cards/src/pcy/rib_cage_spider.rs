@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rib Cage Spider — `{2}{G}` 1/4 Spider with Reach.
 //! This creature can block creatures with flying.
 //!

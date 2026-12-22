@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyshooter — `{1}{G}` 1/2 Centaur Archer.
 //!
 //! Reach.

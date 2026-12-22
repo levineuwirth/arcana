@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Basalt Gargoyle — `{2}{R}` 3/2 Creature — Gargoyle with Flying.
 //!
 //! Flying.

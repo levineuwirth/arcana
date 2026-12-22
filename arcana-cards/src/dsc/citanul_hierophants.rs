@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Citanul Hierophants — `{3}{G}` 3/2 green Human Druid. "Creatures you
 //! control have '{T}: Add {G}.'"
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lambholt Pacifist // Lambholt Butcher — `{1}{G}` Creature — Human Shaman Werewolf 3/3.
 //!
 //! Front face (Lambholt Pacifist):

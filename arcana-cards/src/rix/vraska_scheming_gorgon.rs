@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vraska, Scheming Gorgon — `{4}{B}{B}` legendary planeswalker, starting loyalty 5.
 //!
 //! +2: Creatures you control get +1/+0 until end of turn.

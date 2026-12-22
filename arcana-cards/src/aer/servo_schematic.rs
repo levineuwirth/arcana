@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Servo Schematic — `{2}` artifact (Aether Revolt, 2017).
 //! "When this artifact enters or is put into a graveyard from the
 //! battlefield, create a 1/1 colorless Servo artifact creature token."

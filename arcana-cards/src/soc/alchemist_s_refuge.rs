@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alchemist's Refuge — nonbasic land (Avacyn Restored, 2012).
 //! "{T}: Add {C}." and "{G}{U}, {T}: You may cast spells this turn as
 //! though they had flash."

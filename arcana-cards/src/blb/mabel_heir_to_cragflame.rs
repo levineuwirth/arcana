@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mabel, Heir to Cragflame — `{1}{R}{W}` 3/3 Legendary Creature — Mouse Soldier.
 //! Other Mice you control get +1/+1.
 //! When Mabel enters, create Cragflame, a legendary colorless Equipment

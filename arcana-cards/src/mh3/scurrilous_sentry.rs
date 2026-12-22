@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scurrilous Sentry — `{3}{B}` 2/3 Human Knight Rogue with Menace.
 //! "Whenever this creature enters or attacks, it connives. (Draw a card,
 //!  then discard a card. If you discarded a nonland card, put a +1/+1

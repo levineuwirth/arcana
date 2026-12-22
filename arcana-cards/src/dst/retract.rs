@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Retract — `{U}` instant. Return all artifacts you control to their
 //! owners' hands.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lumbering Megasloth — `{10}{G}{G}` 8/8 green Sloth Mutant with Trample.
 //! "This spell costs {1} less to cast for each counter among players and
 //! permanents." (cost reduction — see GAP)

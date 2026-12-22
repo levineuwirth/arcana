@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armored Warhorse — vanilla 2/3 white creature for `{W}{W}`. No abilities;
 //! pure stats. A defensive Horse used as a combat and blocking test-case
 //! in the seed set.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taste of Blood — `{B}` sorcery. "Taste of Blood deals 1 damage to
 //! target player or planeswalker and you gain 1 life."
 //!

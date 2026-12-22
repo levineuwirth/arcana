@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twin-Silk Spider — `{2}{G}` 1/2 green Spider with Reach.
 //! "When this creature enters, create a 1/2 green Spider creature token with reach."
 

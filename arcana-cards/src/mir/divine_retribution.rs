@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Divine Retribution — `{1}{W}` instant, "Divine Retribution deals damage to
 //! target attacking creature equal to the number of attacking creatures."
 

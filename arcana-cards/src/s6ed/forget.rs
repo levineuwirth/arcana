@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forget — `{U}{U}` sorcery. Target player discards two cards, then
 //! draws as many as they discarded.
 

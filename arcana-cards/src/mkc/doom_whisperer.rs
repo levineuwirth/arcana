@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doom Whisperer — `{3}{B}{B}` 6/6 Nightmare Demon with Flying and
 //! Trample. "Pay 2 life: Surveil 2."
 

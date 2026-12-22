@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Resolute Reinforcements — `{1}{W}` 1/1 Creature — Human Soldier. Mono-white.
 //!
 //! Oracle:

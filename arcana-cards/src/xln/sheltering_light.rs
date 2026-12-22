@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sheltering Light — `{W}` instant. "Target creature gains
 //! indestructible until end of turn. Scry 1."
 

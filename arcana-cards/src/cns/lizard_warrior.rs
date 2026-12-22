@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lizard Warrior — vanilla 4/2 red creature for `{3}{R}`.
 //! Lizard Warrior with no abilities; pure stats.
 

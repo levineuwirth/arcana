@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarevok, Ferocious Usurper — `{3}{B}{R}` 4/4 Legendary Human Knight.
 //! Menace.
 //! At the beginning of combat on your turn, target creature you control gains

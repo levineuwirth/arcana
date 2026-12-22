@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lilah, Undefeated Slickshot — `{1}{U}{R}` 3/3 Legendary Creature — Human
 //! Rogue (red/blue).
 //!

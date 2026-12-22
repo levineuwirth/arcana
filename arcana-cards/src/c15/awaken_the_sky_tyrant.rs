@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Awaken the Sky Tyrant — `{3}{R}` enchantment.
 //! "When a source an opponent controls deals damage to you, sacrifice this
 //! enchantment. If you do, create a 5/5 red Dragon creature token with

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undercity Necrolisk — `{3}{B}` 3/3 Zombie Lizard.
 //! `{1}, Sacrifice another creature: Put a +1/+1 counter on this creature. It gains menace until end of turn.
 //! Activate only as a sorcery.`

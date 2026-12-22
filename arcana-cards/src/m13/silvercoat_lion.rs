@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silvercoat Lion — vanilla 2/2 white creature for `{1}{W}`.
 //! No abilities; a Cat at the standard bear rate for two mana.
 

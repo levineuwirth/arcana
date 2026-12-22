@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pulse of the Hunter Maze — `{1}{G}{G}` instant. "Target creature gets +2/+2 until end of
 //! turn. If that creature has a +1/+1 counter on it, return Pulse of the Hunter Maze to its
 //! owner's hand."

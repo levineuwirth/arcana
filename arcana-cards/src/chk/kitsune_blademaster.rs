@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kitsune Blademaster — `{2}{W}` 2/2 white Fox Samurai.
 //!
 //! Oracle:

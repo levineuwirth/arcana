@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gruul Ragebeast — `{5}{R}{G}` 6/6 red-green Beast. "Whenever this
 //! creature or another creature you control enters, that creature
 //! fights target creature an opponent controls." Implemented as a

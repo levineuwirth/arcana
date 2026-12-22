@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ridgeline Rager — `{2}{R}` 1/2 red Beast. "{R}: This creature gets +1/+0
 //! until end of turn."
 

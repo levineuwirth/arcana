@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pulse of Murasa — `{2}{G}` instant. Return target creature or land
 //! card from a graveyard to its owner's hand. You gain 6 life.
 

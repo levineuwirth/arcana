@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Poultice Sliver — `{2}{W}` 2/2 Sliver.
 //! All Slivers have "{2}, {T}: Regenerate target Sliver."
 //! GAP: "All Slivers have" — continuous ability grant not expressible;

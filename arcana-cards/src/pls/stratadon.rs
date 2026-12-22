@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stratadon — `{10}` 5/5 Artifact Creature — Beast with Trample.
 //! "Domain — This spell costs {1} less to cast for each basic land type
 //! among lands you control."

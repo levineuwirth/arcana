@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Chirurgeon — `{R}` 0/2 red Goblin Shaman.
 //! "Sacrifice a Goblin: Regenerate target creature."
 //! GAP: "Sacrifice a Goblin" (not self) — sacrifice: true is self-sacrifice only.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elusive Tormentor // Insidious Mist — `{2}{B}{B}` Vampire Wizard creature 4/4 (front) /
 //! Elemental (back). Transform TDFC.
 //!

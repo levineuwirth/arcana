@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Root Greevil — `{3}{G}` 2/3 Creature — Beast.
 //! `{2}{G}, {T}, Sacrifice this creature: Destroy all enchantments of the color of your choice.`
 //! GAP: "destroy all enchantments of chosen color" not expressible.

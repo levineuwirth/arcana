@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aboshan's Desire — `{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has flying. Threshold —
 //!  Enchanted creature has shroud as long as there are seven or more cards

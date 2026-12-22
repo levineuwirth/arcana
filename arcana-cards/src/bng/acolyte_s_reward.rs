@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Acolyte's Reward — `{1}{W}` instant. "Prevent the next X damage that
 //! would be dealt to target creature this turn, where X is your devotion
 //! to white. If damage is prevented this way, Acolyte's Reward deals that

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brainstorm — `{U}` instant. "Draw three cards, then put two
 //! cards from your hand on top of your library in any order."
 

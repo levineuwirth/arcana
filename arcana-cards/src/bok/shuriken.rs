@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shuriken — `{1}` artifact — Equipment.
 //! "Equipped creature has '{T}, Unattach Shuriken: Shuriken deals 2 damage
 //! to target creature. That creature's controller gains control of Shuriken

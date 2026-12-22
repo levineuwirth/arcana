@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Organ Grinder — `{2}{B}` 3/1 black Zombie.
 //! `{T}, Exile three cards from your graveyard: Target player loses
 //! 3 life.`

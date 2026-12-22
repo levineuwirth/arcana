@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hearth Kami — `{1}{R}` 2/1 Spirit.
 //! `{X}, Sacrifice this creature:` Destroy target artifact with mana value X.
 //! GAP: X-cost and "artifact with mana value X" filter not expressible.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambition's Cost — `{3}{B}` sorcery. You draw three cards and you
 //! lose 3 life.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leela, Sevateem Warrior — `{3}{G}` 3/3 Legendary Creature —
 //! Human Warrior.
 //! "Whenever an opponent draws a card except the first one they draw in

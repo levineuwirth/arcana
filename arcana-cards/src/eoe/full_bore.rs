@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Full Bore — `{R}` instant. "Target creature you control gets +3/+2 until
 //! end of turn. If that creature was cast for its warp cost, it also gains
 //! trample and haste until end of turn."

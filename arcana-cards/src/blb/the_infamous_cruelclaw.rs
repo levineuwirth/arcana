@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Infamous Cruelclaw — `{1}{B}{R}` 3/3 Legendary Weasel Mercenary
 //! with Menace.
 //! "Whenever The Infamous Cruelclaw deals combat damage to a player,

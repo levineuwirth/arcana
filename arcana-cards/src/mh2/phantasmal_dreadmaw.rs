@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantasmal Dreadmaw — `{2}{U}{U}` 6/6 Dinosaur Illusion with Trample.
 //! "When this creature becomes the target of a spell or ability,
 //!  sacrifice it." (modeled as destroying its own source; the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigil of the New Dawn — `{3}{W}` enchantment.
 //! "Whenever a creature is put into your graveyard from the
 //! battlefield, you may pay {1}{W}. If you do, return that card to your

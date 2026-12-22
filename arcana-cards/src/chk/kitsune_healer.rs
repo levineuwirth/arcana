@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kitsune Healer — `{3}{W}` 2/2 Fox Cleric.
 //! "{T}: Prevent the next 1 damage that would be dealt to any target this turn."
 //! "{T}: Prevent all damage that would be dealt to target legendary creature this turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mortuary — `{3}{B}` enchantment.
 //! "Whenever a creature is put into your graveyard from the
 //! battlefield, put that card on top of your library."

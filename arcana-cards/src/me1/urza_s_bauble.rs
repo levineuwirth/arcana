@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza's Bauble — `{0}` artifact (Ice Age, 1995).
 //! "{T}, Sacrifice this artifact: Look at a card at random in target
 //! player's hand. You draw a card at the beginning of the next turn's

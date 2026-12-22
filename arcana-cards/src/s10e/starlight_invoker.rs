@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Starlight Invoker — `{1}{W}` 1/3 white Human Cleric Mutant.
 //! "{7}{W}: You gain 5 life."
 

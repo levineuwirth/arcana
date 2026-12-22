@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goldberry, River-Daughter — `{1}{U}` Legendary 1/3 Nymph.
 //!
 //! {T}: Move a counter of each kind not on Goldberry from another

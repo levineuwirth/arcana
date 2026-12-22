@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venser, Shaper Savant — `{2}{U}{U}` 2/2 Legendary Human Wizard with
 //! Flash.
 //!

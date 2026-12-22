@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carrion Thrash — `{2}{B}{R}{G}` 4/4 black/red/green Lizard Warrior.
 //! "When this creature dies, you may pay {2}. If you do, return another
 //! target creature card from your graveyard to your hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fortified Rampart — `{1}{W}` 0/6 Wall with Defender.
 //!
 //! # Rules references

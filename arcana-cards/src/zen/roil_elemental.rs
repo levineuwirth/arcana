@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roil Elemental — `{3}{U}{U}{U}` 3/2 Elemental with Flying.
 //! "Landfall — Whenever a land you control enters, you may gain control
 //! of target creature for as long as you control this creature."

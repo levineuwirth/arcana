@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Wings — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has flying. Cycling {1}{U}.
 //!  When a creature with mana value 6 or greater enters, you may return

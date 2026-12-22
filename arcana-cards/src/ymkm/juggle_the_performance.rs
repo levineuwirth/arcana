@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Juggle the Performance — `{1}{B}{R}` sorcery.
 //! "Each player discards their hand, then conjures a duplicate of each
 //! of seven random cards from the library of the player to their right

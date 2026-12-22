@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana Vess — `{3}{B}{B}` legendary planeswalker, starting loyalty 5.
 //! Subtype Liliana; mono-black.
 //!

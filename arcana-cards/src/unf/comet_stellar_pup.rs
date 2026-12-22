@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Comet, Stellar Pup — `{2}{R}{W}` legendary planeswalker, starting
 //! loyalty 5. Subtype Comet; red-white.
 //!

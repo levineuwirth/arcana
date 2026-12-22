@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Petals of Insight — `{4}{U}` Sorcery — Arcane. "Look at the top three
 //! cards of your library. You may put those cards on the bottom of your
 //! library in any order. If you do, return Petals of Insight to its owner's

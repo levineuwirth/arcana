@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyhunter Strike Force — `{2}{W}` 2/2 Cat Knight with Flying.
 //! Melee — Whenever this creature attacks, it gets +1/+1 until end of turn for each
 //!   opponent you attacked this combat. (GAP — Melee not supported; no "opponents

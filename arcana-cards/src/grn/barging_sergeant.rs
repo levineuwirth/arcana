@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barging Sergeant — `{4}{R}` 4/2 Minotaur Soldier with Haste and
 //! Mentor. Pure keyword line; no triggered/activated abilities beyond
 //! the keyword-synthesized Mentor trigger.

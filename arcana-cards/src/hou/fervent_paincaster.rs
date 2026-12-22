@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fervent Paincaster — `{2}{R}` 3/1 Creature — Human Wizard.
 //! {T}: This creature deals 1 damage to target player or planeswalker.
 //! {T}, Exert this creature: It deals 1 damage to target creature.

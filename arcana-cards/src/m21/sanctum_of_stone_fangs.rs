@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctum of Stone Fangs — `{1}{B}` Legendary Enchantment — Shrine.
 //! "At the beginning of your first main phase, each opponent loses X
 //! life and you gain X life, where X is the number of Shrines you

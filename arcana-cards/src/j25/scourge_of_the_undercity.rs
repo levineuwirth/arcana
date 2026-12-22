@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scourge of the Undercity — `{1}{B}` 2/1 Gorgon Vampire.
 //! Lifelink.
 //! "When this creature enters, another target creature you control gains

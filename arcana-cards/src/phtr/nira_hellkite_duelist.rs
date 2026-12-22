@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nira, Hellkite Duelist — `{W}{U}{B}{R}{G}` 6/6 Legendary Creature —
 //! Dragon.
 //!

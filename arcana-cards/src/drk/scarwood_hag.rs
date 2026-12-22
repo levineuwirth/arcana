@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scarwood Hag — `{1}{G}` 1/1 Hag.
 //! {G}{G}{G}{G}, {T}: Target creature gains forestwalk until end of turn.
 //! {T}: Target creature loses forestwalk until end of turn.

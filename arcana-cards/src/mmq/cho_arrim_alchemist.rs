@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cho-Arrim Alchemist — `{W}` 1/1 Creature — Human Spellshaper.
 //! `{1}{W}{W}, {T}, Discard a card: Prevent the next damage that would be dealt to you this turn.
 //! You gain life equal to the damage prevented this way.`

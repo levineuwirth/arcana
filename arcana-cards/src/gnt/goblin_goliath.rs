@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Goliath — `{4}{R}{R}` 5/4 Goblin Mutant.
 //!
 //! Oracle:

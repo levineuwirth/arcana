@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zaxara, the Exemplary — `{1}{B}{G}{U}` 2/3 Legendary Creature — Nightmare Hydra.
 //! Deathtouch.
 //! {T}: Add two mana of any one color.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stalwart Shield-Bearers — `{1}{W}` 0/3 Human Soldier with Defender.
 //! "Other creatures you control with defender get +0/+2."
 //!

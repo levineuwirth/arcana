@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greatest Show in the Multiverse — `{7}` colorless Artifact Enchantment — Saga.
 //! Additional cost: exile five instant and/or sorcery cards with same artist and different names.
 //! I, II, III — Choose one of the exiled cards at random. You may cast it without paying its mana cost.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rowan Treefolk — vanilla 3/4 green creature for `{3}{G}`.
 //! A Treefolk with no abilities — solid defensive stats.
 

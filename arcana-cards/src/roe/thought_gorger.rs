@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thought Gorger — `{2}{B}{B}` 2/2 Horror.
 //! Trample.
 //! When this creature enters, put a +1/+1 counter on it for each card in your

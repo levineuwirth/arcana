@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Epic Proportions — `{4}{G}{G}` enchantment — Aura. Flash.
 //! "Enchant creature. Enchanted creature gets +5/+5 and has trample."
 //!

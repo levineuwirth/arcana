@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boros Charm — `{R}{W}` modal instant. "Choose one — Boros Charm deals 4
 //! damage to target player or planeswalker; or permanents you control gain
 //! indestructible until end of turn; or target creature gains double strike

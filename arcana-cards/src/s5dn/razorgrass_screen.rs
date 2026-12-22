@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razorgrass Screen — `{1}` 2/1 Artifact Creature — Wall with Defender.
 //!
 //! * Defender.

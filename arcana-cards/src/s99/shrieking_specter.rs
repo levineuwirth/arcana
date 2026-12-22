@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shrieking Specter — `{5}{B}` 2/2 Creature — Specter.
 //! Flying. "Whenever this creature attacks, defending player discards a card."
 

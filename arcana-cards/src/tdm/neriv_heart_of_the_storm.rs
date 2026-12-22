@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Neriv, Heart of the Storm — `{1}{R}{W}{B}` 4/5 Legendary Spirit Dragon.
 //!
 //! * Flying.

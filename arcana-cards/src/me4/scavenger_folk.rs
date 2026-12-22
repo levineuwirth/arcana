@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scavenger Folk — `{G}` 1/1 green Human. "{G}, {T}, Sacrifice this creature:
 //! Destroy target artifact."
 

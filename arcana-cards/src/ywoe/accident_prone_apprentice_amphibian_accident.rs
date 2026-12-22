@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Accident-Prone Apprentice // Amphibian Accident
 //!
 //! Creature face: `{1}{R}` Otter Wizard 1/1.

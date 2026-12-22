@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oread of Mountain's Blaze — `{1}{R}` 1/3 Enchantment Creature — Nymph.
 //! `{2}{R}, Discard a card: Draw a card.`
 //! NOTE: The cost includes "Discard a card" which maps to `discard_self: true` in ActivationCost.

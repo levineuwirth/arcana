@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paragon of the Amesha — `{2}{W}` 2/2 Human Knight with First strike.
 //! "{W}{U}{B}{R}{G}: Until end of turn, this creature becomes an Angel, gets
 //!  +3/+3, and gains flying and lifelink."

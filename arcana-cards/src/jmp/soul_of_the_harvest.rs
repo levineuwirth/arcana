@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul of the Harvest — `{4}{G}{G}` 6/6 green Elemental with Trample.
 //! "Whenever another nontoken creature you control enters, you may draw
 //! a card."

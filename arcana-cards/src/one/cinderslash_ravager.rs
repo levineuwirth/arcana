@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cinderslash Ravager — `{4}{R}{G}` 5/5 Creature — Phyrexian Warrior.
 //! Vigilance.
 //!

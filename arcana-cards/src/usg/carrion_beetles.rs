@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carrion Beetles — `{B}` 1/1 black Insect.
 //! "{2}{B}, {T}: Exile up to three target cards from a single graveyard."
 

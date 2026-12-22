@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Bearded Teakeeper — `{2}{R}{W}` 4/4 Legendary Human Advisor.
 //! "Whenever The Bearded Teakeeper enters or attacks, create a Food token.
 //!  Foods you control have 'Scald — {2}, {T}, Sacrifice this artifact: It

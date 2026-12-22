@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iymrith, Desert Doom — `{3}{U}{U}` 5/5 Legendary Dragon.
 //! Flying.
 //! Iymrith has ward {4} as long as it's untapped.

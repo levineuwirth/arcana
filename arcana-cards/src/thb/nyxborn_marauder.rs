@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nyxborn Marauder — vanilla 4/3 black enchantment creature for `{2}{B}{B}`.
 //! No abilities; pure stats.
 

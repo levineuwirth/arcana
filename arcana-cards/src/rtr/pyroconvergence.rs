@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyroconvergence — `{4}{R}` enchantment.
 //! "Whenever you cast a multicolored spell, this enchantment deals 2
 //! damage to any target."

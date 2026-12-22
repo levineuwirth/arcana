@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Midnight Entourage — `{2}{B}{B}` 3/3 Aetherborn Rogue.
 //! "Other Aetherborn you control get +1/+1." (static — GAP)
 //! "Whenever this creature or another Aetherborn you control dies, you draw a

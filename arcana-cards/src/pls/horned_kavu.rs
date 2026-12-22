@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horned Kavu — `{R}{G}` 3/4 red-green Creature — Kavu.
 //! "When this creature enters, return a red or green creature you control to
 //! its owner's hand."

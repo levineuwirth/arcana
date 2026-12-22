@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talara's Battalion — `{1}{G}` 4/3 Elf Warrior with Trample.
 //! "Cast this spell only if you've cast another green spell this turn."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gloom Pangolin — vanilla 1/5 black creature for `{2}{B}`.
 //! No abilities; a Nightmare Pangolin with high toughness for three mana.
 

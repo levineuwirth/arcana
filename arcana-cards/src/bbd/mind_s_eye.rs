@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mind's Eye — `{5}` artifact.
 //! "Whenever an opponent draws a card, you may pay {1}. If you do,
 //! draw a card."

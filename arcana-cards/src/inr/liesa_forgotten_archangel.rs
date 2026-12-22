@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liesa, Forgotten Archangel — `{2}{W}{W}{B}` 4/5 Legendary Angel.
 //! Flying, lifelink; "Whenever another nontoken creature you control dies, return
 //!  that card to its owner's hand at the beginning of the next end step."; "If a

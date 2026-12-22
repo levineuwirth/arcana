@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Martyr's Soul — `{2}{W}` 3/2 Spirit Soldier.
 //!
 //! * GAP (keyword): Convoke is not a usable `KeywordAbility` variant.

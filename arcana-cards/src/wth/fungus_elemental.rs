@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fungus Elemental — `{3}{G}` 3/3 green Fungus Elemental.
 //! "{G}, Sacrifice a Forest: Put a +2/+2 counter on this creature. Activate
 //! only if this creature entered this turn."

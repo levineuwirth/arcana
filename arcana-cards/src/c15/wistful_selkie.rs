@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wistful Selkie — `{G/U}{G/U}{G/U}` 2/2 green-blue Creature — Merfolk
 //! Wizard.
 //! "When this creature enters, draw a card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talisman of Dominance — `{2}` artifact.
 //! "{T}: Add {C}." and "{T}: Add {U} or {B}. This artifact deals 1
 //! damage to you." The colored halves are two separate activations;

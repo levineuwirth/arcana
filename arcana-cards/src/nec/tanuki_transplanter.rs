@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tanuki Transplanter — `{3}{G}` 2/4 Artifact Creature — Equipment Dog.
 //! Whenever this creature or equipped creature attacks, add an amount of {G} equal
 //! to its power. Until end of turn, you don't lose this mana as steps and phases

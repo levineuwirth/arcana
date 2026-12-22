@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prismari, the Inspiration — `{5}{U}{R}` 7/7 legendary Elder Dragon with Flying.
 //! Ward—Pay 5 life (non-mana ward cost — not expressible, GAP'd).
 //! "Instant and sorcery spells you cast have storm." (a static that

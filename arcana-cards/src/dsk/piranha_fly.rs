@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Piranha Fly — `{1}{U}` 2/1 blue Fish Insect with Flying.
 //! "This creature enters tapped."
 

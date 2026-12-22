@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pious Warrior — `{3}{W}` 2/3 white Human Rebel Warrior creature.
 //! "Whenever this creature is dealt combat damage, you gain that much life."
 

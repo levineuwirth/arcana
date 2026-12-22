@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Telim'Tor's Darts — `{2}` artifact (Mirage, 1996).
 //! "{2}, {T}: This artifact deals 1 damage to target player or
 //! planeswalker." Modeled with `TargetRequirement::any_target()`

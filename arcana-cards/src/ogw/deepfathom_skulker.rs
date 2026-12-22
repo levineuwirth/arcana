@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deepfathom Skulker — `{5}{U}` 4/4 colorless Eldrazi (Devoid → no color).
 //!
 //! * Devoid — the card has no color; captured via `ColorSet::colorless()`. Not

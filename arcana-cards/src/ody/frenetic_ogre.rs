@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frenetic Ogre — `{4}{R}` 2/3 Ogre.
 //! `{R}, Discard a card at random: This creature gets +3/+0 until end of turn.`
 //! GAP: "Discard a card at random" as activation cost — ActivationCost has no discard-other-random field; discard_self discards this card from hand. Using discard_self as best effort.

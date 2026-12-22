@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyric Salamander — `{1}{R}` 1/1 red Salamander.
 //! `{R}: This creature gets +1/+0 until end of turn. Sacrifice this creature at
 //! the beginning of the next end step.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steeple Creeper — `{2}{G}` 4/2 green Frog Snake. "{3}{U}: This creature
 //! gains flying until end of turn."
 

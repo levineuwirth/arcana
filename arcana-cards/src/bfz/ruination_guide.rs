@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruination Guide — `{2}{U}` 3/2 colorless (Devoid) Eldrazi Drone.
 //!
 //! Oracle:

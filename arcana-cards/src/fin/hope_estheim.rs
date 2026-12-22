@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hope Estheim — `{W}{U}` 2/2 Legendary Human Wizard.
 //! Lifelink.
 //! At the beginning of your end step, each opponent mills X cards,

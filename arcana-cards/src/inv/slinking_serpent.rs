@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slinking Serpent — `{2}{U}{B}` 2/3 Serpent with Forestwalk.
 //!
 //! # Rules references

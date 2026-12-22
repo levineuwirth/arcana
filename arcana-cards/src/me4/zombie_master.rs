@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zombie Master — `{1}{B}{B}` 2/3 Zombie.
 //!
 //! "Other Zombie creatures have swampwalk." — GAP: static ability-grant

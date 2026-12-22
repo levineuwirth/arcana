@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steel Leaf Champion — `{G}{G}{G}` Creature — Elf Knight, 5/4. (GAP: "can't
 //! be blocked by creatures with power 2 or less" — no clean evasion static
 //! yet; modeled as a vanilla 5/4 beater.)

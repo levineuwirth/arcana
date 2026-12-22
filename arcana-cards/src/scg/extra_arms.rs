@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Extra Arms — `{4}{R}` enchantment — Aura.
 //! "Enchant creature. Whenever enchanted creature attacks, it deals 2 damage
 //!  to any target."

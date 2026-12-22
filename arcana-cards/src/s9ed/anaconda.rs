@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anaconda — `{3}{G}` 3/3 Snake with Swampwalk.
 //! Mirage common; a green Snake that becomes unblockable against
 //! Swamp-controlling opponents, representing the anaconda's swamp

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ragged Short Spear — `{1}{R}` artifact — Equipment.
 //! "When this Equipment enters, you may discard a card. If you do, draw two
 //! cards.

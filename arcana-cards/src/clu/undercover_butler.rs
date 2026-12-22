@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undercover Butler — `{2}{U/B}` 2/3 blue/black Human Rogue.
 //! "Whenever this creature attacks the player with the most life or tied for most
 //! life, it can't be blocked this turn."

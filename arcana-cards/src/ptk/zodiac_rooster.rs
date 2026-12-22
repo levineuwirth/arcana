@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zodiac Rooster — `{1}{G}` 2/1 Bird with Plainswalk.
 //! Mirage common; part of the Zodiac cycle with landwalk keyed to
 //! basic land types. Plainswalk lets it slip past white-mana bases.

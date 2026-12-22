@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greater Gargadon — `{9}{R}` 9/7 Beast.
 //! Suspend 10—{R} — GAP: Suspend is not in the usable keyword surface.
 //! "Sacrifice an artifact, creature, or land: Remove a time counter from

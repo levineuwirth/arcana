@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emporium Thopterist — `{1}{U}` 1/1 Vedalken Artificer.
 //! "Thopters you control get +2/+0.
 //!  At the beginning of your upkeep, conjure a card named Ornithopter into your

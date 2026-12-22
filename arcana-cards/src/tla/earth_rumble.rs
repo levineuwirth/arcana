@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earth Rumble — `{3}{G}` sorcery. "Earthbend 2. When you do, up to
 //! one target creature you control fights target creature an opponent
 //! controls." Earthbend is not in catalog; emit a plain fight clause

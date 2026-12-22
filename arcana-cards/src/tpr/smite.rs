@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smite — `{W}` instant. "Destroy target blocked creature." 'Blocked'
 //! filter has no ObjectFilter refinement; target any creature and GAP
 //! the combat-state constraint.

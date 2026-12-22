@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Springsage Ritual — `{3}{G}` instant. "Destroy target artifact or
 //! enchantment. You gain 4 life."
 

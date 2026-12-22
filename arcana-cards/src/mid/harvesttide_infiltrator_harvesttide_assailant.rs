@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harvesttide Infiltrator // Harvesttide Assailant
 //!
 //! Front face: `{2}{R}` Creature — Human Werewolf 3/2 with Trample.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skeleton Shard — `{3}` artifact (Mirrodin Shard cycle).
 //! "{3}, {T} or {B}, {T}: Return target artifact creature card from
 //! your graveyard to your hand."

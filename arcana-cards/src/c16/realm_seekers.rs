@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Realm Seekers — `{4}{G}{G}` 0/0 Creature — Elf Scout.
 //! * "This creature enters with X +1/+1 counters on it, where X is the total
 //!   number of cards in all players' hands." Wired as a SelfEntersBattlefield

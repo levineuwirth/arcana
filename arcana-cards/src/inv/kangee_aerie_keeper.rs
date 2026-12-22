@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kangee, Aerie Keeper — `{2}{W}{U}` 2/2 Legendary Bird Wizard with Flying.
 //! (Kicker {X}{2} is not in the usable keyword surface — GAP.)
 //! "When Kangee enters, if it was kicked, put X feather counters on it."

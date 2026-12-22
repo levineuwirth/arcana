@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hiveheart Shaman — `{3}{G}` 3/5 Creature — Human Shaman.
 //!
 //! Oracle:

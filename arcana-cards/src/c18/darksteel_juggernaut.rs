@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darksteel Juggernaut — `{5}` */* Artifact Creature — Juggernaut with
 //! Indestructible.
 //!

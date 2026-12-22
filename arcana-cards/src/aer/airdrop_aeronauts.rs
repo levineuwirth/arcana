@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Airdrop Aeronauts — `{3}{W}{W}` 4/3 Creature — Dwarf Scout. White.
 //! Flying.
 //! "Revolt — When this creature enters, if a permanent left the

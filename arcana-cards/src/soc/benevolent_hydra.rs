@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benevolent Hydra — `{X}{G}{G}` 1/1 Hydra.
 //! Enters with X +1/+1 counters. Counter-doubling replacement static.
 //! {T}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Childhood Horror — `{3}{B}` 2/2 black Horror with Flying.
 //! Threshold — As long as there are seven or more cards in your graveyard,
 //! this creature gets +2/+2 and can't block.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nesting Grounds — nonbasic land.
 //! "{T}: Add {C}." and "{1}, {T}: Move a counter from target permanent
 //! you control onto a second target permanent. Activate only as a

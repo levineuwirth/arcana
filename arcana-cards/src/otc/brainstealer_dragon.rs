@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brainstealer Dragon — `{5}{B}{B}` 6/6 black Dragon Horror with Flying.
 //!
 //! Oracle:

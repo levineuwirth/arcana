@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jirina, Dauntless General — `{W}{B}` 2/2 Legendary Human Soldier.
 //!
 //! * When Jirina enters, exile target player's graveyard. (GAP: whole-

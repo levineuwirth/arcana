@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Mightstone's Animation — `{2}{U}` enchantment — Aura.
 //! "Enchant artifact. When Mightstone's Animation enters, draw two cards,
 //!  then discard a card. Enchanted artifact is a creature with base power

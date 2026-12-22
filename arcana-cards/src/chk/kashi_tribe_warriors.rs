@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kashi-Tribe Warriors — `{3}{G}{G}` 2/4 Creature — Snake Warrior.
 //! Whenever this creature deals combat damage to a creature, tap that creature and it doesn't untap during its controller's next untap step.
 //! GAP: "doesn't untap during controller's next untap step" — no Effect variant for preventing untap next turn.

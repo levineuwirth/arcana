@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Traitorous Instinct — `{3}{R}` sorcery. "Gain control of target
 //! creature until end of turn. Untap that creature. Until end of
 //! turn, it gets +2/+0 and gains haste." GAP: temporary gain-control

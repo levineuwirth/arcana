@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thraben Watcher — `{2}{W}{W}` 2/2 Angel with Flying and Vigilance.
 //! The anthem static (other nontoken creatures you control get +1/+1 and
 //! have vigilance) is GAP'd — no static continuous ability in this class.

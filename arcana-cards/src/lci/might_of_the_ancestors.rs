@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Might of the Ancestors — `{2}{W}` enchantment (Lost Caverns of Ixalan,
 //! 2023). "At the beginning of combat on your turn, target creature you
 //! control gets +2/+0 and gains vigilance until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exquisite Archangel — `{5}{W}{W}` 5/5 Angel with Flying.
 //!
 //! "Flying" + "If you would lose the game, instead exile this creature

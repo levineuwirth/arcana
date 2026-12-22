@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeska, Warrior Adept — `{2}{R}{R}` 3/1 Legendary Human Barbarian Warrior.
 //!
 //! * First strike, haste.

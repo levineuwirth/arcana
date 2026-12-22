@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doc Ock, Evil Inventor — `{5}{U}{B}` 8/8 blue/black Legendary Human
 //! Scientist Villain.
 //! "At the beginning of combat on your turn, target noncreature artifact

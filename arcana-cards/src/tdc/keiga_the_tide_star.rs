@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keiga, the Tide Star — `{5}{U}` 5/5 Legendary Dragon Spirit.
 //!
 //! Flying

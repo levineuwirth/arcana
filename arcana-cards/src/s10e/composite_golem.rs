@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Composite Golem — `{6}` 4/4 colorless Artifact Creature — Golem. "Sacrifice
 //! this creature: Add {W}{U}{B}{R}{G}."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swampsnare Trap — `{2}{B}` enchantment — Aura.
 //! "This spell costs {1} less to cast if it targets a creature with
 //!  flying. Enchant creature. Enchanted creature gets -5/-3."

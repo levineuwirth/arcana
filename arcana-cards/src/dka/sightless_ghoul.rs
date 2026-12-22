@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sightless Ghoul — `{3}{B}` 2/2 Zombie Soldier.
 //! "This creature can't block.
 //!  Undying (When this creature dies, if it had no +1/+1 counters on it, return

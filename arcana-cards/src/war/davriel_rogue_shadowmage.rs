@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Davriel, Rogue Shadowmage — `{2}{B}` Legendary Planeswalker — Davriel,
 //! starting loyalty 3.
 //!

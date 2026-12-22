@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Streetbreaker Wurm — vanilla 6/4 red-green creature for `{3}{R}{G}`. No
 //! abilities; pure stats. A multicolor beatstick used as a high-power
 //! combat test-case in the seed set.

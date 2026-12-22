@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Specter of the Fens — `{3}{B}` 2/3 black Specter.
 //! Flying. "{5}{B}: Target opponent loses 2 life and you gain 2 life."
 

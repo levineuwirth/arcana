@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lys Alana Dignitary — `{1}{G}` 2/3 Elf Advisor.
 //! Behold-or-pay-{2} additional casting cost is GAP'd (Behold / alternative
 //! additional costs not modeled). {T}: Add {G}{G}. Activate only if there is an Elf

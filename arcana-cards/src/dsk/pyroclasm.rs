@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyroclasm — `{1}{R}` sorcery. "Pyroclasm deals 2 damage to each
 //! creature."
 

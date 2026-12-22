@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saheeli, Sublime Artificer — `{1}{U/R}{U/R}` Legendary Planeswalker — Saheeli, starting loyalty 5.
 //!
 //! Static triggered ability: Whenever you cast a noncreature spell,

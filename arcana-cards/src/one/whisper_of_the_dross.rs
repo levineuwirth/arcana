@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whisper of the Dross — `{B}` instant. "Target creature gets -1/-1
 //! until end of turn. Proliferate." The proliferate step has no catalog
 //! Effect, so only the -1/-1 is emitted.

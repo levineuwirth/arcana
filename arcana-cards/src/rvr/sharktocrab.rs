@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sharktocrab — `{2}{G}{U}` 4/4 Shark Octopus Crab (G/U).
 //! "{2}{G}{U}: Adapt 1" is an activated ability whose effect ("if this creature
 //! has no +1/+1 counters, put one on it") is a self-counter-gated conditional

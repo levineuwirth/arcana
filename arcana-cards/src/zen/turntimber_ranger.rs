@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Turntimber Ranger — `{3}{G}{G}` 2/2 green Creature — Elf Scout Ranger Ally.
 //! "Whenever this creature or another Ally you control enters, you may create a
 //! 2/2 green Wolf creature token. If you do, put a +1/+1 counter on this

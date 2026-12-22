@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrappy Bruiser — `{3}{R}` 3/4 red creature. "Whenever this creature attacks,
 //! up to one target attacking creature gets +2/+0 and gains trample until end
 //! of turn. Return that creature to its owner's hand at end of combat."

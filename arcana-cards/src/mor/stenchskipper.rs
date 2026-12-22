@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stenchskipper — `{3}{B}` 6/5 Elemental with Flying.
 //! "At the beginning of the end step, if you control no Goblins,
 //! sacrifice this creature." The end-step trigger is gated by an

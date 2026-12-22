@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigil Blessing — `{G}{W}` instant. Until end of turn, target
 //! creature you control gets +3/+3 and other creatures you control get
 //! +1/+1.

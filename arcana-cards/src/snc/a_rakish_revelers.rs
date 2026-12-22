@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Rakish Revelers — `{2}{R}{G}{W}` 5/3 Elf Druid Rogue.
 //! "When Rakish Revelers enters, create a 1/1 green and white Citizen creature
 //! token. {1}, Exile Rakish Revelers from your hand: Target land gains '{T}:

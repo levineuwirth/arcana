@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bookwurm — `{7}{G}` 7/7 Wurm with Trample.
 //! ETB "you gain 3 life and draw a card."
 //! "{2}{G}: Put this card from your graveyard into your library third from the

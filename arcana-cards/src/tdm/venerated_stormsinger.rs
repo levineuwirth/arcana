@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venerated Stormsinger — `{3}{B}` 3/3 Orc Cleric.
 //! "Mobilize 1 (Whenever this creature attacks, create a tapped and
 //!  attacking 1/1 red Warrior creature token. Sacrifice it at the

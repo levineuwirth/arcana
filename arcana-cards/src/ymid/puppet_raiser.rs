@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Puppet Raiser — `{3}{B}` 3/4 Zombie Wizard.
 //! Keywords: Seek (not in catalog — keywords: vec![])
 //! "At the beginning of your end step, exile up to one target creature

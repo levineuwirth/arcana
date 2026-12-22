@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Air — `{1}{U}{U}` 1/5 Wall with Flying and Defender.
 //!
 //! # Rules references

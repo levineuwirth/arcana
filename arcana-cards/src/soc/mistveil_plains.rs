@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistveil Plains — Land — Plains.
 //! "({T}: Add {W}.)", "This land enters tapped." and "{W}, {T}: Put
 //! target card from your graveyard on the bottom of your library.

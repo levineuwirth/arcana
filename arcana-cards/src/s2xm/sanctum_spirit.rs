@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctum Spirit — `{3}{W}` 3/2 Spirit.
 //!
 //! Lifelink.

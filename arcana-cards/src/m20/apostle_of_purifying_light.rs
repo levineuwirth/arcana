@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Apostle of Purifying Light — `{1}{W}` 2/1 Human Cleric.
 //! Protection from black (not in the usable keyword surface → GAP).
 //! `{2}: Exile target card from a graveyard.`

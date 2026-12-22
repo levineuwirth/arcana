@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grotesque Demise — `{2}{B}` instant. "Exile target creature with
 //! power 3 or less."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primal Druid — `{1}{G}` 0/3 green Creature — Human Druid.
 //! "When this creature dies, you may search your library for a basic land card,
 //! put it onto the battlefield tapped, then shuffle."

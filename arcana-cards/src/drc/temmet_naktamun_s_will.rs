@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temmet, Naktamun's Will — `{2}{W}{U}{B}` 4/4 Legendary Zombie Wizard.
 //! Vigilance, menace.
 //! "Whenever you attack, draw a card, then discard a card."

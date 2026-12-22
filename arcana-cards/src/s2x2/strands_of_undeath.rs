@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strands of Undeath — `{3}{B}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, target player discards two
 //!  cards. {B}: Regenerate enchanted creature."

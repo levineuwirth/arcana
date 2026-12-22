@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disciple of Grace — `{1}{W}` 1/2 white Human Cleric.
 //!
 //! * Protection from black — not in the supported KeywordAbility surface. GAP.

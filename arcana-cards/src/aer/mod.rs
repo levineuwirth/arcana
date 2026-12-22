@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Revolt (AER) — Kaladesh block set, January 2017. Home of
 //! energy-matters cards and a handful of constructed staples that
 //! outlived their block. Walking Ballista (Tier 3 X-in-P/T + counter-

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taste of Death — `{4}{B}{B}` sorcery. "Each player sacrifices three
 //! creatures of their choice. You create three Food tokens." The Food
 //! token's activated ability isn't expressible — we emit the tokens

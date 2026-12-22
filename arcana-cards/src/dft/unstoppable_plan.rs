@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unstoppable Plan — `{2}{U}` enchantment.
 //! "At the beginning of your end step, untap all nonland permanents you
 //! control."

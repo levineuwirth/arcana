@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Naru Meha, Master Wizard — `{2}{U}{U}` 3/3 Legendary Human Wizard with Flash.
 //! When Naru Meha enters, copy target instant or sorcery spell you control.
 //! Other Wizards you control get +1/+1. (static — GAP)

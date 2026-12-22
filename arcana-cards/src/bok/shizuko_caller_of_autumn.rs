@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shizuko, Caller of Autumn — `{1}{G}{G}` 2/3 Legendary Snake Shaman.
 //! "At the beginning of each player's upkeep, that player adds
 //! {G}{G}{G}. Until end of turn, they don't lose this mana as steps

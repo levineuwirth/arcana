@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Laquatus's Creativity — `{4}{U}` sorcery. "Target player draws
 //! cards equal to the number of cards in their hand, then discards
 //! that many cards."

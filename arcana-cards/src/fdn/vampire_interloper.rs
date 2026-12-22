@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Interloper — `{1}{B}` 2/1 Vampire Scout.
 //! Flying.
 //! This creature can't block. (GAP — a pure continuous self-static with

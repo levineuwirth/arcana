@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evaporate — `{2}{R}` sorcery. "Evaporate deals 1 damage to each
 //! white and/or blue creature."
 

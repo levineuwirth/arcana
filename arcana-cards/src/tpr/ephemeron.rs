@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ephemeron — `{4}{U}{U}` 4/4 Illusion with Flying.
 //!
 //! Flying

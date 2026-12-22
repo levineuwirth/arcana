@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pandemonium — `{3}{R}` enchantment (Tempest, 1997).
 //! "Whenever a creature enters, that creature's controller may have it deal
 //! damage equal to its power to any target of their choice."

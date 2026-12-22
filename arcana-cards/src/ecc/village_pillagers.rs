@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Village Pillagers — `{3}{R}{R}` 5/5 Creature — Goblin Warrior. Wither.
 //! "When this creature enters, it deals 1 damage to each creature your
 //! opponents control."

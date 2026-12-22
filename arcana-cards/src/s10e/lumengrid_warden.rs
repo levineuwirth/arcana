@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lumengrid Warden — vanilla 1/3 blue creature for `{1}{U}`. No abilities;
 //! pure stats. A defensive Human Wizard used as a blocking test-case
 //! in the seed set.

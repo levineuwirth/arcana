@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xenagos, the Reveler — `{2}{R}{G}` Legendary Planeswalker — Xenagos,
 //! starting loyalty 3.
 //!

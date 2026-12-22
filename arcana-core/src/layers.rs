@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Continuous effects and the CR 613 layer system.
 //!
 //! Addendum Section 11 / Phase 1 Task #17. Depends on tasks 4

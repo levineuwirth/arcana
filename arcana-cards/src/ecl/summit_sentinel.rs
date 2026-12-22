@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summit Sentinel — `{1}{U}` 1/3 blue Elemental Soldier creature. "When
 //! this creature dies, draw a card."
 

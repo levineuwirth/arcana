@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashling, the Limitless — `{2}{R}` 2/3 legendary red Elemental Sorcerer.
 //!
 //! * "Elemental permanent spells you cast from your hand gain evoke {4} as

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Embermouth Sentinel — `{2}` 2/1 colorless artifact creature (Chimera).
 //! "When this creature enters, you may search your library for a basic
 //! land card, reveal it, then shuffle and put that card on top. If you

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigiled Starfish — `{1}{U}` 0/3 Creature — Starfish.
 //! `{T}: Scry 1.`
 

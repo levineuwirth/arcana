@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deadeye Tormentor — `{2}{B}` 2/2 black Human Pirate.
 //! "Raid — When this creature enters, if you attacked this turn, target
 //! opponent discards a card."

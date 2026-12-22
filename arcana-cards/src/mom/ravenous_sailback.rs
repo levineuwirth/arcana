@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Sailback — `{4}{G}` 3/4 Creature — Dinosaur.
 //!
 //! * "When this creature enters, choose one — • This creature gains haste until

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Featherbrained Filcher — `{W}` 0/2 Bird Mutant with Flying.
 //! "When this creature leaves the battlefield, create a Food token."
 

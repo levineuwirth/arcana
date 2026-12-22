@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trusty Machete — `{1}` artifact — Equipment (Zendikar).
 //! "Equipped creature gets +2/+1. Equip {2}."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balustrade Spy — `{3}{B}` 2/3 Vampire Rogue with Flying.
 //! "When this creature enters, target player reveals cards from the top
 //! of their library until they reveal a land card, then puts those

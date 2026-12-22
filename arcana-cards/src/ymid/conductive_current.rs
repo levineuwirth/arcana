@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conductive Current — `{R}{R}{R}` sorcery. "Conductive Current
 //! deals 3 damage to each creature. Choose an instant or sorcery
 //! card in your hand. It perpetually gains '...+2 instead.'"

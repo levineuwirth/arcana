@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Isolation Zone — `{2}{W}{W}` enchantment.
 //! "When this enchantment enters, exile target creature or enchantment an
 //! opponent controls until this enchantment leaves the battlefield."

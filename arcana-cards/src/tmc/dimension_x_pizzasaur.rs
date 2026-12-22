@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dimension X Pizzasaur — `{3}{B}` 2/1 Artifact Creature — Food Alien Mutant.
 //! When this creature enters, put two +1/+1 counters on target creature. When you
 //! do, destroy up to one target creature with mana value <= the number of counters

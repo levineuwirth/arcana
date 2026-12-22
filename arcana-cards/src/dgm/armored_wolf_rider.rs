@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armored Wolf-Rider — vanilla 4/6 green-white creature for `{3}{G}{W}`.
 //! Elf Knight with no abilities; pure stats.
 

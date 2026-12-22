@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terrain Elemental — vanilla 3/2 green creature for `{1}{G}`.
 //! An Elemental with no abilities — efficient early-curve stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Researcher — `{3}{R}` 3/3 Goblin Wizard. "When this creature
 //! enters, exile the top card of your library. During any turn you
 //! attacked with this creature, you may play that card."

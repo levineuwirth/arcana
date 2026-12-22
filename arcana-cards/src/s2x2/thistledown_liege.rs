@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thistledown Liege — `{1}{W/U}{W/U}{W/U}` 1/3 Kithkin Knight with Flash.
 //! "Other white creatures you control get +1/+1."
 //! "Other blue creatures you control get +1/+1."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hall of Heliod's Generosity — legendary land (Modern Horizons,
 //! 2019). "{T}: Add {C}." and "{1}{W}, {T}: Put target enchantment
 //! card from your graveyard on top of your library."

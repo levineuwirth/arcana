@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lionheart Maverick — `{W}` 1/1 white Human Knight with Vigilance.
 //! "{4}{W}: This creature gets +1/+2 until end of turn."
 

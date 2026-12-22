@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kharis & The Beholder — `{1}{G}{G}{W}{W}` 1/20 Legendary Creature — Dragon
 //! Eye Wizard with Flying.
 //!

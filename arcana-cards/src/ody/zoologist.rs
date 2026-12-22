@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zoologist — `{3}{G}` 1/2 Creature — Human Druid.
 //! `{3}{G}, {T}: Reveal the top card of your library. If it's a creature card, put it onto
 //!  the battlefield. Otherwise, put it into your graveyard.`

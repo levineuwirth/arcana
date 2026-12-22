@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Opal Guardian — `{W}{W}{W}` enchantment.
 //! "When an opponent casts a creature spell, if this permanent is an
 //! enchantment, this enchantment becomes a 3/4 Gargoyle creature with

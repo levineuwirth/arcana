@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! War Oracle — `{2}{W}{W}` 3/3 Human Cleric.
 //! Lifelink; Renown 1.
 //!

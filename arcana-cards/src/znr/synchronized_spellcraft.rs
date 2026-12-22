@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Synchronized Spellcraft — `{4}{R}` instant. "Synchronized Spellcraft
 //! deals 4 damage to target creature and X damage to that creature's
 //! controller, where X is the number of creatures in your party."

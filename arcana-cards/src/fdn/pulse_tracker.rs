@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pulse Tracker — `{B}` 1/1 black Vampire Rogue.
 //! "Whenever this creature attacks, each opponent loses 1 life."
 

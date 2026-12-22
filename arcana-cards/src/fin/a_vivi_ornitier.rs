@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Vivi Ornitier — `{1}{U}{R}` 0/3 Legendary Wizard.
 //! {T}: Add X mana in any combination of {U} and/or {R}, where X is
 //!   Vivi Ornitier's power.

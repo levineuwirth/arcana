@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Worldfire — `{6}{R}{R}{R}` sorcery. "Exile all permanents. Exile
 //! all cards from all hands and graveyards. Each player's life total
 //! becomes 1." Hand/graveyard mass-exile isn't catalog-shaped (script

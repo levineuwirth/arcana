@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Delif's Cone — `{0}` artifact.
 //! "{T}, Sacrifice this artifact: This turn, when target creature you
 //! control attacks and isn't blocked, you may gain life equal to its

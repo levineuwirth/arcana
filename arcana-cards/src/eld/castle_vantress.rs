@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Castle Vantress — ELD utility land. "This land enters tapped unless you
 //! control an Island" (`EntersWithSpec::TappedUnlessControl`), "{T}: Add {U}",
 //! and "{2}{U}{U}, {T}: Scry 2."

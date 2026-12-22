@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zombie Mob — `{2}{B}{B}` 2/0 Creature — Zombie.
 //! Enters with a +1/+1 counter on it for each creature card in your graveyard.
 //! When it enters, exile all creature cards from your graveyard.

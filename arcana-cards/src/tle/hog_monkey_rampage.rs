@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hog-Monkey Rampage — `{1}{R/G}` instant. Choose target creature you
 //! control and target creature an opponent controls. Put a +1/+1 counter
 //! on the creature you control if it has power 4 or greater. Then those

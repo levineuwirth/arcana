@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burning Prophet — `{1}{R}` 1/3 red Human Wizard creature.
 //! "Whenever you cast a noncreature spell, this creature gets +1/+0 until end of turn, then scry 1."
 //! Keywords (Scryfall-parsed): Scry (handled via trigger)

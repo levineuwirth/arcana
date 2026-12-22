@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furnace Punisher — `{2}{R}` 3/3 Phyrexian Warrior with Menace.
 //! "Menace"
 //! "At the beginning of each player's upkeep, this creature deals 2 damage to

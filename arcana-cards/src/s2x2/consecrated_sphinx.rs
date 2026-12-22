@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Consecrated Sphinx — `{4}{U}{U}` 4/6 Sphinx with Flying.
 //! "Whenever an opponent draws a card, you may draw two cards."
 

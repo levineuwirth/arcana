@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Explosive Entry — `{1}{R}` sorcery. Destroy up to one target
 //! artifact. Put a +1/+1 counter on up to one target creature.
 

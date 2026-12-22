@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sapphire Dragon // Psionic Pulse — `{5}{U}{U}` 5/6 blue Dragon.
 //! Flying. "Whenever this creature attacks or blocks, scry 2."
 //! Adventure face "Psionic Pulse" (`{2}{U}` Instant):

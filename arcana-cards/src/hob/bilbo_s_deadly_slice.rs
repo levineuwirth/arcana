@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bilbo's Deadly Slice — `{1}{B}{B}` instant.
 //! "Destroy target creature."
 

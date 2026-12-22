@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selfless Samurai — `{1}{W}` 2/2 Fox Samurai (W).
 //! Whenever a Samurai or Warrior you control attacks alone, it gains lifelink
 //! until end of turn.

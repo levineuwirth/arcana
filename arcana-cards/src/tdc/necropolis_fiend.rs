@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necropolis Fiend — `{7}{B}{B}` 4/5 Creature — Demon.
 //!
 //! Oracle:

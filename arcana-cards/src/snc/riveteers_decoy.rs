@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riveteers Decoy — `{1}{G}` 3/1 Human Warrior.
 //!
 //! Oracle:

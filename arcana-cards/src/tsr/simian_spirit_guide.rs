@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Simian Spirit Guide — `{2}{R}` 2/2 red Ape Spirit.
 //! "Exile this card from your hand: Add {R}."
 

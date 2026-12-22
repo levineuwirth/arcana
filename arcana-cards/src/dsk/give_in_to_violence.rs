@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Give In to Violence — `{1}{B}` instant. "Target creature gets
 //! +2/+2 and gains lifelink until end of turn."
 

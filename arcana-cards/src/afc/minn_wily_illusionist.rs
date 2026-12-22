@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minn, Wily Illusionist — `{1}{U}{U}` Legendary 1/3 Gnome Wizard.
 //! "Whenever you draw your second card each turn, create a 1/1 blue
 //!  Illusion creature token with 'This token gets +1/+0 for each other

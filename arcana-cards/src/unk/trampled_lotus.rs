@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trampled Lotus — `{2}` artifact (Unknown Event, un-set).
 //! "{T}, Sacrifice Trampled Lotus: Tap up to three lands your
 //! opponents control for mana. This ability has splitter second."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shiko and Narset, Unified — `{1}{U}{R}{W}` Legendary 4/4 Human Spirit Dragon.
 //!
 //! Oracle:

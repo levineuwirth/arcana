@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anvilwrought Raptor — `{4}` 2/1 Artifact Creature — Bird with Flying and First strike.
 
 use arcana_core::effects::KeywordAbility;

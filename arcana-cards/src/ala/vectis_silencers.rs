@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vectis Silencers — `{2}{U}` 1/2 blue Artifact Creature — Human Rogue.
 //! "{2}{B}: This creature gains deathtouch until end of turn."
 

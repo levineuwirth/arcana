@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Havoc — `{1}{R}` enchantment.
 //! "Whenever an opponent casts a white spell, they lose 2 life."
 //!

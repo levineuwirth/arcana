@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gorilla Shaman — `{R}` 1/1 red Ape Shaman.
 //! "{X}{X}{1}: Destroy target noncreature artifact with mana value X."
 //! GAP: X-cost with target filter tied to X value not expressible with standard

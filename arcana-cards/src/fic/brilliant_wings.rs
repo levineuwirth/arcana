@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brilliant Wings — `{1}{W}` enchantment — Aura.
 //! "Flash. Enchant creature you control. Enchanted creature has flying and
 //!  hexproof. Whenever a creature you control enters, you may pay {1}. If

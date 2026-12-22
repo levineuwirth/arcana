@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stensia Bloodhall — nonbasic land.
 //! "{T}: Add {C}." and "{3}{B}{R}, {T}: This land deals 2 damage to
 //! target player or planeswalker."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! North Pole Patrol — `{2}{U}` 2/3 Human Soldier Ally.
 //! `{T}: Untap another target permanent you control.`
 //! Waterbend `{3}, {T}: Tap target creature an opponent controls.`

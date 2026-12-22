@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orthion, Hero of Lavabrink — `{3}{R}` 3/3 Legendary Human Soldier.
 //! {1}{R}, {T}: Create a token that's a copy of another target creature you
 //! control. It gains haste. Sacrifice it at the beginning of the next end step.

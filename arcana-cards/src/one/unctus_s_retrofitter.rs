@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unctus's Retrofitter — `{2}{U}` 2/3 Phyrexian Artificer with Toxic 1.
 //! "When this creature enters, up to one target artifact you control becomes
 //!  an artifact creature with base power and toughness 4/4 for as long as

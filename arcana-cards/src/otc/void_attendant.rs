@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Void Attendant — `{2}{G}` 2/3 Eldrazi Processor, Devoid (colorless).
 //! Activated ability: "{1}{G}, Put a card an opponent owns from exile
 //! into that player's graveyard: Create a 1/1 colorless Eldrazi Scion."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thought Nibbler — `{U}` 1/1 Beast with Flying.
 //!
 //! * Flying.

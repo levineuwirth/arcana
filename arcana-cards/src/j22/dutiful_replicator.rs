@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dutiful Replicator — `{3}` 3/2 colorless artifact creature
 //! (Assembly-Worker).
 //! "When this creature enters, you may pay {1}. When you do, create a token

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eclipsed Boggart — `{B/R}{B/R}{B/R}` 2/3 black-red Goblin Scout.
 //! "When this creature enters, look at the top four cards of your
 //! library. You may reveal a Goblin, Swamp, or Mountain card from

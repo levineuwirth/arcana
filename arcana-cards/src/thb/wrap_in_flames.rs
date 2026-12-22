@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrap in Flames — `{3}{R}` sorcery. Deals 1 damage to each of up to
 //! three target creatures. Those creatures can't block this turn.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Huatli, Dinosaur Knight — `{4}{R}{W}` Legendary Planeswalker — Huatli,
 //! starting loyalty 4.
 //!

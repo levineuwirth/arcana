@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prodigal Sorcerer — `{2}{U}` 1/1 Human Wizard. `{T}: This creature
 //! deals 1 damage to any target.` The canonical pinger archetype: a
 //! tap activation with an any-target damage payload. Used as a

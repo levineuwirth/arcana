@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moniker Mage — `{2}{U}` 2/2 Human Wizard.
 //! `{U}, Say your middle name: This creature gains shroud until end of turn.`
 //! `{U}, Say an opponent's middle name: This creature gains flying until end of turn.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abstruse Archaic — `{4}` 3/4 Avatar.
 //! Vigilance.
 //! {1}, {T}: Copy target activated or triggered ability you control from a

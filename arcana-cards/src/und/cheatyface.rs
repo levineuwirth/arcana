@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cheatyface — `{U}{U}{U}` 2/2 Efreet with Flying.
 //!
 //! Oracle:

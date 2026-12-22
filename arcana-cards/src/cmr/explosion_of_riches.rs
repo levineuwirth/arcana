@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Explosion of Riches — `{5}{R}` sorcery. "Draw a card, then each other
 //! player may draw a card. Whenever a card is drawn this way, Explosion
 //! of Riches deals 5 damage to target opponent chosen at random from

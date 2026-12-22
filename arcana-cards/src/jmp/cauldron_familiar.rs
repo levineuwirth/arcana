@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cauldron Familiar — `{B}` 1/1 Creature — Cat.
 //!
 //! * When this creature enters, each opponent loses 1 life and you gain

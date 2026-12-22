@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shield of the Ages — `{2}` artifact.
 //! "{2}: Prevent the next 1 damage that would be dealt to you this
 //! turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blistercoil Weird — `{U/R}` 1/1 blue/red Weird.
 //! "Whenever you cast an instant or sorcery spell, this creature gets
 //! +1/+1 until end of turn. Untap it."

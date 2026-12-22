@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temporary Lockdown — `{1}{W}{W}` enchantment.
 //! "When this enchantment enters, exile each nonland permanent with
 //! mana value 2 or less until this enchantment leaves the battlefield."

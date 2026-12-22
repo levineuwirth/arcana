@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Underground Sea — original dual land. "Land — Island Swamp", "({T}: Add {U} or
 //! {B}.)". Enters untapped with no drawback (no `enters_with`); two basic
 //! land subtypes plus the two mana abilities.

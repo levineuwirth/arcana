@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Cavaliers — vanilla 3/2 red creature for `{2}{R}`. A
 //! Goblin with no abilities, pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ice-Fang Coatl — `{G}{U}` 1/1 Snow Snake. Flash, Flying.
 //! "When this creature enters, draw a card." "This creature has
 //! deathtouch as long as you control at least three other snow

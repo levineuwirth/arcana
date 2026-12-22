@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Military Discipline — `{W}` enchantment — Aura.
 //! "Flash. Enchant creature. When this Aura enters, enchanted creature gains
 //!  first strike until end of turn. Enchanted creature gets +1/+0."

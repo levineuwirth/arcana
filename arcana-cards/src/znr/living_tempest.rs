@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Living Tempest — `{4}{U}` 3/3 Elemental with Flash and Flying.
 
 use arcana_core::effects::KeywordAbility;

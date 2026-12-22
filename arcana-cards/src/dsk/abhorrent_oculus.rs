@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abhorrent Oculus — `{2}{U}` 5/5 blue Eye.
 //!
 //! * Additional cast cost "exile six cards from your graveyard" — not

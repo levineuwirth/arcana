@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Refibrillator — Artifact — Contraption (Unstable, 2017).
 //! "Whenever you crank this Contraption, return target creature card from
 //! your graveyard to your hand." Contraption cranking (assembly/sprockets)

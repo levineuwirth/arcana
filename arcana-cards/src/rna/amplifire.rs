@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amplifire — `{2}{R}{R}` 1/1 red Elemental. "At the beginning of your
 //! upkeep, reveal cards from the top of your library until you reveal a
 //! creature card. Until your next turn, this creature's base power

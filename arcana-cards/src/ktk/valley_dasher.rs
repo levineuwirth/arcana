@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valley Dasher — `{1}{R}` 2/2 Human Berserker with Haste.
 //! "This creature attacks each combat if able." — a SELF must-attack
 //! requirement (CR 508.1a), installed on ETB.

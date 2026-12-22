@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Joven — `{3}{R}{R}` 3/3 legendary red Human Rogue.
 //! "{R}{R}{R}, {T}: Destroy target noncreature artifact."
 

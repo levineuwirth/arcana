@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patron of the Arts — `{2}{R}` 3/1 red creature. "When this creature enters
 //! or dies, create a Treasure token."
 

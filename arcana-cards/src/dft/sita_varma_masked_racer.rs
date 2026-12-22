@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sita Varma, Masked Racer — `{G}{U}` 2/3 legendary green/blue Human Rogue.
 //! Exhaust — "{X}{G}{G}{U}: Put X +1/+1 counters on Sita Varma. Then you may
 //! have the base power and toughness of each other creature you control become

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drekavac — `{1}{B}` 3/3 black creature. "When this creature enters,
 //! sacrifice it unless you discard a noncreature card." Wired as an
 //! OptionalPayment (pay = discard 1, decline = sacrifice this creature).

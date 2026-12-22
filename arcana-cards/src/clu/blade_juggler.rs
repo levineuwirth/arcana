@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blade Juggler — `{4}{B}` 3/2 Human Rogue.
 //!
 //! Oracle:

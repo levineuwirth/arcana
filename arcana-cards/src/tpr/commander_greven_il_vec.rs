@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Commander Greven il-Vec — `{3}{B}{B}{B}` 7/5 Legendary Phyrexian Human
 //! Warrior with Fear.
 //! "When Commander Greven il-Vec enters, sacrifice a creature."

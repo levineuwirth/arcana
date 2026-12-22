@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Warhorse — `{3}{B}` 3/3 Phyrexian Horse.
 //! "Kicker {W}"
 //! "When this creature enters, if it was kicked, create a 1/1 white

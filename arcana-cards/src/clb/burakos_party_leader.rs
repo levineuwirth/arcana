@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burakos, Party Leader — `{3}{B}` 2/4 Legendary Orc.
 //! Burakos is also a Cleric, Rogue, Warrior, and Wizard.
 //! Whenever Burakos attacks, defending player loses X life and you create

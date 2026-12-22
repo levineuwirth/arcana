@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emberwilde Caliph — `{2}{U}{R}` 4/4 Creature — Djinn. R/U.
 //! Flying, trample.
 //! "This creature attacks each combat if able." — a SELF must-attack

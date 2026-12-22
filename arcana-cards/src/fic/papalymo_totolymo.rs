@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Papalymo Totolymo — `{W}{B}` 1/2 Legendary Dwarf Wizard.
 //! Whenever you cast a noncreature spell, deals 1 damage to each opponent and
 //! you gain 1 life. {4}, {T}, Sacrifice it: Each opponent who lost life this

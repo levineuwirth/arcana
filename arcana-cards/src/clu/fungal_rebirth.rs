@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fungal Rebirth — `{2}{G}` instant. "Return target permanent card from
 //! your graveyard to your hand. If a creature died this turn, create two
 //! 1/1 green Saproling creature tokens." The died-this-turn conditional is

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Druid's Deliverance — `{1}{G}` instant. "Prevent all combat damage
 //! that would be dealt to you this turn. Populate. (Create a token
 //! that's a copy of a creature token you control.)"

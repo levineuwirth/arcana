@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rocksteady, Crash Courser — `{4}{G}{G}` 7/7 legendary Rhino Mutant.
 //! "Rocksteady can't be blocked by more than one creature." (static — GAP)
 //! "Boars you control can't be blocked by more than one creature." (static — GAP)

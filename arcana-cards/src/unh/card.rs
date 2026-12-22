@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! _____ — `{1}{U}` 1/1 Shapeshifter.
 //! `{1}:` This card's name becomes the card name of your choice. Activate
 //! anywhere, anytime.

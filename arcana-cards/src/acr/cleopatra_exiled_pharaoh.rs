@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cleopatra, Exiled Pharaoh — `{2}{B}{G}` 2/4 Legendary Human Noble.
 //!
 //! * "Allies — At the beginning of your end step, put a +1/+1 counter on each of

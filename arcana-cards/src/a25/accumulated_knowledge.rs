@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Accumulated Knowledge — `{1}{U}` instant. "Draw a card, then draw
 //! cards equal to the number of cards named Accumulated Knowledge in
 //! all graveyards." The second draw count is dynamic: it sums, over

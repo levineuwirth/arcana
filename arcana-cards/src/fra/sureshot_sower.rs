@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sureshot Sower — `{1}{G}` 3/1 Human Archer with Reach.
 //! "Reach
 //! {3}{G}, Discard this card: Destroy target creature with flying."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nihiloor — `{2}{W}{U}{B}` 3/5 Legendary Horror.
 //! "When Nihiloor enters, for each opponent, tap up to one untapped creature
 //! you control. When you do, gain control of target creature that player

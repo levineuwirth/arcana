@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orazca Frillback — vanilla 4/2 green creature for `{2}{G}`.
 //! Dinosaur with no abilities; pure stats.
 

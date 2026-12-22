@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drana's Emissary — `{1}{W}{B}` 2/2 Creature — Vampire Cleric Ally.
 //! Flying. At the beginning of your upkeep, each opponent loses 1 life and
 //! you gain 1 life.

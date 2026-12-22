@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eldrazi Skyspawner — `{2}{U}` 2/1 colorless (Devoid) Eldrazi Drone
 //! with Flying.
 //!

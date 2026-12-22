@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Curse of Fenric — `{2}{G}{W}` green/white Enchantment — Saga.
 //! I — For each player, destroy up to one target creature that player controls.
 //!     For each creature destroyed this way, create a 3/3 green Mutant with deathtouch.

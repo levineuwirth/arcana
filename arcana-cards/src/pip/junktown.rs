@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Junktown — nonbasic land (Fallout, 2024).
 //! "{T}: Add {C}." and "{4}{R}, {T}, Sacrifice this land: Create three
 //! Junk tokens." Junk tokens are artifacts with "{T}, Sacrifice this

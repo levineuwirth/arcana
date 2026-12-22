@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archetype of Imagination — `{4}{U}{U}` 3/2 blue Enchantment Creature —
 //! Human Wizard.
 //!

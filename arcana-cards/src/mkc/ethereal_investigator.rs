@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ethereal Investigator — `{3}{U}` 2/3 Spirit with Flying.
 //! "When this creature enters, investigate X times, where X is the
 //! number of opponents you have."

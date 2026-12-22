@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moss-Pit Skeleton — `{B}{G}` 2/2 Plant Skeleton.
 //! "Kicker {3}"
 //! "If this creature was kicked, it enters with three +1/+1 counters on it."

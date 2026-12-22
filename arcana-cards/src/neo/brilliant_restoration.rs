@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brilliant Restoration — `{3}{W}{W}{W}{W}` sorcery.
 //! "Return all artifact and enchantment cards from your graveyard to the
 //! battlefield."

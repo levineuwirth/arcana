@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Araba Mothrider — `{1}{W}` 1/1 white Human Samurai with Flying and
 //! Bushido 1.
 

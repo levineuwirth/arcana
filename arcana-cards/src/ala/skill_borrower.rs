@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skill Borrower — `{2}{U}` 1/3 Artifact Creature — Human Wizard.
 //! Play with the top card of your library revealed (static — GAP).
 //! As long as the top card is an artifact or creature card, this creature has

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Esper Cormorants — `{2}{W}{U}` 3/3 Artifact Creature — Bird with Flying.
 //! A white-blue artifact creature from Shards of Alara.
 //!

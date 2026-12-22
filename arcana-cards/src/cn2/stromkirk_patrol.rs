@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stromkirk Patrol — `{4}{B}` 4/3 Vampire Soldier.
 //! "Whenever this creature deals combat damage to a player, put a
 //! +1/+1 counter on it."

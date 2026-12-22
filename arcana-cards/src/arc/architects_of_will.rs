@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Architects of Will — `{2}{U}{B}` 3/3 Artifact Creature — Human Wizard.
 //! "When this creature enters, look at the top three cards of target player's
 //! library, then put them back in any order."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tolarian Kraken — `{4}{U}{U}` 4/6 Kraken.
 //! Whenever you draw a card, you may pay {1}. When you do, you may tap or untap target
 //! creature.

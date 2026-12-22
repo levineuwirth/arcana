@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unholy Officiant — `{W}` 1/2 Vampire Cleric with Vigilance.
 //! "{4}{W}: Put a +1/+1 counter on this creature."
 

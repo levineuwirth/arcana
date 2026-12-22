@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anarchy — `{2}{R}{R}` sorcery. Destroy all white permanents.
 
 use arcana_core::effects::Effect;

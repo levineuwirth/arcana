@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Highspire Bell-Ringer — `{2}{U}` 1/4 Djinn Monk with Flying.
 //! "The second spell you cast each turn costs {1} less to cast." (static, GAP)
 

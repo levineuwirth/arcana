@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pitiless Pontiff — `{W}{B}` 2/2 Vampire Cleric.
 //! `{1}, Sacrifice another creature: This creature gains deathtouch and indestructible
 //! until end of turn.`

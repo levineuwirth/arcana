@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ivory Crane Netsuke — `{2}` artifact (Saviors of Kamigawa, 2005).
 //! "At the beginning of your upkeep, if you have seven or more cards in
 //! hand, you gain 4 life." The "if" clause is a CR 603.4 intervening-if

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! X, Mystery Racer — `{3}{U}{B}` 5/5 Legendary Human Spy.
 //! "When X enters, you may put it into target opponent's hand. If you do, as
 //! long as it remains in their hand, that player can't cast X and they play

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Judoon Enforcers — `{5}{R}{W}` 8/8 Alien Rhino Soldier with Trample.
 //! Trample.
 //! No more than one creature can attack you each combat.

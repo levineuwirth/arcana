@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Death Wish — `{1}{B}{B}` sorcery. "You may put a card you own from
 //! outside the game into your hand. You lose half your life, rounded
 //! up. Exile Death Wish." Sideboard / outside-the-game zones aren't

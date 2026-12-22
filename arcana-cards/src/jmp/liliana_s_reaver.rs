@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana's Reaver — `{2}{B}{B}` 4/3 Zombie with Deathtouch.
 //! "Whenever this creature deals combat damage to a player, that player
 //! discards a card and you create a tapped 2/2 black Zombie creature

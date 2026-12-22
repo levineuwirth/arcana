@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cemetery Reaper — `{1}{B}{B}` 2/2 Zombie.
 //! "Other Zombie creatures you control get +1/+1." (static anthem — GAP)
 //! "{2}{B}, {T}: Exile target creature card from a graveyard. Create a 2/2

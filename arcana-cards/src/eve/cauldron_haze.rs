@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cauldron Haze — `{1}{W/B}` instant. Choose any number of target
 //! creatures; each gains persist until end of turn.
 

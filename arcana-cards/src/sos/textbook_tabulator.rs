@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Textbook Tabulator — `{2}{U}` 0/3 Frog Wizard.
 //!
 //! Increment (Whenever you cast a spell, if the amount of mana you

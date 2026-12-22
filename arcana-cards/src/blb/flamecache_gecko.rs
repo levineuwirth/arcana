@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flamecache Gecko — `{1}{R}` 2/2 Lizard Warlock.
 //! "When this creature enters, if an opponent lost life this turn, add {B}{R}."
 //! "{1}{R}, Discard a card: Draw a card."

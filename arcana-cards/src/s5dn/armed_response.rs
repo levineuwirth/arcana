@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armed Response — `{2}{W}` instant. "Armed Response deals damage to
 //! target attacking creature equal to the number of Equipment you
 //! control." Dynamic amount = number of Equipment you control,

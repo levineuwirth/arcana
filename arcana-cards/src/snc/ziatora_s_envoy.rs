@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ziatora's Envoy — `{1}{B}{R}{G}` 5/4 Lizard Warrior.
 //! Trample. (Blitz {2}{B}{R}{G} — not in the usable keyword surface, GAP.)
 //! Whenever this creature deals combat damage to a player, look at the top

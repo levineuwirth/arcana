@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nick Valentine, Private Eye — `{2}{U}` 2/2 Legendary Artifact
 //! Creature — Synth Detective (blue).
 //!

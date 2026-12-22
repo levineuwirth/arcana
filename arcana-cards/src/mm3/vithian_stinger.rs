@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vithian Stinger — `{2}{R}` 0/1 Human Shaman.
 //!
 //! Oracle:

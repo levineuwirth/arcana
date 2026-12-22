@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imperial Blademaster — `{1}{R}{W}` 2/3 Human Samurai.
 //!
 //! Double strike.

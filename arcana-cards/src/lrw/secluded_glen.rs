@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Secluded Glen — nonbasic land.
 //! "As this land enters, you may reveal a Faerie card from your hand.
 //! If you don't, this land enters tapped." and "{T}: Add {U} or {B}."

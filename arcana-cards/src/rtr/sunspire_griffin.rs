@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunspire Griffin — `{1}{W}{W}` 2/3 Griffin with Flying.
 //! A white Griffin that soars above ground blockers.
 //!

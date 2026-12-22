@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evolution Witness — `{2}{G}` 2/1 Elf Shaman Mutant.
 //! "{1}{G}: Adapt 2. Whenever one or more +1/+1 counters are put on this
 //! creature, return target permanent card from your graveyard to your hand."

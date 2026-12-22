@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Screeching Buzzard — `{3}{B}` 2/2 Bird with Flying.
 //! When this creature dies, each opponent discards a card.
 

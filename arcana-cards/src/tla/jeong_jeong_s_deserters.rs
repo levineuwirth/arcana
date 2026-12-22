@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeong Jeong's Deserters — `{1}{W}` 1/2 white Human Rebel Ally.
 //! "When this creature enters, put a +1/+1 counter on target creature."
 

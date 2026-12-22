@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Surveyor — `{2}{R}` 3/2 Goblin Scout.
 //! Trample.
 //! Start your engines! / Max speed (GAP'd — the speed mechanic has no

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ria Ivor, Bane of Bladehold — `{2}{W}{B}` 3/4 Legendary Phyrexian Knight.
 //! Battle cry. "At the beginning of combat on your turn, the next time target
 //! creature would deal combat damage to one or more players this combat,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sailmonger — `{3}{U}` 3/3 blue Human Monger.
 //! "{2}: Target creature gains flying until end of turn. Any player may activate this ability."
 //! Note: "any player may activate" is not separately modeled; using standard activation.

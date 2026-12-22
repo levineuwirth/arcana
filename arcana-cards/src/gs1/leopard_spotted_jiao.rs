@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leopard-Spotted Jiao — vanilla 3/1 red creature for `{1}{R}`. No
 //! abilities; pure stats as a Beast.
 

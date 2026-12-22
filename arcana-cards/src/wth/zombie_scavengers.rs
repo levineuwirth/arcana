@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zombie Scavengers — `{2}{B}` 3/1 Creature — Zombie.
 //! Exile the top creature card of your graveyard: Regenerate this creature.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodfire Mentor — `{2}{R}` 0/5 red Efreet Shaman.
 //! "{2}{U}, {T}: Draw a card, then discard a card."
 

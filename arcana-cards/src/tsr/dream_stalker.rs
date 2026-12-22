@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dream Stalker — `{1}{U}` 1/5 blue Illusion.
 //! "When this creature enters, return a permanent you control to its owner's
 //! hand."

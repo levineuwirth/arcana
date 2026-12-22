@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scuzzback Marauders — `{4}{R/G}` 5/2 Creature — Goblin Warrior (R/G).
 //! Trample, Persist. Both are evergreen/parametrized keyword abilities
 //! carried as base characteristics; the engine wires the Persist

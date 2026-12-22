@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ronin Houndmaster — `{2}{R}` 2/2 Human Samurai with Haste and Bushido 1.
 
 use arcana_core::effects::KeywordAbility;

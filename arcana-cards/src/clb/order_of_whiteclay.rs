@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Order of Whiteclay — `{1}{W}{W}` 1/4 white Kithkin Cleric.
 //! `{1}{W}{W}, {Q}: Return target creature card with mana value 3 or
 //! less from your graveyard to the battlefield.`

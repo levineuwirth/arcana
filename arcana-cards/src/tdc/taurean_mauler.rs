@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taurean Mauler — `{2}{R}` 2/2 red Shapeshifter with Changeling.
 //!
 //! Changeling (This card is every creature type.)

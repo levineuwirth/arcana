@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Magic Surge — `{R}{R}` instant. "Destroy target permanent an
 //! opponent controls. Its controller reveals cards from the top of
 //! their library until they reveal a permanent card that shares a

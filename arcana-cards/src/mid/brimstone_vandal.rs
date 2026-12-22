@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brimstone Vandal — `{2}{R}` 2/3 Devil with Menace.
 //! "If it's neither day nor night, it becomes day as this creature
 //! enters." (ETB, gated on neither-day-nor-night.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primaris Chaplain — `{2}{W}{B}` 3/3 Astartes Cleric with Battle cry.
 //! Rosarius — Whenever this creature attacks, it gains indestructible
 //! until end of turn.

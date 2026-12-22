@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Across the Multiverse — `{2}{R}` enchantment. "Nontoken creatures
 //! you control which aren't from the MOM main set get +1/+0 and gain
 //! haste."

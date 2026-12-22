@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bonecrusher Giant // Stomp — `{1}{R}` Giant creature 4/3 with the
 //! Adventure face "Stomp" (`{1}{R}` instant, "Stomp deals 2 damage to
 //! any target"). Throne of Eldraine uncommon. The seed's touchstone

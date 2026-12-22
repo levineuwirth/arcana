@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Possessed Nomad — `{2}{W}{W}` 3/3 Human Nomad Horror.
 //!
 //! Vigilance.

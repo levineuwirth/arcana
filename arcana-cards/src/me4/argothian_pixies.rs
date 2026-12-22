@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Argothian Pixies — `{1}{G}` 2/1 Creature — Faerie.
 //!
 //! Both printed abilities are pure statics with no triggered/activated

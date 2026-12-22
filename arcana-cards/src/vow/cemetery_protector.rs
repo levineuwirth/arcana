@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cemetery Protector — `{2}{W}{W}` 3/4 Creature — Human Soldier.
 //! Flash. "When this creature enters, exile a card from a graveyard."
 //! "Whenever you play a land or cast a spell, if it shares a card type with

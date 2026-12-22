@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Facet Reader — `{1}{U}` 1/2 blue Human Wizard.
 //! `{1}, {T}: Draw a card, then discard a card.`
 

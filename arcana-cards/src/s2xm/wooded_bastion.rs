@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wooded Bastion — nonbasic land (Shadowmoor, 2008). "{T}: Add {C}."
 //! and "{G/W}, {T}: Add {G}{G}, {G}{W}, or {W}{W}." The three-way
 //! output choice is modeled as three separate mana abilities.

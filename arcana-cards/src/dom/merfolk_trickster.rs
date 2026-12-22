@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk Trickster — `{U}{U}` 2/2 Merfolk Wizard.
 //! Flash.
 //! "When this creature enters, tap target creature an opponent controls.

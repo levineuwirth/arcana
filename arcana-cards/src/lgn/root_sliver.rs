@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Root Sliver — `{3}{G}` 2/2 Creature — Sliver.
 //!
 //! * This spell can't be countered.

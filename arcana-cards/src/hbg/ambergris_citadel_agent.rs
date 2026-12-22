@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambergris, Citadel Agent — `{2}{R}` 3/2 Legendary Dwarf Cleric with Haste.
 //! Specialize {3} (not in the usable keyword surface — GAP'd).
 //! "Whenever Ambergris attacks, you may discard your hand and draw two cards."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sharpshooter Elf — `{2}{G}` */2 Creature — Elf Ranger.
 //! Reach. Its power equals the number of creatures you control (CDA).
 //! When it enters, it deals damage equal to its power to target creature

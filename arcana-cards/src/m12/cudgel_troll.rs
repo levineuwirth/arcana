@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cudgel Troll — `{2}{G}{G}` 4/3 Creature — Troll.
 //! `{G}: Regenerate this creature.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Throne of the God-Pharaoh — `{2}` legendary artifact (Amonkhet,
 //! 2017).
 //! "At the beginning of your end step, each opponent loses life

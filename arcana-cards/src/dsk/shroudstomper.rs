@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shroudstomper — `{3}{W}{W}{B}{B}` 5/5 Elemental with Deathtouch.
 //! "Whenever this creature enters or attacks, each opponent loses 2 life. You
 //! gain 2 life and draw a card."

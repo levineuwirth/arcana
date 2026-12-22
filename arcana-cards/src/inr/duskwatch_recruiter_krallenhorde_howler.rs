@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duskwatch Recruiter // Krallenhorde Howler — `{1}{G}` 2/2 green Human Warrior Werewolf.
 //!
 //! Front face (Duskwatch Recruiter):

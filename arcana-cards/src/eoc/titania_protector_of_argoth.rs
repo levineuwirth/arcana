@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Titania, Protector of Argoth — `{3}{G}{G}` 5/3 Legendary Creature —
 //! Elemental.
 //! "When Titania enters, return target land card from your graveyard to

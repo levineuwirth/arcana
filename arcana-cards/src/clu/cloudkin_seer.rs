@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloudkin Seer — `{2}{U}` 2/1 Elemental Wizard with Flying.
 //! "When this creature enters, draw a card."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heart Wolf — `{3}{R}` 2/2 Creature — Wolf.
 //! First strike.
 //! {T}: Target Dwarf creature gets +2/+0 and gains first strike until end of

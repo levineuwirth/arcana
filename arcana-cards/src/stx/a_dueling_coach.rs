@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Dueling Coach — `{3}{W}` 2/2 Human Monk.
 //! "When Dueling Coach enters, distribute two +1/+1 counters among one
 //! or two target creatures you control."

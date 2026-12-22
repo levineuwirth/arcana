@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vinebred Brawler — `{2}{G}` 4/2 Elf Berserker.
 //! "This creature must be blocked if able." (static lure — GAP)
 //! "Whenever this creature attacks, another target Elf you control gets +2/+1

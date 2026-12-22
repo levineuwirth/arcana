@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toph, Hardheaded Teacher — `{2}{R}{G}` 3/4 Legendary Human Warrior
 //! Ally.
 //! When Toph enters, you may discard a card. If you do, return target

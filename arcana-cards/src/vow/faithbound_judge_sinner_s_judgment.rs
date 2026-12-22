@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faithbound Judge // Sinner's Judgment
 //!
 //! Front face: `{1}{W}{W}` Spirit Soldier creature 4/4 with Defender, Flying, Vigilance.

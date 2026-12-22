@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hidetsugu's Second Rite — `{3}{R}` instant. If target player has exactly
 //! 10 life, deals 10 damage to that player.
 

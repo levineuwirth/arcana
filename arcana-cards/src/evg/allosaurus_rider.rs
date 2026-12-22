@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Allosaurus Rider — `{5}{G}{G}` Elf Warrior, power/toughness each equal
 //! to 1 plus the number of lands you control.
 //!

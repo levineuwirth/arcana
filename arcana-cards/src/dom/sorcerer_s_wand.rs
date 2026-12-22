@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sorcerer's Wand — `{1}` artifact — Equipment (Dominaria).
 //! "Equipped creature has \"{T}: This creature deals 1 damage to
 //! target player or planeswalker. If this creature is a Wizard, it

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vial of Poison — `{1}` artifact.
 //! "{1}, Sacrifice this artifact: Target creature gains deathtouch until
 //! end of turn."

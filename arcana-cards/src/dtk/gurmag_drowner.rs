@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gurmag Drowner — `{3}{U}` 2/4 Snake Wizard.
 //! "Exploit (When this creature enters, you may sacrifice a creature.)"
 //! "When this creature exploits a creature, look at the top four cards of

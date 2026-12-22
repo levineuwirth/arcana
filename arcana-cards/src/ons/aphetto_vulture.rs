@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aphetto Vulture — `{4}{B}{B}` 3/2 Zombie Bird with Flying.
 //! "When this creature dies, you may put target Zombie card from your
 //! graveyard on top of your library."

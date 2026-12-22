@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Triton Wavebreaker — `{U}` 1/1 Enchantment Creature — Merfolk Wizard.
 //! Bestow {1}{U} (not an expressible keyword — GAP).
 //! "As long as this permanent is a creature, it has prowess." (static — GAP)

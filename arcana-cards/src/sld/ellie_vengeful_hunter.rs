@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ellie, Vengeful Hunter — `{1}{B}{R}` 3/1 Legendary Human Survivor.
 //! Pay 2 life, Sacrifice another creature: Ellie deals 2 damage to target
 //! player and gains indestructible until end of turn. Partner—Survivors

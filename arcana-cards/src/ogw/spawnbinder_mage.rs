@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spawnbinder Mage — `{3}{W}` 2/4 Human Wizard Ally.
 //! Cohort — `{T}, Tap an untapped Ally you control:` Tap target creature.
 //! GAP: Cohort secondary cost (tap another Ally) not expressible as

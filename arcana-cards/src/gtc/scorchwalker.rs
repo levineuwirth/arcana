@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scorchwalker — `{3}{R}` 5/1 Elemental.
 //! Bloodrush — `{1}{R}{R}, Discard this card: Target attacking creature gets +5/+1 until end of turn.`
 //! Note: Bloodrush is activated from hand (discard_self + ActivationZone::Hand).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jaya Ballard, Task Mage — `{1}{R}{R}` 2/2 Legendary Human Spellshaper.
 //! Three Spellshaper activated abilities, each costing mana, {T}, and
 //! discarding a card:

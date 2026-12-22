@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Winter's Intervention — `{1}{B}` instant. "Winter's Intervention
 //! deals 2 damage to target creature. You gain 2 life."
 

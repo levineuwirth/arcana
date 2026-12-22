@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Floodhound — `{U}` 1/2 blue Elemental Dog.
 //! "{3}, {T}: Investigate."
 

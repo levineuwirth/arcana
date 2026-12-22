@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glacian, Powerstone Engineer — `{5}{U}` 3/6 Legendary Human Artificer.
 //! {T}, Tap X untapped artifacts you control: Look at the top X cards of your
 //! library. Put one of those cards into your hand and the rest into your

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flame-Chain Mauler — `{1}{R}` 2/2 Elemental Warrior.
 //! `{1}{R}: This creature gets +1/+0 and gains menace until end of turn.`
 

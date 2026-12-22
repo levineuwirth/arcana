@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fell Specter — `{3}{B}` 1/3 Specter with Flying.
 //! "When this creature enters, target opponent discards a card."
 //! "Whenever an opponent discards a card, that player loses 2 life."

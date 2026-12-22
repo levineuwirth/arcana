@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serra Sphinx — `{3}{U}{U}` 4/4 Sphinx with Flying and Vigilance.
 //!
 //! # Rules references

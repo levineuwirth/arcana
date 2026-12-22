@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leaping Master — `{1}{R}` 2/1 Human Monk.
 //! `{2}{W}: This creature gains flying until end of turn.`
 

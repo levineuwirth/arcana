@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demonic Torment — `{2}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack. Prevent all combat
 //!  damage that would be dealt by enchanted creature."

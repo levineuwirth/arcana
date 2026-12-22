@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roaming Throne — `{4}` 4/4 Artifact Creature — Golem with Ward {2}.
 //! "As this creature enters, choose a creature type. This creature is the
 //!  chosen type in addition to its other types. If a triggered ability of

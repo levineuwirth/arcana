@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elemental Mascot — `{1}{U}{R}` 1/4 Elemental Bird with Flying and Vigilance.
 //! "Opus — Whenever you cast an instant or sorcery spell, this creature gets
 //!  +1/+0 until end of turn. If five or more mana was spent to cast that spell,

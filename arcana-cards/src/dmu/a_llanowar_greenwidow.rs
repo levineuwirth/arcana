@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Llanowar Greenwidow — `{2}{G}` 4/3 Spider with Reach and Trample.
 //! Domain — `{5}{G}: Return Llanowar Greenwidow from your graveyard to the
 //! battlefield tapped with a finality counter on it. This ability costs {1} less to

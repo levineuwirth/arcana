@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noble Benefactor — `{2}{U}` 2/2 blue Human Cleric.
 //! "When this creature dies, each player may search their library for a card
 //! and put that card into their hand. Then each player who searched their

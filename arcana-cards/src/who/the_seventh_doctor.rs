@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Seventh Doctor — `{3}{W}{U}` 3/6 Legendary white/blue Time Lord Doctor.
 //! "Whenever The Seventh Doctor attacks, choose a card in your hand. Defending
 //! player guesses whether that card's mana value is greater than the number of

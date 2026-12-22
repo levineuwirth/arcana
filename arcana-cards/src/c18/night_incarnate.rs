@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Night Incarnate — `{4}{B}` 3/4 Elemental with Deathtouch.
 //! "When this creature leaves the battlefield, all creatures get
 //! -3/-3 until end of turn." Evoke {3}{B}.

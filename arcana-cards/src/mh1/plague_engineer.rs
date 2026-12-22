@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plague Engineer — `{2}{B}` 2/2 Creature — Phyrexian Carrier with Deathtouch.
 //!
 //! * Deathtouch (keyword).

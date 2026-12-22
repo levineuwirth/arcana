@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Silver-Fur Master — `{U}{B}` 2/2 Creature — Rat Ninja.
 //! Ninjutsu {U/B}. (keyword not in usable surface — GAP)
 //! Ninjutsu abilities you activate cost {1} less to activate. (static — GAP)

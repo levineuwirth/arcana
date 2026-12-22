@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Altaïr Ibn-La'Ahad — `{R}{W}{B}` 3/3 Legendary Human Assassin with First strike.
 //! Whenever Altaïr attacks, exile up to one target Assassin creature card from
 //! your graveyard with a memory counter on it. Then for each creature card you

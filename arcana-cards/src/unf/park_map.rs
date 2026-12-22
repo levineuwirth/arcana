@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Park Map — `{1}` artifact (Unfinity).
 //! "{1}, Sacrifice this artifact: Search your library for a land card that
 //! doesn't have the same art as a permanent you control, reveal it, put it

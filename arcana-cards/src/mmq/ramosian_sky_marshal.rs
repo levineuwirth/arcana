@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ramosian Sky Marshal — `{3}{W}{W}` 3/3 Human Rebel with Flying.
 //! "{7}, {T}: Search your library for a Rebel permanent card with mana
 //! value 6 or less, put it onto the battlefield, then shuffle."

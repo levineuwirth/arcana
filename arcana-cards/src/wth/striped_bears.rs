@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Striped Bears — `{3}{G}` 2/2 green Bear.
 //! "When this creature enters, draw a card."
 

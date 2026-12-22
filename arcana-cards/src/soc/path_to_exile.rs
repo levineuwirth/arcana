@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Path to Exile — `{W}` instant. "Exile target creature. Its controller
 //! may search their library for a basic land card, put that card onto
 //! the battlefield tapped, then shuffle."

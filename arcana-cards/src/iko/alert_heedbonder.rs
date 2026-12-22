@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alert Heedbonder — `{1}{G/W}{G/W}` 2/4 Human Scout with Vigilance.
 //!
 //! Rules text:

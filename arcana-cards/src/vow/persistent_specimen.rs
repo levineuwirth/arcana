@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Persistent Specimen — `{B}` 1/1 Skeleton.
 //! `{2}{B}: Return this card from your graveyard to the battlefield tapped.`
 //! GAP: ActivationZone::Graveyard not in catalog; activating from graveyard not modeled.

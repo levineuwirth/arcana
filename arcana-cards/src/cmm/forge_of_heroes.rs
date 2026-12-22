@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forge of Heroes — nonbasic land (Commander 2018).
 //! "{T}: Add {C}." and "{T}: Choose target commander that entered
 //! this turn. Put a +1/+1 counter on it if it's a creature and a

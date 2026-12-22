@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magic Designer — `{2}` 2/2 colorless Human Gamer.
 //! "When Magic Designer enters the battlefield, look at the top 10 cards of your library.
 //! You may reveal a playtest card from among them and put it into your hand, then put the

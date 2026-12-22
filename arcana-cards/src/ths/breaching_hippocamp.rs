@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Breaching Hippocamp — `{3}{U}` 3/2 Horse Fish with Flash.
 //!
 //! Oracle:

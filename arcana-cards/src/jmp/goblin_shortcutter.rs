@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Shortcutter — `{1}{R}` 2/1 red Goblin Scout.
 //! "When this creature enters, target creature can't block this turn."
 

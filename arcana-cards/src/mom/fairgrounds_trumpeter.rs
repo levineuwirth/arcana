@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fairgrounds Trumpeter — `{2}{G}` 2/2 Elephant.
 //! "At the beginning of each end step, if a +1/+1 counter was put on
 //! a permanent under your control this turn, put a +1/+1 counter on

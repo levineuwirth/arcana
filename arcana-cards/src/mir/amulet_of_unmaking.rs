@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amulet of Unmaking — `{5}` artifact (Mirage, 1996).
 //! "{5}, {T}, Exile this artifact: Exile target artifact, creature, or
 //! land. Activate only as a sorcery." The exile-self cost uses

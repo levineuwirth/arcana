@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spark Reaper — `{2}{B}` 2/3 black Zombie. "{3}, Sacrifice a creature or
 //! planeswalker: You gain 1 life and draw a card."
 

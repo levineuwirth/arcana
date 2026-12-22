@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Intercessor's Arrest — `{2}{W}` enchantment — Aura.
 //! "Enchant permanent.
 //!  Enchanted permanent can't attack, block, or crew Vehicles. Its activated

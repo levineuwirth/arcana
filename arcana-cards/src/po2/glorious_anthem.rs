@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glorious Anthem — `{1}{W}` enchantment. "Creatures you control get
 //! +1/+1." Canonical layer-7c printed static anthem. First printed in
 //! Portal Second Age (1998).

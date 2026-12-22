@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feral Prowler — `{1}{G}` 1/3 Cat.
 //! "When this creature dies, draw a card."
 

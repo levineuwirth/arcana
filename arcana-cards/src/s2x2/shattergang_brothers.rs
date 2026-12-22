@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shattergang Brothers — `{1}{B}{R}{G}` 3/3 Legendary Goblin Artificer.
 //! Three sacrifice-a-permanent activated abilities; each makes every other
 //! player sacrifice a permanent of the matching type.

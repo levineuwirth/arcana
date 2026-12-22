@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plays as candidates at the top of a search (A1.5ci, D37).
 //!
 //! A spell is cast only from mana already floating, and at priority only a

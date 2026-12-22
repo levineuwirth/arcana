@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Controlled RL benchmark — the internally-valid successor to the
 //! deckbuilding-as-evaluation arc.
 //!

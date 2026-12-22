@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Dalek Emperor — `{5}{B}{R}` 6/6 Legendary Artifact Creature — Dalek.
 //!
 //! Oracle:

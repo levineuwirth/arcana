@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razorgrass Invoker — `{3}{G}` 4/3 Elf Scout with Vigilance.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hedge Maze — nonbasic land — Forest Island.
 //! "({T}: Add {G} or {U}.)" "This land enters tapped." and "When this
 //! land enters, surveil 1."

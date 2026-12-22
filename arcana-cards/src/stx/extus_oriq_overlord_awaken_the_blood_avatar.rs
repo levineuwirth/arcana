@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Extus, Oriq Overlord // Awaken the Blood Avatar — modal DFC (MDFC).
 //! Front (Extus, Oriq Overlord — Legendary Creature — Human Warlock, W/B, 2/4):
 //!   Double strike.

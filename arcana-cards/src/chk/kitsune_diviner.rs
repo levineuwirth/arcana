@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kitsune Diviner — `{W}` 0/1 Creature — Fox Cleric.
 //! `{T}: Tap target Spirit.`
 

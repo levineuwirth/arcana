@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reflecting Pool — nonbasic land.
 //! "{T}: Add one mana of any type that a land you control could produce."
 //! Modeled as six separately activatable mana abilities (one per mana type,

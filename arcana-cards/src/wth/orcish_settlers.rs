@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orcish Settlers — `{1}{R}` 1/1 red Orc.
 //! `{X}{X}{R}, {T}, Sacrifice this creature: Destroy X target lands.`
 //! Wired as an `{X}{X}{R}, {T}, Sacrifice` activated ability — the engine

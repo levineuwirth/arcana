@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alabaster Mage — `{1}{W}` 2/1 Human Wizard.
 //! `{1}{W}:` Target creature you control gains lifelink until end of turn.
 

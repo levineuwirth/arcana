@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Koth, Fire of Resistance — `{2}{R}{R}` Legendary Planeswalker — Koth,
 //! starting loyalty 5. Mono-red.
 //!

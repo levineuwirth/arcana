@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Ergamon // Truga Cliffcharger — `{R}{G}` red/green Battle — Siege.
 //!
 //! Front face (Invasion of Ergamon): Battle — Siege, enters with defense counters.

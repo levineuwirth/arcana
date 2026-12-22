@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toshiro Umezawa — `{1}{B}{B}` 2/2 Legendary Human Samurai.
 //!
 //! Bushido 1.

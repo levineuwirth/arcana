@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archangel of Tithes — `{1}{W}{W}{W}` 3/5 Angel with Flying.
 //! Two attack/block taxes gated on its own tapped/attacking status.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tower Worker — `{3}` 1/3 Artifact Creature — Assembly-Worker with
 //! Reach. "{T}: Add {C}. If you control creatures named Mine Worker and
 //! Power Plant Worker, add {C}{C}{C} instead."

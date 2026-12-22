@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abzan Banner — `{3}` artifact (Khans of Tarkir, 2014).
 //! "{T}: Add {W}, {B}, or {G}." and "{W}{B}{G}, {T}, Sacrifice this
 //! artifact: Draw a card." The or-color mana ability is three

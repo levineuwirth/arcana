@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gore Vassal — `{2}{W}` 2/1 white Phyrexian Dog. "Sacrifice this creature:
 //! Put a -1/-1 counter on target creature. Then if that creature's toughness
 //! is 1 or greater, regenerate it."

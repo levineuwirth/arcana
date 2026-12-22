@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vault 75: Middle School — `{2}{W}{W}` white Enchantment — Saga.
 //! I — Exile all creatures with power 4 or greater.
 //! II, III — Put a +1/+1 counter on each creature you control.

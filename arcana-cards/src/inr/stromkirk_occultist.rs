@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stromkirk Occultist — `{2}{R}` 3/2 red Vampire Horror with Trample.
 //! "Trample. Whenever this creature deals combat damage to a player, exile
 //! the top card of your library. Until end of turn, you may play that card.

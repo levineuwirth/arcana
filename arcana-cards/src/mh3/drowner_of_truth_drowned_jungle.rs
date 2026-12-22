@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drowner of Truth // Drowned Jungle — `{5}{G/U}{G/U}` (colorless via Devoid) Creature — Eldrazi.
 //! 7/6. Devoid (this card has no color).
 //! Front: When you cast this spell, if {C} was spent to cast it, create two 0/1 colorless

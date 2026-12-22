@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anointed Peacekeeper — `{2}{W}` 3/3 Human Cleric with Vigilance.
 //!
 //! * Vigilance — base keyword.

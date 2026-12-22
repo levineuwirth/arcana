@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dutiful Thrull — `{W}` 1/1 white Thrull.
 //! "{B}: Regenerate this creature."
 

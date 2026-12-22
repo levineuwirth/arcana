@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Siren Stormtamer — `{U}` 1/1 Creature — Siren Pirate Wizard.
 //! Flying.
 //! {U}, Sacrifice this creature: Counter target spell or ability that targets

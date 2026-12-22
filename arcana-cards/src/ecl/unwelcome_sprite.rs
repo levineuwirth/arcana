@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unwelcome Sprite — `{1}{U}` 2/1 Faerie Rogue with Flying.
 //! "Whenever you cast a spell during an opponent's turn, surveil 2."
 

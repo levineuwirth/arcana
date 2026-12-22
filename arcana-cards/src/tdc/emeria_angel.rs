@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emeria Angel — `{2}{W}{W}` 3/3 Angel with Flying.
 //! "Landfall — Whenever a land you control enters, you may create a 1/1
 //!  white Bird creature token with flying."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rootgrapple — `{4}{G}` Kindred Instant — Treefolk. "Destroy target
 //! noncreature permanent. If you control a Treefolk, draw a card."
 

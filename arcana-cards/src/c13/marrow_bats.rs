@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marrow Bats — `{4}{B}` 4/1 Bat Skeleton.
 //! Flying.
 //! "Pay 4 life: Regenerate this creature."

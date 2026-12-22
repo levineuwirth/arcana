@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Robo-Piñata — `{2}{W}` 2/1 Artifact Creature — Clown Robot.
 //! "When Robo-Piñata dies, choose one —
 //!  • You get {TK}{TK}.

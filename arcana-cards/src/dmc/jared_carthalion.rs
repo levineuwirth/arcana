@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jared Carthalion — `{W}{U}{B}{R}{G}` legendary planeswalker, starting loyalty 5.
 //! Subtype Jared; all five colors.
 //!

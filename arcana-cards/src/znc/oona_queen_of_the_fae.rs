@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oona, Queen of the Fae — `{3}{U/B}{U/B}{U/B}` 5/5 Legendary Creature —
 //! Faerie Wizard. Black/blue.
 //! Flying.

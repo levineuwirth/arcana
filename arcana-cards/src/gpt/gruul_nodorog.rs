@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gruul Nodorog — `{4}{G}{G}` 4/4 Beast.
 //! `{R}: This creature gains menace until end of turn.`
 

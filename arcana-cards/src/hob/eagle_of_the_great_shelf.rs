@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eagle of the Great Shelf — `{4}{W}` 2/5 Bird Soldier with Flying.
 //! "Flying
 //! Whenever this creature attacks, it gets +1/+1 until end of turn for each

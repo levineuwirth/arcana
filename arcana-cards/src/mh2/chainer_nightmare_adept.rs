@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chainer, Nightmare Adept — `{2}{B}{R}` 3/2 Legendary Human Minion.
 //! Discard a card: You may cast a creature spell from your graveyard this turn.
 //!   Activate only once each turn.

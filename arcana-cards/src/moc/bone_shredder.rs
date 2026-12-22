@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bone Shredder — `{2}{B}` 1/1 Phyrexian Minion (B).
 //!
 //! * Flying.

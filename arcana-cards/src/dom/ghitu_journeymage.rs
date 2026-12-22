@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghitu Journeymage — `{2}{R}` 3/2 red Human Wizard.
 //! "When this creature enters, if you control another Wizard, this
 //! creature deals 2 damage to each opponent."

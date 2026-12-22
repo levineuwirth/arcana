@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selesnya Guildmage — `{G/W}{G/W}` 2/2 Creature — Elf Wizard.
 //!
 //! Oracle:

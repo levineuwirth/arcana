@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forked Bolt — `{R}` sorcery. "Forked Bolt deals 2 damage divided
 //! as you choose among one or two targets."
 

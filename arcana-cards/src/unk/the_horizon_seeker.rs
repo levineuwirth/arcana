@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Horizon Seeker — `{W}{U}{B}{R}{G}` 0/0 Legendary Human Gamer.
 //! Horsemanship.
 //! The Horizon Seeker gets +1/+1 for each different named keyword and

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Notorious Assassin — `{3}{B}` 2/2 black Human Spellshaper Assassin.
 //! "{2}{B}, {T}, Discard a card: Destroy target nonblack creature. It can't
 //! be regenerated."

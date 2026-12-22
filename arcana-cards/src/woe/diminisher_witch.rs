@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diminisher Witch — `{2}{U}` 3/2 blue Human Warlock.
 //!
 //! GAP (keyword): Bargain — not in the usable KeywordAbility surface, so the

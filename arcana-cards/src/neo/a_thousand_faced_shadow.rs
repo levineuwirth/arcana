@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Thousand-Faced Shadow — `{U}` 1/1 Human Ninja.
 //! Flying. (Ninjutsu {2}{U} — GAP: Ninjutsu is not an available keyword.)
 //! "When Thousand-Faced Shadow enters from your hand, if it's attacking,

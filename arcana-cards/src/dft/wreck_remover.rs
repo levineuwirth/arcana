@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wreck Remover — `{4}` 3/4 Artifact Creature — Construct.
 //! "Whenever this creature enters or attacks, exile up to one target
 //! card from a graveyard. You gain 1 life."

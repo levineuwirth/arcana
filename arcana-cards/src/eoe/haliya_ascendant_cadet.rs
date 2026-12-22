@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haliya, Ascendant Cadet — `{2}{G}{W}{W}` 3/3 Legendary Human Soldier.
 //! "Whenever Haliya enters or attacks, put a +1/+1 counter on target
 //!  creature you control."

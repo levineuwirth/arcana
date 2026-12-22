@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Assault Zeppelid — `{2}{G}{U}` 3/3 Beast with Flying and Trample.
 //! A Ravnica-block common; combines evasion and combat dominance on a
 //! mid-sized body, making it a reliable threat in limited formats.

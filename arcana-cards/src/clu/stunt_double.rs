@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stunt Double — `{3}{U}` 0/0 Creature — Shapeshifter. Flash.
 //! "You may have this creature enter as a copy of any creature on the
 //! battlefield."

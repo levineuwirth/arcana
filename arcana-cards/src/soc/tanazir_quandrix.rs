@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tanazir Quandrix — `{3}{G}{U}` 4/4 Legendary Elder Dragon with Flying,
 //! Trample.
 //!

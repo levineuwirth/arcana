@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burning Vengeance — `{2}{R}` enchantment (Innistrad, 2011).
 //! "Whenever you cast a spell from your graveyard, this enchantment
 //! deals 2 damage to any target."

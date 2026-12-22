@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloody Betrayal — `{2}{R}` sorcery. "Gain control of target creature
 //! until end of turn. Untap that creature. It gains haste until end of
 //! turn. Create a Blood token." The temporary control change has no

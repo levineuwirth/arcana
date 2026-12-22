@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urabrask the Hidden — `{3}{R}{R}` 4/4 Legendary Phyrexian Praetor.
 //!
 //! * Creatures you control have haste. (Static keyword-granting anthem

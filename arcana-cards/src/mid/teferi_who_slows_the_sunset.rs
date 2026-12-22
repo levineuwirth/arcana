@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teferi, Who Slows the Sunset — `{2}{W}{U}` Legendary Planeswalker — Teferi, loyalty 5.
 //!
 //! +1: Choose up to one target artifact, up to one target creature, and up to one

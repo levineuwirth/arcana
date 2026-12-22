@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ice Flan — `{4}{U}{U}` 5/4 Elemental Ooze.
 //! "When this creature enters, tap target artifact or creature an
 //! opponent controls. Put a stun counter on it."

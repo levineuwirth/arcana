@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prized Statue — `{2}` artifact.
 //! "When this artifact enters or is put into a graveyard from the
 //! battlefield, create a Treasure token."

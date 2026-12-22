@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barbed Shocker — `{3}{R}` 2/2 Insect (R). Trample, haste.
 //! "Whenever this creature deals damage to a player, that player discards all
 //! the cards in their hand, then draws that many cards."

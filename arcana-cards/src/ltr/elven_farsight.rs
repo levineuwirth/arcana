@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elven Farsight — `{G}` sorcery. Scry 3; reveal-top creature-cantrip
 //! rider is a gap.
 

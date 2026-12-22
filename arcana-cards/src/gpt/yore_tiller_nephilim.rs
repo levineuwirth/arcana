@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yore-Tiller Nephilim — `{W}{U}{B}{R}` 2/2 white-blue-black-red Nephilim.
 //! "Whenever this creature attacks, return target creature card from
 //! your graveyard to the battlefield tapped and attacking."

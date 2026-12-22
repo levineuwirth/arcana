@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jamming Device — Artifact — Contraption (no mana cost).
 //! "Whenever you crank this Contraption, creatures target player
 //! controls get -1/-1 until end of turn." The crank mechanic (Unstable

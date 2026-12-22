@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Persistent Petitioners — `{1}{U}` 1/3 Creature — Human Advisor.
 //! "{1}, {T}: Target player mills a card."
 //! "Tap four untapped Advisors you control: Target player mills twelve

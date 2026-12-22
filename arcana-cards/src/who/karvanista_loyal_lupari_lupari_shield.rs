@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karvanista, Loyal Lupari // Lupari Shield — `{4}{G}` 5/5 green Legendary Alien Dog Soldier.
 //! Vigilance, trample, haste.
 //! "Whenever Karvanista attacks, put a +1/+1 counter on each Human you control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of Tattered Shoji — `{4}{W}` 2/5 white Spirit. "Whenever you
 //! cast a Spirit or Arcane spell, this creature gains flying until end
 //! of turn."

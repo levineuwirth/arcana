@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Benediction — `{3}{W}` enchantment.
 //! "Exalted (Whenever a creature you control attacks alone, that creature gets
 //! +1/+1 until end of turn.)"

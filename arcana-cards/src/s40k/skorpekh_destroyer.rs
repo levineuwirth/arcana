@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skorpekh Destroyer — `{2}{B}{B}` 4/2 Artifact Creature — Necron with
 //! Deathtouch.
 //! Hyperphase Threshers — Whenever an artifact you control enters, this

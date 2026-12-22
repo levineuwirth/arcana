@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Immersturm Predator — `{2}{B}{R}` 3/3 Vampire Dragon with Flying.
 //! "Whenever this creature becomes tapped, exile up to one target card
 //! from a graveyard and put a +1/+1 counter on this creature."

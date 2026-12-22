@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stingerfling Spider — `{4}{G}` 2/5 Spider with Reach.
 //!
 //! Oracle:

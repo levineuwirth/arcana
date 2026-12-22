@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigiled Behemoth — `{4}{G}{W}` 5/4 Creature — Beast with Exalted.
 //! Shards of Alara uncommon; a large green-white exalted finisher that
 //! rewards committing a single attacker.

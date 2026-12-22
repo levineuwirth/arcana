@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golgari Cluestone — `{3}` artifact (Dragon's Maze).
 //! "{T}: Add {B} or {G}." and "{B}{G}, {T}, Sacrifice this artifact:
 //! Draw a card."

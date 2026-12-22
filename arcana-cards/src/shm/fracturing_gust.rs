@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fracturing Gust — `{2}{G/W}{G/W}{G/W}` instant. "Destroy all
 //! artifacts and enchantments. You gain 2 life for each permanent
 //! destroyed this way." Express the destroys via ForEach. GAP: the

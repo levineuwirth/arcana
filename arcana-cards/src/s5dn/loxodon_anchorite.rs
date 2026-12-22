@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loxodon Anchorite — `{2}{W}{W}` 2/3 white Elephant Cleric.
 //! `{T}: Prevent the next 2 damage that would be dealt to any target
 //! this turn.`

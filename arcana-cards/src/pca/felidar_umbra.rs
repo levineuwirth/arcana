@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Felidar Umbra — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has lifelink.
 //!  {1}{W}: Attach this Aura to target creature you control.

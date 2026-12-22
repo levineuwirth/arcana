@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Second Harvest — `{2}{G}{G}` instant. "For each token you control,
 //! create a token that's a copy of that permanent." Enumerates the
 //! token permanents you control at resolution and emits one

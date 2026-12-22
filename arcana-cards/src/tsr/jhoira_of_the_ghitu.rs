@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jhoira of the Ghitu — `{1}{U}{R}` 2/2 legendary blue/red Human Wizard.
 //! "{2}, Exile a nonland card from your hand: Put four time counters on the
 //! exiled card. If it doesn't have suspend, it gains suspend."

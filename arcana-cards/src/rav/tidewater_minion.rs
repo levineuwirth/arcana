@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tidewater Minion — `{3}{U}{U}` 4/4 blue Elemental Minion.
 //!
 //! Oracle:

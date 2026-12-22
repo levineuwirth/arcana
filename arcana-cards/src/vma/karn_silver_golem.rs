@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karn, Silver Golem — `{5}` 4/4 Legendary Artifact Creature — Golem.
 //! "Whenever Karn blocks or becomes blocked, it gets -4/+4 until end of turn."
 //! "{1}: Target noncreature artifact becomes an artifact creature with power

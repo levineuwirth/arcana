@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beyond the Quiet — `{3}{W}{W}` sorcery. "Exile all creatures and Spacecraft."
 //!
 //! Spacecraft is a type not present in the engine's `TypeLine` flags — we emit

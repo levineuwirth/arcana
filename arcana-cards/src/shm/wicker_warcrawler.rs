@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wicker Warcrawler — `{5}` 6/6 Artifact Creature — Scarecrow.
 //! "Whenever this creature attacks or blocks, put a -1/-1 counter on it
 //! at end of combat."

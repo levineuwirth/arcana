@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dead Ringers — `{4}{B}` sorcery. "Destroy two target nonblack
 //! creatures unless either one is a color the other isn't. They can't
 //! be regenerated."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magnetic Snuffler — `{5}` 4/4 Artifact Creature — Construct.
 //! "When this creature enters, return target Equipment card from your
 //!  graveyard to the battlefield attached to this creature.

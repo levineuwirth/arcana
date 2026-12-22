@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shocker, Unshakable — `{4}{R}{R}` 5/5 Legendary Human Rogue Villain.
 //! "During your turn, Shocker has first strike."
 //! "Vibro-Shock Gauntlets — When Shocker enters, he deals 2 damage to

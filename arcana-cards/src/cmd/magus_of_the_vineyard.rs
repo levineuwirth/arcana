@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Vineyard — `{G}` 1/1 green Human Wizard. "At the beginning
 //! of each player's first main phase, that player adds {G}{G}."
 

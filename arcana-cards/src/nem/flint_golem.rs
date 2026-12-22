@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flint Golem — `{4}` 2/3 colorless Artifact Creature — Golem.
 //! "Whenever this creature becomes blocked, defending player mills three
 //! cards."

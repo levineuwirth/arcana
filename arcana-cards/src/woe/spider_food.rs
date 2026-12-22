@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider Food — `{2}{G}` sorcery. "Destroy up to one target
 //! artifact, enchantment, or creature with flying. Create a Food
 //! token."

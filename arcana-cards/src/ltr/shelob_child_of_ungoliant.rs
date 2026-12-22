@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shelob, Child of Ungoliant — `{4}{B}{G}` 8/8 Legendary Spider Demon with
 //! Deathtouch and Ward {2}.
 //!

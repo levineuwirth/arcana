@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riven Turnbull and Princess Lucrezia — `{5}{U}{B}` 10/11 legendary blue/black
 //! Human Advisor Wizard. "{T}: Add {U}{B}."
 

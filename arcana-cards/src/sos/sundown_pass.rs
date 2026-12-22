@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sundown Pass — nonbasic land (Crimson Vow, 2021).
 //! "This land enters tapped unless you control two or more other
 //! lands." and "{T}: Add {R} or {W}." The slow-land condition ("unless

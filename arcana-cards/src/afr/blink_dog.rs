@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blink Dog — `{2}{W}` 1/1 Dog with Double strike.
 //! Teleport — {3}{W}: This creature phases out.
 //!

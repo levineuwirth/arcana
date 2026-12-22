@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lovestruck Beast // Heart's Desire — `{2}{G}` // `{G}` green Adventure creature.
 //! Creature: 5/5 Beast Noble. "This creature can't attack unless you control a 1/1 creature."
 //! Adventure (Heart's Desire — Sorcery): Create a 1/1 white Human creature token.

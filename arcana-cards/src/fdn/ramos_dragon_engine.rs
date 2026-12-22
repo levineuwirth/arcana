@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ramos, Dragon Engine — `{6}` 4/4 Legendary Artifact Creature Dragon
 //! with Flying.
 //! "Whenever you cast a spell, put a +1/+1 counter on Ramos for each of

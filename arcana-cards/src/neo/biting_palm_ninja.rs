@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Biting-Palm Ninja — `{2}{B}` 3/3 Human Ninja.
 //!
 //! Oracle:

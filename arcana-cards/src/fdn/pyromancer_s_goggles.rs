@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyromancer's Goggles — `{5}` legendary artifact.
 //! "{T}: Add {R}. When that mana is spent to cast a red instant or sorcery
 //! spell, copy that spell and you may choose new targets for the copy."

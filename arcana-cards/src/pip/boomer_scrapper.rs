@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boomer Scrapper — `{1}{B}{R}` 1/1 Human Soldier.
 //! Whenever this creature enters or attacks, you lose 1 life and create a
 //! Junk token.

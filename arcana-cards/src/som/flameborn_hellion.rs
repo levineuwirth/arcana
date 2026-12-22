@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flameborn Hellion — `{5}{R}` 5/4 Hellion with Haste.
 //!
 //! Oracle:

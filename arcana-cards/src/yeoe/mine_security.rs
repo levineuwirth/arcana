@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mine Security — `{1}{R}` 3/1 Kavu Soldier with Trample.
 //!
 //! "When this creature enters, conjure a card named Flametongue Kavu

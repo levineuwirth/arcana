@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mephidross Slime — `{1}{B}{G}` 3/3 Phyrexian Ooze.
 //!
 //! Trample.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deft Dismissal — `{3}{W}` instant. "Deft Dismissal deals 3 damage divided
 //! as you choose among one, two, or three target attacking or blocking creatures."
 //!

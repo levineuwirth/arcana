@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glen Elendra Pranksters — `{3}{U}` 1/3 Faerie Wizard with Flying.
 //!
 //! Oracle:

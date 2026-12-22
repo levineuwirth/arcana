@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blackcleave Cliffs — nonbasic land (fast land).
 //! "This land enters tapped unless you control two or fewer other
 //! lands." and "{T}: Add {B} or {R}." The fast-land condition is wired

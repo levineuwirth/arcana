@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Endangered Armodon — `{2}{G}{G}` 4/5 green Elephant.
 //! "When you control a creature with toughness 2 or less, sacrifice this creature."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! High Priest of Penance — `{W}{B}` 1/1 white-black creature (Human Cleric).
 //! "Whenever this creature is dealt damage, you may destroy target nonland
 //! permanent."

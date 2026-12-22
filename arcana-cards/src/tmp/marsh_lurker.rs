@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marsh Lurker — `{3}{B}` 3/2 Creature — Beast.
 //! `Sacrifice a Swamp: This creature gains fear until end of turn.`
 //! NOTE: "Sacrifice a Swamp" — ActivationCost.sacrifice = true sacrifices SELF.

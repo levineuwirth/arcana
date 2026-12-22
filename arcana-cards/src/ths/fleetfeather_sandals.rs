@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fleetfeather Sandals — `{2}` artifact — Equipment.
 //! "Equipped creature has flying and haste. Equip {2}."
 //! The Equip half is wired via `with_equip`; the flying and haste

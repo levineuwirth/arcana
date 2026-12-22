@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Muse Drake — `{3}{U}` 1/3 Drake with Flying.
 //! "When this creature enters, draw a card."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master of the Pearl Trident — `{U}{U}` 2/2 blue Merfolk.
 //!
 //! "Other Merfolk creatures you control get +1/+1 and have islandwalk."

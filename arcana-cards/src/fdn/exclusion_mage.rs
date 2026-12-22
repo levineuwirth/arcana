@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exclusion Mage — `{2}{U}` 2/2 blue Creature — Human Wizard.
 //! "When this creature enters, return target creature an opponent controls
 //! to its owner's hand."

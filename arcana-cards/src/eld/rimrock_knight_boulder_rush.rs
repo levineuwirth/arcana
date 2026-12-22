@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rimrock Knight // Boulder Rush — `{1}{R}` / `{R}` Adventure
 //!
 //! Creature: `{1}{R}` Creature — Dwarf Knight (3/1)

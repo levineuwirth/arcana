@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Regal Bloodlord — `{3}{W}{B}` 2/4 Vampire Soldier with Flying.
 //! At the beginning of each end step, if you gained life this turn, create a
 //! 1/1 black Bat creature token with flying.

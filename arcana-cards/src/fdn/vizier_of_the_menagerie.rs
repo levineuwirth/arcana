@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vizier of the Menagerie — `{3}{G}` 3/4 Snake Cleric.
 //!
 //! Oracle (all three are continuous/permission statics with no engine

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clifftop Lookout — `{2}{G}` 1/2 green Frog Scout.
 //! Reach.
 //! When this creature enters, reveal cards from the top of your library

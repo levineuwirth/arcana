@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glimmervoid — nonbasic land (Mirrodin, 2003).
 //! "At the beginning of the end step, if you control no artifacts, sacrifice
 //! this land."

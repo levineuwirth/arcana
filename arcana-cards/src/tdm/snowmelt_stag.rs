@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snowmelt Stag — `{3}{U}` 2/5 blue Creature — Elemental Elk.
 //! Vigilance.
 //! "During your turn, this creature has base power and toughness 5/2." (static)

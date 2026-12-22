@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathcap Cultivator — `{1}{G}` 2/1 Human Druid.
 //! "{T}: Add {B} or {G}." — a two-color mana CHOICE; the demonstrated AddMana
 //! primitive only emits a fixed pool, so the color choice is a GAP.

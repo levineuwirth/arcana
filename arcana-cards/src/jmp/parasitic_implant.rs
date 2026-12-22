@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Parasitic Implant — `{3}{B}` enchantment — Aura.
 //! "Enchant creature. At the beginning of your upkeep, enchanted
 //! creature's controller sacrifices it and you create a 1/1 colorless

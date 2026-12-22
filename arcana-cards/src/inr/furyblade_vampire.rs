@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furyblade Vampire — `{1}{R}` 1/2 red Vampire Berserker with Trample.
 //! "At the beginning of combat on your turn, you may discard a card. If
 //! you do, this creature gets +3/+0 until end of turn." The pump is gated

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roadside Reliquary — nonbasic land.
 //! "{T}: Add {C}." and "{2}, {T}, Sacrifice this land: Draw a card if you
 //! control an artifact. Draw a card if you control an enchantment." The two

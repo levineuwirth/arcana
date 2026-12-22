@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Centaur Safeguard — `{2}{G/W}` 3/1 green/white Centaur Warrior.
 //! "When this creature dies, you may gain 3 life." wired as a SelfDies
 //! trigger. The "may" is a beneficial, no-downside life gain, emitted

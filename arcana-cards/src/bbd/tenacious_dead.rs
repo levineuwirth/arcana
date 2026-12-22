@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tenacious Dead — `{B}` 1/1 black Skeleton Warrior.
 //! "When this creature dies, you may pay {1}{B}. If you do, return it to the battlefield tapped under its owner's control."
 

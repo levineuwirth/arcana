@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Humbling Elder — `{U}` 1/2 Creature — Human Monk.
 //! Flash.
 //! "When this creature enters, target creature an opponent controls gets -2/-0

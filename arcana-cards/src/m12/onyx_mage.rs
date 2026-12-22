@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Onyx Mage — `{1}{B}` 2/1 black Human Wizard. "{1}{B}: Target creature
 //! you control gains deathtouch until end of turn."
 

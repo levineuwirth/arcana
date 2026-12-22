@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectra Ward — `{3}{W}{W}` enchantment — Aura (M15).
 //! "Enchant creature. Enchanted creature gets +2/+2 and has protection
 //!  from each color. This effect doesn't remove Auras."

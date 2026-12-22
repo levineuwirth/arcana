@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Skirmisher — `{W}` 1/1 Bird Warrior with Flying.
 //!
 //! # Rules references

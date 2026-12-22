@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Body of Knowledge — `{3}{U}{U}` Avatar with */* power and toughness.
 //! P/T are each equal to the number of cards in your hand (CDA — GAP'd).
 //! You have no maximum hand size (static — GAP'd).

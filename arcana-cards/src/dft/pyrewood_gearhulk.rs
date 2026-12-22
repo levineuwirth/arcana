@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyrewood Gearhulk — `{2}{R}{R}{G}{G}` 7/7 Artifact Creature — Construct.
 //!
 //! Vigilance, menace.

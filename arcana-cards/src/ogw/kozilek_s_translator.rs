@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kozilek's Translator — `{4}{B}` 3/5 Eldrazi Drone.
 //! Devoid (this card has no color).
 //! Pay 1 life: Add {C}. Activate only once each turn.

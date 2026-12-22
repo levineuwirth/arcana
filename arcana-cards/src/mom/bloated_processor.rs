@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloated Processor — `{2}{B}` 3/2 Phyrexian. "Sacrifice another
 //! Phyrexian: Put a +1/+1 counter on this creature." "When this creature
 //! dies, incubate X, where X is its power."

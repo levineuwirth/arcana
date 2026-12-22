@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slimefoot, the Stowaway — `{1}{B}{G}` 2/3 Legendary Fungus.
 //! "Whenever a Saproling you control dies, Slimefoot deals 1 damage to each
 //!  opponent and you gain 1 life."

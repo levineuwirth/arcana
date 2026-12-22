@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! State-based actions per CR 704.5.
 //!
 //! Phase 1 Task #14. Depends on tasks 4 (objects), 5 (events),

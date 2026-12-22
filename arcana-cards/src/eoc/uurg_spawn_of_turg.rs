@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uurg, Spawn of Turg — `{B}{B}{G}` */5 Legendary Frog Beast.
 //! "Uurg's power is equal to the number of land cards in your graveyard"
 //!      — a power-defining static (CDA) installed as a Layer 7a self-CDA on

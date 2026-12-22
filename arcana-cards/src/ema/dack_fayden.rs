@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dack Fayden — `{1}{U}{R}` Legendary Planeswalker — Dack, starting loyalty 3.
 //! Colors R/U.
 //!

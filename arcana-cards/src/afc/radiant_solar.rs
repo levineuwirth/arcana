@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radiant Solar — `{5}{W}` 3/6 Angel with Flying and Lifelink.
 //! "Whenever this creature or another nontoken creature you control
 //! enters, venture into the dungeon."

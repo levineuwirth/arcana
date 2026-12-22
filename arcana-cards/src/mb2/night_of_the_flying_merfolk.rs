@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Night of the Flying Merfolk
 //!
 //! {2}{U} Enchantment — Saga

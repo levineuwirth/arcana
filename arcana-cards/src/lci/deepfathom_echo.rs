@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deepfathom Echo — `{2}{G}{U}` 4/4 green/blue Merfolk Spirit.
 //! "At the beginning of combat on your turn, this creature explores. Then you may have it become a copy of another creature you control until end of turn."
 //! GAP: "become a copy of another creature you control until end of turn" — no Effect::CopyPermanent with "until end of turn" or "become a copy of self".

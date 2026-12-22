@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timely Ward — `{2}{W}` enchantment — Aura.
 //! "You may cast this spell as though it had flash if it targets a
 //! commander. Enchant creature. Enchanted creature has indestructible."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moorland Inquisitor — `{1}{W}` 2/2 Human Soldier.
 //! `{2}{W}: This creature gains first strike until end of turn.`
 

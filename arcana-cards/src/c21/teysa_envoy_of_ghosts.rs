@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teysa, Envoy of Ghosts — `{5}{W}{B}` 4/4 Legendary Human Advisor.
 //! "Vigilance, protection from creatures."
 //! "Whenever a creature deals combat damage to you, destroy that

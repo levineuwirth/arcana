@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Icefall Regent — `{3}{U}{U}` 4/3 Dragon with Flying.
 //!
 //! * Flying.

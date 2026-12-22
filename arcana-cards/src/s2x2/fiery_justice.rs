@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fiery Justice — `{R}{G}{W}` sorcery. "Fiery Justice deals 5 damage
 //! divided as you choose among any number of targets. Target opponent
 //! gains 5 life."

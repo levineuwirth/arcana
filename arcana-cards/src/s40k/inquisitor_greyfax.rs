@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inquisitor Greyfax — `{1}{W}{U}{B}` 3/3 Legendary Creature — Human Inquisitor.
 //!
 //! Vigilance.

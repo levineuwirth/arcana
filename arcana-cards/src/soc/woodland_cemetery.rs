@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodland Cemetery — nonbasic land (Innistrad, 2011).
 //! "This land enters tapped unless you control a Swamp or a Forest."
 //! and "{T}: Add {B} or {G}."

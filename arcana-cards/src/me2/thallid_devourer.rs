@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thallid Devourer — `{1}{G}{G}` 2/2 Fungus.
 //!
 //! Oracle:

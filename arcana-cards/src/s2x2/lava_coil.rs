@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lava Coil deals 4 damage and replaces the creature’s death with exile this turn.
 
 use arcana_core::effects::Effect;

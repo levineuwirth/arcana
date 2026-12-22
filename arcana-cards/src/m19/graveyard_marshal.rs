@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Graveyard Marshal — `{B}{B}` 3/2 black Zombie Soldier.
 //! "{2}{B}, Exile a creature card from your graveyard: Create a tapped 2/2
 //! black Zombie creature token."

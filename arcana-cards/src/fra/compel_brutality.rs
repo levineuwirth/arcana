@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Compel Brutality — `{1}{G}` Instant.
 //! "Choose one —
 //! • Target creature you control deals damage equal to its power to target

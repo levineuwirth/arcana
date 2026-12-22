@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lorthos, the Tidemaker — `{5}{U}{U}{U}` 8/8 legendary blue Octopus.
 //! "Whenever Lorthos attacks, you may pay {8}. If you do, tap up to
 //! eight target permanents. Those permanents don't untap during their

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harvest Mage — `{G}` 1/1 green Human Spellshaper. "{G}, {T}, Discard a card:
 //! Until end of turn, if you tap a land for mana, it produces one mana of a color
 //! of your choice instead."

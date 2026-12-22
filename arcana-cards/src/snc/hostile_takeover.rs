@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hostile Takeover — `{2}{U}{B}{R}` sorcery. "Up to one target
 //! creature has base power and toughness 1/1 until end of turn. Up to
 //! one other target creature has base power and toughness 4/4 until

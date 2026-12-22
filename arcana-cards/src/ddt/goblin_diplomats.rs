@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Diplomats — `{1}{R}` 2/1 Goblin.
 //! `{T}:` Each creature attacks this turn if able.
 //! Wired as a board-wide must-attack (CR 508.1a) over every creature with

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malakir Familiar — `{2}{B}` 2/1 Bat with Flying and Deathtouch.
 //! "Whenever you gain life, this creature gets +1/+1 until end of turn."
 

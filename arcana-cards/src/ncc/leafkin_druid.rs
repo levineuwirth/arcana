@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leafkin Druid — `{1}{G}` 0/3 green Elemental Druid.
 //! `{T}: Add {G}. If you control four or more creatures, add {G}{G} instead.`
 

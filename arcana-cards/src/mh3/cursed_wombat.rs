@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cursed Wombat — `{B}{G}` 2/3 Nightmare Wombat.
 //!
 //! Oracle:

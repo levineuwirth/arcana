@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chub Toad — `{2}{G}` 1/1 green Frog. "Whenever this creature blocks or becomes
 //! blocked, it gets +2/+2 until end of turn."
 //! SelfBlocks trigger (covers both blocks and being blocked is approximated).

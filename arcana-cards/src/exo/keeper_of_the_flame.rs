@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keeper of the Flame — `{R}{R}` 1/2 red Human Wizard.
 //! "{R}, {T}: Choose target opponent who has more life than you do. This creature
 //! deals 2 damage to that player."

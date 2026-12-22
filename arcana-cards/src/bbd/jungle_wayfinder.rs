@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jungle Wayfinder — `{2}{G}` 3/3 green Elf Warrior. "When this
 //! creature enters, each player may search their library for a basic
 //! land card, reveal it, put it into their hand, then shuffle."

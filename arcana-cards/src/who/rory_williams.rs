@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rory Williams — `{W}{U}` 3/3 Legendary Human Soldier.
 //! First strike, lifelink. Partner with Amy Pond. "The Last Centurion":
 //! a cast-from-anywhere-but-exile trigger that exiles it with three time

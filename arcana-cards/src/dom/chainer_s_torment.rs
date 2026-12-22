@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chainer's Torment — `{3}{B}` black Enchantment — Saga.
 //! I, II — Deal 2 damage to each opponent and gain 2 life.
 //! III — Create an X/X black Nightmare Horror creature token where X is half your life total

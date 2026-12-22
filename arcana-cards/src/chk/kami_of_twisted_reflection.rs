@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of Twisted Reflection — `{1}{U}{U}` 2/2 Spirit.
 //! `Sacrifice this creature:` Return target creature you control to its
 //! owner's hand.

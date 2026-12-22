@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Druid of the Anima — `{1}{G}` 1/1 green Elf Druid.
 //! "{T}: Add {R}, {G}, or {W}."
 //! GAP: "any of three specific colors" choice — player picks R, G, or W.

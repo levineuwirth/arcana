@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oko, the Ringleader — `{2}{G}{U}` legendary planeswalker, starting
 //! loyalty 4. Subtype Oko, colors green + blue.
 //!

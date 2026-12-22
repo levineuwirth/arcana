@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hill Gigas — `{4}{R}{R}` 5/4 Giant with Trample and Haste.
 //! "Mountaincycling {2} ({2}, Discard this card: Search your library for a
 //! Mountain card, reveal it, put it into your hand, then shuffle.)"

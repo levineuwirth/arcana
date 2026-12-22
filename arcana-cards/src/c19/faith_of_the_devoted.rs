@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faith of the Devoted — `{2}{B}` enchantment.
 //! "Whenever you cycle or discard a card, you may pay {1}. If you do,
 //! each opponent loses 2 life and you gain 2 life."

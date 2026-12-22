@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Neglected Manor — nonbasic land (Wilds of Eldraine, 2023).
 //! "This land enters tapped unless a player has 13 or less life." and
 //! "{T}: Add {W} or {B}." The conditional enters-tapped ("unless a player

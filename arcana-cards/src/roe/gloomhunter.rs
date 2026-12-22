@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gloomhunter — `{2}{B}` 2/1 Bat with Flying.
 //!
 //! # Rules references

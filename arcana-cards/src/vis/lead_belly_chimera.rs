@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lead-Belly Chimera — `{4}` 2/2 Artifact Creature — Chimera.
 //! Trample.
 //! "Sacrifice this creature: Put a +2/+2 counter on target Chimera creature.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keldon Marauders — `{1}{R}` 3/3 Human Warrior.
 //!
 //! "Vanishing 2

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Envoy — `{2}{B}` 1/4 Vampire Cleric Ally with Flying.
 //! "Whenever this creature becomes tapped, you gain 1 life."
 

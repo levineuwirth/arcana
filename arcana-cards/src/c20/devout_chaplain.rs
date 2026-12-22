@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devout Chaplain — `{2}{W}` 2/2 Human Cleric.
 //! `{T}, Tap two untapped Humans you control:` Exile target artifact or
 //! enchantment.

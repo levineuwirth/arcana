@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corrupted Resolve — `{1}{U}` instant. "Counter target spell if its
 //! controller is poisoned." We can target any spell; the
 //! poison-condition gate is not expressible.

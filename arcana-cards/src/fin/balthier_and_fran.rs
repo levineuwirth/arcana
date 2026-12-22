@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balthier and Fran — `{1}{R}{G}` 4/3 Legendary Human Rabbit with Reach.
 //!
 //! Oracle:

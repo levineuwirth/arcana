@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Kelp — `{U}{U}` 0/3 Plant Wall with Defender.
 //!
 //! "{U}{U}, {T}: Create a 0/1 blue Plant Wall creature token with defender

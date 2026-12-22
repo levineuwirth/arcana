@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawnbreak Reclaimer — `{4}{W}{W}` 5/5 Angel with Flying.
 //! At the beginning of your end step, you choose a creature card in an
 //! opponent's graveyard and that player chooses one in your graveyard;

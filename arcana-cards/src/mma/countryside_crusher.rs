@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Countryside Crusher — `{1}{R}{R}` 3/3 red Giant Warrior.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rise from the Tides — `{5}{U}` sorcery. "Create a tapped 2/2 black
 //! Zombie creature token for each instant and sorcery card in your
 //! graveyard."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Motherlode, Excavator — `{3}{R}{R}` 5/5 Legendary Artifact Creature.
 //! "When The Motherlode enters, choose target opponent. You get an amount of
 //! {E} (energy counters) equal to the number of nonbasic lands that player

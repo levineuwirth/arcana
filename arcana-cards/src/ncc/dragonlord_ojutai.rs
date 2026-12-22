@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragonlord Ojutai — `{3}{W}{U}` Legendary 5/4 Elder Dragon with Flying.
 //! "Dragonlord Ojutai has hexproof as long as it's untapped."
 //! "Whenever Dragonlord Ojutai deals combat damage to a player, look at the top

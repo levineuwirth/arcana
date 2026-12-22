@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terra Eternal — `{2}{W}` enchantment. "All lands have
 //! indestructible."
 //!

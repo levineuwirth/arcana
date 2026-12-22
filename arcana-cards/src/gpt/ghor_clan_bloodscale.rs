@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghor-Clan Bloodscale — `{3}{R}` 2/1 red Lizard Warrior.
 //! First strike.
 //! {3}{G}: This creature gets +2/+2 until end of turn. Activate only once

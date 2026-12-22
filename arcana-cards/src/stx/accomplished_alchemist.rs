@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Accomplished Alchemist — `{3}{G}` 2/5 Elf Druid.
 //! "{T}: Add one mana of any color. {T}: Add X mana of any one color, where X
 //! is the amount of life you gained this turn."

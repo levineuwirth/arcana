@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viper's Kiss — `{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -1/-1, and its activated
 //!  abilities can't be activated."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arena Rector — `{3}{W}` 1/2 white Human Cleric.
 //! "When this creature dies, you may exile it. If you do, search your library for a
 //! planeswalker card, put it onto the battlefield, then shuffle."

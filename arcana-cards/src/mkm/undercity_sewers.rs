@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undercity Sewers — nonbasic land, subtypes Island Swamp (Murders
 //! at Karlov Manor, 2024). "({T}: Add {U} or {B}.) This land enters
 //! tapped. When this land enters, surveil 1." Enters tapped, two mana

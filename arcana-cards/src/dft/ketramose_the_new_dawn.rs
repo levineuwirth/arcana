@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ketramose, the New Dawn — `{1}{W}{B}` 4/4 Legendary God.
 //! "Menace, lifelink, indestructible.
 //!  Ketramose can't attack or block unless there are seven or more cards in

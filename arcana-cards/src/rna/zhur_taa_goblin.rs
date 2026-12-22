@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zhur-Taa Goblin — `{R}{G}` 2/2 Goblin Berserker with Riot.
 //! Ravnica Allegiance common; a Gruul Riot creature that enters with
 //! either a +1/+1 counter or haste, at the controller's choice.

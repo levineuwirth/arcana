@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alexi, Zephyr Mage — `{3}{U}{U}` 3/3 Legendary blue Human Spellshaper.
 //! "{X}{U}, {T}, Discard two cards: Return X target creatures to their owners' hands."
 //!

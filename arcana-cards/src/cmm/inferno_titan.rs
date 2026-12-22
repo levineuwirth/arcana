@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inferno Titan — `{4}{R}{R}` 6/6 Giant.
 //!
 //! "{R}: This creature gets +1/+0 until end of turn." — activated pump.

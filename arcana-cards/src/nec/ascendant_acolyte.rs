@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ascendant Acolyte — `{4}{G}` 1/1 Human Monk.
 //! "This creature enters with a +1/+1 counter on it for each +1/+1 counter
 //! among other creatures you control." (modeled as an ETB trigger that adds

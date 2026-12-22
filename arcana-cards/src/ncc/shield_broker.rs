@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shield Broker — `{3}{U}{U}` 3/4 blue creature. "When this creature
 //! enters, put a shield counter on target noncommander creature you don't
 //! control. You gain control of that creature for as long as it has a shield

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rain-Slicked Copse — nonbasic land — Forest Island (Edge of
 //! Eternities, 2025). "({T}: Add {G} or {U}.) This land enters
 //! tapped. Cycling {2}." Enters-tapped dual with a two-color mana

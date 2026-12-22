@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Lord Ozai — `{3}{B}` 4/4 Legendary Creature — Human Noble.
 //!
 //! * Whenever Fire Lord Ozai attacks, you may sacrifice another creature. If

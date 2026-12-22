@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauntless Aven — `{2}{W}` 2/1 Bird Warrior with Flying.
 //! "Whenever this creature attacks, untap target creature you control."
 

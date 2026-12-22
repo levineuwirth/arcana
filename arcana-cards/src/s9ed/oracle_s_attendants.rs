@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oracle's Attendants — `{3}{W}` 1/5 white Human Soldier.
 //! "{T}: All damage that would be dealt to target creature this turn by a source of
 //! your choice is dealt to this creature instead."

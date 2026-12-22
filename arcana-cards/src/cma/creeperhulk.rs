@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Creeperhulk — `{3}{G}{G}` 5/5 Plant Elemental with Trample.
 //! `{1}{G}: Until end of turn, target creature you control has base power
 //! and toughness 5/5 and gains trample.`

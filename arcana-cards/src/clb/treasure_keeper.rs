@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treasure Keeper — `{4}` 3/3 colorless Artifact Creature — Construct.
 //! "When this creature dies, reveal cards from the top of your library until you reveal a nonland
 //! card with mana value 3 or less. You may cast that card without paying its mana cost. Put all

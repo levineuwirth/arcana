@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silken Strength — `{1}{G}` enchantment — Aura. Flash.
 //! "Enchant creature or Vehicle. When this Aura enters, untap enchanted
 //! permanent. Enchanted permanent gets +1/+2 and has reach."

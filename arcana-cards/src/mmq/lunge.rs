@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lunge — `{2}{R}` instant. "Lunge deals 2 damage to target creature and 2
 //! damage to target player or planeswalker."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grizzled Wolverine — `{1}{R}{R}` 2/2 red Wolverine.
 //! "{R}: This creature gets +2/+0 until end of turn. Activate only during
 //! the declare blockers step, only if at least one creature is blocking this

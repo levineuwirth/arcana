@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kazandu Blademaster — `{W}{W}` 1/1 Human Soldier Ally.
 //! "First strike, vigilance.
 //!  Whenever this creature or another Ally you control enters, you may

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cavalry Master — `{2}{W}{W}` 3/3 Human Knight with Flanking.
 //! "Other creatures you control with flanking have flanking" is a static
 //! ability-granting effect (GAP'd).

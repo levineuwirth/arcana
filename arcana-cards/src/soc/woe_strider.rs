@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woe Strider — `{2}{B}` 3/2 Horror.
 //! "When this creature enters, create a 0/1 white Goat creature token."
 //! "Sacrifice another creature: Scry 1."

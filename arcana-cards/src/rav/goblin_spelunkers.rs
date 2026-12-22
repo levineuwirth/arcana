@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Spelunkers — `{2}{R}` 2/2 Goblin Warrior with Mountainwalk.
 //! Tenth Edition common; a small red creature that can't be blocked
 //! as long as the defending player controls a Mountain.

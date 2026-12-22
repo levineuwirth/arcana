@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kor Spiritdancer — `{1}{W}` 0/2 Kor Wizard.
 //! "This creature gets +2/+2 for each Aura attached to it."; "Whenever you cast
 //!  an Aura spell, you may draw a card."

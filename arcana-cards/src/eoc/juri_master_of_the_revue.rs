@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Juri, Master of the Revue — `{B}{R}` 1/1 Legendary Human Shaman.
 //! "Whenever you sacrifice a permanent, put a +1/+1 counter on Juri.
 //!  When Juri dies, it deals damage equal to its power to any target."

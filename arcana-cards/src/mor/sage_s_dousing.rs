@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage's Dousing — `{2}{U}` Kindred Instant — Wizard. "Counter
 //! target spell unless its controller pays {3}. If you control a
 //! Wizard, draw a card."

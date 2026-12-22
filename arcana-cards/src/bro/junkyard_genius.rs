@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Junkyard Genius — `{1}{B}{R}` 2/2 Human Artificer.
 //! "When this creature enters, create a tapped Powerstone token."
 //!  (token minted; the "enters tapped" rider is GAP'd.)

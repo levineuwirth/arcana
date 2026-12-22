@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feral Krushok — vanilla 5/4 green creature for `{4}{G}`.
 //! A Beast with no abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Webspinner Cuff — `{2}{G}` 1/4 Artifact Creature — Equipment Spider, Reach.
 //! Equipped creature gets +1/+4 and has reach (equip static — GAP).
 //! Reconfigure {4} (GAP — not an expressible keyword/ability).

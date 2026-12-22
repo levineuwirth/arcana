@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Amplimancer — `{1}{G}` 2/2 green Elf Druid.
 //! `{4}{G}: Double this creature's power and toughness until end of turn.`
 //! GAP: "double power and toughness" not modeled; using script::power_of to compute absolute values and SetBasePT.

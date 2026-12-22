@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crown of the Ages — `{2}` artifact (Ice Age, 1995).
 //! "{4}, {T}: Attach target Aura attached to a creature to another
 //! creature."

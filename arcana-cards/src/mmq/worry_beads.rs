@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Worry Beads — `{3}` Artifact.
 //! "At the beginning of each player's upkeep, that player mills a card."
 //!

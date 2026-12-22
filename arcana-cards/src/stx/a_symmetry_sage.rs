@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Symmetry Sage — `{U}` 0/3 Human Wizard with Flying.
 //! Magecraft — "Whenever you cast or copy an instant or sorcery spell, target
 //! creature you control has base power 3 until end of turn."

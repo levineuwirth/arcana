@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captain America, First Avenger — `{R}{W}{U}` 4/4 Legendary Human
 //! Soldier Hero.
 //! Throw ... — "{3}, Unattach an Equipment from Captain America: He deals

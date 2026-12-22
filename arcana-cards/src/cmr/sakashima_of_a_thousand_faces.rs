@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sakashima of a Thousand Faces — `{3}{U}` 3/1 Legendary Creature —
 //! Human Rogue.
 //!

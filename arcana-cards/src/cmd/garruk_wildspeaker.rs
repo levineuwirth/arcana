@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garruk Wildspeaker — `{2}{G}{G}` Legendary Planeswalker — Garruk, starting loyalty 3.
 //!
 //! +1: Untap two target lands.

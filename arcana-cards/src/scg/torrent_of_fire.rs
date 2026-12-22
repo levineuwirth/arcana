@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torrent of Fire — `{3}{R}{R}` sorcery. "Torrent of Fire deals damage to
 //! any target equal to the greatest mana value among permanents you control."
 

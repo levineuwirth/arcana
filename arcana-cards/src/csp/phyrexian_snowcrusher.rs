@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Snowcrusher — `{6}` 6/5 Snow Artifact Creature — Phyrexian Juggernaut.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakeclaw Gargantuan — `{2}{R}{G}{W}` 5/3 Beast.
 //! `{1}: Target creature with power 5 or greater gains first strike until end of turn.`
 

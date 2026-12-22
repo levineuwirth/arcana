@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Old Guard — `{1}{W}` 2/1 white Artifact Creature — Cyborg Soldier.
 //! "{W}, {T}: Tap target creature without reminder text."
 //! GAP: "without reminder text" target restriction — not expressible in ObjectFilter.

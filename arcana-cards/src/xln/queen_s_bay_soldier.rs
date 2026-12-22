@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Queen's Bay Soldier — vanilla 2/2 black creature for `{1}{B}`.
 //! Vampire Soldier with no abilities; pure stats.
 

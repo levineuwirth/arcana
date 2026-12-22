@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hungering Hydra — `{X}{G}` 0/0 Hydra.
 //!
 //! Oracle:

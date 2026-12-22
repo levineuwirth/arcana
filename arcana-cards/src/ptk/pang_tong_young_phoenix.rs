@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pang Tong, "Young Phoenix" — `{1}{W}{W}` 1/2 legendary white Human Advisor.
 //! "{T}: Target creature gets +0/+2 until end of turn. Activate only during
 //! your turn, before attackers are declared."

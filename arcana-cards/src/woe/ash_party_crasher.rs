@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ash, Party Crasher — `{R}{W}` 2/2 Legendary Human Peasant with Haste.
 //! Celebration — "Whenever Ash attacks, if two or more nonland permanents
 //! entered the battlefield under your control this turn, put a +1/+1

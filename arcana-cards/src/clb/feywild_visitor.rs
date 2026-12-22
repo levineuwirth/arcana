@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feywild Visitor — `{2}{U}` Legendary Enchantment — Background.
 //! "Commander creatures you own have 'Whenever one or more nontoken
 //! creatures you control deal combat damage to a player, you create a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spellskite — `{2}` 0/4 colorless Artifact Creature — Phyrexian Horror.
 //! "{U/P}: Change a target of target spell or ability to this creature."
 //!

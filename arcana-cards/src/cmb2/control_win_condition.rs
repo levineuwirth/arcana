@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Control Win Condition — `{4}{U}{U}` */* blue Whale.
 //!
 //! Oracle:

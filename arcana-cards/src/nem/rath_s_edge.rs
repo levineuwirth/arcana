@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rath's Edge — Legendary Land.
 //! "{T}: Add {C}." and "{4}, {T}, Sacrifice a land: Rath's Edge deals 1
 //! damage to any target."

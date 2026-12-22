@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plover Knights — `{3}{W}{W}` 3/3 Kithkin Knight with Flying and First Strike.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sierra, Nuka's Biggest Fan — `{3}{W}` 3/4 Legendary Human Citizen.
 //!
 //! Oracle:

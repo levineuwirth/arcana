@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shriek, Treblemaker — `{2}{B/R}` 2/3 Legendary Creature — Mutant Villain.
 //!
 //! Oracle:

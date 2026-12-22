@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Llanowar Vanguard — `{2}{G}` 1/1 green Dryad.
 //! "{T}: This creature gets +0/+4 until end of turn."
 

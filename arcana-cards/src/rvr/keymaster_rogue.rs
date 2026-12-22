@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keymaster Rogue — `{3}{U}` 3/2 Human Rogue.
 //! This creature can't be blocked.
 //! When this creature enters, return a creature you control to its owner's hand.

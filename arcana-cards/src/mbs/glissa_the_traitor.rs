@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glissa, the Traitor — `{B}{G}{G}` 3/3 Legendary Phyrexian Zombie Elf.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ripples of Undeath — `{1}{B}` enchantment.
 //! "At the beginning of your first main phase, mill three cards. Then
 //! you may pay {1} and 3 life. If you do, put a card from among those

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ox of Agonas — `{3}{R}{R}` 4/2 Ox.
 //! * "When this creature enters, discard your hand, then draw three cards."
 //!   (triggered)

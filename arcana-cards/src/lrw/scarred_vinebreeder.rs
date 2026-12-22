@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scarred Vinebreeder — `{1}{B}` 1/1 Elf Shaman.
 //! `{2}{B}, Exile an Elf card from your graveyard: This creature gets +3/+3 until end of turn.`
 

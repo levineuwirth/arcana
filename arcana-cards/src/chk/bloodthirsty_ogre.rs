@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodthirsty Ogre — `{2}{B}` 3/1 Creature — Ogre Warrior Shaman.
 //! {T}: Put a devotion counter on this creature.
 //! {T}: Target creature gets -X/-X until end of turn, where X is the

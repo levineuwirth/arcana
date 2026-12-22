@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk Spy — `{U}` 1/1 Creature — Merfolk Rogue.
 //! "Islandwalk
 //!  Whenever this creature deals combat damage to a player, that player reveals

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bohn, Beguiling Balladeer — `{1}{U}{R}` Legendary 3/3 Creature — Human Bard.
 //! "Each nonland card in your hand without foretell has foretell. Its foretell
 //!  cost is equal to its mana cost reduced by {2}."

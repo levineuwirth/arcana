@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Setting a scenario up and playing it through.
 //!
 //! Moves go through [`legal_actions`], as any other host's do: a move is

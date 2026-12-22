@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greenbelt Rampager — `{G}` 3/4 Elephant.
 //! When this creature enters, pay {E}{E}. If you can't, return it to hand and get {E}.
 //! GAP: Energy counter mechanic not in catalog; emitting ReturnToHand as approximation.

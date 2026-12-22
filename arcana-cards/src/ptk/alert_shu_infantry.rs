@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alert Shu Infantry — `{2}{W}` 2/2 Human Soldier with Vigilance.
 //!
 //! # Rules references

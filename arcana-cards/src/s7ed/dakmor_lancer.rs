@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dakmor Lancer — `{4}{B}{B}` 3/3 black Human Knight. "When this creature enters,
 //! destroy target nonblack creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cybermat — `{2}` 2/1 Artifact Creature — Robot with Skulk.
 //! "Whenever this creature attacks and isn't blocked, it gets +X/+0
 //! until end of turn, where X is the number of attacking artifact

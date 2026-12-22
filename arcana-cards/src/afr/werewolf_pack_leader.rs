@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Werewolf Pack Leader — `{G}{G}` 3/3 Human Werewolf.
 //! Pack tactics — Whenever this creature attacks, if you attacked with
 //! creatures with total power 6 or greater this combat, draw a card.

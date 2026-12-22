@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sleeping Potion — `{1}{U}` enchantment — Aura (MIR).
 //! "Enchant creature. When Sleeping Potion enters, tap enchanted creature.
 //!  Enchanted creature doesn't untap during its controller's untap step.

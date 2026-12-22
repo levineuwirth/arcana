@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cult Conscript — `{B}` 2/1 Skeleton Warrior.
 //! "This creature enters tapped." — GAP: no enters-tapped primitive in
 //! the available surface.

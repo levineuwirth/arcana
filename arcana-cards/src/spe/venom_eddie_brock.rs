@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venom, Eddie Brock — `{4}{B}{B}` 6/4 Legendary Symbiote Villain. Menace.
 //! "Whenever another creature dies, put a +1/+1 counter on Venom." The "If that creature
 //! was a Villain, draw a card." rider is GAP'd (no subtype-of-dying-object accessor).

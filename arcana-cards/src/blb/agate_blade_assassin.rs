@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agate-Blade Assassin — `{1}{B}` 1/3 black Lizard Assassin creature.
 //! "Whenever this creature attacks, defending player loses 1 life and you gain 1 life."
 

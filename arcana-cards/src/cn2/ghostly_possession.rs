@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghostly Possession — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has flying. Prevent all combat
 //!  damage that would be dealt to and dealt by enchanted creature."

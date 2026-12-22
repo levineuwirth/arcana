@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murderous Rider // Swift End — `{1}{B}{B}` // `{1}{B}{B}` black Adventure creature.
 //! Creature: 2/3 Zombie Knight. Lifelink. When this creature dies, put it on the bottom of its owner's library.
 //! Adventure (Swift End — Instant): Destroy target creature or planeswalker. You lose 2 life.

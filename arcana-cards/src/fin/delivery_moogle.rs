@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Delivery Moogle — `{3}{W}` 3/2 white Moogle with Flying.
 //!
 //! Oracle:

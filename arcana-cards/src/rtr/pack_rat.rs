@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pack Rat — `{1}{B}` */* black Rat.
 //!
 //! * "Pack Rat's power and toughness are each equal to the number of

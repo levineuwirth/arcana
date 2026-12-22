@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Covert Blue Mage — `{2}{U}` 1/1 Legendary Creature — Human Rogue.
 //! If The Covert Blue Mage is your commander, your starting deck can contain
 //! any number of cards beyond the maximum deck size.

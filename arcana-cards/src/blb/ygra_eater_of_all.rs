@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ygra, Eater of All — `{3}{B}{G}` 6/6 Legendary Creature — Elemental
 //! Cat.
 //!

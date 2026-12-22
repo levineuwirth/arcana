@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shinewend — `{1}{W}` 0/0 white Elemental with Flying.
 //!
 //! * Flying — keyword line.

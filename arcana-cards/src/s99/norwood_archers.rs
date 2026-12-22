@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Norwood Archers — `{3}{G}` 3/3 Elf Archer with Reach.
 //!
 //! # Rules references

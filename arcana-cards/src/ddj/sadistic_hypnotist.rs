@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sadistic Hypnotist — `{3}{B}{B}` 2/2 black Human Minion.
 //! `Sacrifice a creature: Target player discards two cards. Activate only as a sorcery.`
 

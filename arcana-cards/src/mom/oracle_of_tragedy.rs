@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oracle of Tragedy — `{1}{U}` 1/3 Human Wizard (blue).
 //! "When this creature enters or dies, choose one —
 //!  • Draw a card, then discard a card.

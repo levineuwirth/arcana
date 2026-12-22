@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coerced to Kill — `{3}{U}{B}` enchantment — Aura.
 //! "Enchant creature. You control enchanted creature. Enchanted creature has base
 //!  power and toughness 1/1, has deathtouch, and is an Assassin in addition to its

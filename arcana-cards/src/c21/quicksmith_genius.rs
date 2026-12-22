@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quicksmith Genius — `{2}{R}` 3/2 red Human Artificer creature. "Whenever
 //! an artifact you control enters, you may discard a card. If you do, draw
 //! a card."

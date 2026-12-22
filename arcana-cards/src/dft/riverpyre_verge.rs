@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riverpyre Verge — Land (Aetherdrift).
 //! "{T}: Add {R}." and "{T}: Add {U}. Activate only if you control an
 //! Island or a Mountain." Two mana abilities; the

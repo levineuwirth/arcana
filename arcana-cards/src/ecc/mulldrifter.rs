@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mulldrifter — `{4}{U}` 2/2 blue Elemental with Flying.
 //! When this creature enters, draw two cards.
 //! Evoke {2}{U} — GAP (Evoke is not in the usable keyword surface).

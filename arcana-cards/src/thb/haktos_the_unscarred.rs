@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haktos the Unscarred — `{R}{R}{W}{W}` Legendary 6/1 Human Warrior.
 //!
 //! * Haktos attacks each combat if able. Wired: a SELF must_attack requirement

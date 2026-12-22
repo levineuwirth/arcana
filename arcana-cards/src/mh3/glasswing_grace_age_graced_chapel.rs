@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glasswing Grace // Age-Graced Chapel — `{3}{W/B}{W/B}` enchantment — Aura
 //! (front face of a modal double-faced card).
 //! Front: "Enchant creature. Enchanted creature gets +2/+2 and has flying

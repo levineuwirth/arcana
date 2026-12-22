@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crawling Barrens — nonbasic land. "{T}: Add {C}." and "{4}: Put two
 //! +1/+1 counters on this land. Then you may have it become a 0/0
 //! Elemental creature until end of turn. It's still a land."

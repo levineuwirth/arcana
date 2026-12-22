@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spawning Breath — `{1}{R}` instant. "Spawning Breath deals 1 damage to
 //! any target. Create a 0/1 colorless Eldrazi Spawn creature token. It has
 //! 'Sacrifice this token: Add {C}.'" The token's mana ability is not

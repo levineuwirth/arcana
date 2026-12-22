@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Athreos, God of Passage — `{1}{W}{B}` 5/4 Legendary Enchantment Creature — God.
 //! Indestructible.
 //! As long as your devotion to white and black is less than seven, Athreos isn't

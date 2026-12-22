@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blind Zealot — `{1}{B}{B}` 2/2 black Phyrexian Human Cleric with
 //! Intimidate.
 //! "Whenever this creature deals combat damage to a player, you may

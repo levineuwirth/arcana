@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Binding Mummy — `{1}{W}` 2/2 white Creature — Zombie.
 //! "Whenever another Zombie you control enters, you may tap target artifact
 //! or creature."

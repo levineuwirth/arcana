@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wasitora, Nekoru Queen — `{2}{B}{R}{G}` 5/4 Legendary Cat Dragon
 //! with Flying and Trample. "Whenever Wasitora deals combat damage to a
 //! player, that player sacrifices a creature of their choice. If the

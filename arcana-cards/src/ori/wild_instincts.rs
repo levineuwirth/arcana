@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Instincts — `{3}{G}` sorcery. "Target creature you control
 //! gets +2/+2 until end of turn. It fights target creature an
 //! opponent controls."

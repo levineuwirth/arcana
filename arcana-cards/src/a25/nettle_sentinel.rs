@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nettle Sentinel — `{G}` 2/2 Elf Warrior.
 //! "This creature doesn't untap during your untap step." (static — GAP'd)
 //! "Whenever you cast a green spell, you may untap this creature."

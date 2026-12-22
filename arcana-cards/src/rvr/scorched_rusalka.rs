@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scorched Rusalka — `{R}` 1/1 red Spirit.
 //! "{R}, Sacrifice a creature: This creature deals 1 damage to target player or planeswalker."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bant Panorama — nonbasic land.
 //! "{T}: Add {C}." and "{1}, {T}, Sacrifice this land: Search your
 //! library for a basic Forest, Plains, or Island card, put it onto the

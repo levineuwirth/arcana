@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glacial Wall — `{2}{U}` 0/7 Wall with Defender.
 //!
 //! # Rules references

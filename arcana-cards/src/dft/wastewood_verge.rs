@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wastewood Verge — nonbasic land (Duskmourn, 2024).
 //! "{T}: Add {G}." and "{T}: Add {B}. Activate only if you control a
 //! Swamp or a Forest."

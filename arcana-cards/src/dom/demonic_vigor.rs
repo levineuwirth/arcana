@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demonic Vigor — `{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1. When enchanted creature
 //!  dies, return that card to its owner's hand."

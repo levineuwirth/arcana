@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mesa Unicorn — `{1}{W}` 2/2 Unicorn with Lifelink.
 //! Damage dealt by this creature also causes you to gain that much life.
 //!

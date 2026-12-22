@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Quartermaster — `{3}{W}{W}` 3/3 Angel Soldier with Flying.
 //! When it enters, put a +1/+1 counter on each of up to two other target
 //! creatures.

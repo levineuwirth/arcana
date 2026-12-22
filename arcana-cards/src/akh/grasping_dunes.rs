@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grasping Dunes — nonbasic land — Desert. "{T}: Add {C}." and
 //! "{1}, {T}, Sacrifice this land: Put a -1/-1 counter on target
 //! creature. Activate only as a sorcery."

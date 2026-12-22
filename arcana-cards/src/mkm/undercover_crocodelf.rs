@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undercover Crocodelf — `{4}{G}{U}` 5/5 Elf Crocodile Detective.
 //! "Whenever this creature deals combat damage to a player,
 //! investigate." (create a Clue token)

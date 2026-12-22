@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Theoretical Necromancer — `{2}{B}` 4/1 Creature — Vampire Warlock.
 //! "{3}{B}, Exile this card from your graveyard: Return another target
 //! creature card from your graveyard to your hand."

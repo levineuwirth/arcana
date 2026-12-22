@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emet-Selch, Unsundered // Hades, Sorcerer of Eld
 //!
 //! Front face (Emet-Selch, Unsundered — {1}{U}{B} Legendary Creature — Elder Wizard, 2/4):

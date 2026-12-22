@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rust-Shield Rampager — `{3}{G}` 4/4 Creature — Raccoon Warrior.
 //!
 //! * Offspring {2} — not in the usable keyword surface; GAP'd.

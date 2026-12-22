@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodline Keeper // Lord of Lineage — `{2}{B}{B}` 3/3 black Vampire with Flying.
 //!
 //! Front face (Bloodline Keeper):

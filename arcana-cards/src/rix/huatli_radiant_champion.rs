@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Huatli, Radiant Champion — `{2}{G}{W}` Legendary Planeswalker — Huatli,
 //! starting loyalty 3.
 //!

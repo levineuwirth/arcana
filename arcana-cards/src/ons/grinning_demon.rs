@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grinning Demon — `{2}{B}{B}` 6/6 Demon.
 //!
 //! At the beginning of your upkeep, you lose 2 life.

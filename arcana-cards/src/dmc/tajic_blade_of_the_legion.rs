@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tajic, Blade of the Legion — `{2}{R}{W}` 2/2 Legendary Human
 //! Soldier with Indestructible.
 //! Battalion — Whenever Tajic and at least two other creatures attack,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leafkin Avenger — `{2}{R}{G}` 4/3 Creature — Elemental Druid.
 //!
 //! Oracle:

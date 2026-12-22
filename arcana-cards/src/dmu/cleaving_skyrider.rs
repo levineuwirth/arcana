@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cleaving Skyrider — `{2}{W}` 2/2 Human Warrior.
 //!
 //! * Flash.

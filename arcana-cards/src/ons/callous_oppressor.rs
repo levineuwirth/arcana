@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Callous Oppressor — `{1}{U}{U}` 1/2 Octopus.
 //! "You may choose not to untap this creature during your untap step." (GAP'd)
 //! "As this creature enters, an opponent chooses a creature type." (GAP'd)

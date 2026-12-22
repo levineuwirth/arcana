@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hermitic Nautilus — `{1}{U}` 1/4 Artifact Creature — Nautilus.
 //! Vigilance.
 //! `{1}{U}: This creature gets +3/-3 until end of turn.`

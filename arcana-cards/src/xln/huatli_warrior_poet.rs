@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Huatli, Warrior Poet — `{3}{R}{W}` legendary planeswalker, starting
 //! loyalty 3. Subtype Huatli.
 //!

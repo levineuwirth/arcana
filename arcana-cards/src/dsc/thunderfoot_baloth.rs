@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunderfoot Baloth — `{4}{G}{G}` 5/5 Beast with Trample.
 //!
 //! "Lieutenant — As long as you control your commander, this creature gets +2/+2

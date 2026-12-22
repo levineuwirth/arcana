@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reject Imperfection — `{1}{U}{U}` instant. "Counter target spell.
 //! If that spell's mana value was 3 or less, proliferate."
 

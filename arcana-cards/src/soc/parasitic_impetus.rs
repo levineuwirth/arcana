@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Parasitic Impetus — `{2}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2 and is goaded. Whenever
 //!  enchanted creature attacks, its controller loses 2 life and you gain 2

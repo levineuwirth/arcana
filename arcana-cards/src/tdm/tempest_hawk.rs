@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempest Hawk — `{2}{W}` 2/2 Bird with Flying.
 //! Whenever this creature deals combat damage to a player, you may search your
 //! library for a card named Tempest Hawk, reveal it, put it into your hand,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sauté — `{1}{R}{R}` instant. "Sauté deals 3½ damage to any
 //! target." Fractional damage rounds down to 3 in integer-only
 //! engines; emit 3.

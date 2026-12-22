@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shinen of Life's Roar — `{1}{G}` 1/2 Spirit.
 //! "All creatures able to block this creature do so." (Lure static)
 //! "Channel — {2}{G}{G}, Discard this card: All creatures able to block target

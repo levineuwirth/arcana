@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kookus — `{3}{R}{R}` 3/5 Djinn with Trample.
 //! "At the beginning of your upkeep, if you don't control a creature named
 //!  Keeper of Kookus, this creature deals 3 damage to you and attacks this

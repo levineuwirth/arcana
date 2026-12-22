@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heartwood Shard — `{3}` artifact.
 //! "{3}, {T} or {G}, {T}: Target creature gains trample until end of
 //! turn."

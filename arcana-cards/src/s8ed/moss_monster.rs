@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moss Monster — vanilla 3/6 green creature for `{3}{G}{G}`. An
 //! Elemental with no abilities; a high-toughness blocker representing
 //! a lumbering creature of living moss and vegetation.

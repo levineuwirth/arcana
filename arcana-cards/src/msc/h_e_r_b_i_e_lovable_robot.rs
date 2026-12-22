@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! H.E.R.B.I.E., Lovable Robot — `{2}` 1/1 Legendary Artifact Creature — Robot Scout.
 //! "Flying
 //! At the beginning of combat on your turn, if you've cast a noncreature

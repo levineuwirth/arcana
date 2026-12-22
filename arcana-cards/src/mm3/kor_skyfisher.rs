@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kor Skyfisher — `{1}{W}` 2/3 Kor Soldier (white).
 //!
 //! * Flying — keyword line.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Llawan, Cephalid Empress — `{3}{U}` 2/3 Legendary Octopus Noble.
 //!
 //! * "When Llawan enters, return all blue creatures your opponents control to

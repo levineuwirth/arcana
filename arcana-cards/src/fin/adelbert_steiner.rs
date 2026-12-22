@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adelbert Steiner — `{1}{W}` Legendary 2/1 Creature — Human Knight.
 //! "Lifelink"
 //! "Adelbert Steiner gets +1/+1 for each Equipment you control."

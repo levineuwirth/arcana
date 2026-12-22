@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shahrazad and Sindbad — `{2}{W}{U}` 3/4 Human.
 //! "Whenever Shahrazad and Sindbad deals combat damage to an opponent,
 //! if there haven't been any subgames this match, players play a Magic

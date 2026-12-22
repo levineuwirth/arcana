@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scourge Wolf — `{R}{R}` 2/2 Wolf Horror with First strike.
 //! Delirium — has double strike as long as there are four or more
 //! card types among cards in your graveyard.

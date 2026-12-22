@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rasaad, Warrior Monk — `{2}{R}{W}` 4/4 red-white Legendary Creature — Human Monk.
 //! "When Rasaad, Warrior Monk dies, create three 1/1 white Soldier creature tokens."
 

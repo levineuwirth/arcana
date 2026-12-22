@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pathrazer of Ulamog — `{11}` 9/9 Creature — Eldrazi (colorless).
 //! Annihilator 3 (Whenever this creature attacks, defending player sacrifices
 //! three permanents of their choice.)

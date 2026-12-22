@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! End-to-end fail-on-revert tests for A1.5cm–A1.5cp (engine defects surfaced
 //! during Wave 2 Foundations review).
 

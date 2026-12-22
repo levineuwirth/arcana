@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skirsdag High Priest — `{1}{B}` 1/2 black Human Cleric.
 //! Morbid — `{T}, Tap two untapped creatures you control: Create a
 //! 5/5 black Demon creature token with flying. Activate only if a

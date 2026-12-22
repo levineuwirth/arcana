@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malachite Golem — `{6}` 5/3 Artifact Creature Golem.
 //! `{1}{G}: This creature gains trample until end of turn.`
 

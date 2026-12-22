@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paladin Class — `{W}` white Enchantment — Class.
 //!
 //! Level 1 (base):

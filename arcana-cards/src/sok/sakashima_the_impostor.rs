@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sakashima the Impostor — `{2}{U}{U}` 3/1 Legendary blue Human Rogue.
 //! "You may have Sakashima the Impostor enter as a copy of any creature on the battlefield,
 //! except its name is Sakashima the Impostor, it's legendary in addition to its other types,

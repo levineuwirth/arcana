@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Test Pilot — `{1}{U}{R}` 0/2 Goblin Pilot Wizard with Flying.
 //! "{T}: This creature deals 2 damage to any target chosen at random."
 //!

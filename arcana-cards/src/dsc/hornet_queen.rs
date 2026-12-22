@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hornet Queen — `{4}{G}{G}{G}` 2/2 Insect.
 //! Flying, deathtouch.
 //! When this creature enters, create four 1/1 green Insect creature

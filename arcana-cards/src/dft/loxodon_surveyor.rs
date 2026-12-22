@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loxodon Surveyor — `{2}{G}` 3/3 Elephant Scout.
 //! Start your engines! (speed mechanic — GAP, not modeled.)
 //! Max speed — {3}, Exile this card from your graveyard: Draw a card.

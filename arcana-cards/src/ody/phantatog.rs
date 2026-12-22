@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantatog — `{1}{W}{U}` 1/2 Atog.
 //! "Sacrifice an enchantment: This creature gets +1/+1 until end of turn."
 //! "Discard a card: This creature gets +1/+1 until end of turn."

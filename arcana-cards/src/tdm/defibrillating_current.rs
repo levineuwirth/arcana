@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defibrillating Current — `{2/R}{2/W}{2/B}` sorcery.
 //! "Defibrillating Current deals 4 damage to target creature or
 //! planeswalker and you gain 2 life."

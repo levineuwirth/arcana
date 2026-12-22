@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glowspore Shaman — `{B}{G}` 3/1 black-green Elf Shaman creature.
 //! "When this creature enters, mill three cards. You may put a land card from your
 //! graveyard on top of your library."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Separatist Voidmage — `{3}{U}` 2/2 blue Human Wizard. "When this creature enters,
 //! you may return target creature to its owner's hand."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Muck Rats — vanilla 1/1 black creature for `{B}`.
 //! No abilities; a Rat with minimal stats for one black mana.
 

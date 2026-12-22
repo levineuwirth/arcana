@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mummy Paramount — `{1}{W}` 2/2 white Zombie.
 //! "Whenever another Zombie you control enters, this creature gets
 //! +1/+1 until end of turn."

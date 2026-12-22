@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hunted Witness — `{W}` 1/1 white Human. "When this creature dies, create a 1/1
 //! white Soldier creature token with lifelink."
 

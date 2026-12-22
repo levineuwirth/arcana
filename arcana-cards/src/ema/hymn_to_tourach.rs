@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hymn to Tourach — `{B}{B}` sorcery. "Target player discards two
 //! cards at random."
 

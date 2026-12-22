@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shredding Winds — `{2}{G}` instant. "Deals 7 damage to target
 //! creature with flying." The flying restriction is enforced via
 //! `ObjectFilter::creature().with_keyword(KeywordAbility::Flying)`.

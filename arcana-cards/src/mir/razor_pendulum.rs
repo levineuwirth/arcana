@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razor Pendulum — `{4}` artifact (Mirage, 1996).
 //! "At the beginning of each player's end step, if that player has 5
 //! or less life, this artifact deals 2 damage to that player."

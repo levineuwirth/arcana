@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pewter Golem — `{5}` 4/2 colorless Artifact Creature — Golem.
 //! "{1}{B}: Regenerate this creature."
 

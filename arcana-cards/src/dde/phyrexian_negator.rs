@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Negator — `{2}{B}` 5/5 Phyrexian Horror with Trample.
 //! "Whenever this creature is dealt damage, sacrifice that many permanents."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Simic Keyrune — `{3}` artifact (Gatecrash, 2013).
 //! "{T}: Add {G} or {U}." and "{G}{U}: Simic Keyrune becomes a 2/3
 //! green and blue Crab artifact creature with hexproof until end of

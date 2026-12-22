@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Havi, the All-Father — `{3}{R}{G}{W}` 6/6 Legendary God Warrior.
 //!
 //! * Havi has indestructible as long as there are four or more historic

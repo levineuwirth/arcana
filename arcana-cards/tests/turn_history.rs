@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5ee: what the game remembers of this turn's attacks, entries and
 //! departures.
 //!

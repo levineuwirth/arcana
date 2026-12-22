@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chord of Calling — `{X}{G}{G}{G}` convoke instant. "Search your
 //! library for a creature card with mana value X or less, put it
 //! onto the battlefield, then shuffle." The canonical composition

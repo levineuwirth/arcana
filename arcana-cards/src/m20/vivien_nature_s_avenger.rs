@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vivien, Nature's Avenger — `{4}{G}{G}` Legendary Planeswalker — Vivien.
 //! Starting loyalty 4 (oracle).
 //!

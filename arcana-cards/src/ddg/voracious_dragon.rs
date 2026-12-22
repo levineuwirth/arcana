@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voracious Dragon — `{3}{R}{R}` 4/4 Dragon with Flying and Devour 1.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veteran Dungeoneer — `{3}{W}` 3/4 white Human Warrior. "When this
 //! creature enters, venture into the dungeon."
 

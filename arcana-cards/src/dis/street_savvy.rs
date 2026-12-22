@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Street Savvy — `{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +0/+2 and can block creatures
 //!  with landwalk abilities as though they didn't have those abilities."

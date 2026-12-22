@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vraska's Stoneglare — `{4}{B}{G}` sorcery. "Destroy target
 //! creature. You gain life equal to its toughness. You may search
 //! your library and/or graveyard for a card named Vraska, Regal

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sacellum Godspeaker — `{2}{G}` 2/2 green Elf Druid.
 //! "{T}: Reveal any number of creature cards with power 5 or greater from
 //! your hand. Add {G} for each card revealed this way."

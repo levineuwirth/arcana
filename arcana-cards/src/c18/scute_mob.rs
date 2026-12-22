@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scute Mob — `{G}` 1/1 green Insect creature.
 //! "At the beginning of your upkeep, if you control five or more lands, put four +1/+1
 //! counters on this creature."

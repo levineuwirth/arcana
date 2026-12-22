@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Split the Party — `{3}{U}{U}` sorcery. "Choose target player.
 //! Return half the creatures they control to their owner's hand,
 //! rounded up."

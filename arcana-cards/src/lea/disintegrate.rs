@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disintegrate — `{X}{R}` sorcery, "Disintegrate deals X damage to
 //! any target." The canonical X-cost test card: simple `{X}`,
 //! single-target, damage equal to the announced X.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Keeper of Dark Pacts — `{4}{B}` 4/4 black Legendary Creature — Human Wizard.
 //! "At the beginning of your upkeep, you lose 1 life and draw a card. Then,
 //! double the amount of life you lose and cards you draw for the rest of the

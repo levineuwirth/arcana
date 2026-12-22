@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devil K. Nevil — `{2}{R}` Legendary 2/1 Devil Performer with Haste.
 //! "When Devil K. Nevil enters, jump it over any number of creatures. If it
 //! clears those creatures, put that many +1/+1 counters on it."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overwhelming Forces — `{6}{B}{B}` sorcery. "Destroy all creatures
 //! target opponent controls. Draw a card for each creature destroyed
 //! this way." Count opponent's creatures, then issue destroys and a

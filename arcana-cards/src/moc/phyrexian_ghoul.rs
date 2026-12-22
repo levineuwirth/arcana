@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Ghoul — `{2}{B}` 2/2 Creature — Phyrexian Zombie.
 //! `Sacrifice a creature: This creature gets +2/+2 until end of turn.`
 //! NOTE: "Sacrifice a creature" as cost — ActivationCost.sacrifice = true sacrifices SELF.

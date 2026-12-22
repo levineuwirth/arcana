@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teferi's Time Twist — `{1}{U}` instant. Exile target permanent you
 //! control. Return it at the next end step; if it enters as a creature,
 //! with an extra +1/+1 counter.

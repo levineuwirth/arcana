@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Possessed Barbarian — `{2}{R}{R}` 3/3 red Human Barbarian Horror.
 //! First strike. Threshold: while seven or more cards are in your graveyard, it
 //! gets +1/+1, is black, and gains "{2}{B}, {T}: Destroy target red creature."

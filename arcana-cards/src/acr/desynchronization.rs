@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desynchronization — `{2}{U}{U}` instant. Return each nonland
 //! permanent that's not historic to its owner's hand.
 

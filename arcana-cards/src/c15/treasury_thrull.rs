@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treasury Thrull — `{4}{W}{B}` 4/4 Thrull (B/W).
 //!
 //! * Extort — NOT in the usable `KeywordAbility` surface; carried as a

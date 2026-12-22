@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hitchclaw Recluse — `{2}{G}` 1/4 Spider with Reach.
 //! A defensive green Spider; high toughness and Reach let it block fliers.
 //!

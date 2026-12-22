@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avizoa — `{3}{U}` 2/2 Jellyfish with Flying.
 //! "{0}: This creature gets +2/+2 until end of turn. You skip your next
 //! untap step. Activate only once each turn."

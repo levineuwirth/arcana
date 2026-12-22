@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gate to the Citadel — nonbasic land — Plains Gate.
 //! "({T}: Add {W}.)" / "Gate to the Citadel enters the battlefield
 //! tapped." / "{3}{W}, {T}: Seek a nonland card. Activate only once."

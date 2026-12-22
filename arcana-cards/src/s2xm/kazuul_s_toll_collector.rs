@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kazuul's Toll Collector — `{2}{R}` 3/2 Creature — Ogre Warrior.
 //! `{0}: Attach target Equipment you control to this creature. Activate only as a sorcery.`
 

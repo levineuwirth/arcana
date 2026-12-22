@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Petrified Field — nonbasic land.
 //! "{T}: Add {C}." and "{T}, Sacrifice this land: Return target land card
 //! from your graveyard to your hand."

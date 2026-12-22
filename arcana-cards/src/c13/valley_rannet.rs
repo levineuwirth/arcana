@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valley Rannet — `{4}{R}{G}` 6/3 Beast with Cycling `{2}` (mountaincycling and forestcycling).
 //! A massive beast that roams mountain valleys; can be cycled to search for a Mountain or Forest.
 //!

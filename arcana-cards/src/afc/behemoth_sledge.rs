@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Behemoth Sledge — `{1}{G}{W}` artifact — Equipment (green-white).
 //! "Equipped creature gets +2/+2 and has trample and lifelink. Equip {3}."
 //! The +2/+2 half is an `attached_pt` continuous effect installed on ETB;

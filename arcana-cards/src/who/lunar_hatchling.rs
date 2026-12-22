@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lunar Hatchling — `{4}{G}{U}` 6/6 Creature — Alien Beast.
 //! Flying, trample.
 //! Basic landcycling {2} (modeled as generic Cycling {2} — the type-search

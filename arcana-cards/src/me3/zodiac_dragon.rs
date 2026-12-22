@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zodiac Dragon — `{7}{R}{R}` 8/8 Dragon.
 //! "When this creature is put into your graveyard from the
 //! battlefield, you may return it to your hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jon Irenicus, Shattered One — `{2}{U}{B}` 3/3 Legendary Elf Wizard.
 //! At the beginning of your end step, target opponent gains control of up to
 //! one target creature you control; put two +1/+1 counters on it, tap it,

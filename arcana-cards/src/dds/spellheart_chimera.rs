@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spellheart Chimera — `{1}{U}{R}` */3 Chimera with Flying and Trample.
 //! "Spellheart Chimera's power is equal to the number of instant and sorcery
 //!  cards in your graveyard."

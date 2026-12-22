@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spell Pierce — `{U}` instant. "Counter target noncreature spell
 //! unless its controller pays {2}."
 

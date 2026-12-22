@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whisper, Blood Liturgist — `{3}{B}` 2/2 legendary black Human Cleric.
 //! "{T}, Sacrifice two creatures: Return target creature card from your graveyard to the battlefield."
 //! GAP: "Sacrifice two creatures" — ActivationCost.sacrifice is a boolean (one creature);

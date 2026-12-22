@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mana Breach — `{2}{U}` enchantment (Exodus, 1998).
 //! "Whenever a player casts a spell, that player returns a land they
 //! control to its owner's hand."

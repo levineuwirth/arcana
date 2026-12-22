@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radagast the Brown — `{2}{G}{G}` 2/5 Legendary green Creature — Avatar Wizard.
 //! "Whenever Radagast or another nontoken creature you control enters, look at the top
 //! X cards of your library, where X is that creature's mana value. You may reveal a

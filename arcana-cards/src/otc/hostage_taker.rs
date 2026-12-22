@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hostage Taker — `{2}{U}{B}` 2/3 blue/black Human Pirate.
 //! "When this creature enters, exile another target creature or artifact until this creature
 //! leaves the battlefield. You may cast that card for as long as it remains exiled, and mana

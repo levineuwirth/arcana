@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steam Blast — `{2}{R}` sorcery. "Steam Blast deals 2 damage to
 //! each creature and each player."
 

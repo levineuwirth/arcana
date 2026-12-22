@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sahagin — `{1}{U}` 1/3 blue creature. "Whenever you cast a noncreature spell,
 //! if at least four mana was spent to cast it, put a +1/+1 counter on this
 //! creature and it can't be blocked this turn."

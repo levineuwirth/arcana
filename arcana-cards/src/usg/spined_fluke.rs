@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spined Fluke — `{2}{B}` 5/1 Worm Horror.
 //!
 //! * When this creature enters, sacrifice a creature.

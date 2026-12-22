@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Khenra Eternal — `{1}{B}` 2/2 Zombie Jackal Warrior.
 //! Has Afflict 1 (keyword not yet in engine API; best-effort stub).
 //!

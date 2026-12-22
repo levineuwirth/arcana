@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plunder the Trollshaws — `{1}{U}` instant.
 //! "Draw a card. If this spell was cast from a graveyard, draw two cards instead.
 //! Flashback {3}{U}"

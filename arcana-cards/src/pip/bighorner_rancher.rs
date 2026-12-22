@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bighorner Rancher — `{4}{G}` 2/5 Human Ranger with Vigilance.
 //!
 //! * Vigilance — keyword.

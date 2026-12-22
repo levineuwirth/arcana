@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Breathless Knight — `{1}{W}{B}` 2/2 Spirit Knight with Flying and Lifelink.
 //!
 //! Oracle:

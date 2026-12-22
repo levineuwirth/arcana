@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Halo Hunter — `{2}{B}{B}{B}` 6/3 Demon with Intimidate.
 //!
 //! Oracle:

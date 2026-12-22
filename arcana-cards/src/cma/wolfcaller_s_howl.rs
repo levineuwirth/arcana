@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wolfcaller's Howl — `{3}{G}` enchantment.
 //! "At the beginning of your upkeep, create X 2/2 green Wolf creature
 //! tokens, where X is the number of your opponents with four or more

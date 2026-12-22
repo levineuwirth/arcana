@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mystical Tutor — `{U}` instant. "Search your library for an instant or
 //! sorcery card, reveal it, then shuffle and put that card on top."
 

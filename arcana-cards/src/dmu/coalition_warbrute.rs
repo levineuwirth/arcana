@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coalition Warbrute — `{3}{R}` 3/4 Minotaur Berserker with Enlist and
 //! Trample. Both are evergreen/parametrized-free KeywordAbility variants;
 //! nothing beyond listing them is required.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geth, Lord of the Vault — `{4}{B}{B}` 5/5 Legendary Phyrexian Zombie.
 //! Intimidate.
 //! "{X}{B}: Put target artifact or creature card with mana value X from an

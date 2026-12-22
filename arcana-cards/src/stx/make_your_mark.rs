@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Make Your Mark — `{R/W}` instant. "Target creature gets +1/+0 until
 //! end of turn. When that creature dies this turn, create a 3/2 red and
 //! white Spirit creature token."

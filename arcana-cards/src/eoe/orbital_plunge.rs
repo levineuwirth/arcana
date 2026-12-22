@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orbital Plunge — `{3}{R}` sorcery. "Orbital Plunge deals 6 damage
 //! to target creature. If excess damage was dealt this way, create a
 //! Lander token." Excess-damage detection and Lander activated-

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vicious Clown — `{2}{R}` 2/3 red Creature — Human Clown.
 //! "Whenever another creature you control with power 2 or less enters, this
 //! creature gets +2/+0 until end of turn."

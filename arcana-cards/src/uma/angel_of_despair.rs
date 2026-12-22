@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Despair — `{3}{W}{W}{B}{B}` 5/5 Angel with Flying.
 //! "When this creature enters, destroy target permanent."
 //!

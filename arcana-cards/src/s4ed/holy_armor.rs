@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Holy Armor — `{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +0/+2. {W}: Enchanted creature
 //!  gets +0/+1 until end of turn."

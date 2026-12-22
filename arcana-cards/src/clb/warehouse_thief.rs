@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warehouse Thief — `{3}{R}` 4/2 Tiefling Rogue.
 //! `{2}, {T}, Sacrifice an artifact or creature: Exile the top card of your library. Until
 //! the end of your next turn, you may play that card.`

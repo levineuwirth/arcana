@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stitched Mangler — `{2}{U}` 2/3 Zombie Horror.
 //!
 //! * "This creature enters tapped." — `EntersWithSpec::Tapped`.

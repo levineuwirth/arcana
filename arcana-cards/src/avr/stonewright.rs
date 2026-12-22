@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonewright — `{R}` 1/1 Human Shaman.
 //!
 //! * Soulbond — GAP: Soulbond is not in the usable keyword set; the

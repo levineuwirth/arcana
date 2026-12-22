@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heavy Infantry — `{4}{W}` 3/4 white Creature — Human Soldier.
 //! "When this creature enters, tap target creature an opponent controls."
 

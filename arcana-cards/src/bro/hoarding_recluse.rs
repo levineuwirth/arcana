@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hoarding Recluse — `{3}{G}` 2/3 Spider with Reach and Deathtouch.
 //! "When this creature dies, put up to one other target card from a graveyard on
 //! the bottom of its owner's library."

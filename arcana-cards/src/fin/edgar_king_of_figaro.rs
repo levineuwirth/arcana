@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Edgar, King of Figaro — `{4}{U}{U}` 4/5 Legendary Human Artificer Noble.
 //! When Edgar enters, draw a card for each artifact you control.
 //! Two-Headed Coin — The first time you flip one or more coins each turn,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diaochan, Artful Beauty — `{3}{R}` 1/1 Legendary Human Advisor.
 //! `{T}: Destroy target creature of your choice, then destroy target creature of an
 //! opponent's choice.`

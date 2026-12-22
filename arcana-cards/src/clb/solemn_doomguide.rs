@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Solemn Doomguide — `{3}{B}{B}` 4/5 black Tiefling Cleric with Flying.
 //!
 //! Oracle:

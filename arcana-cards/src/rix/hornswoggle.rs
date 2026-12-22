@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hornswoggle — `{2}{U}` instant. Counter target creature spell. You
 //! create a Treasure token.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drumbellower — `{2}{W}` 2/1 Spirit with Flying.
 //! "Flying. Untap all creatures you control during each other player's untap step."
 

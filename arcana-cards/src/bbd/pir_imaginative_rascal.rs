@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pir, Imaginative Rascal — `{2}{G}` 1/1 Legendary Creature — Human.
 //!
 //! * Partner with Toothy, Imaginary Friend (When this creature enters, target

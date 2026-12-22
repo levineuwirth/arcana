@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vladimir and Godfrey — `{2}{W}` 3/2 Legendary Zombie Knight.
 //! Rejuvenation — `{2}{W}: Return Vladimir and Godfrey from your graveyard to the battlefield tapped.
 //! It perpetually gets +1/+1. Activate only if you control a 1/1 creature.`

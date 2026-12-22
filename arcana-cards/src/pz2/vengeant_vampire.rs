@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vengeant Vampire — `{4}{B}{B}` 4/4 Vampire with Lifelink.
 //!
 //! Oracle:

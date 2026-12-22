@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani, Mentor of Heroes — `{3}{G}{W}` Legendary Planeswalker —
 //! Ajani, printed starting loyalty 4 (G/W).
 //!

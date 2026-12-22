@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daretti, Scrap Savant — `{3}{R}` Legendary Planeswalker — Daretti, starting
 //! loyalty 3.
 //!

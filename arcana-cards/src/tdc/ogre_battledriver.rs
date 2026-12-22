@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ogre Battledriver — `{2}{R}{R}` 3/3 red Ogre Warrior.
 //! "Whenever another creature you control enters, that creature gets
 //! +2/+0 and gains haste until end of turn."

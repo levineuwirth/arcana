@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hobgoblin, Mantled Marauder — `{1}{R}` 1/2 Legendary Goblin Human Villain
 //! with Flying and Haste.
 //!

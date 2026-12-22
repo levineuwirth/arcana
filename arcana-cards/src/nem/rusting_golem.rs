@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rusting Golem — `{4}` */* Artifact Creature — Golem.
 //! Fading 5 (enters with five fade counters; at the beginning of your
 //! upkeep, remove a fade counter, else sacrifice). Synthesized from the

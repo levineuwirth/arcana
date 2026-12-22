@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spike Worker — `{2}{G}` 0/0 Spike (G).
 //!
 //! * "This creature enters with two +1/+1 counters on it."

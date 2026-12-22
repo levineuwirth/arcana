@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Raven Man — `{1}{B}` 2/1 Legendary Human Wizard.
 //!
 //! Oracle:

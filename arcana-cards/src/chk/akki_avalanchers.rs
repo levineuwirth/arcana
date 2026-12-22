@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akki Avalanchers — `{R}` 1/1 red Goblin Warrior. "Sacrifice a land: This
 //! creature gets +2/+0 until end of turn. Activate only once each turn."
 //!

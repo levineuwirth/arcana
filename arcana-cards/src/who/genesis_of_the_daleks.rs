@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Genesis of the Daleks — `{4}{B}{B}` Enchantment — Saga
 //!
 //! I, II, III — Create a 3/3 black Dalek artifact creature token with menace

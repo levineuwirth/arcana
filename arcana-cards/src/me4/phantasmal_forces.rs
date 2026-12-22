@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantasmal Forces — `{3}{U}` 4/1 Illusion with Flying.
 //! "At the beginning of your upkeep, sacrifice this creature unless you
 //! pay {U}." Modeled as an upkeep trigger whose effect is an

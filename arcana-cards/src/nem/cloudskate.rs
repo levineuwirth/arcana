@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloudskate — `{1}{U}` 2/2 Illusion. Flying, Fading 3.
 //! The Fading reminder text is the keyword's built-in behavior (enters with
 //! three fade counters; remove one each upkeep or sacrifice).

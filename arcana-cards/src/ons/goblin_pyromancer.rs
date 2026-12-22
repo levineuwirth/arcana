@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Pyromancer — `{3}{R}` 2/2 red Goblin Wizard.
 //! When this creature enters, Goblin creatures get +3/+0 until end of
 //! turn.

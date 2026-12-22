@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viconia, Disciple of Strength — `{1}{B}{G}` 3/4 Legendary Elf Cleric.
 //!
 //! When this creature specializes, conjure a duplicate of target creature

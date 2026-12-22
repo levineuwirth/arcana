@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wildheart Invoker — `{2}{G}{G}` 4/3 Creature — Elf Shaman.
 //! `{8}: Target creature gets +5/+5 and gains trample until end of turn.`
 

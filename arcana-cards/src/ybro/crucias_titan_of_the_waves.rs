@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crucias, Titan of the Waves — `{1}{B}{R}` 3/1 legendary black/red Human
 //! Pirate. "At the beginning of your end step, you may discard a card. If you
 //! do, create a Treasure token and choose ambitious or expedient. If you chose

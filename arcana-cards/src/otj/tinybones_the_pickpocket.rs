@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tinybones, the Pickpocket — `{B}` 1/1 Legendary Skeleton Rogue
 //! with Deathtouch. "Whenever Tinybones deals combat damage to a
 //! player, you may cast target nonland permanent card from that

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furious Forebear — `{1}{W}` 3/1 white Spirit Warrior creature.
 //! "Whenever a creature you control dies while this card is in your graveyard,
 //! you may pay {1}{W}. If you do, return this card from your graveyard to your hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skeleton Archer — `{3}{B}` 3/3 black Skeleton Archer.
 //! "When this creature enters, it deals 1 damage to any target."
 

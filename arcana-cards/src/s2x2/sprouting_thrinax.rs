@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sprouting Thrinax — `{B}{R}{G}` 3/3 Lizard.
 //! "When this creature dies, create three 1/1 green Saproling
 //! creature tokens."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elite Guardmage — `{2}{W}{U}` 2/3 white/blue Human Wizard with Flying.
 //! "When this creature enters, you gain 3 life and draw a card." wired as
 //! an ETB trigger that gains 3 life and draws a card.

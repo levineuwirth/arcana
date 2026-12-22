@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Honor-Worn Shaku — `{3}` artifact (Betrayers of Kamigawa, 2005).
 //! "{T}: Add {C}." and "Tap an untapped legendary permanent you control:
 //! Untap this artifact."

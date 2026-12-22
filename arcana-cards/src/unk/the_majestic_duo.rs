@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Majestic Duo — `{2}{G}{U}` 2/2 Legendary Human Wizard.
 //! "When this enters, if you don't control another permanent named The
 //! Majestic Duo, create a token that's a copy of it, except ..."

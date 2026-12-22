@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stinging Lionfish — `{1}{U}` 2/1 blue enchantment creature. "Whenever
 //! you cast your first spell during each opponent's turn, you may tap or
 //! untap target nonland permanent." The "first spell during each opponent's

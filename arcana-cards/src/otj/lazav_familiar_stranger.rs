@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lazav, Familiar Stranger — `{1}{U}{B}` 1/4 Legendary blue-black Shapeshifter.
 //! "Whenever you commit a crime, put a +1/+1 counter on Lazav. Then you may
 //! exile a card from a graveyard. If a creature card was exiled this way, you

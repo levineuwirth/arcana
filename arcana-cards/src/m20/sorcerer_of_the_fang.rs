@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sorcerer of the Fang — `{1}{B}` 1/3 Human Wizard Sorcerer.
 //! `{5}{B}, {T}: This creature deals 2 damage to target opponent or
 //! planeswalker.` A mana+tap activated pinger. The "opponent or

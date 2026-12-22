@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Needlethorn Drake — `{G}{U}` 1/1 Drake with Flying and Deathtouch.
 //!
 //! # Rules references

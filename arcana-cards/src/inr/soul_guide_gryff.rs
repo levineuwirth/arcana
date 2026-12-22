@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul-Guide Gryff — `{4}{W}` 3/4 Hippogriff Spirit.
 //! Flying.
 //! When this creature enters, exile up to one target card from a graveyard.

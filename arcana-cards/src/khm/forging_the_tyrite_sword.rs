@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forging the Tyrite Sword — `{1}{R}{W}` red/white Enchantment — Saga.
 //! I, II — Create a Treasure token.
 //! III — Search your library for a card named Halvar, God of Battle or an Equipment card, reveal it, put to hand.

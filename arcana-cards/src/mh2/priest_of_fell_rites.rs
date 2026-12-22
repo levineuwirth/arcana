@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Priest of Fell Rites — `{W}{B}` 2/2 Human Warlock.
 //! "{T}, Pay 3 life, Sacrifice this creature: Return target creature card
 //! from your graveyard to the battlefield. Activate only as a sorcery."

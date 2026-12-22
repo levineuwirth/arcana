@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archelos, Lagoon Mystic — `{1}{B}{G}{U}` 2/4 Legendary Turtle Shaman.
 //! "As long as Archelos is tapped, other permanents enter tapped."
 //! "As long as Archelos is untapped, other permanents enter untapped."

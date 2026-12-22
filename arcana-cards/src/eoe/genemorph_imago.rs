@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Genemorph Imago — `{G}{U}` 1/3 Insect Druid with Flying.
 //! Landfall — Whenever a land you control enters, target creature has base
 //! power and toughness 3/3 until end of turn (6/6 if you control six or more

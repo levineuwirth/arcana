@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Sea Clan — `{2}{R}` 1/1 red Dwarf.
 //! "{T}: Choose target attacking or blocking creature whose controller controls an Island.
 //! This creature deals 2 damage to that creature at end of combat. Activate only before

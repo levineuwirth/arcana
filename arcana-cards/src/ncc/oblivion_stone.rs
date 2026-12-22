@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oblivion Stone — `{3}` artifact.
 //! "{4}, {T}: Put a fate counter on target permanent.
 //! {5}, {T}, Sacrifice this artifact: Destroy each nonland permanent without

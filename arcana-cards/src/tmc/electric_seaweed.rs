@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Electric Seaweed — `{2}{R}{R}` 0/4 red Plant Wall with Defender and Haste.
 //!
 //! Oracle:

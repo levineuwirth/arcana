@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! March of Souls — `{4}{W}` sorcery. "Destroy all creatures. They
 //! can't be regenerated. For each creature destroyed this way, its
 //! controller creates a 1/1 white Spirit creature token with flying."

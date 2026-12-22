@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tidebinder Mage — `{U}{U}` 2/2 Creature — Merfolk Wizard.
 //! "When this creature enters, tap target red or green creature an opponent controls. That creature doesn't untap during its controller's untap step for as long as you control this creature."
 //! GAP: "does not untap" duration effect not in Effect catalog — Tap only

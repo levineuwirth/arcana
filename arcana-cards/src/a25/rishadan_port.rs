@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rishadan Port — nonbasic land (Mercadian Masques).
 //! "{T}: Add {C}." and "{1}, {T}: Tap target land."
 

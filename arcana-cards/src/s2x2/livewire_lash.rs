@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Livewire Lash — `{2}` artifact — Equipment.
 //! "Equipped creature gets +2/+0 and has 'Whenever this creature becomes the
 //! target of a spell, this creature deals 2 damage to any target.' Equip {2}"

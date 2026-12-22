@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tephraderm — `{4}{R}` 4/5 red Beast.
 //!
 //! Oracle:

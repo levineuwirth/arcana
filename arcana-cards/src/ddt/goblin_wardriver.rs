@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Wardriver — `{R}{R}` 2/2 Goblin Warrior with Battle Cry.
 //! Mirrodin Besieged uncommon; an aggressive two-mana red creature that
 //! pumps the rest of the attacking team via Battle Cry.

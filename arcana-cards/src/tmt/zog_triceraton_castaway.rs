@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zog, Triceraton Castaway — `{4}{R}` 5/4 Legendary Dinosaur Soldier.
 //! Reach, trample.
 //! When Zog enters, target creature can't block this turn.

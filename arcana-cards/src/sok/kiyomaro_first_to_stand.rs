@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kiyomaro, First to Stand — `{3}{W}{W}` */* Legendary Spirit.
 //!
 //! Oracle:

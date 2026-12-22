@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghastly Death Tyrant — `{4}{B}{B}` 6/5 black Beholder Skeleton.
 //! "When this creature enters, choose one —
 //!  • Disintegration Ray — Destroy target enchantment an opponent controls.

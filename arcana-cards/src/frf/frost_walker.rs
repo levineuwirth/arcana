@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frost Walker — `{1}{U}` 4/1 blue Elemental.
 //! "When this creature becomes the target of a spell or ability, sacrifice it."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of Autumn — `{1}{G}{W}` 2/1 Dryad Knight.
 //! When this creature enters, choose one —
 //! • Put two +1/+1 counters on this creature.

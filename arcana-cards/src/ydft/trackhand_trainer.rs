@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trackhand Trainer — `{U}` 1/1 Merfolk.
 //! "{4}{U}: Draw a card.
 //!  Exhaust — {U}: Conjure a card named Training Grounds onto the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voldaren Thrillseeker — `{2}{R}` 1/1 Vampire Warrior.
 //! Backup 2 (ETB: put two +1/+1 counters on target creature; the granted
 //! ability rider is not modeled here). {1}, Sacrifice this creature: it

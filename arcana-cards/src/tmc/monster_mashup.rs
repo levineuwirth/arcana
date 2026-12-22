@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monster Mashup — `{3}{R}` 4/3 Creature — Werewolf Fish Zombie Vampire.
 //! Reach, Menace. Both are evergreen base-characteristic keywords; nothing
 //! beyond listing them is required.

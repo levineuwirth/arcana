@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Havengul Skaab — `{5}{U}` 4/5 blue Creature — Zombie Horror.
 //! "Whenever this creature attacks, return another creature you control to its
 //! owner's hand."

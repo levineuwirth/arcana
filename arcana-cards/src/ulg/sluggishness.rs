@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sluggishness — `{1}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't block. When this Aura is
 //! put into a graveyard from the battlefield, return it to its owner's

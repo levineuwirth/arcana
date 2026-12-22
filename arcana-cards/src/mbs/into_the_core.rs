@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Into the Core — `{2}{R}{R}` instant. "Exile two target artifacts."
 
 use arcana_core::effects::Effect;

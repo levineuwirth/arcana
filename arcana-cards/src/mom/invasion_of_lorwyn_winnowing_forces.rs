@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Lorwyn // Winnowing Forces
 //!
 //! Front face: {4}{B}{G} Battle — Siege with 6 defense counters.

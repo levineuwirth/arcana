@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forbidden Friendship — `{1}{R}` sorcery. Create a 1/1 red Dinosaur
 //! creature token with haste and a 1/1 white Human Soldier creature
 //! token.

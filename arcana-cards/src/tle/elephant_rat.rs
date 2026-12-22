@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elephant-Rat — `{1}{B}` 1/3 Elephant Rat with Menace.
 //!
 //! # Rules references

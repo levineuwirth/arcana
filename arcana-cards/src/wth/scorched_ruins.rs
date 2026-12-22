@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scorched Ruins — nonbasic land.
 //! "If this land would enter, sacrifice two untapped lands instead. If
 //! you do, put this land onto the battlefield. If you don't, put it

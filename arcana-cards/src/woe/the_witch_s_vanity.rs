@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Witch's Vanity — `{1}{B}` black Enchantment — Saga.
 //! I — Destroy target creature an opponent controls with mana value 2 or less.
 //! II — Create a Food token.

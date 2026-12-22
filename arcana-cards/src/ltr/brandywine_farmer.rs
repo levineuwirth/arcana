@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brandywine Farmer — `{2}{G}` 1/1 Halfling Peasant.
 //! "When this creature enters or leaves the battlefield, create a
 //! Food token."

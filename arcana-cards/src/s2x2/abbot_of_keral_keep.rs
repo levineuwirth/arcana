@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abbot of Keral Keep — `{1}{R}` 2/1 Human Monk.
 //! Prowess; "When this creature enters, exile the top card of your library.
 //! Until end of turn, you may play that card."

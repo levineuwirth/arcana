@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moku, Meandering Drummer — {1}{R} 2/2 Legendary Creature — Human Bard Ally.
 //! "Whenever you cast a noncreature spell, you may pay {1}. If you do,
 //! Moku gets +2/+1 and creatures you control gain haste until end of turn."

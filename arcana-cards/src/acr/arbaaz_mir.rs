@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arbaaz Mir — `{R}{W}` 2/2 red-white Legendary Creature — Human Assassin.
 //! "Whenever Arbaaz Mir or another nontoken historic permanent you control enters,
 //! Arbaaz Mir deals 1 damage to each opponent and you gain 1 life."

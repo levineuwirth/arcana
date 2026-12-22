@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Bargain — `{3}{B}` instant. "Look at the top three cards of your
 //! library. Put two of them into your hand and the other into your
 //! graveyard. Dark Bargain deals 2 damage to you." Modeled as drawing two

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Porcelain Zealot — `{3}{W}` 2/3 white creature (Phyrexian Soldier).
 //! "At the beginning of combat on your turn, target creature you control
 //! gets +1/+1 until end of turn. If that creature has toxic, instead it

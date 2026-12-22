@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rock Jockey — `{2}{R}` 3/3 red Goblin.
 //! GAP: "You can't cast Rock Jockey if you've played a land this turn." and
 //! "You can't play lands if this creature was cast this turn." are static

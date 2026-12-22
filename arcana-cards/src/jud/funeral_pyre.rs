@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Funeral Pyre — `{W}` instant. "Exile target card from a graveyard.
 //! Its owner creates a 1/1 white Spirit creature token with flying."
 

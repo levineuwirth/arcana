@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pests of Honor — `{2}{W}` 2/2 white Mouse.
 //! "Celebration — At the beginning of combat on your turn, if two or more
 //! nonland permanents entered the battlefield under your control this turn,

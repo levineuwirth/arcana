@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dirgur Nemesis — `{5}{U}` 6/5 blue Serpent with Defender and Megamorph {6}{U}.
 //!
 //! Defender is an expressible keyword. Megamorph (the face-down cast + turn-face-up

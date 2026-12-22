@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lynx — `{1}{G}` 2/1 Cat with Forestwalk.
 //! Mirage common; a small green Cat with forestwalk, threatening
 //! green opponents who control Forests.

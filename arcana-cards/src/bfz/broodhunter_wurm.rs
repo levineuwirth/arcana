@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Broodhunter Wurm — vanilla 4/3 green creature for `{3}{G}`.
 //! No abilities; a Wurm with above-rate power for four mana.
 

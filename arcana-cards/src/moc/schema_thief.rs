@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Schema Thief — `{3}{U}` 3/3 Creature — Vedalken Rogue Artificer.
 //! Flying.
 //! Whenever this creature deals combat damage to a player, create a token

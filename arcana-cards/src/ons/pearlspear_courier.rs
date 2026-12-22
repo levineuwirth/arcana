@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pearlspear Courier — `{2}{W}` 2/1 Creature — Human Soldier.
 //! "You may choose not to untap this creature during your untap step."
 //! `{2}{W}, {T}: Target Soldier creature gets +2/+2 and has vigilance for

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illusionist's Bracers — `{2}` artifact — Equipment.
 //! "Whenever an ability of equipped creature is activated, if it isn't
 //! a mana ability, copy that ability. You may choose new targets for

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul of Innistrad — `{4}{B}{B}` 6/6 Avatar with Deathtouch.
 //! `{3}{B}{B}: Return up to three target creature cards from your
 //! graveyard to your hand.` (battlefield)

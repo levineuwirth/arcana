@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aquastrand Spider — `{1}{G}` 0/0 Spider Mutant.
 //! Graft 2 (enters with two +1/+1 counters; whenever another creature
 //! enters you may move a +1/+1 counter from this onto it — the Graft

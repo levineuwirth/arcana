@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Axe — `{R}` Instant (red).
 //! "As an additional cost to cast this spell, discard a card or pay {5}.
 //! Lightning Axe deals 5 damage to target creature."

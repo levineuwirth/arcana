@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mycologist — `{1}{W}` 0/2 Human Druid.
 //!
 //! At the beginning of your upkeep, put a spore counter on this creature.

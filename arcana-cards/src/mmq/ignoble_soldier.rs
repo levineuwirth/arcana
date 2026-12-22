@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ignoble Soldier — `{2}{W}` 3/1 white Human Soldier.
 //! "Whenever this creature becomes blocked, prevent all combat damage that would be dealt by it this turn."
 //! GAP: PreventDamage with source-filter (prevent damage FROM this creature) not modeled via the

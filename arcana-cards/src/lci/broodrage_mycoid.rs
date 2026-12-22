@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Broodrage Mycoid — `{3}{B}` 4/3 black Fungus.
 //! "At the beginning of your end step, if you descended this turn, create a 1/1 black
 //! Fungus creature token with 'This token can't block.'"

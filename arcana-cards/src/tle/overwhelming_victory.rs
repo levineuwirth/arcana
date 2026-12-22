@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overwhelming Victory — `{4}{R}` instant — Lesson. "Overwhelming
 //! Victory deals 5 damage to target creature. Each creature you
 //! control gains trample and gets +X/+0 until end of turn, where X is

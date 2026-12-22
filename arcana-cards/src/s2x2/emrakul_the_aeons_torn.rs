@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emrakul, the Aeons Torn — `{15}` 15/15 Legendary Creature — Eldrazi (Double Masters 2022).
 //! "This spell can't be countered.
 //! When you cast this spell, take an extra turn after this one.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gremlin Infestation — `{3}{R}` enchantment — Aura.
 //! "Enchant artifact. At the beginning of your end step, this Aura deals
 //!  2 damage to enchanted artifact's controller. When enchanted artifact

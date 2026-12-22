@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necrogen Mists — `{2}{B}` enchantment.
 //! "At the beginning of each player's upkeep, that player discards a
 //! card."

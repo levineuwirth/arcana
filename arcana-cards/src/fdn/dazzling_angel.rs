@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dazzling Angel — `{2}{W}` 2/3 Angel with Flying.
 //! Whenever another creature you control enters, you gain 1 life.
 

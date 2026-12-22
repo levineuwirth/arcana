@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Creakwood Liege — `{1}{B/G}{B/G}{B/G}` 2/2 Horror.
 //! "Other black creatures you control get +1/+1." (static anthem)
 //! "Other green creatures you control get +1/+1." (static anthem)

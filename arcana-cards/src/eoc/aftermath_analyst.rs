@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aftermath Analyst — `{1}{G}` 1/3 Elf Detective.
 //! "When this creature enters, mill three cards." plus
 //! "{3}{G}, Sacrifice this creature: Return all land cards from your

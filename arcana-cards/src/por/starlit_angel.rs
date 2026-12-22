@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Starlit Angel — `{3}{W}{W}` 3/4 Angel with Flying.
 
 use arcana_core::effects::KeywordAbility;

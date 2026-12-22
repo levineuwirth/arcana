@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Limited Edition Alpha (LEA) — Magic's first set, August 1993.
 //! Canonical home for cards that were printed in Alpha and continue
 //! to see reprints (basics, Lightning Bolt, Counterspell, etc.).

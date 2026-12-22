@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Katilda, Dawnhart Prime — `{G}{W}` 1/1 Legendary Human Warlock.
 //! "Protection from Werewolves. Human creatures you control have '{T}:
 //! Add one mana of any of this creature's colors.' {4}{G}{W}, {T}: Put

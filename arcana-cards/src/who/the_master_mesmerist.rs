@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Master, Mesmerist — `{2}{U}{B}` 3/3 Legendary Creature — Time Lord Rogue.
 //! Keywords: Goad.
 //! {T}: Target creature an opponent controls with power <= The Master's power

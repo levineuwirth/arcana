@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duchess, Wayward Tavernkeep — `{3}{R}` 4/3 Legendary Human Citizen (red).
 //!
 //! * "Hunters for Hire — Whenever a creature you control deals combat damage

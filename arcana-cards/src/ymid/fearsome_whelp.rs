@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fearsome Whelp — `{1}{R}` 1/1 Dragon with Flying.
 //! "At the beginning of your end step, each Dragon card in your hand
 //!  perpetually gains 'This spell costs {1} less to cast.'"

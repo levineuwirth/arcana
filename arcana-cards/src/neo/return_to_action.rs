@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Return to Action — `{1}{B}` instant. "Until end of turn, target
 //! creature gets +1/+0 and gains lifelink and 'When this creature
 //! dies, return it to the battlefield tapped under its owner's

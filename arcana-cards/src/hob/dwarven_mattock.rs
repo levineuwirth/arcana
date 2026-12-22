@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Mattock — `{2}` Artifact — Equipment.
 //! When this Equipment enters, attach it to target Dwarf you control.
 //! Equipped creature gets +2/+2 and has ward `{1}`. Equip `{3}`.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quirion Explorer — `{1}{G}` 1/1 green Elf Druid Scout. "{T}: Add one mana of any
 //! color that a land an opponent controls could produce."
 //! GAP: Inspecting which colors opponent's lands can produce is not available in

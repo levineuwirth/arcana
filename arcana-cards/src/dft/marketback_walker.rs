@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marketback Walker — `{X}{X}` 0/0 colorless Artifact Creature — Construct.
 //! "This creature enters with X +1/+1 counters on it."
 //! "{4}: Put a +1/+1 counter on this creature."

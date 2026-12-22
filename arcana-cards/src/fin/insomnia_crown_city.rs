@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Insomnia, Crown City — nonbasic land, subtype Town.
 //! "This land enters tapped." and "{T}: Add {W} or {B}." The tapland
 //! shape: `EntersWithSpec::Tapped` plus a two-color mana choice

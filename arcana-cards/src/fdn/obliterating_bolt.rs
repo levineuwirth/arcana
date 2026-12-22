@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obliterating Bolt — `{1}{R}` sorcery. "Obliterating Bolt deals 4 damage to
 //! target creature or planeswalker. If that creature or planeswalker would die
 //! this turn, exile it instead."

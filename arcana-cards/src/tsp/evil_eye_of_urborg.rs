@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evil Eye of Urborg — `{4}{B}` 6/3 Eye.
 //!
 //! Oracle:

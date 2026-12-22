@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantom Wurm — `{4}{G}{G}` 2/0 Wurm Spirit.
 //! "This creature enters with four +1/+1 counters on it."
 //! "If damage would be dealt to this creature, prevent that damage.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mardu Heart-Piercer — `{3}{R}` 2/3 Human Archer.
 //! "Raid — When this creature enters, if you attacked this turn, this creature
 //! deals 2 damage to any target."

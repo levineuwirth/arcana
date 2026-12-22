@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grixis Slavedriver — `{5}{B}` 4/4 Zombie Giant.
 //!
 //! Oracle:

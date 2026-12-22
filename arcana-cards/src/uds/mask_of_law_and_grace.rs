@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mask of Law and Grace — `{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has protection from black and
 //!  from red."

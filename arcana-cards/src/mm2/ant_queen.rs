@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ant Queen — `{3}{G}{G}` 5/5 green Insect.
 //! "{1}{G}: Create a 1/1 green Insect creature token."
 

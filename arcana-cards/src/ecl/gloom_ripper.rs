@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gloom Ripper — `{3}{B}{B}` 4/4 black Elf Assassin.
 //! "When this creature enters, target creature you control gets +X/+0 until end of turn
 //! and up to one target creature an opponent controls gets -0/-X until end of turn,

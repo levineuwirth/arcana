@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathgazer — `{3}{B}` 2/2 black Lizard.
 //! "Whenever this creature blocks or becomes blocked by a nonblack creature,
 //! destroy that creature at end of combat."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Larceny — `{3}{B}{B}` enchantment.
 //! "Whenever a creature you control deals combat damage to a player,
 //! that player discards a card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roc of Kher Ridges — `{3}{R}` 3/3 Bird with Flying.
 //!
 //! # Rules references

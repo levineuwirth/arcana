@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Joraga Warcaller — `{G}` 1/1 Elf Warrior.
 //! Multikicker {1}{G}; enters with a +1/+1 counter per kick; Other Elf
 //! creatures you control get +1/+1 for each +1/+1 counter on this creature.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fungal Shambler — `{4}{B}{G}{U}` 6/4 Fungus Beast.
 //!
 //! "Trample.

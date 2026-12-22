@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whipcorder — `{W}{W}` 2/2 Human Soldier Rebel.
 //! {W}, {T}: Tap target creature.
 //! Morph {W}. (Morph is not a usable KeywordAbility — GAP'd.)

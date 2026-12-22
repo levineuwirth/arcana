@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armor Sliver — `{2}{W}` 2/2 white Sliver.
 //! "All Sliver creatures have '{2}: This creature gets +0/+1 until end of
 //! turn.'"

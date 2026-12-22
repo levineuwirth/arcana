@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scythe Tiger — `{G}` 3/2 Cat with Shroud.
 //! When it enters, sacrifice it unless you sacrifice a land.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Endless One — `{X}` 0/0 colorless Eldrazi.
 //! "This creature enters with X +1/+1 counters on it."
 //!

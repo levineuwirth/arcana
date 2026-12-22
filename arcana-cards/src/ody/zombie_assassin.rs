@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zombie Assassin — `{4}{B}` 3/2 Zombie Assassin.
 //! `{T}, Exile two cards from your graveyard and this creature: Destroy target nonblack creature. It can't be regenerated.`
 //! Note: "exile this creature" is modeled with sacrifice: true (self-exile approximation).

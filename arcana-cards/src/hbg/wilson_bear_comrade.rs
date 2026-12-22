@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wilson, Bear Comrade — `{1}{G}` 2/2 Legendary Bear Warrior with Reach,
 //! Trample, and Ward {2}.
 //! Specialize {4}.

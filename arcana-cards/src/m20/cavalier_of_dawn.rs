@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cavalier of Dawn — `{2}{W}{W}{W}` 4/6 Elemental Knight.
 //!
 //! Vigilance.

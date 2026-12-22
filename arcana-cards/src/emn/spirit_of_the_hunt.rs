@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirit of the Hunt — `{1}{G}{G}` 3/3 Wolf Spirit with Flash.
 //! When this creature enters, each other creature you control that's a
 //! Wolf or a Werewolf gets +0/+3 until end of turn.

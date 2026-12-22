@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Two-Headed Hellkite — `{1}{W}{U}{B}{R}{G}` 5/5 Dragon (WUBRG).
 //!
 //! * Flying, menace, haste — keyword line.

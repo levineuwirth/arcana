@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: G.F. Ifrit — `{2}{R}` red Enchantment Creature — Saga Demon.
 //! 3/2. 4 chapters.
 //! I, II — You may discard a card. If you do, draw a card.

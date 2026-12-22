@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glorfindel, Dauntless Rescuer — `{2}{G}` 3/2 Legendary Elf Noble.
 //!
 //! * Whenever you scry, choose one and Glorfindel gets +1/+1 until end of turn.

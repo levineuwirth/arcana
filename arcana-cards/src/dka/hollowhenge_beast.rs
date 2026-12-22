@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hollowhenge Beast — vanilla 5/5 green creature for `{3}{G}{G}`.
 //! A Beast with no abilities; pure stats.
 

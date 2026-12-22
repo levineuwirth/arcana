@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Basandra, Battle Seraph — `{3}{R}{W}` 4/4 Legendary Angel
 //! (red-white) with Flying.
 //!

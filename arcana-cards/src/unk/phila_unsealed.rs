@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phila, Unsealed — `{4}` 4/4 Legendary Artifact Creature — Golem.
 //! Both lines are conditional static type/ability grants keyed on the outcome of a
 //! real-world event (Mirrans vs. Phyrexians, Feb 17 2023). Neither the event-result

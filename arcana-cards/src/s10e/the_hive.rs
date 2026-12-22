@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Hive — `{5}` artifact.
 //! "{5}, {T}: Create a 1/1 colorless Insect artifact creature token with
 //! flying named Wasp."

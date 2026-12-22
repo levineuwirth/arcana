@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Refute — `{1}{U}{U}` instant. "Counter target spell. Draw a card,
 //! then discard a card."
 

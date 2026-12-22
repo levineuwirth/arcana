@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Galadhrim Brigade — `{2}{G}` 2/2 Elf Soldier.
 //!
 //! Oracle:

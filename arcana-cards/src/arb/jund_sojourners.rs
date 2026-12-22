@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jund Sojourners — `{B}{R}{G}` 3/2 Lizard Shaman with Cycling {2}{R}.
 //! "When you cycle this card and when this creature dies, you may have it deal
 //! 1 damage to any target."

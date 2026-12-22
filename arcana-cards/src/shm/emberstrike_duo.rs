@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emberstrike Duo — `{1}{B/R}` 1/1 Creature — Elemental Warrior Shaman. B/R.
 //! "Whenever you cast a black spell, this creature gets +1/+1 until end of
 //! turn."

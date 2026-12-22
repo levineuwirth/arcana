@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scion of Ugin — `{6}` 4/4 Dragon Spirit with Flying.
 //! A colorless dragon spirit token-like creature with Flying;
 //! a solid evasive body for a colorless investment.

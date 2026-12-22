@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Massive Zatcatl — `{5}{G}{G}` 6/6 Legendary Elf Cat Wizard.
 //! "Whenever you cast a creature spell, draw a card."
 //! "Tap three untapped creatures you control: Add {G}{G}{G}."

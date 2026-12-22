@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rites of Reaping — `{4}{B}{G}` sorcery. Target creature gets +3/+3
 //! until end of turn. Another target creature gets -3/-3 until end of
 //! turn.

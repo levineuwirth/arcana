@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcanis the Omnipotent — `{3}{U}{U}{U}` 3/4 Legendary Wizard.
 //! "{T}: Draw three cards."
 //! "{2}{U}{U}: Return Arcanis to its owner's hand."

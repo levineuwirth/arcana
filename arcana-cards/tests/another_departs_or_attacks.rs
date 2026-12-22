@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! "Whenever another ... dies", "leaves the battlefield", "attacks", and
 //! "whenever you sacrifice another ...": the cards whose printed text leaves
 //! the card itself out. another_enters.rs holds the arrivals. The lists were

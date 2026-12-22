@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mass Production — `{5}{W}` sorcery. "Create four 1/1 colorless
 //! Soldier artifact creature tokens."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Phasing of Zhalfir — `{2}{U}{U}` blue Enchantment — Saga. Read Ahead variant.
 //! I, II — Another target nonland permanent phases out. It can't phase in while you control this Saga.
 //! III — Destroy all creatures. For each creature destroyed, its controller creates a 2/2 black Phyrexian creature token.

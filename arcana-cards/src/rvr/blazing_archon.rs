@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blazing Archon — `{6}{W}{W}{W}` 5/6 white Archon with Flying.
 //! "Creatures can't attack you" is a continuous static combat-restriction
 //! ability with no triggered/activated form, so it's GAP'd. Only Flying

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloud of Faeries — `{1}{U}` 1/1 Faerie with Flying and Cycling {2}.
 //! "Flying.
 //!  When this creature enters, untap up to two lands.

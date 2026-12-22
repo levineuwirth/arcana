@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Transmogrify — `{3}{R}` sorcery. "Exile target creature. That creature's
 //! controller reveals cards from the top of their library until they reveal a
 //! creature card. That player puts that card onto the battlefield, then

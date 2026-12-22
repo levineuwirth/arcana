@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razorfield Ripper — `{2}{W}` 3/3 Artifact Creature — Equipment Rhino.
 //! Whenever this creature or equipped creature attacks, you get {E} (an
 //! energy counter), then it gets +X/+X until end of turn, where X is the

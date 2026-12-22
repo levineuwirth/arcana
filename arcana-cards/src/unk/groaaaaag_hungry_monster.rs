@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Groaaaaag, Hungry Monster — `{4}{B}{G}` 4/4 Legendary Ooze.
 //! (Commander Suspend 4 — {B}{G} is not in the usable keyword surface — GAP.)
 //! "Whenever Groaaaaag, Hungry Monster attacks, you may sacrifice any number of other

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mephitic Draught — `{1}{B}` black artifact (Duskmourn adjacent).
 //! "When this artifact enters or is put into a graveyard from the
 //! battlefield, you draw a card and you lose 1 life."

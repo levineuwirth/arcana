@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eastfarthing Farmer — `{2}{W}` 2/3 Halfling Peasant.
 //! Keywords: Food
 //! "When this creature enters, create a Food token. When you do,

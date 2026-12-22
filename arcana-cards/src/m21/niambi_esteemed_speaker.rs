@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Niambi, Esteemed Speaker — `{W}{U}` 2/1 legendary Human Cleric.
 //!
 //! Flash.

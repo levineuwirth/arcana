@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Griffin Dreamfinder — `{3}{W}{W}` 1/4 Griffin with Flying.
 //! "When this creature enters, return target enchantment card from your
 //! graveyard to your hand."

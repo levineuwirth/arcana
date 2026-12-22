@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lambholt Raconteur // Lambholt Ravager — {3}{R} Creature — Human Werewolf // Werewolf (2/4)
 //! Front: Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent.
 //!   Daybound (GAP: day/night cycle not modeled).

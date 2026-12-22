@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ulamog's Reclaimer — `{4}{U}` 2/5 colorless Eldrazi Processor (Devoid).
 //!
 //! Oracle:

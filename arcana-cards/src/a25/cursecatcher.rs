@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cursecatcher — `{U}` 1/1 blue Merfolk Wizard.
 //! "Sacrifice this creature: Counter target instant or sorcery spell unless
 //! its controller pays {1}."

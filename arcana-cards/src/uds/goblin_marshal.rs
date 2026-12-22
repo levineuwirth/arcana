@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Marshal — `{4}{R}{R}` 3/3 Goblin Warrior.
 //!
 //! Oracle:

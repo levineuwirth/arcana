@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight Watch — `{4}{W}` sorcery. Create two 2/2 white Knight
 //! creature tokens with vigilance.
 

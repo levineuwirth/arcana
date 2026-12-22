@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mind Drain — `{2}{B}` sorcery. "Target opponent discards two
 //! cards, mills a card, and loses 1 life. You gain 1 life."
 

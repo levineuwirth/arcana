@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merchant of the Vale // Haggle — `{2}{R}` / `{R}` Adventure
 //!
 //! Creature: `{2}{R}` Creature — Human Peasant (2/3)

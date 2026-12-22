@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lurking Informant — `{1}{U/B}` 1/2 Human Rogue (U/B).
 //! "{2}, {T}: Look at the top card of target player's library. You may put
 //! that card into that player's graveyard." Modeled as Surveil 1 on the

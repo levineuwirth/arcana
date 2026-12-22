@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overgrown Battlement — `{1}{G}` 0/4 green Wall with Defender.
 //! "{T}: Add {G} for each creature you control with defender." wired as
 //! a tap-only mana ability whose amount is computed at resolution by

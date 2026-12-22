@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnarlroot Pallbearer — `{4}{G}{G}` 5/5 Treefolk Druid with Trample.
 //! "When this creature enters, target creature gets +X/+X until end of
 //! turn, where X is the number of creature cards in your graveyard."

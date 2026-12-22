@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza's Power Plant — nonbasic land, subtypes Urza's Power-Plant
 //! (Antiquities, 1994). "{T}: Add {C}. If you control an Urza's Mine
 //! and an Urza's Tower, add {C}{C} instead." The conditional amount is

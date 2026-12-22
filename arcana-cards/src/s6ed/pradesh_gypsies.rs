@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pradesh Gypsies — `{2}{G}` 1/1 Human Nomad.
 //! `{1}{G}, {T}: Target creature gets -2/-0 until end of turn.`
 

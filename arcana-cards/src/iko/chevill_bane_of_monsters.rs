@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chevill, Bane of Monsters — `{B}{G}` 1/3 Legendary Human Rogue. Deathtouch.
 //! "At the beginning of your upkeep, if your opponents control no permanents with
 //!  bounty counters on them, put a bounty counter on target creature or

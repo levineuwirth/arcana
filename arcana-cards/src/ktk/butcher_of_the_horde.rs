@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Butcher of the Horde — `{1}{R}{W}{B}` 5/4 Demon with Flying.
 //!
 //! * Flying (keyword).

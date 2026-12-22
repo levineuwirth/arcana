@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Restoration Specialist — `{1}{W}` 2/1 white Dwarf Artificer.
 //! `{W}, Sacrifice this creature: Return up to one target artifact card
 //! and up to one target enchantment card from your graveyard to your

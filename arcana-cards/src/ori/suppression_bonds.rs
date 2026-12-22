@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suppression Bonds — `{3}{W}` enchantment — Aura.
 //! "Enchant nonland permanent. Enchanted permanent can't attack or block,
 //!  and its activated abilities can't be activated."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ulvenwald Oddity // Ulvenwald Behemoth
 //!
 //! Front (Ulvenwald Oddity, {2}{G}{G}, 4/4 Beast):

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cantivore — `{1}{W}{W}` */* Lhurgoyf with Vigilance.
 //! P/T each equal to the number of enchantment cards in all graveyards.
 //!

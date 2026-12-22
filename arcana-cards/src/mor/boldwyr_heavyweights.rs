@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boldwyr Heavyweights — `{2}{R}{R}` 8/8 Creature — Giant Warrior.
 //! Trample.
 //! When this creature enters, each opponent may search their library for a

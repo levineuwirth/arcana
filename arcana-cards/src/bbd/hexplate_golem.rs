@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hexplate Golem — vanilla 5/7 colorless artifact creature for `{7}`.
 //! Artifact Creature — Golem. No abilities, pure stats.
 

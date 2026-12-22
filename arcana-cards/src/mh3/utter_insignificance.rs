@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Utter Insignificance — `{1}{U}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature loses all abilities and has
 //!  base power and toughness 1/1. {2}{C}: Exile enchanted creature."

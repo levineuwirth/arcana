@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blast of Genius — `{4}{U}{R}` sorcery. "Choose any target. Draw
 //! three cards, then discard a card. Blast of Genius deals damage
 //! equal to the discarded card's mana value to that permanent or

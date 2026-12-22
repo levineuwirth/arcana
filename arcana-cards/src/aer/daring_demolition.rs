@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daring Demolition — `{2}{B}{B}` sorcery. "Destroy target creature
 //! or Vehicle." Vehicle subtype is on artifact cards; we approximate
 //! as 'creature or artifact' to be permissive, with a GAP note.

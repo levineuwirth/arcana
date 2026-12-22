@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kitesail Cleric — `{W}` 1/1 Kor Cleric.
 //! Kicker {2}{W}. Flying.
 //! "When this creature enters, if it was kicked, tap up to two target

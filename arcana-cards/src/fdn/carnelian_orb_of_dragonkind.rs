@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carnelian Orb of Dragonkind — `{2}{R}` artifact (Commander Legends:
 //! Battle for Baldur's Gate, 2022).
 //! "{T}: Add {R}. If that mana is spent on a Dragon creature spell, it

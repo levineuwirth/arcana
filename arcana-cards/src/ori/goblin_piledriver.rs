@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Piledriver — `{1}{R}` 1/2 Goblin Warrior.
 //! "Protection from blue." (not a usable KeywordAbility — GAP'd)
 //! "Whenever this creature attacks, it gets +2/+0 until end of turn for each

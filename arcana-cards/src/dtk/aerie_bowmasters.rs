@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aerie Bowmasters — `{2}{G}{G}` 3/4 Dog Archer.
 //! Reach.
 //! Megamorph {5}{G} — GAP: Megamorph is not in the usable keyword surface

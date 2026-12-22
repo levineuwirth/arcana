@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slimy Kavu — `{2}{R}` 2/2 Kavu.
 //! `{T}:` Target land becomes a Swamp until end of turn.
 //! GAP: "target land becomes a Swamp" — no Effect variant for subtype

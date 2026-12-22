@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sworn Companions — `{2}{W}` sorcery. "Create two 1/1 white Soldier
 //! creature tokens with lifelink."
 

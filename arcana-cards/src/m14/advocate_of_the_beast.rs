@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Advocate of the Beast — `{2}{G}` 2/3 green Creature — Elf Shaman.
 //! "At the beginning of your end step, put a +1/+1 counter on target Beast
 //! creature you control."

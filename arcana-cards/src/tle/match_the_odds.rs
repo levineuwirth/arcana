@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Match the Odds — `{2}{G}` Sorcery — Lesson. "Create a 1/1 white Ally
 //! creature token. Put a +1/+1 counter on it for each creature your
 //! opponents control."

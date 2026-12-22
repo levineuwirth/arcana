@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Become the Avalanche — `{4}{G}{G}` sorcery. "Draw a card for each
 //! creature you control with power 4 or greater. Then creatures you
 //! control get +X/+X until end of turn, where X is the number of

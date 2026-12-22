@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Theros // Ephara, Ever-Sheltering
 //!
 //! Front face: `{2}{W}` Battle — Siege, enters with 6 defense counters.

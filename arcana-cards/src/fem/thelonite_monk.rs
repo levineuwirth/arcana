@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thelonite Monk — `{2}{G}{G}` 1/2 Insect Monk Cleric.
 //! `{T}, Sacrifice a green creature: Target land becomes a Forest.`
 //! GAP: "land becomes a Forest indefinitely" — no permanent type-change Effect.

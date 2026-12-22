@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balor — `{3}{R}{R}` 5/5 red Demon with Flying.
 //!
 //! Oracle:

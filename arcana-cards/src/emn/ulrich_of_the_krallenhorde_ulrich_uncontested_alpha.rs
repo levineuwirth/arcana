@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ulrich of the Krallenhorde // Ulrich, Uncontested Alpha
 //! `{3}{R}{G}` Legendary Creature — Human Werewolf 4/4
 //!

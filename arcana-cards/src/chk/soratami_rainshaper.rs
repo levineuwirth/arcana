@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soratami Rainshaper — `{2}{U}` 2/1 blue Creature — Moonfolk Wizard.
 //!
 //! Flying

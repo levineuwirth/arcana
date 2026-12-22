@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drooling Groodion — `{3}{B}{B}{G}` 4/3 black/green Beast.
 //! `{2}{B}{G}, Sacrifice a creature: Target creature gets +2/+2 until
 //! end of turn. Another target creature gets -2/-2 until end of turn.`

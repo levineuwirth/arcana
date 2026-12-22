@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Delighted Halfling — `{G}` 1/2 Halfling Citizen (G).
 //! {T}: Add {C}.
 //! {T}: Add one mana of any color. Spend this mana only to cast a legendary

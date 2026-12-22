@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Self-play harness: drive `arcana-core`'s real engine to game
 //! completion under a pair of [`Policy`] implementations and
 //! collect per-perspective [`Trajectory`]s.

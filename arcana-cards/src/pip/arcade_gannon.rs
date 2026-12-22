@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcade Gannon — `{2}{W}{U}` 2/3 Legendary Human Doctor.
 //!
 //! * `{T}: Draw a card, then discard a card. Put a quest counter on Arcade Gannon.`

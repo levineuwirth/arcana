@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azula, Ruthless Firebender — `{2}{B}` 3/3 Legendary Creature — Human Noble.
 //!
 //! Oracle:

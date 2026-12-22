@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daybreak Chaplain — `{1}{W}` 1/3 Human Cleric with Lifelink.
 //! Core Set 2019 common. Damage dealt by this creature also causes its
 //! controller to gain that much life.

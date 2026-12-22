@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Davriel's Withering — `{B}` instant. "Target creature an opponent controls
 //! perpetually gets -1/-2."
 //!

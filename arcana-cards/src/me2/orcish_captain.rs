@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orcish Captain — `{R}` 1/1 Creature — Orc Warrior.
 //! `{1}: Flip a coin. If you win the flip, target Orc creature gets +2/+0 until end of turn.
 //! If you lose the flip, it gets -0/-2 until end of turn.`

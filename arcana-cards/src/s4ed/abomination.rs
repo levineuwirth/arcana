@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abomination — `{3}{B}{B}` 2/6 black Horror.
 //! "Whenever this creature blocks or becomes blocked by a green or white creature,
 //! destroy that creature at end of combat."

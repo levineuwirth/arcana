@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonsilver Key — `{2}` artifact.
 //! "{1}, {T}, Sacrifice this artifact: Search your library for an artifact
 //! card with a mana ability or a basic land card, reveal it, put it into

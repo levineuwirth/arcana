@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Canyon Drake — `{2}{R}{R}` 1/2 Drake with Flying.
 //! "Flying. {1}, Discard a card at random: This creature gets +2/+0 until
 //!  end of turn."

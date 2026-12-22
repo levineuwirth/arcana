@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kavu Titan — `{1}{G}` 2/2 Kavu.
 //! Kicker {2}{G}; if kicked, enters with three +1/+1 counters and trample.
 //! GAP — Kicker is not a usable keyword and kicked-state ETB modification is

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! D'Avenant Trapper — `{2}{W}` 3/2 white Human Archer. "Whenever you
 //! cast a historic spell, tap target creature an opponent controls."
 //! Historic = artifact, legendary, or Saga.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Affa Guard Hound — `{2}{W}` 2/2 Dog.
 //! Flash.
 //! "When this creature enters, target creature gets +0/+3 until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Éomer, King of Rohan — `{3}{R}{W}` 2/2 Legendary Human Noble with
 //! Double strike.
 //! "Éomer enters with a +1/+1 counter on it for each other Human you

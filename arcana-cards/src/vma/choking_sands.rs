@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Choking Sands — `{1}{B}{B}` sorcery. "Destroy target non-Swamp
 //! land. If that land was nonbasic, Choking Sands deals 2 damage to
 //! the land's controller." Subtype-exclusion target filter and post-

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Practiced Tactics — `{W}` instant. "Choose target attacking or
 //! blocking creature. Practiced Tactics deals damage to that creature
 //! equal to twice the number of creatures in your party." 'Party'

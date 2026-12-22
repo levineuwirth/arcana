@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fallen Angel — `{3}{B}{B}` 3/3 black Angel with Flying.
 //! "Sacrifice a creature: This creature gets +2/+1 until end of turn."
 //! The "Sacrifice a creature" cost is a CHOSEN creature → ActivationCost.sacrifice_other.

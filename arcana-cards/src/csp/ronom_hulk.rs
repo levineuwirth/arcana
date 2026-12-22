@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ronom Hulk — `{4}{G}` 5/6 Beast.
 //! "Protection from snow" (Protection is not an available KeywordAbility
 //!  for this card class — GAP'd).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mayor of Avabruck // Howlpack Alpha — `{1}{G}` Human Advisor Werewolf 1/1 (front) /
 //! Werewolf (back). Transform werewolf.
 //!

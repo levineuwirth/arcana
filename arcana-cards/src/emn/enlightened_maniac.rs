@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enlightened Maniac — `{3}{U}` 0/2 blue Creature — Human.
 //! "When this creature enters, create a 3/2 colorless Eldrazi Horror creature
 //! token."

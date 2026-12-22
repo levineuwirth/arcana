@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volcano Imp — `{3}{B}` 2/2 Creature — Imp. Flying.
 //! "{1}{R}: This creature gains first strike until end of turn."
 

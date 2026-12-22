@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conspiracy Unraveler — `{5}{U}{U}` 6/6 Sphinx Detective with Flying.
 //! "You may collect evidence 10 rather than pay the mana cost for spells you
 //! cast." This is a static alternative-cost permission, not a trigger or

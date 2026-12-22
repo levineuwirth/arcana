@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Indris, the Hydrostatic Surge — `{4}{U}{R}` 5/5 Legendary Otter
 //! Incarnation.
 //!

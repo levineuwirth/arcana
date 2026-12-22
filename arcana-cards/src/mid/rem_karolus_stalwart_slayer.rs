@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rem Karolus, Stalwart Slayer — `{1}{R}{W}` 2/3 Legendary Human Knight with
 //! Flying and Haste.
 //! "If a spell would deal damage to you or another permanent you control,

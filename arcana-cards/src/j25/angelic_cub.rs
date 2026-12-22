@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Cub — `{1}{W}` 1/1 Cat Angel.
 //! "Whenever this creature becomes the target of a spell or ability for the first
 //!  time each turn, put a +1/+1 counter on it."

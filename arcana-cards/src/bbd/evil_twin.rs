@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evil Twin — `{2}{U}{B}` 0/0 black/blue Shapeshifter.
 //! "You may have this creature enter as a copy of any creature on the
 //! battlefield, except it has '{U}{B}, {T}: Destroy target creature with

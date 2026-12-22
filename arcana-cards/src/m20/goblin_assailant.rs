@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Assailant — vanilla 2/2 red creature for `{1}{R}`. Creature — Goblin Warrior.
 //! No abilities; pure stats.
 

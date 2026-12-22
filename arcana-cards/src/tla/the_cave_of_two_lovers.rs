@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Cave of Two Lovers — `{3}{R}` Enchantment — Saga (red)
 //!
 //! I — Create two 1/1 white Ally creature tokens.

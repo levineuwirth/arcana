@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tidepool Turtle — `{3}{U}` 2/5 blue Turtle.
 //! "{2}{U}: Scry 1."
 

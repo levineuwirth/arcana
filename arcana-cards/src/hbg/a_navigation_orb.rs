@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Navigation Orb — `{3}` artifact (Alchemy rebalance).
 //! "{1}, {T}, Sacrifice Navigation Orb: Search your library for up to
 //! two basic land cards and/or Gate cards, reveal those cards, put one

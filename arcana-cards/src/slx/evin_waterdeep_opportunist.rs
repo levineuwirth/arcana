@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evin, Waterdeep Opportunist — `{3}{B}` 2/4 Legendary Human Rogue,
 //! menace. "Whenever one or more players sacrifice one or more
 //! creatures, you create a tapped Treasure token. This ability triggers

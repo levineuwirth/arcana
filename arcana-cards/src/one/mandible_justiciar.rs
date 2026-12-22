@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mandible Justiciar — `{1}{W}` 2/1 Artifact Creature — Phyrexian Cleric
 //! with Lifelink.
 //! Whenever another artifact you control enters, this creature gets +1/+1

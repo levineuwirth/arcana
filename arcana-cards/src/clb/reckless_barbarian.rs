@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Barbarian — `{1}{R}` 2/2 red Dragon Barbarian. "Sacrifice this
 //! creature: Add {R}{R}."
 

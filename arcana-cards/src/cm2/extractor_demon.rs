@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Extractor Demon — `{4}{B}{B}` 5/5 Demon with Flying.
 //!
 //! Flying

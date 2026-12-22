@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Worn Powerstone — {3} artifact (Urza's Saga, 1998).
 //! "This artifact enters tapped." and "{T}: Add {C}{C}." Enters
 //! tapped, one mana ability producing two colorless mana.

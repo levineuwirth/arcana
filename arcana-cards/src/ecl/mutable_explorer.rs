@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mutable Explorer — `{2}{G}` 1/1 Shapeshifter with Changeling.
 //! "Changeling. When this creature enters, create a tapped Mutavault token."
 

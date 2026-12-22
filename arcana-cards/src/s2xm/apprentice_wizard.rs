@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Apprentice Wizard — `{1}{U}{U}` 0/1 blue Human Wizard.
 //! "{U}, {T}: Add {C}{C}{C}."
 

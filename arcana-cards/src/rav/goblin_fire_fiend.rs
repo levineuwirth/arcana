@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Fire Fiend — `{3}{R}` 1/1 red Goblin Berserker with Haste.
 //!
 //! * Haste → base keyword.

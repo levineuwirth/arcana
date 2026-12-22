@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Ever-Changing 'Dane — `{W}{U}{B}` 3/3 white/blue/black Legendary
 //! Creature — Shapeshifter. "{1}, Sacrifice another creature: The
 //! Ever-Changing 'Dane becomes a copy of the sacrificed creature, except

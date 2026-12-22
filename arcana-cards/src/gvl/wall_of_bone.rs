@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Bone — `{2}{B}` 1/4 Skeleton Wall with Defender.
 //!
 //! "Defender. {B}: Regenerate this creature."

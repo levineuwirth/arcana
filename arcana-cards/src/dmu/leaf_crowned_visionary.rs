@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leaf-Crowned Visionary — `{G}{G}` 1/1 Elf Druid.
 //! "Other Elves you control get +1/+1." (static anthem — GAP'd here)
 //! "Whenever you cast an Elf spell, you may pay {G}. If you do, draw a card."

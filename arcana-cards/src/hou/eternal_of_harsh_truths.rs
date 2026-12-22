@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eternal of Harsh Truths — `{2}{U}` 1/3 Zombie Cleric.
 //! "Afflict 2 (Whenever this creature becomes blocked, defending player loses 2 life.)"
 //! "Whenever this creature attacks and isn't blocked, draw a card."

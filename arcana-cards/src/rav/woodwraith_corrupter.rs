@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodwraith Corrupter — `{3}{B}{B}{G}` 3/6 black/green Elemental Horror.
 //! `{1}{B}{G}, {T}: Target Forest becomes a 4/4 black and green
 //! Elemental Horror creature. It's still a land.`

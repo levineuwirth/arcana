@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Novice Dissector — `{3}{B}` 3/3 black Troll Warlock.
 //! "{1}, Sacrifice another creature: Put a +1/+1 counter on target creature.
 //! Activate only as a sorcery."

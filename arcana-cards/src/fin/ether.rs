@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ether — `{3}{U}` artifact (blue).
 //! "{T}, Exile this artifact: Add {U}. When you next cast an instant or
 //! sorcery spell this turn, copy that spell. You may choose new targets for

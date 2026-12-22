@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5aw: clauses of several targets, or of up to N, are offered with
 //! real targets, each target is rechecked against its own clause, and an
 //! effect is not applied to a target that has become illegal (CR 608.2b).

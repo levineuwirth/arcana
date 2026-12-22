@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sewer Rats — `{B}` 1/1 Rat.
 //! `{B}, Pay 1 life:` This creature gets +1/+0 until end of turn. Activate
 //! no more than three times each turn.

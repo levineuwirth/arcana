@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colossal Dreadmaw and Storm Crow — `{5}{U}{G}` 7/8 Legendary Creature —
 //! Dinosaur Bird with Flying and Trample.
 //! A meme fusion of two iconic Magic cards representing a formidable

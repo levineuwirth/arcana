@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shu Foot Soldiers — vanilla 2/3 white creature for `{2}{W}`.
 //! Human Soldier with no abilities; pure stats.
 

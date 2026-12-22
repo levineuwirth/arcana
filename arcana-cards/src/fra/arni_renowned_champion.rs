@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arni, Renowned Champion — `{3}{R}` 1/5 Legendary Creature — Human Berserker.
 //! "Trample
 //! Whenever another creature you control enters, Arni gets +X/+0 until end

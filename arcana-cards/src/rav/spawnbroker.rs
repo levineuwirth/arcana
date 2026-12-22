@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spawnbroker — `{2}{U}` 1/1 blue Human Wizard. "When this creature
 //! enters, you may exchange control of target creature you control and
 //! target creature with power less than or equal to that creature's

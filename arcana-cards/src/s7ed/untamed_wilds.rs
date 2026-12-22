@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Untamed Wilds — `{2}{G}` sorcery. "Search your library for a
 //! basic land card, put that card onto the battlefield, then
 //! shuffle." Basic-land filter via SupertypeSet is not exposed on

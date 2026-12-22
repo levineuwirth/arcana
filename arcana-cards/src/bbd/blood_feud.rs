@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood Feud — `{4}{R}{R}` sorcery, "Target creature fights another
 //! target creature." Two creature targets; each deals damage equal to its
 //! power to the other.

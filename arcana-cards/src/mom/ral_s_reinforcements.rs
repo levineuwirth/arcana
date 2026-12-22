@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ral's Reinforcements — `{1}{R}` sorcery. "Create two 1/1 blue and
 //! red Elemental creature tokens."
 

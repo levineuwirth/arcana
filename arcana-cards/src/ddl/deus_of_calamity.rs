@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deus of Calamity — `{R/G}{R/G}{R/G}{R/G}{R/G}` 6/6 Spirit Avatar with Trample.
 //!
 //! * Trample (keyword).

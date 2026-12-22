@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bride's Gown — `{1}{W}` artifact — Equipment (white).
 //! "Equipped creature gets +2/+0. It gets an additional +0/+2 and has first
 //! strike as long as an Equipment named Groom's Finery is attached to a

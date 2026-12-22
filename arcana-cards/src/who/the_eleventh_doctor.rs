@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Eleventh Doctor — `{1}{W}{U}` 3/2 Legendary Creature — Time Lord Doctor.
 //! I. AM. TALKING! — Whenever The Eleventh Doctor deals combat damage to a
 //! player, you may exile a card from your hand with a number of time counters

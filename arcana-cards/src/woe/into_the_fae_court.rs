@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Into the Fae Court — `{3}{U}{U}` sorcery. Draw three cards. Create a
 //! 1/1 blue Faerie creature token with flying. (Restricted-blocking
 //! clause on token not modeled.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloister Gargoyle — `{2}{W}` 0/4 Artifact Creature — Gargoyle.
 //!
 //! * ETB: "venture into the dungeon." — `Effect::Venture`. ("Venture into the

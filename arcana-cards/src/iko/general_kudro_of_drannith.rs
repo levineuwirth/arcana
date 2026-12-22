@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! General Kudro of Drannith — `{1}{W}{B}` 3/3 Legendary Human Soldier.
 //! * "Other Humans you control get +1/+1." — a static continuous anthem; not
 //!   expressible as a triggered/activated ability, GAP'd.

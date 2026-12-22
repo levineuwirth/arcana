@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jasmine Boreal — vanilla 4/5 green/white legendary creature for
 //! `{3}{G}{W}`. No abilities; pure stats. A Legendary Human from
 //! Legends, multicolored green and white.

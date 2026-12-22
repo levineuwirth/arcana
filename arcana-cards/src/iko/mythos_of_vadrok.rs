@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mythos of Vadrok — `{2}{R}{R}` sorcery. "Mythos of Vadrok deals 5
 //! damage divided as you choose among any number of target creatures
 //! and/or planeswalkers. If {W}{U} was spent to cast this spell, until

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strix Lookout — `{1}{U}` 1/2 Bird with Flying and Vigilance.
 //! "{1}{U}, {T}: Draw a card, then discard a card."
 

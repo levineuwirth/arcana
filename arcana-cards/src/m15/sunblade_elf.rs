@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunblade Elf — `{G}` 1/1 green Elf Warrior.
 //!
 //! * "This creature gets +1/+1 as long as you control a Plains." — GAP: a

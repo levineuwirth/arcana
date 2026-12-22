@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wei Infantry — vanilla 2/1 black creature for `{1}{B}`.
 //! Human Soldier with no abilities; pure stats.
 

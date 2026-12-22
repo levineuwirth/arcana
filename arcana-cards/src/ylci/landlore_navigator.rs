@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Landlore Navigator — `{1}{U}` 2/1 Orc Pirate.
 //! "Whenever Landlore Navigator attacks, create a Map token.
 //!  At the beginning of your end step, if two or more artifacts entered

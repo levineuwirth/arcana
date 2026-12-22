@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dust Bowl — nonbasic land (Mercadian Masques, 1999).
 //! "{T}: Add {C}." and "{3}, {T}, Sacrifice a land: Destroy target
 //! nonbasic land."

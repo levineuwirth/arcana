@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fulminator Mage — `{1}{B/R}{B/R}` 2/2 black/red Elemental Shaman.
 //! "Sacrifice this creature: Destroy target nonbasic land."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza's Workshop — land — Urza's.
 //! "{T}: Add {C}." and "Metalcraft — {T}: Add {C} for each Urza's land you
 //! control. Activate only if you control three or more artifacts." The

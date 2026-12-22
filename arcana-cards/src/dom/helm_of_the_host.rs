@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Helm of the Host — `{4}` legendary artifact — Equipment.
 //! "At the beginning of combat on your turn, create a token that's a copy of
 //! equipped creature, except the token isn't legendary. That token gains

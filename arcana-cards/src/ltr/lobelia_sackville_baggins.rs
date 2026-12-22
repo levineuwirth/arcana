@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lobelia Sackville-Baggins — `{2}{B}` 2/3 Legendary Halfling Citizen with
 //! Flash and Menace.
 //! "When Lobelia enters, exile target creature card from an opponent's

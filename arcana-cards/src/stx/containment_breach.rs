@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Containment Breach — `{2}{G}` sorcery (Lesson). "Destroy target
 //! artifact or enchantment. If its mana value is 2 or less, create a
 //! 1/1 black and green Pest creature token with 'When this token

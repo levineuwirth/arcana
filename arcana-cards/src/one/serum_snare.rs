@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serum Snare — `{1}{U}` instant. "Return target nonland permanent
 //! to its owner's hand. If that permanent had mana value 3 or less,
 //! proliferate." Proliferate isn't in the catalog — best effort:

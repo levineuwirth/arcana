@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Spymaster — `{2}{R}` 2/1 Goblin Rogue with First strike.
 //! "At the beginning of each opponent's end step, that player creates a 1/1 red
 //!  Goblin creature token with 'Creatures you control attack each combat if

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strax, Sontaran Nurse — `{3}{R}{G}` 5/5 Legendary Creature — Alien Cleric
 //! with Vigilance and Trample.
 //! "Grenades! — {2}, {T}, Sacrifice an artifact: Choose a player at random.

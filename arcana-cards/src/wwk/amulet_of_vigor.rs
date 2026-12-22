@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amulet of Vigor — `{1}` artifact.
 //! "Whenever a permanent you control enters tapped, untap it." Modeled as a
 //! ZoneChange trigger filtered to tapped permanents you control entering the

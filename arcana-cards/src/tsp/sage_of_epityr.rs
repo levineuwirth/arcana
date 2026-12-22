@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage of Epityr — `{U}` 1/1 blue Human Wizard.
 //! "When this creature enters, look at the top four cards of your library, then put them back
 //! in any order."

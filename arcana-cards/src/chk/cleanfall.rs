@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cleanfall — `{2}{W}` sorcery — Arcane. "Destroy all
 //! enchantments."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian of Ghirapur — `{2}{W}` 3/3 Angel with Flying.
 //!
 //! * Flying.

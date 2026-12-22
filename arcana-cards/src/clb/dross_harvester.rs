@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dross Harvester — `{1}{B}{B}` 4/4 black Horror.
 //!
 //! * Protection from white. — GAP: Protection is not in the usable

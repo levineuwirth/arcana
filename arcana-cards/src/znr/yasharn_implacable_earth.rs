@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yasharn, Implacable Earth — `{2}{G}{W}` 4/4 Legendary Elemental Boar.
 //!
 //! * "When Yasharn enters, search your library for a basic Forest card

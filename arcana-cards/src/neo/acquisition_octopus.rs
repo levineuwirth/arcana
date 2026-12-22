@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Acquisition Octopus — `{2}{U}` 2/2 Artifact Creature — Equipment Octopus.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jiang Yanggu — `{4}{G}` Legendary Planeswalker — Yanggu. Starting loyalty 3.
 //!
 //! +1: Target creature gets +2/+2 until end of turn.

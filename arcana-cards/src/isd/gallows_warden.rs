@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gallows Warden — `{4}{W}` 3/3 Spirit with Flying.
 //! "Other Spirit creatures you control get +0/+1." (a static anthem,
 //! not a triggered/activated ability — GAP'd here.)

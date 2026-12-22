@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Bookie — `{R}` 1/1 red Goblin.
 //! "{R}, {T}: Reflip any coin or reroll any die."
 //!

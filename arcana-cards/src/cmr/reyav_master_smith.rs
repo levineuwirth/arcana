@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reyav, Master Smith — `{R}{W}` 2/2 Legendary Dwarf Artificer.
 //! "Whenever a creature you control that's enchanted or equipped
 //! attacks, that creature gains double strike until end of turn."

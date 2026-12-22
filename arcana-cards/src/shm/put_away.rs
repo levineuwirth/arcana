@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Put Away — `{2}{U}{U}` instant. "Counter target spell. You may
 //! shuffle up to one target card from your graveyard into your
 //! library." Two targets: spell + graveyard card. The shuffle-into-

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Deliverance — `{6}{W}{W}` 6/6 Creature — Angel (white).
 //!
 //! * Flying.

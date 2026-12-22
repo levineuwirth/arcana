@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squire's Devotion — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 and has lifelink.
 //!  When this Aura enters, create a 1/1 white Vampire creature token with

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hangar Scrounger — `{2}{R}` 2/1 Dwarf Pilot.
 //!
 //! Oracle:

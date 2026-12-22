@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Driver of the Dead — `{3}{B}` 3/2 black Vampire. "When this creature dies, return
 //! target creature card with mana value 2 or less from your graveyard to the battlefield."
 

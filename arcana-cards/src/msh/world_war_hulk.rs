@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! World War Hulk — `{3}{G}{G}` Enchantment — Saga
 //!
 //! I — The next red or green creature spell you cast this turn can be cast

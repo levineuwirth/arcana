@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Sentry — `{3}{W}` 3/2 Bird Soldier with Flying.
 //!
 //! # Rules references

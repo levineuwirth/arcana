@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hoofprints of the Stag — `{1}{W}` kindred enchantment — Elemental.
 //! "Whenever you draw a card, you may put a hoofprint counter on this enchantment."
 //! "{2}{W}, Remove four hoofprint counters from this enchantment: Create a 4/4 white Elemental creature token with flying. Activate only during your turn."

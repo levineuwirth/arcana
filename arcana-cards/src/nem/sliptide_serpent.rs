@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sliptide Serpent — `{4}{U}{U}` 4/4 Creature — Serpent.
 //! `{3}{U}: Return this creature to its owner's hand.`
 

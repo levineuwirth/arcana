@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pretending Poxbearers — `{1}{W/B}` 2/1 black-white creature (Human
 //! Citizen Ally). "When this creature dies, create a 1/1 white Ally
 //! creature token."

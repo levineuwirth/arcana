@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Buy Your Silence — `{4}{W}` instant. "Exile target nonland
 //! permanent. Its controller creates a Treasure token." Treasure
 //! activated ability isn't modelable on a token; emit the exile and

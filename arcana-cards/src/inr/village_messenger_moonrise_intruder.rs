@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Village Messenger // Moonrise Intruder — `{R}` red Creature — Human Werewolf // Creature — Werewolf.
 //! Front: 1/1. Haste.
 //!   At the beginning of each upkeep, if no spells were cast last turn, transform.

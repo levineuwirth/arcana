@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daretti, Ingenious Iconoclast — `{1}{B}{R}` planeswalker, starting
 //! loyalty 3. Legendary Planeswalker — Daretti.
 //!

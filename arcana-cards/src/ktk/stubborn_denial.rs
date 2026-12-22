@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stubborn Denial — `{U}` instant. "Counter target noncreature spell unless
 //! its controller pays {1}." (Ferocious — "instead counter unless they pay {3}
 //! if you control a creature with power 4 or greater" — is GAP'd; the base {1}

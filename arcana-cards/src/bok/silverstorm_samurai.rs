@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silverstorm Samurai — `{4}{W}{W}` 3/3 Fox Samurai with Flash and Bushido 1.
 
 use arcana_core::effects::KeywordAbility;

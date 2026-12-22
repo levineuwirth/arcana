@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauntless Cathar — `{2}{W}` 3/2 white Human Soldier creature.
 //! "{1}{W}, Exile this card from your graveyard: Create a 1/1 white Spirit
 //! creature token with flying. Activate only as a sorcery."

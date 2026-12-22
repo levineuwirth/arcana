@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murkfiend Liege — `{2}{G/U}{G/U}{G/U}` 4/4 Creature — Horror.
 //!
 //! Oracle:

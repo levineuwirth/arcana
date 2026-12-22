@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guru Pathik — `{2}{G/U}{G/U}` 2/4 Legendary Human Monk Ally (green/blue).
 //!
 //! * "When Guru Pathik enters, look at the top five cards of your library. You

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tree of Perdition — `{3}{B}` 0/13 Plant with Defender.
 //! "{T}: Exchange target opponent's life total with this creature's toughness."
 //! GAP: there is no primitive that swaps a player's life total with a creature's

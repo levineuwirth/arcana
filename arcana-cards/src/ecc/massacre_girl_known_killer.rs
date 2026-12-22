@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Massacre Girl, Known Killer — `{2}{B}{B}` 4/4 legendary black Human
 //! Assassin.
 //!

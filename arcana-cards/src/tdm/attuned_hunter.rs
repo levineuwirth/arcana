@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Attuned Hunter — `{2}{G}` 3/3 Creature — Human Ranger.
 //! Trample.
 //! Whenever one or more cards leave your graveyard during your turn, put a

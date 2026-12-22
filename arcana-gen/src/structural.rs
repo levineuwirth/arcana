@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Layer-2 structural verification: codegen.
 //!
 //! `verify::check` (layer 1) only proves a candidate *compiles*. A

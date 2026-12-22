@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hotshot Investigators — `{5}{U}` 4/4 blue Vedalken Detective.
 //! "When this creature enters, return up to one other target creature to its owner's hand.
 //! If you controlled it, investigate."

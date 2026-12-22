@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sowing Salt — `{2}{R}{R}` sorcery. "Exile target nonbasic land.
 //! Search its controller's graveyard, hand, and library for all
 //! cards with the same name as that land and exile them. Then that

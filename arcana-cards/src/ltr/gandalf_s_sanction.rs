@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gandalf's Sanction — `{1}{U}{R}` sorcery. Deals X damage to target
 //! creature, where X is the number of instant and sorcery cards in your
 //! graveyard. Excess damage hits the controller.

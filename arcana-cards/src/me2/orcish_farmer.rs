@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orcish Farmer — `{1}{R}{R}` 2/2 Orc.
 //! `{T}: Target land becomes a Swamp until its controller's next untap step.`
 //! GAP: "becomes a Swamp until controller's next untap step" — SetBasePT / GrantKeyword

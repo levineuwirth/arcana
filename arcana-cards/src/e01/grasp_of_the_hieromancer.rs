@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grasp of the Hieromancer — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 and has \"Whenever
 //! this creature attacks, tap target creature defending player

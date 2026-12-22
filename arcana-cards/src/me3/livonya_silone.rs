@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Livonya Silone — `{2}{R}{R}{G}{G}` 4/4 Legendary Human Warrior with First
 //! Strike and Legendary Landwalk.
 //!

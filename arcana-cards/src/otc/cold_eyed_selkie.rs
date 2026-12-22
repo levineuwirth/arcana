@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cold-Eyed Selkie — `{1}{G/U}{G/U}` 1/1 green/blue Merfolk Rogue.
 //! Islandwalk.
 //! Whenever this creature deals combat damage to a player, you may draw that

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Izzet Keyrune — `{3}` Artifact.
 //! "{T}: Add {U} or {R}.
 //! {U}{R}: Until end of turn, this artifact becomes a 2/1 blue and red Elemental artifact creature.

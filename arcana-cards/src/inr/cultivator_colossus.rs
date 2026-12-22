@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cultivator Colossus — `{4}{G}{G}{G}` */* Plant Beast with Trample.
 //! "Cultivator Colossus's power and toughness are each equal to the
 //! number of lands you control."

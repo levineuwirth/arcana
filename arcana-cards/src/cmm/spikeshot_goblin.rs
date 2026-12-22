@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spikeshot Goblin — `{2}{R}` 1/2 red Goblin Shaman. "{R}, {T}: This creature
 //! deals damage equal to its power to any target."
 

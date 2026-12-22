@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seize the Spoils — `{2}{R}` sorcery.
 //! "As an additional cost to cast this spell, discard a card.
 //! Draw two cards and create a Treasure token."

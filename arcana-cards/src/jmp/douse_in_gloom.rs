@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Douse in Gloom — `{2}{B}` instant. "Douse in Gloom deals 2 damage
 //! to target creature and you gain 2 life."
 

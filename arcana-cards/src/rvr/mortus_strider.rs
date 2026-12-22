@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mortus Strider — `{1}{U}{B}` 1/1 Skeleton.
 //! "When this creature dies, return it to its owner's hand."
 

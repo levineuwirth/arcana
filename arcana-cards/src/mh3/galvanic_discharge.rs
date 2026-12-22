@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Galvanic Discharge — `{R}` instant. "Choose target creature or
 //! planeswalker. You get {E}{E}{E} (three energy counters), then you
 //! may pay any amount of {E}. Galvanic Discharge deals that much

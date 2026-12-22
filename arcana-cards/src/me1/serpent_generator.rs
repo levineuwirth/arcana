@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serpent Generator — `{6}` artifact.
 //! "{4}, {T}: Create a 1/1 colorless Snake artifact creature token.
 //! It has 'Whenever this creature deals damage to a player, that

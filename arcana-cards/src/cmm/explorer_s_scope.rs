@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Explorer's Scope — `{1}` artifact — Equipment.
 //! "Whenever equipped creature attacks, look at the top card of your
 //! library. If it's a land card, you may put it onto the battlefield

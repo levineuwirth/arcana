@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Effie, Fast Learner — `{1}{G}{W}` 3/3 Legendary Human Survivor with
 //! Enlist.
 //! "Survival — At the beginning of your second main phase, if Effie is

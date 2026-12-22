@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tuktuk the Explorer — `{2}{R}` 1/1 Legendary Goblin with Haste.
 //! When it dies, create Tuktuk the Returned, a legendary 5/5 colorless
 //! Goblin Golem artifact creature token.

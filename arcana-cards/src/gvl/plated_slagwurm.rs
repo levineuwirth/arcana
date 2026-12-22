@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plated Slagwurm — `{4}{G}{G}{G}` 8/8 Wurm with Hexproof.
 //!
 //! # Rules references

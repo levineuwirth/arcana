@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urborg Skeleton — `{B}` 0/1 Skeleton.
 //!
 //! Oracle:

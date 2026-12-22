@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quiet Contemplation — `{2}{U}` enchantment (Khans of Tarkir, 2014).
 //! "Whenever you cast a noncreature spell, you may pay {1}. If you do,
 //! tap target creature an opponent controls and it doesn't untap

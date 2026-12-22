@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flame Wave — `{3}{R}{R}{R}{R}` sorcery. "Flame Wave deals 4
 //! damage to target player or planeswalker and each creature that
 //! player or that planeswalker's controller controls." We can deal

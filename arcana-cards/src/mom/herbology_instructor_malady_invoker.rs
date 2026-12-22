@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herbology Instructor // Malady Invoker — {1}{G} Creature — Treefolk Druid 1/3 (green).
 //!
 //! Front (Herbology Instructor):

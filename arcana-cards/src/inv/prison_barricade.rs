@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prison Barricade — `{1}{W}` 1/3 Wall with Defender.
 //! Kicker {1}{W} and its kicked-conditional ETB rider (enters with a +1/+1
 //! counter and "can attack as though it didn't have defender") are GAP'd:

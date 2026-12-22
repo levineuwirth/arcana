@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primeval Force — `{2}{G}{G}{G}` 8/8 green Elemental.
 //! "When this creature enters, sacrifice it unless you sacrifice three Forests."
 //! GAP: the payment is a MULTI-COUNT, SUBTYPE-restricted sacrifice (three

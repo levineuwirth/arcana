@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avatar Destiny — `{2}{G}{G}` enchantment — Aura.
 //! "Enchant creature you control. Enchanted creature gets +1/+1 for each
 //!  creature card in your graveyard and is an Avatar in addition to its

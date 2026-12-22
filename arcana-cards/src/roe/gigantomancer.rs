@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gigantomancer — `{7}{G}` 1/1 Human Shaman.
 //! `{1}: Target creature you control has base power and toughness 7/7 until end of turn.`
 

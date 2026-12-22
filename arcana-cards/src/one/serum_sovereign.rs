@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serum Sovereign — `{4}{U}` 4/4 blue Phyrexian Sphinx with Flying.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balustrade Wurm — `{3}{G}{G}` 5/5 Wurm with Trample and Haste.
 //! This spell can't be countered (GAP — static uncounterable not expressible).
 //! Delirium — {2}{G}{G}: Return this card from your graveyard to the

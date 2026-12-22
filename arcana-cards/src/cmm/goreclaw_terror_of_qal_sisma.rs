@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goreclaw, Terror of Qal Sisma — `{3}{G}` 4/3 Legendary Bear.
 //! Creature spells you cast with power 4 or greater cost {2} less (cost
 //! reduction — GAP'd). Whenever Goreclaw attacks, each creature you control

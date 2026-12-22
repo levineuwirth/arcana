@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harvester of Souls — `{4}{B}{B}` 5/5 black Demon.
 //! Deathtouch.
 //! Whenever another nontoken creature dies, you may draw a card.

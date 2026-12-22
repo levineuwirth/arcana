@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boss's Chauffeur — `{4}{W}` 0/0 white Elf Citizen.
 //!
 //! "This creature enters with a number of +1/+1 counters on it equal to one

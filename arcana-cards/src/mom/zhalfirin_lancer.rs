@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zhalfirin Lancer — `{2}{W}` 3/3 white Human Knight. "Whenever another Knight
 //! you control enters, this creature gets +1/+1 and gains vigilance until end
 //! of turn." ZoneChange trigger on friendly Knight ETB; pump self +1/+1 and

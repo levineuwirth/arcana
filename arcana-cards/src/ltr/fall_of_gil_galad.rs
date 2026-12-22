@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fall of Gil-galad — `{1}{G}` Enchantment — Saga
 //!
 //! I — Scry 2.

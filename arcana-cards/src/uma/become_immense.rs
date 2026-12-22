@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Become Immense — `{5}{G}` instant. "Delve. Target creature gets
 //! +6/+6 until end of turn."
 

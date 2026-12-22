@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kird Ape — `{R}` 1/1 Ape. "This creature gets +1/+2 as long as you control
 //! a Forest."
 

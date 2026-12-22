@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raph & Mikey, Troublemakers — `{5}{R/G}{R/G}` 7/7 Legendary Creature —
 //! Mutant Ninja Turtle. Trample, haste.
 //! Whenever Raph & Mikey attack, reveal cards from the top of your library until you

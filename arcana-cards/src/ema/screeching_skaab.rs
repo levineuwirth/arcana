@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Screeching Skaab — `{1}{U}` 2/1 blue Zombie creature. "When this creature
 //! enters, mill two cards."
 

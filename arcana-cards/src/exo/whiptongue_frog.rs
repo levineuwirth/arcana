@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whiptongue Frog — `{2}{U}` 1/3 Creature — Frog.
 //! `{U}: This creature gains flying until end of turn.`
 

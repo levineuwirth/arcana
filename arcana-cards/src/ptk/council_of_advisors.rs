@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Council of Advisors — `{2}{U}` 1/1 blue Human Advisor.
 //! "When this creature enters, draw a card."
 

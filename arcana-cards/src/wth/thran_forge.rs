@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thran Forge — `{3}` artifact.
 //! "{2}: Until end of turn, target nonartifact creature gets +1/+0 and
 //! becomes an artifact in addition to its other types."

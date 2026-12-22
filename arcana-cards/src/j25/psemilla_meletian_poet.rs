@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psemilla, Meletian Poet — `{2}{W}` 1/1 Legendary Human Bard.
 //! "Whenever you cast your first enchantment spell each turn, create a 2/2 white
 //!  Nymph enchantment creature token."; "At the beginning of each combat, if you

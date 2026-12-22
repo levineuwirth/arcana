@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baloth Null — `{4}{B}{G}` 4/5 Zombie Beast. "When this creature
 //! enters, return up to two target creature cards from your graveyard
 //! to your hand."

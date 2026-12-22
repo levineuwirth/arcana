@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unstoppable Slasher — `{2}{B}` 2/3 Zombie Assassin with Deathtouch.
 //! "Whenever this creature deals combat damage to a player, they lose half
 //! their life, rounded up."

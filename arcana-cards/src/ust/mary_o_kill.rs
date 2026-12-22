@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mary O'Kill — `{5}{B/R}` 5/5 Legendary black/red Human Villain.
 //! "{1}{B/R}: Switch a Killbot or Mary O'Kill in your hand with one on the battlefield."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cruel Tutor — `{2}{B}` sorcery. "Search your library for a card,
 //! then shuffle and put that card on top. You lose 2 life." Tutor-to-
 //! top-of-library is not in catalog; emit the life loss only.

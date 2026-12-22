@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Canopy Spider — `{1}{G}` 1/3 Spider with Reach.
 //!
 //! # Rules references

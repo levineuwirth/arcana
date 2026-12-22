@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Halcyon Glaze — `{1}{U}{U}` enchantment.
 //! "Whenever you cast a creature spell, this enchantment becomes a 4/4
 //! Illusion creature with flying in addition to its other types until end

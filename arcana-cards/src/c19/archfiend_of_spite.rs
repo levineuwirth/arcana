@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archfiend of Spite — `{5}{B}{B}` 6/6 black Demon with Flying.
 //! "Whenever a source an opponent controls deals damage to this creature,
 //! that source's controller loses that much life unless they sacrifice that

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Covert Cutpurse // Covetous Geist — `{2}{B}` Human Rogue 2/1 (front).
 //!
 //! Front face:

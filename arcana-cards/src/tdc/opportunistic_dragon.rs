@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Opportunistic Dragon — `{2}{R}{R}` 4/3 Dragon with Flying.
 //! ETB: choose target Human or artifact an opponent controls; for as long as
 //!   this remains on the battlefield, gain control of it, it loses all

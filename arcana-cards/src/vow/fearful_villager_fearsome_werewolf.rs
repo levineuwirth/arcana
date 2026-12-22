@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fearful Villager // Fearsome Werewolf
 //!
 //! Front: Creature — Human Werewolf {2}{R}, 2/3

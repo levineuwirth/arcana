@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormchaser Chimera — `{2}{U}{R}` 2/3 Chimera with Flying.
 //! {2}{U}{R}: Scry 1, then reveal the top card of your library. This creature
 //! gets +X/+0 until end of turn, where X is that card's mana value.

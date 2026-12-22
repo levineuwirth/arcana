@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sawtooth Avenger — `{5}` 0/0 Artifact Creature — Golem Construct.
 //!
 //! Oracle:

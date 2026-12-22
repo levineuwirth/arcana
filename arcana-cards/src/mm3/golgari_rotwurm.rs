@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golgari Rotwurm — `{3}{B}{G}` 5/4 Creature — Zombie Wurm.
 //! `{B}, Sacrifice a creature: Target player loses 1 life.`
 //! GAP: "Sacrifice a creature" (any creature, not self) — ActivationCost::sacrifice is self-only.

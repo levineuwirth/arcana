@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The committed list of scenarios that do not fully pass, and what to say
 //! when a run disagrees with it.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raging Gorilla — `{2}{R}` 2/3 Ape. "Whenever this creature blocks or
 //! becomes blocked, it gets +2/-2 until end of turn."
 

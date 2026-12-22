@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deep-Cavern Bat — `{1}{B}` 1/1 Bat with Flying and Lifelink.
 //! When this creature enters, look at target opponent's hand. You may
 //! exile a nonland card from it until this creature leaves the battlefield.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ezuri's Archers — `{G}` 1/2 Elf Archer.
 //! "Reach. Whenever this creature blocks a creature with flying, this
 //!  creature gets +3/+0 until end of turn."

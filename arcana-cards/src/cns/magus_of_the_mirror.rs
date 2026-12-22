@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Mirror — `{4}{B}{B}` 4/2 Human Wizard.
 //! `{T}, Sacrifice this creature:` Exchange life totals with target opponent.
 //! Activate only during your upkeep.

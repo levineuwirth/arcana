@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Refueler — `{2}{G}` 2/3 Elf Druid.
 //! Exhaust mechanic: during your turn, as long as you haven't activated an
 //! exhaust ability this turn, you may activate exhaust abilities as though they

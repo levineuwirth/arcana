@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Priest of Titania — `{1}{G}` 1/1 green Elf Druid.
 //! "{T}: Add {G} for each Elf on the battlefield."
 

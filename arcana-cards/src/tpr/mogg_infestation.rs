@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mogg Infestation — `{3}{R}{R}` sorcery. "Destroy all creatures
 //! target player controls. For each creature that died this way, that
 //! player creates two 1/1 red Goblin creature tokens."

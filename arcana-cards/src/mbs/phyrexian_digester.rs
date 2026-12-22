@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Digester — `{3}` 2/1 Artifact Creature — Phyrexian Construct
 //! with Infect.
 //! New Phyrexia common; a colorless artifact creature that deals

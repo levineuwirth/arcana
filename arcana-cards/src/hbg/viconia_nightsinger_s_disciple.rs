@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viconia, Nightsinger's Disciple — `{1}{B}` 2/3 Legendary Elf Cleric.
 //!
 //! * Specialize {2} — the specialize mechanic (colored-back transform) is

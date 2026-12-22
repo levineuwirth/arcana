@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shiko, Paragon of the Way — `{2}{U}{R}{W}` 4/5 Legendary Spirit Dragon.
 //! Flying, vigilance.
 //! When Shiko enters, exile target nonland card with mana value 3 or less

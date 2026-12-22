@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Khârn the Betrayer — `{3}{R}` 5/1 Legendary Astartes Berserker.
 //!
 //! All three abilities are unexpressible with the available API:

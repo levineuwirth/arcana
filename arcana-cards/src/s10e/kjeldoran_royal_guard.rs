@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kjeldoran Royal Guard — `{3}{W}{W}` 2/5 white Human Soldier.
 //! "{T}: All combat damage that would be dealt to you by unblocked creatures
 //! this turn is dealt to this creature instead."

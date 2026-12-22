@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heartwood Treefolk — `{2}{G}{G}` 3/4 Treefolk with Forestwalk.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swarm Guildmage — {B}{G} 2/2 Elf Shaman.
 //! {4}{B}, {T}: Creatures you control get +1/+0 and gain menace until end of turn.
 //! {1}{G}, {T}: You gain 2 life.

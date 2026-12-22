@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Ox — `{3}{G}` 3/3 Ox with Swampwalk.
 //! Portal common; a sturdy ox that navigates swampy terrain unimpeded.
 //!

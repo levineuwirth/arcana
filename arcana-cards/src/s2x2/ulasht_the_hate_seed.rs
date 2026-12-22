@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ulasht, the Hate Seed — `{2}{R}{G}` 0/0 Legendary Hellion Hydra.
 //! Enters with a +1/+1 counter for each other red creature you control
 //! plus one for each other green creature you control. Then a counter-

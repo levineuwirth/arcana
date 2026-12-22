@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dusyut Earthcarver — `{5}{G}` 4/4 Elephant Druid.
 //! Reach.
 //! When this creature enters, it endures 3 (put three +1/+1 counters

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Song of Freyalise — `{1}{G}` Enchantment — Saga
 //!
 //! I, II — Until your next turn, creatures you control gain

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jedit Ojanen — legendary vanilla 5/5 white/blue creature for
 //! `{4}{W}{W}{U}`. A Legendary Cat Warrior with no abilities, pure stats.
 

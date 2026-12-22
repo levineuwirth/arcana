@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kavu Aggressor — `{2}{R}` 3/2 Kavu.
 //! "Kicker {4}.
 //!  This creature can't block.

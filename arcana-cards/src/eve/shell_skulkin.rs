@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shell Skulkin — `{4}` 3/2 colorless Artifact Creature — Scarecrow.
 //! "{3}: Target blue creature gains shroud until end of turn."
 

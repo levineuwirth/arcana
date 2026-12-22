@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crocodile of the Crossing — `{3}{G}` 5/4 Crocodile.
 //! Haste.
 //! When this creature enters, put a -1/-1 counter on target creature you control.

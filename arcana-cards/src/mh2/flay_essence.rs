@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flay Essence — `{1}{B}{B}` sorcery. "Exile target creature or
 //! planeswalker. You gain life equal to the number of counters on it."
 //!

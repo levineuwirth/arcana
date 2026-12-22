@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Morska, Undersea Sleuth — `{G}{W}{U}` 2/3 Legendary Vedalken Fish Detective.
 //! "You have no maximum hand size." (static)
 //! "At the beginning of your upkeep, investigate." (create a Clue token)

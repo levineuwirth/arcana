@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manticore of the Gauntlet — `{4}{R}` 5/4 red Manticore.
 //! "When this creature enters, put a -1/-1 counter on target creature you control. This creature deals 3 damage to target opponent or planeswalker."
 //! GAP: "target opponent or planeswalker" — planeswalker targeting not in catalog; using target player as proxy.

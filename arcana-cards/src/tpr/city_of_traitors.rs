@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! City of Traitors — Land.
 //! "When you play another land, sacrifice this land." and
 //! "{T}: Add {C}{C}."

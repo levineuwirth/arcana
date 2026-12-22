@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jin-Gitaxias, Core Augur — `{8}{U}{U}` 5/4 Legendary Phyrexian Praetor
 //! with Flash.
 //! "At the beginning of your end step, draw seven cards."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leatherhead, Swamp Stalker — `{2}{G}{G}` 5/4 Legendary Crocodile Mutant
 //! Rogue with Trample.
 //! - "Leatherhead enters with a hexproof counter on her" → ETB trigger that

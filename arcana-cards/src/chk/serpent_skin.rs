@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serpent Skin — `{2}{G}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets +1/+1.
 //!  {G}: Regenerate enchanted creature."

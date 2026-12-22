@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Replication Specialist — `{4}{U}` 3/4 blue Moonfolk Artificer.
 //!
 //! * Flying (keyword).

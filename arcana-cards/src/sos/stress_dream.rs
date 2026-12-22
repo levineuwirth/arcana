@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stress Dream — `{3}{U}{R}` instant. "Stress Dream deals 5 damage
 //! to up to one target creature. Look at the top two cards of your
 //! library. Put one of those cards into your hand and the other on

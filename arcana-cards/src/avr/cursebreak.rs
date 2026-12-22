@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cursebreak — `{1}{W}` instant. "Destroy target enchantment. You
 //! gain 2 life."
 

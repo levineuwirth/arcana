@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scattering Stroke — `{2}{U}{U}` instant. "Counter target spell. Clash with
 //! an opponent. If you win, at the beginning of your next main phase, you may
 //! add an amount of {C} equal to that spell's mana value."

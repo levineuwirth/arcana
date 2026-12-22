@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magefire Wings — `{U}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+0 and has flying."
 //!

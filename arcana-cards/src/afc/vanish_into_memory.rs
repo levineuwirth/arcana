@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vanish into Memory — `{2}{W}{U}` instant. "Exile target creature.
 //! You draw cards equal to that creature's power. At the beginning of
 //! your next upkeep, return that card to the battlefield under its

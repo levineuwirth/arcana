@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cauldron of Souls — `{5}` artifact.
 //! "{T}: Choose any number of target creatures. Each of those
 //! creatures gains persist until end of turn." A tap activation with

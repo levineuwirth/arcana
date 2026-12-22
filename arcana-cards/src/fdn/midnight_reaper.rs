@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Midnight Reaper — `{2}{B}` 3/2 black creature. "Whenever a nontoken
 //! creature you control dies, this creature deals 1 damage to you and you draw
 //! a card."

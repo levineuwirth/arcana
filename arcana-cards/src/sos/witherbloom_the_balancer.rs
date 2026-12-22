@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witherbloom, the Balancer — `{6}{B}{G}` 5/5 Legendary Elder Dragon.
 //!
 //! Oracle:

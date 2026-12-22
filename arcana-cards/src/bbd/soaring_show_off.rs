@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soaring Show-Off — `{2}{U}` 2/2 Bird Warrior with Flying.
 //! When this creature enters, each player draws a card.
 

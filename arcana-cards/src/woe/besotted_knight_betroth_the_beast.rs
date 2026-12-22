@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Besotted Knight // Betroth the Beast — `{3}{W}` // `{W}` white Adventure creature.
 //! Creature: 3/3 Human Knight. No other abilities.
 //! Adventure (Betroth the Beast — Sorcery): Create a Royal Role token attached to target creature you control.

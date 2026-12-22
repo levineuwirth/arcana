@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garenbrig Carver // Shield's Might — `{3}{G}` 3/2 green Human Warrior (Creature with Adventure).
 //! Creature face: no abilities.
 //! Adventure — Shield's Might `{1}{G}`: Target creature gets +2/+2 until end of turn.

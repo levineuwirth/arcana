@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skirmish Rhino — `{W}{B}{G}` 3/4 Rhino.
 //!
 //! * Trample.

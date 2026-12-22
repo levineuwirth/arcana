@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anointer of Valor — `{5}{W}` 3/5 Angel with Flying.
 //! "Whenever a creature attacks, you may pay {3}. When you do, put a +1/+1
 //! counter on that creature."

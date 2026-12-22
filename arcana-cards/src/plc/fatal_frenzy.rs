@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fatal Frenzy — `{2}{R}` instant. "Until end of turn, target
 //! creature you control gains trample and gets +X/+0, where X is its
 //! power. Sacrifice it at the beginning of the next end step."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Traverse Eternity — `{2}{U}{U}` sorcery. "Draw cards equal to the greatest
 //! mana value among historic permanents you control. (Artifacts, legendaries,
 //! and Sagas are historic.)"

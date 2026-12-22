@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steamcore Weird — `{3}{U}` 1/3 blue Weird. "When this creature
 //! enters, if {R} was spent to cast it, it deals 2 damage to any
 //! target."

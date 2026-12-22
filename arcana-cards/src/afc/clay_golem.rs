@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clay Golem — `{4}` 4/4 Artifact Creature — Golem.
 //! "{6}, Roll a d8: Monstrosity X, where X is the result."
 //! "Berserk — When this creature becomes monstrous, destroy target

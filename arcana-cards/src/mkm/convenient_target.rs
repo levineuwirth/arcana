@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Convenient Target — `{R}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, suspect enchanted creature.
 //!  Enchanted creature gets +1/+1.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Resplendent Mentor — `{4}{W}` 2/2 Creature — Kithkin Cleric.
 //! White creatures you control have "{T}: You gain 1 life."
 //! GAP: "all white creatures you control have [activated ability]" — continuous ability grant

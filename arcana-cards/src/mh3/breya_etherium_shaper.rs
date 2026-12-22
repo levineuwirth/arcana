@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Breya, Etherium Shaper — `{W}{U}{B}{R}` 4/4 Legendary Artifact Creature
 //! — Human. "When Breya enters, create two 1/1 blue Thopter artifact
 //! creature tokens with flying." `{2}, Sacrifice two artifacts: Choose

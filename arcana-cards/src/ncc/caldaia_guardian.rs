@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caldaia Guardian — `{3}{G}` 4/3 green Human Soldier.
 //!
 //! Oracle:

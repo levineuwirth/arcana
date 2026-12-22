@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5ar and A1.5as: Stonecoil Serpent and Voracious Hydra enter with X
 //! +1/+1 counters, read from the cast's X (`EntersWithSpec::CountersFromX`).
 //! Before, an empty enters trigger stood in for the counters: the 0/0

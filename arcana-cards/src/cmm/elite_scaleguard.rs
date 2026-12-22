@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elite Scaleguard — `{4}{W}` 2/3 Human Soldier.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Machine God's Effigy — `{4}` artifact (Kaladesh Remastered class).
 //! "You may have this artifact enter as a copy of any creature on the
 //! battlefield, except it's an artifact and it has \"{T}: Add {U}.\""

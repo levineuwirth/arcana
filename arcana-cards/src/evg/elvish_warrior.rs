@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Warrior — vanilla 2/3 green creature for `{G}{G}`.
 //! An Elf Warrior with no abilities; pure stats.
 

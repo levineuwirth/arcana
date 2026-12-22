@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Old-Growth Educator — `{2}{B}{G}` 4/4 Creature — Treefolk Druid.
 //! Vigilance, reach.
 //! Infusion (a keyword counter / ability label, not in the usable keyword

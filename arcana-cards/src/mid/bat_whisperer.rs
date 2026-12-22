@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bat Whisperer — `{3}{B}` 4/2 black creature (Vampire).
 //! "When this creature enters, if an opponent lost life this turn,
 //! create a 1/1 black Bat creature token with flying."

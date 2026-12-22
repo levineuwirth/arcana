@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gollum, Patient Plotter — `{1}{B}` 3/1 Legendary Creature — Halfling Horror.
 //!
 //! * When Gollum leaves the battlefield, the Ring tempts you.

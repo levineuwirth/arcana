@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dinotomaton — `{3}{R}` 4/3 Artifact Creature — Dinosaur Gnome with Menace.
 //! When it enters, target creature you control gains menace until end of turn.
 

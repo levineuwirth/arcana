@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anaba Ancestor — `{1}{R}` 1/1 red Minotaur Spirit.
 //! `{T}: Another target Minotaur creature gets +1/+1 until end of turn.`
 

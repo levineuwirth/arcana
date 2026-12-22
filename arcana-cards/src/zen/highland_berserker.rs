@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Highland Berserker — `{1}{R}` 2/1 red Human Berserker Ally.
 //! "Whenever this creature or another Ally you control enters, you may
 //! have Ally creatures you control gain first strike until end of turn."

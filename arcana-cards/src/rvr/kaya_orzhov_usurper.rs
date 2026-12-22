@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaya, Orzhov Usurper — `{1}{W}{B}` Legendary Planeswalker — Kaya,
 //! starting loyalty 4.
 //!

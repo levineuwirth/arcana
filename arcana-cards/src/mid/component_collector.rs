@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Component Collector — `{2}{U}` 1/4 blue Homunculus.
 //!
 //! * "If it's neither day nor night, it becomes day as this creature

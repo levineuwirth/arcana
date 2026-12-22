@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guildsworn Prowler — `{1}{B}` 2/1 Tiefling Rogue Assassin.
 //!
 //! Deathtouch

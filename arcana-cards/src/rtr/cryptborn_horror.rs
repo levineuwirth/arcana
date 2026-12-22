@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cryptborn Horror — `{1}{B/R}{B/R}` 0/0 Horror with Trample.
 //! "This creature enters with X +1/+1 counters on it, where X is the
 //! total life lost by your opponents this turn." The "life lost by

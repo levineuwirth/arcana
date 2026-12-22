@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spin Out — `{1}{B}{B}` instant. "Destroy target creature or
 //! Vehicle." Same Vehicle approximation as Bounce Off.
 

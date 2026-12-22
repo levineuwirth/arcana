@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Meep — `{2}{B}` 0/4 Legendary Alien.
 //! "Ward—Pay 3 life." and "Whenever The Meep attacks, you may sacrifice
 //! another creature. If you do, creatures you control have base power and

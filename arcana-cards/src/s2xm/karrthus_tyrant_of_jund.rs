@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karrthus, Tyrant of Jund — `{4}{B}{R}{G}` 7/7 Legendary Dragon.
 //!
 //! * Flying, haste.

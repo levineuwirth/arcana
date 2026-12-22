@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ogre Marauder — `{1}{B}{B}` 3/1 black Ogre Warrior. "Whenever this
 //! creature attacks, it gains 'This creature can't be blocked' until end
 //! of turn unless defending player sacrifices a creature of their choice."

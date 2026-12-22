@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sun-Collared Raptor — `{1}{R}` 1/2 Dinosaur with Trample.
 //! "{2}{R}: This creature gets +3/+0 until end of turn."
 

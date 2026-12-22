@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rust Scarab — `{4}{G}` 4/5 green Insect creature.
 //! "Whenever this creature becomes blocked, you may destroy target artifact or enchantment
 //! defending player controls."

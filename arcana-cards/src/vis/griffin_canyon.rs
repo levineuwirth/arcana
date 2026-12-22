@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Griffin Canyon — nonbasic land (Visions).
 //! "{T}: Add {C}." and "{T}: Untap target Griffin. If it's a creature,
 //! it gets +1/+1 until end of turn."

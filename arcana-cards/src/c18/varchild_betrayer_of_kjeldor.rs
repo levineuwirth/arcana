@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Varchild, Betrayer of Kjeldor — `{2}{R}` 3/3 Legendary Human Knight.
 //!
 //! * "Whenever Varchild deals combat damage to a player, that player creates

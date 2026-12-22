@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mounted Dreadknight — `{4}{R}` 5/4 Vampire Knight with Trample.
 //! "This creature enters with a +1/+1 counter on it if an opponent lost life
 //! this turn."

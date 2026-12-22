@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gloomwidow's Feast — `{3}{G}` instant. "Destroy target creature
 //! with flying. If that creature was blue or black, create a 1/2
 //! green Spider creature token with reach."

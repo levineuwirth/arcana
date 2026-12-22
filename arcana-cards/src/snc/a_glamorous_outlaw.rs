@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Glamorous Outlaw — `{3}{U}{B}{R}` 4/5 Vampire Rogue.
 //!
 //! * When it enters, it deals 2 damage to each opponent, you gain 2 life, scry 2.

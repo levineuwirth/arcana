@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pterafractyl — `{X}{G}{U}` 1/0 green/blue Dinosaur Fractal with Flying.
 //!
 //! Oracle:

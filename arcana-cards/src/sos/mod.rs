@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! SOS — set module. Auto-created by land_cards.py; add a proper set summary when curating.
 pub mod rearing_embermare;
 pub mod stand_up_for_yourself;

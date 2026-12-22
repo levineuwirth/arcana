@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jaheira, Friend of the Forest — `{2}{G}` 2/3 Legendary Human Elf Druid.
 //!
 //! * "Tokens you control have '{T}: Add {G}.'" — GAP: a static that GRANTS

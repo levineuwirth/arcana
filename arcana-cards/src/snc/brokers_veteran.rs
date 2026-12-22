@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brokers Veteran — `{1}{U}` 2/1 blue Human Soldier. "When this
 //! creature dies, put a shield counter on target creature you control."
 //! GAP: effect — CounterKind::Shield is not in the catalog; using

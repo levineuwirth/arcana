@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selfless Exorcist — `{3}{W}{W}` 3/4 white Human Cleric.
 //! "{T}: Exile target creature card from a graveyard.
 //! That card deals damage equal to its power to this creature."

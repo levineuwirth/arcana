@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mycoid Resurrection — `{4}{B}{G}` sorcery. "Fathomless descent —
 //! Each creature card in your graveyard perpetually gets +X/+X, where X
 //! is the number of permanent cards in your graveyard. Then return a

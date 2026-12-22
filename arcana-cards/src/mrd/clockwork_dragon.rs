@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clockwork Dragon — `{7}` 0/0 Artifact Creature — Dragon (colorless).
 //!
 //! * Flying.

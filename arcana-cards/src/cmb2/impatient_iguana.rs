@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Impatient Iguana — `{1}{R}` 2/1 Lizard Wizard with Haste.
 //! "If Impatient Iguana is in your opening hand and you're not the
 //!  starting player, you may reveal it. If you do, you become the

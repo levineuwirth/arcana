@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ogre Errant — `{3}{R}` 3/4 red creature (Ogre Knight).
 //! "Whenever this creature attacks, another target attacking Knight
 //! gains menace until end of turn."

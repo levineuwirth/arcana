@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elite Instructor — `{2}{U}` 2/2 blue creature. "When this creature enters,
 //! draw a card, then discard a card."
 

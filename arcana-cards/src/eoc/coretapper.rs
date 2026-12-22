@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coretapper — `{2}` 1/1 Artifact Creature — Myr.
 //! "{T}: Put a charge counter on target artifact."
 //! "Sacrifice this creature: Put two charge counters on target artifact."

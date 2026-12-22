@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fog of Gnats — `{B}{B}` 1/1 Insect with Flying.
 //! {B}: Regenerate this creature.
 

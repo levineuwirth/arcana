@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devout Witness — `{2}{W}` 2/2 Human Spellshaper.
 //! `{1}{W}, {T}, Discard a card: Destroy target artifact or enchantment.`
 //! GAP: ActivationCost has no "discard a card" field (non-self discard cost).

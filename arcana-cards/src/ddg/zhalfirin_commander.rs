@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zhalfirin Commander — `{2}{W}` 2/2 Human Knight with Flanking.
 //!
 //! "{1}{W}{W}: Target Knight creature gets +1/+1 until end of turn." —

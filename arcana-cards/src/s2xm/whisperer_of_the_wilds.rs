@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whisperer of the Wilds — `{1}{G}` 0/2 Creature — Human Shaman.
 //! {T}: Add {G}.
 //! Ferocious — {T}: Add {G}{G}. Activate only if you control a creature

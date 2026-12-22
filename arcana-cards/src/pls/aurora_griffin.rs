@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aurora Griffin — `{3}{W}` 2/2 white Griffin.
 //! Flying.
 //! `{W}: Target permanent becomes white until end of turn.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Extravagant Replication — `{4}{U}{U}` enchantment (Innistrad:
 //! Crimson Vow, 2021). "At the beginning of your upkeep, create a
 //! token that's a copy of another target nonland permanent you

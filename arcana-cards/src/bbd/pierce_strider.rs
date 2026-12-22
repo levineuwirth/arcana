@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pierce Strider — `{4}` 3/3 colorless Artifact Phyrexian Construct.
 //! "When this creature enters, target opponent loses 3 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fortune Teller's Talent — `{U}` blue Enchantment — Class.
 //! Level 1 (base): You may look at the top card of your library any time.
 //! {3}{U}: Level 2 — As long as you've cast a spell this turn, you may play

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grand Arbiter Augustin IV — `{2}{W}{U}` 2/3 Legendary Human Advisor.
 //!
 //! * "White spells you cast cost {1} less." — GAP: cost-reduction static.

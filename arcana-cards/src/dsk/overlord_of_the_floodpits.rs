@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overlord of the Floodpits — `{3}{U}{U}` 5/3 Avatar Horror Enchantment
 //! Creature with Flying. Impending 4—{1}{U}{U}.
 //! "Whenever this permanent enters or attacks, draw two cards, then discard a card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seraphic Steed — `{G}{W}` 2/2 Creature — Unicorn Mount.
 //! First strike, lifelink. "Whenever this creature attacks while saddled,
 //! create a 3/3 white Angel creature token with flying." Saddle 4.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hypnotic Grifter — `{U}` 1/2 blue Human Rogue.
 //! "{3}: This creature connives."
 //! GAP: "connives" — no Effect::Connive variant in the catalog.

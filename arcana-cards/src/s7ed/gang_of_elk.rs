@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gang of Elk — `{5}{G}` 5/4 green Elk Beast.
 //! "Whenever this creature becomes blocked, it gets +2/+2 until end
 //! of turn for each creature blocking it."

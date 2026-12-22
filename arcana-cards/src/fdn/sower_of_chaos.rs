@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sower of Chaos — `{3}{R}` 4/3 red Devil. "{2}{R}: Target creature can't
 //! block this turn."
 //!

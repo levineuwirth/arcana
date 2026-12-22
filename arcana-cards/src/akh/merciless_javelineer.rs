@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merciless Javelineer — `{2}{B}{R}` 4/2 black/red Minotaur Warrior.
 //! "{2}, Discard a card: Put a -1/-1 counter on target creature. That
 //! creature can't block this turn."

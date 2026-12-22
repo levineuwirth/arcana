@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mythos of Nethroi — `{2}{B}` instant. "Destroy target nonland
 //! permanent if it's a creature or if {G}{W} was spent to cast this
 //! spell." We can target a nonland permanent; the conditional destroy

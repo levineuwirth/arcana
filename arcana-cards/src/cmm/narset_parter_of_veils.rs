@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Narset, Parter of Veils — `{1}{U}{U}` Legendary Planeswalker — Narset,
 //! starting loyalty 5.
 //!

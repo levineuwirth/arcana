@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Touchstone — `{2}` artifact (Weatherlight).
 //! "{T}: Tap target artifact you don't control."
 

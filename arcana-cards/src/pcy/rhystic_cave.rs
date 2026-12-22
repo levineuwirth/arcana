@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhystic Cave — nonbasic land.
 //! "{T}: Choose a color. Add one mana of that color unless any player
 //! pays {1}. Activate only as an instant." Modeled as five mana

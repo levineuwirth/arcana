@@ -1,0 +1,46 @@
+# Copyright and license of the files that carry no SPDX header of their own
+# (https://reuse.software). Source files name theirs in their first lines;
+# arcana-gen/scripts/spdx_headers.py adds the header and CI checks for it.
+#
+# The MIT license covers the code. It does not cover the card names and oracle
+# text the card scripts quote, which belong to Wizards of the Coast: see NOTICE.
+version = 1
+
+# Everything without a header of its own: manifests, lists, research records.
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Levi Neuwirth"
+SPDX-License-Identifier = "MIT"
+
+# Card data from Scryfall, kept as a test fixture.
+[[annotations]]
+path = "arcana-gen/testdata/oracle-cards-sample.jsonl.gz"
+SPDX-FileCopyrightText = "Wizards of the Coast LLC"
+SPDX-License-Identifier = "LicenseRef-Wizards-Fan-Content"
+
+# Vendored by arcana-web/scripts/vendor-assets.py.
+[[annotations]]
+path = "arcana-web/static/assets/mana.css"
+SPDX-FileCopyrightText = "Andrew Gioia"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["arcana-web/static/assets/fonts/mana.woff2", "arcana-web/static/assets/fonts/OFL-Mana.txt"]
+SPDX-FileCopyrightText = "Andrew Gioia; the mana, tap and card type symbols are copyright Wizards of the Coast"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = ["arcana-web/static/assets/fonts/FiraSans-*.woff2", "arcana-web/static/assets/fonts/OFL-FiraSans.txt"]
+SPDX-FileCopyrightText = "2012-2018 The Mozilla Foundation and Telefonica S.A., bBox Type GmbH and Carrois Corporate GbR, with Reserved Font Name \"Fira\""
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = ["arcana-web/static/assets/fonts/JetBrainsMono-*.woff2", "arcana-web/static/assets/fonts/OFL-JetBrainsMono.txt"]
+SPDX-FileCopyrightText = "2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = ["arcana-web/static/assets/fonts/Spectral-*.woff2", "arcana-web/static/assets/fonts/OFL-Spectral.txt"]
+SPDX-FileCopyrightText = "2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)"
+SPDX-License-Identifier = "OFL-1.1"

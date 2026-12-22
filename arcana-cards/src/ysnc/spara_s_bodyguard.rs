@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spara's Bodyguard — `{G}{W}{U}` 3/3 Rhino Warrior.
 //! "When Spara's Bodyguard enters the battlefield, you may choose a
 //!  creature card in your hand. If you do, it perpetually gains 'This

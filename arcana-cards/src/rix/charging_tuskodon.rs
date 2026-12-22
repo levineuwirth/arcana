@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charging Tuskodon — `{3}{R}{R}` 4/4 Dinosaur. Trample.
 //! "If this creature would deal combat damage to a player, it deals
 //! double that damage to that player instead" is a self-damage

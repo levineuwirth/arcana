@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Starnheim Memento — `{3}` artifact.
 //! "{T}: Add {W}." and "{1}{W}, {T}: Target creature gets +1/+1 and
 //! gains flying until end of turn. Activate only as a sorcery."

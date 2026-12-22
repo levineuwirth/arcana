@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gorging Vulture — `{2}{B}` 2/2 black Bird.
 //! Flying.
 //! When this creature enters, mill four cards. You gain 1 life for each

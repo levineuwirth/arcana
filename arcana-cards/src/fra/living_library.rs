@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Living Library — `{2}` 0/4 Artifact Creature — Book Illusion.
 //! "{6}, Sacrifice this creature: Choose target creature or planeswalker
 //! an opponent controls. Its owner shuffles it into their library."

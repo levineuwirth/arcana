@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphinx Summoner — `{3}{U}{B}` 3/3 Artifact Creature — Sphinx.
 //! Flying.
 //! When this creature enters, you may search your library for an artifact

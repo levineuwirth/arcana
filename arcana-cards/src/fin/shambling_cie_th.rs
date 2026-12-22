@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shambling Cie'th — `{2}{B}` 3/3 Mutant Horror.
 //!
 //! This creature enters tapped.

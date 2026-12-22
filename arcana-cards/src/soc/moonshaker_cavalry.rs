@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonshaker Cavalry — `{5}{W}{W}{W}` 6/6 Spirit Knight with Flying.
 //! "When this creature enters, creatures you control gain flying and get
 //! +X/+X until end of turn, where X is the number of creatures you

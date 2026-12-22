@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alchemist's Talent — `{3}{R}` red Enchantment — Class.
 //! Level 1 (base): When this Class enters, create two tapped Treasure tokens.
 //! Level 2 ({1}{R}): Treasures you control have "{T}, Sacrifice this artifact:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elder Mastery — `{3}{U}{B}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+3 and has flying.
 //! Whenever enchanted creature deals damage to a player, that player discards

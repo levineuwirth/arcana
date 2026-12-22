@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Icy Manipulator — `{4}` artifact.
 //! "{1}, {T}: Tap target artifact, creature, or land."
 //! A single utility activation targeting any artifact, creature, or

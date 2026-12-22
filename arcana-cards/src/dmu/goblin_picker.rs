@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Picker — `{1}{R}` 2/2 red Goblin.
 //! "{R}, {T}, Discard a card: Draw a card."
 //!

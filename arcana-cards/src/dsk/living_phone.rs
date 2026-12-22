@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Living Phone — `{2}{W}` 2/1 white artifact creature Toy. "When this creature
 //! dies, look at the top five cards of your library. You may reveal a creature
 //! card with power 2 or less from among them and put it into your hand. Put the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! High Seas — `{2}{U}` enchantment. "Red creature spells and green
 //! creature spells cost {1} more to cast."
 //!

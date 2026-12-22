@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pegasus Courser — `{2}{W}` 1/3 Pegasus with Flying.
 //! "Whenever this creature attacks, another target attacking creature
 //! gains flying until end of turn."

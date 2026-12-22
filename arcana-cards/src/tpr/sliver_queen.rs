@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sliver Queen — `{W}{U}{B}{R}{G}` 7/7 five-color Legendary Sliver.
 //! "{2}: Create a 1/1 colorless Sliver creature token."
 

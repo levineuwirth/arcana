@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thought Courier — `{1}{U}` 1/1 blue Human Wizard.
 //! "{T}: Draw a card, then discard a card."
 

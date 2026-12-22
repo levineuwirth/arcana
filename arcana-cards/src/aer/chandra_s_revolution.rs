@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra's Revolution — `{3}{R}` sorcery. "Chandra's Revolution
 //! deals 4 damage to target creature. Tap target land. That land
 //! doesn't untap during its controller's next untap step." The

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tracker — `{2}{G}` 2/2 green Human.
 //! "{G}{G}, {T}: This creature deals damage equal to its power to target creature. That
 //! creature deals damage equal to its power to this creature."

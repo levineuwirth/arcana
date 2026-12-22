@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Djinn of Infinite Deceits — `{4}{U}{U}` 2/7 Djinn with Flying.
 //! "{T}: Exchange control of two target nonlegendary creatures. You
 //! can't activate this ability during combat."

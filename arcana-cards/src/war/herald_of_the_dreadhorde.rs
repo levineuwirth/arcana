@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herald of the Dreadhorde — `{3}{B}` 3/2 black Zombie Warrior.
 //! "When this creature dies, amass Zombies 2."
 

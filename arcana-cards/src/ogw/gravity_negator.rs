@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gravity Negator — `{3}{U}` 2/3 Eldrazi Drone.
 //! Devoid (colorless).
 //! Flying.

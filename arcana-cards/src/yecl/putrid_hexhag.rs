@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Putrid Hexhag — `{1}{B}` 0/5 black Goblin Warlock. "Whenever one or
 //! more counters are put on this creature, target creature an opponent
 //! controls perpetually gains 'When this creature dies, you lose 2 life.'"

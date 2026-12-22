@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reclusive Wight — `{3}{B}` 4/4 black creature. "At the beginning of
 //! your upkeep, if you control another nonland permanent, sacrifice this
 //! creature."

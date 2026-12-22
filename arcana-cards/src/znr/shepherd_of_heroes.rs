@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shepherd of Heroes — `{4}{W}` 3/4 Angel Cleric with Flying.
 //! ETB: gain 2 life for each creature in your party. The party count is
 //! GAP — there is no `script::` helper for party size (up to one each of

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Honored Crop-Captain — `{R}{W}` 3/2 red/white Creature — Human Warrior.
 //! "Whenever this creature attacks, other attacking creatures get +1/+0 until end of turn."
 

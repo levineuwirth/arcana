@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emptiness — `{4}{W/B}{W/B}` 3/5 Elemental Incarnation (B/W).
 //! When this creature enters, if {W}{W} was spent to cast it, return target
 //!   creature card with mana value 3 or less from your graveyard to the battlefield.

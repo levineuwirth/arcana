@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mardu Strike Leader — `{2}{B}` 3/2 Human Warrior.
 //! "Whenever this creature attacks, create a 2/1 black Warrior creature token.
 //! Dash {3}{B}."

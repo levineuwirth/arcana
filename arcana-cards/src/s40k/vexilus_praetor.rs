@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vexilus Praetor — `{3}{W}` 3/4 Custodes Warrior with Flash and
 //! Vigilance.
 //!

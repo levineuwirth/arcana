@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thawing Glaciers — nonbasic land.
 //! "This land enters tapped." and "{1}, {T}: Search your library for a
 //! basic land card, put that card onto the battlefield tapped, then

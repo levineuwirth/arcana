@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fatehold Annex — nonbasic land.
 //! "This land enters tapped unless you control a planeswalker."
 //! "{T}: Add {W} or {U}."

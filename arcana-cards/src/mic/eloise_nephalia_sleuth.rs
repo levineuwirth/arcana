@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eloise, Nephalia Sleuth — `{3}{U}{B}` 4/4 Legendary Human Rogue.
 //! Whenever another creature you control dies, investigate.
 //! Whenever you sacrifice a token, surveil 1.

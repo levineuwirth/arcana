@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wolfbitten Captive // Krallenhorde Killer — `{G}` Creature — Human Werewolf 1/1.
 //! Front:
 //!   {1}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.

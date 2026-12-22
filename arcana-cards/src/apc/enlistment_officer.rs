@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enlistment Officer — `{3}{W}` 2/3 Human Soldier.
 //! First strike. "When this creature enters, reveal the top four cards
 //! of your library. Put all Soldier cards revealed this way into your

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cut Propulsion — `{2}{R}` instant. "Target creature deals damage to
 //! itself equal to its power. If that creature has flying, it deals twice
 //! that much damage to itself instead." The flying-doubling cannot be

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jace's Triumph — `{2}{U}` sorcery. "Draw two cards. If you control
 //! a Jace planeswalker, draw three cards instead."
 

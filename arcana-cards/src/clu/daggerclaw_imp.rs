@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daggerclaw Imp — `{2}{B}` 3/1 Creature — Imp.
 //! Flying.
 //! This creature can't block.

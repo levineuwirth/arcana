@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Neurok Familiar — `{1}{U}` 1/1 blue Bird with Flying.
 //! "Flying. When this creature enters, reveal the top card of your library.
 //! If it's an artifact card, put it into your hand. Otherwise, put it into

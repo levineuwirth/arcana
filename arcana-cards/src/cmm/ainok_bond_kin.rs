@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ainok Bond-Kin — `{1}{W}` 2/1 Creature — Dog Soldier (white).
 //!
 //! * Outlast {1}{W} — modeled as its underlying activated ability

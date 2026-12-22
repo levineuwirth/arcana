@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Certain Death — `{5}{B}` sorcery. "Destroy target creature. Its
 //! controller loses 2 life and you gain 2 life."
 

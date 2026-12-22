@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sol Talisman — artifact with no mana cost.
 //! "Suspend 3—{1}" and "{T}: Add {C}{C}."
 //! Suspend is not in the usable keyword surface — GAP'd. The mana ability is

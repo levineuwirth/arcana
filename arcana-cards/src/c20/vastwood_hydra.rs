@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vastwood Hydra — `{X}{G}{G}` 0/0 Creature — Hydra.
 //! Enters with X +1/+1 counters (GAP'd — enters-with-counters is not an
 //! expressible primitive here). When this creature dies, you may distribute a

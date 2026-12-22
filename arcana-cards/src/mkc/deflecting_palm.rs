@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deflecting Palm — `{R}{W}` instant. "The next time a source of your
 //! choice would deal damage to you this turn, prevent that damage. If
 //! damage is prevented this way, Deflecting Palm deals that much damage

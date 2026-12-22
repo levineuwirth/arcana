@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fell Beast of Mordor — `{2}{B}{B}` 3/3 Creature — Drake Beast.
 //! Flying.
 //! Devour 1 (as it enters, you may sacrifice any number of creatures; it

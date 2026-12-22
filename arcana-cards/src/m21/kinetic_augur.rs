@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kinetic Augur — `{3}{R}` */4 Human Shaman with Trample.
 //!
 //! Trample.

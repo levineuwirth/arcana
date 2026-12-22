@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teferi, Time Raveler — `{1}{W}{U}` Legendary Planeswalker — Teferi,
 //! starting loyalty 4.
 //!

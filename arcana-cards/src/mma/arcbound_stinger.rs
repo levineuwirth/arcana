@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Stinger — {2} 0/0 Artifact Creature — Insect.
 //! Flying. Modular 1 (enters with a +1/+1 counter; when it dies, you may
 //! move its +1/+1 counters to target artifact creature).

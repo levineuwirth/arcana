@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moira and Teshar — `{3}{W}{B}` 4/5 Legendary Phyrexian Spirit Bird, Flying.
 //! "Whenever you cast a historic spell, return target nonland permanent card
 //! from your graveyard to the battlefield. It gains haste. Exile it at the

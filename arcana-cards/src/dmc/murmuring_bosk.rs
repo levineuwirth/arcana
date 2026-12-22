@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murmuring Bosk — nonbasic land — Forest (Morningtide, 2008).
 //! "({T}: Add {G}.)", "As this land enters, you may reveal a Treefolk
 //! card from your hand. If you don't, this land enters tapped." and

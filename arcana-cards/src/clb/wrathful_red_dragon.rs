@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrathful Red Dragon — `{3}{R}{R}` 5/5 Dragon with Flying.
 //! "Whenever a Dragon you control is dealt damage, it deals that much
 //! damage to any target that isn't a Dragon."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emergency Eject — `{2}{W}` instant. "Destroy target nonland
 //! permanent. Its controller creates a Lander token."
 //!

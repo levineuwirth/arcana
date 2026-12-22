@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cleansing — `{W}{W}{W}` sorcery. "For each land, destroy that
 //! land unless any player pays 1 life."
 //!

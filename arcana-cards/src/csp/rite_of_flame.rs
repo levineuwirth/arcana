@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rite of Flame — `{R}` sorcery. "Add {R}{R}, then add {R} for each
 //! card named Rite of Flame in each graveyard."
 //!

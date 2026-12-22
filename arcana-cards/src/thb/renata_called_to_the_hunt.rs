@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Renata, Called to the Hunt — `{2}{G}{G}` */3 Legendary Enchantment
 //! Creature — Demigod. Power equals your devotion to green (a self-CDA wired
 //! at Layer 7a via `ContinuousEffect::self_pt_cda` on an ETB trigger;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baru, Fist of Krosa — `{3}{G}{G}` 4/4 Legendary Creature — Human Druid. Green.
 //!
 //! Oracle text:

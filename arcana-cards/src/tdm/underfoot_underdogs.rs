@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Underfoot Underdogs — `{2}{R}` 1/2 Goblin Warrior.
 //! "When this creature enters, create a 1/1 red Goblin creature token."; "{1},
 //!  {T}: Target creature you control with power 2 or less can't be blocked this turn."

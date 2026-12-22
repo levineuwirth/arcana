@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glarecaster — `{4}{W}{W}` 3/3 Bird Cleric.
 //! Flying.
 //! {5}{W}: The next time damage would be dealt to this creature and/or

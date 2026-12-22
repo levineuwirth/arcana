@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jötun Owl Keeper — `{2}{W}` 3/3 Giant.
 //! Cumulative upkeep {W} or {U}; "When this creature dies, create a 1/1 white Bird
 //! creature token with flying for each age counter on it."

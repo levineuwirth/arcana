@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Divining Witch — `{1}{B}` 1/1 Creature — Human Spellshaper.
 //! `{1}{B}, {T}, Discard a card: Choose a card name. Exile the top six cards of your library,
 //! then reveal cards until you find the named card, put it in hand, exile rest.`

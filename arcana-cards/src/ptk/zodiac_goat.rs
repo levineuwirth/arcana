@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zodiac Goat — `{R}` 1/1 Goat with Mountainwalk.
 //! Portal: Three Kingdoms common; a cheap red goat that can't be
 //! blocked as long as the defending player controls a Mountain.

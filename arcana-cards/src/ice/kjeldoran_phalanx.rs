@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kjeldoran Phalanx — `{5}{W}` 2/5 Human Soldier with First strike, Banding.
 //! A heavy phalanx from Kjeldor that strikes first and fights in formation.
 //!

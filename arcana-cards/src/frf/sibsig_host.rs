@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sibsig Host — `{4}{B}` 2/6 black Creature — Zombie.
 //! "When this creature enters, each player mills three cards."
 //!

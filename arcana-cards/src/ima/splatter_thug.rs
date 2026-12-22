@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Splatter Thug — `{2}{R}` 2/2 Creature — Human Warrior.
 //!
 //! * First strike.

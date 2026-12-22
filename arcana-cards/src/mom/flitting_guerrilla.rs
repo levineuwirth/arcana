@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flitting Guerrilla — `{2}{B}` 2/2 Creature — Faerie Rogue with Flying.
 //!
 //! Oracle:

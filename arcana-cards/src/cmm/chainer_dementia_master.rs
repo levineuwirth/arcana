@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chainer, Dementia Master — `{3}{B}{B}` 3/3 Legendary Human Minion.
 //! "All Nightmares get +1/+1.
 //!  {B}{B}{B}, Pay 3 life: Put target creature card from a graveyard onto

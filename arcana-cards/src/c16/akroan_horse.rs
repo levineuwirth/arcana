@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akroan Horse — `{4}` 0/4 Artifact Creature — Horse with Defender.
 //! "When this creature enters, an opponent gains control of it."
 //! "At the beginning of your upkeep, each opponent creates a 1/1 white

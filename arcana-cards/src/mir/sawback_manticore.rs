@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sawback Manticore — `{3}{R}{G}` 2/4 Manticore (G/R).
 //! `{4}: This creature gains flying until end of turn.`
 //! `{1}: This creature deals 2 damage to target attacking or blocking

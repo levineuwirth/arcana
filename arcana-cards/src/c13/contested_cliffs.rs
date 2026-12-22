@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Contested Cliffs — nonbasic land.
 //! "{T}: Add {C}." and "{R}{G}, {T}: Target Beast creature you control
 //! fights target creature an opponent controls."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gargoyle Flock — `{2}{G}{U}` 2/2 Tyranid Gargoyle with Flying.
 //!
 //! * Flying.

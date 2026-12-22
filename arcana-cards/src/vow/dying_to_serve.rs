@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dying to Serve — `{2}{B}` enchantment.
 //! "Whenever you discard one or more cards, create a tapped 2/2 black
 //! Zombie creature token. This ability triggers only once each turn."

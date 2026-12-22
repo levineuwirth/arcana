@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! River Kelpie — `{3}{U}{U}` 3/3 blue Beast with Persist.
 //! "Whenever this creature or another permanent enters from a graveyard, draw a card."
 //! "Whenever a player casts a spell from a graveyard, draw a card."

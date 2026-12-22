@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lurking Nightstalker — `{B}{B}` 1/1 Creature — Nightstalker.
 //! "Whenever this creature attacks, it gets +2/+0 until end of turn."
 

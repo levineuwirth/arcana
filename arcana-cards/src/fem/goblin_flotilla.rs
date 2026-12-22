@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Flotilla — `{2}{R}` 2/2 Goblin.
 //!
 //! * Islandwalk.

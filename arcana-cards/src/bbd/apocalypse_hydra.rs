@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Apocalypse Hydra — `{X}{R}{G}` 0/0 Hydra.
 //! "This creature enters with X +1/+1 counters on it. If X is 5 or more, it
 //!  enters with an additional X +1/+1 counters on it." (GAP)

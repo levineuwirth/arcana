@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crystal Shard — `{3}` artifact (Mirrodin, 2003).
 //! "{3}, {T} or {U}, {T}: Return target creature to its owner's hand
 //! unless its controller pays {1}." The either-or cost is modeled as TWO

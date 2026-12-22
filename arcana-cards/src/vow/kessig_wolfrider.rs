@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kessig Wolfrider — `{R}` 1/2 Creature — Human Knight.
 //! Menace.
 //! {2}{R}, {T}, Exile three cards from your graveyard: Create a 3/2 red Wolf

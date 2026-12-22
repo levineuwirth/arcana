@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geyser Leaper — `{4}{U}` 4/3 Creature — Human Warrior Ally.
 //! Flying. Waterbend {4}: Draw a card, then discard a card.
 //! (Waterbend is modeled as a plain {4} activated ability; the

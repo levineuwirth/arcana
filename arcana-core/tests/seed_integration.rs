@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Integration tests that combine multiple seed cards and drive
 //! them through the real engine pipeline. These are the first real
 //! consumers of arcana-cards and will surface any gaps between the

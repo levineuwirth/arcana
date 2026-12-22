@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vile Redeemer — `{2}{G}` 3/3 Eldrazi with Devoid (colorless) and Flash.
 //! When you cast this spell, you may pay {C}. If you do, create a 1/1 colorless
 //! Eldrazi Scion creature token for each nontoken creature that died under your

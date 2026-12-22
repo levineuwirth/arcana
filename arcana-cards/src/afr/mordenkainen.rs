@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mordenkainen — `{4}{U}{U}` Legendary Planeswalker — Mordenkainen,
 //! starting loyalty 5.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diamond Weapon — `{7}{G}{G}` 8/8 Legendary Artifact Creature — Elemental.
 //! "This spell costs {1} less to cast for each permanent card in your
 //! graveyard." — a cost-reduction static; not expressible → GAP'd.

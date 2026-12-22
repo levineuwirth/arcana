@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Offender at Large — `{4}{R}` 5/4 Giant Rogue.
 //!
 //! * Disguise {4}{R} — the `Disguise` keyword is not in the modeled

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forum Necroscribe — `{5}{B}` 5/4 Troll Warlock.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Heretic — `{2}{R}` 1/3 red Lizard.
 //! "{1}{R}, {T}: Destroy target artifact. This creature deals damage to that
 //! artifact's controller equal to the artifact's mana value."

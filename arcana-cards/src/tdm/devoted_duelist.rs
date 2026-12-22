@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devoted Duelist — `{1}{R}` 2/1 Goblin Monk with Haste.
 //! "Flurry — Whenever you cast your second spell each turn, this creature deals
 //! 1 damage to each opponent."

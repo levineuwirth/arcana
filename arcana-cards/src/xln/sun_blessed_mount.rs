@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sun-Blessed Mount — `{3}{R}{W}` 4/4 red-white Dinosaur creature.
 //! "When this creature enters, you may search your library and/or graveyard for a card named
 //! Huatli, Dinosaur Knight, reveal it, then put it into your hand. If you searched your

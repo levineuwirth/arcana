@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mantis Rider — `{U}{R}{W}` 3/3 Human Monk with Flying, Vigilance,
 //! and Haste.
 //!

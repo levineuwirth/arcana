@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doomskar Oracle — `{2}{W}` 3/2 Human Cleric.
 //! "Whenever you cast your second spell each turn, you gain 2 life."
 //! "Foretell {W}"

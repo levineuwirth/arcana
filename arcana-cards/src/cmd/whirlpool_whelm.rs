@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whirlpool Whelm — `{1}{U}` instant. "Clash with an opponent, then
 //! return target creature to its owner's hand. If you win, you may
 //! put that creature on top of its owner's library instead."

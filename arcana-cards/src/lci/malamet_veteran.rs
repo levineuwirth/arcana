@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malamet Veteran — `{4}{G}` 5/4 Creature — Cat Warrior with Trample.
 //!
 //! * "Descend 4 — Whenever this creature attacks, if there are four or more

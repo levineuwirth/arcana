@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Swallower — `{2}{G}{G}` 3/3 Creature — Wurm.
 //!
 //! Oracle:

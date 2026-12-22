@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cytospawn Shambler — `{6}{G}` 0/0 Elemental Mutant with Graft 6.
 //! "{G}: Target creature with a +1/+1 counter on it gains trample until
 //! end of turn."

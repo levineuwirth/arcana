@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Professional Face-Breaker — `{2}{R}` 2/3 red Human Warrior with Menace.
 //!
 //! * Menace.

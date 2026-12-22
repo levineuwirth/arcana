@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Power Fist — `{1}{G}` artifact — Equipment (green).
 //! "Equipped creature has trample and 'Whenever this creature deals combat
 //! damage to a player, put that many +1/+1 counters on it.' Equip {2}"

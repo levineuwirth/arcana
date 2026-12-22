@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fraction Jackson — `{2}{G}` 1/1.5 green Human Hero.
 //! `{G}, {T}: Return target card with a ½ on it from your graveyard
 //! to your hand.`

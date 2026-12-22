@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Tarkir // Defiant Thundermaw — `{1}{R}` Battle — Siege with 6 defense counters.
 //! Front: When this Siege enters, reveal any number of Dragon cards from your hand.
 //!   When you do, deals X+2 damage to any other target, where X = cards revealed.

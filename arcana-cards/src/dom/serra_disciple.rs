@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serra Disciple — `{1}{W}` 1/1 Bird Cleric with Flying and First strike.
 //! "Whenever you cast a historic spell, this creature gets +1/+1 until
 //! end of turn." (Artifacts, legendaries, and Sagas are historic.)

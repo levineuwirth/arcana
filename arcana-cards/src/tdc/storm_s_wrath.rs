@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm's Wrath — `{2}{R}{R}` sorcery. Deals 4 damage to each creature and
 //! each planeswalker.
 

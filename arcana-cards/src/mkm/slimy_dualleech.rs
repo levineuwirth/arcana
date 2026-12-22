@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slimy Dualleech — `{3}{B}` 2/4 Leech.
 //! "At the beginning of combat on your turn, target creature you
 //! control with power 2 or less gets +1/+0 and gains deathtouch

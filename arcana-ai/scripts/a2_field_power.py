@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """a2_field_power.py — planning model for A2.2's referee comparison (E2).
 
     uv run --no-project --with numpy --with scipy python -I arcana-ai/scripts/a2_field_power.py check

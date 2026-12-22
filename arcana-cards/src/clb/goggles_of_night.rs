@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goggles of Night — `{1}{U}` artifact — Equipment.
 //! "Whenever equipped creature deals combat damage to a player, scry
 //! 1, then draw a card. Equip {2}"

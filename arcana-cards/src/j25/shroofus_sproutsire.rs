@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shroofus Sproutsire — `{2}{G}` 1/1 Legendary Saproling.
 //! Trample.
 //! "Whenever a Saproling you control deals combat damage to a player,

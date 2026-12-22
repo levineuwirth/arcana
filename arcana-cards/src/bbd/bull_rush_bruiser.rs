@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bull-Rush Bruiser — `{3}{R}` 4/3 red creature. "Whenever this creature
 //! attacks, if your team controls another Warrior, this creature gains first
 //! strike until end of turn."

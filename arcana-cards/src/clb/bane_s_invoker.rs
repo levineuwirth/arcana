@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bane's Invoker — `{1}{W}` 2/2 white Human Cleric.
 //! "Wind Walk — {8}: Up to two target creatures each get +2/+2 and gain flying until
 //! end of turn."

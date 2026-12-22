@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dancing Scimitar — `{4}` 1/5 Artifact Creature — Spirit with Flying.
 //! An Arabian Nights uncommon; a colorless flying defender whose
 //! above-curve toughness makes it a durable air blocker.

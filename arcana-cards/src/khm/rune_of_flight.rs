@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rune of Flight — `{1}{U}` enchantment — Aura Rune.
 //! "Enchant permanent. When this Aura enters, draw a card. As long as
 //!  enchanted permanent is a creature, it has flying. As long as enchanted

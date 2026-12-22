@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sword of Vengeance — `{3}` artifact — Equipment.
 //! "Equipped creature gets +2/+0 and has first strike, vigilance,
 //! trample, and haste. Equip {3}"

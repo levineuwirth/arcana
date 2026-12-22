@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Miracle Worker — `{W}` 1/1 Human Cleric.
 //! `{T}:` Destroy target Aura attached to a creature you control.
 //! GAP: "target Aura attached to a creature you control" — TargetFilter has

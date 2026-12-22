@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zealot of the God-Pharaoh — `{3}{R}` 4/3 Minotaur Archer.
 //! `{4}{R}: This creature deals 2 damage to target opponent or
 //! planeswalker.` An activated-ability creature: a mana-cost ping that

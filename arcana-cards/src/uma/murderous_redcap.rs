@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murderous Redcap — `{2}{B/R}{B/R}` 2/2 Creature — Goblin Assassin.
 //! When this creature enters, it deals damage equal to its power to any target.
 //! Persist (handled by the keyword).

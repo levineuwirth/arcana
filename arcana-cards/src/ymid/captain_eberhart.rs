@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captain Eberhart — `{1}{W}` 1/2 Legendary Human Soldier with Double strike.
 //! "Spells cast from among cards you drew this turn cost {1} less to cast.
 //! Spells cast from among cards your opponents drew this turn cost {1} more to cast."

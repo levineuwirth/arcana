@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hieroglyphic Illumination — `{3}{U}` instant.
 //! Draw two cards.
 //! Cycling {U} ({U}, Discard this card: Draw a card.)

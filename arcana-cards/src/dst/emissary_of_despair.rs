@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emissary of Despair — `{1}{B}{B}` 2/1 black Spirit with Flying.
 //! "Whenever this creature deals combat damage to a player, that
 //! player loses 1 life for each artifact they control."

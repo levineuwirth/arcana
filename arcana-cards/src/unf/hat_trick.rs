@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hat Trick — `{1}{W}` instant. "Target blocking or blocked creature
 //! you control gets +1/+1 and gains first strike until end of turn.
 //! If it has a hat, it gains double strike until end of turn. If you

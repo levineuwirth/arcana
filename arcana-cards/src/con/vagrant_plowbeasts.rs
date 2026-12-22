@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vagrant Plowbeasts — `{5}{G}{W}` 6/6 green/white Beast.
 //! "{1}: Regenerate target creature with power 5 or greater."
 

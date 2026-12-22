@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jon Irenicus, the Exile — `{2}{U}{B}` 3/5 blue-black Legendary Creature — Elf Wizard.
 //! "At the beginning of your end step, draw a card if your library has more cards in it
 //! than target opponent's library. Otherwise, each opponent mills five cards."

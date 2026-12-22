@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Traxos, Academy Guardian — `{3}{U}` 1/5 Legendary Artifact Creature — Dragon
 //! Construct with Flying, Vigilance, and Prowess.
 //! "This spell costs {2} less to cast if you've cast a noncreature spell this

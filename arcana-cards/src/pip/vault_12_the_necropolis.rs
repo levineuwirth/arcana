@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vault 12: The Necropolis — `{4}{B}{B}` black Enchantment — Saga.
 //! I — Each player gets three rad counters.
 //! II — Create X 2/2 black Zombie Mutant creature tokens, where X is the total number of rad counters among players.

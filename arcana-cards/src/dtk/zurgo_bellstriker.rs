@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zurgo Bellstriker — `{R}` 2/2 Legendary Orc Warrior.
 //! "Zurgo can't block creatures with power 2 or greater." (static block
 //!  restriction — not expressible.)

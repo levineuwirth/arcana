@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haunted Cloak — `{3}` artifact — Equipment.
 //! "Equipped creature has vigilance, trample, and haste. Equip {1}"
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wirewood Hivemaster — `{1}{G}` 1/1 green Elf.
 //! "Whenever another nontoken Elf enters the battlefield under your control, create a 1/1
 //! green Insect creature token."

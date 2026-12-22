@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heroes' Bane — `{3}{G}{G}` 0/0 green Hydra.
 //! "This creature enters with four +1/+1 counters on it." (Modeled as an ETB
 //!  trigger + AddCounters, since the usable catalog has no enters-with

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twisted Fates — `{2}{W}{W}{B}` sorcery, "Destroy target nonland permanent.
 //! Put a +1/+1 counter on each creature target player controls."
 

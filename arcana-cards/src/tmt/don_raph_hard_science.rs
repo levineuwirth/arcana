@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Don & Raph, Hard Science — `{1}{U/R}{U/R}` 2/4 Legendary Mutant Ninja Turtle.
 //! Menace.
 //! "Whenever Don & Raph attack, the next noncreature spell you cast this turn

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Targ Nar, Demon-Fang Gnoll — `{R}{G}` 2/2 Legendary Gnoll.
 //! Pack-tactics attack pump is GAP'd (no total-attacking-power predicate).
 //! {2}{R}{G}: Double Targ Nar's power and toughness until end of turn.

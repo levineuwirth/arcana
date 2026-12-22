@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loot, Exuberant Explorer — `{2}{G}` 1/4 Legendary Beast Noble.
 //!
 //! * "You may play an additional land on each of your turns." — a

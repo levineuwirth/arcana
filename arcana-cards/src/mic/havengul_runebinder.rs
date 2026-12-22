@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Havengul Runebinder — `{2}{U}{U}` 2/2 blue Human Wizard.
 //! "{2}{U}, {T}, Exile a creature card from your graveyard: Create a 2/2 black Zombie creature
 //! token, then put a +1/+1 counter on each Zombie creature you control."

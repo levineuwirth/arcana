@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bothersome Quasit — `{2}{R}` 3/2 Demon with Menace.
 //! "Goaded creatures your opponents control can't block."
 //! "Whenever you cast a noncreature spell, goad target creature an

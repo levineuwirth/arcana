@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colossal Might — `{R}{G}` instant. Target creature gets +4/+2 and gains
 //! trample until end of turn.
 

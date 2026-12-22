@@ -3,7 +3,7 @@ name = "arcana-oracle"
 version = "0.1.0"
 edition = "2021"
 rust-version.workspace = true
-license = "MIT"
+license.workspace = true
 description = "Runs the PREME Oracle rules scenarios against Arcana, checked against a committed list of expected outcomes."
 publish = false
 

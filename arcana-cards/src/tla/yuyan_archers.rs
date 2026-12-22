@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yuyan Archers — `{1}{R}` 3/1 Human Archer with Reach.
 //!
 //! Oracle:

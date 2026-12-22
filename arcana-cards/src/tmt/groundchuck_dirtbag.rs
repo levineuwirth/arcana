@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Groundchuck & Dirtbag — `{4}{G}{G}` Legendary 8/8 Ox Mole Mutant.
 //!
 //! * Trample.

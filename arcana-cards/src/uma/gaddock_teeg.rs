@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gaddock Teeg — `{G}{W}` 2/2 Legendary Kithkin Advisor.
 //! Noncreature spells with mana value 4 or greater can't be cast. (static — GAP)
 //! Noncreature spells with {X} in their mana costs can't be cast. (static — GAP)

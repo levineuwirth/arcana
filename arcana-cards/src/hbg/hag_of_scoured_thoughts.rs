@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hag of Scoured Thoughts — `{2}{B}` 2/2 black Hag Warlock.
 //! "At the beginning of your upkeep, each opponent mills five cards.
 //! Then exile each opponent's graveyard."

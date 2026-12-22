@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sisterhood of Karn — `{1}{G}` 0/0 Cleric.
 //!
 //! Oracle:

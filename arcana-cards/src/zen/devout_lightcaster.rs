@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devout Lightcaster — `{W}{W}{W}` 2/2 Kor Cleric.
 //!
 //! * Protection from black. GAP: Protection is not an available KeywordAbility

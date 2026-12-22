@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boom Scholar — `{1}{R}{G}` 3/3 Goblin Advisor.
 //! "Exhaust abilities of other permanents you control cost {2} less to
 //! activate." Exhaust — {4}{R}{G}: Creatures and Vehicles you control gain

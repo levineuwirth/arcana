@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keening Stone — `{6}` artifact.
 //! "{5}, {T}: Target player mills X cards, where X is the number of cards
 //! in that player's graveyard." The dynamic X is computed at resolution

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warden of the Eye — `{2}{U}{R}{W}` 3/3 red-white-blue Djinn Wizard creature.
 //! "When this creature enters, return target noncreature, nonland card from your graveyard
 //! to your hand."

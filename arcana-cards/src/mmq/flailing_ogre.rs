@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flailing Ogre — `{2}{R}` 3/3 Creature — Ogre.
 //! "{1}: This creature gets +1/+1 until end of turn. Any player may
 //!  activate this ability.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selhoff Occultist — `{2}{U}` 2/3 blue Human Rogue.
 //! "Whenever this creature or another creature dies, target player
 //! mills a card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mossfire Valley — nonbasic land (Apocalypse, 2001).
 //! "{1}, {T}: Add {R}{G}." One mana ability producing two pips, one
 //! red and one green.

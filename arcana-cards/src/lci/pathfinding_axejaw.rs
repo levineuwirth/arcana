@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pathfinding Axejaw — `{3}{G}` 4/3 green Dinosaur.
 //! "When this creature enters, it explores."
 

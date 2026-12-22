@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dread Statuary — nonbasic land (Worldwake, 2010).
 //! "{T}: Add {C}." and "{4}: This land becomes a 4/2 Golem artifact
 //! creature until end of turn. It's still a land."

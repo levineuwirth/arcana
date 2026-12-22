@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pardic Miner — `{1}{R}` 1/1 red Dwarf.
 //! "Sacrifice this creature: Target player can't play lands this turn."
 //! GAP: "Target player can't play lands this turn" is not modeled in the Effect catalog.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ichneumon Druid — `{1}{G}{G}` 1/1 green Human Druid.
 //! "Whenever an opponent casts an instant spell other than the first instant
 //! spell that player casts each turn, this creature deals 4 damage to that player."

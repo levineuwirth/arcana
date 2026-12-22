@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jacob Frye — `{2}{B}` 3/2 Legendary Human Assassin.
 //! Partner with Evie Frye (ETB: target player may put Evie into their hand
 //! from their library, then shuffle).

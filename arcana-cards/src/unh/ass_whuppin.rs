@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ass Whuppin' — `{1}{W}{B}` sorcery. "Destroy target silver-bordered
 //! or acorn permanent in any game you can see from your seat."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashmouth Hound — `{1}{R}` 2/1 red Elemental Dog.
 //! "Whenever this creature blocks or becomes blocked by a creature, this creature deals 1
 //! damage to that creature."

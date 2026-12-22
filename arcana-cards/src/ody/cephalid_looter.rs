@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cephalid Looter — `{2}{U}` 2/1 blue Octopus Rogue. "{T}: Target player draws
 //! a card, then discards a card."
 

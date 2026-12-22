@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sentinel Tower — `{4}` artifact (Battlebond).
 //! "Whenever an instant or sorcery spell is cast during your turn,
 //! this artifact deals damage to any target equal to 1 plus the

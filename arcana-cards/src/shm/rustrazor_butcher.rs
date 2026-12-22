@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rustrazor Butcher — `{1}{R}` 1/2 Goblin Warrior with First strike and Wither.
 
 use arcana_core::effects::KeywordAbility;

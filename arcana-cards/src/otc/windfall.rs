@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Windfall — `{2}{U}` sorcery. "Each player discards their hand, then draws
 //! cards equal to the greatest number of cards a player discarded this way."
 //!

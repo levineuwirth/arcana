@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dread Rider — `{5}{B}` 3/7 black Spirit Knight.
 //! `{1}{B}, {T}, Exile a creature card from your graveyard: Target
 //! opponent loses 3 life.`

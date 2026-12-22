@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghoulish Procession — `{1}{B}` enchantment.
 //! "Whenever one or more nontoken creatures die, create a 2/2 black
 //! Zombie creature token with decayed. This ability triggers only

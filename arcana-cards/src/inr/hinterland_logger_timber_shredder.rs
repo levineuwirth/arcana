@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hinterland Logger // Timber Shredder — `{1}{G}` Human Werewolf 2/1 (front) /
 //! Werewolf (back, Trample).
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scepter of Dominance — `{1}{W}{W}` white artifact (Conflux, 2009).
 //! "{W}, {T}: Tap target permanent."
 

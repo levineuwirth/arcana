@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flurry of Horns — `{4}{R}` sorcery. "Create two 2/3 red Minotaur
 //! creature tokens with haste."
 

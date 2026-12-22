@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruinous Gremlin — `{R}` 1/1 red Gremlin.
 //! "{2}{R}, Sacrifice this creature: Destroy target artifact."
 

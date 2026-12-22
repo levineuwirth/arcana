@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stensia Uprising — `{2}{R}{R}` enchantment.
 //! "At the beginning of your end step, create a 1/1 red Human creature
 //! token. Then if you control exactly thirteen permanents, you may

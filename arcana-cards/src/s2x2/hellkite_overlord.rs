@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hellkite Overlord — `{4}{B}{R}{R}{G}` 8/8 Dragon with Flying, Trample, Haste.
 //!
 //! Oracle:

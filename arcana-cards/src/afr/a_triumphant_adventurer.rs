@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Triumphant Adventurer — `{W}{B}` 2/1 Human Knight with Deathtouch.
 //! "As long as it's your turn, Triumphant Adventurer has first strike."
 //! (static — GAP'd). "Whenever Triumphant Adventurer attacks, venture into

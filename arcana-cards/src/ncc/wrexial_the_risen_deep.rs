@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrexial, the Risen Deep — `{3}{U}{U}{B}` 5/8 Legendary Kraken.
 //!
 //! * Islandwalk, swampwalk.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seahunter — `{2}{U}{U}` 2/2 Human Mercenary.
 //! `{3}, {T}: Search your library for a Merfolk permanent card, put it onto the battlefield, then shuffle.`
 

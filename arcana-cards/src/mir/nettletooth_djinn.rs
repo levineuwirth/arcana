@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nettletooth Djinn — `{3}{G}` 4/4 green creature (Djinn).
 //! "At the beginning of your upkeep, this creature deals 1 damage to you."
 

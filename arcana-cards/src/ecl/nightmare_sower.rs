@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightmare Sower — `{3}{B}` 2/3 Faerie Assassin with Flying and Lifelink.
 //! "Whenever you cast a spell during an opponent's turn, put a -1/-1 counter
 //! on up to one target creature."

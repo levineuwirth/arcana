@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eardrum Rattler — `{1}{R}` 2/2 Human Bard.
 //! "{1}, {T}: Another target creature you control with power 2 or less
 //! can't be blocked this turn."

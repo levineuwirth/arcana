@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doomgape — `{4}{B/G}{B/G}{B/G}` 10/10 Elemental with Trample.
 //! "At the beginning of your upkeep, sacrifice a creature. You gain life equal
 //!  to that creature's toughness."

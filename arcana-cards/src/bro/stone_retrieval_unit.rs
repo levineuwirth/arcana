@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stone Retrieval Unit — `{4}` 2/3 colorless Artifact Creature — Construct.
 //! "When this creature enters, create a tapped Powerstone token."
 

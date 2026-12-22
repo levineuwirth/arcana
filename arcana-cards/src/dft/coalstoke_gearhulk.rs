@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coalstoke Gearhulk — `{1}{B}{B}{R}{R}` 5/4 Artifact Creature —
 //! Construct with Menace and Deathtouch.
 //! "When this creature enters, put target creature card with mana value

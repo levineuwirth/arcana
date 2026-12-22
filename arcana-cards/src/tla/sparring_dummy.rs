@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sparring Dummy — `{1}{G}` 1/3 green Artifact Creature — Scarecrow
 //! with Defender.
 //!

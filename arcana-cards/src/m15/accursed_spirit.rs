@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Accursed Spirit — `{3}{B}` 3/2 Spirit with Intimidate.
 //! Magic 2014 common; a cursed spirit that can only be blocked by
 //! artifact creatures or creatures sharing its color.

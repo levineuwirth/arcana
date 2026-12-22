@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rabaroo Troop — `{3}{W}{W}` 3/5 white Rabbit Kangaroo.
 //! "Landfall — Whenever a land you control enters, this creature gains flying
 //! until end of turn and you gain 1 life."

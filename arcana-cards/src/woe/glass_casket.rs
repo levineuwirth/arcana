@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glass Casket — {1}{W} artifact. "When this artifact enters, exile
 //! target creature an opponent controls with mana value 3 or less
 //! until this artifact leaves the battlefield."

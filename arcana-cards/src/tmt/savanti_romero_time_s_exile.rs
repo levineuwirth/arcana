@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savanti Romero, Time's Exile — `{3}{B}{B}` 4/4 Legendary Demon Wizard
 //! with Trample.
 //! "At the beginning of combat on your turn, put a +1/+1 counter on

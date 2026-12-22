@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Culling Scales — `{3}` artifact.
 //! "At the beginning of your upkeep, destroy target nonland permanent
 //! with the lowest mana value." The lowest-mana-value targeting

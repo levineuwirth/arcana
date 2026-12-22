@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demystify — `{W}` instant. "Destroy target enchantment."
 
 use arcana_core::effects::Effect;

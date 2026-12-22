@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shivan Wurm — `{3}{R}{G}` 7/7 Wurm with Trample.
 //!
 //! Oracle:

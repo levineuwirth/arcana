@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jackdaw Savior — `{2}{W}` 3/1 white Bird Cleric with Flying.
 //! "Whenever this creature or another creature you control with flying dies,
 //!  return another target creature card with lesser mana value from your

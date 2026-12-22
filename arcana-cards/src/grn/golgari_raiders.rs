@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golgari Raiders — `{3}{G}` 0/0 Elf Warrior with Haste.
 //! Undergrowth — This creature enters with a +1/+1 counter on it for each
 //! creature card in your graveyard.

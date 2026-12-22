@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glistening Oil — `{B}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has infect. At the beginning of your
 //! upkeep, put a -1/-1 counter on enchanted creature. When this Aura is put

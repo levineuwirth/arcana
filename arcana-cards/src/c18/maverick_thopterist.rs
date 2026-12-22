@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maverick Thopterist — `{3}{U}{R}` 2/2 Human Artificer.
 //! "When this creature enters, create two 1/1 colorless Thopter artifact
 //! creature tokens with flying."

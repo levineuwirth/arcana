@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Borderland Explorer — `{1}{G}` 3/1 green Elf Scout.
 //! "When this creature enters, each player may discard a card. Each player
 //! who discarded a card this way may search their library for a basic land

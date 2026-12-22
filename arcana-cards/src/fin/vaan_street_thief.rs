@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vaan, Street Thief — {2}{R} 2/2 Legendary Creature — Human Scout.
 //! Whenever one or more Scouts, Pirates, and/or Rogues you control deal
 //! combat damage to a player, exile the top card of that player's library;

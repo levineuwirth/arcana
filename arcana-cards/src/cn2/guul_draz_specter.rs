@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guul Draz Specter — `{2}{B}{B}` 2/2 Creature — Specter. Black.
 //! Flying.
 //! "This creature gets +3/+3 as long as an opponent has no cards in hand." —

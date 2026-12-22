@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evolved Spinoderm — `{2}{G}{G}` 5/5 green Phyrexian Beast.
 //!
 //! * "This creature enters with four oil counters on it." — GAP: a

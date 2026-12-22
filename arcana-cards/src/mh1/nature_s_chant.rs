@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nature's Chant — `{1}{G/W}` instant. Destroy target artifact or
 //! enchantment.
 

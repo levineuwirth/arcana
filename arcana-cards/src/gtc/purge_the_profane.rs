@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Purge the Profane — `{2}{W}{B}` sorcery. "Target opponent discards
 //! two cards and you gain 2 life."
 

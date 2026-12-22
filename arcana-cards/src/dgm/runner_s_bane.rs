@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Runner's Bane — `{1}{U}` enchantment — Aura.
 //! "Enchant creature with power 3 or less. When this Aura enters, tap enchanted
 //!  creature. Enchanted creature doesn't untap during its controller's untap

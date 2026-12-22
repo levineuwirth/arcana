@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Hybrid — `{4}` 0/0 colorless Artifact Creature — Beast.
 //!
 //! * Haste.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glimpse, the Unthinkable — `{2}{U}{B}` 4/5 Legendary Illusion Rogue.
 //! Shroud.
 //! "Glimpse, the Unthinkable can't be chosen."

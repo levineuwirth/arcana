@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eat to Extinction — `{3}{B}` instant. "Exile target creature or
 //! planeswalker. Surveil 1."
 

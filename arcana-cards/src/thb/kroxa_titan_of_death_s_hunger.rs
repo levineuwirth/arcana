@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kroxa, Titan of Death's Hunger — `{B}{R}` 6/6 Legendary Elder Giant.
 //! "When Kroxa enters, sacrifice it unless it escaped." — GAP: there is
 //! no way to read whether the spell was cast for its escape cost, so the

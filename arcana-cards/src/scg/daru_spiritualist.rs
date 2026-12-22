@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daru Spiritualist — `{1}{W}` 1/1 white Human Cleric.
 //! "Whenever a Cleric creature you control becomes the target of a spell or
 //! ability, it gets +0/+2 until end of turn."

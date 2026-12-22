@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thatcher Revolt — `{2}{R}` sorcery. "Create three 1/1 red Human
 //! creature tokens with haste. Sacrifice those tokens at the
 //! beginning of the next end step."

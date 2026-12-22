@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shoreline Salvager — `{3}{B}` 3/3 black Surrakar.
 //! "Whenever this creature deals combat damage to a player, if you
 //! control an Island, you may draw a card."

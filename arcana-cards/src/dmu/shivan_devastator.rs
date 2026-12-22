@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shivan Devastator — `{X}{R}` 0/0 Creature — Dragon Hydra.
 //!
 //! Oracle:

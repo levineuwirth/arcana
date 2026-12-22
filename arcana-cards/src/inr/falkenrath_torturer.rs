@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Falkenrath Torturer — `{2}{B}` 2/1 Creature — Vampire.
 //! `Sacrifice a creature: This creature gains flying until end of turn. If the sacrificed
 //!  creature was a Human, put a +1/+1 counter on this creature.`

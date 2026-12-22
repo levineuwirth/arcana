@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venom, Evil Unleashed — `{4}{B}` 4/5 Legendary Symbiote Villain with
 //! Deathtouch.
 //! "{2}{B}, Exile this card from your graveyard: Put two +1/+1 counters

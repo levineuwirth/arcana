@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flight-Deck Coordinator — `{2}{W}` 3/3 Human Soldier. "At the beginning of
 //! your end step, if you control two or more tapped creatures, you gain 2 life."
 

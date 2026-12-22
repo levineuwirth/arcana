@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scalespeaker Shepherd — `{2}{G}` 2/1 Human Druid.
 //! "When Scalespeaker Shepherd enters, draft a card from Scalespeaker Shepherd's
 //! spellbook."

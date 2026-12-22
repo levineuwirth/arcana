@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Withered Wretch — `{B}{B}` 2/2 black Zombie Cleric.
 //! `{1}: Exile target card from a graveyard.`
 

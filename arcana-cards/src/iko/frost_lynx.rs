@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frost Lynx — `{2}{U}` 2/2 blue Elemental Cat.
 //! "When this creature enters, tap target creature an opponent
 //! controls. That creature doesn't untap during its controller's

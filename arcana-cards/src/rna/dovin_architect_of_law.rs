@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dovin, Architect of Law — `{4}{W}{U}` Legendary Planeswalker — Dovin,
 //! starting loyalty 5 — colors U, W.
 //!

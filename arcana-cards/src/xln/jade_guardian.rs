@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jade Guardian — `{3}{G}` 2/2 green Merfolk Shaman.
 //!
 //! Rules text:

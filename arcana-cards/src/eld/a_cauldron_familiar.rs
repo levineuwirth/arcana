@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Cauldron Familiar — `{B}` 1/1 Creature — Cat.
 //!
 //! Oracle:

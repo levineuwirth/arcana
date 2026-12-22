@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auriok Champion — `{W}{W}` 1/1 Human Cleric.
 //! "Protection from black and from red.
 //!  Whenever another creature enters, you may gain 1 life."

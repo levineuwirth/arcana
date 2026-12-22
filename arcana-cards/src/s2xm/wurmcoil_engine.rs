@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wurmcoil Engine — `{6}` 6/6 Artifact Creature — Phyrexian Wurm with
 //! Deathtouch and Lifelink.
 //! "When this creature dies, create a 3/3 colorless Phyrexian Wurm artifact

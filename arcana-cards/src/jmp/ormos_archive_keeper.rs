@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ormos, Archive Keeper — `{4}{U}{U}` 5/5 Legendary Sphinx with Flying.
 //! Empty-library draw replacement puts five +1/+1 counters on it instead;
 //! `{1}{U}{U}, Discard three cards with different names: Draw five cards.`

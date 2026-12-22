@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Champion of the Perished — `{B}` 1/1 black Zombie.
 //! "Whenever another Zombie you control enters, put a +1/+1 counter on this creature."
 

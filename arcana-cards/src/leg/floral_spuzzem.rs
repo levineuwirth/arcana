@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Floral Spuzzem — `{3}{G}` 2/2 Elemental.
 //! "Whenever this creature attacks and isn't blocked, you may destroy
 //! target artifact defending player controls. If you do, this creature

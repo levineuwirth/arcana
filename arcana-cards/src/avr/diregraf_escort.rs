@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diregraf Escort — `{G}` 1/1 Human Cleric.
 //! "Soulbond" (not in usable keyword surface — GAP).
 //! "As long as this creature is paired with another creature, both creatures have

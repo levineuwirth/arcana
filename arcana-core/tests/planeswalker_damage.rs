@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5bc: damage dealt to a planeswalker removes that many loyalty
 //! counters (CR 120.3c), from a spell and in combat. Before, it was marked
 //! like a creature's damage and the loyalty never moved, so a planeswalker

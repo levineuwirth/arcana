@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quicksilver Behemoth — `{6}{U}` 4/5 Beast.
 //!
 //! Scryfall keyword "Affinity" (for artifacts) is a cost-reduction

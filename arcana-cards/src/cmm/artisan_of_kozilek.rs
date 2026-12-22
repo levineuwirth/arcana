@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Artisan of Kozilek — `{9}` 10/9 Eldrazi.
 //! "When you cast this spell, you may return target creature card from your
 //!  graveyard to the battlefield."

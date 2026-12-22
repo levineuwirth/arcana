@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Search the Premises — `{3}{W}` enchantment (Murders at Karlov Manor,
 //! 2024). "Whenever a creature attacks you or a planeswalker you control,
 //! investigate. (Create a Clue token. It's an artifact with '{2}, Sacrifice

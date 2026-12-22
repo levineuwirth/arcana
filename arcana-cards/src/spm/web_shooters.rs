@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Web-Shooters — `{1}{W}` artifact — Equipment.
 //! "Equipped creature gets +1/+1 and has reach and 'Whenever this
 //! creature attacks, tap target creature an opponent controls.'

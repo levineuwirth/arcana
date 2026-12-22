@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempest Caller — `{2}{U}{U}` 2/3 blue Merfolk Wizard.
 //! "When this creature enters, tap all creatures target opponent controls."
 

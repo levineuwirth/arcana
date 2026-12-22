@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atraxa, Praetors' Voice — `{G}{W}{U}{B}` 4/4 Legendary Phyrexian Angel Horror.
 //! Flying, vigilance, deathtouch, lifelink.
 //! "At the beginning of your end step, proliferate."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dross Crocodile — vanilla 5/1 black creature for `{3}{B}`.
 //! No abilities; pure stats. Creature types: Zombie Crocodile.
 

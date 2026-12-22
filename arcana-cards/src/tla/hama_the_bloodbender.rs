@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hama, the Bloodbender — `{2}{U/B}{U/B}{U/B}` 3/3 Legendary blue/black Human Warlock.
 //! "When Hama enters, target opponent mills three cards. Exile up to one noncreature,
 //! nonland card from that player's graveyard. For as long as you control Hama, you may

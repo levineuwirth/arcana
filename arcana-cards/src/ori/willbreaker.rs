@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Willbreaker — `{3}{U}{U}` 2/3 blue Human Wizard.
 //! "Whenever a creature an opponent controls becomes the target of a spell or
 //! ability you control, gain control of that creature for as long as you

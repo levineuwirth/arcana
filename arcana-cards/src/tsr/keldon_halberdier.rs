@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keldon Halberdier — `{4}{R}` 4/1 Human Warrior with First strike.
 //! Suspend 4—{R} (gapped — Suspend is not an available keyword and the
 //! exile-with-time-counters cast mechanic is not expressible).

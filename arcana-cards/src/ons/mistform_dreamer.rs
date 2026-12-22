@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistform Dreamer — `{2}{U}` 2/1 blue Illusion with Flying.
 //! "{1}: This creature becomes the creature type of your choice until
 //! end of turn." Changing a creature's SUBTYPE to a chosen type is not

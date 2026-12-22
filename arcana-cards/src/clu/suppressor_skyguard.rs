@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suppressor Skyguard — `{2}{W}{U}` 2/4 Human Knight with Flying.
 //! Whenever a player attacks you, if that player has another opponent who isn't
 //! being attacked, prevent all combat damage that would be dealt to you this combat.

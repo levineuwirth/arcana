@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Donatello, Mutant Mechanic — `{3}{U}` 3/5 Legendary Mutant Ninja Turtle.
 //!
 //! Oracle:

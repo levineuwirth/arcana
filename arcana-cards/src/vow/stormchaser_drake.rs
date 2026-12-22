@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormchaser Drake — `{1}{U}` 2/1 Drake with Flying.
 //! "Whenever this creature becomes the target of a spell you control, draw a
 //! card."

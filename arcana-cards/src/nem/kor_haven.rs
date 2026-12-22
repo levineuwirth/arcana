@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kor Haven — legendary land (Nemesis, 2000).
 //! "{T}: Add {C}." and "{1}{W}, {T}: Prevent all combat damage that
 //! would be dealt by target attacking creature this turn."

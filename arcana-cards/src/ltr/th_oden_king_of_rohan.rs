@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Théoden, King of Rohan — `{1}{R}{W}` 2/3 Legendary Human Noble.
 //! "Whenever Théoden or another Human you control enters, target
 //! creature gains double strike until end of turn."

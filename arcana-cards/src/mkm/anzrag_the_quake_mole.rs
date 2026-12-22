@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anzrag, the Quake-Mole — `{2}{R}{G}` 8/4 legendary Mole God.
 //! "Whenever Anzrag becomes blocked, untap each creature you control.
 //! After this phase, there is an additional combat phase.

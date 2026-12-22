@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Built to Last — `{W}` instant. "Target creature gets +2/+2 until
 //! end of turn. If it's an artifact creature, it gains indestructible
 //! until end of turn."

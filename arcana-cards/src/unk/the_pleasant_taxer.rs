@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Pleasant Taxer — `{1}{W}` 2/2 legendary white Human Wizard.
 //!
 //! * As The Pleasant Taxer enters the battlefield, choose casting creature

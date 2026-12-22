@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quartzwood Crasher — `{2}{R}{R}{G}` 6/6 Dinosaur Beast with Trample.
 //! "Whenever one or more creatures you control with trample deal combat
 //! damage to a player, create an X/X green Dinosaur Beast creature token

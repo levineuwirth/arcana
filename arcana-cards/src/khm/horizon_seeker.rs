@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horizon Seeker — `{2}{G}` 3/2 green Human Warrior.
 //! Boast — `{1}{G}: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.`
 //! (Boast activates only if this creature attacked this turn and only once each turn.)

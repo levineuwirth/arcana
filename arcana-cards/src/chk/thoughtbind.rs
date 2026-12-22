@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thoughtbind — `{2}{U}` instant. "Counter target spell with mana value 4 or
 //! less."
 

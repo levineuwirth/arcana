@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Waking Nightmare — `{2}{B}` sorcery — Arcane. "Target player
 //! discards two cards."
 

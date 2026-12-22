@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orcish Librarian — `{1}{R}` 1/1 red Orc.
 //! "{R}, {T}: Look at the top eight cards of your library. Exile four of them
 //! at random, then put the rest on top of your library in any order."

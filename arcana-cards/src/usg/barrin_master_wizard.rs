@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barrin, Master Wizard — `{1}{U}{U}` 1/1 Legendary blue Human Wizard.
 //! `{2}, Sacrifice a permanent: Return target creature to its owner's
 //! hand.`

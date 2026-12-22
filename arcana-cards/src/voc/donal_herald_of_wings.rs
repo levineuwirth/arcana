@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Donal, Herald of Wings — `{2}{U}{U}` 3/3 blue Legendary Creature — Human Wizard.
 //! "Whenever you cast a nonlegendary creature spell with flying, you may copy it, except
 //! the copy is a 1/1 Spirit in addition to its other types. Do this only once each turn."

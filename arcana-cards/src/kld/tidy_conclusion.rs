@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tidy Conclusion — `{3}{B}{B}` instant. "Destroy target creature.
 //! You gain 1 life for each artifact you control."
 

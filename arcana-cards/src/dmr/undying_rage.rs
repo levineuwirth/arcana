@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undying Rage — `{2}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2 and can't block.
 //!  When this Aura is put into a graveyard from the battlefield, return it

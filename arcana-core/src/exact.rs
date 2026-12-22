@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exact speedups (D42 course B, D45): paths that compute the same values
 //! as the code they replaced at `a2.3-engine`. Until `a6/engine-scale` they
 //! sat behind a switch, `ARCANA_EXACT`, beside the old paths; the frozen tag

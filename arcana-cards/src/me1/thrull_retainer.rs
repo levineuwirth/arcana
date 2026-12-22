@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrull Retainer — `{B}` enchantment — Aura (Fallen Empires).
 //! "Enchant creature. Enchanted creature gets +1/+1. Sacrifice this Aura:
 //!  Regenerate enchanted creature."

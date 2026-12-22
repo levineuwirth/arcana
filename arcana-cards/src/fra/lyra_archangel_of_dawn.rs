@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lyra, Archangel of Dawn — `{2}{W}` 3/3 legendary white Angel Knight.
 //! Flying
 //! Whenever you gain life, put a +1/+1 counter on each Angel you control.

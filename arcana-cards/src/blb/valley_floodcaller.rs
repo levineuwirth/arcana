@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valley Floodcaller — `{2}{U}` 2/2 Otter Wizard (U).
 //!
 //! * Flash (keyword).

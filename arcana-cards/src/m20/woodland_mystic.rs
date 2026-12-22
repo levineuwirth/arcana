@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodland Mystic — `{1}{G}` 1/1 green Elf Druid. "{T}: Add {G}."
 
 use arcana_core::effects::Effect;

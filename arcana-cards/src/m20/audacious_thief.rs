@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Audacious Thief — `{2}{B}` 2/2 Human Rogue.
 //! "Whenever this creature attacks, you draw a card and you lose 1 life."
 

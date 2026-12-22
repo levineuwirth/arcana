@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bottle Gnomes — `{3}` 1/3 colorless Artifact Creature — Gnome.
 //! "Sacrifice this creature: You gain 3 life."
 

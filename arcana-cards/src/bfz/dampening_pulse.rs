@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dampening Pulse — `{3}{U}` enchantment. "Creatures your opponents
 //! control get -1/-0."
 //!

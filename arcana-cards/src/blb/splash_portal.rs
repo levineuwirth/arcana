@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Splash Portal — `{U}` sorcery. "Exile target creature you control,
 //! then return it to the battlefield under its owner's control. If
 //! that creature is a Bird, Frog, Otter, or Rat, draw a card."

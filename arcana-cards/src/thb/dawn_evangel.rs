@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawn Evangel — `{2}{W}` 2/3 white Enchantment Creature — Human
 //! Cleric. "Whenever a creature dies, if an Aura you controlled was
 //! attached to it, return target creature card with mana value 2 or

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! T'Challa, the Black Panther — `{1}{G}{W}` 2/2 Legendary Creature — Human Noble Hero.
 //!
 //! * Whenever T'Challa enters or attacks, create a tapped Vibranium token.

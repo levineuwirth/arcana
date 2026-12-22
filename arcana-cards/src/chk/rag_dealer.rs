@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rag Dealer — `{B}` 1/1 Creature — Human Rogue.
 //! `{2}{B}, {T}: Exile up to three target cards from a single graveyard.`
 

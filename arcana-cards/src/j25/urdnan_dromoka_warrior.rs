@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urdnan, Dromoka Warrior — `{1}{W}` 1/1 Legendary Human Warrior.
 //!
 //! * "When Urdnan enters, put a +1/+1 counter on target creature." — an

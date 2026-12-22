@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tibalt, the Fiend-Blooded — `{R}{R}` Legendary Planeswalker — Tibalt,
 //! starting loyalty 2.
 //!

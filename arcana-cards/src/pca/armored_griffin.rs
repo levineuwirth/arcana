@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armored Griffin — `{3}{W}` 2/3 Griffin with Flying and Vigilance.
 //! A defensive white Griffin combining evasion and untapped blocking.
 //!

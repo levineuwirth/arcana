@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Far Fortune, End Boss — `{2}{B}{R}` 4/5 Legendary Human Mercenary.
 //!
 //! Oracle:

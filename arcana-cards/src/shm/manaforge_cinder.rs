@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manaforge Cinder — `{B/R}` 1/1 black/red Elemental Shaman.
 //! "{1}: Add {B} or {R}. Activate no more than three times each turn."
 //!

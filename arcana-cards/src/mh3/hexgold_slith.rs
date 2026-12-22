@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hexgold Slith — `{1}{W}` 2/1 Slith.
 //! When this creature enters, you get {E}{E} (two energy counters).
 //! Whenever this creature attacks, you may pay {E}{E}. If you do, it gains

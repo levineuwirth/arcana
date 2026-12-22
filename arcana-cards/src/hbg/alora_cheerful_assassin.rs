@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alora, Cheerful Assassin — `{3}{U}{B}` 4/4 Legendary Halfling Rogue
 //! Assassin. "Whenever you attack, up to one target attacking creature
 //! can't be blocked this turn. At the beginning of the next end step,

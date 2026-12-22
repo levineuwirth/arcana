@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frostbite Pyromental — `{U}{R}{R}` 4/4 Creature — Elemental.
 //! Trample, haste. Whenever this creature deals combat damage to a player, draw
 //! two cards. At the beginning of the end step, sacrifice this creature.

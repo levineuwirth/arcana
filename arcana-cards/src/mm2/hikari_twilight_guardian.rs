@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hikari, Twilight Guardian — `{3}{W}{W}` 4/4 Legendary Creature —
 //! Spirit. White.
 //! Flying.

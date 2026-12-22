@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Escaped Null — `{3}{B}` 1/2 Zombie Berserker with Lifelink.
 //! "Whenever this creature blocks or becomes blocked, it gets +5/+0 until
 //! end of turn."

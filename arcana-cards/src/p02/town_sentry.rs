@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Town Sentry — `{2}{W}` 2/2 white Human Soldier.
 //! "Whenever this creature blocks, it gets +0/+2 until end of turn."
 

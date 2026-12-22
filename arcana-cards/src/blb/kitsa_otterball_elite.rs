@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kitsa, Otterball Elite — `{1}{U}` 1/3 Legendary Otter Wizard.
 //!
 //! * Vigilance.

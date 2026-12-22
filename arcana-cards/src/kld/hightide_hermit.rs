@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hightide Hermit — `{4}{U}` 4/4 Crab with Defender.
 //! "When this creature enters, you get {E}{E}{E}{E} (four energy counters)."
 //! — SelfEntersBattlefield → GainEnergy 4.

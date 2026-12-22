@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fleshless Gladiator — `{1}{B}` 2/2 Phyrexian Skeleton.
 //! Corrupted — `{2}{B}: Return this card from your graveyard to the battlefield tapped.
 //! You lose 1 life. Activate only if an opponent has three or more poison counters.`

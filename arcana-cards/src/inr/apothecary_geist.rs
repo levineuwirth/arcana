@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Apothecary Geist — `{3}{W}` 2/3 Spirit with Flying.
 //! "When this creature enters, if you control another Spirit, you gain 3 life."
 

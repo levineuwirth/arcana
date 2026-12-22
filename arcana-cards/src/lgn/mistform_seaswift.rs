@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistform Seaswift — `{3}{U}` 3/1 Illusion with Flying.
 //! "{1}: This creature becomes the creature type of your choice until end
 //! of turn." Morph {1}{U} is GAP'd (keyword not in usable surface).

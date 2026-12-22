@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jubilant Skybonder — `{1}{W/U}{W/U}` Creature — Human Wizard, 2/2.
 //!
 //! Oracle:

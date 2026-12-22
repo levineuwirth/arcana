@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glissa Sunseeker — `{2}{G}{G}` 3/2 Legendary Elf Warrior with
 //! First strike. "{T}: Destroy target artifact if its mana value is
 //! equal to the amount of unspent mana you have."

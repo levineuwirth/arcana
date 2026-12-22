@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meng Huo's Horde — vanilla 4/5 green creature for `{4}{G}`.
 //! Human Soldier with no abilities; pure stats.
 

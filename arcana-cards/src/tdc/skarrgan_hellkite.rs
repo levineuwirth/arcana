@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skarrgan Hellkite — `{3}{R}{R}` 4/4 red Dragon.
 //!
 //! Oracle:

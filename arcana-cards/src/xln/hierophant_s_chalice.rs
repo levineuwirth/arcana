@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hierophant's Chalice — `{3}` artifact (Ixalan).
 //! "When this artifact enters, target opponent loses 1 life and you
 //! gain 1 life." and "{T}: Add {C}."

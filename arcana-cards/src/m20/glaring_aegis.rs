@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glaring Aegis — `{W}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, tap target creature an
 //!  opponent controls. Enchanted creature gets +1/+3."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Theopholos, Order Acolyte — `{3}{W}` Legendary 3/3 Dwarf Cleric.
 //! "Mono Eminence — ... starting life total increased by 10."
 //! "Whenever Theopholos attacks, if your life total is greater than your starting

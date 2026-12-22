@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scion of the Ur-Dragon — `{W}{U}{B}{R}{G}` 4/4 Legendary Dragon Avatar.
 //!
 //! * Flying.

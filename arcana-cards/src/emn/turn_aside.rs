@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Turn Aside — `{U}` instant. "Counter target spell that targets a
 //! permanent you control."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Homing Sliver — `{2}{R}` 2/2 Sliver.
 //! "Each Sliver card in each player's hand has slivercycling {3}."
 //! "Slivercycling {3} ({3}, Discard this card: Search your library for

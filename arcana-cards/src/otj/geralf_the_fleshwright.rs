@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geralf, the Fleshwright — `{2}{U}` 2/3 Legendary Human Warlock.
 //! "Whenever you cast a spell during your turn other than your first
 //! spell that turn, create a 2/2 blue and black Zombie Rogue creature

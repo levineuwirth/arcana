@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Canopy Gargantuan — `{5}{G}{G}` 7/7 Dragon with Flying and Ward {2}.
 //! "At the beginning of your upkeep, put a number of +1/+1 counters on each
 //!  other creature you control equal to that creature's toughness."

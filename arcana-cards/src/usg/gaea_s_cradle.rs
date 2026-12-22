@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gaea's Cradle — Legendary Land (Urza's Saga).
 //! "{T}: Add {G} for each creature you control."
 

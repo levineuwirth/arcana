@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hero of the Pride — `{1}{W}` 2/2 white Cat Soldier.
 //! "Whenever you cast a spell that targets this creature, creatures you
 //! control get +1/+0 until end of turn."

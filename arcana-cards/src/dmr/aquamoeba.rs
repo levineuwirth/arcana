@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aquamoeba — `{1}{U}` 1/3 blue Elemental Beast.
 //! `Discard a card: Switch this creature's power and toughness until end of turn.`
 //! Discard-a-card cost modeled via `discard_other`.

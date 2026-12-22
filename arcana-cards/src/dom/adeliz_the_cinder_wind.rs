@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adeliz, the Cinder Wind — `{1}{U}{R}` 2/2 Legendary Human Wizard with Flying
 //! and Haste.
 //! "Whenever you cast an instant or sorcery spell, Wizards you control get +1/+1

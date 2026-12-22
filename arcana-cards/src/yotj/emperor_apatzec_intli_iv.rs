@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emperor Apatzec Intli IV — `{R}{G}{W}` 3/4 legendary red-green-white Human Noble.
 //! "Whenever another creature enters under your control, that creature
 //! perpetually gains haste if its power is 4 or greater. If its

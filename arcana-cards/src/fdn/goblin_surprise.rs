@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Surprise — `{2}{R}` instant.
 //! "Choose one —
 //! • Creatures you control get +2/+0 until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Massacre Girl, Most Wanted — `{4}{B}` 4/4 legendary black Human Assassin.
 //! Whenever another creature or planeswalker you control dies, Massacre Girl
 //! deals 1 damage to target opponent and you gain 1 life.

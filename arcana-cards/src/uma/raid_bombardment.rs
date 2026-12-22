@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raid Bombardment — `{2}{R}` enchantment.
 //! "Whenever a creature you control with power 2 or less attacks, this
 //! enchantment deals 1 damage to the player or planeswalker that

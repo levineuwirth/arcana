@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Royal Falcon — `{1}{W}` 1/1 Bird with Flying.
 //! A simple white Bird with Flying evasion.
 //!

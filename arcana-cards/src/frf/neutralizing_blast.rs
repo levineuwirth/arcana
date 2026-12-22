@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Neutralizing Blast — `{1}{U}` instant. "Counter target
 //! multicolored spell."
 

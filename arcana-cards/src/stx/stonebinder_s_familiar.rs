@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonebinder's Familiar — `{W}` 1/1 white Spirit Dog creature.
 //! "Whenever one or more cards are put into exile during your turn, put a +1/+1 counter on
 //! this creature. This ability triggers only once each turn."

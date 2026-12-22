@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rockslide Elemental — `{2}{R}` 1/1 Elemental with First strike.
 //!
 //! Oracle:

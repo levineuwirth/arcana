@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jade Idol — `{4}` artifact (Saviors of Kamigawa).
 //! "Whenever you cast a Spirit or Arcane spell, this artifact becomes
 //! a 4/4 Spirit artifact creature until end of turn." Animation is

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dune Diviner — `{2}{G}` 2/3 green Snake Cleric.
 //! `{1}, Tap an untapped Desert you control: You gain 1 life.`
 //! GAP: ActivationCost has no "tap another untapped permanent matching a subtype" cost field.

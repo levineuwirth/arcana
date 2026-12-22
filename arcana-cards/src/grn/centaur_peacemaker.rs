@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Centaur Peacemaker — `{1}{G}{W}` 3/3 Creature — Centaur Cleric.
 //! "When this creature enters, each player gains 4 life."
 

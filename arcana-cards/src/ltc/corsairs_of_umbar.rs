@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corsairs of Umbar — `{3}{U}` 3/3 Human Pirate.
 //! {2}{U}: Target Goblin, Orc, or Pirate can't be blocked this turn.
 //! Whenever this creature deals combat damage to a player, amass Orcs 3.

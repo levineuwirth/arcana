@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ichorspit Basilisk — `{2}{G}` 1/3 Phyrexian Basilisk with Deathtouch
 //! and Toxic 1.
 //!

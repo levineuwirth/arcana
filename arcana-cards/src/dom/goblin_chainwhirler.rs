@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Chainwhirler — `{R}{R}{R}` 3/3 red Goblin Warrior with First
 //! strike.
 //!

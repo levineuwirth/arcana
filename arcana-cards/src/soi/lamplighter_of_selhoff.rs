@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lamplighter of Selhoff — `{4}{U}` 3/5 blue creature. "When this creature
 //! enters, if you control another Zombie, you may draw a card. If you do,
 //! discard a card."

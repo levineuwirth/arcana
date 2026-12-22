@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! [`FormatConfig`] — per-game configuration: starting life, hand
 //! sizes, deck constraints, mulligan rule.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Red Priest of Yawgmoth — `{1}{R}` 1/2 red Artifact Creature — Phyrexian Cleric.
 //! "{T}, Sacrifice an artifact: Add an amount of {R} equal to the sacrificed
 //! artifact's mana value."

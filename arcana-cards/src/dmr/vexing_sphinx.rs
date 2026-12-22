@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vexing Sphinx — `{1}{U}{U}` 4/4 Creature — Sphinx. Flying.
 //! "Cumulative upkeep—Discard a card." "When this creature dies, draw a card
 //! for each age counter on it."

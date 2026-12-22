@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illumination — `{W}{W}` instant. "Counter target artifact or
 //! enchantment spell. Its controller gains life equal to its mana
 //! value."

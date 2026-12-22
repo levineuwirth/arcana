@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Siege Rhino — `{1}{W}{B}{G}` 4/5 white/black/green Rhino with Trample.
 //! When this creature enters, each opponent loses 3 life and you gain 3 life.
 

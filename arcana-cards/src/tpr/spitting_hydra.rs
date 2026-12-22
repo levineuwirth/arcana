@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spitting Hydra — `{3}{R}{R}` 0/0 red Hydra.
 //!
 //! * Enters with four +1/+1 counters (modeled as an ETB trigger that adds the

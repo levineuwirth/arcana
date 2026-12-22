@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dralnu, Lich Lord — `{3}{U}{B}` 3/3 Legendary Zombie Wizard.
 //! If damage would be dealt to Dralnu, sacrifice that many permanents instead.
 //! {T}: Target instant or sorcery card in your graveyard gains flashback until

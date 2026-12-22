@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cunning Advisor — `{3}{B}` 1/1 black Human Advisor. "{T}: Target opponent
 //! discards a card. Activate only during your turn, before attackers are declared."
 //! The "during your turn, before attackers are declared" window is

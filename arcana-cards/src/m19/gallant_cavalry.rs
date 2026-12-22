@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gallant Cavalry — `{3}{W}` 2/2 Human Knight with Vigilance.
 //! "When this creature enters, create a 2/2 white Knight creature token with
 //! vigilance."

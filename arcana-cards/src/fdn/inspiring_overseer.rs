@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inspiring Overseer — `{2}{W}` 2/1 Angel Cleric with Flying.
 //!
 //! Oracle:

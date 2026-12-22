@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lazotep Chancellor — `{U}{B}` 1/3 blue/black Zombie Wizard.
 //! "Whenever you discard a card, you may pay {1}. If you do, amass Zombies 2."
 //! GAP: Amass is not implemented as an Effect variant. The optional-payment

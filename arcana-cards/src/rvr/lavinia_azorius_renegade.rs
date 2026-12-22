@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lavinia, Azorius Renegade — `{W}{U}` 2/2 Legendary Human Soldier.
 //! "Each opponent can't cast noncreature spells with mana value greater
 //! than the number of lands that player controls."

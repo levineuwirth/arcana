@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zanam Djinn — `{5}{U}` 5/6 Djinn with Flying.
 //! "This creature gets -2/-2 as long as blue is the most common color among all
 //! permanents or is tied for most common."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Impetuous Protege — `{2}{R}` 0/4 red Human Warrior.
 //!
 //! * Partner with Proud Mentor — NOT an expressible keyword (`Partner` /

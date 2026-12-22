@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zell Dincht — `{2}{R}` 0/3 Legendary Human Monk.
 //!
 //! Oracle:

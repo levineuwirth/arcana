@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Melt Terrain — `{2}{R}{R}` sorcery. "Destroy target land. Melt
 //! Terrain deals 2 damage to that land's controller."
 

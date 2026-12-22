@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minecart Daredevil // Ride the Rails — `{2}{R}` 4/2 red Dwarf Knight.
 //! (No creature abilities.)
 //! Adventure face "Ride the Rails" (`{1}{R}` Instant):

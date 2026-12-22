@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Erratic Portal — `{4}` artifact.
 //! "{1}, {T}: Return target creature to its owner's hand unless its
 //! controller pays {1}."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wayfaring Temple — `{1}{G}{W}` */* green/white Creature — Elemental.
 //! Wayfaring Temple's power and toughness are each equal to the number of
 //! creatures you control.

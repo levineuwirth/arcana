@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Searchlight Geist — `{2}{B}` 2/1 Spirit with Flying.
 //! {3}{B}: This creature gains deathtouch until end of turn.
 

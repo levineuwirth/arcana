@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reunion of the House — `{5}{W}{W}` sorcery. "Return any number of
 //! target creature cards with total power 10 or less from your
 //! graveyard to the battlefield. Exile Reunion of the House."

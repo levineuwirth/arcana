@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mockery of Nature — `{9}` 6/5 Eldrazi Beast.
 //! Emerge {7}{G} — GAP (keyword not in the usable surface; the alternative
 //! sacrifice-a-creature cast cost is not expressible).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fear of Impostors — `{1}{U}{U}` 3/2 Enchantment Creature — Nightmare with Flash.
 //!
 //! Oracle:

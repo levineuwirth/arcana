@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celestial Unicorn — `{2}{W}` 3/2 white creature (Unicorn).
 //! "Whenever you gain life, put a +1/+1 counter on this creature."
 

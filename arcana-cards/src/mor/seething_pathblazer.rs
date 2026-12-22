@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seething Pathblazer — `{2}{R}` 2/2 red Elemental Warrior. "Sacrifice an
 //! Elemental: This creature gets +2/+0 and gains first strike until end of turn."
 //! "Sacrifice an Elemental" cost modeled via `sacrifice_other` (Elemental

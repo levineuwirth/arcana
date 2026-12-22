@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lavinia, Foil to Conspiracy — `{1}{W/U}{W/U}` 2/3 Legendary Creature — Human Detective.
 //! "Vigilance
 //!  Whenever you cast your second spell each turn, investigate.

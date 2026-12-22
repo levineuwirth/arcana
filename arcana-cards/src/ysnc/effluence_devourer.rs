@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Effluence Devourer — `{B}{R}{G}` 4/3 Crocodile.
 //! "Whenever you sacrifice Effluence Devourer or another creature, it
 //! perpetually gains '{2}, Exile this card from your graveyard: Create

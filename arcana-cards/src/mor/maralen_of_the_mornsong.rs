@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maralen of the Mornsong — `{1}{B}{B}` Legendary 2/3 Elf Wizard.
 //! Players can't draw cards.
 //! At the beginning of each player's draw step, that player loses 3 life,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sky Diamond — `{2}` artifact (Mirage diamond cycle).
 //! "This artifact enters tapped." and "{T}: Add {U}." Enters-tapped
 //! via `EntersWithSpec::Tapped`; one blue mana ability.

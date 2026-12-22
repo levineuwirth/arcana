@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Watchful Blisterzoa — `{4}{U}{U}` 4/4 Phyrexian Jellyfish with Flying.
 //! "This creature enters with an oil counter on it."
 //! "When this creature dies, draw cards equal to the number of oil counters on it."

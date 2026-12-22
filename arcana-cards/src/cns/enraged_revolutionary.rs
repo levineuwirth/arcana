@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enraged Revolutionary — `{2}{R}` 2/1 Creature — Human Warrior with Dethrone.
 //! A red dethrone creature that grows whenever it attacks the player with the
 //! most life (or tied for most).

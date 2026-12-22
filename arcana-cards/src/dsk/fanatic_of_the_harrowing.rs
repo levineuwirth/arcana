@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fanatic of the Harrowing — `{3}{B}` 2/2 black Human Cleric.
 //! "When this creature enters, each player discards a card. If you discarded a
 //! card this way, draw a card."

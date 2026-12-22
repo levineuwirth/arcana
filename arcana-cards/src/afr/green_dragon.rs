@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Green Dragon — `{4}{G}{G}` 4/4 Dragon with Flying.
 //! "Poison Breath — When this creature enters, until end of turn,
 //! whenever a creature an opponent controls is dealt damage, destroy

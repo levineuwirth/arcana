@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stern Lesson — `{2}{U}` instant. "Draw two cards, then discard a
 //! card. Create a tapped Powerstone token."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nim Replica — `{3}` 3/1 colorless Artifact Creature — Zombie.
 //! "{2}{B}, Sacrifice this creature: Target creature gets -1/-1 until end of turn."
 

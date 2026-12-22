@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twilight Drover — `{2}{W}` 1/1 Creature — Spirit.
 //!
 //! * Whenever a creature token leaves the battlefield, put a +1/+1 counter

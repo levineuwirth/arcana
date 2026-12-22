@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jiang Yanggu, Wildcrafter — `{2}{G}` Legendary Planeswalker — Yanggu,
 //! starting loyalty 3.
 //!

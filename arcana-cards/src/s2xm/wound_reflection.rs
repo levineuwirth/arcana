@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wound Reflection — `{5}{B}` enchantment.
 //! "At the beginning of each end step, each opponent loses life equal to the
 //! life they lost this turn."

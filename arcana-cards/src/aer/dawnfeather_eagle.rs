@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawnfeather Eagle — `{4}{W}` 3/3 Creature — Bird (white).
 //!
 //! * Flying.

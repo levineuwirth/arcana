@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Martyr of Dusk — `{1}{W}` 2/1 white Vampire Soldier. "When this
 //! creature dies, create a 1/1 white Vampire creature token with
 //! lifelink." A `SelfDies` trigger producing a single keyworded

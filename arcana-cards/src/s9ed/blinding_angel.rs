@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blinding Angel — `{3}{W}{W}` 2/4 Angel with Flying.
 //! "Whenever this creature deals combat damage to a player, that player skips their next
 //! combat phase."

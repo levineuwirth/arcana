@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nest Robber — `{1}{R}` 2/1 Dinosaur with Haste.
 //!
 //! # Rules references

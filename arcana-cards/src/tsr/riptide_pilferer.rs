@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riptide Pilferer — `{1}{U}` 1/1 Creature — Merfolk Rogue.
 //!
 //! Oracle:

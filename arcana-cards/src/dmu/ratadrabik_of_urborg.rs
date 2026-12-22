@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ratadrabik of Urborg — `{2}{W}{B}` 3/3 Legendary Zombie Wizard.
 //! Vigilance, ward {2}.
 //! "Other Zombies you control have vigilance." — pure static anthem,

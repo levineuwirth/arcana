@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captain's Call — `{3}{W}` sorcery. "Create three 1/1 white Soldier
 //! creature tokens."
 

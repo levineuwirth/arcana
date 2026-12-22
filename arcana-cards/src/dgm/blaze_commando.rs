@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blaze Commando — `{3}{R}{W}` 5/3 red/white creature. "Whenever an instant
 //! or sorcery spell you control deals damage, create two 1/1 red and white
 //! Soldier creature tokens with haste."

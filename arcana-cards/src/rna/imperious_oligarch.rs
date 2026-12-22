@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imperious Oligarch — `{W}{B}` 2/1 Human Cleric.
 //! "Vigilance"
 //! "Afterlife 1 (When this creature dies, create a 1/1 white and black

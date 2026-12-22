@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ogre Recluse — `{3}{R}` 5/4 red Ogre Warrior.
 //! "Whenever a player casts a spell, tap this creature."
 

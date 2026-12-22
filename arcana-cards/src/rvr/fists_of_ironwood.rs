@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fists of Ironwood — `{1}{G}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, create two 1/1 green
 //! Saproling creature tokens. Enchanted creature has trample."

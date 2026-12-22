@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eris, Roar of the Storm — `{8}{U}{R}` Legendary 4/4 blue-red Elemental
 //! Warlock.
 //!

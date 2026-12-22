@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wheel of Fortune — `{2}{R}` sorcery. "Each player discards their hand,
 //! then draws seven cards."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Insolent Neonate — `{R}` 1/1 Vampire with Menace.
 //! `Discard a card, Sacrifice this creature: Draw a card.`
 

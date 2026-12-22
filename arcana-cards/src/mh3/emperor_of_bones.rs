@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emperor of Bones — `{1}{B}` 2/2 Skeleton Noble.
 //!
 //! Oracle:

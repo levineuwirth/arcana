@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hidetsugu and Kairi — `{2}{U}{U}{B}` 5/4 Legendary Ogre Demon
 //! Dragon with Flying.
 //! "When ~ enters, draw three cards, then put two cards from your hand

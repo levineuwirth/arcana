@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oran-Rief Survivalist — `{1}{G}` 1/1 green creature (Human Warrior
 //! Ally). "Whenever this creature or another Ally you control enters,
 //! you may put a +1/+1 counter on this creature."

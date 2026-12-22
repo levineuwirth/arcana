@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maelstrom Colossus — `{8}` 7/7 Artifact Creature — Golem with Cascade.
 //! A massive colorless golem whose Cascade keyword is not yet
 //! representable in the engine's demonstrated API; the keyword list

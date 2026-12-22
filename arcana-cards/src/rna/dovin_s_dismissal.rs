@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dovin's Dismissal — `{2}{W}{U}` instant. "Put up to one target
 //! tapped creature on top of its owner's library. You may search your
 //! library and/or graveyard for a card named Dovin, Architect of

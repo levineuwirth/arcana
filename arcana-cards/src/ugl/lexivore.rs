@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lexivore — `{3}{W}` 2/3 white Beast.
 //! "Whenever this creature deals damage to a player, destroy target permanent
 //! other than this creature with the most lines of text in its text box."

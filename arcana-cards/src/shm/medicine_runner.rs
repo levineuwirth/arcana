@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Medicine Runner — `{1}{G/W}` 2/1 green-white Creature — Elf Cleric.
 //! "When this creature enters, you may remove a counter from target permanent."
 //! GAP: no Effect variant for "remove a counter" (RemoveCounters requires

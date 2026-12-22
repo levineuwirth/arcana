@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kolaghan Warmonger — `{2}{R}` 3/2 Creature — Ogre Warrior.
 //! Haste.
 //! Whenever this creature attacks, look at the top six cards of your library.

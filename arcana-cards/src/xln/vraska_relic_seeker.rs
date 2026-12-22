@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vraska, Relic Seeker — `{4}{B}{G}` Legendary Planeswalker — Vraska,
 //! starting loyalty 6 — colors B, G.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shelinda, Yevon Acolyte — `{G}{W}` 2/2 legendary Human Cleric with
 //! Lifelink. "Whenever another creature you control enters, put a +1/+1
 //! counter on that creature if its power is less than Shelinda's power.

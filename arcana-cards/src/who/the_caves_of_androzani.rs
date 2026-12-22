@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Caves of Androzani — `{3}{W}` white Enchantment — Saga.
 //! I — Put two stun counters on each of up to two target tapped creatures.
 //! II, III — For each non-Saga permanent, choose a counter on it. You may put

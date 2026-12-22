@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hixus, Prison Warden — `{3}{W}{W}` 4/4 Legendary Human Soldier with Flash.
 //! "Whenever a creature deals combat damage to you, if Hixus entered this
 //! turn, exile that creature until Hixus leaves the battlefield."

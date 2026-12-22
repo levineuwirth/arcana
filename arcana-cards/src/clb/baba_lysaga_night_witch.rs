@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baba Lysaga, Night Witch — `{1}{B}{G}` 3/3 black/green Legendary Human Warlock.
 //! "{T}, Sacrifice up to three permanents: If there were three or more card
 //! types among the sacrificed permanents, each opponent loses 3 life, you

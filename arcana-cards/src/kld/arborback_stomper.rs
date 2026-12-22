@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arborback Stomper — `{3}{G}{G}` 5/4 Beast with Trample. "When this
 //! creature enters, you gain 5 life."
 

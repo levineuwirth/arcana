@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Remedy — `{1}{B}` instant. "Target creature gets +1/+3 until
 //! end of turn."
 

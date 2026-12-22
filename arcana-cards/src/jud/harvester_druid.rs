@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harvester Druid — `{1}{G}` 1/1 green Human Druid.
 //! "{T}: Add one mana of any color that a land you control could produce."
 //!

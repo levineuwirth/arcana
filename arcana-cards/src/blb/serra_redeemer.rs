@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serra Redeemer — `{3}{W}{W}` 2/4 white Angel Soldier.
 //! Flying.
 //! Whenever another creature you control with power 2 or less enters,

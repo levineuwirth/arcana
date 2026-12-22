@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Displace — `{2}{U}` instant. "Exile up to two target creatures you control,
 //! then return those cards to the battlefield under their owner's control."
 

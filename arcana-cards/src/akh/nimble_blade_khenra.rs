@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nimble-Blade Khenra — `{1}{R}` 1/3 Jackal Warrior.
 //! Has Prowess (keyword not yet in engine API; best-effort stub).
 //!

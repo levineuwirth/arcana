@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evangel of Heliod — `{4}{W}{W}` 1/3 white Human Cleric. "When this
 //! creature enters, create a number of 1/1 white Soldier creature
 //! tokens equal to your devotion to white."

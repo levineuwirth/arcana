@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ziatora, the Incinerator — `{3}{B}{R}{G}` 6/6 legendary Demon Dragon
 //!  with Flying.
 //! "At the beginning of your end step, you may sacrifice another

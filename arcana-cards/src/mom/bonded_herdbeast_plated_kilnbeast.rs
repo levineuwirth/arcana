@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bonded Herdbeast // Plated Kilnbeast — {4}{G} 4/5 green Beast creature.
 //!
 //! Front face (Bonded Herdbeast):

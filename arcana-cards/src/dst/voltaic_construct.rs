@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voltaic Construct — `{4}` 2/2 colorless Artifact Creature — Golem Construct.
 //! "{2}: Untap target artifact creature."
 

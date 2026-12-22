@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Axgard Artisan — `{1}{R}` 2/1 Dwarf Artificer. "Whenever one or more
 //! +1/+1 counters are put on this creature for the first time each turn,
 //! create a Treasure token."

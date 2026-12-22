@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fugitive of the Judoon — `{4}{G}` green Enchantment — Saga.
 //!
 //! I — Create a 1/1 white Human creature token with ward {2} and a 4/4 white Alien Rhino

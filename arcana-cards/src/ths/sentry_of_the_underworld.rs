@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sentry of the Underworld — `{3}{W}{B}` 3/3 Griffin Skeleton with Flying
 //! and Vigilance.
 //! "{W}{B}, Pay 3 life: Regenerate this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enlisted Wurm — `{4}{G}{W}` 5/5 green/white Wurm.
 //! Has Cascade (keyword not yet in engine API; best-effort stub).
 //!

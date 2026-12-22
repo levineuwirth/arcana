@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Visionary — `{1}{G}` 1/1 green creature. "When Elvish
 //! Visionary enters the battlefield, draw a card." Canonical ETB-
 //! trigger test case.

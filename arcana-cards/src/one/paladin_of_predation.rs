@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paladin of Predation — `{5}{G}{G}` 6/7 Creature — Phyrexian Knight with Toxic 6.
 //!
 //! * Toxic 6 (keyword).

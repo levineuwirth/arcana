@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Nipton Lottery — `{2}{B}{R}` sorcery. "Choose a creature at
 //! random. You gain control of that creature until end of turn.
 //! Untap it. It gains haste until end of turn. Then destroy all other

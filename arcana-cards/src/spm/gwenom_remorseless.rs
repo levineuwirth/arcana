@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gwenom, Remorseless — `{3}{B}{B}` 4/4 Legendary Symbiote Spider Hero
 //! with Deathtouch and Lifelink.
 //!

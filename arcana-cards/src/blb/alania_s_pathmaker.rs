@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alania's Pathmaker — `{3}{R}` 4/2 red Otter Wizard. "When this
 //! creature enters, exile the top card of your library. Until the end
 //! of your next turn, you may play that card." The canonical impulse:

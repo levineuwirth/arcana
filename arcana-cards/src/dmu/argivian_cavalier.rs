@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Argivian Cavalier — `{2}{W}` 2/2 Creature — Orc Knight. W.
 //! Enlist.
 //! "When this creature enters, create a 1/1 white Soldier creature token."

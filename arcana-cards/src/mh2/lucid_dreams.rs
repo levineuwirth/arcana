@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lucid Dreams — `{3}{U}{U}` sorcery. "Draw X cards, where X is the
 //! number of card types among cards in your graveyard."
 

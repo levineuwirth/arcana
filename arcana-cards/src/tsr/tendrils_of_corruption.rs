@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tendrils of Corruption — `{3}{B}` instant. "Tendrils of Corruption
 //! deals X damage to target creature and you gain X life, where X is
 //! the number of Swamps you control."

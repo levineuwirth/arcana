@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Willow Faerie — `{1}{G}` 1/2 Faerie with Flying.
 
 use arcana_core::effects::KeywordAbility;

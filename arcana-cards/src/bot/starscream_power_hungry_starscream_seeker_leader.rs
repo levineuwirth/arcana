@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Starscream, Power Hungry // Starscream, Seeker Leader — `{3}{B}` Legendary
 //! Artifact Creature — Robot 2/3 (Transform).
 //! Front face: More Than Meets the Eye {2}{B}. Flying.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rage Weaver — `{1}{R}` 2/1 Human Wizard.
 //! `{2}: Target black or green creature gains haste until end of turn.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Candletrap — `{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has defender. Prevent all combat
 //!  damage that would be dealt by enchanted creature. Coven — {2}{W},

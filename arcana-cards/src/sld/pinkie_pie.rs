@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pinkie Pie — `{R}{W}` 2/2 Legendary Pony.
 //!
 //! Oracle:

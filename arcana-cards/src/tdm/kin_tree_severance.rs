@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kin-Tree Severance — `{2/W}{2/B}{2/G}` instant. "Exile target
 //! permanent with mana value 3 or greater."
 

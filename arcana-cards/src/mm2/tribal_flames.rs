@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tribal Flames — `{1}{R}` sorcery. "Domain — Tribal Flames deals X
 //! damage to any target, where X is the number of basic land types
 //! among lands you control." Domain X = count distinct basic land

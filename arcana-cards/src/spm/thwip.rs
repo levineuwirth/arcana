@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thwip! — `{W}` instant. "Target creature gets +2/+2 and gains
 //! flying until end of turn. If it's a Spider, you gain 2 life." We
 //! emit the pump+flying and GAP the conditional Spider lifegain.

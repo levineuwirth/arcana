@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trove Tracker — `{2}{U}` 2/2 Human Pirate.
 //! When this creature dies, draw a card.
 //! Encore {5}{U}{U} — (GAP: Encore is not in the usable keyword surface and

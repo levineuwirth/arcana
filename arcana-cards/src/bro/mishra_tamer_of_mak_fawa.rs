@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mishra, Tamer of Mak Fawa — `{3}{B}{R}` 4/4 Legendary Human
 //! Artificer. Both abilities are static grants (Ward to your
 //! permanents; unearth to artifact cards in your graveyard) that the

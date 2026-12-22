@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monastery Swiftspear — KTK common. `{R}` 1/2 Human Monk with
 //! Haste and Prowess. The seed's touchstone for CR 702.108 Prowess
 //! — "Whenever you cast a noncreature spell, this creature gets +1/+1

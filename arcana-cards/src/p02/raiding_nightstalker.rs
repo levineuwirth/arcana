@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raiding Nightstalker — `{2}{B}` 2/2 Nightstalker with Swampwalk.
 //! Portal Second Age common; a black creature that becomes unblockable
 //! against Swamp-heavy black decks — flavourful role-reversal.

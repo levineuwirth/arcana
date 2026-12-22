@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Day of Destiny — `{3}{W}` legendary enchantment. "Legendary
 //! creatures you control get +2/+2."
 //!

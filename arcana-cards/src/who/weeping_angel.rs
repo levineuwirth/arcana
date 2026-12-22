@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weeping Angel — `{1}{U}{B}` 2/2 Artifact Creature — Alien Angel.
 //! Flash, first strike, vigilance.
 //! "Whenever an opponent casts a creature spell, this creature isn't a

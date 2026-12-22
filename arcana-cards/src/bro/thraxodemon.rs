@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thraxodemon — `{1}{B}` 2/2 black Demon.
 //! `{3}, {T}, Sacrifice another creature or artifact: Draw a card.`
 //!

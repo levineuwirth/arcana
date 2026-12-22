@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chronicler of Heroes — `{1}{G}{W}` 3/3 green-white Centaur Wizard. "When
 //! this creature enters, draw a card if you control a creature with a +1/+1
 //! counter on it." ETB trigger with conditional draw; the condition is checked

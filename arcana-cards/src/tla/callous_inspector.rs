@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Callous Inspector — `{B}` 1/1 black Human Soldier with Menace.
 //!
 //! "Menace

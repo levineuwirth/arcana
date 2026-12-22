@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saurian Symbiote — `{3}{G}` 2/3 Fungus Dinosaur.
 //!
 //! Rules text:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Courier's Capsule — {1}{U} artifact. "{1}{U}, {T}, Sacrifice this
 //! artifact: Draw two cards."
 

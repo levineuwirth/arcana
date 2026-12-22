@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tundra — original dual land. "Land — Plains Island", "({T}: Add {W} or
 //! {U}.)". Enters untapped with no drawback (no `enters_with`); two basic
 //! land subtypes plus the two mana abilities.

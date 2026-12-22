@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psychic Corrosion — `{2}{U}` enchantment.
 //! "Whenever you draw a card, each opponent mills two cards."
 

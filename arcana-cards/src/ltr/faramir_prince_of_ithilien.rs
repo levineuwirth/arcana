@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faramir, Prince of Ithilien — `{2}{W}{U}` 3/3 legendary white/blue Human Noble.
 //! "At the beginning of your end step, choose an opponent. At the beginning of that
 //! player's next end step, you draw a card if they didn't attack you that turn.

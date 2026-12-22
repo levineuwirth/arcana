@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faerie Formation — `{4}{U}` 5/4 blue Faerie with Flying.
 //! "{3}{U}: Create a 1/1 blue Faerie creature token with flying. Draw a card."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Neurok Transmuter — `{2}{U}` 2/2 Human Wizard.
 //! `{U}: Target creature becomes an artifact in addition to its other types
 //! until end of turn.`

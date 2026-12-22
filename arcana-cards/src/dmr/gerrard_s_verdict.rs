@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gerrard's Verdict — `{W}{B}` sorcery, "Target player discards two
 //! cards. You gain 3 life for each land card discarded this way."
 //!

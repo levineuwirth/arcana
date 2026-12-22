@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zoraline, Cosmos Caller — `{1}{W}{B}` 3/3 Legendary Bat Cleric.
 //! "Flying, vigilance. Whenever a Bat you control attacks, you gain 1 life.
 //! Whenever Zoraline enters or attacks, you may pay {W}{B} and 2 life. When you

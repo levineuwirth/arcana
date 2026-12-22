@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bogardan Lancer — `{1}{R}` 1/1 Human Knight with Flanking and Bloodthirst 1.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enterprising Scallywag — `{1}{R}` 2/2 Goblin Pirate.
 //! "At the beginning of your end step, if you descended this turn,
 //! create a Treasure token."

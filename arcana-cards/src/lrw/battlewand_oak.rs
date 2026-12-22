@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battlewand Oak — `{2}{G}` 1/3 Treefolk Warrior.
 //! "Whenever a Forest you control enters, this creature gets +2/+2
 //! until end of turn."

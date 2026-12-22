@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voldaren Pariah // Abolisher of Bloodlines
 //!
 //! Front: {3}{B}{B} Creature — Vampire Horror 3/3.

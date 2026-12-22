@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghave, Guru of Spores — `{2}{W}{B}{G}` 0/0 Legendary Fungus Shaman.
 //! Enters with five +1/+1 counters (modeled as an ETB add-counters trigger).
 //! {1}, Remove a +1/+1 counter from a creature you control: Create a 1/1 green

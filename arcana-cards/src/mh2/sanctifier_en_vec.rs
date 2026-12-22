@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctifier en-Vec — `{W}{W}` 2/2 white Human Cleric.
 //! "Protection from black and from red"
 //! "When this creature enters, exile all cards that are black or red from

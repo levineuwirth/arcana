@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ivory Giant — `{5}{W}{W}` 3/4 white Giant.
 //!
 //! Oracle:

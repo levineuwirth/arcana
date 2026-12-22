@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Irenicus's Vile Duplication — `{3}{U}` sorcery. "Create a token
 //! that's a copy of target creature you control, except the token has
 //! flying and it isn't legendary."

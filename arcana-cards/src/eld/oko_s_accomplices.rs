@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oko's Accomplices — `{2}{U}` 2/3 Faerie with Flying.
 //! Wilds of Eldraine common; a blue Faerie that uses flying
 //! to stay out of reach of ground-based blockers.

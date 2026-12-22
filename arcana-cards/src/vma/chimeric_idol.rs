@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chimeric Idol — `{3}` artifact.
 //! "{0}: Tap all lands you control. This artifact becomes a 3/3
 //! Turtle artifact creature until end of turn." A free activation:

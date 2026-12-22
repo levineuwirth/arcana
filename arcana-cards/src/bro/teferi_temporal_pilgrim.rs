@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teferi, Temporal Pilgrim — `{3}{U}{U}` Legendary Planeswalker — Teferi,
 //! starting loyalty 5. Mono-blue.
 //!

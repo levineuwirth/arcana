@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manifestation Sage — `{G/U}{G/U}{G/U}{G/U}` 2/2 green-blue creature. "When
 //! this creature enters, create a 0/0 green and blue Fractal creature token.
 //! Put X +1/+1 counters on it, where X is the number of cards in your hand."

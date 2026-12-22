@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! First-Sphere Gargantua — `{4}{B}{B}` 5/4 black Phyrexian Horror.
 //!
 //! Oracle:

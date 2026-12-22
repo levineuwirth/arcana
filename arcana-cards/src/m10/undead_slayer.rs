@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undead Slayer — `{2}{W}` 2/2 white Human Cleric. "{W}, {T}: Exile target
 //! Skeleton, Vampire, or Zombie."
 

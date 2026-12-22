@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riddlesmith — `{1}{U}` 2/1 blue Human Artificer.
 //! "Whenever you cast an artifact spell, you may draw a card. If you
 //! do, discard a card."

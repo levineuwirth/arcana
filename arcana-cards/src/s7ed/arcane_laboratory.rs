@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcane Laboratory — `{2}{U}` enchantment.
 //! "Each player can't cast more than one spell each turn."
 //!

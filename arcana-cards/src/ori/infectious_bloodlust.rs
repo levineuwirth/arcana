@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infectious Bloodlust — `{1}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+1, has haste, and attacks
 //!  each combat if able. When enchanted creature dies, you may search your

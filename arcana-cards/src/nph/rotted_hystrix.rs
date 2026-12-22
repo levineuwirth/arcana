@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rotted Hystrix — vanilla 3/6 green creature for `{4}{G}`.
 //! Phyrexian Beast with no abilities; pure stats.
 

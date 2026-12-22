@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overwhelming Intellect — `{4}{U}{U}` instant. "Counter target
 //! creature spell. Draw cards equal to that spell's mana value."
 //!

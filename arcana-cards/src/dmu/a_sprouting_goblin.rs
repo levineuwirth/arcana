@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Sprouting Goblin — `{1}{R}` 2/2 Goblin Druid.
 //! "Kicker {G}."
 //! "When Sprouting Goblin enters, if it was kicked, search your library for a land

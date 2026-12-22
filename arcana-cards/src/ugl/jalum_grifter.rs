@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jalum Grifter — `{3}{R}{R}` 3/5 red Legendary Devil.
 //! "{1}{R}, {T}: Shell-game mechanic — not expressible."
 //!

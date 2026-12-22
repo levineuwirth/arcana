@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Highspire Infusion — `{1}{G}` instant. "Target creature gets +3/+3
 //! until end of turn. You get {E}{E} (two energy counters)."
 

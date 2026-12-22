@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scion of Darkness — `{5}{B}{B}{B}` 6/6 black Avatar with Trample.
 //! "Whenever this creature deals combat damage to a player, you may put target
 //!  creature card from that player's graveyard onto the battlefield under your

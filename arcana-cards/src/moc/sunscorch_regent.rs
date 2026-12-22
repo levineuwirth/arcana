@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunscorch Regent — `{3}{W}{W}` 4/3 white Dragon.
 //!
 //! Flying.

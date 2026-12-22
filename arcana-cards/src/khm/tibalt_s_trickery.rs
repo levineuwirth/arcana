@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tibalt's Trickery — `{1}{R}` instant. "Counter target spell.
 //! Choose 1, 2, or 3 at random. Its controller mills that many cards,
 //! then exiles cards from the top of their library until they exile a

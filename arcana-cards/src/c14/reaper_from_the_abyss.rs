@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reaper from the Abyss — `{3}{B}{B}{B}` 6/6 Demon (B).
 //!
 //! * Flying.

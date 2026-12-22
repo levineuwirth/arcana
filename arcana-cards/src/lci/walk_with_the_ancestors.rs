@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Walk with the Ancestors — `{4}{G}` sorcery. "Return up to one
 //! target permanent card from your graveyard to your hand. Discover
 //! 4." Discover isn't in the catalog — best effort: bounce a

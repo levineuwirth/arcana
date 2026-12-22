@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drakestown Forgotten — `{4}{B}` 0/0 Zombie.
 //! "This creature enters with X +1/+1 counters on it, where X is the number of
 //! creature cards in all graveyards." (modeled as an ETB add-counters trigger)

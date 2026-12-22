@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood Glutton — `{4}{B}` 4/3 Vampire with Lifelink.
 
 use arcana_core::effects::KeywordAbility;

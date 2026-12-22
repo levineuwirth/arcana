@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Molt Tender — `{G}` 1/1 Creature — Insect Druid.
 //! "{T}: Mill a card." "{T}, Exile a card from your graveyard: Add one mana
 //! of any color."

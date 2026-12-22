@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! `arcana inspect`: step through recorded games with the teacher's scores
 //! beside the moves made. Read-only: it reads finished files and replays them
 //! on this build's engine, and never runs inside a training or cluster job.

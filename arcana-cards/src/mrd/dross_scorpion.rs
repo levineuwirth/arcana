@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dross Scorpion — `{4}` 3/1 colorless Artifact Creature — Scorpion.
 //! "Whenever this creature or another artifact creature dies, you may untap target artifact."
 //! ZoneChange(BF->GY) trigger for artifact creatures; untap target artifact.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boon Reflection — `{4}{W}` enchantment. "If you would gain life,
 //! you gain twice that much life instead."
 //!

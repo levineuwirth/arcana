@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Purphoros, Bronze-Blooded — `{4}{R}` 7/6 Legendary Enchantment Creature — God.
 //! Indestructible.
 //! "As long as your devotion to red is less than five, Purphoros isn't a

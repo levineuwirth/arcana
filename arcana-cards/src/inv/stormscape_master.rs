@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormscape Master — `{2}{U}{U}` 2/2 Human Wizard.
 //! {W}{W}, {T}: Target creature gains protection from the color of your
 //! choice until end of turn (effect gapped — protection grant not in the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corrupted Harvester — `{4}{B}{B}` 6/3 Phyrexian Horror.
 //! `{B}, Sacrifice a creature:` Regenerate this creature.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pantlaza, Sun-Favored — `{2}{R}{G}{W}` 4/4 legendary red/green/white Dinosaur.
 //! "Whenever Pantlaza or another Dinosaur you control enters, you may discover X,
 //! where X is that creature's toughness. Do this only once each turn." Keywords: Discover.

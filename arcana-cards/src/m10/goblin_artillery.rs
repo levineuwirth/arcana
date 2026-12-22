@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Artillery — `{1}{R}{R}` 1/3 red Goblin Warrior.
 //! `{T}: This creature deals 2 damage to any target and 3 damage to
 //! you.`

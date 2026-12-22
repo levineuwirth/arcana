@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Satyr Rambler — `{1}{R}` 2/1 Satyr with Trample.
 //!
 //! # Rules references

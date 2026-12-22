@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Dorothea, Vengeful Victim // A-Dorothea's Retribution
 //!
 //! Front: Legendary Creature — Spirit, {W}{U}, 4/4.

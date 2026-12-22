@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Indoraptor, the Perfect Hybrid — `{1}{B/G}{R}` 3/1 Legendary Dinosaur Mutant.
 //! Bloodthirst X (enters with X +1/+1 counters, X = damage to your opponents
 //! this turn) — GAP: Bloodthirst is a fixed-N keyword, not a variable X.

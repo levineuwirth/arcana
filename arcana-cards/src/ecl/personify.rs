@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Personify — `{1}{W}` instant. "Exile target creature you control,
 //! then return that card to the battlefield under its owner's control.
 //! Create a 1/1 colorless Shapeshifter creature token with changeling."

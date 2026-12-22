@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urborg Lhurgoyf — `{1}{G}` */1+* Lhurgoyf.
 //!
 //! Kicker {U} and/or {B}; as it enters, mill three cards for each time it was

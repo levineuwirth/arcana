@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chart a Course — `{1}{U}` sorcery. "Draw two cards. Then discard a
 //! card unless you attacked this turn." The discard is gated on
 //! `conditions::you_attacked_this_turn` in the resolver.

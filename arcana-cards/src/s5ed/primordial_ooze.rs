@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primordial Ooze — `{R}` 1/1 red Ooze.
 //! "This creature attacks each combat if able.
 //! At the beginning of your upkeep, put a +1/+1 counter on this creature.

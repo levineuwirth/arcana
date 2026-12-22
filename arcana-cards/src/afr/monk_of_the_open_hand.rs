@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monk of the Open Hand — `{W}` 1/1 Elf Monk.
 //! "Flurry of Blows — Whenever you cast your second spell each turn, put a
 //! +1/+1 counter on this creature."

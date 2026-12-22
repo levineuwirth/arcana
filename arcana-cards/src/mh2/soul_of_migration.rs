@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul of Migration — `{5}{W}{W}` 2/4 Elemental with Flying.
 //!
 //! Oracle:

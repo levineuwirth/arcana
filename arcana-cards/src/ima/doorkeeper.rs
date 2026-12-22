@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doorkeeper — `{1}{U}` 0/4 Creature — Homunculus with Defender.
 //!
 //! Oracle:

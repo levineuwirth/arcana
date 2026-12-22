@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hylda of the Icy Crown — `{2}{W}{U}` 3/4 Legendary Human Warlock.
 //! "Whenever you tap an untapped creature an opponent controls, you may pay
 //!  {1}. When you do, choose one —

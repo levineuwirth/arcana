@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulstone Sanctuary — nonbasic land.
 //! "{T}: Add {C}." and "{4}: This land becomes a 3/3 creature with
 //! vigilance and all creature types. It's still a land."

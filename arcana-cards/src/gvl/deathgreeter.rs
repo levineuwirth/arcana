@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathgreeter — `{B}` 1/1 Creature — Human Shaman.
 //! "Whenever another creature dies, you may gain 1 life."
 

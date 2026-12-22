@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza's Miter — `{3}` artifact.
 //! "Whenever an artifact you control is put into a graveyard from the
 //! battlefield, if it wasn't sacrificed, you may pay {3}. If you do,

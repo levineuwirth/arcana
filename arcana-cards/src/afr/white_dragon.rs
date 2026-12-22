@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! White Dragon — `{4}{W}{W}` 4/4 Dragon.
 //! Flying.
 //! Cold Breath — When this creature enters, tap target creature an opponent

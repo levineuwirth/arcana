@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alpharael, Stonechosen — `{3}{B}{B}` 3/3 Legendary Creature — Human Cleric.
 //! Ward—Discard a card at random.
 //! Void — Whenever Alpharael attacks, if a nonland permanent left the

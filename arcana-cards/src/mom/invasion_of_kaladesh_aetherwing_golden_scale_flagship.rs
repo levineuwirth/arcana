@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Kaladesh // Aetherwing, Golden-Scale Flagship
 //!
 //! Front face: `{U}{R}` Battle — Siege (blue/red) with 4 defense counters.

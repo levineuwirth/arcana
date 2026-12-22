@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kulrath Zealot — `{5}{R}` 6/5 Elemental Warrior.
 //! "When this creature enters, exile the top card of your library. Until the end
 //! of your next turn, you may play that card."

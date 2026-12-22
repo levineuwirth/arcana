@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sisay's Ingenuity — `{U}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw a card. Enchanted creature
 //!  has '{2}{U}: Target creature becomes the color of your choice until end

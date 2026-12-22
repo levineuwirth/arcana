@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monstrosity of the Lake — `{4}{U}` 4/6 Legendary Creature — Kraken.
 //! When this enters, you may pay {5}. If you do, tap all creatures your
 //! opponents control, then put a stun counter on each of those creatures.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Establishing Shot — `{R}` instant. "Establishing Shot deals 2
 //! damage to any target. If this is the first spell you've cast this
 //! game, it deals 3 damage instead."

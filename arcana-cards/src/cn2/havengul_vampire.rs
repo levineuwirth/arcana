@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Havengul Vampire — `{3}{R}` 2/2 Vampire.
 //!
 //! Whenever this creature deals combat damage to a player, put a +1/+1

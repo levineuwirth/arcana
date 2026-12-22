@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gyox, Brutal Carnivora — `{1}{B}{G}` 2/4 Legendary Creature — Phyrexian
 //! Warlock.
 //!

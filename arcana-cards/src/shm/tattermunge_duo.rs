@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tattermunge Duo — `{2}{R/G}` 2/3 Creature — Goblin Warrior Shaman.
 //!
 //! Oracle:

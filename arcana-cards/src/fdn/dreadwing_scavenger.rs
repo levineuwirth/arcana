@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreadwing Scavenger — `{1}{U}{B}` 2/2 Creature — Nightmare Bird.
 //!
 //! Oracle:

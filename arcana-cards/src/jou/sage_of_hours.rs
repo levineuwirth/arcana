@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage of Hours — `{1}{U}` 1/1 Creature — Human Wizard.
 //! "Heroic — Whenever you cast a spell that targets this creature, put a +1/+1
 //!  counter on it.

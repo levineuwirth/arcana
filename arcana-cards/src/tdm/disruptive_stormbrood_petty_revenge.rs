@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disruptive Stormbrood // Petty Revenge — `{4}{G}` Creature — Dragon 3/3 // Sorcery — Omen
 //!
 //! Creature: Flying. When this creature enters, destroy up to one target artifact or enchantment.

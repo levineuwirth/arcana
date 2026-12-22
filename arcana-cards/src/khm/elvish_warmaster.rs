@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Warmaster — `{1}{G}` 2/2 green Elf Warrior.
 //!
 //! * "Whenever one or more other Elves you control enter, create a 1/1

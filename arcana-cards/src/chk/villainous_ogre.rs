@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Villainous Ogre — `{2}{B}` 3/2 Ogre Warrior.
 //! "This creature can't block." (static — GAP)
 //! "As long as you control a Demon, this creature has '{B}: Regenerate this

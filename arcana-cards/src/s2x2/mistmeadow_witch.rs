@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistmeadow Witch — `{1}{W/U}` 1/1 white/blue Kithkin Wizard.
 //! "{2}{W}{U}: Exile target creature. Return that card to the battlefield under its owner's
 //! control at the beginning of the next end step."

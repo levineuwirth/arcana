@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disciple of the Vault — `{B}` 1/1 black creature. "Whenever an artifact
 //! is put into a graveyard from the battlefield, you may have target opponent
 //! lose 1 life."

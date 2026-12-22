@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Electrostatic Bolt — `{R}` instant. "Electrostatic Bolt deals 2
 //! damage to target creature. If it's an artifact creature,
 //! Electrostatic Bolt deals 4 damage to it instead."

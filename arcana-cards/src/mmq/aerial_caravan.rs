@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aerial Caravan — `{4}{U}{U}` 4/3 Human Soldier with Flying.
 //! "{1}{U}{U}: Exile the top card of your library. Until end of turn, you may
 //! play that card." — wired as an activated ability whose effect is

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mabel, Valley Hero — `{1}{R}{W}` 1/2 Legendary Mouse Soldier.
 //! "Whenever Mabel or another creature you control enters, put a +1/+1 counter
 //! on target creature that entered this turn."

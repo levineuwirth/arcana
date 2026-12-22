@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cytoplast Root-Kin — `{2}{G}{G}` 0/0 Elemental Mutant with Graft 4.
 //! ETB: put a +1/+1 counter on each other creature you control with a
 //! +1/+1 counter on it. `{2}`: move a +1/+1 counter from target creature

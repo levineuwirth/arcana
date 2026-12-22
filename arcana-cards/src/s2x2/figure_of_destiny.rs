@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Figure of Destiny — `{R/W}` 1/1 Kithkin.
 //!
 //! Oracle (three level-up activations):

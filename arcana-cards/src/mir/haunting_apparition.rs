@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haunting Apparition — `{1}{U}{B}` 1+*/2 black/blue Spirit with Flying.
 //!
 //! Oracle:

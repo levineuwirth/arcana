@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaya, Geist Hunter — `{1}{W}{B}` Legendary Planeswalker — Kaya.
 //! Starting loyalty inferred 5.
 //! +1: Creatures you control gain deathtouch until end of turn. Put a +1/+1

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Digsite Conservator — `{2}` 2/1 Artifact Creature — Gnome.
 //! Sacrifice this creature: Exile up to four target cards from a single
 //! graveyard. Activate only as a sorcery.

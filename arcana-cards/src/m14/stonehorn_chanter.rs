@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonehorn Chanter — `{5}{W}` 4/4 Rhino Cleric.
 //! `{5}{W}: This creature gains vigilance and lifelink until end of turn.`
 

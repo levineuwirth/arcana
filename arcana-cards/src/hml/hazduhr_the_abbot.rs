@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hazduhr the Abbot — `{3}{W}{W}` 2/5 white Legendary Human Cleric.
 //! `{X}, {T}: The next X damage that would be dealt this turn to target white creature you control is dealt to Hazduhr instead.`
 //! GAP: Damage redirection / prevention-with-redirect to self not modeled in effect catalog.

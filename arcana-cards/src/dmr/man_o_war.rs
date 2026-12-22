@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Man-o'-War — `{2}{U}` 2/2 blue Jellyfish.
 //! "When this creature enters, return target creature to its owner's
 //! hand."

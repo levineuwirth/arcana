@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disruptor of Currents — `{3}{U}{U}` 3/3 blue Merfolk Wizard.
 //!
 //! * Flash (keyword).

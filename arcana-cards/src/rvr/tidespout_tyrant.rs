@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tidespout Tyrant — `{5}{U}{U}{U}` 5/5 Djinn with Flying.
 //! Whenever you cast a spell, return target permanent to its owner's hand.
 

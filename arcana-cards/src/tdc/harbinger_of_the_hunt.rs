@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harbinger of the Hunt — `{3}{R}{G}` 5/3 Dragon (R/G) with Flying.
 //! "{2}{R}: deals 1 damage to each creature without flying." and
 //! "{2}{G}: deals 1 damage to each other creature with flying." Both are

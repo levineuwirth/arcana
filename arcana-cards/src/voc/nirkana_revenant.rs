@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nirkana Revenant — `{4}{B}{B}` 4/4 black Vampire Shade.
 //!
 //! Oracle:

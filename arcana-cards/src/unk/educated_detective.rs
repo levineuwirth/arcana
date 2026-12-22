@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Educated Detective — `{3}{U}` 2/4 blue Weird Detective. "{1}{U}, {T}: Surveil 1.
 //! If all your commanders have been revealed, draw a card instead."
 //! GAP: "if all your commanders have been revealed" is not trackable in game state.

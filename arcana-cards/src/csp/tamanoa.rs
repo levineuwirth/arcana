@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tamanoa — `{R}{G}{W}` 2/4 red/green/white Spirit. "Whenever a noncreature
 //! source you control deals damage, you gain that much life."
 //!

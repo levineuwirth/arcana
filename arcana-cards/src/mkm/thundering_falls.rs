@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thundering Falls — nonbasic land, subtypes Island Mountain (Murders
 //! at Karlov Manor, 2024). "({T}: Add {U} or {R}.)", "This land enters
 //! tapped." and "When this land enters, surveil 1."

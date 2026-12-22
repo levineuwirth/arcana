@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frontline War-Rager — `{2}{R}` 2/3 red Kavu Soldier. "At the beginning of
 //! your end step, if you control two or more tapped creatures, put a +1/+1
 //! counter on this creature." End-step trigger with intervening-if clause.

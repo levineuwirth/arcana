@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fog on the Barrow-Downs — `{2}{W}` enchantment — Aura.
 //! "Enchant creature
 //!  Enchanted creature is a Spirit and can't attack or block. (It loses all

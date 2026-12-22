@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Linden, the Steadfast Queen — `{W}{W}{W}` 3/3 Legendary Human Noble.
 //!
 //! Vigilance.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza's Mine — Land — Urza's Mine (Antiquities).
 //! "{T}: Add {C}. If you control an Urza's Power-Plant and an Urza's
 //! Tower, add {C}{C} instead." One mana ability whose amount is

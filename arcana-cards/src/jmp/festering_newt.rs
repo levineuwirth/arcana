@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Festering Newt — `{B}` 1/1 black creature. "When this creature dies, target
 //! creature an opponent controls gets -1/-1 until end of turn. That creature
 //! gets -4/-4 instead if you control a creature named Bogbrew Witch."

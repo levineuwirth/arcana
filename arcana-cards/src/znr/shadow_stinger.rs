@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadow Stinger — `{2}{B}` 1/4 Vampire Rogue.
 //! "Tap another untapped Rogue you control: This creature gains deathtouch until
 //!  end of turn."

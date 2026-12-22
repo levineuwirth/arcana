@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gigastorm Titan — `{4}{U}` 4/4 Elemental.
 //! "This spell costs {3} less to cast if you've cast another spell this turn."
 

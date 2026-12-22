@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eternal Taskmaster — `{1}{B}` 2/3 Zombie.
 //!
 //! * This creature enters tapped. — wired as an ETB trigger that taps itself.

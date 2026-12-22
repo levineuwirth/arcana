@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scuttlemutt — `{3}` 2/2 Artifact Creature — Scarecrow.
 //! "{T}: Add one mana of any color."
 //! "{T}: Target creature becomes the color or colors of your choice until end

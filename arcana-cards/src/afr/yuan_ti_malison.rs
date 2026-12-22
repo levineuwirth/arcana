@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yuan-Ti Malison — `{1}{U}` 2/1 Snake Rogue.
 //! "This creature can't be blocked as long as it's attacking alone."
 //! "Whenever this creature deals combat damage to a player, venture into the

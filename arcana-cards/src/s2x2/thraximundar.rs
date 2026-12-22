@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thraximundar — `{4}{U}{B}{R}` 6/6 Legendary Zombie Assassin with Haste.
 //!
 //! * Haste (keyword).

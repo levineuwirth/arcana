@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanity Gnawers — `{1}{B}{R}` 1/1 black/red Rat. "When this creature enters, target
 //! player discards a card at random."
 

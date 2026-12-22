@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reveal-land witnesses: "As this land enters, you may reveal a [type] or
 //! [type] card from your hand. If you don't, this land enters tapped." is a
 //! typed entry decision answered before the land moves. The registered

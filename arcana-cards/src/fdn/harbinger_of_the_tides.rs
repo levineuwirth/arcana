@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harbinger of the Tides — `{U}{U}` 2/2 Merfolk Wizard.
 //! "You may cast this spell as though it had flash if you pay {2} more." (GAP —
 //!  conditional alternative-cost flash is not an expressible cast modifier.)

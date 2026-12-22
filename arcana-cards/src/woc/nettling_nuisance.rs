@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nettling Nuisance — `{2}{B}` 3/1 Faerie Rogue.
 //! Flying.
 //! "Whenever one or more Faeries you control deal combat damage to a player,

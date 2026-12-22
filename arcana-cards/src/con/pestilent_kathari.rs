@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pestilent Kathari — `{2}{B}` 1/1 Bird Warrior.
 //! Flying, deathtouch.
 //! {2}{R}: This creature gains first strike until end of turn.

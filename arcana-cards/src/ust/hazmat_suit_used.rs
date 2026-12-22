@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hazmat Suit (Used) — `{3}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+1 and has menace. Whenever
 //!  a player's skin or fingernail touches enchanted creature, that player

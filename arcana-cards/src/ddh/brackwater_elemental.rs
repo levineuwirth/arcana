@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brackwater Elemental — `{2}{U}` 4/4 blue Elemental.
 //!
 //! Oracle:

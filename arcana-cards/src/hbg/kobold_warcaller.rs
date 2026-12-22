@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kobold Warcaller — `{R}` 1/1 red Kobold.
 //! "{T}: Choose a creature card in your hand. It perpetually gains haste."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roon of the Hidden Realm — `{2}{G}{W}{U}` 4/4 Legendary Rhino Soldier with
 //! Vigilance and Trample.
 //! {2}, {T}: Exile another target creature. Return that card to the battlefield

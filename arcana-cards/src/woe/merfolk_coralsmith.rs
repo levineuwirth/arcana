@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk Coralsmith — `{2}{U}` 2/3 Merfolk (U).
 //!
 //! * "{1}: This creature gets +1/-1 until end of turn." — a mana-only

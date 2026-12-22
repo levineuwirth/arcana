@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faerie Artisans — `{3}{U}` 2/2 Creature — Faerie Artificer. Mono-blue.
 //!
 //! Oracle:

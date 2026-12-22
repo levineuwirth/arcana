@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elanor Gardner — `{3}{G}` 2/4 Legendary Halfling Scout.
 //!
 //! When Elanor enters, create a Food token.

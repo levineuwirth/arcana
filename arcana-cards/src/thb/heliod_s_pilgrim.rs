@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heliod's Pilgrim — `{2}{W}` 1/2 Human Cleric.
 //! "When this creature enters, you may search your library for an
 //! Aura card, reveal it, put it into your hand, then shuffle."

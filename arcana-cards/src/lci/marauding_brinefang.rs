@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marauding Brinefang — `{5}{U}{U}` 6/7 Dinosaur.
 //! "Ward {3}. Islandcycling {2}."
 //!

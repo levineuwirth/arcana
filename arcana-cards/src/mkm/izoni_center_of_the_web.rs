@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Izoni, Center of the Web — `{4}{B}{G}` 5/4 Legendary Elf Detective with
 //! Menace.
 //! "Whenever Izoni enters or attacks, you may collect evidence 4. If you do,

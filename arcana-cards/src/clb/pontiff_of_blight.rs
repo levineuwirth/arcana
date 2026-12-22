@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pontiff of Blight — `{4}{B}{B}` 2/7 Zombie Cleric.
 //! "Extort (Whenever you cast a spell, you may pay {W/B}. If you do,
 //! each opponent loses 1 life and you gain that much life.)"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Siege-Gang Lieutenant — `{3}{R}` 2/2 Goblin.
 //!
 //! Lieutenant — At the beginning of combat on your turn, if you

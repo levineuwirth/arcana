@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nobody — `{1}{U/R}{U/R}` 3/2 Artifact Creature — Human Hero. "When
 //! this creature enters, return up to one other target artifact you
 //! control to its owner's hand. Scry 1."

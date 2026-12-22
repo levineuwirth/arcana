@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aggressive Detective — `{3}{R}` 4/4 red creature. "Whenever Aggressive
 //! Detective attacks, if all your commanders have been revealed, deals 2 damage
 //! to each opponent."

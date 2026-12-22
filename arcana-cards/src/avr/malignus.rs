@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malignus — `{3}{R}{R}` */* red Elemental Spirit.
 //!
 //! Oracle:

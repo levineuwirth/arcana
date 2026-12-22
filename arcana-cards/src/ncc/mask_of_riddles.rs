@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mask of Riddles — `{U}{B}` artifact — Equipment.
 //! "Equipped creature has fear.
 //! Whenever equipped creature deals combat damage to a player, you may draw a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kiora, the Tide's Fury — `{3}{U}` legendary planeswalker, starting loyalty 7.
 //!
 //! +1: Conjure a card named Kraken Hatchling into your hand (Conjure GAP).

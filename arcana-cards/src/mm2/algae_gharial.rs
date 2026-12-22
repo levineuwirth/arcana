@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Algae Gharial — `{3}{G}` 1/1 Crocodile with Shroud.
 //! "Whenever another creature dies, you may put a +1/+1 counter on this
 //! creature."

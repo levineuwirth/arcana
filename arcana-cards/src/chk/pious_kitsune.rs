@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pious Kitsune — `{2}{W}` 1/2 Fox Cleric.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Freewind Equenaut — `{2}{W}` 2/2 white Human Archer with Flying.
 //! GAP: "As long as this creature is enchanted, it has '{T}: This creature
 //! deals 2 damage to target attacking or blocking creature.'" — a conditional

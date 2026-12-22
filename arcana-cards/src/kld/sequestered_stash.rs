@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sequestered Stash — nonbasic land.
 //! "{T}: Add {C}." and "{4}, {T}, Sacrifice this land: Mill five
 //! cards. Then you may put an artifact card from your graveyard on top

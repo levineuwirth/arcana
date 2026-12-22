@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disagreements ranked over every loaded game.
 //!
 //! The first labeling picks a line and the second measures it, so the second

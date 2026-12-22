@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ramosian Lieutenant — `{1}{W}` 1/2 Human Rebel.
 //! `{4}, {T}: Search your library for a Rebel permanent card with mana value 3 or less,
 //! put it onto the battlefield, then shuffle.`

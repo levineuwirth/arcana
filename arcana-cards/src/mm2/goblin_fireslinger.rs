@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Fireslinger — `{R}` 1/1 red Goblin Warrior.
 //! "{T}: This creature deals 1 damage to target player or planeswalker."
 

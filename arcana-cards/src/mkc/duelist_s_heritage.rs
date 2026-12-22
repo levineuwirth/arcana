@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duelist's Heritage — `{2}{W}` enchantment.
 //! "Whenever one or more creatures attack, you may have target attacking
 //! creature gain double strike until end of turn."

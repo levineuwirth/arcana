@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elderfang Ritualist — `{2}{B}` 3/1 black Elf Cleric creature.
 //! "When this creature dies, return another target Elf card from your graveyard to your hand."
 

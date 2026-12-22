@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smitten Swordmaster // Curry Favor — `{1}{B}` / `{B}` Adventure
 //!
 //! Creature: `{1}{B}` Creature — Human Knight (2/1)

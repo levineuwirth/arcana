@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cemetery Prowler — `{1}{G}{G}` 3/4 Wolf.
 //! Vigilance.
 //! Whenever this creature enters or attacks, exile a card from a graveyard.

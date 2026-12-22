@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempting Witch — `{2}{B}` 1/3 Human Warlock.
 //!
 //! * When this creature enters, create a Food token.

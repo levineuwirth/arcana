@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Galvanic Blast — `{R}` instant, "Galvanic Blast deals 2 damage to any
 //! target. Metalcraft — Galvanic Blast deals 4 damage instead if you control
 //! three or more artifacts."

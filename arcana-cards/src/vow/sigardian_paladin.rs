@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigardian Paladin — `{2}{G}{W}` 4/4 Human Knight.
 //! "As long as you've put one or more +1/+1 counters on a creature this turn,
 //!  this creature has trample and lifelink." (conditional static — GAP)

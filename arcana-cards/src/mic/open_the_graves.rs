@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Open the Graves — `{3}{B}{B}` enchantment (Core Set 2019, 2018).
 //! "Whenever a nontoken creature you control dies, create a 2/2 black
 //! Zombie creature token."

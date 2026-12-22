@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Insectoid Exterminator — `{2}{B}` 2/2 Insect Mutant.
 //! Flying.
 //! Disappear — At the beginning of your end step, if a permanent left

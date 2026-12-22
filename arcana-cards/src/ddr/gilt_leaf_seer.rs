@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilt-Leaf Seer — `{2}{G}` 2/2 green Elf Shaman.
 //! "{G}, {T}: Look at the top two cards of your library, then put them back in any order."
 //! GAP: "look at top 2, put back in any order" — Scry puts some on bottom; no exact

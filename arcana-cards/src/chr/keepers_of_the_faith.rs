@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keepers of the Faith — vanilla 2/3 white creature for `{1}{W}{W}`. A
 //! Human Cleric with no abilities, pure stats.
 

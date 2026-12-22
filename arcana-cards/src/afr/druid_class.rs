@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Druid Class — {1}{G} Enchantment — Class
 //!
 //! Level 1: Landfall — Whenever a land you control enters, you gain 1 life.

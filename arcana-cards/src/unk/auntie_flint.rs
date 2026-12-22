@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auntie Flint — `{2}{B}` 2/2 Legendary Goblin.
 //! Mono Eminence anthem (mono-black identity). Partner.
 //! Whenever it attacks, another target creature gains fear until end of turn.

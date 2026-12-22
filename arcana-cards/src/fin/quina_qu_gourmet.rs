@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quina, Qu Gourmet — `{2}{G}` 2/3 Legendary Creature — Qu.
 //! "If one or more tokens would be created under your control, those
 //!  tokens plus a 1/1 green Frog creature token are created instead.

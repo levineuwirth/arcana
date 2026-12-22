@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tormod's Crypt — `{0}` artifact (The Dark, 1994).
 //! "{T}, Sacrifice this artifact: Exile target player's graveyard."
 //! The mandatory exile-ALL is approximated with the engine's

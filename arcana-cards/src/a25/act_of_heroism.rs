@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Act of Heroism — `{1}{W}` instant. Untap target creature. It gets
 //! +2/+2 until end of turn. (Block-additional rider not modeled.)
 

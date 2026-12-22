@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Question Elemental? — `{2}{U}{U}` 3/4 Elemental?.
 //! Did you know this creature has flying?
 //! Are you aware that any time you say something that isn't a question, when a

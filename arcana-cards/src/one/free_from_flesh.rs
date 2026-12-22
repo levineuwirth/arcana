@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Free from Flesh — `{R}` instant. "Target creature gets +2/+2
 //! until end of turn. Put two oil counters on it."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maja, Bretagard Protector — `{2}{G}{W}{W}` 2/3 Legendary Human Warrior.
 //! "Other creatures you control get +1/+1." (static anthem — GAP'd)
 //! "Landfall — Whenever a land you control enters, create a 1/1 white Human

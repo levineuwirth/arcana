@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Castle Guard — `{1}{W}` 2/1 white Dwarf Soldier creature.
 //! "When this creature dies, create a 1/1 colorless Hero creature token."
 

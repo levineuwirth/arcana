@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Fisher — `{3}{U}` 2/2 Bird Soldier with Flying.
 //! "When this creature dies, you may draw a card."
 //! ("may" is a resolution-time choice; modeled as the draw — the

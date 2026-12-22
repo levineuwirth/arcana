@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flip the Switch — `{2}{U}` instant. "Counter target spell unless
 //! its controller pays {4}. Create a 2/2 black Zombie creature token
 //! with decayed." Decayed isn't in the keyword surface; emit plain

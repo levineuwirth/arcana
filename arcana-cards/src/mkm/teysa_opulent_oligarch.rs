@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teysa, Opulent Oligarch — `{1}{W}{B}` 2/3 Legendary Human Advisor with
 //! Deathtouch.
 //! - End-step "investigate for each opponent who lost life this turn":

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Courier of Comestibles — `{1}{G}` 1/2 green creature. "When this creature
 //! enters, search library for a Food card, put into hand, shuffle. If you don't
 //! put a card in hand, create a Food token."

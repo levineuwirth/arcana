@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Restore with Empathy — `{2}{G}` instant, "Return target permanent card from
 //! your graveyard to your hand. You gain 4 life."
 

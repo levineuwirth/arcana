@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Runner — `{3}{R}{R}` 2/2 Human Warrior with Double strike and Haste.
 //!
 //! * Double strike, haste (keywords).

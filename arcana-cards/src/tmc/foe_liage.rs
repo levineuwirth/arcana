@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foe-liage — `{3}{G}` 3/3 green creature. "Whenever a land enters during your
 //! turn, put a +1/+1 counter on this creature."
 //!

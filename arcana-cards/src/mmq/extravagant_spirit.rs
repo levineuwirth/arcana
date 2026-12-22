@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Extravagant Spirit — `{3}{U}` 4/4 Spirit with Flying.
 //!
 //! "Flying" + "At the beginning of your upkeep, sacrifice this

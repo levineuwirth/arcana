@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyknight Squire — `{1}{W}` 1/1 Cat Scout.
 //!
 //! Oracle:

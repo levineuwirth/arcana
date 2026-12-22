@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zhang He, Wei General — `{3}{B}{B}` 4/2 Legendary Human Soldier with
 //! Horsemanship.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guild Artisan — `{1}{R}` Legendary Enchantment — Background.
 //! "Commander creatures you own have 'Whenever this creature attacks
 //! a player, if no opponent has more life than that player, you

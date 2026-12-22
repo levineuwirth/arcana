@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Disciple of Vess — `{2}{B}{B}` 2/2 black Legendary Human Cleric.
 //!
 //! Oracle:

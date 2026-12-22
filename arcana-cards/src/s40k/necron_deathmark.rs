@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necron Deathmark — `{3}{B}{B}` 5/3 Artifact Creature — Necron with Flash.
 //! "Synaptic Disintegrator — When this creature enters, destroy up to one
 //!  target creature and target player mills three cards."

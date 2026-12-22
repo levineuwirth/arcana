@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Scorcher — `{R}` 1/1 Dwarf.
 //! `Sacrifice this creature: This creature deals 1 damage to target creature unless that creature's controller has this creature deal 2 damage to them.`
 //! GAP: "unless that creature's controller has this creature deal 2 damage to them" — OptionalPayment can model a life-payment gate, but the "2 damage to that player" framing is a damage-redirection not a simple life-loss; using simplified OptionalPayment(Life(2)) → no-damage, else deal 1 damage to creature.

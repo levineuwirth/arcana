@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geralf's Masterpiece — `{3}{U}{U}` 7/7 blue Zombie Horror with Flying.
 //!
 //! Oracle:

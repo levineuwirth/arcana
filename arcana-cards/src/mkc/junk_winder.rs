@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Junk Winder — `{5}{U}{U}` 5/6 blue Serpent.
 //!
 //! Oracle:

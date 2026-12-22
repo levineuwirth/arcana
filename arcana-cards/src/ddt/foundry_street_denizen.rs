@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foundry Street Denizen — `{R}` 1/1 red Goblin Warrior creature.
 //! "Whenever another red creature you control enters, this creature gets +1/+0 until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonecoil Serpent — `{X}` 0/0 Artifact Creature — Snake.
 //! "Reach, trample, protection from multicolored. This creature enters
 //! with X +1/+1 counters on it."

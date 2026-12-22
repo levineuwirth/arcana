@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Convicted Killer // Branded Howler — `{2}{R}` Creature — Human Werewolf 2/2 (front) /
 //! Creature — Werewolf (back). Transform werewolf.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merry, Warden of Isengard — `{1}{G}{W}` 1/4 Legendary Halfling Advisor.
 //! "Partner with Pippin … (ETB tutor). Whenever one or more artifacts you
 //! control enter, create a 1/1 white Soldier token with lifelink. This

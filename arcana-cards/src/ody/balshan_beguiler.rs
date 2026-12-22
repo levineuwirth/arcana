@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balshan Beguiler — `{2}{U}` 1/1 Human Wizard.
 //! "Whenever this creature deals combat damage to a player, that player reveals
 //! the top two cards of their library. You choose one of those cards and put it

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archon of the Triumvirate — `{5}{W}{U}` 4/5 Creature — Archon.
 //! Flying.
 //! "Whenever this creature attacks, detain up to two target nonland permanents

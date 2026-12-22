@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lagonna-Band Storyteller — `{3}{W}` 3/4 white Centaur Advisor. "When this creature
 //! enters, you may put target enchantment card from your graveyard on top of your
 //! library. If you do, you gain life equal to its mana value."

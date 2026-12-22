@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lossarnach Captain — `{3}{W}` 3/1 Human Soldier with First strike.
 //! "Whenever this creature or another Human you control enters, tap target
 //!  creature an opponent controls.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tilonalli's Crown — `{1}{R}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, it deals 1 damage to
 //!  enchanted creature. Enchanted creature gets +3/+0 and has trample."

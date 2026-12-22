@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Fall of the Impostor — `{G}{W}` green/white Enchantment — Saga.
 //! I, II — Put a +1/+1 counter on up to one target creature.
 //! III — Exile a creature with the greatest power among creatures target

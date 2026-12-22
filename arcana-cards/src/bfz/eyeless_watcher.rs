@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eyeless Watcher — `{3}{G}` 1/1 Eldrazi Drone with Devoid (colorless).
 //! "When this creature enters, create two 1/1 colorless Eldrazi Scion creature
 //!  tokens. They have 'Sacrifice this token: Add {C}.'"

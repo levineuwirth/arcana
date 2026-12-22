@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Winter, Misanthropic Guide — `{1}{B}{R}{G}` 3/4 Legendary Creature —
 //! Human Warlock with Ward {2}.
 //!

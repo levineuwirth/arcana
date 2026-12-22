@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spellkeeper Weird — `{2}{U}` 1/4 Weird.
 //! `{2}, {T}, Sacrifice this creature: Return target instant or sorcery card from your graveyard to your hand.`
 

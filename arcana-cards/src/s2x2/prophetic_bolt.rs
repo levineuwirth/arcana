@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prophetic Bolt — `{3}{U}{R}` instant. Deals 4 damage to any target.
 //! Look at the top four cards of your library. Put one into your hand
 //! and the rest on the bottom in any order.

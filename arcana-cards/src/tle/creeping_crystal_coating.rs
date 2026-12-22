@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Creeping Crystal Coating — `{2}{G}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets +0/+3 and has
 //!  'Whenever this creature attacks, create a Food token.'"

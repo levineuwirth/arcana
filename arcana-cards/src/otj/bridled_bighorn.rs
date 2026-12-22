@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bridled Bighorn — `{3}{W}` 3/4 Sheep Mount with Vigilance.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stalwart Speartail — `{1}{R}{G}` 4/4 Dinosaur.
 //!
 //! * "Enrage — Whenever Stalwart Speartail is dealt damage, other

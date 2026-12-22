@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karma — `{2}{W}{W}` enchantment (Limited Edition Alpha, 1993).
 //! "At the beginning of each player's upkeep, this enchantment deals
 //! damage to that player equal to the number of Swamps they control."

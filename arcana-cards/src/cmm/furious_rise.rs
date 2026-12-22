@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furious Rise — `{2}{R}` enchantment (Theros Beyond Death).
 //! "At the beginning of your end step, if you control a creature with
 //! power 4 or greater, exile the top card of your library. You may

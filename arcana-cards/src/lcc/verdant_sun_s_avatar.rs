@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Verdant Sun's Avatar — `{5}{G}{G}` 5/5 green Dinosaur Avatar.
 //! "Whenever this creature or another creature you control enters,
 //! you gain life equal to that creature's toughness."

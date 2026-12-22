@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kasmina's Transmutation — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature loses all abilities and has base
 //!  power and toughness 1/1."

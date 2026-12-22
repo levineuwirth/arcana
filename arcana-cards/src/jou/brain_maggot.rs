@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brain Maggot — `{1}{B}` 1/1 black Enchantment Creature — Insect. "When this
 //! creature enters, target opponent reveals their hand and you choose a nonland
 //! card from it. Exile that card until this creature leaves the battlefield."

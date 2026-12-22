@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra's Fury — `{4}{R}` instant. "Chandra's Fury deals 4 damage to
 //! target player or planeswalker and 1 damage to each creature that player or
 //! that planeswalker's controller controls."

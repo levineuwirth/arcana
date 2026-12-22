@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skarrgan Pit-Skulk — `{G}` 1/1 Human Warrior with Bloodthirst 1.
 //! "Creatures with power less than this creature's power can't block it."
 

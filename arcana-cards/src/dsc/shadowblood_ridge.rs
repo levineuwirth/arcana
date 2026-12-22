@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadowblood Ridge — nonbasic land (Odyssey, 2001).
 //! "{1}, {T}: Add {B}{R}." A single filter-land mana ability that
 //! produces one black and one red mana.

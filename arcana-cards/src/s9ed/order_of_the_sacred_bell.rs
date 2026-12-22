@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Order of the Sacred Bell — vanilla 4/3 green creature for `{3}{G}`. A
 //! Human Monk with no abilities; pure stats representing a disciplined
 //! monastic warrior.

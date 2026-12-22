@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silkbind Faerie — `{2}{W/U}` 1/3 Faerie Rogue.
 //! Flying.
 //! {1}{W/U}, {Q}: Tap target creature.

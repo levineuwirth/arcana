@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vivisurgeon's Insight — `{3}{U}{U}` sorcery. "Draw three cards.
 //! Proliferate."
 

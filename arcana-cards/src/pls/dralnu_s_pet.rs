@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dralnu's Pet — `{1}{U}{U}` 2/2 Creature — Shapeshifter.
 //! Kicker—{2}{B}, Discard a creature card — not in the usable keyword surface
 //! (and the discard-a-card kicker cost is non-mana); GAP'd.

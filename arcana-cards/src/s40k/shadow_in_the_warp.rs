@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadow in the Warp — `{1}{R}{G}` enchantment.
 //! "The first creature spell you cast each turn costs {2} less to cast."
 //! "Whenever an opponent casts their first noncreature spell each turn, this

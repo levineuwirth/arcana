@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kazuul, Tyrant of the Cliffs — `{3}{R}{R}` 5/4 red Legendary Ogre Warrior.
 //! "Whenever a creature an opponent controls attacks, if you're the defending player,
 //! create a 3/3 red Ogre creature token unless that creature's controller pays {3}."

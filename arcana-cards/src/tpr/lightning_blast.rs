@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Blast — `{3}{R}` instant. "Lightning Blast deals 4
 //! damage to any target."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hypersonic Dragon — `{3}{U}{R}` 4/4 Dragon.
 //! Flying, haste.
 //! "You may cast sorcery spells as though they had flash."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bellowing Saddlebrute — `{3}{B}` 4/5 Orc Warrior.
 //! "Raid — When this creature enters, you lose 4 life unless you attacked this
 //! turn." (Non-intervening resolution-time check per CR 603.4.)

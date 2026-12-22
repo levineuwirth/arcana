@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormcrag Elemental — `{5}{R}` 5/5 Elemental with Trample.
 //! Megamorph {4}{R}{R} is not in the supported keyword surface and is
 //! GAP'd (face-down cast / turn-face-up mechanic unmodeled).

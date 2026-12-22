@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kinsbaile Courier — `{2}{W}` 2/1 Kithkin Soldier.
 //! "When this creature enters, put a +1/+1 counter on target creature.
 //!  Encore {2}{W}."

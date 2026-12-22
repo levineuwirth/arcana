@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul of Windgrace — `{1}{B}{R}{G}` 5/4 Legendary Cat Avatar.
 //! "Whenever Soul of Windgrace enters or attacks, you may put a land card
 //!  from a graveyard onto the battlefield tapped under your control.

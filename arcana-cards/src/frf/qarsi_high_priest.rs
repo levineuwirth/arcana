@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Qarsi High Priest — `{B}` 0/2 black Human Cleric. "{1}{B}, {T}, Sacrifice another
 //! creature: Manifest the top card of your library."
 //! GAP: "Sacrifice another creature (not self)" not in ActivationCost.

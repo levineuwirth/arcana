@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nekrataal — `{2}{B}{B}` 2/1 Human Assassin with First strike.
 //! "When this creature enters, destroy target nonartifact, nonblack creature.
 //! That creature can't be regenerated."

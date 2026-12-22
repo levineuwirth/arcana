@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cephalid Vandal — `{1}{U}` 1/1 blue Octopus Rogue. "At the beginning
 //! of your upkeep, put a shred counter on this creature. Then mill a
 //! card for each shred counter on this creature."

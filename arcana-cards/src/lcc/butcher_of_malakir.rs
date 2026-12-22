@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Butcher of Malakir — `{5}{B}{B}` 5/4 Vampire Warrior.
 //!
 //! * Flying.

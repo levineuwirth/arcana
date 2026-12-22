@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zulaport Cutthroat — `{1}{B}` 1/1 black Human Rogue Ally creature.
 //! "Whenever this creature or another creature you control dies, each opponent loses 1 life
 //! and you gain 1 life."

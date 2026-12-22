@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aragorn and Arwen, Wed — `{4}{G}{W}` 3/6 Legendary Human Elf Noble
 //! with Vigilance. "Whenever Aragorn and Arwen enters or attacks, put a
 //! +1/+1 counter on each other creature you control. You gain 1 life for

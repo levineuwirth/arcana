@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Breeches, the Blastmaker — `{1}{U}{R}` 3/3 Legendary Goblin Pirate.
 //! Menace.
 //! Whenever you cast your second spell each turn, you may sacrifice an

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razia, Boros Archangel — `{4}{R}{R}{W}{W}` 6/3 Legendary Angel.
 //! Flying, vigilance, haste.
 //! "{T}: The next 3 damage that would be dealt to target creature you

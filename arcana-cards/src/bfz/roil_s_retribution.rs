@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roil's Retribution — `{3}{W}{W}` instant. 5 damage divided as you
 //! choose among any number of target attacking or blocking creatures.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suq'Ata Firewalker — `{1}{U}{U}` 0/1 Human Wizard.
 //!
 //! Oracle:

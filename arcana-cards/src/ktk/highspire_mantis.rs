@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Highspire Mantis — `{2}{R}{W}` 3/3 Insect with Flying and Trample.
 //!
 //! # Rules references

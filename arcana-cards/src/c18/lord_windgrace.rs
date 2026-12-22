@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lord Windgrace — `{2}{B}{R}{G}` Legendary Planeswalker — Windgrace.
 //! Printed starting loyalty 5 (CR 113.3c). Colors B/R/G.
 //!

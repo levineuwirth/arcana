@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Solitary Cell — `{R}{W}` Artifact.
 //! "When this artifact enters, exile target nonland permanent an opponent
 //! controls with mana value 3 or less until this artifact leaves the

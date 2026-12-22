@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Action News Crew — `{1}{W}` 2/2 Human Citizen with Vigilance.
 //! "Channel — {6}, Discard this card: Put a +1/+1 counter on each creature you
 //!  control. Draw a card."

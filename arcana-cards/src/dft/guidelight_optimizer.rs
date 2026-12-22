@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guidelight Optimizer — `{1}{U}` 2/1 blue Artifact Creature — Robot.
 //! "{T}: Add {U}. Spend this mana only to cast an artifact spell or
 //! activate an ability."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mantle of Tides — `{U}` artifact — Equipment.
 //! "Equipped creature gets +1/+2.
 //! Whenever you draw your second card each turn, attach this Equipment to

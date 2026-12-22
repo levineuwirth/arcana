@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thelon of Havenwood — `{G}{G}` 2/2 Legendary Elf Druid.
 //! "Each Fungus creature gets +1/+1 for each spore counter on it."
 //! "{B}{G}, Exile a Fungus card from a graveyard: Put a spore counter on each

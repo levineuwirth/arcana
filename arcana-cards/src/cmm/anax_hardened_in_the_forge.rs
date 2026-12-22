@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anax, Hardened in the Forge — `{1}{R}{R}` */3 Legendary Enchantment
 //! Creature — Demigod.
 //! "Anax's power is equal to your devotion to red." — a characteristic-

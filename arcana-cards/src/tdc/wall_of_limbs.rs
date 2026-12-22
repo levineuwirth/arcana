@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Limbs — `{2}{B}` 0/3 Zombie Wall with Defender.
 //!
 //! * Defender (keyword).

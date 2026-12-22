@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scattered Groves — nonbasic land, subtypes Forest Plains
 //! (Amonkhet, 2017). "({T}: Add {G} or {W}.)", "This land enters
 //! tapped." and "Cycling {2}."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timbermaw Larva — `{3}{G}` 2/2 green Creature — Beast.
 //! "Whenever this creature attacks, it gets +1/+1 until end of turn for each
 //! Forest you control."

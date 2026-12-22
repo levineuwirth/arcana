@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rust Tick — `{3}` 1/3 Artifact Creature — Insect.
 //! You may choose not to untap this creature during your untap step.
 //! {1}, {T}: Tap target artifact. It doesn't untap during its

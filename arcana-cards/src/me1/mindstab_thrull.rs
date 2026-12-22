@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindstab Thrull — `{1}{B}{B}` 2/2 black Thrull.
 //! "Whenever this creature attacks and isn't blocked, you may sacrifice it. If you do,
 //! defending player discards three cards."

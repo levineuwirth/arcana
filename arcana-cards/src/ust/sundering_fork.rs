@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sundering Fork — artifact — Contraption (no mana cost).
 //! "Whenever you crank this Contraption, destroy target artifact."
 //!

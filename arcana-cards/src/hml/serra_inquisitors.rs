@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serra Inquisitors — `{4}{W}` 3/3 white Creature — Human Cleric.
 //! "Whenever this creature blocks or becomes blocked by one or more black creatures, this
 //! creature gets +2/+0 until end of turn."

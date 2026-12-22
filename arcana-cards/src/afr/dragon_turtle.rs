@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Turtle — `{1}{U}{U}` 3/5 blue Dragon Turtle with Flash.
 //!
 //! Drag Below — When this creature enters, tap it and up to one target

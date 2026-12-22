@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Untaidake, the Cloud Keeper — legendary land (Champions of
 //! Kamigawa, 2004). "Untaidake enters tapped." and "{T}, Pay 2 life:
 //! Add {C}{C}. Spend this mana only to cast legendary spells."

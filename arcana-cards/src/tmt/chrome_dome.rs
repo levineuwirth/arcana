@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chrome Dome — `{2}` 1/3 Artifact Creature — Robot Ninja.
 //!
 //! Oracle:

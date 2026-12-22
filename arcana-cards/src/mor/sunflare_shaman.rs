@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunflare Shaman — `{1}{R}` 2/1 red Elemental Shaman.
 //! `{1}{R}, {T}: This creature deals X damage to any target and X
 //! damage to itself, where X is the number of Elemental cards in

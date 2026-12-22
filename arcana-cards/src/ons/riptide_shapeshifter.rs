@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riptide Shapeshifter — `{3}{U}{U}` 3/3 blue Shapeshifter.
 //! "{2}{U}{U}, Sacrifice this creature: Choose a creature type. Reveal cards from the
 //! top of your library until you reveal a creature card of that type. Put that card onto

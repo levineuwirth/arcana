@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Supreme Will — `{2}{U}` instant.
 //! Choose one —
 //! • Counter target spell unless its controller pays {3}.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ertai's Familiar — `{1}{U}` 2/2 Creature — Illusion.
 //!
 //! * Phasing — NOT in the usable KeywordAbility surface; GAP'd (emit no keyword).

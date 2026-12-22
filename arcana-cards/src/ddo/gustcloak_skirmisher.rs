@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gustcloak Skirmisher — `{3}{W}` 2/3 white Bird Soldier.
 //!
 //! * Flying.

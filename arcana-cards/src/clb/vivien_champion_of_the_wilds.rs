@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vivien, Champion of the Wilds — `{2}{G}` Legendary Planeswalker — Vivien, starting loyalty 4.
 //!
 //! Static: "You may cast creature spells as though they had flash." — a casting-

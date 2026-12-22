@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sparkhunter Masticore — `{3}` 3/4 Artifact Creature — Masticore.
 //! "As an additional cost to cast this spell, discard a card.
 //!  Protection from planeswalkers

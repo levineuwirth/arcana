@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunder Spirit — `{1}{W}{W}` 2/2 Elemental Spirit with Flying and First Strike.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Elderspell — `{B}{B}` sorcery. "Destroy any number of target
 //! planeswalkers. Choose a planeswalker you control. Put two loyalty
 //! counters on it for each planeswalker destroyed this way."

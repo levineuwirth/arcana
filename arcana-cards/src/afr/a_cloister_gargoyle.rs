@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Cloister Gargoyle — `{1}{W}` 0/3 Artifact Creature — Gargoyle.
 //! "When Cloister Gargoyle enters, venture into the dungeon.
 //!  As long as you've completed a dungeon, Cloister Gargoyle gets +3/+0 and

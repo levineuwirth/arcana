@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overgrown Farmland — nonbasic land (slowland).
 //! "This land enters tapped unless you control two or more other lands."
 //! and "{T}: Add {G} or {W}." The two-color mana choice is modeled as two

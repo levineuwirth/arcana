@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Sewer Crocodile — `{5}{U}` 4/7 Crocodile.
 //! `{3}{U}:` Sewer Crocodile can't be blocked this turn. This ability costs
 //! {3} less to activate if there are five or more mana values among cards

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volt Charge — `{2}{R}` instant. Deals 3 damage to any target.
 //! Proliferate. (Proliferate not modeled.)
 

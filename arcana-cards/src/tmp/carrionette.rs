@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carrionette — `{1}{B}` 1/1 Skeleton.
 //! `{2}{B}{B}: Exile this card and target creature unless that creature's controller pays {2}.
 //! Activate only if this card is in your graveyard.`

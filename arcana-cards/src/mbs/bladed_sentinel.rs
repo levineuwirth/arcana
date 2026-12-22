@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bladed Sentinel — `{4}` 2/4 colorless Artifact Creature — Construct.
 //! "{W}: This creature gains vigilance until end of turn."
 

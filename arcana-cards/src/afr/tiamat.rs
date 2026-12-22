@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tiamat — `{2}{W}{U}{B}{R}{G}` 7/7 Legendary Dragon God with Flying.
 //! When Tiamat enters, if you cast it, search your library for up to five Dragon
 //! cards not named Tiamat that each have different names, reveal them, put them

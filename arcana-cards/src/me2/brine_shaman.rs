@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brine Shaman — `{1}{B}` 1/1 Human Cleric Shaman.
 //!
 //! * `{T}, Sacrifice a creature: Target creature gets +2/+2 until end of

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightsky Mimic — `{1}{W/B}` 2/1 white-black Shapeshifter.
 //! "Whenever you cast a spell that's both white and black, this creature
 //! has base power and toughness 4/4 until end of turn and gains flying

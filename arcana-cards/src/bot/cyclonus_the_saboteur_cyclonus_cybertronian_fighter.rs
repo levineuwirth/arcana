@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cyclonus, the Saboteur // Cyclonus, Cybertronian Fighter
 //!
 //! Front: Legendary Artifact Creature — Robot {2}{U}{B}, 2/5

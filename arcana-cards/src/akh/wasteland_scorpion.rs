@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wasteland Scorpion — `{2}{B}` 2/2 Scorpion with Deathtouch and Cycling {2}.
 //!
 //! Deathtouch is a base keyword; Cycling {2} is the parametrized keyword

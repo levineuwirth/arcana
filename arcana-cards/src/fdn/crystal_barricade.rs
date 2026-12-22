@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crystal Barricade — `{1}{W}` 0/4 Artifact Creature — Wall with Defender.
 //! "You have hexproof."
 //! "Prevent all noncombat damage that would be dealt to other creatures you

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prayer of Binding — `{3}{W}` enchantment.
 //! "Flash
 //! When this enchantment enters, exile up to one target nonland permanent an

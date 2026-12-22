@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fervent Cathar — `{2}{R}` 2/1 Creature — Human Knight. Red.
 //!
 //! Oracle text:

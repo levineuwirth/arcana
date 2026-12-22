@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gitaxian Raptor — `{2}{U}` 1/4 Phyrexian Bird. Flying.
 //! "This creature enters with three oil counters on it."
 //! "Remove an oil counter from this creature: This creature gets +1/-1 until end of turn."

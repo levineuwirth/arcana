@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hellhole Flailer — `{1}{B}{R}` 3/2 Ogre Warrior.
 //!
 //! Unleash.

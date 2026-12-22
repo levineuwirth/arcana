@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captivating Gyre — `{4}{U}{U}` sorcery. "Return up to three target
 //! creatures to their owners' hands."
 

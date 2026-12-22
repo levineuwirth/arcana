@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Innocent Bystander — `{1}{R}` 2/1 red Creature — Goblin Citizen.
 //! "Whenever this creature is dealt 3 or more damage, investigate."
 //! GAP: trigger — SelfIsDealtDamage fires on any damage; the "3 or more"

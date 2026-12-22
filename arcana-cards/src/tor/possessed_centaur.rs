@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Possessed Centaur — `{2}{G}{G}` 3/3 green Centaur Horror.
 //! Trample. Threshold: while seven or more cards are in your graveyard, it gets
 //! +1/+1, is black, and gains "{2}{B}, {T}: Destroy target green creature."

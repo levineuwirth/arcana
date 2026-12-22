@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shreds of Sanity — `{2}{R}` sorcery. Return up to one target instant
 //! card and up to one target sorcery card from your graveyard to your
 //! hand, then discard a card. Exile Shreds of Sanity. (Self-exile rider

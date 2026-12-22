@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marshdrinker Giant — `{3}{G}{G}` 4/3 green Giant Warrior. "When this
 //! creature enters, destroy target Island or Swamp an opponent controls."
 //! ETB trigger targeting an opponent's Island or Swamp; destroy it.

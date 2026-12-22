@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blisterpod — `{G}` 1/1 Eldrazi Drone (Devoid → colorless).
 //!
 //! * Devoid: the card has no color (colors set to colorless).

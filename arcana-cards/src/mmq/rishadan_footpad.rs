@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rishadan Footpad — `{3}{U}` 2/2 blue Human Pirate.
 //! "When this creature enters, each opponent sacrifices a permanent of their choice unless they pay {2}."
 

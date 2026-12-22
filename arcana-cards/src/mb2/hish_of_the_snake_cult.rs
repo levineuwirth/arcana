@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hish of the Snake Cult — `{2}{B}{G}{U}` 2/5 Legendary Snake.
 //! "Nagas and Serpents you control are Snakes." (static type-adding)
 //! "Snakes you control have daunt, deathtouch, and poisonous 2." (static

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nature's Kiss — `{1}{G}` enchantment — Aura.
 //! "Enchant creature. {1}, Exile the top card of your graveyard:
 //!  Enchanted creature gets +1/+1 until end of turn."

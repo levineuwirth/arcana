@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voidmage Prodigy — `{U}{U}` 2/1 Human Wizard.
 //! "{U}{U}, Sacrifice a Wizard: Counter target spell."
 //! "Morph {U}" — GAP (Morph is not a modeled keyword).

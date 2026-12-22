@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hisoka's Defiance — `{1}{U}` instant. "Counter target Spirit or
 //! Arcane spell." The Spirit/Arcane spell filter is not expressible;
 //! targets any spell.

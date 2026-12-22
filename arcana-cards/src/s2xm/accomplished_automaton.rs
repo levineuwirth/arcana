@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Accomplished Automaton — `{7}` 5/7 colorless Artifact Creature — Construct.
 //! Has Fabricate 1 (keyword not yet in engine API; best-effort stub).
 //!

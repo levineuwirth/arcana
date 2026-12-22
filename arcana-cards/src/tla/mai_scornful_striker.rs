@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mai, Scornful Striker — `{1}{B}` 2/2 Legendary Human Noble Ally
 //! with First strike. "Whenever a player casts a noncreature spell,
 //! they lose 2 life."

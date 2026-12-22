@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vexyr, Ich-Tekik's Heir — `{G}{W}{U}` 3/4 Legendary Creature —
 //! Phyrexian Artificer.
 //!

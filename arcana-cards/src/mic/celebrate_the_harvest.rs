@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celebrate the Harvest — `{3}{G}` sorcery. "Search your library for up to X
 //! basic land cards, where X is the number of different powers among creatures
 //! you control. Put those cards onto the battlefield tapped, then shuffle."

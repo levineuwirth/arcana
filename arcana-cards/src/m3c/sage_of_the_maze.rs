@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage of the Maze — `{2}{G}` 1/3 Creature — Elf Wizard.
 //!
 //! Oracle:

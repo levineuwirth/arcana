@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Synth Eradicator — `{2}{R}` 3/3 red Artifact Creature — Synth
 //! Soldier with Haste.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prophet of the Scarab — `{4}{U}` 3/4 Zombie Wizard with Vigilance.
 //!
 //! Oracle:

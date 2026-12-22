@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Joraga Visionary — `{3}{G}` 3/2 Elf Wizard. "When this creature
 //! enters, draw a card." ETB cantrip on a green body.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grave Pact — `{1}{B}{B}{B}` enchantment.
 //! "Whenever a creature you control dies, each other player sacrifices
 //! a creature of their choice."

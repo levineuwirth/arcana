@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Wind Mage — `{2}{U}` 2/2 Bird Wizard with Flying.
 //! "Whenever you cast an instant or sorcery spell, this creature gets
 //! +1/+1 until end of turn."

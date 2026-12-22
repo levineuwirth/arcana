@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Henge of Ramos — nonbasic land (Mercadian Masques, 1999).
 //! "{T}: Add {C}." and "{2}, {T}: Add one mana of any color."
 //! The any-color choice is modeled as five separate mana abilities.

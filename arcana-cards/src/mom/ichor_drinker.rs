@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ichor Drinker — `{B}` 1/1 Phyrexian Vampire with Lifelink.
 //! "{B}, Exile this card from your graveyard: Incubate 2. Activate only as
 //! a sorcery."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aligned Heart — `{2}{W}` enchantment.
 //! "Flurry — Whenever you cast your second spell each turn, put a rally
 //! counter on this enchantment. Then create a 1/1 white Monk creature token

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Death's Presence — `{5}{G}` enchantment.
 //! "Whenever a creature you control dies, put X +1/+1 counters on target
 //! creature you control, where X is the power of the creature that died."

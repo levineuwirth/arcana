@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amass the Components — `{3}{U}` sorcery. "Draw three cards, then
 //! put a card from your hand on the bottom of your library." Choose-
 //! from-hand to bottom is not a single primitive; emit draw + GAP.

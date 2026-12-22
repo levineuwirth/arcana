@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonebrow, Krosan Hero — `{3}{R}{G}` Legendary 4/4 Centaur Warrior with Trample.
 //! "Whenever a creature you control with trample attacks, it gets +2/+2 until
 //! end of turn."

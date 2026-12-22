@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patron of the Akki — `{4}{R}{R}` 5/5 Legendary Creature — Spirit.
 //! Goblin offering (alternative cast cost — not in usable keyword surface, GAP).
 //! "Whenever Patron of the Akki attacks, creatures you control get +2/+0

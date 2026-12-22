@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archmage of Runes — `{3}{U}{U}` 3/6 blue Giant Wizard.
 //!
 //! * GAP: "Instant and sorcery spells you cast cost {1} less to cast." —

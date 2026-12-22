@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daybreak Combatants — `{2}{R}` 2/2 Human Warrior with Haste.
 //!
 //! "When this creature enters, target creature gets +2/+0 until end of turn."

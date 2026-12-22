@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Advanced Reconstruction — {3}{R} Enchantment — Class
 //!
 //! Level 1: At the beginning of your first main phase, mill a card, then exile a card from your

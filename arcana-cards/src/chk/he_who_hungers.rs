@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! He Who Hungers — `{4}{B}` 3/2 Legendary Creature — Spirit with Flying and
 //! Soulshift 4.
 //!

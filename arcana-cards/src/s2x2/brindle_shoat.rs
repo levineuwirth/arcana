@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brindle Shoat — `{1}{G}` 1/1 Creature — Boar.
 //! "When this creature dies, create a 3/3 green Boar creature token."
 

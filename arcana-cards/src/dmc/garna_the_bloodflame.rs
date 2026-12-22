@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garna, the Bloodflame — `{3}{B}{R}` 3/3 Legendary Human Warrior with Flash.
 //!
 //! "When Garna enters, return to your hand all creature cards in your graveyard

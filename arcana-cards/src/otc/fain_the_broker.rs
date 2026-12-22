@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fain, the Broker — `{2}{B}` 3/3 Legendary Human Warlock.
 //!
 //! "{T}, Sacrifice a creature: Put two +1/+1 counters on target creature.

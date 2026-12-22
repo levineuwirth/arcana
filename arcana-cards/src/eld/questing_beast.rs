@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Questing Beast — `{2}{G}{G}` 4/4 Legendary Beast.
 //!
 //! Vigilance, deathtouch, haste.

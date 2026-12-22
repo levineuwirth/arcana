@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Growth — `{G}` instant. "Target creature gets +3/+3 until end of turn."
 
 use arcana_core::effects::Effect;

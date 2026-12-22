@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vedalken Heretic — `{G}{U}` 1/1 green+blue Vedalken Rogue. "Whenever this
 //! creature deals damage to an opponent, you may draw a card."
 

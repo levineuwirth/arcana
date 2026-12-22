@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Holy Justiciar — `{3}{W}` 2/1 white Creature — Human Cleric.
 //! {2}{W}, {T}: Tap target creature. If that creature is a Zombie, exile it.
 //! GAP: "if that creature is a Zombie, exile it" — conditional exile based on subtype not in catalog.

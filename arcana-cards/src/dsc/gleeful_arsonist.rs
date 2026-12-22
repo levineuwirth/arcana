@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gleeful Arsonist — `{2}{R}` 1/2 Human Wizard with Undying.
 //!
 //! * Undying — base keyword (CR 702.93): when it dies with no +1/+1

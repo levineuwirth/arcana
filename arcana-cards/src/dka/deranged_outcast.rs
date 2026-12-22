@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deranged Outcast — `{1}{G}` 2/1 Creature — Human Rogue.
 //! `{1}{G}, Sacrifice a Human: Put two +1/+1 counters on target creature.`
 //! GAP: ActivationCost has no field for "sacrifice a creature of a specific subtype";

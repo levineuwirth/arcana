@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Excavation Explosion — `{2}{R}` instant. "Excavation Explosion
 //! deals 4 damage to target creature or planeswalker. Create a tapped
 //! Powerstone token." Powerstone token's restricted mana activated

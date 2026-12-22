@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noxious Toad — `{2}{B}` 1/1 black Creature — Frog.
 //! "When this creature dies, each opponent discards a card."
 

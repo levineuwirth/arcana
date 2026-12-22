@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mardu Shadowspear — `{B}` 1/1 Human Warrior.
 //! "Whenever this creature attacks, each opponent loses 1 life."
 //! "Dash {1}{B}"

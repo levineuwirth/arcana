@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vile Rebirth — `{B}` instant. "Exile target creature card from a
 //! graveyard. Create a 2/2 black Zombie creature token."
 

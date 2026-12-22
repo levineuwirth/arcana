@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conclave Guildmage — `{G}{W}` 2/2 Elf Cleric.
 //!
 //! * {G}, {T}: Creatures you control gain trample until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hanweir Militia Captain // Westvale Cult Leader — `{1}{W}` Creature — Human Soldier 2/2 (front) /
 //! Creature — Human Cleric (back). Transform.
 //!

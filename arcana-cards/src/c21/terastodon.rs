@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terastodon — `{6}{G}{G}` 9/9 green Creature — Elephant.
 //! "When this creature enters, you may destroy up to three target
 //! noncreature permanents. For each permanent put into a graveyard

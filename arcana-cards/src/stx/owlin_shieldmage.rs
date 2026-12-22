@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Owlin Shieldmage — `{3}{W}{B}` 3/3 Creature — Bird Warlock. White/black.
 //! Flying.
 //! Ward—Pay 3 life. (GAP'd — KeywordAbility::Ward carries a ManaCost only;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wretched Doll — `{1}{B}` 3/1 black Artifact Creature — Toy.
 //! "{B}, {T}: Surveil 1."
 

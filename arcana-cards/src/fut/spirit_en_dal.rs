@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirit en-Dal — `{2}{W}` 2/1 Creature — Spirit with Shadow.
 //! "Forecast — {1}{W}, Reveal this creature from your hand: Target creature
 //! gains shadow until end of turn. (Activate only during your upkeep and only

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Synod Artificer — `{2}{U}` 1/2 Vedalken Artificer.
 //! "{X}, {T}: Tap X target noncreature artifacts."
 //! "{X}, {T}: Untap X target noncreature artifacts."

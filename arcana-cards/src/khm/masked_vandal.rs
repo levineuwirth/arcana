@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Masked Vandal — `{1}{G}` 1/3 Shapeshifter with Changeling.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selvala's Charge — `{4}{G}` sorcery. Parley — each player reveals top.
 //! For each nonland revealed, create a 3/3 green Elephant. Then each player
 //! draws a card.

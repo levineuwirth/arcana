@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirkwood Elk — `{5}{G}` 6/6 Elk with Trample.
 //! "Whenever this creature enters or attacks, return target Elf card from your
 //! graveyard to your hand. You gain life equal to that card's power."

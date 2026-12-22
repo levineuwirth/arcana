@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teyo, Geometric Tactician — `{2}{W}` Legendary Planeswalker — Teyo,
 //! starting loyalty 5. Mono-white.
 //!

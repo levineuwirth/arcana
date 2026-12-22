@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kessig Wolf Run — nonbasic land (Innistrad, 2011).
 //! "{T}: Add {C}." and "{X}{R}{G}, {T}: Target creature gets +X/+0 and
 //! gains trample until end of turn."

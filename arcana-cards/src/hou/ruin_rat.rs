@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruin Rat — `{1}{B}` 1/1 black Rat with Deathtouch.
 //! "When this creature dies, exile target card from an opponent's graveyard."
 

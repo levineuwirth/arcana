@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyshroud Elf — `{1}{G}` 1/1 Elf Druid mana dork.
 //!
 //! Oracle:

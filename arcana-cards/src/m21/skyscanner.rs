@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyscanner — `{3}` 1/1 Artifact Creature — Thopter with Flying.
 //! "When this creature enters, draw a card."
 

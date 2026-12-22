@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spore Crawler — `{2}{G}` 3/2 green Fungus creature.
 //! "When this creature dies, draw a card."
 

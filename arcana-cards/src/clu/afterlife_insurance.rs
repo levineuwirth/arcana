@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Afterlife Insurance — `{1}{W/B}` instant. "Creatures you control
 //! gain afterlife 1 until end of turn. Draw a card."
 

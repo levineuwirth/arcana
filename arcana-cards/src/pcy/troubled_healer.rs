@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Troubled Healer — `{2}{W}` 1/2 Human Cleric. "Sacrifice a land:
 //! Prevent the next 2 damage that would be dealt to any target this
 //! turn." A sacrifice-a-land activated ability with an any-target damage

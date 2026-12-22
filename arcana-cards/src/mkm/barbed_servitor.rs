@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barbed Servitor — `{3}{B}` 1/1 Artifact Creature — Construct with
 //! Indestructible.
 //! * "When this creature enters, suspect it." → `Effect::Suspect` on self.

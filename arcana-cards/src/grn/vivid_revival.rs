@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vivid Revival — `{4}{G}` sorcery. Return up to three target
 //! multicolored cards from your graveyard to your hand. Exile Vivid
 //! Revival. (Multicolor predicate approximated; self-exile rider not

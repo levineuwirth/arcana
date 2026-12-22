@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glint-Horn Buccaneer — `{1}{R}{R}` 2/4 Minotaur Pirate with Haste.
 //! "Whenever you discard a card, this creature deals 1 damage to each
 //! opponent."

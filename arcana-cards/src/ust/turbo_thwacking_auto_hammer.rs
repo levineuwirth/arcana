@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Turbo-Thwacking Auto-Hammer — artifact — Contraption (no mana cost).
 //! "Whenever you crank this Contraption, target creature gains double
 //! strike until end of turn."

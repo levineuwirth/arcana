@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jokulhaups — `{4}{R}{R}` sorcery. "Destroy all artifacts, creatures,
 //! and lands. They can't be regenerated."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Henge Guardian — `{5}` 3/4 colorless Artifact Creature — Dragon Wurm.
 //! "{2}: This creature gains trample until end of turn."
 

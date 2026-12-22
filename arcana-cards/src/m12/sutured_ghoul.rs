@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sutured Ghoul — `{4}{B}{B}{B}` */* Zombie with Trample.
 //! As this creature enters, exile any number of creature cards from your
 //! graveyard. Its power/toughness equal the total power/toughness of the

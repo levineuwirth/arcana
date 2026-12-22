@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jailbreak — `{1}{W}` sorcery. "Return target permanent card in an
 //! opponent's graveyard to the battlefield under their control. When
 //! that permanent enters, return up to one target permanent card

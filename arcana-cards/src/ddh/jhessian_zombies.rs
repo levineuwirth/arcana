@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jhessian Zombies — `{4}{U}{B}` 2/4 Zombie with Fear.
 //! "Islandcycling {2}, swampcycling {2}" — typecycling variants are rendered as
 //! generic Cycling {2} (the engine synthesizes "{2}, discard this card: draw a

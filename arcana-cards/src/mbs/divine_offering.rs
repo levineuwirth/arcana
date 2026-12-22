@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Divine Offering — `{1}{W}` instant. "Destroy target artifact. You
 //! gain life equal to its mana value." GAP: no script::mana_value_of
 //! helper, so the gained life is dynamic but uncomputable here.

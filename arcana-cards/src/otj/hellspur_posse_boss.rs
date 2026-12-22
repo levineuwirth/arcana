@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hellspur Posse Boss — `{2}{R}{R}` 2/4 Lizard Rogue.
 //! "Other outlaws you control have haste." (static — GAP'd)
 //! "When this creature enters, create two 1/1 red Mercenary creature tokens

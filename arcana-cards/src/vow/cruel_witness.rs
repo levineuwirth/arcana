@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cruel Witness — `{2}{U}{U}` 3/3 Bird Horror with Flying.
 //!
 //! "Flying. Whenever you cast a noncreature spell, surveil 1."

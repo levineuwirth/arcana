@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Creeping Mold — `{2}{G}{G}` sorcery. "Destroy target artifact,
 //! enchantment, or land."
 

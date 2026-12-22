@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Howling Golem — `{3}` 2/3 colorless artifact creature. "Whenever this
 //! creature attacks or blocks, each player draws a card."
 //!

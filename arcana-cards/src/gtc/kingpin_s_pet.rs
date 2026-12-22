@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kingpin's Pet — `{1}{W}{B}` 2/2 Thrull. Flying.
 //! Extort — not in the usable keyword surface; emitted as GAP.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ardent Elementalist — `{3}{R}` 2/1 red Creature — Human Shaman.
 //! "When this creature enters, return target instant or sorcery card from
 //! your graveyard to your hand."

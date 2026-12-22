@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ty Lee, Chi Blocker — `{2}{U}` 2/1 Legendary Human Performer Ally
 //! with Flash.
 //! "Prowess. When Ty Lee enters, tap up to one target creature. It

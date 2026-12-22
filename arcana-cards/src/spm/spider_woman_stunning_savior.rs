@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider-Woman, Stunning Savior — `{1}{W/U}` 2/2 Legendary Spider Human Hero with Flying.
 //!
 //! * Flying (keyword).

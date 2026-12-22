@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patrol Hound — `{1}{W}` 2/2 white Dog.
 //! "Discard a card: This creature gains first strike until end of turn."
 

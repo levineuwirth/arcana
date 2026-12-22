@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnawing Vermin — `{B}` 1/1 Rat.
 //! "When this creature enters, target player mills two cards."
 //! "When this creature dies, target creature you don't control gets -1/-1

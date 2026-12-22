@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pit Spawn — `{4}{B}{B}{B}` 6/4 Demon.
 //! First strike.
 //! At the beginning of your upkeep, sacrifice this creature unless you pay {B}{B}.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Biotech Specialist — `{R}{G}` 1/3 Insect Scientist.
 //!
 //! Oracle:

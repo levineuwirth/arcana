@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fleshgrafter — `{2}{B}` 2/2 Human Warrior.
 //! `Discard an artifact card: This creature gets +2/+2 until end of turn.`
 //! GAP: "Discard an artifact card" (specific type, not self) as cost — discard_self used as approximation.

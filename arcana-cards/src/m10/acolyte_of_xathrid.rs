@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Acolyte of Xathrid — `{B}` 0/1 black Human Cleric.
 //! "{1}{B}, {T}: Target player loses 1 life."
 

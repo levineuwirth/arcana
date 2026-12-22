@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exoskeletal Armor — `{1}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +X/+X, where X is the number of
 //!  creature cards in all graveyards."

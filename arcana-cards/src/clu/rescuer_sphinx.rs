@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rescuer Sphinx — `{2}{U}{U}` 3/2 blue Sphinx with Flying.
 //!
 //! * Flying — keyword.

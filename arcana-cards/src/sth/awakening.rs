@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Awakening — `{2}{G}{G}` enchantment (Stronghold, 1998).
 //! "At the beginning of each upkeep, untap all creatures and lands."
 //!

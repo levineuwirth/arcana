@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mark of Asylum — `{1}{W}` enchantment. "Prevent all noncombat
 //! damage that would be dealt to creatures you control."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plargg, Dean of Chaos // Augusta, Dean of Order
 //!
 //! Front: Legendary Creature — Orc Shaman {1}{R} 2/2 (red)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blazing Blade Askari — `{2}{R}` 2/2 Human Knight with Flanking.
 //! {2}: This creature becomes colorless until end of turn.
 

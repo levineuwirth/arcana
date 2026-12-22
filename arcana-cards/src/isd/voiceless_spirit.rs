@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voiceless Spirit — `{2}{W}` 2/1 Spirit with Flying and First Strike.
 //! Innistrad common (2011); a cheap evasive white spirit that combines
 //! aerial superiority with the ability to deal damage before most

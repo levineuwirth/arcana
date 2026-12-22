@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gift of Wrath — `{3}{R}` enchantment — Aura.
 //! "Enchant artifact or creature. As long as enchanted permanent is a
 //!  creature, it gets +2/+2 and has menace. When this Aura leaves the

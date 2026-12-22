@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thallid Omnivore — `{3}{B}` 3/3 Fungus.
 //! `{1}, Sacrifice another creature: This creature gets +2/+2 until end of turn. If a
 //! Saproling was sacrificed this way, you gain 2 life.`

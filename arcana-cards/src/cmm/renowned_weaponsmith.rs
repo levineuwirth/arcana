@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Renowned Weaponsmith — `{1}{U}` 1/3 Human Artificer.
 //! `{T}: Add {C}{C}.` (GAP: the "spend only on artifact spells/abilities"
 //! restriction is not expressible — the mana is added unrestricted.)

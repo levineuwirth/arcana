@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boreal Shelf — snow land (Coldsnap, 2006).
 //! "This land enters tapped." and "{T}: Add {W} or {U}."
 //! The snow tapland archetype: `SupertypeSet::SNOW`,

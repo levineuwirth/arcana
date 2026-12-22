@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heron-Blessed Geist — `{4}{W}` 3/3 Spirit with Flying.
 //! "{3}{W}, Exile this card from your graveyard: Create two 1/1 white Spirit
 //! creature tokens with flying. Activate only if you control an enchantment and

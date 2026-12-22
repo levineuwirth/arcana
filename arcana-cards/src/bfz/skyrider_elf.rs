@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyrider Elf — `{X}{G}{U}` 0/0 Creature — Elf Warrior Ally.
 //!
 //! Oracle:

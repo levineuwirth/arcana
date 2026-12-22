@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hammer Mage — `{1}{R}` 1/1 Human Spellshaper.
 //! `{X}{R}, {T}, Discard a card: Destroy all artifacts with mana value X or less.`
 //! GAP: ActivationCost has no "discard a card" field; also dynamic X-based CMC filter.

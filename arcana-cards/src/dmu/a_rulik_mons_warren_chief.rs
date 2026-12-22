@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Rulik Mons, Warren Chief — `{1}{R}{G}{G}` 4/4 Legendary Goblin.
 //!
 //! * Menace.

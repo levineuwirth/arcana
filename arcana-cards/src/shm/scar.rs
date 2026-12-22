@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scar — `{B/R}` instant. "Put a -1/-1 counter on target creature."
 
 use arcana_core::effects::Effect;

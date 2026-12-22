@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myr Landshaper — `{3}` 1/1 colorless Artifact Creature — Myr.
 //! "{T}: Target land becomes an artifact in addition to its other types until end
 //! of turn."

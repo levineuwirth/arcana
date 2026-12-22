@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloudspire Coordinator — `{R}{W}` 3/1 Creature — Human Pilot.
 //!
 //! Oracle:

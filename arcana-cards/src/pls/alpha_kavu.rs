@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alpha Kavu — `{2}{G}` 2/2 Creature — Kavu.
 //! `{1}{G}: Target Kavu creature gets -1/+1 until end of turn.`
 

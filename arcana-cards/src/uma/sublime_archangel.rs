@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sublime Archangel — `{2}{W}{W}` 4/3 Angel with Flying and Exalted.
 //! "Other creatures you control have exalted."
 

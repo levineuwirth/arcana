@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whipstitched Zombie — `{1}{B}` 2/2 black Creature — Zombie.
 //! "At the beginning of your upkeep, sacrifice this creature unless you pay {B}."
 //!

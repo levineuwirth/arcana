@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindmelter — `{1}{U}{B}` 2/2 Eldrazi Drone with Devoid (colorless).
 //! "Devoid (This card has no color.)
 //! This creature can't be blocked.

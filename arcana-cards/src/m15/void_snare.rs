@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Void Snare — `{U}` sorcery. "Return target nonland permanent to its
 //! owner's hand."
 

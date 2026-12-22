@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shaman of the Great Hunt — `{3}{R}` 4/2 Orc Shaman.
 //!
 //! * Haste.

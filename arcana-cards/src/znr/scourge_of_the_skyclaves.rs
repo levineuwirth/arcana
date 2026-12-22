@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scourge of the Skyclaves — `{1}{B}` */* black Demon.
 //!
 //! Oracle:

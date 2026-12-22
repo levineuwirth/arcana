@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of Dusk — `{1}{B}{B}` 2/2 black Human Knight.
 //! "{B}{B}: Destroy target creature blocking this creature."
 //!

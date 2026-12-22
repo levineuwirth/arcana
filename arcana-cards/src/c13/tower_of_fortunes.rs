@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tower of Fortunes — `{4}` artifact (Mirrodin).
 //! "{8}, {T}: Draw four cards."
 

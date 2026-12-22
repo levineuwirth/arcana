@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mystic Sanctuary — nonbasic land, subtype Island.
 //! "({T}: Add {U}.)"
 //! "This land enters tapped unless you control three or more other Islands."

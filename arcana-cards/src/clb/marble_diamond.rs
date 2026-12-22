@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marble Diamond — `{2}` artifact (Tempest, 1997).
 //! "This artifact enters tapped." and "{T}: Add {W}." A mana rock
 //! that enters tapped; the enters-tapped replacement (CR 614.12) is

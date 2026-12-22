@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Predatory Sludge — `{2}{B}` 3/3 black Ooze.
 //! Menace.
 //! As Predatory Sludge enters the battlefield, choose a permanent you don't

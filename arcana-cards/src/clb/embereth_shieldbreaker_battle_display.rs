@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Embereth Shieldbreaker // Battle Display — `{1}{R}` // `{R}` red Adventure creature.
 //! Creature: 2/1 Human Knight. No other abilities.
 //! Adventure (Battle Display — Sorcery): Destroy target artifact.

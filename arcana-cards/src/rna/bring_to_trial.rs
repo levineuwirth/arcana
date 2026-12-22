@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bring to Trial — `{2}{W}` sorcery. "Exile target creature with
 //! power 4 or greater."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Righteous Avengers — `{4}{W}` 3/1 Human Soldier with Plainswalk.
 //!
 //! # Rules references

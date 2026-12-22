@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Opal Champion — `{2}{W}` enchantment.
 //! "When an opponent casts a creature spell, if this permanent is an
 //! enchantment, it becomes a 3/3 Knight creature with first strike."

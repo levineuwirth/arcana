@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spellgorger Weird — `{2}{R}` 2/2 red Weird.
 //! "Whenever you cast a noncreature spell, put a +1/+1 counter on
 //! this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigarda, Heron's Grace — `{3}{G}{W}` 4/5 Legendary Angel with Flying.
 //! "You and Humans you control have hexproof.
 //!  {2}, Exile a card from your graveyard: Create a 1/1 white Human

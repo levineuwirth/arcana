@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Preyseizer Dragon — `{4}{R}{R}` 4/4 Dragon with Flying and Devour 2.
 //! Whenever it attacks, it deals damage to any target equal to the number of
 //! +1/+1 counters on it.

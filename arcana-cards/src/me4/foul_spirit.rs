@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foul Spirit — `{2}{B}` 3/2 Spirit with Flying.
 //! "When this creature enters, sacrifice a land."
 

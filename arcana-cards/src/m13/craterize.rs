@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Craterize — `{3}{R}` sorcery. "Destroy target land."
 
 use arcana_core::effects::Effect;

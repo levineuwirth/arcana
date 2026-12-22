@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knacksaw Clique — `{3}{U}` 1/4 Faerie Rogue with Flying.
 //! "{1}{U}, {Q}: Target opponent exiles the top card of their library. Until
 //!  end of turn, you may play that card."

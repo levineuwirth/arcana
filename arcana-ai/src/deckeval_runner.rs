@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deckeval experiment runner — a reproducible gauntlet harness that ranks
 //! decks with seat-swapped common-seed DUELS and block bootstrap confidence
 //! intervals. This is the evaluation-rigor layer called for in

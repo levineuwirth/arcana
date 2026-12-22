@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gossip's Talent — `{1}{U}` Enchantment — Class (blue).
 //! Level 1: Whenever a creature you control enters, surveil 1.
 //! Level 2 ({1}{U}): Whenever you attack, target attacking creature with power 3 or less

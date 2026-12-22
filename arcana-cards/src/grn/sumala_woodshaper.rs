@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sumala Woodshaper — `{2}{G}{W}` 2/1 green/white creature. "When this
 //! creature enters, look at the top four cards of your library. You may
 //! reveal a creature or enchantment card from among them and put it into

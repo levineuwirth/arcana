@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hamato Ninpō — `{1}{W}` instant. "Hamato Ninpō deals 4 damage to
 //! target attacking or blocking creature." The combat-state
 //! restriction is enforced via

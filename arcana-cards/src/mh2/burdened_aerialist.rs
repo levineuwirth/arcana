@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burdened Aerialist — `{2}{U}` 3/1 Human Pirate.
 //! "When this creature enters, create a Treasure token."
 //! "Whenever you sacrifice a token, this creature gains flying until end of

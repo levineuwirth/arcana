@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragonlord Silumgar — `{4}{U}{B}` 3/5 Legendary Elder Dragon with Flying
 //! and Deathtouch.
 //! "When Dragonlord Silumgar enters, gain control of target creature or

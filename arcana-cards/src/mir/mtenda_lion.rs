@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mtenda Lion — `{G}` 2/1 green Cat.
 //! "Whenever this creature attacks, defending player may pay {U}. If that player does,
 //! prevent all combat damage that would be dealt by this creature this turn."

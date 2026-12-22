@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Walking Atlas — `{2}` 1/1 colorless Artifact Creature — Construct.
 //! "{T}: You may put a land card from your hand onto the battlefield."
 

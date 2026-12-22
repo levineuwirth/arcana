@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thorn-Thrash Viashino — `{3}{R}` 2/2 Lizard Warrior.
 //! "Devour 2. {G}: This creature gains trample until end of turn."
 //!

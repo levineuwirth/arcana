@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clickslither — `{1}{R}{R}{R}` 3/3 Insect with Haste.
 //! "Sacrifice a Goblin: This creature gets +2/+2 and gains trample until end of turn."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arbiter of Woe — `{4}{B}{B}` 5/4 Demon with Flying.
 //! "As an additional cost to cast this spell, sacrifice a creature.
 //!  When this creature enters, each opponent discards a card and loses

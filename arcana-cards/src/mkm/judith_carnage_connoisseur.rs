@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Judith, Carnage Connoisseur — `{3}{B}{R}` 3/4 Legendary Creature — Human
 //! Shaman.
 //!

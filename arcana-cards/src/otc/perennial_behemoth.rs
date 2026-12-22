@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Perennial Behemoth — `{5}` 2/7 Artifact Creature — Beast.
 //! "You may play lands from your graveyard." — GAP (static play-permission
 //!   from the graveyard; not a triggered/activated ability and no

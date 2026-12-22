@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Torches — `{1}{R}` 4/1 Wall with Defender.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marut — `{8}` 7/7 Artifact Creature — Construct.
 //!
 //! * Trample.

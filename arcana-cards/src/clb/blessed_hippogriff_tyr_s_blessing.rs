@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blessed Hippogriff // Tyr's Blessing — `{3}{W}` // `{W}` white Adventure creature.
 //! Creature: 2/3 Hippogriff. Flying. "Whenever this creature attacks, target attacking creature without flying gains flying until end of turn."
 //! Adventure (Tyr's Blessing — Instant): Target creature gains indestructible until end of turn.

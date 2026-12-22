@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gelid Shackles — `{W}` Snow enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't block, and its activated
 //!  abilities can't be activated. {S}: Enchanted creature gains defender

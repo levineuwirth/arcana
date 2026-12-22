@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Honden of Life's Web — `{4}{G}` Legendary Enchantment — Shrine.
 //! "At the beginning of your upkeep, create a 1/1 colorless Spirit
 //! creature token for each Shrine you control."

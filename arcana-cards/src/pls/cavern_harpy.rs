@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cavern Harpy — `{U}{B}` 2/1 Harpy Beast with Flying.
 //! "When this creature enters, return a blue or black creature you
 //!  control to its owner's hand.

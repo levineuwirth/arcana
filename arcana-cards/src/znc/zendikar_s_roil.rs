@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zendikar's Roil — `{3}{G}{G}` enchantment. "Landfall — Whenever a
 //! land you control enters, create a 2/2 green Elemental creature
 //! token."

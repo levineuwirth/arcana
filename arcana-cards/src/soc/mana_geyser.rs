@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mana Geyser — `{3}{R}{R}` sorcery. "Add {R} for each tapped land your
 //! opponents control."
 

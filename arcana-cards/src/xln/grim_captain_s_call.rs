@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grim Captain's Call — `{2}{B}` sorcery, "Return a Pirate card from your
 //! graveyard to your hand, then do the same for Vampire, Dinosaur, and
 //! Merfolk." Four sequential graveyard-to-hand tutors filtered by creature

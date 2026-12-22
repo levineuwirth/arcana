@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boomstacker — `{2}{R}` 0/0 Goblin Artificer.
 //! "As this creature enters and whenever it attacks, stack two dice on top
 //!  of it." / "This creature gets +1/+1 for each die in its stack." /

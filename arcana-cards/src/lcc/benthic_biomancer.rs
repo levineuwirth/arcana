@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benthic Biomancer — `{U}` 1/1 Creature — Merfolk Wizard Mutant.
 //! `{1}{U}: Adapt 1.` (If this creature has no +1/+1 counters on it, put a
 //! +1/+1 counter on it.)

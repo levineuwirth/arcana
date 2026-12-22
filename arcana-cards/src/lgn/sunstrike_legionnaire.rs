@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunstrike Legionnaire — `{1}{W}` 1/2 Human Soldier.
 //! "This creature doesn't untap during your untap step."; "Whenever
 //! another creature enters, untap this creature."; "{T}: Tap target

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faerie Seer — `{U}` 1/1 Faerie Wizard.
 //!
 //! * Flying.

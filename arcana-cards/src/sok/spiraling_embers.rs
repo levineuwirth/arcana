@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiraling Embers — `{3}{R}` sorcery — Arcane. "Spiraling Embers
 //! deals damage to any target equal to the number of cards in your
 //! hand." Arcane subtype isn't selectable on the bitflag types ctor;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Isperia the Inscrutable — `{1}{W}{W}{U}{U}` 3/6 Legendary Sphinx.
 //! Flying.
 //! Whenever Isperia deals combat damage to a player, choose a card name.

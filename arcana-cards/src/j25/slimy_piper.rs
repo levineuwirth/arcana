@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slimy Piper — `{1}{G}` 2/1 green creature (Fungus Bard).
 //! "Whenever this creature attacks, it gets +1/+1 until end of turn. If you
 //! control four or more creatures, it gets +2/+2 and gains indestructible

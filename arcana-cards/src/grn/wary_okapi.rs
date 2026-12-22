@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wary Okapi — `{2}{G}` 3/2 Antelope with Vigilance.
 //!
 //! # Rules references

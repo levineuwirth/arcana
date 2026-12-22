@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garza's Assassin — `{B}{B}{B}` 2/2 Human Assassin.
 //! Sacrifice this creature: Destroy target nonblack creature.
 //! Recover—Pay half your life, rounded up. (GAP'd — Recover keyword

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coalition Flag — `{W}` enchantment — Aura.
 //! "Enchant creature you control. Enchanted creature is a Flagbearer.
 //! While an opponent is choosing targets ... that player must choose at

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hostile Investigator — `{3}{B}` 4/3 black Ogre Rogue Detective.
 //! When this creature enters, target opponent discards a card.
 //! Whenever one or more players discard one or more cards, investigate. This

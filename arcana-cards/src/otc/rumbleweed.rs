@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rumbleweed — `{10}{G}` 8/8 Plant Elemental with Vigilance, Reach, Trample.
 //! "This spell costs {1} less to cast for each land card in your graveyard." (GAP)
 //! "When this creature enters, other creatures you control get +3/+3 and gain

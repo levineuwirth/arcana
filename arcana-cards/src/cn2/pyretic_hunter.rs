@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyretic Hunter — `{4}{R}` 0/0 red Elemental Cat.
 //!
 //! Oracle:

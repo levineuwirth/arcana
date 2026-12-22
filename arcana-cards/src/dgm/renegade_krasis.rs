@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Renegade Krasis — `{1}{G}{G}` 3/2 Beast Mutant with Evolve.
 //!
 //! Oracle:

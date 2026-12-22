@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Family Reunion — `{1}{W}` instant.
 //! "Choose one —
 //! • Creatures you control get +1/+1 until end of turn.

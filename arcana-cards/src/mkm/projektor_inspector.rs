@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Projektor Inspector — `{2}{U}` 3/2 blue Human Detective. "Whenever this creature or
 //! another Detective you control enters and whenever a Detective you control is turned
 //! face up, you may draw a card. If you do, discard a card."

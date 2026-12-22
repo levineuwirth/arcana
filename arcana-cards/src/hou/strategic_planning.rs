@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strategic Planning — `{1}{U}` sorcery. "Look at the top three cards of your
 //! library. Put one of them into your hand and the rest into your graveyard."
 

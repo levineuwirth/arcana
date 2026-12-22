@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantom Flock — `{3}{W}{W}` 0/0 Creature — Bird Soldier Spirit.
 //! Flying.
 //! This creature enters with three +1/+1 counters on it.

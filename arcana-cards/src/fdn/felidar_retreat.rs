@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Felidar Retreat — `{3}{W}` enchantment.
 //! "Landfall — Whenever a land you control enters, choose one —
 //! • Create a 2/2 white Cat Beast creature token.

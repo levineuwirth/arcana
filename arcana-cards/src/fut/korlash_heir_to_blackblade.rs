@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Korlash, Heir to Blackblade — `{2}{B}{B}` Legendary */* Zombie Warrior.
 //! "Korlash's power and toughness are each equal to the number of
 //!  Swamps you control." (characteristic-defining static — GAP; base */* = 0/0)

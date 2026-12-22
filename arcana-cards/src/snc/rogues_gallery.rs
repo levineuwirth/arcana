@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rogues' Gallery — `{2}{B}` sorcery. "For each color, return up to
 //! one target creature card of that color from your graveyard to your
 //! hand." One up-to-one creature-card target per color (W/U/B/R/G),

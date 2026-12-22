@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sorcerer's Strongbox — `{4}` artifact (Core Set 2020, 2019).
 //! "{2}, {T}: Flip a coin. If you win the flip, sacrifice this
 //! artifact and draw three cards."

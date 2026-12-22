@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evereth, Viceroy of Plunder — `{2}{B}` 2/2 Legendary Vampire Soldier
 //! with Flying.
 //! "Sacrifice another creature or artifact: Put a +1/+1 counter on

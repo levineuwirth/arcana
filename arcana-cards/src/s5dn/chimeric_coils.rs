@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chimeric Coils — `{1}` artifact.
 //! "{X}{1}: This artifact becomes an X/X Construct artifact creature.
 //! Sacrifice it at the beginning of the next end step."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doomsday Specter — `{2}{U}{B}` 2/3 Specter.
 //!
 //! Rules text:

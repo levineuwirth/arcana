@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ever After — `{4}{B}{B}` sorcery. "Return up to two target
 //! creature cards from your graveyard to the battlefield. Each of
 //! those creatures is a black Zombie in addition to its other colors

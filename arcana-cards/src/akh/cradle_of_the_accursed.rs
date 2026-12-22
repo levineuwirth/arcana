@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cradle of the Accursed — nonbasic land, subtype Desert.
 //! "{T}: Add {C}." and "{3}, {T}, Sacrifice this land: Create a 2/2
 //! black Zombie creature token. Activate only as a sorcery." A

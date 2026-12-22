@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arius, Flyby Trawler — `{U}{R}` 1/1 Legendary Shark Pirate with
 //! Flying and Trample.
 //! "Whenever Arius attacks, seek a non-Shark card. Discard that card at

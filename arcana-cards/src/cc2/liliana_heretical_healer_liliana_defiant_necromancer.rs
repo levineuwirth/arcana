@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana, Heretical Healer // Liliana, Defiant Necromancer
 //!
 //! Front face — Legendary Creature — Human Cleric, 2/3, Lifelink.

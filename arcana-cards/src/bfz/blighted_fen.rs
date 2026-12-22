@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blighted Fen — nonbasic land.
 //! "{T}: Add {C}." and "{4}{B}, {T}, Sacrifice this land: Target
 //! opponent sacrifices a creature of their choice." The edict half

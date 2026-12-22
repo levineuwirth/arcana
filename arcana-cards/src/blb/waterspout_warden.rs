@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Waterspout Warden — `{2}{U}` 3/2 Frog Soldier. "Whenever this creature
 //! attacks, if another creature entered the battlefield under your control
 //! this turn, this creature gains flying until end of turn."

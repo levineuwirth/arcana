@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Acquisitions Expert — `{1}{B}` 1/2 Human Rogue.
 //! "When this creature enters, target opponent reveals a number of cards
 //!  from their hand equal to the number of creatures in your party. You

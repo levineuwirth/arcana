@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silverquill, the Disputant — `{2}{W}{B}` Legendary 4/4 Creature —
 //! Elder Dragon.
 //! "Flying, vigilance"

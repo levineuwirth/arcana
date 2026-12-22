@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rabble-Rouser — `{3}{R}` 1/1 Goblin Shaman with Bloodthirst 1.
 //! "{R}, {T}: Attacking creatures get +X/+0 until end of turn, where X
 //! is this creature's power."

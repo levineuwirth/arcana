@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frostburn Weird — `{U/R}{U/R}` 1/4 blue/red Weird.
 //! "{U/R}: This creature gets +1/-1 until end of turn."
 

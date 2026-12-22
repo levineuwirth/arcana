@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Almost Perfect — `{4}{G}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has base power and toughness 9/10
 //!  and has indestructible."

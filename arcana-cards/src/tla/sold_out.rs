@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sold Out — `{3}{B}` instant. "Exile target creature. If it was
 //! dealt damage this turn, create a Clue token."
 

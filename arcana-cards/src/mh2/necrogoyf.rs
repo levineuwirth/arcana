@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necrogoyf — `{3}{B}{B}` */4 black Lhurgoyf.
 //! Power equals the number of creature cards in all graveyards (CDA).
 //! At the beginning of each player's upkeep, that player discards a card.

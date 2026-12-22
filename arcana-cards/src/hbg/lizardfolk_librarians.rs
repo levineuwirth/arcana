@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lizardfolk Librarians — `{3}{U}` 2/4 Lizard.
 //!
 //! * Double team (When this creature attacks, conjure a duplicate into your

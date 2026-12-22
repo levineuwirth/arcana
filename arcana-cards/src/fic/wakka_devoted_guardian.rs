@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wakka, Devoted Guardian — `{2}{G}{W}` 4/4 Legendary Creature — Human
 //! Warrior with Reach and Trample.
 //! "Whenever Wakka deals combat damage to a player, destroy up to one

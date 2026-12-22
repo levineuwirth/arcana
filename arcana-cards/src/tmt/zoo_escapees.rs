@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zoo Escapees — `{1}{G}` 2/2 green Creature — Boar Rhino.
 //! "When this creature leaves the battlefield, create a Mutagen token."
 //! GAP: Mutagen token subtype not in the standard token catalog; the

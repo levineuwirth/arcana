@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roaring Slagwurm — `{5}{G}{G}` 6/4 green Wurm creature.
 //! "Whenever this creature attacks, tap all artifacts."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skittering Surveyor — {3} 1/2 Artifact Creature — Construct.
 //! "When this creature enters, you may search your library for a
 //! basic land card, reveal it, put it into your hand, then shuffle."

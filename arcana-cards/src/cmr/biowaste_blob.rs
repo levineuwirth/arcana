@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Biowaste Blob — `{2}{G}{G}` 0/0 Ooze.
 //! "Oozes you control get +1/+1. (static — GAP'd)
 //!  At the beginning of your upkeep, if you control a commander, create a

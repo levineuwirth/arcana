@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodflow Connoisseur — `{2}{B}` 1/1 Creature — Vampire.
 //! Sacrifice a creature: Put a +1/+1 counter on this creature.
 //! GAP: ActivationCost::sacrifice is self-sacrifice only; "sacrifice a creature" (any) not expressible.

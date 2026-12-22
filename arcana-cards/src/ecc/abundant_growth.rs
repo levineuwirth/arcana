@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abundant Growth — `{G}` enchantment — Aura.
 //! "Enchant land. When this Aura enters, draw a card.
 //!  Enchanted land has '{T}: Add one mana of any color.'"

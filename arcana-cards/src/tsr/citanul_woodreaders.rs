@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Citanul Woodreaders — `{2}{G}` 1/4 Human Druid with Kicker {2}{G}.
 //! "Kicker {2}{G}
 //!  When this creature enters, if it was kicked, draw two cards."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whirling Strike — `{1}{R}` instant. "Target creature gets +2/+0
 //! and gains first strike and trample until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormchaser's Talent — `{U}` blue Enchantment — Class.
 //!
 //! Level 1: When this Class enters, create a 1/1 blue and red Otter creature token with prowess.

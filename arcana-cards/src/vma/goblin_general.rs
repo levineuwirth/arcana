@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin General — `{1}{R}{R}` 1/1 red Creature — Goblin Warrior.
 //! "Whenever this creature attacks, Goblin creatures you control get +1/+1
 //! until end of turn."

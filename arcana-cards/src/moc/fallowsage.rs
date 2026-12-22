@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fallowsage — `{3}{U}` 2/2 blue Merfolk Wizard.
 //! "Whenever this creature becomes tapped, you may draw a card."
 

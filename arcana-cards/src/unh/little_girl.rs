@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Little Girl — `{HW}` (half-white) 0.5/0.5 vanilla Human Child.
 //! An Unhinged joke card with fractional power/toughness and a
 //! half-mana cost. No rules text beyond its stats.

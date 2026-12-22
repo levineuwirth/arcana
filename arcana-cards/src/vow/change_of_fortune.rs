@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Change of Fortune — `{3}{R}` sorcery. Discard your hand, then draw
 //! a card for each card you've discarded this turn.
 

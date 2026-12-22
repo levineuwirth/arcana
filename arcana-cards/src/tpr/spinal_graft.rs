@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spinal Graft — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+3. When enchanted creature
 //!  becomes the target of a spell or ability, destroy that creature. It can't

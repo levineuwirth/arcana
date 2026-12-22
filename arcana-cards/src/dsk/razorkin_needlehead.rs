@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razorkin Needlehead — `{R}{R}` 2/2 Human Assassin.
 //!
 //! Oracle:

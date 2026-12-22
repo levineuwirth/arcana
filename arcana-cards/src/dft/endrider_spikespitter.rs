@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Endrider Spikespitter — `{3}{R}` 3/4 Human Mercenary.
 //! Reach. Start your engines! (speed mechanic — not modeled). Max speed —
 //! At the beginning of your upkeep, exile the top card of your library; you may

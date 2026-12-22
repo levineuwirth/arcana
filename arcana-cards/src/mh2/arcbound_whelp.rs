@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Whelp — `{3}{R}` 0/0 Artifact Creature — Dragon with Flying and
 //! Modular 2.
 //! "{R}: This creature gets +1/+0 until end of turn."

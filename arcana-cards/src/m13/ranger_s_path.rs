@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ranger's Path — `{3}{G}` sorcery. Search your library for up to two
 //! Forest cards, put them onto the battlefield tapped, then shuffle.
 

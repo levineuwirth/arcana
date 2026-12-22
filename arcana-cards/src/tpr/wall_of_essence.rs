@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Essence — `{1}{W}` 0/4 white Wall with Defender.
 //!
 //! Defender (This creature can't attack.)

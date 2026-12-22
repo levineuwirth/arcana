@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Joiner Adept — `{1}{G}` 2/1 green Elf Druid.
 //! "Lands you control have '{T}: Add one mana of any color.'"
 //! GAP: Granting an activated ability to all permanents of a type (continuous

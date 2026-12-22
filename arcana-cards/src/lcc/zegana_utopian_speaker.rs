@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zegana, Utopian Speaker — `{2}{G}{U}` 4/4 Legendary Merfolk Wizard.
 //!
 //! * When Zegana enters, if you control another creature with a +1/+1 counter on

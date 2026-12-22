@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Simian Simulacrum — `{3}` 2/1 Artifact Creature — Ape.
 //! When this creature enters, put two +1/+1 counters on target creature you
 //! control.

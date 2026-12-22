@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hinterland Harbor — nonbasic land (Innistrad, 2011).
 //! "This land enters tapped unless you control a Forest or an Island."
 //! and "{T}: Add {G} or {U}." The check-land condition ("unless you

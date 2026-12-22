@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Mountaineer — `{R}` 1/1 Goblin Scout with Mountainwalk.
 //! Portal Second Age common; a cheap red Goblin with mountainwalk,
 //! becoming unblockable against red Mountain-heavy decks.

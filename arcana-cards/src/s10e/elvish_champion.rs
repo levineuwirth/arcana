@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Champion — `{1}{G}{G}` 2/2 Elf. "Other Elf creatures get +1/+1 and
 //! have forestwalk."
 

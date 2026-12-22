@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wildfire Emissary — `{3}{R}` 2/4 Efreet.
 //!
 //! Oracle:

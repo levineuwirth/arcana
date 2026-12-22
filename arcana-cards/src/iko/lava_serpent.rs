@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lava Serpent — `{5}{R}` 5/5 Elemental Serpent with Haste and
 //! Cycling {2}. The engine synthesizes the cycling activated ability
 //! from the keyword.

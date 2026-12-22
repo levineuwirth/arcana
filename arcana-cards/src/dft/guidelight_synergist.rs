@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guidelight Synergist — `{3}{W}` 0/4 Artifact Creature — Robot Artificer
 //! with Flying.
 //!

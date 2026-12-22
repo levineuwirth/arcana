@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thallid — `{G}` 1/1 green Fungus.
 //!
 //! * "At the beginning of your upkeep, put a spore counter on this creature."

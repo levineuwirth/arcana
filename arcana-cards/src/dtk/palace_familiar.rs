@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Palace Familiar — `{1}{U}` 1/1 Bird with Flying.
 //! Flying
 //! When this creature dies, draw a card.

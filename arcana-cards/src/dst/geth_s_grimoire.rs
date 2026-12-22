@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geth's Grimoire — `{4}` artifact — Book.
 //! "Whenever an opponent discards a card, you may draw a card." The draw is
 //! modeled as mandatory (the cost-free "may" is auto-taken — noted GAP).

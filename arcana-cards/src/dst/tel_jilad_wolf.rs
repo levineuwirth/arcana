@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tel-Jilad Wolf — `{2}{G}` 2/2 green Wolf creature.
 //! "Whenever this creature becomes blocked by an artifact creature, this creature gets
 //! +3/+3 until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hornbash Mentor — `{2}{G}` 3/3 Human Warrior.
 //!
 //! * When this creature enters, put a trample counter on target non-Human

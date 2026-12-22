@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kallist Rhoka — `{3}{U}{B}` 2/2 Legendary Human Wizard with Deathtouch.
 //! (Prowess is not in the usable keyword surface — GAP.)
 //! "When you cast Kallist Rhoka, you may choose a creature or planeswalker on the

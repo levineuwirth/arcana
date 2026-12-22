@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """Synthetic regression checks for a2_h2h_summary.py; no real game rows.
 
     python3 -I arcana-ai/scripts/test_a2_h2h_summary.py

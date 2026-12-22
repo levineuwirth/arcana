@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bruse Tarl, Roving Rancher — `{2}{R}{W}` Legendary 4/3 Human Warrior.
 //!
 //! Oracle:

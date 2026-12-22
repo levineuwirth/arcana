@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Thirteenth Doctor — `{1}{G}{U}` 2/2 Legendary Creature — Time
 //! Lord Doctor (green-blue).
 //!

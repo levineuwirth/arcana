@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swarm, Being of Bees — `{2}{B}` 2/2 Legendary Insect Villain with Flash
 //! and Flying.
 //! Mayhem {B} — You may cast this card from your graveyard for {B} if you

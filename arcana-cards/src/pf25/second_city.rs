@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Second City — nonbasic land, subtype Town.
 //! "{T}: Add {C}." and "{T}: Add one mana of any color. Spend this
 //! mana only to cast your second spell in a turn. When that mana is

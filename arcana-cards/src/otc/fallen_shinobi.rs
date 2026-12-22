@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fallen Shinobi — `{3}{U}{B}` 5/4 Zombie Ninja. Ninjutsu (GAP — not in
 //! the usable keyword surface). "Whenever this creature deals combat damage
 //! to a player, that player exiles the top two cards of their library. Until

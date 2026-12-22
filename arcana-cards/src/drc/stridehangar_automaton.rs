@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stridehangar Automaton — `{3}` 1/4 Artifact Creature — Construct.
 //! Thopters you control get +1/+1. (static — GAP)
 //! If one or more artifact tokens would be created under your control,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! General Jarkeld — `{3}{W}` Legendary 1/2 Human Soldier.
 //! "{T}: Choose two target blocked attacking creatures. If each of those creatures
 //!  could be blocked by all creatures that the other is blocked by, each creature

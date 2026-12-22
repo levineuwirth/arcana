@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightmarish End — `{2}{B}` instant. Target creature gets -X/-X until end
 //! of turn, X = cards in your hand.
 

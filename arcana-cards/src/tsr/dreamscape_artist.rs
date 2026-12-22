@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreamscape Artist — `{1}{U}` 1/1 blue Human Spellshaper.
 //! `{2}{U}, {T}, Discard a card, Sacrifice a land: Search your library for up to two basic land cards, put them onto the battlefield, then shuffle.`
 //! GAP: ActivationCost has no "discard a card" or "sacrifice a land (matching type)" cost fields.

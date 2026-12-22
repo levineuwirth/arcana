@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vault of Whispers — artifact land (Mirrodin, 2003).
 //! "{T}: Add {B}." An artifact land: no mana cost, colorless, with a
 //! single black mana ability.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ring of the Lucii — `{4}` Legendary Artifact.
 //! "{T}: Add {C}{C}." and "{2}, {T}, Pay 1 life: Tap target nonland
 //! permanent." A two-pip colorless mana ability plus a targeted tap

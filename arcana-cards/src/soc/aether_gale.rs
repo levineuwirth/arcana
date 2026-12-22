@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Gale — `{3}{U}{U}` sorcery. "Return six target nonland
 //! permanents to their owners' hands."
 

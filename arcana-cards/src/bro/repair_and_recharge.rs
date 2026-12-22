@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Repair and Recharge — `{3}{W}{W}` sorcery. "Return target artifact,
 //! enchantment, or planeswalker card from your graveyard to the
 //! battlefield. Create a tapped Powerstone token."

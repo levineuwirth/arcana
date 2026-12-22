@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempest Hart // Scan the Clouds — `{3}{G}` // `{1}{U}` green Adventure creature.
 //! Creature: 3/4 Elemental Elk. Trample. "Whenever you cast a spell with mana value 5 or greater, put a +1/+1 counter on this creature."
 //! Adventure (Scan the Clouds — Instant): Draw two cards, then discard two cards.

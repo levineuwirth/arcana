@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wee Dragonauts — `{1}{U}{R}` 1/3 Faerie Wizard.
 //! Flying.
 //! "Whenever you cast an instant or sorcery spell, this creature gets +2/+0

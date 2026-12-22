@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Revenant — `{4}{B}` */* Spirit with Flying.
 //!
 //! Oracle:

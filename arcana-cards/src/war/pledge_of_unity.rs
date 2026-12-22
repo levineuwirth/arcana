@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pledge of Unity — `{1}{G}{W}` instant. "Put a +1/+1 counter on each
 //! creature you control. You gain 1 life for each creature you control."
 

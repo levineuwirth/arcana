@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mist Dragon — `{4}{U}{U}` 4/4 Dragon.
 //! {0}: This creature gains flying. (Lasts indefinitely.)
 //! {0}: This creature loses flying. (Lasts indefinitely.)

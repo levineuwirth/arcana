@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Retribution — `{6}{W}` 5/5 Angel with Flying and First Strike.
 //! Can only be blocked by creatures with flying or reach; deals combat
 //! damage before creatures without first strike.

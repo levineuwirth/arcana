@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pothole Mole — `{2}{G}` 2/3 green Mole creature.
 //! "When this creature enters, mill three cards, then you may return a land card from
 //! your graveyard to your hand."

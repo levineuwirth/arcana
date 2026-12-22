@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hulking Raptor — `{2}{G}{G}` 5/3 green Dinosaur.
 //!
 //! Ward {2}.

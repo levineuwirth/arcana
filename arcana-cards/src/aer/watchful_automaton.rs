@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Watchful Automaton — `{3}` 2/2 Artifact Creature — Construct.
 //! `{2}{U}:` Scry 1.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gorbag of Minas Morgul — `{1}{B}` 2/2 Legendary Orc Soldier.
 //!
 //! * "Treasure" is not a real keyword on this card (it tags the Treasure-token

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Environmental Sciences — `{2}` sorcery — Lesson. Search your library
 //! for a basic land card, reveal it, put it into your hand, then
 //! shuffle. You gain 2 life. (Lesson subtype not modeled; basic

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nurturing Peatland — nonbasic land (Modern Horizons, 2019).
 //! "{T}, Pay 1 life: Add {B} or {G}." and "{1}, {T}, Sacrifice this land:
 //! Draw a card."

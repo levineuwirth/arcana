@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barrowgoyf — `{2}{B}` Lhurgoyf with Deathtouch and Lifelink. Power/toughness are
 //! a characteristic-defining `*/1+*` (count of card types among cards in all
 //! graveyards / that number + 1) — not expressible as a Fixed P/T, so left to default

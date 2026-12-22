@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caparocti Sunborn — `{2}{R}{W}` 4/4 red/white Legendary Creature — Human
 //! Soldier.
 //! "Whenever Caparocti Sunborn attacks, you may tap two untapped artifacts

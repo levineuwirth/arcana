@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rust — `{G}` instant. "Counter target activated ability from an artifact
 //! source." The archetypal ability-counter restricted to artifact sources.
 

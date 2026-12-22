@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Lindwurm — `{4}{G}{G}` 6/6 green Wurm. "When this creature
 //! enters, you gain 4 life."
 

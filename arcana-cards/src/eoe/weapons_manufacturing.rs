@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weapons Manufacturing — `{1}{R}` enchantment.
 //! "Whenever a nontoken artifact you control enters, create a colorless
 //! artifact token named Munitions with 'When this token leaves the

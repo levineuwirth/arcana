@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ossuary Rats — `{5}{B}` 3/2 black Rat. "When this creature enters, it
 //! deals X damage to target creature or planeswalker an opponent controls,
 //! where X is the number of creature cards in your graveyard."

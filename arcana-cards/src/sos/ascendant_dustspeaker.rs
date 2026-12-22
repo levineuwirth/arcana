@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ascendant Dustspeaker — `{4}{W}` 3/4 white Orc Cleric with Flying.
 //!
 //! * "When this creature enters, put a +1/+1 counter on another target

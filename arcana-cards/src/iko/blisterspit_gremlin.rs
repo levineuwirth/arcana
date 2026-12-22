@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blisterspit Gremlin — `{R}` 1/1 Gremlin.
 //! * "{1}, {T}: This creature deals 1 damage to each opponent."
 //! * "Whenever you cast a noncreature spell, untap this creature."

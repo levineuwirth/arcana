@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angler Turtle — `{5}{U}{U}` 5/7 blue Turtle with Hexproof.
 //!
 //! Oracle:

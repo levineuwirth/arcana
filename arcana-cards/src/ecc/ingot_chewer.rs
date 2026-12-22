@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ingot Chewer — `{4}{R}` 3/3 Elemental.
 //! "When this creature enters, destroy target artifact."
 //! Evoke {R}.

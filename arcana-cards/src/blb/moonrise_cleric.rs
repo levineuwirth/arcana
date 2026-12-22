@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonrise Cleric — `{1}{W/B}{W/B}` 2/3 Bat Cleric with Flying.
 //! "Whenever this creature attacks, you gain 1 life."
 

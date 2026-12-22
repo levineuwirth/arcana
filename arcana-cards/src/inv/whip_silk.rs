@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whip Silk — `{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has reach. {G}: Return this Aura to
 //!  its owner's hand."

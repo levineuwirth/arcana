@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Another Chance — `{2}{B}` instant. You may mill two cards. Then
 //! return up to two creature cards from your graveyard to your hand.
 

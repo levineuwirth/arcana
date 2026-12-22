@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gemstone Mine — nonbasic land (Weatherlight, 1997).
 //! "This land enters with three mining counters on it."
 //! "{T}, Remove a mining counter from this land: Add one mana of any color.

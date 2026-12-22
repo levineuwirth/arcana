@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tangleroot — `{3}` artifact (Stronghold, 1998).
 //! "Whenever a player casts a creature spell, that player adds {G}."
 //!

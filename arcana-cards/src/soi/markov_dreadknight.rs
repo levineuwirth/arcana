@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Markov Dreadknight — `{3}{B}{B}` 3/3 Vampire Knight with Flying.
 //! `{2}{B}, Discard a card: Put two +1/+1 counters on this creature.`
 

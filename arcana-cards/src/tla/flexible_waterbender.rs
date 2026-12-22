@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flexible Waterbender — `{3}{U}` 2/5 Creature — Human Warrior Ally. Vigilance.
 //! "Waterbend {3}: This creature has base power and toughness 5/2 until end of
 //! turn."

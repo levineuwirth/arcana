@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Wanderer — `{3}{W}` legendary planeswalker, starting loyalty 3.
 //!
 //! Static: Prevent all noncombat damage that would be dealt to you and

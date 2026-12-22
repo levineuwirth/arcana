@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boggart Prankster — `{1}{B}` 1/3 black Goblin Warrior. "Whenever you attack,
 //! target attacking Goblin you control gets +1/+0 until end of turn."
 //! CreatureAttacks trigger (any controlled creature); pump a target attacking

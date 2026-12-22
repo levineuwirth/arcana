@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tattered Drake — `{4}{U}` 2/2 Creature — Zombie Drake (U).
 //!
 //! * Flying.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! In the Web of War — `{3}{R}{R}` enchantment.
 //! "Whenever a creature you control enters, it gets +2/+0 and gains
 //! haste until end of turn."

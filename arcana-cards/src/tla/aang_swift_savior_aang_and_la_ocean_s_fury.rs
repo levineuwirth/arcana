@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aang, Swift Savior // Aang and La, Ocean's Fury
 //!
 //! Front face: {1}{W}{U} Legendary Creature — Human Avatar Ally 2/3, Flash, Flying.

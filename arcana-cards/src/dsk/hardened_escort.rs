@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hardened Escort — `{2}{W}` 2/4 white Human Soldier.
 //! "Whenever this creature attacks, another target creature you control
 //! gets +1/+0 and gains indestructible until end of turn."

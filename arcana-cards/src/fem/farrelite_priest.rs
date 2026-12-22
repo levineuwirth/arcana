@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Farrelite Priest — `{1}{W}{W}` 1/3 white Human Cleric. "{1}: Add {W}. If this
 //! ability has been activated four or more times this turn, sacrifice this creature
 //! at the beginning of the next end step."

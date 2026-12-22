@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Leucrocota — `{3}{G}` 2/4 Creature — Beast. G.
 //! Vigilance.
 //! "{6}{G}: Monstrosity 3." — adds three +1/+1 counters. GAP: the "becomes

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Honored Dreyleader — `{2}{G}` 1/1 Squirrel Warrior with Trample.
 //! When this creature enters, put a +1/+1 counter on it for each other
 //! Squirrel and/or Food you control.

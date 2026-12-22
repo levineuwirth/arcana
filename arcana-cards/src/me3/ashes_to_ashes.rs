@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashes to Ashes — `{1}{B}{B}` sorcery. "Exile two target nonartifact
 //! creatures. Ashes to Ashes deals 5 damage to you."
 

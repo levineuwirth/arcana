@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hardened Tactician — `{1}{W}{B}` 2/4 white/black Human Warrior.
 //! "{1}, Sacrifice a token: Draw a card."
 //!

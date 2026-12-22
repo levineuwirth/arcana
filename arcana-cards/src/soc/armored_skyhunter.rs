@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armored Skyhunter — `{3}{W}` 3/3 Cat Knight with Flying.
 //! Whenever it attacks, look at the top six cards of your library; you may put
 //! an Aura or Equipment card onto the battlefield (and may attach it), rest to

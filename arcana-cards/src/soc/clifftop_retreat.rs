@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clifftop Retreat — nonbasic land (checkland).
 //! "This land enters tapped unless you control a Mountain or a Plains." and
 //! "{T}: Add {R} or {W}." The two-color mana choice is modeled as two

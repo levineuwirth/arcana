@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Despark — `{W}{B}` instant. "Exile target permanent with mana
 //! value 4 or greater."
 

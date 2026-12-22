@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battlesong Berserker — `{3}{R}` 3/4 red Creature — Human Berserker.
 //! "Whenever you attack, target creature you control gets +1/+0 and gains
 //! menace until end of turn."

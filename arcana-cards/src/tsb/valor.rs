@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valor — `{3}{W}` 2/2 white Incarnation with First strike.
 //!
 //! "As long as this card is in your graveyard and you control a Plains,

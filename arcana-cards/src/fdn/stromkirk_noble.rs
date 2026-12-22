@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stromkirk Noble — `{R}` 1/1 Vampire Noble.
 //! "This creature can't be blocked by Humans." (static — GAP'd)
 //! "Whenever this creature deals combat damage to a player, put a +1/+1

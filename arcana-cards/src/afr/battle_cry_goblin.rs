@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battle Cry Goblin — `{1}{R}` 2/2 Goblin.
 //! "{1}{R}: Goblins you control get +1/+0 and gain haste until end of turn."
 //! Pack tactics (GAP keyword) — "Whenever this creature attacks, if you

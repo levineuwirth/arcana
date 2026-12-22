@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempered Veteran — `{1}{W}` 1/2 Human Knight.
 //!
 //! {W}, {T}: Put a +1/+1 counter on target creature with a +1/+1 counter on

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sustainer of the Realm — `{2}{W}{W}` 2/3 Creature — Angel.
 //! Flying.
 //! "Whenever this creature blocks, it gets +0/+2 until end of turn."

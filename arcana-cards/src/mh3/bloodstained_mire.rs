@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodstained Mire — nonbasic land (Onslaught fetchland).
 //! "{T}, Pay 1 life, Sacrifice this land: Search your library for a Swamp
 //! or Mountain card, put it onto the battlefield, then shuffle." The full

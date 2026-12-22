@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veteran's Voice — `{R}` enchantment — Aura.
 //! "Enchant creature you control.
 //!  Tap enchanted creature: Target creature other than the creature tapped this

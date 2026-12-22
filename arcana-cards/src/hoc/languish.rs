@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Languish — `{2}{B}{B}` sorcery.
 //! All creatures get -4/-4 until end of turn.
 

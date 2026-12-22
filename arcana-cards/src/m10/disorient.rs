@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disorient — `{3}{U}` instant. "Target creature gets -7/-0 until
 //! end of turn."
 

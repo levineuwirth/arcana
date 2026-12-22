@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasive Maneuvers — `{1}{R}` instant. "Deals 3 damage to target
 //! creature. It deals 5 damage instead if you control a Spacecraft."
 

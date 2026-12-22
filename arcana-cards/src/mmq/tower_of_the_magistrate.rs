@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tower of the Magistrate — nonbasic land (Mercadian Masques).
 //! "{T}: Add {C}." and "{1}, {T}: Target creature gains protection
 //! from artifacts until end of turn."

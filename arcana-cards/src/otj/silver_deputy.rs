@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silver Deputy — `{2}` 1/2 Artifact Creature — Mercenary.
 //!
 //! Oracle:

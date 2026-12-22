@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aquitect's Will — `{U}` Kindred Sorcery — Merfolk. "Put a flood
 //! counter on target land. That land is an Island in addition to its
 //! other types for as long as it has a flood counter on it. If you

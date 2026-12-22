@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uchbenbak, the Great Mistake — `{3}{U}{B}` 6/4 Legendary Skeleton Horror.
 //! Vigilance, menace.
 //! Descend 8 — {4}{U}{B}: Return this card from your graveyard to the

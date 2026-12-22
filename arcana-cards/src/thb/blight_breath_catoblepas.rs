@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blight-Breath Catoblepas — `{4}{B}{B}` 3/2 Beast.
 //! "When this creature enters, target creature an opponent controls gets -X/-X until
 //! end of turn, where X is your devotion to black."

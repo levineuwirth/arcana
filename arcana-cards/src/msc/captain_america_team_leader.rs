@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captain America, Team Leader — `{U}{R}{W}` 3/3 legendary R/U/W Human Soldier
 //! Hero. "Whenever another Hero you control enters, it gains vigilance and haste
 //! until end of turn. Put a +1/+1 counter on that Hero and a +1/+1 counter on

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloistered Youth // Unholy Fiend — `{1}{W}` Human creature 1/1.
 //! At the beginning of your upkeep, you may transform this creature.
 //! Back face: Unholy Fiend — Horror creature.

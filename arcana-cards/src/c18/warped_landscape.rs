@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warped Landscape — nonbasic land (Shadows over Innistrad, 2016).
 //! "{T}: Add {C}." and "{2}, {T}, Sacrifice this land: Search your
 //! library for a basic land card, put it onto the battlefield tapped,

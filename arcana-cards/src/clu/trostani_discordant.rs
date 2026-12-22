@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trostani Discordant — `{3}{G}{W}` 1/4 Legendary Creature — Dryad.
 //! "Other creatures you control get +1/+1." (static, GAP)
 //! "When Trostani enters, create two 1/1 white Soldier creature tokens with lifelink."

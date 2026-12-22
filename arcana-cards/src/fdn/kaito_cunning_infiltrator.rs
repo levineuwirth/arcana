@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaito, Cunning Infiltrator — `{1}{U}{U}` Legendary Planeswalker — Kaito,
 //! starting loyalty 3. Mono-blue.
 //!

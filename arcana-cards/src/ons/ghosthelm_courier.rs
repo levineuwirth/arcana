@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghosthelm Courier — `{2}{U}` 2/1 Human Wizard (U).
 //! You may choose not to untap this creature during your untap step. (GAP —
 //! optional don't-untap static not expressible.)

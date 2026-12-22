@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zuko's Exile — `{5}` instant. "Exile target artifact, creature, or
 //! enchantment. Its controller creates a Clue token. (It's an artifact with
 //! "{2}, Sacrifice this token: Draw a card.")"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Opal Lake Gatekeepers — `{3}{U}` 2/4 Vedalken Soldier. "When this creature
 //! enters, if you control two or more Gates, you may draw a card."
 //!

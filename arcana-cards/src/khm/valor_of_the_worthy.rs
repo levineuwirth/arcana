@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valor of the Worthy — `{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1. When enchanted creature
 //!  leaves the battlefield, create a 1/1 white Spirit creature token with

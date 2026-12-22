@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnomeball Machine — artifact — Contraption (no mana cost).
 //! "Whenever you crank this Contraption, create two 1/1 colorless Gnome
 //! artifact creature tokens."

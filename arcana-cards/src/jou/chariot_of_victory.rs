@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chariot of Victory — `{3}` artifact — Equipment (Theros).
 //! "Equipped creature has first strike, trample, and haste.
 //! Equip {1}."

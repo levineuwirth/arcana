@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Berg Strider — `{4}{U}` 4/4 blue Snow Creature Giant Wizard.
 //! "When this creature enters, tap target artifact or creature an opponent controls.
 //! If {S} was spent to cast this spell, that permanent doesn't untap during its

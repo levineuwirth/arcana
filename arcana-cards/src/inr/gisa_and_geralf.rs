@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gisa and Geralf — `{2}{U}{B}` 4/4 Legendary Human Wizard.
 //!
 //! * "When Gisa and Geralf enters, mill four cards." — ETB trigger that

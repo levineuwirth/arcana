@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earthbending Lesson — `{3}{G}` sorcery (Lesson). "Earthbend 4.
 //! (Target land you control becomes a 0/0 creature with haste that's
 //! still a land. Put four +1/+1 counters on it. When it dies or is

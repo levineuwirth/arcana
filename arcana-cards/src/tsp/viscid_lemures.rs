@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viscid Lemures — `{4}{B}` 4/3 black Spirit.
 //! "{0}: This creature gets -1/-0 and gains swampwalk until end of turn."
 //!

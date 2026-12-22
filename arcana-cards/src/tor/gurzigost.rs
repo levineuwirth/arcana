@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gurzigost — `{3}{G}{G}` 6/8 Beast.
 //! "At the beginning of your upkeep, sacrifice this creature unless you put two
 //! cards from your graveyard on the bottom of your library." (graveyard-bottom

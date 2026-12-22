@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! El-Hajjâj — `{1}{B}{B}` 1/1 black Human Wizard. "Whenever this
 //! creature deals damage, you gain that much life." The trigger
 //! catalog has no dedicated `SelfDealsDamage` variant; the nearest

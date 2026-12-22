@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skittish Valesk — `{6}{R}` 5/5 Creature — Beast.
 //!
 //! Oracle:

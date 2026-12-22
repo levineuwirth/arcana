@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Memnarch — `{7}` 4/5 Legendary Artifact Creature — Wizard.
 //!
 //! {1}{U}{U}: Target permanent becomes an artifact in addition to its

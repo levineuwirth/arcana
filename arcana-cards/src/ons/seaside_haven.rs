@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seaside Haven — nonbasic land (Onslaught, 2002).
 //! "{T}: Add {C}." and "{W}{U}, {T}, Sacrifice a Bird: Draw a card."
 

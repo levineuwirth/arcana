@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Antler Skulkin — `{5}` 3/3 colorless Artifact Creature — Scarecrow.
 //! "{2}: Target white creature gains persist until end of turn."
 

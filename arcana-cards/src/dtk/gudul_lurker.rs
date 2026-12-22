@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gudul Lurker — `{U}` 1/1 Salamander.
 //! This creature can't be blocked.
 //! Megamorph {U}. (Megamorph is not a supported keyword — GAP)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Theorist — `{1}{U}` 1/3 Vedalken Rogue.
 //! "When this creature enters, you get {E}{E}{E} (three energy
 //!  counters).

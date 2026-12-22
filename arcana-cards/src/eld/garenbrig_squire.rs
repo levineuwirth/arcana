@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garenbrig Squire — `{1}{G}` 2/2 green Human Soldier creature.
 //! "Whenever you cast a creature spell that has an Adventure, this creature gets +1/+1 until
 //! end of turn."

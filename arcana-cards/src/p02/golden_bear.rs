@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golden Bear — vanilla 4/3 green creature for `{3}{G}`.
 //! A Bear with no abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vexing Gull — `{2}{U}` 2/2 Bird with Flash and Flying.
 //!
 //! Flash.

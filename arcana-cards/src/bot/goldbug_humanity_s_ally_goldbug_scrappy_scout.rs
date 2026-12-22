@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goldbug, Humanity's Ally // Goldbug, Scrappy Scout
 //!
 //! Front: Legendary Artifact Creature — Robot {1}{W}{U}, 3/3

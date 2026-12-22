@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keeper of the Accord — `{3}{W}` 3/4 Human Soldier.
 //! Two end-step catch-up triggers:
 //! "At the beginning of each opponent's end step, if that player

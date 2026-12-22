@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gemcutter Buccaneer — `{3}{R}` 1/3 Orc Pirate Artificer.
 //! "Whenever this creature or another Pirate you control enters,
 //! create a tapped Treasure token." (tapped is a fidelity GAP)

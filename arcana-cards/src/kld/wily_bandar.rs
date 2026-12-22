@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wily Bandar — `{G}` 1/1 green Cat Monkey.
 //! "{2}{G}: This creature gains indestructible until end of turn."
 

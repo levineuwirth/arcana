@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woolly Thoctar — vanilla 5/4 red/green/white creature for `{R}{G}{W}`.
 //! Beast with no abilities; an efficient three-color three-drop used to stress
 //! tricolor cost parsing and color-identity checks in the seed set.

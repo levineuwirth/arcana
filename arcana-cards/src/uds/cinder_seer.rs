@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cinder Seer — `{3}{R}` 1/1 red Human Wizard.
 //! `{2}{R}, {T}: Reveal any number of red cards in your hand. This
 //! creature deals X damage to any target, where X is the number of

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temmet, Vizier of Naktamun — `{W}{U}` 2/2 Legendary Human Cleric.
 //!
 //! At the beginning of combat on your turn, target creature token you

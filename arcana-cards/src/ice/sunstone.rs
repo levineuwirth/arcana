@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunstone — `{3}` artifact.
 //! "{2}, Sacrifice a snow land: Prevent all combat damage that would be
 //! dealt this turn." The sacrifice-a-snow-land cost uses `sacrifice_other`;

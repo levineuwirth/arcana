@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Custodi Peacekeeper — `{2}{W}` 2/3 Creature — Human Cleric.
 //! Reveal this card as you draft it and note how many cards you've drafted
 //! this draft round, including this card.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Hydra — `{4}{R}` 5/1 Hydra with Fading 5.
 //!
 //! Oracle:

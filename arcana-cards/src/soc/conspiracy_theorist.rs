@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conspiracy Theorist — `{1}{R}` 2/2 red Human Shaman.
 //! Two triggered abilities (attack loot; discard-to-impulse payoff).
 

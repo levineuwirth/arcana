@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amarant Coral — `{2}{R}{G}` 5/4 Legendary Human Monk with Trample.
 //! Amarant Coral attacks each combat if able.
 //! No Mercy — Whenever Amarant Coral deals combat damage to an opponent, it

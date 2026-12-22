@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undermine — `{U}{U}{B}` instant. "Counter target spell. Its
 //! controller loses 3 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragonlair Spider — `{2}{R}{R}{G}{G}` 5/6 Spider with Reach.
 //! "Whenever an opponent casts a spell, create a 1/1 green Insect
 //! creature token."

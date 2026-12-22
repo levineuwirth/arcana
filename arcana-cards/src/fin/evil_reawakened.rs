@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evil Reawakened — `{4}{B}` sorcery. "Return target creature card from
 //! your graveyard to the battlefield with two additional +1/+1 counters on
 //! it." The two extra counters cannot be applied to the returned card

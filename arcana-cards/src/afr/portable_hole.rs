@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Portable Hole — `{W}` white artifact (Adventures in the Forgotten
 //! Realms, 2021). "When this artifact enters, exile target nonland
 //! permanent an opponent controls with mana value 2 or less until this

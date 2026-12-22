@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bonebind Orator — `{1}{B}` 2/2 black Squirrel Warlock Bard.
 //! "{3}{B}, Exile this card from your graveyard: Return another target
 //! creature card from your graveyard to your hand."

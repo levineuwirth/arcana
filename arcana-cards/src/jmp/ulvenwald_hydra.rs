@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ulvenwald Hydra — `{4}{G}{G}` */* Hydra with Reach.
 //! Reach.
 //! "Ulvenwald Hydra's power and toughness are each equal to the number

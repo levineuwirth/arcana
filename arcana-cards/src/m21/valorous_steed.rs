@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valorous Steed — `{4}{W}` 3/3 Unicorn with Vigilance.
 //!
 //! * Vigilance.

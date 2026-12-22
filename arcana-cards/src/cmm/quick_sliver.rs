@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quick Sliver — `{1}{G}` 1/1 Creature — Sliver.
 //! Flash.
 //! Any player may cast Sliver spells as though they had flash (GAP —

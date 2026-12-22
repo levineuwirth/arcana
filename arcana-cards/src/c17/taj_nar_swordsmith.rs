@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taj-Nar Swordsmith — `{3}{W}` 2/3 Cat Soldier.
 //! "When this creature enters, you may pay {X}. If you do, search
 //! your library for an Equipment card with mana value X or less,

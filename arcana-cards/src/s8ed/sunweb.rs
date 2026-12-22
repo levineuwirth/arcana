@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunweb — `{3}{W}` 5/6 Wall with Flying and Defender.
 //!
 //! Oracle text:

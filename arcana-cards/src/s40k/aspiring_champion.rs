@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aspiring Champion — `{3}{R}` 3/3 red Astartes Warrior.
 //! Menace.
 //! Ruinous Ascension — When this creature deals combat damage to a player,

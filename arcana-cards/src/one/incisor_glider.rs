@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Incisor Glider — `{1}{W}` 1/3 Artifact Creature — Phyrexian Construct with
 //! Flying.
 //! "Corrupted — Whenever this creature attacks, if an opponent has three or

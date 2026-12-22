@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cavalcade of Calamity — `{1}{R}` enchantment.
 //! "Whenever a creature you control with power 1 or less attacks, this
 //! enchantment deals 1 damage to the player or planeswalker that

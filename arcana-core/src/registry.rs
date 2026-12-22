@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! [`CardRegistry`] — the static dispatch table for card behavior.
 //!
 //! Addendum Section 11 / Phase 1 Task #21. Depends on tasks 4

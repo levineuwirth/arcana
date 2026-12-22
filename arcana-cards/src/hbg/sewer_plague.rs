@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sewer Plague — `{2}{B}` instant. "Target creature an opponent
 //! controls perpetually gets -2/-2 and gains 'At the beginning of
 //! each upkeep, this creature perpetually gets -1/-1.'"

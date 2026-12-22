@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Topiary Lecturer — `{2}{G}` 1/2 Elf Druid.
 //! Increment (the "whenever you cast a spell, if the mana spent exceeds
 //! this creature's power or toughness, put a +1/+1 counter on it"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aphemia, the Cacophony — `{1}{B}` 2/1 Legendary Enchantment
 //! Creature — Harpy with Flying.
 //!

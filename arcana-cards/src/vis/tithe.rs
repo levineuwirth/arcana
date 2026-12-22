@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tithe — `{W}` instant. "Search your library for a Plains card. If
 //! target opponent controls more lands than you, you may search your
 //! library for an additional Plains card. Reveal those cards, put them

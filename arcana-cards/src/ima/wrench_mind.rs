@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrench Mind — `{B}{B}` sorcery. Target player discards two cards
 //! unless they discard an artifact card.
 

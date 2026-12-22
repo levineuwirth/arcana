@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cartographer's Hawk — `{1}{W}` 2/1 Bird with Flying.
 //! When this creature deals combat damage to a player who controls more lands
 //! than you, return it to its owner's hand. If you do, you may search your

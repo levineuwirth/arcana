@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lumbering Falls — BFZ creature-land. "This land enters tapped." "{T}: Add
 //! {G} or {U}." (The "{2}{G}{U}: becomes a 3/3 green-and-blue Elemental with
 //! hexproof until end of turn" animation is GAP'd — mana base + enters-tapped

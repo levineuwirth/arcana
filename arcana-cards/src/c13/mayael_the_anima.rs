@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mayael the Anima — `{R}{G}{W}` 2/3 Legendary Elf Shaman.
 //! `{3}{R}{G}{W}, {T}: Look at the top five cards of your library.
 //! You may put a creature card with power 5 or greater from among them onto the battlefield.

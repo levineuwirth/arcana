@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sami's Curiosity — `{G}` sorcery. "You gain 2 life. Create a Lander token.
 //! (It's an artifact with '{2}, {T}, Sacrifice this token: Search your library
 //! for a basic land card, put it onto the battlefield tapped, then shuffle.')"

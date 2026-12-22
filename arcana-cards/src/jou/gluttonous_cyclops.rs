@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gluttonous Cyclops — `{5}{R}` 5/4 red Cyclops.
 //! `{5}{R}{R}: Monstrosity 3.`
 //! GAP: Monstrosity keyword mechanic not listed in available keywords; using AddCounters as approximation.

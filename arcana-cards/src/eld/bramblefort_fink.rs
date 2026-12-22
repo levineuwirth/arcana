@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bramblefort Fink — `{1}{G}` 2/2 Ouphe.
 //! `{8}:` This creature has base power and toughness 10/10 until end of turn.
 //! Activate only if you control an Oko planeswalker.

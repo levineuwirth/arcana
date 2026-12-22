@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flavor Judge — `{1}{W}` 2/2 white Bird Advisor. "{T}: Choose target spell
 //! or ability that targets a permanent you control. Then ask a person outside
 //! the game if the story makes sense. If they say no, sacrifice this creature

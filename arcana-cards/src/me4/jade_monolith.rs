@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jade Monolith — `{4}` artifact.
 //! "{1}: The next time a source of your choice would deal damage to target
 //! creature this turn, that source deals that damage to you instead."

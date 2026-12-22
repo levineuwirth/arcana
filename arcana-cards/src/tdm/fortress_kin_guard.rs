@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fortress Kin-Guard — `{1}{W}` 1/2 white Dog Soldier.
 //! "When this creature enters, it endures 1. (Put a +1/+1 counter on it
 //! or create a 1/1 white Spirit creature token.)"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tin Street Hooligan — `{1}{R}` 2/1 red Creature — Goblin Rogue.
 //! "When this creature enters, if {G} was spent to cast it, destroy target artifact."
 //! GAP: "if {G} was spent to cast it" — mana-color-spent intervening-if not expressible.

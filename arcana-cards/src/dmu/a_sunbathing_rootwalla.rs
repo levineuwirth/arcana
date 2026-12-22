@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Sunbathing Rootwalla — `{1}{G}` 2/2 Lizard.
 //! Domain — `{1}{G}:` Until end of turn, this creature gets +1/+1 for each
 //! basic land type among lands you control. Activate only once each turn.

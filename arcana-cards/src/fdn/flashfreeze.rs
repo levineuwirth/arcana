@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flashfreeze — `{1}{U}` instant. "Counter target red or green spell."
 
 use arcana_core::effects::Effect;

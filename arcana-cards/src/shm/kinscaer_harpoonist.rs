@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kinscaer Harpoonist — `{3}{U}` 2/2 Kithkin Soldier with Flying.
 //! "Flying. Whenever this creature attacks, you may have target creature lose
 //! flying until end of turn."

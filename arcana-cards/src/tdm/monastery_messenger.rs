@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monastery Messenger — `{2/U}{2/R}{2/W}` 2/3 Bird Scout with Flying
 //! and Vigilance. "When this creature enters, put up to one target
 //! noncreature, nonland card from your graveyard on top of your

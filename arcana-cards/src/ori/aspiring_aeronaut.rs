@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aspiring Aeronaut — `{3}{U}` 1/2 Human Artificer.
 //! Flying.
 //! When this creature enters, create a 1/1 colorless Thopter artifact creature

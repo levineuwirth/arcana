@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Park Heights Pegasus — `{G}{W}` 2/1 Pegasus with Flying and Trample.
 //!
 //! Oracle:

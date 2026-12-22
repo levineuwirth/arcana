@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Narrow Escape — `{2}{W}` instant. "Return target permanent you control to
 //! its owner's hand. You gain 4 life."
 

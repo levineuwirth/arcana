@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyhunter Skirmisher — `{1}{W}{W}` 1/1 Cat Knight with Flying and
 //! Double Strike.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Embodiment of Agonies — `{1}{B}{B}` 0/0 Demon with Flying and Deathtouch.
 //! Enters with a +1/+1 counter for each different mana cost among nonland cards
 //! in your graveyard. (GAP — count of *distinct* mana costs in graveyard is not

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reclusive Artificer — `{2}{U}{R}` 2/3 Human Artificer (blue/red).
 //!
 //! Oracle:

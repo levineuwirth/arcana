@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deranged Hermit — `{3}{G}{G}` 1/1 Elf.
 //! Echo {3}{G}{G}; "When this creature enters, create four 1/1 green
 //! Squirrel creature tokens."; "Squirrel creatures get +1/+1."

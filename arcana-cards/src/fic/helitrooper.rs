@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Helitrooper — `{1}{W}` 1/2 Creature — Human Soldier with Flying.
 //!
 //! * Flying.

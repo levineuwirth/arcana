@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daggerfang Duo — `{2}{B}` 3/2 Rat Squirrel with Deathtouch.
 //! "When this creature enters, you may mill two cards."
 //!

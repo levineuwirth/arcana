@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cyclops Gladiator — `{1}{R}{R}{R}` 4/4 red Creature — Cyclops Warrior.
 //! "Whenever this creature attacks, you may have it deal damage equal to its power to target
 //! creature defending player controls. If you do, that creature deals damage equal to its power

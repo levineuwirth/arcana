@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heap Doll — `{1}` 1/1 colorless Artifact Creature — Scarecrow.
 //! "Sacrifice this creature: Exile target card from a graveyard."
 

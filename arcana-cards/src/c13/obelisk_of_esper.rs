@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obelisk of Esper — `{3}` artifact (Shards of Alara, 2008).
 //! "{T}: Add {W}, {U}, or {B}."
 

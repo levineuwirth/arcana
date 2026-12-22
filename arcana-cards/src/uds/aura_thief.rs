@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aura Thief — `{3}{U}` 2/2 Illusion with Flying.
 //! "When this creature dies, you gain control of all enchantments."
 //!

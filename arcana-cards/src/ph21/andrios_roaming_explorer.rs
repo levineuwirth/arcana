@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Andrios, Roaming Explorer — `{5}{G}` Legendary 4/3 Artifact Creature — Wizard.
 //!
 //! Rules text:

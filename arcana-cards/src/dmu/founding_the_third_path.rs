@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Founding the Third Path — `{1}{U}` blue Enchantment — Saga.
 //! Read ahead (not modeled).
 //! I — You may cast an instant or sorcery spell with MV 1 or 2 from your

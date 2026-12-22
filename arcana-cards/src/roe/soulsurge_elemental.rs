@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulsurge Elemental — `{3}{R}` */1 Creature — Elemental with First strike.
 //!
 //! * First strike.

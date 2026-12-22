@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Entropic Eidolon — `{3}{B}` 2/2 Spirit.
 //! "{B}, Sacrifice this creature: Target player loses 1 life and you gain 1
 //! life."

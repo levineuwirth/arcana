@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ugin, the Ineffable — `{6}` legendary planeswalker, starting loyalty 4.
 //! Subtype Ugin; colorless. (The static "Colorless spells you cast cost
 //! {2} less" is a continuous cost-reduction, not a loyalty ability — not

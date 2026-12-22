@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghitu Fire-Eater — `{2}{R}` 2/2 red Human Nomad.
 //! "{T}, Sacrifice this creature: It deals damage equal to its power to any target."
 

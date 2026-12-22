@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horned Loch-Whale // Lagoon Breach — `{4}{U}{U}` // `{1}{U}` blue Adventure creature.
 //! Creature: 6/6 Whale. Flash, Ward {2}.
 //! This creature enters tapped unless it's your turn.

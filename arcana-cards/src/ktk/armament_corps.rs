@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armament Corps — `{2}{W}{B}{G}` 4/4 black-green-white creature. "When this
 //! creature enters, distribute two +1/+1 counters among one or two target
 //! creatures you control."

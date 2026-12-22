@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adherent of Hope — `{1}{W}` 2/1 white Human Soldier creature.
 //! "At the beginning of combat on your turn, if you control a Basri planeswalker,
 //! put a +1/+1 counter on this creature."

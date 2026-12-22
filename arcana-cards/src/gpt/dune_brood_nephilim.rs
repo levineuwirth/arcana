@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dune-Brood Nephilim — `{B}{R}{G}{W}` 3/3 BRGW creature. "Whenever this
 //! creature deals combat damage to a player, create a 1/1 colorless Sand
 //! creature token for each land you control."

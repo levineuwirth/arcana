@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faerie Dreamthief — `{B}` 1/1 Faerie Warlock.
 //! Flying.
 //! When this creature enters, surveil 1.

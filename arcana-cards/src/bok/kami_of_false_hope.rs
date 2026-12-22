@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of False Hope — `{W}` 1/1 Creature — Spirit.
 //! Sacrifice this creature: Prevent all combat damage that would be dealt this turn.
 //! GAP: no Effect variant for "prevent all combat damage this turn".

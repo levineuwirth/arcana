@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Vigilantes — `{2}{R}` 2/2 red Creature — Dwarf.
 //! "Whenever this creature attacks and isn't blocked, you may have it deal
 //! damage equal to its power to target creature. If you do, this creature

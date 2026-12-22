@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rotting Regisaur — `{2}{B}` 7/6 black Zombie Dinosaur.
 //! "At the beginning of your upkeep, discard a card."
 

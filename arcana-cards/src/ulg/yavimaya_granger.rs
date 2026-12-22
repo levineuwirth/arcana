@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yavimaya Granger — `{2}{G}` 2/2 green Elf.
 //! Echo {2}{G}.
 //! When this creature enters, you may search your library for a basic land

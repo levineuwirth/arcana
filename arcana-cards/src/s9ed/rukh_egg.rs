@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rukh Egg — `{3}{R}` 0/3 red creature. "When this creature dies, create a
 //! 4/4 red Bird creature token with flying at the beginning of the next end
 //! step."

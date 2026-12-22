@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Irregular Cohort — `{2}{W}{W}` 2/2 Shapeshifter with Changeling.
 //!
 //! Oracle:

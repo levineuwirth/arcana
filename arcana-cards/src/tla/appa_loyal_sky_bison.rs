@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Appa, Loyal Sky Bison — `{4}{W}{W}` 4/4 Legendary Creature — Bison Ally.
 //! Flying.
 //! Whenever Appa enters or attacks, choose one —

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smokebraider — `{1}{R}` 1/1 red Elemental Shaman.
 //! "{T}: Add two mana in any combination of colors. Spend this mana only to cast Elemental spells
 //! or activate abilities of Elementals."

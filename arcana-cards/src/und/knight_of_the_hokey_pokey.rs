@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of the Hokey Pokey — `{W}{W}` 2/2 Knight with First strike.
 //! "{1}{W}, Do the Hokey Pokey: Prevent all damage a source of your
 //! choice would deal to this creature this turn."

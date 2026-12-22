@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Three Tree Scribe — `{1}{G}` 2/3 green Frog Druid. "Whenever this creature or
 //! another creature you control leaves the battlefield without dying, put a
 //! +1/+1 counter on target creature you control."

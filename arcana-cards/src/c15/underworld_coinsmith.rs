@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Underworld Coinsmith — `{W}{B}` 2/2 Enchantment Creature — Human Cleric (W/B).
 //! "Constellation — Whenever this creature or another enchantment you control
 //!  enters, you gain 1 life."

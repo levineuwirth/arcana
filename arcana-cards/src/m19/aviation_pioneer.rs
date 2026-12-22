@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aviation Pioneer — `{2}{U}` 1/2 blue creature (Human Artificer).
 //! "When this creature enters, create a 1/1 colorless Thopter artifact
 //! creature token with flying."

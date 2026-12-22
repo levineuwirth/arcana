@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summoner's Sending — `{1}{W}` enchantment.
 //! "At the beginning of your end step, you may exile target creature card
 //! from a graveyard. If you do, create a 1/1 white Spirit creature token

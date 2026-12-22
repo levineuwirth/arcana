@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whirlpool Warrior — `{2}{U}` 2/2 Merfolk Warrior.
 //! When this creature enters, shuffle the cards from your hand into your
 //! library, then draw that many cards.

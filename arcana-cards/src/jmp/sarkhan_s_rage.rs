@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarkhan's Rage — `{4}{R}` instant. "Sarkhan's Rage deals 5 damage to
 //! any target. If you control no Dragons, Sarkhan's Rage deals 2 damage
 //! to you."

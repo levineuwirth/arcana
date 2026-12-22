@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ornery Kudu — `{2}{G}` 3/4 green Antelope.
 //! "When this creature enters, put a -1/-1 counter on target creature you control."
 

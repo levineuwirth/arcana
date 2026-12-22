@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloud, Ex-SOLDIER — `{2}{R}{G}{W}` 4/4 Legendary Human Soldier Mercenary.
 //!
 //! * Haste — base keyword. (Treasure is an oracle mechanic, not a usable

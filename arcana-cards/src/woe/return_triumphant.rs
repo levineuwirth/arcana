@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Return Triumphant — `{1}{W}` sorcery. "Return target creature
 //! card with mana value 3 or less from your graveyard to the
 //! battlefield. Create a Young Hero Role token attached to it."

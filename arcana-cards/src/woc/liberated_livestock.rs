@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liberated Livestock — `{5}{W}` 4/6 white Cat Bird Ox. "When this
 //! creature dies, create a 1/1 white Cat creature token with lifelink,
 //! a 1/1 white Bird creature token with flying, and a 2/4 white Ox

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weapons Vendor — `{3}{W}` 2/2 Human Artificer.
 //! "When this creature enters, draw a card.
 //!  At the beginning of combat on your turn, if you control an Equipment, you

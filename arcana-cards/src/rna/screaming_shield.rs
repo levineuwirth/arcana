@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Screaming Shield — `{1}` artifact — Equipment.
 //! "Equipped creature gets +0/+3 and has '{2}, {T}: Target player mills
 //! three cards.' Equip `{3}`."

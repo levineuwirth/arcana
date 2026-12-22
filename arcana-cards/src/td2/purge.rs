@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Purge — `{1}{W}` instant. "Destroy target artifact creature or
 //! black creature. It can't be regenerated." Filter for "artifact
 //! creature OR black creature" via colors-or-type — we approximate by

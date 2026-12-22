@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tetzin, Gnome Champion // The Golden-Gear Colossus
 //! Front: `{U}{R}{W}` Legendary Artifact Creature — Gnome 2/2
 //! Whenever Tetzin or another double-faced artifact you control enters, mill three cards.

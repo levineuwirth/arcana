@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eden, Seat of the Sanctum — nonbasic land, subtype Town.
 //! "{T}: Add {C}." and "{5}, {T}: Mill two cards. Then you may
 //! sacrifice this land. When you do, return another target permanent

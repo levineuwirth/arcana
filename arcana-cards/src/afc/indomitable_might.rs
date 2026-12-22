@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Indomitable Might — `{3}{G}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets +3/+3.
 //!  Enchanted creature's controller may have it assign its combat damage as

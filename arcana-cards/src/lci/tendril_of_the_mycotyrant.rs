@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tendril of the Mycotyrant — `{1}{G}` 2/2 green Fungus Wizard. "{5}{G}{G}: Put
 //! seven +1/+1 counters on target noncreature land you control. It becomes a
 //! 0/0 Fungus creature with haste. It's still a land."

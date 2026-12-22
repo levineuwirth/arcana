@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Concentrate — `{2}{U}{U}` sorcery. "Draw three cards."
 
 use arcana_core::effects::Effect;

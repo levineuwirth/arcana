@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soldevi Golem — `{4}` 5/3 Artifact Creature — Golem.
 //!
 //! Oracle:

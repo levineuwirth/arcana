@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ceremonious Rejection — `{U}` instant. "Counter target colorless
 //! spell."
 

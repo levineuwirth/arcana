@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Omnibian — `{1}{G}{G}{U}` 3/3 green/blue Frog. "{T}: Target creature becomes a
 //! Frog with base power and toughness 3/3 until end of turn."
 

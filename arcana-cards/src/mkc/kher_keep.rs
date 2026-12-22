@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kher Keep — legendary nonbasic land.
 //! "{T}: Add {C}." and "{1}{R}, {T}: Create a 0/1 red Kobold creature
 //! token named Kobolds of Kher Keep."

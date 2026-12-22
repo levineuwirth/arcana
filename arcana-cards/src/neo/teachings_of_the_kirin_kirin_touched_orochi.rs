@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teachings of the Kirin // Kirin-Touched Orochi (transforming Saga).
 //!
 //! Front: Enchantment — Saga, {1}{G}, green.

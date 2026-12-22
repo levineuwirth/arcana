@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wanderwine Hub — land.
 //! "As this land enters, you may reveal a Merfolk card from your hand.
 //! If you don't, this land enters tapped." and "{T}: Add {W} or {U}."

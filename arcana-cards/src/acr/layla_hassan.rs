@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Layla Hassan — `{3}{W}` 3/4 Legendary Creature — Human Assassin. White.
 //! First strike.
 //! "When Layla Hassan enters and whenever one or more Assassins you

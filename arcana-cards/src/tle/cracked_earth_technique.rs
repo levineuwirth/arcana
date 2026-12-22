@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cracked Earth Technique — `{4}{G}` Sorcery — Lesson. "Earthbend 3,
 //! then earthbend 3. You gain 3 life."
 

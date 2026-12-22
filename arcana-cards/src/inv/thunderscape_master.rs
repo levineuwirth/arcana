@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunderscape Master — `{2}{R}{R}` 2/2 Human Wizard.
 //! {B}{B}, {T}: Target player loses 2 life and you gain 2 life.
 //! {G}{G}, {T}: Creatures you control get +2/+2 until end of turn.

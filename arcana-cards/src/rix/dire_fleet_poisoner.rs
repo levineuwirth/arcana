@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dire Fleet Poisoner — `{1}{B}` 2/2 Human Pirate with Flash and Deathtouch.
 //! "When this creature enters, target attacking Pirate you control gets +1/+1
 //! and gains deathtouch until end of turn."

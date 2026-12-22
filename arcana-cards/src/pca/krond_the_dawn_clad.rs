@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krond the Dawn-Clad — `{G}{G}{G}{W}{W}{W}` 6/6 Legendary Archon with
 //! Flying and Vigilance.
 //! Whenever Krond attacks, if it's enchanted, exile target permanent.

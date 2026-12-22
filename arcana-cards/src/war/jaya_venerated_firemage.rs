@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jaya, Venerated Firemage — `{4}{R}` Legendary Planeswalker — Jaya,
 //! starting loyalty 5.
 //!

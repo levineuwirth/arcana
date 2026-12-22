@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lathliss, Dragon Queen — `{4}{R}{R}` 6/6 Legendary Dragon.
 //! Flying.
 //! Whenever another nontoken Dragon you control enters, create a 5/5

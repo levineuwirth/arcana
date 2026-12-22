@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wayward Giant — `{4}{R}` 4/5 Giant with Menace.
 //! Eldritch Moon common; a large red Giant that requires two
 //! blockers to stop, making it hard to profitably chump-block.

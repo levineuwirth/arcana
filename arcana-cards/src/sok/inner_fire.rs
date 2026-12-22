@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inner Fire — `{3}{R}` sorcery. "Add {R} for each card in your
 //! hand."
 

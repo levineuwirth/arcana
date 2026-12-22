@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yavimaya Hollow — legendary land (Urza's Destiny, 1999).
 //! "{T}: Add {C}." and "{G}, {T}: Regenerate target creature."
 

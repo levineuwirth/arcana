@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vulpine Goliath — `{4}{G}{G}` 6/5 Fox with Trample.
 //! A large green fox that tramples over blockers, dealing
 //! excess combat damage to the defending player or planeswalker.

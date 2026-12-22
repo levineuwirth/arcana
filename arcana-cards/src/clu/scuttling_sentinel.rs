@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scuttling Sentinel — `{1}{G/U}{G/U}` 3/2 Crab Elf with Flash and
 //! Vigilance. "When this creature enters, put a +1/+1 counter on another
 //! target creature you control. Until end of turn, that creature becomes

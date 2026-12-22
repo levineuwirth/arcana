@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Argivian Blacksmith — `{1}{W}{W}` 2/2 Human Artificer.
 //! `{T}: Prevent the next 2 damage that would be dealt to target artifact creature this turn.`
 

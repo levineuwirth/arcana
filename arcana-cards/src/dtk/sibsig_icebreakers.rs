@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sibsig Icebreakers — `{2}{B}` 2/3 black Creature — Zombie.
 //! "When this creature enters, each player discards a card."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krakilin — `{X}{G}{G}` 0/0 green Creature — Beast.
 //! "This creature enters with X +1/+1 counters on it."
 //! "{1}{G}: Regenerate this creature."

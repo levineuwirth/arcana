@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! House Guildmage — `{U}{B}` 2/2 blue-black Human Wizard.
 //!
 //! Rules text:

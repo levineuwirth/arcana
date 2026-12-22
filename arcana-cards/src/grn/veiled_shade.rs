@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veiled Shade — `{2}{B}` 2/2 Shade.
 //! `{1}{B}: This creature gets +1/+1 until end of turn.`
 

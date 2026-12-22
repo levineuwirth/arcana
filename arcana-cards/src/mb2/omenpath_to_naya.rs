@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Omenpath to Naya — nonbasic land — Omenpath (Edge of Eternities
 //! adjacent). "Vanishing 4" and "{T}: Add {R}, {G}, or {W}."
 //! Vanishing is a fully implemented parametrized keyword; the

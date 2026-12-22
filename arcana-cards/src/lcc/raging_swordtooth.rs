@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raging Swordtooth — `{3}{R}{G}` 5/5 Dinosaur with Trample.
 //! Trample.
 //! When this creature enters, it deals 1 damage to each other creature.

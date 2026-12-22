@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squirrel Dealer — `{G}` 1/1 green Raccoon Lizard Bird. "When this
 //! creature enters, ask a person outside the game 'Do you like Squirrels?'
 //! If they do, create a 1/1 green Squirrel creature token."

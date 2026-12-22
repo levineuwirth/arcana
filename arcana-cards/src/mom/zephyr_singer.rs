@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zephyr Singer — `{2}{U}{U}` 3/4 blue Siren Pirate with Flying and
 //! Vigilance.
 //!

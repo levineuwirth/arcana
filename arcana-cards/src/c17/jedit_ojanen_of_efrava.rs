@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jedit Ojanen of Efrava — `{3}{G}{G}{G}` 5/5 Legendary Cat Warrior with
 //! Forestwalk.
 //!

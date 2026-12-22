@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistform Warchief — `{2}{U}` 1/3 Illusion.
 //!
 //! * Creature spells you cast that share a creature type with this

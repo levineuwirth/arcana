@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exosuit Savior — `{2}{W}` 2/2 Human Soldier with Flying.
 //!
 //! Oracle:

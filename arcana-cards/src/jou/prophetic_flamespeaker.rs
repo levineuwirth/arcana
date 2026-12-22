@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prophetic Flamespeaker — `{1}{R}{R}` 1/3 Human Shaman with Double
 //! strike and Trample.
 //!

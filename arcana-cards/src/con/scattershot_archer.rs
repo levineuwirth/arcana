@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scattershot Archer — `{G}` 1/2 green Elf Archer creature.
 //! "{T}: This creature deals 1 damage to each creature with flying."
 

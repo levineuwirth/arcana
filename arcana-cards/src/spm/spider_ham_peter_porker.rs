@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider-Ham, Peter Porker — `{1}{G}` 2/2 Legendary Spider Boar Hero.
 //! "When Spider-Ham enters, create a Food token. Animal May-Ham — Other
 //! Spiders, Boars, ... you control get +1/+1."

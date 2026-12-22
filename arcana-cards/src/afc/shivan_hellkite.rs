@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shivan Hellkite — `{5}{R}{R}` 5/5 Dragon with Flying.
 //! {1}{R}: This creature deals 1 damage to any target.
 

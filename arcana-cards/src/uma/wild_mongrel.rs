@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Mongrel — `{1}{G}` 2/2 green Dog.
 //! "Discard a card: This creature gets +1/+1 and becomes the color of your choice until end of turn."
 //! Discard-a-card cost modeled via `discard_other`.

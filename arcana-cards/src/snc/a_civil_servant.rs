@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Civil Servant — `{G}{W}` 2/3 green-white creature (Cat Citizen).
 //! "Whenever Civil Servant attacks, you may tap another untapped Citizen you
 //! control. If you do, Civil Servant gets +1/+0 and gains trample until end

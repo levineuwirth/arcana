@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Legion Warboss — `{2}{R}` 2/2 Goblin Soldier with Mentor.
 //! "At the beginning of combat on your turn, create a 1/1 red Goblin creature
 //! token. That token gains haste until end of turn and attacks this combat if

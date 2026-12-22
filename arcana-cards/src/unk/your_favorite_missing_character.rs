@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Your Favorite Missing Character — `{3}` 2/2 Legendary Creature.
 //! A deckbuilding "create your own character" card: during deckbuilding the
 //! player chooses two colors, up to three creature types, a new name, and ONE

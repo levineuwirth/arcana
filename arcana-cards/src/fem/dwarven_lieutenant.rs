@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Lieutenant — `{R}{R}` 1/2 Dwarf Soldier.
 //! `{1}{R}:` Target Dwarf creature gets +1/+0 until end of turn.
 

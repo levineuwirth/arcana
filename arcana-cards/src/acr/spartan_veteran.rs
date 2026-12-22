@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spartan Veteran — `{R}` 1/1 Creature — Human Soldier.
 //!
 //! * During your turn, this creature has first strike. — GAP: a

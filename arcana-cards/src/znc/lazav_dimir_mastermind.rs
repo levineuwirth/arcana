@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lazav, Dimir Mastermind — `{U}{U}{B}{B}` 3/3 Legendary Creature — Shapeshifter with
 //! Hexproof.
 //! "Whenever a creature card is put into an opponent's graveyard from anywhere, you may

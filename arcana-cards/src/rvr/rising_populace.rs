@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rising Populace — `{2}{W}` 2/2 white Human.
 //! "Whenever another creature or planeswalker you control dies, put a +1/+1
 //! counter on this creature."

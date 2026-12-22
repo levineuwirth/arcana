@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Casey & Raph, Hotheads — `{4}{R}` 4/4 Legendary Mutant Ninja Human
 //! Turtle.
 //! When Casey & Raph enter, choose one or both (each mode targets a

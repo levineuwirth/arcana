@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Double Deal — `{4}{R}` sorcery. "Choose another player. Double Deal
 //! deals 3 damage to that player. At the beginning of the first upkeep
 //! in your next game with that player, Double Deal deals 3 damage to

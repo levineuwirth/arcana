@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Self-Destruct — `{1}{R}` instant. "Target creature you control
 //! deals X damage to any other target and X damage to itself, where X
 //! is its power."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hammerhead Tyrant — `{4}{U}{U}` 6/6 Dragon with Flying. "Whenever
 //! you cast a spell, return up to one target nonland permanent an
 //! opponent controls with mana value <= that spell's mana value to its

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Redcap Melee — `{R}` instant. Deals 4 damage to target creature or
 //! planeswalker. If a nonred permanent is dealt damage this way, you
 //! sacrifice a land.

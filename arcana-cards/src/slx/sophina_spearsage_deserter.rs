@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sophina, Spearsage Deserter — `{2}{R}{W}` 4/4 Legendary Creature — Human Soldier.
 //! Menace.
 //! Whenever Sophina attacks, investigate once for each nontoken attacking creature.

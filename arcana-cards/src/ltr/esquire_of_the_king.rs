@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Esquire of the King — `{W}` 1/1 Human Soldier.
 //! `{4}{W}, {T}:` Creatures you control get +1/+1 until end of turn.
 //! This ability costs {2} less to activate if you control a legendary creature.

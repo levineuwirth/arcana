@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Canal Dredger — `{4}` 1/5 Artifact Creature — Construct.
 //! Draft this card face up. (Draft mechanic — GAP'd.)
 //! Each player passes the last card from each booster pack to a player

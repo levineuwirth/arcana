@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blistergrub — `{2}{B}` 2/2 Creature — Phyrexian Horror.
 //! Swampwalk.
 //! When this creature dies, each opponent loses 2 life.

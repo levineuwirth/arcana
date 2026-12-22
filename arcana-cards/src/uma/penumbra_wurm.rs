@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Penumbra Wurm — `{5}{G}{G}` 6/6 green Wurm with Trample.
 //!
 //! Oracle:

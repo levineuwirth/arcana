@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulquake — `{3}{U}{U}{B}{B}` sorcery. "Return all creatures on
 //! the battlefield and all creature cards in graveyards to their
 //! owners' hands."

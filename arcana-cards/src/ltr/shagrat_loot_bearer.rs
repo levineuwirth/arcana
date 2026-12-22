@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shagrat, Loot Bearer — `{2}{B}{R}` 4/4 legendary black/red Orc Soldier.
 //! "Whenever Shagrat attacks, attach up to one target Equipment to it.
 //! Then amass Orcs X, where X is the number of Equipment attached to

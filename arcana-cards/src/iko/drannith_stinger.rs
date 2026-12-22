@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drannith Stinger — `{1}{R}` 2/2 Human Wizard with Cycling {1}.
 //! "Whenever you cycle another card, this creature deals 1 damage to
 //!  each opponent."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Hourglass Coven — `{4}{B}{B}` 3/3 Legendary Hag Warlock.
 //! When The Hourglass Coven enters the battlefield, draft a card from The
 //! Hourglass Coven's spellbook twice, then put those cards onto the

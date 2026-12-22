@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Puresteel Angel — `{8}` 4/4 colorless Artifact Creature — Angel. Flying,
 //! Indestructible. When it enters, exile all artifacts that aren't colorless
 //! (the "isn't colorless / is colored" set is not expressible with the

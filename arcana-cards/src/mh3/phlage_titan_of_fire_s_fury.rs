@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phlage, Titan of Fire's Fury — `{1}{R}{W}` 6/6 Legendary Elder Giant.
 //! "When Phlage enters, sacrifice it unless it escaped.
 //!  Whenever Phlage enters or attacks, it deals 3 damage to any target and you

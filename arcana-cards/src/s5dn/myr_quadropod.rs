@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myr Quadropod — `{4}` 1/4 Artifact Creature — Myr.
 //! `{3}: Switch this creature's power and toughness until end of turn.`
 //! GAP: no Effect variant for "switch power/toughness" permanently or temporarily.

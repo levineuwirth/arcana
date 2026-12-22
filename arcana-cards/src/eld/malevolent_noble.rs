@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malevolent Noble — `{1}{B}` 2/2 black Human Noble.
 //! "{2}, Sacrifice an artifact or another creature: Put a +1/+1 counter on this creature."
 //! GAP: "Sacrifice an artifact or another creature" (specific types, not self) —

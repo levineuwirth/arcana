@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phoebe, Head of S.N.E.A.K. — `{1}{U}{B}` 2/3 Legendary Human Spy.
 //!
 //! * "Phoebe can't be blocked by creatures with flavor text." GAP: no flavor-text

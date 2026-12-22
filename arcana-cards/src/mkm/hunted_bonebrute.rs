@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hunted Bonebrute — `{2}{B}` 6/2 Skeleton Beast with Menace.
 //!
 //! * Menace — base keyword.

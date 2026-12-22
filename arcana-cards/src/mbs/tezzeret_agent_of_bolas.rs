@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tezzeret, Agent of Bolas — `{2}{U}{B}` Legendary Planeswalker — Tezzeret, loyalty 3.
 //!
 //! +1: Look at the top five cards of your library. You may reveal an artifact

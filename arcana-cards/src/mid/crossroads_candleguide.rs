@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crossroads Candleguide — `{4}` 3/4 Artifact Creature — Scarecrow.
 //! "When this creature enters, exile up to one target card from a
 //!  graveyard.

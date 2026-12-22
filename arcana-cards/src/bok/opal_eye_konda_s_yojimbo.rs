@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Opal-Eye, Konda's Yojimbo — `{1}{W}{W}` 1/4 Legendary Fox Samurai.
 //! Defender; Bushido 1.
 //! {T}: The next time a source of your choice would deal damage this turn,

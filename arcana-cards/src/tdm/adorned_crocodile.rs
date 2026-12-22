@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adorned Crocodile — `{4}{B}` 5/3 black Crocodile.
 //! "When this creature dies, create a 2/2 black Zombie Druid creature
 //! token."

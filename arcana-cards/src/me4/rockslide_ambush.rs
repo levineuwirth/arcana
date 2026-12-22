@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rockslide Ambush — `{1}{R}` sorcery. Deals damage to target creature
 //! equal to the number of Mountains you control.
 

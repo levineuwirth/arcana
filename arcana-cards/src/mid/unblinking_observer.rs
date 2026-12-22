@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unblinking Observer — `{1}{U}` 2/1 blue Homunculus.
 //! "{T}: Add {U}. Spend this mana only to pay a disturb cost or cast an instant or
 //! sorcery spell."

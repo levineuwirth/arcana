@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Durkwood Tracker — `{4}{G}` 4/3 green Giant. "{1}{G}, {T}: If this creature is
 //! on the battlefield, it deals damage equal to its power to target attacking
 //! creature. That creature deals damage equal to its power to this creature."

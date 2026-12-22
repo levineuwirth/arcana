@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Axegrinder Giant — vanilla 6/4 red creature for `{4}{R}{R}`.
 //! No abilities; pure stats. Creature types: Giant Warrior.
 

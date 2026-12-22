@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Despoiler of Souls — `{B}{B}` 3/1 Horror.
 //! "This creature can't block." — GAP (a permanent self-static "can't
 //! block" has no expressible attachment point in this card class — the

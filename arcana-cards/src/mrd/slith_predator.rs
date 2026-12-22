@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slith Predator — `{G}{G}` 1/1 green Slith with Trample.
 //! "Whenever this creature deals combat damage to a player, put a +1/+1
 //! counter on it."

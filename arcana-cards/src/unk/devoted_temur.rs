@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devoted Temur — `{2}{R}` 2/2 Orc Ranger.
 //! Haste.
 //! When this creature enters, target creature gets +X/+X until end of turn,

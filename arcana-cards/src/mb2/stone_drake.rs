@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stone Drake — `{3}{U}{B}` 4/4 Drake with Flying.
 //! "Flying
 //! When Stone Drake enters the battlefield, choose one —

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oasis — nonbasic land (Arabian Nights).
 //! "{T}: Prevent the next 1 damage that would be dealt to target
 //! creature this turn." A tap-only targeted prevention activation —

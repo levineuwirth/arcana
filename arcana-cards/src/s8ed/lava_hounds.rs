@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lava Hounds — `{2}{R}{R}` 4/4 Creature — Dog. Haste.
 //! "When this creature enters, it deals 4 damage to you."
 

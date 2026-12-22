@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barrage Ogre — `{3}{R}{R}` 3/3 red Ogre Warrior.
 //! "{T}, Sacrifice an artifact: This creature deals 2 damage to any target."
 //! GAP: Sacrifice an artifact (not self) as activation cost is not modeled in

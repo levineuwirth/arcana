@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skirsdag Supplicant — `{2}{B}` 2/3 Creature — Human Cleric.
 //! `{B}, {T}, Discard a card: Each player loses 2 life.`
 //! GAP: "Discard a card" as cost component — no discard-a-card ActivationCost field.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Genghis Frog — `{G}{U}` 1/3 Legendary Frog Mutant Rogue (G/U) with
 //! Trample.
 //!

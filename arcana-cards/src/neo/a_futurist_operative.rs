@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Futurist Operative — `{U}` 0/4 Creature — Human Ninja.
 //! "As long as Futurist Operative is tapped, it's a Human Citizen with base
 //! power and toughness 1/1 and can't be blocked."

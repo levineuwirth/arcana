@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Borderland Minotaur — vanilla 4/3 red creature for `{2}{R}{R}`. No
 //! abilities; pure stats. A Minotaur Warrior from Magic 2013.
 

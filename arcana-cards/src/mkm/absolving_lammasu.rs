@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Absolving Lammasu — `{4}{W}` 4/3 Lammasu with Flying.
 //! "When this creature enters, all suspected creatures are no longer
 //!  suspected."

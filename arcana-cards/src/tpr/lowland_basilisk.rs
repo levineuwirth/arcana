@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lowland Basilisk — `{2}{G}` 1/3 green Basilisk.
 //! "Whenever this creature deals damage to a creature, destroy that creature at end
 //! of combat."

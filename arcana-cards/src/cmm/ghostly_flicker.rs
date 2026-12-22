@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghostly Flicker — `{2}{U}` instant. "Exile two target artifacts,
 //! creatures, and/or lands you control, then return those cards to the
 //! battlefield under your control."

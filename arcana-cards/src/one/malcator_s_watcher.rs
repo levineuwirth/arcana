@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malcator's Watcher — `{1}{U}` 1/1 Artifact Creature — Phyrexian Drone.
 //! Flying, vigilance. "When this creature dies, draw a card."
 

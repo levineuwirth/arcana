@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mountain Bandit — `{R}` 1/1 Human Soldier Rogue with Haste.
 //!
 //! # Rules references

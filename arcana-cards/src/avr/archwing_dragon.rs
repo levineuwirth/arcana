@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archwing Dragon — `{2}{R}{R}` 4/4 Dragon with Flying and Haste.
 //! "At the beginning of the end step, return this creature to its owner's hand."
 

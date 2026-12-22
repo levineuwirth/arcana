@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daring Archaeologist — `{3}{W}` 3/3 Human Artificer.
 //! When this creature enters, you may return target artifact card from
 //! your graveyard to your hand.

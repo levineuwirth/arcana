@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toski, Bearer of Secrets — `{3}{G}` 1/1 Legendary Squirrel with Indestructible.
 //! "This spell can't be countered." (static, GAP). "Toski attacks each combat if
 //! able." — a SELF must-attack requirement (CR 508.1a), installed on ETB.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harvester Troll — `{3}{G}` 2/3 green creature (Troll).
 //! "When this creature enters, you may sacrifice a creature or land. If you
 //! do, put two +1/+1 counters on this creature."

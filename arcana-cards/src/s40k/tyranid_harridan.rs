@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyranid Harridan — `{4}{G}{U}` 4/4 Tyranid.
 //!
 //! * Flying, Ward {4} — base keywords.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Matter Reshaper — `{2}{C}` 3/2 Eldrazi (colorless).
 //! "When this creature dies, reveal the top card of your library. You may
 //!  put that card onto the battlefield if it's a permanent card with mana

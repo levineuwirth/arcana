@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vish Kal, Blood Arbiter — `{4}{W}{B}{B}` 5/5 Legendary Vampire with
 //! Flying and Lifelink.
 //! "Sacrifice a creature: Put X +1/+1 counters on Vish Kal, where X is the

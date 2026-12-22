@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lucius the Eternal — `{3}{B}{R}` 5/3 Legendary Astartes Warrior with Haste.
 //!
 //! Haste.

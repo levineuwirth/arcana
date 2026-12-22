@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swiftwing Assailant — `{3}{W}` 3/3 Bird Warrior.
 //! Flying.
 //! Start your engines! — GAP: the Speed mechanic is not in the usable

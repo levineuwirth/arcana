@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diplomatic Escort — `{1}{U}` 1/1 Creature — Human Spellshaper.
 //! `{U}, {T}, Discard a card: Counter target spell or ability that targets a creature.`
 //! GAP: "Discard a card" as cost — no discard-a-card ActivationCost field.

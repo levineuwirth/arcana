@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obscura Polymorphist — `{1}{W}{U}` 2/2 white/blue Octopus Wizard.
 //! "When this creature enters the battlefield, exile target creature. Its
 //! controller seeks a creature card."

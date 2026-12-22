@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Light-Paws, Emperor's Voice — `{1}{W}` 2/2 white Legendary Creature — Fox Advisor.
 //! "Whenever an Aura you control enters, if you cast it, you may search your
 //! library for an Aura card with mana value less than or equal to that Aura

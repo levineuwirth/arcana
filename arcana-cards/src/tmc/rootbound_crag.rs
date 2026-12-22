@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rootbound Crag — nonbasic land (Magic 2010, 2009).
 //! "This land enters tapped unless you control a Mountain or a Forest."
 //! / "{T}: Add {R} or {G}."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Altar of the Brood — `{1}` artifact.
 //! "Whenever another permanent you control enters, each opponent mills a card."
 //! The enters-trigger is a `TriggerCondition::ZoneChange` over permanents you

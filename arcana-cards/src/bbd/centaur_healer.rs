@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Centaur Healer — `{1}{G}{W}` 3/3 green-white Creature — Centaur Cleric.
 //! "When this creature enters, you gain 3 life."
 

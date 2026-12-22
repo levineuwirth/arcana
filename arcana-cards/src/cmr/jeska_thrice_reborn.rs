@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeska, Thrice Reborn — `{2}{R}` legendary planeswalker, starting
 //! loyalty 0 (she enters with a loyalty counter for each commander cast
 //! from the command zone this game — a bespoke ETB-loyalty that the fixed

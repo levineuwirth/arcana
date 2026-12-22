@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Time Beetle — `{1}{U}` 1/1 Creature — Alien Insect.
 //! Skulk.
 //! Parallel Universe — Whenever this creature deals combat damage to a player, time travel.

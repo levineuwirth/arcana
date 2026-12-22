@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dissolve — `{1}{U}{U}` instant. "Counter target spell. Scry 1."
 
 use arcana_core::effects::Effect;

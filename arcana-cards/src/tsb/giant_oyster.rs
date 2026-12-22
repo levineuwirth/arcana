@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Oyster — `{2}{U}{U}` 0/3 blue Oyster.
 //!
 //! * "You may choose not to untap this creature during your untap step."

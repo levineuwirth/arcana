@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Echoing Return — `{B}` sorcery. "Return target creature card and
 //! all other cards with the same name as that card from your
 //! graveyard to your hand."

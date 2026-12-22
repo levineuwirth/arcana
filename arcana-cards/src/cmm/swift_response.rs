@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swift Response — `{1}{W}` instant. "Destroy target tapped creature."
 
 use arcana_core::effects::Effect;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Puppet Strings — `{3}` artifact (Mercadian Masques, 1999).
 //! "{2}, {T}: You may tap or untap target creature."
 //! Modeled as TWO separately activatable abilities — one taps, one

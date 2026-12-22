@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Traveler's Cloak — `{2}{U}` enchantment — Aura.
 //! "Enchant creature. As this Aura enters, choose a land type. When this
 //!  Aura enters, draw a card. Enchanted creature has landwalk of the

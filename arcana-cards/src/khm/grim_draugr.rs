@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grim Draugr — `{2}{B}` 3/2 black Snow Creature — Zombie Berserker.
 //! `{1}{S}: This creature gets +1/+0 and gains menace until end of turn.`
 //! GAP: {S} (snow mana) not modeled in ManaCost; using {1} as cost approximation.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Hunger Tide Rises — `{2}{G}` green Enchantment — Saga.
 //! I, II, III — Create a 1/1 black and green Insect creature token.
 //! IV — Sacrifice any number of creatures. Search your library and/or graveyard

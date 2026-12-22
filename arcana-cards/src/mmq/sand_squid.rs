@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sand Squid — `{3}{U}` 2/2 Squid Beast.
 //!
 //! * Islandwalk — `KeywordAbility::Landwalk("Island")`.

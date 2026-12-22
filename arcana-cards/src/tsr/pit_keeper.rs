@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pit Keeper — `{1}{B}` 2/1 black creature. "When this creature enters, if
 //! you have four or more creature cards in your graveyard, you may return
 //! target creature card from your graveyard to your hand."

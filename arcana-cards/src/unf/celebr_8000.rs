@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celebr-8000 — `{5}` 3/3 Artifact Creature — Clown Robot with
 //! Flying, Lifelink, Indestructible, Vigilance, and Menace.
 //! "At the beginning of combat on your turn, roll two six-sided dice

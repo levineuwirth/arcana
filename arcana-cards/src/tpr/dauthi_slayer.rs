@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauthi Slayer — `{B}{B}` 2/2 Dauthi Soldier (B). Shadow.
 //! "This creature attacks each combat if able."
 //!

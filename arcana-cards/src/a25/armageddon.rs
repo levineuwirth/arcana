@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armageddon — `{3}{W}` sorcery. "Destroy all lands."
 
 use arcana_core::effects::Effect;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scaled Hulk — `{5}{G}` 4/4 green Spirit. "Whenever you cast a Spirit or
 //! Arcane spell, this creature gets +2/+2 until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilded Drake — `{1}{U}` 3/3 blue Drake.
 //! Flying. "When this creature enters, exchange control of this creature and up
 //! to one target creature an opponent controls. If you don't or can't make an

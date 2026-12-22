@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cao Cao, Lord of Wei — `{3}{B}{B}` 3/3 legendary black Human Soldier.
 //! "{T}: Target opponent discards two cards. Activate only during your
 //! turn, before attackers are declared."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radiant's Dragoons — `{3}{W}` 2/5 Human Soldier (white).
 //!
 //! * Echo {3}{W} — `Echo` is not in the engine's keyword surface, and its

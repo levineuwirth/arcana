@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wary Zone Guard — `{2}{G}` 3/3 Human Survivor.
 //!
 //! * Wary Zone Guard enters tapped. (GAP — no "enters tapped" self-replacement

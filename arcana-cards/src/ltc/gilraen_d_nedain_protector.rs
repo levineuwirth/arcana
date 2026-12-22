@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilraen, Dúnedain Protector — `{2}{W}` 2/3 Legendary white Human Noble.
 //! "{2}, {T}: Exile another target creature you control. You may return that card to the battlefield
 //! under its owner's control. If you don't, at the beginning of the next end step, return that card

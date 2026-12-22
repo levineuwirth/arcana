@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orcus, Prince of Undeath — `{X}{2}{B}{R}` 5/3 Legendary Demon.
 //! Flying, trample.
 //! When Orcus enters, choose one —

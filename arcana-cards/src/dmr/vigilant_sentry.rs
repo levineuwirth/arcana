@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vigilant Sentry — `{1}{W}{W}` 2/2 white Human Nomad.
 //! Threshold — "As long as there are seven or more cards in your graveyard,
 //! this creature gets +1/+1 and has '{T}: Target attacking or blocking

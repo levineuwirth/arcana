@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trystan, Callous Cultivator // Trystan, Penitent Culler —
 //! `{2}{G}` Legendary Elf Druid 3/4 creature (front) with Deathtouch.
 //!

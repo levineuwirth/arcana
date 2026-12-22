@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Careless Celebrant — `{1}{R}` 2/1 red Satyr Shaman.
 //! "When this creature dies, it deals 2 damage to target creature or
 //! planeswalker an opponent controls."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Acererak the Archlich — `{2}{B}` 5/5 Legendary Zombie Wizard.
 //!
 //! Oracle:

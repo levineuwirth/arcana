@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gods' Eye, Gate to the Reikai — Legendary Land.
 //! "{T}: Add {C}." and "When Gods' Eye is put into a graveyard from
 //! the battlefield, create a 1/1 colorless Spirit creature token."

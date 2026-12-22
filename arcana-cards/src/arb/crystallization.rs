@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crystallization — `{G/U}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack or block. When enchanted
 //!  creature becomes the target of a spell or ability, exile that creature."

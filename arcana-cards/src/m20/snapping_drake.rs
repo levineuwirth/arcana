@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snapping Drake — `{3}{U}` 3/2 Drake with Flying.
 //!
 //! # Rules references

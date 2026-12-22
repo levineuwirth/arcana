@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Momo, Playful Pet — `{W}` 1/1 Legendary Lemur Bat Ally (W).
 //!
 //! * Flying, vigilance.

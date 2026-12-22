@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormrider Spirit — `{4}{U}` 3/3 Spirit with Flash and Flying.
 //!
 //! Oracle:

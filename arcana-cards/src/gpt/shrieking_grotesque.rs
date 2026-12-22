@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shrieking Grotesque — `{2}{W}` 2/1 Gargoyle with Flying.
 //! "When this creature enters, if {B} was spent to cast it, target player
 //!  discards a card."

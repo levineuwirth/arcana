@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evershrike's Gift — `{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+0 and has flying.
 //!  {1}{W}, Blight 2: Return this card from your graveyard to your hand.

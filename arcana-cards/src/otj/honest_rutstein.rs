@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Honest Rutstein — `{1}{B}{G}` 3/2 Legendary Creature — Human Warlock.
 //! When Honest Rutstein enters, return target creature card from your
 //!   graveyard to your hand.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daily Regimen — `{W}` enchantment — Aura.
 //! "Enchant creature. {1}{W}: Put a +1/+1 counter on enchanted creature."
 //!

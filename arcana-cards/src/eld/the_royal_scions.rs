@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Royal Scions — `{1}{U}{R}` Legendary Planeswalker — Will Rowan.
 //! Printed starting loyalty 5 (CR 113.3c).
 //!

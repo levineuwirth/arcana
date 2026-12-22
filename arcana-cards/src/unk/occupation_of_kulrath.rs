@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Occupation of Kulrath — `{1}{R}` red Battle — Control Point.
 //! Enters with 3 defense counters.
 //! When this battle enters, you may discard a card. If you do, draw a card.

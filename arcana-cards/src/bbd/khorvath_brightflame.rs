@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Khorvath Brightflame — `{5}{R}` 3/4 Legendary Dragon.
 //!
 //! Oracle:

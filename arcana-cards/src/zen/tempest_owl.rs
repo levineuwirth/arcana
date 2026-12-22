@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tempest Owl — `{1}{U}` 1/2 Bird with Flying.
 //! Kicker {4}{U}; "When this creature enters, if it was kicked, tap up to
 //! three target permanents."

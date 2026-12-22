@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pulmonic Sliver — `{3}{W}{W}` 3/3 Creature — Sliver.
 //! "All Sliver creatures have flying.
 //!  All Slivers have 'If this permanent would be put into a graveyard, you may

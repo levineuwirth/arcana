@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hazoret, Godseeker — `{1}{R}` 5/3 legendary God with Indestructible and
 //! Haste.
 //! Start your engines! (speed mechanic).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! UI-agnostic interactive game session — the shared core for human play,
 //! reused as-is by the CLI now and a GUI later.
 //!

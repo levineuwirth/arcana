@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slash of Talons — `{W}` instant. "Slash of Talons deals 2 damage
 //! to target attacking or blocking creature." The combat-state
 //! restriction is enforced via

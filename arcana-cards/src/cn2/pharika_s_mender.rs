@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pharika's Mender — `{3}{B}{G}` 4/3 black/green Gorgon. "When this creature
 //! enters, you may return target creature or enchantment card from your
 //! graveyard to your hand."

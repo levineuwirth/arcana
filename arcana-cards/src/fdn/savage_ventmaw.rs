@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savage Ventmaw — `{4}{R}{G}` 4/4 red-green Dragon with Flying.
 //!
 //! "Flying

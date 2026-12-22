@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Predation Steward — `{1}{G}` 2/2 Phyrexian Elf Warrior (G).
 //! "This creature enters with two oil counters on it."
 //! `{2}{G}, {T}, Remove an oil counter from this creature: Target creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unified Will — `{1}{U}` instant. "Counter target spell if you
 //! control more creatures than that spell's controller." The compare-
 //! your-creature-count-to-the-spell-controller's predicate isn't a

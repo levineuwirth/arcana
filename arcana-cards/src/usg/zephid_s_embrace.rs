@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zephid's Embrace — `{2}{U}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2 and has flying and
 //!  shroud."

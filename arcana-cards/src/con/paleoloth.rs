@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paleoloth — `{4}{G}{G}` 5/5 green Creature — Beast.
 //! "Whenever another creature you control with power 5 or greater enters, you
 //! may return target creature card from your graveyard to your hand."

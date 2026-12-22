@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maze Rusher — `{5}{R}` 6/3 Elemental with Haste.
 //! "Multicolored creatures you control have haste."
 //!

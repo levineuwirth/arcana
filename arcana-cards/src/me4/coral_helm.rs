@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coral Helm — {3} artifact. "{3}, Discard a card at random: Target
 //! creature gets +2/+2 until end of turn."
 //!

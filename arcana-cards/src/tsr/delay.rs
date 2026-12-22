@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Delay — `{1}{U}` instant. "Counter target spell. If the spell is countered
 //! this way, exile it with three time counters on it instead of putting it
 //! into its owner's graveyard. If it doesn't have suspend, it gains suspend."

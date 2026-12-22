@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nyxborn Seaguard — vanilla 2/5 blue enchantment creature for `{2}{U}{U}`.
 //! No abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Living Lightning — `{3}{R}` 3/2 red creature. "When this creature dies,
 //! return target instant or sorcery card from your graveyard to your hand."
 

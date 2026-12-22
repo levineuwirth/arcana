@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caribou Range — `{2}{W}{W}` enchantment — Aura.
 //! "Enchant land you control.
 //!  Enchanted land has '{W}{W}, {T}: Create a 0/1 white Caribou creature token.'

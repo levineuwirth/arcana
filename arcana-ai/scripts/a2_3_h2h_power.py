@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """a2_3_h2h_power.py — planning power model for A2.3's step-3 head-to-head.
 
     uv run --no-project --with numpy python -I arcana-ai/scripts/a2_3_h2h_power.py check

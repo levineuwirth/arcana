@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shorecomber Crab — vanilla 0/4 blue creature for `{U}`.
 //! No abilities; pure stats.
 

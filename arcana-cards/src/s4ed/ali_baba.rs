@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ali Baba — `{R}` 1/1 Human Rogue.
 //! `{R}: Tap target Wall.`
 

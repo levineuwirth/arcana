@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armory of Iroas — `{2}` artifact — Equipment (Journey into Nyx,
 //! 2014). "Whenever equipped creature attacks, put a +1/+1 counter on
 //! it." and "Equip {2}".

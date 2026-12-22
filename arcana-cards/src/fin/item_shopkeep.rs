@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Item Shopkeep — `{1}{R}` 2/2 Human Citizen. "Whenever you attack,
 //! target attacking equipped creature gains menace until end of turn."
 //! Models the once-per-combat "you attack" trigger via the closest

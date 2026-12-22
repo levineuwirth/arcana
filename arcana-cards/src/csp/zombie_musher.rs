@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zombie Musher — `{3}{B}` 2/3 Snow Zombie.
 //! Snow swampwalk (snow landwalk — not the specific basic-land-type form);
 //! `{S}: Regenerate this creature.`

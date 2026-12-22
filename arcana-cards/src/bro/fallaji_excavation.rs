@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fallaji Excavation — `{3}{G}{G}` sorcery. "Create three tapped
 //! Powerstone tokens. You gain 3 life." GAP: tapped-on-creation and
 //! token activated mana ability ({T}: Add {C}, restricted) aren't in

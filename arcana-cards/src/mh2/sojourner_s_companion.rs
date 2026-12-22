@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sojourner's Companion — `{7}` 4/4 Artifact Creature — Salamander.
 //! Affinity for artifacts (GAP — not a usable KeywordAbility for this
 //! class). Artifact landcycling {2}.

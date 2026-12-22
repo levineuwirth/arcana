@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thoughtpicker Witch — `{B}` 1/1 black Human Wizard.
 //! "{1}, Sacrifice a creature: Look at the top two cards of target opponent's library,
 //! then exile one of them."

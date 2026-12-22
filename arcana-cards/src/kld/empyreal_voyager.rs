@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Empyreal Voyager — `{1}{G}{U}` 2/3 Vedalken Scout with Flying and Trample.
 //! "Whenever this creature deals combat damage to a player, you get that many
 //!  {E} (energy counters)."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Go Blank — `{2}{B}` sorcery. "Target player discards two cards.
 //! Then exile that player's graveyard."
 

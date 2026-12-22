@@ -7,6 +7,7 @@ name = "arcana"
 version = "0.1.0"
 description = "Arcana Engine — Magic: The Gathering rules engine for AI research"
 readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.24",

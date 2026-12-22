@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Incandescent Soulstoke — `{2}{R}` 2/2 Creature — Elemental Shaman.
 //!
 //! * Other Elemental creatures you control get +1/+1.

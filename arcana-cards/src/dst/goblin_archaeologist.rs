@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Archaeologist — `{1}{R}` 1/2 red Goblin Artificer.
 //! `{R}, {T}: Flip a coin. If you win the flip, destroy target artifact
 //! and untap this creature. If you lose the flip, sacrifice this

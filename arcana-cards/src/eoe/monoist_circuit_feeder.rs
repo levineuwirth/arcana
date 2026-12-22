@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monoist Circuit-Feeder — `{4}{B}{B}` 4/4 black Artifact Creature —
 //! Nautilus with Flying.
 //!

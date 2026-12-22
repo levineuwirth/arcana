@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindwrack Liege — `{3}{U/R}{U/R}{U/R}` 4/4 Horror (red/blue).
 //! "Other blue creatures you control get +1/+1."
 //! "Other red creatures you control get +1/+1."

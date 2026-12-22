@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hex — `{4}{B}{B}` sorcery. "Destroy six target creatures."
 
 use arcana_core::effects::Effect;

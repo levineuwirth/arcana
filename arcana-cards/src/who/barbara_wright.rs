@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barbara Wright — `{1}{W}` 1/3 Legendary Creature — Human Advisor.
 //! History Teacher (Sagas you control have read ahead) and
 //! Doctor's companion. Both are static/keyword abilities the engine

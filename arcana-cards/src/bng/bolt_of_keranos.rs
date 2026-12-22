@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bolt of Keranos — `{1}{R}{R}` sorcery. Deals 3 damage to any
 //! target. Scry 1.
 

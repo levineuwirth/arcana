@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Axebane Stag — vanilla 6/7 green creature for `{6}{G}`.
 //! No abilities; pure stats.
 

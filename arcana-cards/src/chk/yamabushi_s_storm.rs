@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yamabushi's Storm — `{1}{R}` sorcery. "Yamabushi's Storm deals 1
 //! damage to each creature. If a creature dealt damage this way would
 //! die this turn, exile it instead."

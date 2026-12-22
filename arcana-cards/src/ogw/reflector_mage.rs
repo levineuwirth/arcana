@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reflector Mage — `{1}{W}{U}` 2/3 white/blue Creature — Human Wizard.
 //! "When this creature enters, return target creature an opponent controls to its owner's hand.
 //! That creature's owner can't cast spells with the same name as that creature until your next turn."

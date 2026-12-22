@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riptide Mangler — `{1}{U}` 0/3 Creature — Beast.
 //! `{1}{U}: Change this creature's base power to target creature's power. (This effect lasts indefinitely.)`
 //! GAP: no Effect variant for "set base power to another creature's power" permanently.

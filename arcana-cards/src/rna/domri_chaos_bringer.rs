@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Domri, Chaos Bringer — `{2}{R}{G}` Legendary Planeswalker — Domri, starting loyalty 4.
 //!
 //! +1: Add {R} or {G}; if spent on a creature spell it gains riot.

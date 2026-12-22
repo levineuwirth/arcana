@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yavimaya Sapherd — `{2}{G}` 2/2 green Fungus creature. "When
 //! this creature enters, create a 1/1 green Saproling creature
 //! token." ETB token-creation trigger.

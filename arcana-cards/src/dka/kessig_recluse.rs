@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kessig Recluse — `{2}{G}{G}` 2/3 green Spider with Reach and Deathtouch.
 //! Both keywords are base characteristics; nothing beyond listing them is needed.
 

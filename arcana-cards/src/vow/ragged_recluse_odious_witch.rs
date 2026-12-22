@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ragged Recluse // Odious Witch — `{1}{B}` Creature — Human Peasant 2/1 (front) /
 //! Creature — Human Warlock (back). Transform.
 //!

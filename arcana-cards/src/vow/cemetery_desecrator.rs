@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cemetery Desecrator — `{4}{B}{B}` 4/4 Zombie with Menace.
 //!
 //! * Menace — base keyword.

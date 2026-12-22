@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brine Comber // Brinebound Gift — {1}{W}{U}
 //!
 //! Front: Creature — Spirit 1/1

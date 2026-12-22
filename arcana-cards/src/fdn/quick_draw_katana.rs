@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quick-Draw Katana — `{2}` artifact — Equipment.
 //! "During your turn, equipped creature gets +2/+0 and has first strike.
 //! Equip {2}"

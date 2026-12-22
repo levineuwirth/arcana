@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Once Upon a Time — `{1}{G}` instant. Its first-spell alternative cost
 //! keeps ordinary timing. Resolution looks at five cards and may take a
 //! creature or land, putting the rest on the bottom in a random order.

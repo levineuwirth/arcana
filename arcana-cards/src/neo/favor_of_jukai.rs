@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Favor of Jukai — `{3}{G}` enchantment — Aura.
 //! "Enchant artifact or creature. As long as enchanted permanent is a
 //! creature, it gets +3/+3 and has reach. Channel — {1}{G}, Discard this card:

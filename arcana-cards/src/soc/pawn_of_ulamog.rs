@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pawn of Ulamog — `{1}{B}{B}` 2/2 Vampire Shaman. "Whenever this creature
 //! or another nontoken creature you control dies, you may create a 0/1
 //! colorless Eldrazi Spawn creature token. It has 'Sacrifice this token:

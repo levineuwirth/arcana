@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Michelangelo, Improviser — `{3}{G}` 4/4 Legendary Mutant Ninja Turtle.
 //! Sneak {2}{G}{G} (alternative cast cost — GAP'd, no Sneak support).
 //! "Whenever Michelangelo deals combat damage to a player, you may put a

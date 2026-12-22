@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stoic Ephemera — `{2}{W}` 5/5 Spirit with Flying and Defender.
 //! "When this creature blocks, sacrifice it at end of combat."
 //!

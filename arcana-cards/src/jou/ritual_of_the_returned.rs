@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ritual of the Returned — `{3}{B}` instant. "Exile target creature
 //! card from your graveyard. Create a black Zombie creature token. Its
 //! power is equal to that card's power and its toughness is equal to

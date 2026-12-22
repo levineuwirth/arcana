@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreadwing — `{B}` 1/1 black Zombie. "{1}{U}{R}: This creature gets +3/+0
 //! and gains flying until end of turn."
 

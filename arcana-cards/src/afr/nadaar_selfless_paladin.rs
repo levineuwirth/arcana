@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nadaar, Selfless Paladin — `{2}{W}` 3/3 Legendary Creature — Dragon Knight.
 //! Vigilance.
 //! Whenever Nadaar enters or attacks, venture into the dungeon.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patchwork Automaton — `{2}` 1/1 Artifact Creature — Construct. Colorless.
 //! Ward {2}.
 //! "Whenever you cast an artifact spell, put a +1/+1 counter on this

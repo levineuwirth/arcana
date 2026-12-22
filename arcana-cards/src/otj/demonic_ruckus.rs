@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demonic Ruckus — `{1}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 and has menace and trample.
 //!  When this Aura is put into a graveyard from the battlefield, draw a card.

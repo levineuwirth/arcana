@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mardu Devotee — `{W}` 1/2 Human Scout.
 //! "When this creature enters, scry 2.
 //!  {1}: Add {R}, {W}, or {B}. Activate only once each turn."

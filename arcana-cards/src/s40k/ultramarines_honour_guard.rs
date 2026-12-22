@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ultramarines Honour Guard — `{3}{W}` 2/2 Astartes Warrior.
 //!
 //! * Squad {2} (… When this creature enters, create that many tokens that are

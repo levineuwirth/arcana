@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hollowborn Barghest — `{5}{B}{B}` 7/6 Creature — Demon Dog.
 //!
 //! * `At the beginning of your upkeep, if you have no cards in hand, each

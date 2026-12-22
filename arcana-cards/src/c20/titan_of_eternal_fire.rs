@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Titan of Eternal Fire — `{5}{R}` 5/6 red Giant.
 //! "Each Human creature you control has '{R}, {T}: This creature deals 1
 //! damage to any target.'"

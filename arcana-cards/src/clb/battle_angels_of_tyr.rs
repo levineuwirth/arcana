@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battle Angels of Tyr — `{2}{W}{W}` 4/4 Angel Knight.
 //!
 //! Oracle:

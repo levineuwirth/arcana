@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Miner's Bane — `{4}{R}{R}` 6/3 red Elemental. "{2}{R}: This creature gets
 //! +1/+0 and gains trample until end of turn."
 

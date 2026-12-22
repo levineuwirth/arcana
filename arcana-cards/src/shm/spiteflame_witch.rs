@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiteflame Witch — `{1}{B/R}` 2/1 black/red Elemental Shaman.
 //! "{B}{R}: Each player loses 1 life."
 

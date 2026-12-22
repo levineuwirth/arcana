@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boros Recruit — `{R/W}` 1/1 Goblin Soldier with First strike.
 
 use arcana_core::effects::KeywordAbility;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Medomai the Ageless — `{4}{W}{U}` 4/4 Legendary Sphinx with Flying.
 //! Whenever Medomai deals combat damage to a player, take an extra turn
 //! after this one.

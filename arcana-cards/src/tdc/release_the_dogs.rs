@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Release the Dogs — `{3}{W}` sorcery. "Create four 1/1 white Dog
 //! creature tokens."
 

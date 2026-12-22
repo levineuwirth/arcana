@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Unknown Wizard — `{2}{W}{U}{B}{R}{G}` 6/6 Legendary Human Wizard.
 //! Eminence — other playtest cards you cast cost {1} less (static: GAP).
 //! Whenever this enters or attacks, look at the top ten cards, you may put a

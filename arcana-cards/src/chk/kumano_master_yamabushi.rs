@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kumano, Master Yamabushi — `{3}{R}{R}` 4/4 Legendary Human Shaman.
 //! `{1}{R}: Kumano deals 1 damage to any target.`
 //! If a creature dealt damage by Kumano this turn would die, exile it instead.

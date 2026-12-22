@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tasseled Dromedary — vanilla 0/4 white creature for `{W}`.
 //! Camel with no abilities; pure stats.
 

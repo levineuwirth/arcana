@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exuberant Firestoker — `{2}{R}` 1/1 Human Druid Shaman.
 //! "At the beginning of your end step, if you control a creature with
 //! power 5 or greater, you may have this creature deal 2 damage to

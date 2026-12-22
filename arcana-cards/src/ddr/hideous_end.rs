@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hideous End — `{1}{B}{B}` instant. "Destroy target nonblack creature.
 //! Its controller loses 2 life."
 

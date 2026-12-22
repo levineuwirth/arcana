@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illusory Ambusher — `{4}{U}` 4/1 Cat Illusion with Flash.
 //! "Whenever this creature is dealt damage, draw that many cards."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flamewave Invoker — `{2}{R}` 2/2 Goblin Mutant. "{7}{R}: This
 //! creature deals 5 damage to target player or planeswalker." A single
 //! mana-cost activated ability dealing fixed damage.

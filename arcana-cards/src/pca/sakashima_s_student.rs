@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sakashima's Student — `{2}{U}{U}` 0/0 Human Ninja.
 //! "Ninjutsu {1}{U}. You may have this creature enter as a copy of any
 //! creature on the battlefield, except it's a Ninja in addition to its other

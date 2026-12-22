@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oubliette — `{1}{B}{B}` enchantment.
 //! "When this enchantment enters, target creature phases out until this
 //! enchantment leaves the battlefield. Tap that creature as it phases in

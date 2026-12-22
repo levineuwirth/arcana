@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snapping Sailback — `{4}{G}` 4/4 Dinosaur with Flash.
 //! "Enrage — Whenever this creature is dealt damage, put a +1/+1 counter on it."
 //!

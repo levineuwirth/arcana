@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unnatural Growth — `{1}{G}{G}{G}{G}` enchantment.
 //! "At the beginning of each combat, double the power and toughness of
 //! each creature you control until end of turn."

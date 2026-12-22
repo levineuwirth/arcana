@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fear of Going 0-2 Drop — `{1}{R}` 0/2 Enchantment Creature — Nightmare.
 //! "Whenever you cast a noncreature spell, this creature deals 1 damage to
 //! each opponent." Plus a static buff keyed on your match record.

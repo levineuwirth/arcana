@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Art of Tea — `{1}{G}` instant — Lesson. "Put a +1/+1 counter on
 //! up to one target creature you control. Create a Food token." The
 //! Food token's activated ability isn't expressible — token emitted

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lotusguard Disciple — `{2}{W}` 2/2 white Bird Cleric with Flying.
 //! "When this creature enters, target creature or Vehicle gains lifelink and
 //!  indestructible until end of turn."

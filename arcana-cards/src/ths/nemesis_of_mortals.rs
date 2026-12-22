@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nemesis of Mortals — `{4}{G}{G}` 5/5 Snake.
 //!
 //! Oracle:

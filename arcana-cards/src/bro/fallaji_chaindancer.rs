@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fallaji Chaindancer — `{3}{R}` 2/4 Human Soldier.
 //! `{2}: This creature gains double strike until end of turn.`
 

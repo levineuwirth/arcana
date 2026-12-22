@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peema Outrider — `{2}{G}{G}` 3/3 Creature — Elf Artificer.
 //!
 //! Oracle:

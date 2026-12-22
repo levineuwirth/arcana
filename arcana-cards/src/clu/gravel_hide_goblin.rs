@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gravel-Hide Goblin — `{1}{R}` 2/1 red Goblin Shaman. "{3}{G}: This creature
 //! gets +2/+2 until end of turn."
 

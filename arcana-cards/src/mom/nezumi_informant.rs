@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nezumi Informant — `{1}{B}` 1/1 black Rat Rogue creature.
 //! "When this creature enters, each opponent discards a card."
 

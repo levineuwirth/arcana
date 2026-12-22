@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anax and Cymede — `{1}{R}{W}` 3/2 Legendary Creature — Human Soldier.
 //! First strike, vigilance.
 //! Heroic — Whenever you cast a spell that targets Anax and Cymede,

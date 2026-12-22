@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Consecrate Land — `{W}` enchantment — Aura.
 //! "Enchant land. Enchanted land has indestructible and can't be enchanted by
 //!  other Auras."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gaea's Courser — `{4}{G}` 4/5 green Centaur Soldier.
 //! "Whenever this creature attacks, if there are three or more
 //! creature cards in your graveyard, draw a card."

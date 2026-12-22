@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tavern Ruffian // Tavern Smasher
 //!
 //! Front face: Creature — Human Warrior Werewolf {3}{R}, 2/5, red.

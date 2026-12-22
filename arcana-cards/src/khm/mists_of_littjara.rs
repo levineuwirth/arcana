@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mists of Littjara — `{1}{U}` enchantment — Aura.
 //! "Flash. Enchant creature or Vehicle. Enchanted creature gets -3/-0."
 //!

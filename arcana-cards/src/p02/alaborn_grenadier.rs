@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alaborn Grenadier — `{W}{W}` 2/2 Human Soldier with Vigilance.
 //! Portal Second Age common (1998); a disciplined white soldier who
 //! can attack and still be ready to defend, representing the steadfast

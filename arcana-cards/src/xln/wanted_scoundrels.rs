@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wanted Scoundrels — `{1}{B}` 4/3 black Human Pirate.
 //! "When this creature dies, target opponent creates two Treasure tokens."
 

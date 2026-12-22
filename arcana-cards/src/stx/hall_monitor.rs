@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hall Monitor — `{R}` 1/1 Lizard Shaman with Haste.
 //! "{1}{R}, {T}: Target creature can't block this turn."
 

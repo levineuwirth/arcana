@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crystal Fragments // Summon: Alexander — {W} Artifact — Equipment (front) /
 //! Enchantment Creature — Saga Construct (back). Transform TDFC.
 //!

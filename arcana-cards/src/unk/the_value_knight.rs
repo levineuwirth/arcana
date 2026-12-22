@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Value Knight — `{3}{U}` 1/1 Legendary Human Knight.
 //! "When The Value Knight enters the battlefield, create Syr Acha, a 1/1
 //!  legendary red artifact creature Food Knight token with an activated

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eager Trufflesnout — `{2}{G}` 4/2 Boar with Trample.
 //! "Whenever this creature deals combat damage to a player, create a Food
 //! token."

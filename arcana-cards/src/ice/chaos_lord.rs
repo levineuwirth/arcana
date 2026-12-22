@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chaos Lord — `{4}{R}{R}{R}` 7/7 Human with First strike.
 //! "At the beginning of your upkeep, target opponent gains control of
 //! this creature if the number of permanents is even."

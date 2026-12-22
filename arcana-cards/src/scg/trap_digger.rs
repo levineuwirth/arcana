@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trap Digger — `{3}{W}` 1/3 Human Soldier.
 //! "{2}{W}, {T}: Put a trap counter on target land you control.
 //!  Sacrifice a land with a trap counter on it: This creature deals 3 damage

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rogue's Passage — nonbasic land (Return to Ravnica, 2012).
 //! "{T}: Add {C}." and "{4}, {T}: Target creature can't be blocked
 //! this turn." The seed touchstone for the UtilityLand card-gen

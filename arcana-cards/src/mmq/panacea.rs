@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Panacea — `{4}` artifact.
 //! "{X}{X}, {T}: Prevent the next X damage that would be dealt to any
 //! target this turn."

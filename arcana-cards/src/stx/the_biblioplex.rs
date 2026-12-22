@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Biblioplex — nonbasic land.
 //! "{T}: Add {C}." and "{2}, {T}: Look at the top card of your library.
 //! If it's an instant or sorcery card, you may reveal it and put it into

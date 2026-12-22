@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aesthir Glider — `{3}` 2/1 colorless Artifact Creature Bird Construct with Flying.
 //! "This creature can't block." — a static combat restriction with no triggered/
 //! activated shape (ForbidBlocking is a targeted, duration-bound effect, not a

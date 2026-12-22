@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charix, the Raging Isle — `{2}{U}{U}` 0/17 Legendary Leviathan Crab.
 //!
 //! Oracle:

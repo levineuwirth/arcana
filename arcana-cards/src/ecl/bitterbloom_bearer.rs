@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bitterbloom Bearer — `{B}{B}` 1/1 Faerie Rogue with Flash and
 //! Flying. "At the beginning of your upkeep, you lose 1 life and
 //! create a 1/1 blue and black Faerie creature token with flying."

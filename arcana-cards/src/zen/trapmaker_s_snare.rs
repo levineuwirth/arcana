@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trapmaker's Snare — `{1}{U}` instant. "Search your library for a
 //! Trap card, reveal it, put it into your hand, then shuffle."
 

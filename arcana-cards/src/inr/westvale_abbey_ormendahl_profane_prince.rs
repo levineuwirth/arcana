@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Westvale Abbey // Ormendahl, Profane Prince (transforming DFC, layout "transform").
 //! Front (Westvale Abbey — Land):
 //!   {T}: Add {C}.

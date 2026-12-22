@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azra Smokeshaper — `{3}{B}` 3/3 Azra Ninja.
 //! Ninjutsu {1}{B}. (GAP — Ninjutsu is not in the supported KeywordAbility set.)
 //! When this creature enters, target creature you control gains indestructible

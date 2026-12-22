@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guan Yu, Sainted Warrior — `{3}{W}{W}` 3/5 Legendary Human Soldier
 //! Warrior with Horsemanship.
 //!

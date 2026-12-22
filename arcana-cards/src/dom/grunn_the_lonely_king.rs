@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grunn, the Lonely King — `{4}{G}{G}` 5/5 Legendary Ape Warrior.
 //! Kicker {3}. If kicked, enters with five +1/+1 counters. Whenever Grunn
 //! attacks alone, double its power and toughness until end of turn.

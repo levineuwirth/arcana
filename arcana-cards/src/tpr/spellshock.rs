@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spellshock — `{2}{R}` enchantment (Exodus).
 //! "Whenever a player casts a spell, this enchantment deals 2 damage
 //! to that player."

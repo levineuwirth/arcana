@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battered Golem — `{3}` 3/2 Artifact Creature — Golem.
 //! "This creature doesn't untap during your untap step."
 //! "Whenever an artifact enters, you may untap this creature."

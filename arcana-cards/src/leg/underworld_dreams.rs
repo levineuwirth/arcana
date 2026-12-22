@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Underworld Dreams — `{B}{B}{B}` enchantment (Legends, 1994).
 //! "Whenever an opponent draws a card, Underworld Dreams deals 1
 //! damage to them." The seed touchstone for the TriggeredEnchantment

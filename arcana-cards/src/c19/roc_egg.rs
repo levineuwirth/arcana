@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roc Egg — `{2}{W}` 0/3 Bird Egg with Defender.
 //! "When this creature dies, create a 3/3 white Bird creature token with
 //! flying."

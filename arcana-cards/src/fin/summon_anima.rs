@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Anima — `{4}{B}{B}` black Enchantment Creature — Saga Horror.
 //! Menace. 4/4. 4 chapters.
 //! I, II, III — Pain — You draw a card and you lose 1 life.

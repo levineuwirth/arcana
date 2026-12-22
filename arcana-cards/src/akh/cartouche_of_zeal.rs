@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cartouche of Zeal — `{R}` enchantment — Aura Cartouche.
 //! "Enchant creature you control. When this Aura enters, target creature can't
 //! block this turn. Enchanted creature gets +1/+1 and has haste."

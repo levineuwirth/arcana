@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Divining Duelist — `{2}{U}` 3/2 Creature — Merfolk Wizard.
 //! Flash. When this creature enters, choose one —
 //! • Tap target creature.

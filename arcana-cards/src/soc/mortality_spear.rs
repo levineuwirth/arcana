@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mortality Spear — `{2}{B}{G}` instant.
 //! "This spell costs {2} less to cast if you gained life this turn.
 //! Destroy target nonland permanent."

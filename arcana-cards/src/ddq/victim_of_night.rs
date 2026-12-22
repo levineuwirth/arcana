@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Victim of Night — `{B}{B}` instant. "Destroy target non-Vampire,
 //! non-Werewolf, non-Zombie creature."
 

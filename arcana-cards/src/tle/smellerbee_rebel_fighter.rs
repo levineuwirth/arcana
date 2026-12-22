@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smellerbee, Rebel Fighter — `{3}{R}` 3/3 Legendary Human Rebel Ally.
 //! First strike. Other creatures you control have haste. When Smellerbee
 //! attacks, you may discard your hand; if you do, draw cards equal to the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arms Depot — Artifact — Contraption (Unstable).
 //! "Whenever you crank this Contraption, put two +1/+1 counters on
 //! target creature."

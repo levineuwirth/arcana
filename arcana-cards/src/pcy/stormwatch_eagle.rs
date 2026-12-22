@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormwatch Eagle — `{3}{U}` 2/1 Bird.
 //! Flying.
 //! Sacrifice a land: Return this creature to its owner's hand.

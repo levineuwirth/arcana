@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! War-Trained Slasher — `{3}{R}` 4/3 Creature — Wolverine Dinosaur.
 //! Menace.
 //! Whenever this creature attacks a battle, double its power until end of turn.

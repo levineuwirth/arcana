@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cephalid Pathmage — `{2}{U}` 1/2 Octopus Wizard.
 //! "This creature can't be blocked." (GAP — a pure self static has no
 //! trigger/activation slot in this shape.)

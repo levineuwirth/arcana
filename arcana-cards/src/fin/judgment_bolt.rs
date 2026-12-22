@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Judgment Bolt — `{3}{R}` instant. "Judgment Bolt deals 5 damage to
 //! target creature and X damage to that creature's controller, where X
 //! is the number of Equipment you control."

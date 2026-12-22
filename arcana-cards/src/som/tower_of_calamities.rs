@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tower of Calamities — `{4}` artifact (Scars of Mirrodin, 2010).
 //! "{8}, {T}: This artifact deals 12 damage to target creature."
 //! Faithful: a single big activated ping resolved via

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Ochre Jelly — `{X}{G}` 0/0 Creature — Ooze.
 //!
 //! Oracle:

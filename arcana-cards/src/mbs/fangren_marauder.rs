@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fangren Marauder — `{5}{G}` 5/5 green Creature — Beast.
 //! "Whenever an artifact is put into a graveyard from the battlefield, you may
 //! gain 5 life."

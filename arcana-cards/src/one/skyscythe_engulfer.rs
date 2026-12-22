@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyscythe Engulfer — `{5}{G}` 6/5 Phyrexian Beast with Reach and
 //! Trample. The static "This creature can't be blocked by creatures
 //! with flying" is a filtered block restriction with no expressible

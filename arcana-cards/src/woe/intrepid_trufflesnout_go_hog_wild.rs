@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Intrepid Trufflesnout // Go Hog Wild — `{1}{G}` // `{1}{G}` green Adventure creature.
 //! Creature: 3/1 Boar. Whenever this creature attacks alone, create a Food token.
 //! Adventure (Go Hog Wild — Instant): Target creature gets +2/+2 until end of turn.

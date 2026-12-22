@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vengeful Dead — `{3}{B}` 3/2 black Zombie.
 //! "Whenever this creature or another Zombie dies, each opponent loses 1 life."
 

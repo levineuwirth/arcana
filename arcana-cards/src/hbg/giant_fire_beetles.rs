@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Fire Beetles — `{2}{R}` 2/2 Insect with Menace, Double Team, and Conjure.
 //! Alchemy card; has Menace (expressible) plus double team and conjure
 //! (digital-only mechanics not representable in the current keyword API).

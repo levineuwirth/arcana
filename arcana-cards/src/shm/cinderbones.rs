@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cinderbones — `{2}{B}` 1/1 Elemental Skeleton with Wither.
 //! "{1}{B}: Regenerate this creature."
 

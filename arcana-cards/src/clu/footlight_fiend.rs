@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Footlight Fiend — `{B/R}` 1/1 black/red Creature — Devil.
 //! When this creature dies, it deals 1 damage to any target.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alchemist's Gift — `{B}` instant. "Target creature gets +1/+1 and
 //! gains your choice of deathtouch or lifelink until end of turn."
 //! GAP: in-effect modal player choice between two keywords isn't in

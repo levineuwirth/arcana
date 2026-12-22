@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hornet Harasser — `{2}{B}{B}` 2/2 black Goblin Shaman.
 //! "When this creature dies, target creature gets -2/-2 until end of turn."
 

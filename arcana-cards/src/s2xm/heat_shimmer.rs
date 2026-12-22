@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heat Shimmer — `{2}{R}` sorcery. "Create a token that's a copy of
 //! target creature, except it has haste and \"At the beginning of the
 //! end step, exile this token.\""

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lyra Dawnbringer — `{3}{W}{W}` 5/5 Legendary Angel with Flying, First strike,
 //! Lifelink.
 //! "Other Angels you control get +1/+1 and have lifelink."

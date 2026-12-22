@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balduvian War-Makers — `{4}{R}` 3/3 Human Barbarian with Haste and Rampage 1.
 
 use arcana_core::effects::KeywordAbility;

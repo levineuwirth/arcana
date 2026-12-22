@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rorix Bladewing — `{3}{R}{R}{R}` 6/5 Legendary Dragon with Flying and Haste.
 //!
 //! # Rules references

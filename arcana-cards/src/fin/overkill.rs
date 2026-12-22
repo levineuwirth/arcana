@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overkill — `{2}{B}` instant. Target creature gets -0/-9999 until
 //! end of turn.
 

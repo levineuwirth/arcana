@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Growth Cycle — `{1}{G}` instant. "Target creature gets +3/+3 until
 //! end of turn. It gets an additional +2/+2 until end of turn for each
 //! card named Growth Cycle in your graveyard."

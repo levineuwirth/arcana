@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swarm Culler — `{3}{B}` 2/4 black Insect Warrior with Flying.
 //!
 //! * Flying.

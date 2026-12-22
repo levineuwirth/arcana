@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overt Operative — `{3}{B}` 2/3 Human Ninja Rigger with Menace.
 //!
 //! Oracle:

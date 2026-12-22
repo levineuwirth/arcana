@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reclaiming Vines — `{2}{G}{G}` sorcery. "Destroy target artifact,
 //! enchantment, or land."
 

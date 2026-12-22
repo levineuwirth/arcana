@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gluttonous Troll — `{2}{B}{G}` 3/3 Troll with Trample.
 //!
 //! * Trample. (Scryfall "Food" is a token tag, not a keyword.)

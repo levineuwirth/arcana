@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skittering Crustacean — `{2}{U}` 2/3 Crab.
 //! "{6}{U}: Monstrosity 4." (If this isn't monstrous, put four +1/+1
 //! counters on it and it becomes monstrous.)

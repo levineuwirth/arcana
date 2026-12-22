@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merrow Commerce — `{1}{U}` Kindred Enchantment — Merfolk.
 //! "At the beginning of your end step, untap all Merfolk you control."
 //!

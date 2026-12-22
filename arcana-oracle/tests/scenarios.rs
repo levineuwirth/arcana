@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Every scenario against the committed `expected.tsv`.
 
 use std::path::{Path, PathBuf};

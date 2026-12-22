@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kinjalli's Dawnrunner — `{2}{W}` 1/1 Human Scout.
 //! Double strike.
 //! When this creature enters, it explores.

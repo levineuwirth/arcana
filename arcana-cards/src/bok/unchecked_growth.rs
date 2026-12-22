@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unchecked Growth — `{2}{G}` Instant — Arcane. "Target creature
 //! gets +4/+4 until end of turn. If it's a Spirit, it gains trample
 //! until end of turn." We can deliver the +4/+4 and grant trample;

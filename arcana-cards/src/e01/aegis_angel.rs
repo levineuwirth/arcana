@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aegis Angel — `{4}{W}{W}` 5/5 white Angel with Flying.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unit and integration tests for `Effect::May` (CR 608.2d costless optional
 //! actions, CR 701.17b mill impossibility, CR 400.7 moved-source relinking,
 //! park-between-choices for multi-step branches, `ForEach::retargeted`,

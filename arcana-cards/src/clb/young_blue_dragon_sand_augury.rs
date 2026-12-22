@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Young Blue Dragon // Sand Augury — `{4}{U}` // `{1}{U}` blue Adventure creature.
 //! Creature: 3/3 Dragon. Flying.
 //! Adventure (Sand Augury — Sorcery): Scry 1, then draw a card.

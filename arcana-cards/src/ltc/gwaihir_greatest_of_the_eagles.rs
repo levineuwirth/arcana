@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gwaihir, Greatest of the Eagles — `{4}{W}` 5/5 Legendary Creature —
 //! Bird Noble with Flying.
 //! "Whenever Gwaihir attacks, target attacking creature gains flying until

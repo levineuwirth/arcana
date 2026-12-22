@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drelnoch — `{4}{U}` 3/3 blue creature. "Whenever this creature becomes
 //! blocked, you may draw two cards."
 

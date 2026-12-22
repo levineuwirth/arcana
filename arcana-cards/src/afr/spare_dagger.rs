@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spare Dagger — `{1}` artifact — Equipment.
 //! "Equipped creature gets +1/+0 and has 'Whenever this creature attacks,
 //! you may sacrifice Spare Dagger. When you do, this creature deals 1

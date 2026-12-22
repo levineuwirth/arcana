@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crosswinds — `{1}{G}` enchantment. "Creatures with flying get
 //! -2/-0."
 //!

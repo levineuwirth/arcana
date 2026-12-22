@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cryptic Command — `{1}{U}{U}{U}` instant, "Choose two — Counter target
 //! spell; return target permanent to its owner's hand; tap all creatures your
 //! opponents control; or draw a card."

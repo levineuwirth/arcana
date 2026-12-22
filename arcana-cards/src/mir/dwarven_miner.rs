@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Miner — `{1}{R}` 1/2 red Dwarf.
 //! "{2}{R}, {T}: Destroy target nonbasic land."
 

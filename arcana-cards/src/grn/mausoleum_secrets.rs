@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mausoleum Secrets — `{1}{B}` instant. "Undergrowth — Search your
 //! library for a black card with mana value less than or equal to the
 //! number of creature cards in your graveyard, reveal it, put it into

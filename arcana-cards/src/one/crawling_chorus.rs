@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crawling Chorus — `{W}` 1/1 white Phyrexian Horror.
 //! Toxic 1. "When this creature dies, create a 1/1 colorless Phyrexian Mite
 //! artifact creature token with toxic 1 and 'This token can't block.'"

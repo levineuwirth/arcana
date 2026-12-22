@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talruum Champion — `{4}{R}` 3/3 red Minotaur with First strike.
 //!
 //! * First strike — keyword.

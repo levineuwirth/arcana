@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crystal Quarry — nonbasic land (Odyssey, 2001).
 //! "{T}: Add {C}." and "{5}, {T}: Add {W}{U}{B}{R}{G}." A colorless mana
 //! ability plus a five-color filter ability (one AddMana with all five

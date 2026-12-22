@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tegwyll, Duke of Splendor — `{1}{U}{B}` 2/3 Legendary Faerie Noble.
 //!
 //! * Flying, deathtouch.

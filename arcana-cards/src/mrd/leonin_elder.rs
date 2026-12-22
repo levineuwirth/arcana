@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonin Elder — `{W}` 1/1 Creature — Cat Cleric.
 //! "Whenever an artifact enters, you may gain 1 life."
 

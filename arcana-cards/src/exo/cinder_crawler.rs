@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cinder Crawler — `{1}{R}` 1/2 Creature — Salamander.
 //! `{R}: This creature gets +1/+0 until end of turn. Activate only if this creature is blocked.`
 //! GAP: "activate only if this creature is blocked" — activation condition (blocked state) not modeled.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imaryll, Elfhame Elite — `{2}{G}{G}` 3/3 Legendary Elf Warrior (green).
 //! "Whenever Imaryll attacks, it gets +X/+X until end of turn, where X is the
 //!  number of other Elves you control."

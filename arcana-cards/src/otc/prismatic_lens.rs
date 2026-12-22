@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prismatic Lens — `{2}` artifact.
 //! "{T}: Add {C}." and "{1}, {T}: Add one mana of any color."
 //! The any-color filter ability is modeled as five separately

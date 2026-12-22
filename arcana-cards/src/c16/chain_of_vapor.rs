@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chain of Vapor — `{U}` instant. Return target nonland permanent to
 //! its owner's hand. That permanent's controller may sacrifice a land
 //! to copy this spell with a new target.

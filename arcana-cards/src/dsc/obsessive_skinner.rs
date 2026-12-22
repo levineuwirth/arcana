@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obsessive Skinner — `{1}{G}` 1/1 green Human Rogue.
 //!
 //! * Delirium — GAP: not an available KeywordAbility variant (the delirium

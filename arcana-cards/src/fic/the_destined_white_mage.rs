@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Destined White Mage — `{2}{W}` Legendary 2/3 Human Cleric with
 //! Lifelink.
 //!

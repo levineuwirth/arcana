@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quicksilver Geyser — `{4}{U}` instant. "Return up to two target
 //! nonland permanents to their owners' hands."
 

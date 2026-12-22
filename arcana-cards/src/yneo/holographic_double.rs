@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Holographic Double — `{U}` 1/1 blue Illusion.
 //! "{U}, Exile Holographic Double from your hand: Choose a creature card in your hand.
 //! Conjure a duplicate of it into your hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tine Shrike — `{3}{W}` 2/1 Phyrexian Bird with Flying and Infect.
 
 use arcana_core::effects::KeywordAbility;

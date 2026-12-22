@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lae'zel, Wrathful Warrior — `{3}{R}{W}` 3/6 Legendary Gith Warrior with
 //! Double strike.
 //! "When this creature enters or specializes, create two 1/1 white Soldier

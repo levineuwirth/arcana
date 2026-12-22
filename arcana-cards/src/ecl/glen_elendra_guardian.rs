@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glen Elendra Guardian — `{2}{U}` 3/4 Faerie Wizard.
 //! Flash, Flying.
 //! This creature enters with a -1/-1 counter on it.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slagstorm — `{1}{R}{R}` sorcery, "Choose one — Slagstorm deals 3 damage to
 //! each creature; or Slagstorm deals 3 damage to each player."
 

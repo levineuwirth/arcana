@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Optical Optimizer — artifact — Contraption (no mana cost).
 //! "Whenever you crank this Contraption, until end of turn, target
 //! creature becomes an artifact in addition to its other types and

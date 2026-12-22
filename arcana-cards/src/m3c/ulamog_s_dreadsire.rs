@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ulamog's Dreadsire — `{10}` 10/10 colorless Eldrazi with Vigilance.
 //! "Ward—Sacrifice a permanent with mana value 1 or greater."
 //! "{T}: Create a 10/10 colorless Eldrazi creature token."

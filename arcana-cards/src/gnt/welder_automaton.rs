@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Welder Automaton — `{2}` 2/1 Artifact Creature — Construct. Colorless.
 //! `{3}{R}: This creature deals 1 damage to each opponent.`
 

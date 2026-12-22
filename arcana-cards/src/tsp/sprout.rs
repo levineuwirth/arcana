@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sprout — `{G}` instant. "Create a 1/1 green Saproling creature
 //! token."
 

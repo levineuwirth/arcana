@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jukai Naturalist — `{G}{W}` 2/2 Enchantment Creature — Human Monk with
 //! Lifelink.
 //!

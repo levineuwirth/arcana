@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lyse Hext — `{1}{W}{U}` 2/2 Legendary Human Rebel Monk.
 //! Prowess — NOT in the usable KeywordAbility surface (GAP'd).
 //! "Noncreature spells you cast cost {1} less to cast." — a cost-reduction static,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kianne, Dean of Substance // Imbraham, Dean of Theory
 //!
 //! Front face: Legendary Creature — Elf Druid {2}{G} 2/2

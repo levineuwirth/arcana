@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colossus of the Blood Age — `{4}{R}{W}` 6/6 Artifact Creature — Construct.
 //!
 //! "When this creature enters, it deals 3 damage to each opponent and you

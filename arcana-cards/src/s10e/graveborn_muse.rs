@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Graveborn Muse — `{2}{B}{B}` 3/3 black Zombie Spirit.
 //! "At the beginning of your upkeep, you draw X cards and you lose X life,
 //! where X is the number of Zombies you control."

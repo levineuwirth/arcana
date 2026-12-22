@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Morningtide — `{1}{W}` sorcery. "Exile all graveyards."
 //! Gathers all graveyard object IDs across every player, then ForEach
 //! ExileFromGraveyard with NULL_OBJECT_ID as the per-iteration placeholder.

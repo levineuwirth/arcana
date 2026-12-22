@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illusionary Informant — `{1}{U}` 1/3 blue Bird Illusion with Flying.
 //!
 //! * Draft this card face up.  (GAP'd — draft-matters ability.)

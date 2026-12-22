@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flensing Raptor — `{2}{W}` 2/2 Phyrexian Bird with Flying and Toxic 1.
 //! "When this creature enters, another target creature you control with toxic
 //! gets +1/+1 and gains flying until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Watchwolf — vanilla 3/3 green-white creature for `{G}{W}`. No abilities;
 //! pure stats. A multicolor beater used as a combat test-case in the seed set.
 

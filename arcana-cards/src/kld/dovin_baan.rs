@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dovin Baan — `{2}{W}{U}` Legendary Planeswalker — Dovin, starting loyalty 3.
 //!
 //! +1: Until your next turn, up to one target creature gets -3/-0 and its

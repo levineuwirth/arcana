@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mondo Gecko — `{1}{U}{U}` 2/3 Legendary Lizard Mutant.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Postmortem Professor — `{1}{B}` 2/2 Zombie Warlock.
 //! 1. "This creature can't block." (GAP: no expressible static
 //!    "can't block" ability for the creature itself.)

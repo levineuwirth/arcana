@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Druid's Call — `{1}{G}` enchantment — Aura.
 //! "Enchant creature. Whenever enchanted creature is dealt damage, its
 //!  controller creates that many 1/1 green Squirrel creature tokens."

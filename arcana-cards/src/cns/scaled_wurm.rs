@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scaled Wurm — vanilla 7/6 green creature for `{7}{G}`. A
 //! Wurm with no abilities, pure stats.
 

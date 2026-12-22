@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firewing Phoenix — `{3}{R}` 4/2 Phoenix with Flying.
 //! "{1}{R}{R}{R}: Return this card from your graveyard to your hand."
 

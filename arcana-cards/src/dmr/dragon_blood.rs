@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Blood — `{3}` artifact (Scourge, 2003).
 //! "{3}, {T}: Put a +1/+1 counter on target creature."
 

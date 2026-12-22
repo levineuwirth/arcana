@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mischievous Mystic — `{1}{U}` 2/1 Human Wizard with Flying.
 //! "Whenever you draw your second card each turn, create a 1/1 blue
 //! Faerie creature token with flying."

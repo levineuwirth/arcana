@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sethron, Hurloon General — `{3}{R}{R}` 4/4 Legendary Creature — Minotaur
 //! Warrior (red).
 //!

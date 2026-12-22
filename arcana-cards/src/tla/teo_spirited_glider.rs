@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teo, Spirited Glider — `{3}{U}` 1/4 Legendary Human Pilot Ally.
 //! Flying.
 //! Whenever one or more creatures you control with flying attack, draw a

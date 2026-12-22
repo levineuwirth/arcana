@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Screeching Griffin — `{3}{W}` 2/2 Griffin.
 //! Flying.
 //! {R}: Target creature can't block this creature this turn.

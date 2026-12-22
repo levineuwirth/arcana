@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demogorgon's Clutches — `{2}{B}` sorcery. Target opponent discards two,
 //! mills two, and loses 2 life.
 

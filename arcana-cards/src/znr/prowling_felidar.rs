@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prowling Felidar — `{3}{W}` 2/3 Creature — Cat Beast.
 //!
 //! * Vigilance.

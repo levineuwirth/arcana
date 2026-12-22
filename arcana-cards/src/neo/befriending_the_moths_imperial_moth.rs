@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Befriending the Moths // Imperial Moth — {3}{W} white transforming Saga (CR 716 / 712).
 //!
 //! Front face (Befriending the Moths): Enchantment — Saga.

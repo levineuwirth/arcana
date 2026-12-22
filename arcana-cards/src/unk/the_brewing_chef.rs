@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Brewing Chef — `{2}{G}{W}{U}` 3/3 Legendary Human Chef.
 //! "When The Brewing Chef enters, look at the top six cards of your library. You
 //! may reveal a card from among them that creates a token and put it into your

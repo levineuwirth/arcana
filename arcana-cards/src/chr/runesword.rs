@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Runesword — `{6}` artifact (Chronicles, 1995).
 //! "{3}, {T}: Target attacking creature gets +2/+0 until end of turn.
 //! When that creature leaves the battlefield this turn, sacrifice this

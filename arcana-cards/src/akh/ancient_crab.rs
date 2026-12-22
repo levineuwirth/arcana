@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Crab — vanilla 1/5 blue creature for `{1}{U}{U}`. A
 //! Crab with no abilities, pure stats.
 

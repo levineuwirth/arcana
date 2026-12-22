@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sift — `{3}{U}` sorcery. "Draw three cards, then discard a card."
 
 use arcana_core::effects::{DiscardChoice, Effect};

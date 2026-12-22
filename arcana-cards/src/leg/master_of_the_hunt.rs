@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master of the Hunt — `{2}{G}{G}` 2/2 Creature — Human.
 //! `{2}{G}{G}: Create a 1/1 green Wolf creature token with "bands with other creatures named Wolves of the Hunt."`
 //! GAP: "bands with other creatures named X" — Banding (the keyword) is listed but the "bands with"

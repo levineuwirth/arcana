@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barbarian Riftcutter — `{4}{R}` 3/3 Human Barbarian.
 //! `{R}, Sacrifice this creature: Destroy target land.`
 

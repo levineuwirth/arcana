@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sawhorn Nemesis — `{3}{R}` 2/4 Creature — Dinosaur.
 //! "As this creature enters, choose a player. If a source would deal damage to
 //! the chosen player or a permanent they control, it deals double that damage

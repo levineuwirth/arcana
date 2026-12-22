@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Catalyst Elemental — `{2}{R}` 2/2 red Elemental.
 //! "Sacrifice this creature: Add {R}{R}."
 

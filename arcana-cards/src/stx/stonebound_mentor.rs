@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonebound Mentor — `{1}{R}{W}` 3/3 red/white Spirit Advisor. "Whenever
 //! one or more cards leave your graveyard, scry 1."
 //!

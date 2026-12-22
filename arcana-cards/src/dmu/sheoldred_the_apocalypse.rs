@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sheoldred, the Apocalypse — `{2}{B}{B}` 4/5 Legendary Phyrexian Praetor.
 //! Deathtouch. Whenever you draw a card, you gain 2 life. Whenever an
 //! opponent draws a card, they lose 2 life.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kor Aeronaut — `{W}{W}` 2/2 Kor Soldier with Flying.
 //!
 //! Oracle:

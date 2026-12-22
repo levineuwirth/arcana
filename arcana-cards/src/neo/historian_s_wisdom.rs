@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Historian's Wisdom — `{2}{G}` enchantment — Aura.
 //! "Enchant artifact or creature. When this Aura enters, if enchanted
 //! permanent is a creature with the greatest power among creatures, draw a

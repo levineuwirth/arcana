@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Etrata, Deadly Fugitive — `{1}{U}{B}` 1/4 Legendary Vampire Assassin with Deathtouch.
 //! "Face-down creatures you control have '{2}{U}{B}: Turn this creature face up.
 //!  If you can't, exile it, then you may cast the exiled card without paying its

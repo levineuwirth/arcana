@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mold Demon — `{5}{B}{B}` 6/6 black Fungus Demon. "When this creature
 //! enters, sacrifice it unless you sacrifice two Swamps."
 //!

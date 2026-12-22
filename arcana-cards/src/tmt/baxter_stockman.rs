@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baxter Stockman — `{3}{U}{R}` 3/3 Legendary Human Scientist (red/blue).
 //! "When Baxter Stockman enters, create a 1/1 colorless Robot artifact
 //! creature token.

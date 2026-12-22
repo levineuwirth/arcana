@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shrine Keeper — vanilla 2/2 white creature for `{W}{W}`.
 //! No abilities; pure stats.
 

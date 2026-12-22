@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cry of the Carnarium — `{1}{B}{B}` sorcery. "All creatures get
 //! -2/-2 until end of turn. Exile all creature cards in all
 //! graveyards that were put there from the battlefield this turn.

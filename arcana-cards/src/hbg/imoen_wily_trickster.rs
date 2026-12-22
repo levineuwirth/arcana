@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imoen, Wily Trickster — `{1}{U}{U}` 3/2 Legendary Human Rogue Wizard.
 //! "Imoen can't be blocked." (modeled as a self-applied CantBeBlocked
 //! while on the battlefield, installed by an ETB trigger).

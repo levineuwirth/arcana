@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anti-Venom, Horrifying Healer — `{W}{W}{W}{W}{W}` 5/5 Legendary
 //! Symbiote Hero.
 //! "When Anti-Venom enters, if he was cast, return target creature card

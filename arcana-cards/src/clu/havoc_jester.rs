@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Havoc Jester — `{4}{R}` 5/5 red Devil.
 //! "Whenever you sacrifice a permanent, this creature deals 1 damage to any
 //! target."

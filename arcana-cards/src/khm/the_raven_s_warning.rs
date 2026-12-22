@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Raven's Warning — `{1}{W}{U}` white/blue Enchantment — Saga.
 //! I — Create a 1/1 blue Bird creature token with flying. You gain 2 life.
 //! II — Whenever one or more creatures you control with flying deal combat

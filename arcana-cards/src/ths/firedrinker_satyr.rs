@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firedrinker Satyr — `{R}` 2/1 Satyr Shaman.
 //! Whenever it is dealt damage, it deals that much damage to you.
 //! `{1}{R}: This creature gets +1/+0 until end of turn and deals 1 damage to

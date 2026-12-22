@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zendikar Rising (ZNR) — September 2020. Canonical printing for
 //! Tangled Florahedron // Tangled Vale, the seed's touchstone for
 //! CR 712.4 Modal Double-Faced Card (MDFC): a creature front face

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Fenrir — `{2}{G}` Enchantment Creature — Saga Wolf (3/2)
 //!
 //! I (Crescent Fang) — Search library for a basic land, put it onto battlefield tapped.

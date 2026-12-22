@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steel Leaf Paladin — `{4}{G}{W}` 4/4 Elf Knight with First strike.
 //!
 //! * First strike — keyword line.

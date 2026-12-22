@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eyes of the Beholder — `{4}{B}{B}` instant. "Target creature gets
 //! -11/-11 until end of turn."
 

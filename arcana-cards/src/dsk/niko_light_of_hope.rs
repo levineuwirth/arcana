@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Niko, Light of Hope — `{2}{W}{U}` 3/4 Legendary Human Wizard.
 //! ETB: create two Shard enchantment tokens ("{2}, Sacrifice this
 //! token: Scry 1, then draw a card.").

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Strixhaven-Lorwyn Rover — `{4}` 3/3 Legendary Artifact Creature — Construct.
 //! "Before the game begins, choose a Strixhaven college and a Lorwyn creature type.
 //!  This card has the color identity of the college chosen this way.

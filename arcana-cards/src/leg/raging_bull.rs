@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raging Bull — vanilla 2/2 red creature for `{2}{R}`. An Ox with no
 //! abilities; pure stats representing an angry, charging bull.
 

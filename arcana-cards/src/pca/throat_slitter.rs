@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Throat Slitter — `{4}{B}` 2/2 Creature — Rat Ninja.
 //! Ninjutsu {2}{B}.
 //! "Whenever this creature deals combat damage to a player, destroy

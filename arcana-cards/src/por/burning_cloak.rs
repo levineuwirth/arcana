@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burning Cloak — `{R}` sorcery. "Target creature gets +2/+0 until
 //! end of turn. Burning Cloak deals 2 damage to that creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! District Guide — `{2}{G}` 2/2 Elf Scout. "When this creature
 //! enters, you may search your library for a basic land card or
 //! Gate card, reveal it, put it into your hand, then shuffle."

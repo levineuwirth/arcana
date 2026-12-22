@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boreal Outrider — `{2}{G}` 3/2 green Snow Elf Warrior.
 //! "Whenever you cast a creature spell, if {S} of any of that spell's colors was
 //! spent to cast it, that creature enters with an additional +1/+1 counter on it."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evolving Adaptive — `{G}` 0/0 Phyrexian Warrior.
 //!
 //! * This creature enters with an oil counter on it.

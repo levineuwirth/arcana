@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Museum Nightwatch — `{3}{W}` 3/2 Creature — Centaur Soldier.
 //!
 //! * "When this creature dies, create a 2/2 white and blue Detective creature

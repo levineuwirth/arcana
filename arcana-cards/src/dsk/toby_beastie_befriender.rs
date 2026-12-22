@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toby, Beastie Befriender — `{2}{W}` 1/1 Legendary Creature — Human Wizard.
 //! "When Toby enters, create a 4/4 white Beast creature token with 'This token
 //! can't attack or block alone.'" "As long as you control four or more creature

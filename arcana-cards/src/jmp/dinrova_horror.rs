@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dinrova Horror — `{4}{U}{B}` 4/4 blue-black creature. "When this creature
 //! enters, return target permanent to its owner's hand, then that player
 //! discards a card."

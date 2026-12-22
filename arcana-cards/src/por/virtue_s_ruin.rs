@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Virtue's Ruin — `{2}{B}` sorcery. "Destroy all white creatures."
 
 use arcana_core::effects::Effect;

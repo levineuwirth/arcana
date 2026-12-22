@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Winter, Cynical Opportunist — `{2}{B}{G}` 2/5 Legendary Human Warlock.
 //! Deathtouch.
 //! "Whenever Winter attacks, mill three cards."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Double Take — `{3}{U}{U}` instant. "Choose another player. You
 //! draw two cards. At the beginning of the first upkeep in your next
 //! game with that player, you draw two cards." Cross-game memory is

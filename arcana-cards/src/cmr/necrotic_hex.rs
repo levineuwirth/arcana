@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necrotic Hex — `{6}{B}` sorcery. "Each player sacrifices six creatures of
 //! their choice. You create six tapped 2/2 black Zombie creature tokens."
 

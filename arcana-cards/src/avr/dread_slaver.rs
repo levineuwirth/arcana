@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dread Slaver — `{3}{B}{B}` 3/5 black Zombie Horror. "Whenever a creature dealt
 //! damage by this creature this turn dies, return it to the battlefield under your
 //! control. That creature is a black Zombie in addition to its other colors and types."

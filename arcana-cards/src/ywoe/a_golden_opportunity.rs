@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A Golden Opportunity — `{2}{G}` green Enchantment — Saga.
 //! I — Conjure a card named Gilded Goose onto the battlefield.
 //! II, III — You may tap an untapped Bird and sacrifice an artifact. If you

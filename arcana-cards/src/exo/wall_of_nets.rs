@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Nets — `{1}{W}{W}` 0/7 Wall with Defender.
 //! Defender.
 //! At end of combat, exile all creatures blocked by this creature.

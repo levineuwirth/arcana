@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Tyranny — `{U}{B}{R}` enchantment (Planeshift, 2001).
 //! "Whenever a player draws a card, that player loses 2 life unless
 //! they pay {2}."

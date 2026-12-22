@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crypt Angel — `{4}{B}` 3/3 black Angel.
 //! Flying, protection from white.
 //! When this creature enters, return target blue or red creature card

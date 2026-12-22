@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Force Away — `{1}{U}` Instant.
 //! "Return target creature to its owner's hand.
 //! Ferocious — If you control a creature with power 4 or greater, you may draw a card. If you do, discard a card."

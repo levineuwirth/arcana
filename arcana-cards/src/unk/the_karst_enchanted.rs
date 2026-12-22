@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Karst, Enchanted — `{2}{U}{G}` 4/4 Legendary blue/green Enchantment Creature
 //! — Elemental. "{3}{U}, {T}, Sacrifice another creature: Search your library for up
 //! to four cards that don't share a mana value, power, toughness, or card type with

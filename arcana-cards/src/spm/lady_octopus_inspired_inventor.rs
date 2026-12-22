@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lady Octopus, Inspired Inventor — `{U}` 0/2 Legendary Human Scientist Villain.
 //! Whenever you draw your first or second card each turn, put an ingenuity counter on her.
 //! {T}: You may cast an artifact spell from your hand with mana value <= the number of

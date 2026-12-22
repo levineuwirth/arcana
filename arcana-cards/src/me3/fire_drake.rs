@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Drake — `{1}{R}{R}` 1/2 Drake with Flying.
 //! "{R}: This creature gets +1/+0 until end of turn. Activate only once each
 //!  turn."

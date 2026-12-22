@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul-Shackled Zombie — `{3}{B}` 4/2 black Zombie.
 //! "When this creature enters, exile up to two target cards from a
 //! single graveyard. If at least one creature card was exiled this

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tishana's Tidebinder — `{2}{U}` 3/2 blue Merfolk Wizard with Flash.
 //!
 //! * Flash — keyword line.

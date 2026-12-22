@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Powerstone Engineer — `{1}{W}` 2/1 Human Artificer. "When this
 //! creature dies, create a tapped Powerstone token." (Powerstone is
 //! a colorless artifact token with `{T}: Add {C}`-restricted-mana.)

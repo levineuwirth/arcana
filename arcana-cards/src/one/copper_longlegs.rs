@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Copper Longlegs — `{1}{G}` 1/3 Phyrexian Spider with Reach.
 //!
 //! * Reach.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crimson Roc — `{4}{R}` 2/2 Bird with Flying.
 //! Flying
 //! Whenever this creature blocks a creature without flying, this creature

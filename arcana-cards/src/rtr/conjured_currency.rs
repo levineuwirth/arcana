@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conjured Currency — `{5}{U}` enchantment.
 //! "At the beginning of your upkeep, you may exchange control of this
 //! enchantment and target permanent you neither own nor control."

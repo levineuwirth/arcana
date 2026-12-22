@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talara's Bane — `{1}{B}` sorcery. "Target opponent reveals their hand.
 //! You choose a green or white creature card from it. You gain life equal
 //! to that creature card's toughness, then that player discards that card."

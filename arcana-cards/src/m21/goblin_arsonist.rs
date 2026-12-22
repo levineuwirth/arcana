@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Arsonist — `{R}` 1/1 red Goblin Shaman.
 //! "When this creature dies, you may have it deal 1 damage to any target."
 

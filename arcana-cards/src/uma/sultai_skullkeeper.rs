@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sultai Skullkeeper — `{1}{U}` 2/1 blue Snake Shaman creature.
 //! "When this creature enters, mill two cards."
 

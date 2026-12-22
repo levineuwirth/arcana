@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblinslide — `{2}{R}` enchantment.
 //! "Whenever you cast a noncreature spell, you may pay {1}. If you do,
 //! create a 1/1 red Goblin creature token with haste."

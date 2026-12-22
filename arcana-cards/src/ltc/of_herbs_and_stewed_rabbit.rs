@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Of Herbs and Stewed Rabbit — `{2}{W}` white Enchantment — Saga.
 //! I — Put a +1/+1 counter on up to one target creature. Create a Food token.
 //! II — Draw a card. Create a Food token.

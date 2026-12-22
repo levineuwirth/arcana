@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Accursed Horde — `{3}{B}` 3/3 black Zombie.
 //! "{1}{B}: Target attacking Zombie gains indestructible until end of turn."
 

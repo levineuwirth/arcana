@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shrill Howler // Howling Chorus — `{2}{G}` Werewolf Horror creature 3/1.
 //! Front: Creatures with power less than this creature's power can't block it.
 //!        {5}{G}: Transform this creature.

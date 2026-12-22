@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Intrepid Paleontologist — `{1}{G}` 2/2 Human Druid.
 //!
 //! * GAP (activated): "{T}: Add one mana of any color." — `Effect::AddMana`

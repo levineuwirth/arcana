@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scouting Hawk — `{2}{W}` 1/1 Bird with Flying.
 //! "Flying
 //!  Keen Sight — When this creature enters, if an opponent controls more

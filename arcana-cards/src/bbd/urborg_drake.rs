@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urborg Drake — `{1}{U}{B}` 2/3 Drake with Flying.
 //! "This creature attacks each combat if able."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodshot Trainee — `{3}{R}` 2/3 red Goblin Warrior. "{T}: This creature deals
 //! 4 damage to target creature. Activate only if this creature's power is 4 or
 //! greater."

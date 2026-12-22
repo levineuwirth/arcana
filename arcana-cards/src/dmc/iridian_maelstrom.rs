@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iridian Maelstrom — `{W}{U}{B}{R}{G}` sorcery, "Destroy each creature
 //! that isn't all colors."
 //!

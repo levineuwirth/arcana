@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunder Dragon — `{5}{R}{R}` 5/5 Dragon with Flying.
 //!
 //! Oracle:

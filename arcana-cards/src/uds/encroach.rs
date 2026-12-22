@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Encroach — `{B}` sorcery. "Target player reveals their hand. You
 //! choose a nonbasic land card from it. That player discards that
 //! card."

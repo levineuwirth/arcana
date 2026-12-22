@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maze Behemoth — `{5}{G}` 5/4 green Elemental with Trample.
 //! "Multicolored creatures you control have trample." is a static
 //! continuous anthem-style ability granting a keyword to a filtered

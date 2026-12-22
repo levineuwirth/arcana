@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myr Prototype — `{5}` 2/2 Artifact Creature — Myr.
 //! "At the beginning of your upkeep, put a +1/+1 counter on this creature.
 //!  This creature can't attack or block unless you pay {1} for each +1/+1

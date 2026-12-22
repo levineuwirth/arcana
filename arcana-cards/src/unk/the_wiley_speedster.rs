@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Wiley Speedster — `{3}{R}` 3/2 legendary red Human Artificer.
 //!
 //! * At the beginning of combat on your turn, choose one —

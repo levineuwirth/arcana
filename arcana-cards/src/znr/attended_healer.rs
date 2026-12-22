@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Attended Healer — `{3}{W}` 2/3 Kor Cleric.
 //! "Whenever you gain life for the first time each turn, create a 1/1
 //! white Cat creature token."

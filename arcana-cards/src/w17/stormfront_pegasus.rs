@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormfront Pegasus — `{1}{W}` 2/1 Pegasus with Flying.
 //! Common from Magic 2011 (2010); an aggressive two-drop white flier
 //! with fragile toughness, suited for aerial pressure.

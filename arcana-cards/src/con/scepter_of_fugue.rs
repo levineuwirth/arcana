@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scepter of Fugue — {B}{B} artifact. "{1}{B}, {T}: Target player
 //! discards a card. Activate only during your turn."
 //!

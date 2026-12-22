@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tranquility — `{2}{G}` sorcery. "Destroy all enchantments."
 
 use arcana_core::effects::Effect;

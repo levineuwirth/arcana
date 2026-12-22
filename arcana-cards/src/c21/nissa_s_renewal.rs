@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nissa's Renewal — `{5}{G}` sorcery. "Search your library for up to three
 //! basic land cards, put them onto the battlefield tapped, then shuffle. You
 //! gain 7 life."

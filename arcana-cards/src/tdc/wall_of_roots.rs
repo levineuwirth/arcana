@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Roots — `{1}{G}` 0/5 Creature — Plant Wall.
 //! Defender.
 //! Put a -0/-1 counter on this creature: Add {G}. Activate only once each turn.

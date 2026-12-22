@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savai Thundermane — `{R}{W}` 3/2 red/white Elemental Cat. "Whenever you cycle a
 //! card, you may pay {2}. When you do, this creature deals 2 damage to target
 //! creature and you gain 2 life."

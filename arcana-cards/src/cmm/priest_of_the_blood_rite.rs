@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Priest of the Blood Rite — `{3}{B}{B}` 2/2 Creature — Human Cleric.
 //! "When this creature enters, create a 5/5 black Demon creature token
 //! with flying."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Time of Heroes — `{1}{W}` enchantment. "Each creature you control
 //! with a level counter on it gets +2/+2."
 //!

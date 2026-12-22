@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! King Narfi's Betrayal — `{1}{U}{B}` blue/black Enchantment — Saga.
 //! I — Each player mills four cards. Then you may exile a creature or planeswalker card from each graveyard.
 //! II, III — Until end of turn, you may cast spells from cards exiled with this Saga, any mana color.

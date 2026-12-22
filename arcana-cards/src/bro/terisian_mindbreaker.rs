@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terisian Mindbreaker — `{7}` 6/4 Artifact Creature — Juggernaut.
 //! Whenever this creature attacks, defending player mills half their
 //! library, rounded up.

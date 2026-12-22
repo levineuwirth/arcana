@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Botanical Sanctum — nonbasic land (Kaladesh).
 //! "This land enters tapped unless you control two or fewer other lands."
 //! and "{T}: Add {G} or {U}." The fast-land condition ("unless you

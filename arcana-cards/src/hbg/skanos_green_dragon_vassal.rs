@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skanos, Green Dragon Vassal — `{4}{G}{G}` 6/6 Legendary Dragon Ranger with
 //! Vigilance. "Whenever Skanos attacks, untap another target attacking creature. It
 //! gets +X/+0 until end of turn, where X is Skanos's power." Target restriction to

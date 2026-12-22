@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tenured Inkcaster — `{4}{B}` 2/2 Vampire Warlock.
 //! "When this creature enters, put a +1/+1 counter on target creature."
 //! "Whenever a creature you control with a +1/+1 counter on it attacks,

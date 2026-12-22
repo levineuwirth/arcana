@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hystrodon — `{4}{G}` 3/4 Beast with Trample.
 //! "Whenever this creature deals combat damage to a player, you may
 //! draw a card." Morph {1}{G}{G} is not modeled.

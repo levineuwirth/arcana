@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Splitskin Doll — `{1}{W}` 2/1 Artifact Creature — Toy.
 //! "When this creature enters, draw a card. Then discard a card unless you control another creature with power 2 or less."
 

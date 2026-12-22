@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarkhan Vol — `{2}{R}{G}` Legendary Planeswalker — Sarkhan, starting
 //! loyalty 4.
 //!

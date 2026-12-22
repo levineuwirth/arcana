@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Warhawk — `{4}{W}` 2/2 Bird Soldier with Amplify 1 and Flying.
 //!
 //! * "Amplify 1 (As this creature enters, put a +1/+1 counter on it for

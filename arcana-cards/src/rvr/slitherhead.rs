@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slitherhead — `{B/G}` 1/1 Plant Zombie with Scavenge `{0}`.
 //! A creeping hybrid organism whose remains strengthen other creatures for free.
 //!

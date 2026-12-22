@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvenking's Harper — `{1}{U}` 2/2 Elf Bard.
 //! "{4}{U}: Target creature can't be blocked this turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spike Hatcher — `{6}{G}` 0/0 Spike.
 //!
 //! Oracle:

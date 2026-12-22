@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sorin, Vengeful Bloodlord — `{2}{W}{B}` Legendary Planeswalker — Sorin, starting loyalty 4.
 //!
 //! Static: "During your turn, creatures and planeswalkers you control have

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boros Swiftblade — `{R}{W}` 1/2 Human Soldier with Double Strike.
 //! Ravnica: City of Guilds uncommon (2005); the defining Boros guild
 //! creature, representing a swift warrior who deals damage both before

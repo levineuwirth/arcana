@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Regress — `{2}{U}` instant. "Return target permanent to its owner's
 //! hand."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murder of Crows — `{3}{U}{U}` 4/4 Creature — Bird.
 //!
 //! Flying

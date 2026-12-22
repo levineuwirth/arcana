@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corrupt Official — `{4}{B}` 3/1 black Human Minion.
 //! "{2}{B}: Regenerate this creature. Whenever this creature becomes
 //! blocked, defending player discards a card at random."

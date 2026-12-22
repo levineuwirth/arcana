@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oona's Gatewarden — `{U/B}` 2/1 black/blue Faerie Soldier.
 //!
 //! * Defender, Flying, Wither — all keyword-line abilities (no triggered or

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wandering Troubadour — `{3}{G}` 4/2 green Dragon Bard. "At the
 //! beginning of your end step, if you had a land enter the battlefield
 //! under your control this turn, venture into the dungeon."

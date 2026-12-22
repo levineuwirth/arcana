@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kuro, Pitlord — `{6}{B}{B}{B}` 9/9 Legendary Demon Spirit.
 //! "At the beginning of your upkeep, sacrifice Kuro unless you pay {B}{B}{B}{B}.
 //!  Pay 1 life: Target creature gets -1/-1 until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nettling Curse — `{2}{B}` enchantment — Aura.
 //! "Enchant creature. Whenever enchanted creature attacks or blocks, its
 //!  controller loses 3 life. {1}{R}: Enchanted creature attacks this turn

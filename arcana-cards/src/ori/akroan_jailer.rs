@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akroan Jailer — `{W}` 1/1 white Human Soldier.
 //! "{2}{W}, {T}: Tap target creature."
 

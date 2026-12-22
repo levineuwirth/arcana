@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Renegade Demon — vanilla 5/3 black creature for `{3}{B}{B}`.
 //! A Demon with no abilities; pure stats.
 

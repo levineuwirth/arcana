@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Resilient Wanderer — `{2}{W}{W}` 2/3 Human Nomad.
 //! "First strike.
 //!  Discard a card: This creature gains protection from the color of your

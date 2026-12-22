@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treefolk Healer — `{4}{G}` 2/3 green Treefolk Cleric.
 //! `{2}{W}, {T}: Prevent the next 2 damage that would be dealt to any
 //! target this turn.`

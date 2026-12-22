@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nim Shambler — `{2}{B}{B}` 2/1 Creature — Zombie.
 //! "This creature gets +1/+0 for each artifact you control."
 //! "Sacrifice a creature: Regenerate this creature."

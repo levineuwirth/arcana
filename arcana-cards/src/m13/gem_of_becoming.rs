@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gem of Becoming — `{3}` artifact (Magic 2013).
 //! "{3}, {T}, Sacrifice this artifact: Search your library for an
 //! Island card, a Swamp card, and a Mountain card. Reveal those cards,

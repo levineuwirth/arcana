@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mountain Valley — nonbasic land.
 //! "This land enters tapped." and "{T}, Sacrifice this land: Search your
 //! library for a Mountain or Forest card, put it onto the battlefield, then

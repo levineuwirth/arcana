@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ivy Seer — `{3}{G}` 1/1 green Elf Wizard.
 //! `{2}{G}, {T}: Reveal any number of green cards in your hand. Target
 //! creature gets +X/+X until end of turn, where X is the number of

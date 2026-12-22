@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Verdant Outrider — `{2}{G}` 4/2 green Human Knight.
 //! "{1}{G}: This creature can't be blocked by creatures with power 2 or less
 //! this turn."

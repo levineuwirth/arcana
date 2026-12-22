@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Professor Dellian Fel — `{2}{B}{G}` Legendary Planeswalker — Dellian, starting loyalty 4.
 //!
 //! +2: You gain 3 life.

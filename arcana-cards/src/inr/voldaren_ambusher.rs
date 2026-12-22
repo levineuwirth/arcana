@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voldaren Ambusher — `{2}{R}` 2/2 red Creature — Vampire Archer.
 //! "When this creature enters, if an opponent lost life this turn, it deals X
 //! damage to up to one target creature or planeswalker, where X is the number

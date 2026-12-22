@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Shiva — `{3}{U}{U}` blue Enchantment Creature — Saga Elemental. 4/5. 3 chapters.
 //! I, II — Heavenly Strike — Tap target creature an opponent controls. Put a stun counter on it.
 //! III — Diamond Dust — Draw a card for each tapped creature your opponents control.

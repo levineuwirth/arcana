@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shatterskull Charger — `{1}{R}{R}` 4/3 Giant Warrior.
 //!
 //! Kicker {2}. (GAP — Kicker is not a modeled KeywordAbility / cost.)

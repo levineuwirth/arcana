@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Delver of Secrets // Insectile Aberration (transforming DFC, layout "transform")
 //!
 //! Front face: Delver of Secrets — {U} Creature — Human Wizard, 1/1.

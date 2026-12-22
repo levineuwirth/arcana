@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meletis Charlatan — `{2}{U}` 2/3 blue Human Wizard.
 //! `{2}{U}, {T}: The controller of target instant or sorcery spell copies it. That player may choose new targets for the copy.`
 

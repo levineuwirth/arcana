@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suspicious Bookcase — `{2}` 0/4 Artifact Creature — Wall.
 //! Defender.
 //! {3}, {T}: Target creature can't be blocked this turn.

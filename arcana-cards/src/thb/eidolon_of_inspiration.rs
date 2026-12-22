@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eidolon of Inspiration — `{1}{W}{W}` 2/2 Enchantment Creature — Spirit.
 //! "At the beginning of combat on your turn, target creature you control gets +2/+0 until end of turn."
 

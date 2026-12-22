@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carpet of Flowers — `{G}` enchantment.
 //! "At the beginning of each of your main phases, if you haven't added
 //! mana with this ability this turn, you may add X mana of any one color,

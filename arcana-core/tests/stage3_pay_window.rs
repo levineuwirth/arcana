@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5cd: a player asked for mana while a spell or ability resolves may
 //! activate mana abilities before answering (CR 605.3a, 608.2g). The
 //! activations are the asked player's, whoever holds priority; each leaves

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawning Angel — `{4}{W}` 3/2 white Angel with Flying.
 //! "When this creature enters, you gain 4 life."
 

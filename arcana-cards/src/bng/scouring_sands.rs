@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scouring Sands — `{1}{R}` sorcery. "Scouring Sands deals 1 damage
 //! to each creature your opponents control. Scry 1."
 

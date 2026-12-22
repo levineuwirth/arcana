@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sworn Defender — `{2}{W}{W}` 1/3 white Human Knight.
 //! "{1}: This creature's power becomes the toughness of target creature blocking or being blocked
 //! by this creature minus 1 until end of turn, and its toughness becomes 1 plus the power of

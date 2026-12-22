@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Wandering Minstrel — `{G}{U}` 1/3 legendary Human Bard.
 //! "Lands you control enter untapped." (a static replacement — GAP'd.)
 //! "The Minstrel's Ballad — At the beginning of combat on your turn, if

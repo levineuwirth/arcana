@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jackhammer — `{1}{R}` artifact — Equipment.
 //! "Equipped creature gets +2/+0. Equip {2}." The +2/+0 static is
 //! installed via an ETB [`ContinuousEffect::attached_pt`]; the Equip

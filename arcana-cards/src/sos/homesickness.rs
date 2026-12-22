@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Homesickness — `{4}{U}{U}` instant. "Target player draws two
 //! cards. Tap up to two target creatures. Put a stun counter on each
 //! of them."

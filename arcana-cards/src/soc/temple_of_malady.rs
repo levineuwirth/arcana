@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temple of Malady — nonbasic land (Journey into Nyx, 2014).
 //! "This land enters tapped."
 //! "When this land enters, scry 1."

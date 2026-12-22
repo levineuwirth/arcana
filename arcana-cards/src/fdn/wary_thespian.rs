@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wary Thespian — `{1}{G}` 3/1 green Cat Druid creature.
 //! "When this creature enters or dies, surveil 1."
 //! Keywords (Scryfall-parsed): Surveil (handled via trigger, not keyword)

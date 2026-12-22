@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flood of Recollection — `{U}{U}` sorcery. "Return target instant or
 //! sorcery card from your graveyard to your hand. Exile Flood of
 //! Recollection." Only the return is expressible; the spell self-exile is

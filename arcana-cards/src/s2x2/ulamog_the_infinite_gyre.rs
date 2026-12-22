@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ulamog, the Infinite Gyre — `{11}` 10/10 Legendary Eldrazi.
 //! "When you cast this spell, destroy target permanent."
 //! Indestructible.

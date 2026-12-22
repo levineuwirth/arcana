@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ooze Patrol — `{3}{G}` 2/2 green Ooze creature.
 //! "When this creature enters, mill two cards, then put a +1/+1 counter on this creature
 //! for each artifact and/or creature card in your graveyard."

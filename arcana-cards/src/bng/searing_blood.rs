@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Searing Blood — `{R}{R}` instant. "Searing Blood deals 2 damage to
 //! target creature. When that creature dies this turn, Searing Blood deals
 //! 3 damage to the creature's controller." Only the 2 damage is

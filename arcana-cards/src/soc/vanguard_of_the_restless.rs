@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vanguard of the Restless — `{2}{W}` 2/2 Spirit Knight with Flying.
 //! GAP: "Spirits you control get +1/+1 for each time you've cast your
 //! commander from the command zone this game" — commander-cast count is

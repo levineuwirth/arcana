@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hell's Caretaker — `{3}{B}` 1/1 black Horror. "{T}, Sacrifice a creature:
 //! Return target creature card from your graveyard to the battlefield. Activate
 //! only during your upkeep."

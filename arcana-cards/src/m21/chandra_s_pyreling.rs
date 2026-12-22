@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra's Pyreling — `{1}{R}` 1/3 red Elemental Lizard.
 //! "Whenever a source you control deals noncombat damage to an
 //! opponent, this creature gets +1/+0 and gains double strike until

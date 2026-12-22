@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Cloudchaser — `{3}{W}` 2/2 Bird Soldier.
 //! Flying.
 //! When this creature enters, destroy target enchantment.

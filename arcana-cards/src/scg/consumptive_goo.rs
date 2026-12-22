@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Consumptive Goo — `{B}{B}` 1/1 Ooze.
 //! `{2}{B}{B}: Target creature gets -1/-1 until end of turn. Put a +1/+1 counter on this
 //! creature.`

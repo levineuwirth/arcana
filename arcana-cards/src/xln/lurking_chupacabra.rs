@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lurking Chupacabra — `{3}{B}` 2/3 black Beast Horror creature.
 //! "Whenever a creature you control explores, target creature an opponent controls gets
 //! -2/-2 until end of turn."

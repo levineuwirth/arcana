@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Brynhildr — `{1}{R}` red Enchantment Creature — Saga Knight. 2/1. 3 chapters.
 //! I — Chain — Exile the top card of your library. During any turn you put a lore counter on this Saga, you may play that card.
 //! II, III — Gestalt Mode — When you next cast a creature spell this turn, it gains haste until end of turn.

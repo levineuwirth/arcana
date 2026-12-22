@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bar the Gate — `{2}{U}` instant. "Counter target creature or
 //! planeswalker spell. Venture into the dungeon." GAP: Venture / the
 //! dungeon mechanic not in catalog.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dovin, Grand Arbiter — `{1}{W}{U}` Legendary Planeswalker — Dovin,
 //! starting loyalty 3. White-blue.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Spawn — `{2}{B}` 2/3 black Vampire. "When this creature enters, each
 //! opponent loses 2 life and you gain 2 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wyll of the Elder Pact — `{3}{U}{R}{R}` 5/5 blue-red Legendary Creature —
 //! Human Warlock.
 //! "When this creature specializes, you may sacrifice another creature or an

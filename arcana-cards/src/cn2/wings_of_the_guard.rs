@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wings of the Guard — `{1}{W}` 1/1 Bird with Flying and Melee.
 //! Melee ("Whenever this attacks, it gets +1/+1 for each opponent you
 //! attacked this combat") is not in the usable keyword surface and the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fumulus, the Infestation — `{3}{B}` 2/2 Legendary Vampire Insect.
 //! Flying, deathtouch.
 //! "Whenever a player sacrifices a nontoken creature, create a 1/1

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chakram Slinger — `{4}{R}` 2/4 Human Warrior.
 //! "Partner with Chakram Retriever (When this creature enters, target
 //!  player may put Chakram Retriever into their hand from their

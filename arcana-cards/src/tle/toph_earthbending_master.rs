@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toph, Earthbending Master — `{3}{G}` 2/4 Legendary Human Warrior Ally (green).
 //! Landfall — Whenever a land you control enters, you get an experience counter.
 //! Whenever you attack, earthbend X, where X is the number of experience

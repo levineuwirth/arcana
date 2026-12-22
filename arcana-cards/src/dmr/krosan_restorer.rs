@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krosan Restorer — `{2}{G}` 1/2 Human Druid.
 //!
 //! * "{T}: Untap target land."

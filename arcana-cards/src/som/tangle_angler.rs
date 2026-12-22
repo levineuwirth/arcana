@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tangle Angler — `{3}{G}` 1/5 Phyrexian Horror.
 //!
 //! Rules text:

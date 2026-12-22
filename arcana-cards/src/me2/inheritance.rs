@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inheritance — `{W}` enchantment (Alliances, 1996).
 //! "Whenever a creature dies, you may pay {3}. If you do, draw a card."
 //!

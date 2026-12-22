@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toils of Night and Day — `{2}{U}` instant — Arcane. "You may tap
 //! or untap target permanent, then you may tap or untap another
 //! target permanent."

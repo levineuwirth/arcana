@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yavimaya's Embrace — `{5}{G}{U}{U}` enchantment — Aura (Apocalypse).
 //! "Enchant creature. You control enchanted creature. Enchanted creature
 //!  gets +2/+2 and has trample."

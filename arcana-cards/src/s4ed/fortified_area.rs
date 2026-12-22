@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fortified Area — `{1}{W}{W}` enchantment. "Wall creatures you control
 //! get +1/+0 and have banding."
 //!

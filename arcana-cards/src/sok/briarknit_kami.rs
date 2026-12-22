@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Briarknit Kami — `{3}{G}{G}` 3/3 green Creature — Spirit.
 //! "Whenever you cast a Spirit or Arcane spell, put a +1/+1 counter on target
 //! creature."

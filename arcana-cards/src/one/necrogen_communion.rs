@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necrogen Communion — `{1}{B}` enchantment — Aura.
 //! "Enchant creature you control. Enchanted creature has toxic 2. When
 //!  enchanted creature dies, return that card to the battlefield under

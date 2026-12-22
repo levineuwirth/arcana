@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mimeoplasm, Revered One — `{X}{B}{G}{U}` 0/0 Legendary Ooze.
 //! As Mimeoplasm enters, exile up to X creature cards from your
 //! graveyard. It enters with three +1/+1 counters for each creature

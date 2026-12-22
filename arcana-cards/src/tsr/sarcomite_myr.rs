@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarcomite Myr — `{2}{U}` 2/1 Artifact Creature — Phyrexian Myr.
 //! "{2}: This creature gains flying until end of turn."
 //! "{2}, Sacrifice this creature: Draw a card."

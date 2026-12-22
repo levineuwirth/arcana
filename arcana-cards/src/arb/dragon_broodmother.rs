@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Broodmother — `{2}{R}{R}{R}{G}` 4/4 Creature — Dragon.
 //! Flying.
 //! At the beginning of each upkeep, create a 1/1 red and green Dragon creature

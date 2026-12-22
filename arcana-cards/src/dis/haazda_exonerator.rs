@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haazda Exonerator — `{W}` 1/1 white Human Cleric. "{T}, Sacrifice this
 //! creature: Destroy target Aura."
 

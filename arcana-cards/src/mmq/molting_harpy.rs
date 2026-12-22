@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Molting Harpy — `{B}` 2/1 Harpy Mercenary with Flying.
 //!
 //! * Flying.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonin Lightbringer — `{2}{W}` 3/2 Cat Rebel with Ward {2}.
 //! "Ward {2}. As long as this creature is equipped, it gets +1/+1."
 //!

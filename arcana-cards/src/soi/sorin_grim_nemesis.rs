@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sorin, Grim Nemesis — `{4}{W}{B}` Legendary Planeswalker — Sorin,
 //! starting loyalty 6.
 //!

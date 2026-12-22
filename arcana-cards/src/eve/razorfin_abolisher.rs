@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razorfin Abolisher — `{2}{U}` 2/2 blue Merfolk Wizard.
 //! "{1}{U}, {T}: Return target creature with a counter on it to its owner's hand."
 //!

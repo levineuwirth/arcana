@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chilling Shade — `{2}{B}` 1/1 Snow Creature — Shade.
 //! * Flying (keyword line).
 //! * "{S}: This creature gets +1/+1 until end of turn." — the classic Shade

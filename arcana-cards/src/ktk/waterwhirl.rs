@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Waterwhirl — `{4}{U}{U}` instant. "Return up to two target
 //! creatures to their owners' hands."
 

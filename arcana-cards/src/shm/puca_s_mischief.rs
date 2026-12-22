@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Puca's Mischief — `{3}{U}` enchantment (Shadowmoor, 2008).
 //! "At the beginning of your upkeep, you may exchange control of target
 //! nonland permanent you control and target nonland permanent an opponent

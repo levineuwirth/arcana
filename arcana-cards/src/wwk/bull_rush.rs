@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bull Rush — `{R}` instant. "Target creature gets +2/+0 until end
 //! of turn."
 

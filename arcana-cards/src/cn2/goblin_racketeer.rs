@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Racketeer — `{3}{R}` 4/2 red Goblin Rogue.
 //! "Whenever this creature attacks, you may goad target creature defending player controls."
 

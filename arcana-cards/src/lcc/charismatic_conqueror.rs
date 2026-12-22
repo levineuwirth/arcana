@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charismatic Conqueror — `{1}{W}` 2/2 Vampire Soldier with Vigilance.
 //! "Whenever an artifact or creature an opponent controls enters
 //! untapped, they may tap that permanent. If they don't, you create a

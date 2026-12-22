@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Skirmisher — `{4}{W}{W}` 4/4 Angel with Flying.
 //!
 //! * Flying / Vigilance — base keyword line. (Scryfall lists both; "Flying"

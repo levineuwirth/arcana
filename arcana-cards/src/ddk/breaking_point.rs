@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Breaking Point — `{1}{R}{R}` sorcery. "Any player may have Breaking
 //! Point deal 6 damage to them. If no one does, destroy all creatures.
 //! Creatures destroyed this way can't be regenerated."

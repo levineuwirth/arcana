@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zodiac Monkey — `{1}{G}` 2/1 Monkey with Forestwalk.
 //! Portal Three Kingdoms common; a nimble primate born under the zodiac
 //! that moves freely through forested terrain.

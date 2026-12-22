@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guildmages' Forum — nonbasic land.
 //! "{T}: Add {C}." and "{1}, {T}: Add one mana of any color. If that
 //! mana is spent on a multicolored creature spell, that creature

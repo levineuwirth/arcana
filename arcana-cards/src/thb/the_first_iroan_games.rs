@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The First Iroan Games
 //!
 //! Enchantment — Saga, {2}{G}, green.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darksteel Mutation — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature is an Insect artifact creature with
 //!  base power and toughness 0/1 and has indestructible, and it loses all other

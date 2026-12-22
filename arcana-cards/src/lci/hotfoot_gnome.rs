@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hotfoot Gnome — `{2}{R}` 3/1 Artifact Creature — Gnome.
 //! Haste.
 //! `{T}`: Another target creature gains haste until end of turn.

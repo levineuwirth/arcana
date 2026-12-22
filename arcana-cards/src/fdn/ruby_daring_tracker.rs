@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruby, Daring Tracker — `{R}{G}` Legendary 1/2 Human Scout with Haste.
 //! "Whenever Ruby attacks while you control a creature with power 4 or greater,
 //! Ruby gets +2/+2 until end of turn." (SelfAttacks + intervening-if).

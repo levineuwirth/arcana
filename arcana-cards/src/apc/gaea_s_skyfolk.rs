@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gaea's Skyfolk — `{G}{U}` 2/2 Elf Merfolk with Flying.
 //! Apocalypse common; a two-color creature bridging green and blue,
 //! notable as one of the few green creatures with flying.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Razerunners — `{2}{R}{R}` 3/4 Goblin Warrior.
 //! "{1}{R}, Sacrifice a land: Put a +1/+1 counter on this creature."
 //! "At the beginning of your end step, you may have this creature deal damage

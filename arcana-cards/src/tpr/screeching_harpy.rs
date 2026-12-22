@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Screeching Harpy — `{2}{B}{B}` 2/2 black Harpy Beast with Flying.
 //! "{1}{B}: Regenerate this creature."
 

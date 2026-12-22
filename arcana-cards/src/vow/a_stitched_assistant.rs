@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Stitched Assistant — `{1}{U}` 2/1 Zombie.
 //! "Exploit" (no usable KeywordAbility variant — GAP).
 //! "When Stitched Assistant exploits a creature, scry 2, then draw a

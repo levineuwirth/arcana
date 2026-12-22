@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghost of Ramirez DePietro — `{2}{U}` 2/3 Legendary Spirit Pirate.
 //! "Ghost of Ramirez DePietro can't be blocked by creatures with
 //! toughness 3 or greater." (evasion static — see GAP)

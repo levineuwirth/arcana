@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steward of the Harvest — `{3}{G}` 3/3 Human Druid.
 //! "When this creature enters, exile up to three target land cards from
 //! your graveyard.

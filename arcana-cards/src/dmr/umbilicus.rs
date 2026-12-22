@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Umbilicus — `{4}` artifact.
 //! "At the beginning of each player's upkeep, that player may pay 2 life.
 //! If they don't, they return a permanent they control to its owner's

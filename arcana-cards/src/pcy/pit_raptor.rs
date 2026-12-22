@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pit Raptor — `{2}{B}{B}` 4/3 Creature — Bird Mercenary (black).
 //!
 //! * Flying, first strike.

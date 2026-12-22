@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soot Imp — `{1}{B}{B}` 1/2 Imp with Flying.
 //! "Whenever a player casts a nonblack spell, that player loses 1 life."
 

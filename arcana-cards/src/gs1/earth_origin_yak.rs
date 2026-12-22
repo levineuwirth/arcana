@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earth-Origin Yak — `{3}{W}` 2/4 white Creature — Ox.
 //! "When this creature enters, creatures you control get +1/+1 until end of turn."
 

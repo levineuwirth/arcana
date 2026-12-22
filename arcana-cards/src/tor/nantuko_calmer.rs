@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nantuko Calmer — `{2}{G}{G}` 2/3 Insect Druid.
 //! "{G}, {T}, Sacrifice this creature: Destroy target enchantment."
 //! "Threshold — This creature gets +1/+1 as long as there are seven or more

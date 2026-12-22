@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Ash Lizard — `{4}{R}{G}` 5/5 Legendary Lizard Warrior.
 //! "Other Lizards, Treefolk, and Warriors you control get +2/+2."
 //! "Whenever The Ash Lizard attacks, create a token that's a copy of one of the

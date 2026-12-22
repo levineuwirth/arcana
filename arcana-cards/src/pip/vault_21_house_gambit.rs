@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vault 21: House Gambit — `{1}{R}` red Enchantment — Saga.
 //! I, II — Discard a card, then draw a card.
 //! III — Reveal up to five nonland cards from hand. For each with same mana value as another

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Metathran Zombie — `{1}{U}` 1/1 blue Metathran Zombie.
 //! "{B}: Regenerate this creature."
 

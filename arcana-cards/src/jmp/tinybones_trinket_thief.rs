@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tinybones, Trinket Thief — `{1}{B}` 1/2 Legendary Skeleton Rogue.
 //! "At the beginning of each end step, if an opponent discarded a card
 //! this turn, you draw a card and you lose 1 life. {4}{B}{B}: Each

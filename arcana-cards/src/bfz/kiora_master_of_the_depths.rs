@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kiora, Master of the Depths — `{2}{G}{U}` Legendary Planeswalker — Kiora, starting loyalty 4.
 //!
 //! +1: Untap up to one target creature and up to one target land.

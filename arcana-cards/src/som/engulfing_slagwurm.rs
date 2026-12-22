@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Engulfing Slagwurm — `{5}{G}{G}` 7/7 green Wurm creature.
 //! "Whenever this creature blocks or becomes blocked by a creature, destroy that creature.
 //! You gain life equal to that creature's toughness."

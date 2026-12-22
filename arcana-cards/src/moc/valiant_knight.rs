@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valiant Knight — `{3}{W}` 3/4 Human Knight (white).
 //! "Other Knights you control get +1/+1." (GAP — static anthem)
 //! `{3}{W}{W}: Knights you control gain double strike until end of turn.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Triumph of Anax — `{2}{R}` red Enchantment — Saga. 4 chapters.
 //! I, II, III — Until end of turn, target creature gains trample and gets +X/+0, where X = lore counters on this Saga.
 //! IV — Target creature you control fights up to one target creature you don't control.

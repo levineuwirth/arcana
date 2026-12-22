@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wispmare — `{2}{W}` 1/3 Elemental with Flying.
 //!
 //! Oracle:

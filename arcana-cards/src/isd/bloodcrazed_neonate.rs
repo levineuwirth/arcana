@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodcrazed Neonate — `{1}{R}` 2/1 Vampire.
 //! This creature attacks each combat if able. (must-attack, wired on ETB)
 //! Whenever this creature deals combat damage to a player, put a +1/+1

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scholar of the Ages — `{5}{U}{U}` 3/3 blue creature. "When this creature
 //! enters, return up to two target instant and/or sorcery cards from your
 //! graveyard to your hand."

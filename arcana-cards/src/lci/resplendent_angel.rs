@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Resplendent Angel — `{1}{W}{W}` 3/3 white Angel.
 //!
 //! Oracle:

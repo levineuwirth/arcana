@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Klauth, Unrivaled Ancient — `{5}{R}{G}` 4/4 Legendary Dragon.
 //! Flying, haste.
 //! "Whenever Klauth attacks, add X mana in any combination of colors,

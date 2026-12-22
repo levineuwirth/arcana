@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5ab: a replacement effect bound to its source's time on the
 //! battlefield ends when the source leaves, never starts if the source has
 //! left before the effect is installed, and keeps its installer as "you"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sinkhole Surveyor — `{1}{B}` 1/3 Bird Scout with Flying.
 //! "Whenever this creature attacks, you lose 1 life and this creature
 //! endures 1. (Put a +1/+1 counter on it or create a 1/1 white Spirit

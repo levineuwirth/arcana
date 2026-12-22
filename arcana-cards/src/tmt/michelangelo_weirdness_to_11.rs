@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Michelangelo, Weirdness to 11 — `{1}{G}` 1/1 Legendary Mutant Ninja
 //! Turtle. "When Michelangelo enters, create a Mutagen token." Plus a
 //! static counter-doubling replacement effect.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Floriferous Vinewall — `{1}{G}` 0/2 Creature — Plant Wall.
 //! Defender.
 //! When this creature enters, look at the top six cards of your library. You

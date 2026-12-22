@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cobbled Wings — {2} artifact — Equipment. "Equipped creature has
 //! flying. Equip {1}"
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marching Duodrone — `{2}` 2/2 colorless Artifact Creature — Construct.
 //! "Whenever this creature attacks, each player creates a Treasure token."
 

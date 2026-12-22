@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anafenza, the Foremost — `{W}{B}{G}` 4/4 Legendary Human Soldier.
 //!
 //! Oracle:

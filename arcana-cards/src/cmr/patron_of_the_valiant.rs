@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patron of the Valiant — `{3}{W}{W}` 4/4 Angel with Flying.
 //! "When this creature enters, put a +1/+1 counter on each creature you
 //! control with a +1/+1 counter on it."

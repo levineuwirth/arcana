@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leaden Fists — `{2}{U}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets +3/+3 and doesn't
 //!  untap during its controller's untap step."

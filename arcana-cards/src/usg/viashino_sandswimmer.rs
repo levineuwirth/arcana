@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Sandswimmer — `{2}{R}{R}` 3/2 Creature — Lizard.
 //! `{R}: Flip a coin. If you win the flip, return this creature to its owner's hand.
 //!  If you lose the flip, sacrifice this creature.`

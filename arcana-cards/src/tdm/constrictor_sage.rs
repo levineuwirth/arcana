@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Constrictor Sage — `{4}{U}` 4/4 Snake Wizard.
 //! "When this creature enters, tap target creature an opponent controls and put
 //! a stun counter on it. Renew — {2}{U}, Exile this card from your graveyard:

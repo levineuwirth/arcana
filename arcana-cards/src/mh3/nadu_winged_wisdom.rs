@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nadu, Winged Wisdom — `{1}{G}{U}` 3/4 Legendary Bird Wizard.
 //! Flying.
 //! Creatures you control have "Whenever this creature becomes the target

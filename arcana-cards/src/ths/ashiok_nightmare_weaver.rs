@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashiok, Nightmare Weaver — `{1}{U}{B}` Legendary Planeswalker — Ashiok.
 //! Starting loyalty inferred 3.
 //! +2: Exile the top three cards of target opponent's library.

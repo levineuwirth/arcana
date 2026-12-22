@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tobias, Doomed Conqueror — `{2}{W}{U}` 3/2 Legendary Creature —
 //! Human Soldier with Flash.
 //!

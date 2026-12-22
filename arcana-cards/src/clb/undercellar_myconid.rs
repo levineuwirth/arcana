@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undercellar Myconid — `{2}{G}` 1/2 Fungus.
 //!
 //! Oracle:

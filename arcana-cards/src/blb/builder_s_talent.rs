@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Builder's Talent — `{1}{W}` white Enchantment — Class.
 //!
 //! Level 1: When this Class enters, create a 0/4 white Wall creature token with defender.

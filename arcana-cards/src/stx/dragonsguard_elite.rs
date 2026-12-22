@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragonsguard Elite — `{1}{G}` 2/2 Human Druid.
 //!
 //! * Magecraft — "Whenever you cast or copy an instant or sorcery spell, put a

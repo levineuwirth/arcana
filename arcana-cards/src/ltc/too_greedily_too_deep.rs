@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Too Greedily, Too Deep — `{5}{B}{R}` sorcery. Put target creature
 //! card from a graveyard onto the battlefield under your control. That
 //! creature deals damage equal to its power to each other creature.

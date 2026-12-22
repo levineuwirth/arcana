@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temporary Insanity — `{3}{R}` instant. "Untap target creature with
 //! power less than the number of cards in your graveyard and gain
 //! control of it until end of turn. That creature gains haste until

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonshae Pixie // Pixie Dust — `{3}{U}` 2/2 blue Faerie.
 //! Flying. "When this creature enters, draw cards equal to the number of
 //! opponents who were dealt combat damage this turn."

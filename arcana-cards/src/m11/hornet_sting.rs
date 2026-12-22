@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hornet Sting — `{G}` instant. "Hornet Sting deals 1 damage to any
 //! target."
 

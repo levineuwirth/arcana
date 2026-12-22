@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vilespawn Spider — `{G}{U}` 2/3 Spider with Reach.
 //! "Reach.
 //!  At the beginning of your upkeep, mill a card.

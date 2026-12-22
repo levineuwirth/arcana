@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cleansing Beam — `{4}{R}` instant. "Radiance — Cleansing Beam
 //! deals 2 damage to target creature and each other creature that
 //! shares a color with it." 'Shares a color with target' filter

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iridescent Vinelasher — `{B}` 1/2 Creature — Lizard Assassin.
 //! "Offspring {2}"
 //! "Landfall — Whenever a land you control enters, this creature deals 1

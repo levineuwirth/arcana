@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harald, King of Skemfar — `{1}{B}{G}` 3/2 Legendary Elf Warrior.
 //!
 //! Menace

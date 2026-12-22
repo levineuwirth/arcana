@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Slith — `{2}` 0/0 Artifact Creature — Slith with Modular 1.
 //! "Whenever this creature deals combat damage to a player, put a +1/+1
 //! counter on it."

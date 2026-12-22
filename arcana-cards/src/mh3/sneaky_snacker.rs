@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sneaky Snacker — `{U}{B}` 2/1 Faerie Rogue. Flying.
 //! "When you draw your third card in a turn, return this card from your graveyard
 //!  to the battlefield tapped." — returns self from the graveyard. The "tapped" rider has no

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Portent Tracker — `{1}{G}` 1/1 Satyr Scout.
 //! `{T}: Untap target land.`
 //! `{T}: Choose target battle. If an opponent protects it, remove a defense

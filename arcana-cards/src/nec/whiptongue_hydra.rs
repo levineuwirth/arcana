@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whiptongue Hydra — `{5}{G}` 4/4 Lizard Hydra with Reach.
 //! ETB: destroy all creatures with flying, then put a +1/+1 counter on this
 //! creature for each creature destroyed this way.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seatower Imprisonment — `{2}{W}{W}` enchantment — Aura.
 //! "Enchant creature or planeswalker you don't control.
 //!  When this enchantment enters, conjure a card named Soldiers of the

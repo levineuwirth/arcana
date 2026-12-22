@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riverfall Mimic — `{1}{U/R}` 2/1 blue-red Shapeshifter.
 //! "Whenever you cast a spell that's both blue and red, this creature has
 //! base power and toughness 3/3 until end of turn and can't be blocked this

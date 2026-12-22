@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noggle Hedge-Mage — `{2}{U/R}` 2/2 Noggle Wizard (U/R).
 //! ETB, if you control 2+ Islands, you may tap two target permanents.
 //! ETB, if you control 2+ Mountains, you may deal 2 damage to target

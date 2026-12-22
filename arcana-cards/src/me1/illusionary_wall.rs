@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illusionary Wall — `{4}{U}` 7/4 Illusion Wall with Defender, Flying, First strike.
 //! Cumulative upkeep {U}.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Messenger Falcons — `{2}{G/U}{W}` 2/2 Bird with Flying.
 //! "When this creature enters, draw a card."
 

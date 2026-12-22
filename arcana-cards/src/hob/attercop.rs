@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Attercop — `{1}{G}` 2/1 Spider with Reach and Deathtouch.
 //! Landfall — Whenever a land you control enters, this creature gets +1/+1
 //! until end of turn.

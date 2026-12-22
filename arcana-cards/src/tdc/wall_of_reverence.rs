@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Reverence — `{3}{W}` 1/6 Spirit Wall with Defender and Flying.
 //! "At the beginning of your end step, you may gain life equal to the
 //! power of target creature you control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blazing Specter — `{2}{B}{R}` 2/2 Specter with Flying and Haste.
 //! "Whenever this creature deals combat damage to a player, that player
 //! discards a card."

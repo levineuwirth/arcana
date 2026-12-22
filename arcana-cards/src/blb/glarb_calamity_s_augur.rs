@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glarb, Calamity's Augur — `{B}{G}{U}` 2/4 Legendary Creature — Frog Wizard Noble.
 //! Deathtouch.
 //! You may look at the top card of your library any time. (GAP: static info ability.)

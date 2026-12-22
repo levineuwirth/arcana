@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merrow Wavebreakers — `{4}{U}` 3/3 blue Merfolk Soldier.
 //! "{1}{U}, {Q}: This creature gains flying until end of turn."
 //! ({Q} is the untap symbol — untap this creature as part of the cost.)

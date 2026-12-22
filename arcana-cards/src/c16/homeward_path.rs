@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Homeward Path — nonbasic land (Commander, 2011).
 //! "{T}: Add {C}." and "{T}: Each player gains control of all creatures
 //! they own."

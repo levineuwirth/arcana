@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venat, Heart of Hydaelyn // Hydaelyn, the Mothercrystal
 //!
 //! Front (Venat, Heart of Hydaelyn): Legendary Creature — Elder Wizard, {1}{W}{W}, 3/3.

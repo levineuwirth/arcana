@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Returned Reveler — `{1}{B}` 1/3 black Zombie Satyr.
 //! "When this creature dies, each player mills three cards."
 

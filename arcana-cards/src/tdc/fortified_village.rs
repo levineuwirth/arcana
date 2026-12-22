@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fortified Village — nonbasic land (Shadows over Innistrad, 2016).
 //! "As this land enters, you may reveal a Forest or Plains card from
 //! your hand. If you don't, this land enters tapped." and "{T}: Add

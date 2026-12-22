@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Samut, Hazoret's Champion — `{1}{R}` 2/2 legendary red Human Warrior Cleric.
 //! Creatures you control have haste.
 

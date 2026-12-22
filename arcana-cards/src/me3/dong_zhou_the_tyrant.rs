@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dong Zhou, the Tyrant — `{4}{R}` 3/3 Legendary Human Soldier. "When
 //! Dong Zhou enters, target creature an opponent controls deals damage
 //! equal to its power to that player."

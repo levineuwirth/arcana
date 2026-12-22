@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Curious Cadaver — `{2}{U}{B}` 3/1 Zombie Detective.
 //! Flying.
 //! When you sacrifice a Clue, return this card from your graveyard to your hand.

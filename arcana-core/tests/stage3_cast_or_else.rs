@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cast-or-else: Chandra, Torch of Defiance's first +1. "Exile the top
 //! card of your library. You may cast that card. If you don't, Chandra
 //! deals 2 damage to each opponent." The card is cast during the

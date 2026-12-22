@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loam Larva — `{1}{G}` 1/3 green Insect.
 //! "When this creature enters, you may search your library for a basic land
 //! card, reveal it, then shuffle and put that card on top."

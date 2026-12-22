@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gale, Holy Conduit — `{3}{W}{U}` 4/5 Legendary Creature — Human Wizard.
 //! "Whenever you cast an instant or sorcery spell, create a 1/1 white Pegasus creature token with flying."
 

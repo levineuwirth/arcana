@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Onakke Ogre — vanilla 4/2 red creature for `{2}{R}`.
 //! No abilities; pure stats.
 

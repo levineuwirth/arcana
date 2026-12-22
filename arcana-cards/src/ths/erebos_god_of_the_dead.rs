@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Erebos, God of the Dead — `{3}{B}` 5/7 Legendary Enchantment Creature — God.
 //! Indestructible. Devotion-gated "isn't a creature" and "opponents can't gain
 //! life" statics are GAP'd. {1}{B}, Pay 2 life: Draw a card.

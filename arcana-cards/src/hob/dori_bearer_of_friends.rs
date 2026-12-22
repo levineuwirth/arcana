@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dori, Bearer of Friends — `{2}{R}` 3/2 Legendary Dwarf Warrior with Trample.
 //! "Trample
 //! When Dori enters, create a Treasure token."

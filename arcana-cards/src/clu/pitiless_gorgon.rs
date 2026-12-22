@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pitiless Gorgon — `{1}{B/G}{B/G}` 2/2 Gorgon with Deathtouch.
 //! Guilds of Ravnica common; a hybrid black-green gorgon whose gaze is
 //! lethal — any damage it deals destroys the target creature.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drowned Catacomb — nonbasic land (check land).
 //! "This land enters tapped unless you control an Island or a Swamp."
 //! and "{T}: Add {U} or {B}." The two-color mana choice is modeled as

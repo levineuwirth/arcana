@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood Celebrant — `{B}` 1/1 Human Cleric.
 //! `{B}, Pay 1 life: Add one mana of any color.`
 //! GAP: "any color" choice — using colorless as approximation.

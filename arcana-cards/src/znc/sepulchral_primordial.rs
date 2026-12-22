@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sepulchral Primordial — `{5}{B}{B}` 5/4 Creature — Avatar with Intimidate.
 //! "When this creature enters, for each opponent, you may put up to one
 //! target creature card from that player's graveyard onto the battlefield

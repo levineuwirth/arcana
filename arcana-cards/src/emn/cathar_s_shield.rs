@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cathar's Shield — `{0}` artifact — Equipment (Shadows over
 //! Innistrad).
 //! "Equipped creature gets +0/+3 and has vigilance. Equip {3}."

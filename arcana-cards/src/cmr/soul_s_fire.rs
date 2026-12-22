@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul's Fire — `{2}{R}` instant. "Target creature you control
 //! deals damage equal to its power to any target."
 

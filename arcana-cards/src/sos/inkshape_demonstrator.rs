@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inkshape Demonstrator — `{3}{W}` 3/4 Elephant Cleric with Ward {2}.
 //! "Repartee — Whenever you cast an instant or sorcery spell that
 //! targets a creature, this creature gets +1/+0 and gains lifelink until

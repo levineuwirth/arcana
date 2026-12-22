@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gargadon — `{5}{R}{R}` 7/5 Beast with Trample.
 //!
 //! Oracle:

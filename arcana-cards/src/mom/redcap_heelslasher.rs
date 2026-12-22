@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Redcap Heelslasher — `{3}{R}` 2/3 Goblin Rogue with First strike.
 //! Backup 1 (When this creature enters, put a +1/+1 counter on target creature.
 //! If that's another creature, it gains the following ability until end of

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kazandu Mammoth // Kazandu Valley
 //!
 //! Front: Creature — Elephant {1}{G}{G} 3/3 (green)

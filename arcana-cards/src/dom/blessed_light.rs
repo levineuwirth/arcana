@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blessed Light — `{4}{W}` instant. "Exile target creature or
 //! enchantment."
 

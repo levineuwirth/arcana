@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defiant Bloodlord — `{5}{B}{B}` 4/5 Vampire with Flying.
 //! Whenever you gain life, target opponent loses that much life.
 

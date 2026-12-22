@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pristine Skywise — `{4}{W}{U}` 6/4 Dragon with Flying.
 //! "Whenever you cast a noncreature spell, untap this creature. It gains
 //!  protection from the color of your choice until end of turn."

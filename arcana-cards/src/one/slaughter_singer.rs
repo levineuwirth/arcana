@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slaughter Singer — `{G}{W}` 2/2 Phyrexian Cleric.
 //!
 //! * Toxic 2 (keyword).

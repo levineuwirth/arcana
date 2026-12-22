@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shalai and Hallar — `{1}{R}{G}{W}` 3/3 Legendary Creature — Angel Elf.
 //! Flying, vigilance.
 //! Whenever one or more +1/+1 counters are put on a creature you control,

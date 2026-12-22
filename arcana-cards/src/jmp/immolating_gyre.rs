@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Immolating Gyre — `{4}{R}{R}` sorcery. "Immolating Gyre deals X
 //! damage to each creature and planeswalker you don't control, where X
 //! is the number of instant and sorcery cards in your graveyard."

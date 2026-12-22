@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razormane Masticore — `{5}` 5/5 colorless Artifact Creature — Masticore
 //! with First strike.
 //! - At the beginning of your upkeep, sacrifice this creature unless you

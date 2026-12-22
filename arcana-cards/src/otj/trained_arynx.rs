@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trained Arynx — `{1}{W}` 3/1 Cat Beast Mount.
 //!
 //! Whenever this creature attacks while saddled, it gains first strike until

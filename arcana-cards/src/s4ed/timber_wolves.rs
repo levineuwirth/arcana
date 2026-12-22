@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timber Wolves — `{G}` 1/1 Wolf with Banding.
 //! A wolf of the timberlands that hunts and defends in a coordinated pack.
 //!

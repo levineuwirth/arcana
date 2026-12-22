@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vial of Dragonfire — `{2}` artifact.
 //! "{2}, {T}, Sacrifice this artifact: It deals 2 damage to target
 //! creature."

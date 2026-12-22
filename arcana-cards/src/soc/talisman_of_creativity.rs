@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talisman of Creativity — `{2}` artifact.
 //! "{T}: Add {C}." and "{T}: Add {U} or {R}. This artifact deals 1 damage to
 //! you." The colored choice is modeled as two abilities; because each also

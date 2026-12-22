@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archdemon of Paliano — `{2}{B}{B}` 5/4 Demon with Flying.
 //! The draft-face-up clauses are draft-time mechanics not modeled by the engine;
 //! only the Flying keyword is expressible.

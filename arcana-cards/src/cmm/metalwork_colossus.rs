@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Metalwork Colossus — `{11}` 10/10 Artifact Creature — Construct.
 //! "This spell costs {X} less to cast, where X is the total mana value of
 //! noncreature artifacts you control." (GAP — no cost-reduction primitive.)

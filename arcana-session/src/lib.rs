@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Session layer for `arcana-core`.
 //!
 //! The core engine (`arcana-core`) is a pure function from

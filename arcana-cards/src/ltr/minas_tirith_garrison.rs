@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minas Tirith Garrison — `{3}{U}` */5 Human Soldier.
 //!
 //! Oracle:

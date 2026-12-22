@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shatterskull Minotaur — `{4}{R}{R}` 5/4 red Minotaur Warrior.
 //!
 //! Oracle:

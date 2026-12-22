@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elephant-Mandrill — `{2}{G}` 3/2 Elephant Monkey with Reach.
 //! "When this creature enters, each player creates a Food token."
 //! "At the beginning of combat on your turn, this creature gets +1/+1

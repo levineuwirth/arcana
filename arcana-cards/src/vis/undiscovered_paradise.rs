@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undiscovered Paradise — land.
 //! "{T}: Add one mana of any color. During your next untap step, as
 //! you untap your permanents, return this land to its owner's hand."

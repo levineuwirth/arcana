@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kitsune Ace — `{1}{W}` 2/2 Fox Pilot.
 //! Whenever a Vehicle you control attacks, choose one —
 //!   • That Vehicle gains first strike until end of turn.

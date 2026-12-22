@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shepherd of Rot — `{1}{B}` 1/1 black Zombie Cleric.
 //! "{T}: Each player loses 1 life for each Zombie on the battlefield."
 

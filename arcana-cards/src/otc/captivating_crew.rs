@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captivating Crew — `{3}{R}` 4/3 red Human Pirate.
 //! "{3}{R}: Gain control of target creature an opponent controls until end of turn.
 //! Untap that creature. It gains haste until end of turn. Activate only as a sorcery."

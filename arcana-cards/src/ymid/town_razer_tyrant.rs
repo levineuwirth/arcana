@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Town-Razer Tyrant — `{2}{R}{R}` 4/4 Dragon with Flying.
 //! "When this creature enters the battlefield, target nonbasic land
 //!  you don't control loses all abilities except mana abilities and

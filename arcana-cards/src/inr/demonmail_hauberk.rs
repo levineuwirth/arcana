@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demonmail Hauberk — `{4}` artifact — Equipment (Scars of Mirrodin,
 //! 2010). "Equipped creature gets +4/+2. Equip—Sacrifice a creature."
 //! The +4/+2 static is installed as a layer-7c attached-P/T continuous

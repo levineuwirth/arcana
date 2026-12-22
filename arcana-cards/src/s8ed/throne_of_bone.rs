@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Throne of Bone — `{1}` artifact.
 //! "Whenever a player casts a black spell, you may pay {1}. If you do,
 //! you gain 1 life." A filtered `SpellCast` trigger (any caster, black

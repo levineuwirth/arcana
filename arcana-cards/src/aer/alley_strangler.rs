@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alley Strangler — `{2}{B}` 2/3 Aetherborn Rogue with Menace.
 //!
 //! # Rules references

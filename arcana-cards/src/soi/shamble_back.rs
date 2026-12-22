@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shamble Back — `{B}` sorcery. "Exile target creature card from a
 //! graveyard. Create a 2/2 black Zombie creature token. You gain 2
 //! life."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza's Science Fair Project — `{6}` 4/4 Artifact Creature — Construct.
 //!
 //! Oracle:

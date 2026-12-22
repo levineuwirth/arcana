@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smother — `{1}{B}` instant. Destroy target creature with mana value
 //! 3 or less; it can't be regenerated (filter handles the cmc gate).
 

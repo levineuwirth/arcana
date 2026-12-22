@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lithophage — `{3}{R}{R}` 7/7 red Insect.
 //! "At the beginning of your upkeep, sacrifice this creature unless you sacrifice a Mountain."
 //! GAP: "sacrifice a Mountain" as upkeep choice not in OptionalPaymentKind.

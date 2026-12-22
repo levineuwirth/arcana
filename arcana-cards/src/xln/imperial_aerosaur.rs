@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imperial Aerosaur — `{3}{W}` 3/3 Dinosaur with Flying.
 //!
 //! "When this creature enters, another target creature you control gets

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teremko Griffin — `{3}{W}` 2/2 Griffin with Flying, Banding.
 //! A griffin from the Teremko region that fights best alongside allies.
 //!

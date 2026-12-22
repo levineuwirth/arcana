@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boa Constrictor — `{4}{G}` 3/3 green Snake. "{T}: This creature gets +3/+3
 //! until end of turn."
 

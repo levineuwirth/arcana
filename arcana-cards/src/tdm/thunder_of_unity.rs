@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunder of Unity — `{R}{W}{B}` red/white/black Enchantment — Saga.
 //! I — You draw two cards and you lose 2 life.
 //! II, III — Whenever a creature you control enters this turn, each opponent loses 1 life and you gain 1 life.

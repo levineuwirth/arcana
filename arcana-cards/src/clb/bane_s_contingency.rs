@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bane's Contingency — `{1}{U}{U}` instant. Counter target spell. If
 //! that spell targets a commander you control, instead counter that
 //! spell, scry 2, then draw a card. (Commander-target predicate not

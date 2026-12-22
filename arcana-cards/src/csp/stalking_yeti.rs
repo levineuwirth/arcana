@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stalking Yeti — `{2}{R}{R}` 3/3 Snow Creature — Yeti.
 //!
 //! When this creature enters, it deals damage equal to its power to target

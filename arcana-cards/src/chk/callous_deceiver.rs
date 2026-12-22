@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Callous Deceiver — `{2}{U}` 1/3 Spirit.
 //! "{1}: Look at the top card of your library." (GAP — purely informational,
 //! no "look at top card" effect primitive.)

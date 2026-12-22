@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Norwood Ranger — vanilla 1/2 green creature for `{G}`. An
 //! Elf Scout Ranger with no abilities, pure stats.
 

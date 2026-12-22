@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karametra's Blessing — `{W}` instant. "Target creature gets +2/+2
 //! until end of turn. If it's an enchanted creature or enchantment
 //! creature, it also gains hexproof and indestructible until end of

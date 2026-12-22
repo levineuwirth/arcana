@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wanderwine Distracter — `{3}{U}` 4/3 blue Merfolk Wizard creature.
 //! "Whenever this creature becomes tapped, target creature an opponent controls gets
 //! -3/-0 until end of turn."

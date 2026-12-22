@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weight of Spires — `{R}` instant. "Weight of Spires deals damage
 //! to target creature equal to the number of nonbasic lands that
 //! creature's controller controls."

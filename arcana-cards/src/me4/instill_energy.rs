@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Instill Energy — `{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can attack as though it had
 //!  haste. {0}: Untap enchanted creature. Activate only during your turn

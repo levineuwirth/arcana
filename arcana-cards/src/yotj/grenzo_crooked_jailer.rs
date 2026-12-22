@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grenzo, Crooked Jailer — `{4}{B}{R}` Legendary 6/4 Goblin Rogue.
 //!
 //! * When Grenzo enters and at the beginning of your upkeep, heist target

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jadelight Spelunker — `{X}{G}` 1/1 Creature — Merfolk Scout. Green.
 //! "When this creature enters, it explores X times."
 //!

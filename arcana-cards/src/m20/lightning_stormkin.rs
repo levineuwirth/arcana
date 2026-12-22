@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Stormkin — `{U}{R}` 2/2 Elemental Wizard with Flying and Haste.
 
 use arcana_core::effects::KeywordAbility;

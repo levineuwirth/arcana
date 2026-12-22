@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gourmand's Talent — `{G}` green Enchantment — Class.
 //! Level 1: "During your turn, artifacts you control are Foods and have
 //!           sacrifice-for-3-life."

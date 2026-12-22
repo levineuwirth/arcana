@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon Moose — `{3}{R}` 3/3 Dragon Elk with Haste.
 
 use arcana_core::effects::KeywordAbility;

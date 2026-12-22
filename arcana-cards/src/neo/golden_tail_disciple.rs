@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golden-Tail Disciple — `{2}{W}` 2/3 Fox Monk Enchantment Creature with Lifelink.
 //!
 //! # Rules references

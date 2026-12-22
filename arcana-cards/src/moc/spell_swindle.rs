@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spell Swindle — `{3}{U}{U}` instant, "Counter target spell. Create
 //! X Treasure tokens, where X is that spell's mana value."
 //!

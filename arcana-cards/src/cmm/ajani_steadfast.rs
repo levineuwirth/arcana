@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani Steadfast — `{3}{W}` Legendary Planeswalker — Ajani, starting loyalty 4.
 //!
 //! +1: Until end of turn, up to one target creature gets +1/+1 and gains first

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wetland Sambar — vanilla 2/1 blue creature for `{1}{U}`.
 //! No abilities; an Elk with aggressive power at two mana in blue.
 

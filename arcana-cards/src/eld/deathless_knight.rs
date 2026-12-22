@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathless Knight — `{B/G}{B/G}{B/G}{B/G}` 4/2 Skeleton Knight with Haste.
 //! "When you gain life for the first time each turn, return this card
 //!  from your graveyard to your hand."

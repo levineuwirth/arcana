@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magmatic Hellkite — `{2}{R}{R}` 4/5 Creature — Dragon with Flying.
 //!
 //! * Flying.

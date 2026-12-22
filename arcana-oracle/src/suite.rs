@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Running every scenario, and turning what happened into an outcome.
 
 use std::panic::{catch_unwind, AssertUnwindSafe};

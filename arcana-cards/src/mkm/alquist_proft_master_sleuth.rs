@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alquist Proft, Master Sleuth — `{1}{W}{U}` 3/3 Legendary Human Detective.
 //! Vigilance.
 //! When Alquist Proft enters, investigate. (Create a Clue token.)

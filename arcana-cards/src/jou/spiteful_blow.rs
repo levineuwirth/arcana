@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiteful Blow — `{4}{B}{B}` sorcery. Destroy target creature and
 //! target land.
 

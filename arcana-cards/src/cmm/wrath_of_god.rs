@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrath of God — `{2}{W}{W}` sorcery. "Destroy all creatures. They
 //! can't be regenerated."
 

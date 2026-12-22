@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nimble Brigand — `{2}{U}` 1/3 Human Rogue.
 //! "Can't be blocked if you've committed a crime this turn." (conditional static
 //! evasion — GAP)

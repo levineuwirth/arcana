@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Servant of the Conduit — `{1}{G}` 2/2 Elf Druid.
 //! When this creature enters, you get {E}{E} (two energy counters).
 //! {T}, Pay {E}: Add one mana of any color.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crashing Drawbridge — `{2}` 0/4 Artifact Creature — Wall with Defender.
 //! "{T}: Creatures you control gain haste until end of turn."
 //!

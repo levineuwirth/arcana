@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Belbe's Armor — `{3}` artifact (Nemesis, 2000).
 //! "{X}, {T}: Target creature gets -X/+X until end of turn." The X is
 //! read from the activation's x_value and applied as a -X/+X pump.

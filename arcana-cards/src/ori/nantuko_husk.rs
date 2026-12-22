@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nantuko Husk — `{2}{B}` 2/2 Zombie Insect.
 //! `Sacrifice a creature: This creature gets +2/+2 until end of turn.`
 

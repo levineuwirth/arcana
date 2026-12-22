@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Attendant of Vraska — `{1}{B}{G}` 3/3 black-green Zombie Soldier.
 //! "When this creature dies, if you control a Vraska planeswalker, you gain
 //! life equal to this creature's power."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Long Road Home — `{1}{W}` instant. "Exile target creature. At the
 //! beginning of the next end step, return that card to the battlefield
 //! under its owner's control with a +1/+1 counter on it." The "+1/+1

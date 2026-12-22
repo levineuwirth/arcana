@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! `arcana.run_episode` — stateless self-play binding.
 //!
 //! Wraps [`arcana_ai::selfplay::run_episode`] in a PyO3 surface

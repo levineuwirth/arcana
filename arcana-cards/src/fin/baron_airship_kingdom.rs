@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baron, Airship Kingdom — nonbasic land, subtype Town.
 //! "This land enters tapped." and "{T}: Add {U} or {R}." The tapland
 //! archetype: `EntersWithSpec::Tapped` plus two mana abilities.

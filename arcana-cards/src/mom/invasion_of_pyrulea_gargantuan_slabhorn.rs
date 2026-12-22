@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Pyrulea // Gargantuan Slabhorn — `{G}{U}` Battle — Siege.
 //! Enters with defense counters.
 //! When this Siege enters, scry 3, then reveal the top card of your library. If it's a land or

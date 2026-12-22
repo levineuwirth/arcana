@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kathari Remnant — {2}{U}{B} 0/1 Creature — Bird Skeleton.
 //! Flying.
 //! {B}: Regenerate this creature.

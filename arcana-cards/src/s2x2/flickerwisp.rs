@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flickerwisp — `{1}{W}{W}` 3/1 Creature — Elemental.
 //!
 //! Oracle:

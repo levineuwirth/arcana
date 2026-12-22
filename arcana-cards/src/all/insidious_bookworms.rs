@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Insidious Bookworms — `{B}` 1/1 black Worm.
 //! "When this creature dies, you may pay {1}{B}. If you do, target player discards a card at random."
 //! GAP: optional mana payment {1}{B} not expressible; discard emitted unconditionally.

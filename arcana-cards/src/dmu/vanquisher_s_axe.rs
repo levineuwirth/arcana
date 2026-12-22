@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vanquisher's Axe — `{1}` artifact — Equipment (Dominaria, 2018).
 //! "Equipped creature gets +2/+0. Equip {2}"
 

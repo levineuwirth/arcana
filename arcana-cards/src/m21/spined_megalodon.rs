@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spined Megalodon — `{5}{U}{U}` 5/7 Shark.
 //! Hexproof.
 //! "Whenever this creature attacks, scry 1."

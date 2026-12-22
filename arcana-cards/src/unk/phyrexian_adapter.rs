@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Adapter — `{1}{U}` 1/3 Phyrexian Wizard with Flying.
 //!
 //! "Transform" is a DFC marker Scryfall lists but is not in the usable

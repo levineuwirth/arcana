@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mox Emerald — {0} artifact. "{T}: Add {G}." A zero-cost mana rock.
 
 use arcana_core::effects::Effect;

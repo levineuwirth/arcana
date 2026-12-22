@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goobbue Gardener — `{1}{G}` 1/3 Creature — Plant Beast.
 //! `{T}: Add {G}.`
 

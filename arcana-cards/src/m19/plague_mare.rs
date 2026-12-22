@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plague Mare — `{1}{B}{B}` 2/2 Nightmare Horse.
 //! Static: can't be blocked by white creatures (GAP — filtered evasion).
 //! ETB: creatures your opponents control get -1/-1 until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ingenious Prodigy — `{X}{U}` 0/1 blue Human Wizard with Skulk.
 //! This creature enters with X +1/+1 counters on it. (GAP — no enters-with-X primitive.)
 //! At the beginning of your upkeep, if this creature has one or more +1/+1

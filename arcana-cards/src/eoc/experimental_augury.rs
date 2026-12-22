@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Experimental Augury — `{1}{U}` instant. "Look at the top three
 //! cards of your library. Put one of them into your hand and the rest
 //! on the bottom of your library in any order. Proliferate."

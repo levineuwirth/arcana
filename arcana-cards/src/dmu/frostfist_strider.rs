@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frostfist Strider — `{3}{U}{U}` 4/4 blue Elemental Giant.
 //!
 //! * Ward {2} — `KeywordAbility::Ward(ManaCost::parse("{2}"))`.

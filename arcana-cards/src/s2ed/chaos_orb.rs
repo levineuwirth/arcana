@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chaos Orb — `{2}` artifact (Alpha, 1993).
 //! "{1}, {T}: If this artifact is on the battlefield, flip it onto the
 //! battlefield from a height of at least one foot. If this artifact turns

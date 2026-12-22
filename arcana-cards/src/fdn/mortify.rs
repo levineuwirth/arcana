@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mortify — `{1}{W}{B}` instant. "Destroy target creature or
 //! enchantment."
 

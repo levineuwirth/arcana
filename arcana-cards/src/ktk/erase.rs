@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Erase — `{W}` instant. "Exile target enchantment."
 
 use arcana_core::effects::Effect;

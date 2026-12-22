@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undercity Informer — `{2}{B}` 2/3 black Human Rogue.
 //! "{1}, Sacrifice a creature: Target player reveals cards from the top of their library until
 //! they reveal a land card, then puts those cards into their graveyard."

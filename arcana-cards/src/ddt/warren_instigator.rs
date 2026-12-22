@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warren Instigator — `{R}{R}` 1/1 Goblin Berserker with Double strike.
 //! "Whenever this creature deals damage to an opponent, you may put a
 //! Goblin creature card from your hand onto the battlefield."

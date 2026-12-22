@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonin Surveyor — `{1}{W}` 2/2 Cat Scout. Start your engines! / speed
 //! mechanic (GAP). "During your turn, this creature has first strike."
 //! (static — GAP). "Max speed — {3}, Exile this card from your graveyard:

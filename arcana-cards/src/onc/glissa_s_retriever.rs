@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glissa's Retriever — `{5}{G}` 6/6 Phyrexian Beast with Haste and Toxic 3.
 //! "This creature can't be blocked by creatures with power 2 or less.
 //!  Corrupted — When this creature dies, exile it. When you do, return up to X

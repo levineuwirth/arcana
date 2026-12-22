@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Relic Golem — `{3}` 6/6 Artifact Creature — Golem.
 //!
 //! Oracle:

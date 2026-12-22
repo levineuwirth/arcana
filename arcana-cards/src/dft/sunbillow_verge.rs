@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunbillow Verge — nonbasic land.
 //! "{T}: Add {W}." and "{T}: Add {R}. Activate only if you control a
 //! Mountain or a Plains."

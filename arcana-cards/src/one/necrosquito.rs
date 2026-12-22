@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necrosquito — `{3}{B}` 0/0 Phyrexian Insect with Flying.
 //! "This creature enters with two oil counters on it. This creature gets
 //! +1/+1 for each oil counter on it. Whenever another creature or

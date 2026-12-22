@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Puffer Extract — `{5}` artifact.
 //! "{X}, {T}: Target creature you control gets +X/+X until end of
 //! turn. Destroy it at the beginning of the next end step." An X-cost

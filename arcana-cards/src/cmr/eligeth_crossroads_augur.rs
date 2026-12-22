@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eligeth, Crossroads Augur — `{4}{U}{U}` 5/6 Legendary Sphinx with
 //! Flying. "If you would scry a number of cards, draw that many cards
 //! instead." "Partner."

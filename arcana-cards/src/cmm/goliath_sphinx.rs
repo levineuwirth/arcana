@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goliath Sphinx — `{5}{U}{U}` 8/7 Sphinx with Flying.
 //! Can only be blocked by creatures with flying or reach.
 //!

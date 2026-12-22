@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lady Sun — `{1}{U}{U}` 1/1 Legendary Human Advisor.
 //! `{T}: Return Lady Sun and another target creature to their owners' hands. Activate only during your turn, before attackers are declared.`
 //! The "during your turn, before attackers are declared" window is

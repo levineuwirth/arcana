@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! MKM — set module. Auto-created by land_cards.py; add a proper set summary when curating.
 pub mod presumed_dead;
 pub mod drag_the_canal;

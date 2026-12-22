@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cut a Deal — `{2}{W}` sorcery. "Each opponent draws a card, then
 //! you draw a card for each opponent who drew a card this way."
 

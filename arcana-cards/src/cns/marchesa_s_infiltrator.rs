@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marchesa's Infiltrator — `{2}{U}` 1/1 blue Human Rogue with Dethrone.
 //!
 //! * Dethrone — keyword line (reminder text ignored).

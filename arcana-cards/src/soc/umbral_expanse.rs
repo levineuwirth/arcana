@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Umbral Expanse — Land — Plains Swamp. "({T}: Add {W} or {B}.)
 //! This land enters tapped. Cycling {2}." A bicycle land: enters
 //! tapped, two basic-land subtypes (the printed mana abilities are

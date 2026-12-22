@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wheel of Torture — `{3}` artifact (Tempest).
 //! "At the beginning of each opponent's upkeep, this artifact deals X
 //! damage to that player, where X is 3 minus the number of cards in their

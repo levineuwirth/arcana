@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grixis Sojourners — `{1}{U}{B}{R}` 4/3 Zombie Ogre with Cycling {2}{B}.
 //!
 //! * "When you cycle this card and when this creature dies, you may exile target card

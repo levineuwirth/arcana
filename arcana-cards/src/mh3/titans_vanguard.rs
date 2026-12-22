@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Titans' Vanguard — `{3}{R}{G}` 5/5 Eldrazi.
 //! Devoid (this card has no color — modeled as colorless; the Devoid
 //! keyword itself has no supported variant).

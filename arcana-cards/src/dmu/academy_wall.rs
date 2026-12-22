@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Academy Wall — `{2}{U}` 0/5 Wall with Defender.
 //! "Whenever you cast an instant or sorcery spell, you may draw a card. If you
 //! do, discard a card. This ability triggers only once each turn."

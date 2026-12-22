@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zealous Guardian — `{W/U}` 1/1 Kithkin Soldier with Flash. A hybrid
 //! white-blue creature from Shadowmoor; can be cast at instant speed.
 //!

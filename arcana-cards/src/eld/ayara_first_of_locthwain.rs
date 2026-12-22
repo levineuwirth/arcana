@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ayara, First of Locthwain — `{B}{B}{B}` 2/3 Legendary Creature —
 //! Elf Noble.
 //! "Whenever Ayara or another black creature you control enters, each

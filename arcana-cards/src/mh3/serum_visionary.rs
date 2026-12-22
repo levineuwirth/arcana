@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serum Visionary — `{2}{U}` 2/2 blue Vedalken Wizard. "When this creature enters,
 //! draw a card, then scry 2." Keywords: Scry.
 

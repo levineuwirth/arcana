@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Footsteps of the Goryo — `{2}{B}` sorcery (Arcane). Reanimate target
 //! creature card; sacrifice it at the next end step.
 

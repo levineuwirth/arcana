@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Davriel, Soul Broker — `{2}{B}{B}` Legendary Planeswalker — Davriel,
 //! starting loyalty 5. Mono-black.
 //!

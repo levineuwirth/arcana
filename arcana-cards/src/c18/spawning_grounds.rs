@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spawning Grounds — `{6}{G}{G}` enchantment — Aura.
 //! "Enchant land. Enchanted land has '{T}: Create a 5/5 green Beast creature
 //!  token with trample.'"

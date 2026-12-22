@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Artifact Possession — `{2}{B}` enchantment — Aura.
 //! "Enchant artifact. Whenever enchanted artifact becomes tapped or a
 //!  player activates an ability of enchanted artifact without {T} in its

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zephyr Winder — `{1}{U}` 2/1 Elemental with Flying.
 //!
 //! "Whenever this creature deals combat damage to a player, untap up to

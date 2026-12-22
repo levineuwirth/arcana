@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sun Sentinel — `{1}{W}` 2/2 Human Soldier with Vigilance.
 //!
 //! # Rules references

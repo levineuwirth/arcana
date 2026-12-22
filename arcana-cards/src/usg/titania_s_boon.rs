@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Titania's Boon — `{3}{G}` sorcery. Put a +1/+1 counter on each
 //! creature you control.
 

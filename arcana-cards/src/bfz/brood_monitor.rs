@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brood Monitor — `{4}{G}{G}` 3/3 Eldrazi Drone, Devoid (colorless).
 //! ETB: create three 1/1 colorless Eldrazi Scion creature tokens with
 //! "Sacrifice this token: Add {C}."

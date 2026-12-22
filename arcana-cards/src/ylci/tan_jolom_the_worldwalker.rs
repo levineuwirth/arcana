@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tan Jolom, the Worldwalker — `{1}{G}{W}{U}` 3/3 Legendary Spirit.
 //! "At the beginning of combat on your turn, choose up to one target
 //! artifact or land you control that isn't a creature or token. Until

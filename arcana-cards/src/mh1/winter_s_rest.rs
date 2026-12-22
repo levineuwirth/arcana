@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Winter's Rest — `{1}{U}` snow enchantment — Aura.
 //! "Enchant creature. When this Aura enters, tap enchanted creature. As long
 //!  as you control another snow permanent, enchanted creature doesn't untap

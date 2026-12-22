@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shrewd Hatchling — `{3}{U/R}` 6/6 Elemental (R/U).
 //!
 //! Oracle:

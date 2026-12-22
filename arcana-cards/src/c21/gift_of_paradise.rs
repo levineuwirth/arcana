@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gift of Paradise — `{2}{G}` enchantment — Aura.
 //! "Enchant land. When this Aura enters, you gain 3 life. Enchanted land has
 //!  '{T}: Add two mana of any one color.'"

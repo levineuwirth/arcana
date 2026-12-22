@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sleep with the Fishes — `{2}{U}{U}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, tap enchanted creature and
 //!  you create a 1/1 blue Fish creature token with 'This token can't be

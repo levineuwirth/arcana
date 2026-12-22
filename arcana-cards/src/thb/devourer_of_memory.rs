@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devourer of Memory — `{U}{B}` 2/1 Nightmare.
 //! "Whenever one or more cards are put into your graveyard from your
 //!  library, this creature gets +1/+1 until end of turn and can't be

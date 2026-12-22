@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabal Initiate — `{1}{B}` 2/1 Human Warlock.
 //! "Discard a card: This creature gains lifelink until end of turn."
 //! "Threshold — This creature gets +1/+2 as long as there are seven or more

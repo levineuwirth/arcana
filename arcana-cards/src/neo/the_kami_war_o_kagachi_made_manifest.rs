@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Kami War // O-Kagachi Made Manifest — {1}{W}{U}{B}{R}{G} Enchantment — Saga (WUBRG).
 //!
 //! I  — Exile target nonland permanent an opponent controls.

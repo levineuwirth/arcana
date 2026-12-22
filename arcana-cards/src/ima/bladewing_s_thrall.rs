@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bladewing's Thrall — `{2}{B}{B}` 3/3 black Zombie.
 //! "This creature has flying as long as you control a Dragon." (GAP)
 //! "When a Dragon enters, you may return this card from your graveyard to the

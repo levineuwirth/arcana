@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drown in Shapelessness — `{1}{U}` instant. "Return target creature
 //! to its owner's hand."
 

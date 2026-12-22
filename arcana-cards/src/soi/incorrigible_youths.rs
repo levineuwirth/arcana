@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Incorrigible Youths — `{3}{R}{R}` 4/3 Creature — Vampire.
 //!
 //! * Haste.

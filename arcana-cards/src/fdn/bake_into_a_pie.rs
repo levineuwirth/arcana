@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bake into a Pie — `{2}{B}{B}` instant. "Destroy target creature.
 //! Create a Food token."
 

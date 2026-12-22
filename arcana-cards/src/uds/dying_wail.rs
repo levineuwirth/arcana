@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dying Wail — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. When enchanted creature dies, target player discards two
 //!  cards."

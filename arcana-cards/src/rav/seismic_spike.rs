@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seismic Spike — `{2}{R}{R}` sorcery. "Destroy target land. Add {R}{R}."
 
 use arcana_core::effects::Effect;

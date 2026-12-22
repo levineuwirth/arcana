@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rebellious Captives — `{1}{G}` 2/2 Human Peasant Ally.
 //! Exhaust — `{6}: Put two +1/+1 counters on this creature, then earthbend 2.`
 //! GAP: "earthbend" is an Arena/alchemy-exclusive mechanic not modeled in the engine.

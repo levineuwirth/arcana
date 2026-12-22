@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Topiary Stomper — `{1}{G}{G}` 4/4 Creature — Plant Dinosaur with Vigilance.
 //!
 //! Oracle:

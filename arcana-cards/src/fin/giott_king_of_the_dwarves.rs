@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giott, King of the Dwarves — `{R}{W}` 1/1 Legendary Dwarf Noble.
 //! Double strike.
 //! Whenever Giott or another Dwarf you control enters and whenever an

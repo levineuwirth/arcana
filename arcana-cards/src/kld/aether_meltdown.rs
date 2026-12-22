@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Meltdown — `{1}{U}` enchantment — Aura.
 //! "Flash. Enchant creature or Vehicle. When this Aura enters, you get
 //!  {E}{E} (two energy counters). Enchanted creature gets -4/-0."

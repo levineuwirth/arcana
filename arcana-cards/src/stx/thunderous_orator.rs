@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunderous Orator — `{1}{W}` 2/2 Kor Wizard with Vigilance.
 //! "Whenever this creature attacks, it gains flying until end of turn if
 //! you control a creature with flying. The same is true for first strike,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prosperous Thief — `{2}{U}` 3/2 Human Ninja.
 //! Ninjutsu {1}{U}.
 //! Whenever one or more Ninja or Rogue creatures you control deal combat

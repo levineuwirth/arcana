@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunder — `{3}{U}{U}` instant. "Return all lands to their owners'
 //! hands."
 

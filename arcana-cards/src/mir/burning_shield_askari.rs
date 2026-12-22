@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Burning Shield Askari — `{2}{R}` 2/2 Human Knight with Flanking.
 //! "{R}{R}: This creature gains first strike until end of turn."
 

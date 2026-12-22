@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vivien Reid — `{3}{G}{G}` Legendary Planeswalker — Vivien, starting loyalty
 //! 5. Mono-green.
 //!

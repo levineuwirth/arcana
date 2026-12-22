@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psychic Membrane — `{2}{U}` 0/3 Wall with Defender.
 //! "Whenever this creature blocks, you may draw a card."
 //!

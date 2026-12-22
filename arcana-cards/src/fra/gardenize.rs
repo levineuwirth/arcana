@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gardenize — `{1}{G}{G}` green Enchantment.
 //! Whenever a creature you control dies, put a charge counter on this
 //! enchantment.

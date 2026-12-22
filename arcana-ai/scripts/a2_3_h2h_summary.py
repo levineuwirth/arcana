@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """a2_3_h2h_summary.py — A2.3 step-3 paired head-to-head readout, fixed before the run.
 
     python3 -I arcana-ai/scripts/a2_3_h2h_summary.py --self-test

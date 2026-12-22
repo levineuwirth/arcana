@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boulder Dash — `{1}{R}` sorcery. "Boulder Dash deals 2 damage to
 //! any target and 1 damage to any other target."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yawgmoth Demon — `{4}{B}{B}` 6/6 Phyrexian Demon with Flying and First strike.
 //! "At the beginning of your upkeep, you may sacrifice an artifact. If you don't,
 //!  tap this creature and it deals 2 damage to you."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Legion Vanguard — `{1}{B}` 2/2 black Creature — Vampire Soldier.
 //! {1}, Sacrifice another creature: This creature explores.
 

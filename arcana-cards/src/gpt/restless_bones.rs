@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Restless Bones — `{2}{B}` 1/1 Skeleton.
 //!
 //! "{3}{B}, {T}: Target creature gains swampwalk until end of turn."

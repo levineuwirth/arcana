@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lantern-Lit Graveyard — nonbasic land.
 //! "{T}: Add {C}." and "{T}: Add {B} or {R}. This land doesn't untap
 //! during your next untap step."

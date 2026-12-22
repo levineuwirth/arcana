@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hard-Hitting Question — `{G}` sorcery. "Target creature you control
 //! deals damage equal to its power to target creature or planeswalker
 //! you don't control."

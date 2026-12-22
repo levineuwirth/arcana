@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jodah, the Unifier — `{W}{U}{B}{R}{G}` 5/5 Legendary Human Wizard.
 //! "Legendary creatures you control get +X/+X, where X is the number of
 //!  legendary creatures you control." (dynamic anthem static — GAP)

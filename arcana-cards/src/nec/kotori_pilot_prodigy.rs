@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kotori, Pilot Prodigy — `{1}{W}{U}` Legendary 2/4 Moonfolk Pilot.
 //!
 //! Oracle:

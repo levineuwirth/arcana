@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unquenchable Thirst — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, if you control a Desert or
 //!  there is a Desert card in your graveyard, tap enchanted creature.

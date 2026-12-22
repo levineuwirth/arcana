@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fairgrounds Patrol — `{1}{W}` 2/1 white Human Soldier.
 //! `{1}{W}, Exile this card from your graveyard: Create a 1/1 colorless Thopter artifact creature token with flying. Activate only as a sorcery.`
 //! GAP: ActivationCost has no "exile this card from graveyard" cost field.

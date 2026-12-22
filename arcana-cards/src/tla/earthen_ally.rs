@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earthen Ally — `{G}` 0/2 Human Soldier Ally.
 //!
 //! * "This creature gets +1/+0 for each color among Allies you

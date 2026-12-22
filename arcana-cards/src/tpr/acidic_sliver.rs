@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Acidic Sliver — `{B}{R}` 2/2 Sliver. "All Slivers have '{2},
 //! Sacrifice this permanent: This permanent deals 2 damage to any
 //! target.'"

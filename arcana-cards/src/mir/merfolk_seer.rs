@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk Seer — `{2}{U}` 2/2 blue Creature — Merfolk Wizard.
 //! "When this creature dies, you may pay {1}{U}. If you do, draw a card."
 //! GAP: optional mana payment ("you may pay {1}{U}") not expressible;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slavering Nulls — `{1}{R}` 2/1 red Creature — Goblin Zombie.
 //! "Whenever this creature deals combat damage to a player, if you control a
 //! Swamp, you may have that player discard a card."

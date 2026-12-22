@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Young Necromancer — `{4}{B}` 2/3 black Creature — Human Warlock.
 //! "When this creature enters, you may exile two cards from your graveyard.
 //! When you do, return target creature card from your graveyard to the

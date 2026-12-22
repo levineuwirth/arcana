@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lulu, Stern Guardian — `{2}{U}` 2/3 Legendary Human Wizard.
 //!
 //! Whenever an opponent attacks you, choose target creature attacking

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Vivisector — `{1}{B}` 2/2 black Phyrexian Human creature.
 //! "Whenever a creature you control dies, scry 1."
 //! Keywords (Scryfall-parsed): Scry (handled via trigger)

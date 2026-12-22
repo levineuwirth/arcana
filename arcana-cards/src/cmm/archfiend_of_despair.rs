@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archfiend of Despair — `{6}{B}{B}` 6/6 black Demon with Flying.
 //! "Your opponents can't gain life" is a static replacement (GAP'd —
 //! no demonstrated primitive). "At the beginning of each end step, each

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doomed Traveler — `{W}` 1/1 Human Soldier. "When this creature dies,
 //! create a 1/1 white Spirit creature token with flying."
 

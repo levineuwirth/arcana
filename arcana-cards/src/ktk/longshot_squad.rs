@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Longshot Squad — `{3}{G}` 3/3 Dog Archer. "Outlast {1}{G}" modeled as
 //! its activated ability ({1}{G}, {T}: put a +1/+1 counter on this creature,
 //! sorcery speed). Static reach-granting clause GAP'd below.

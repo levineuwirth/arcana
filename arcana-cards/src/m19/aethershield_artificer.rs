@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aethershield Artificer — `{3}{W}` 3/3 white Dwarf Artificer. "At the
 //! beginning of combat on your turn, target artifact creature you control
 //! gets +2/+2 and gains indestructible until end of turn."

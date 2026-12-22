@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torment — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -3/-0."
 //!

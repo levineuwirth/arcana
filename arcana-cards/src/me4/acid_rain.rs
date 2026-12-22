@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Acid Rain — `{3}{U}` sorcery. "Destroy all Forests."
 
 use arcana_core::effects::Effect;

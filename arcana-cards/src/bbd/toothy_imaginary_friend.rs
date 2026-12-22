@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toothy, Imaginary Friend — `{3}{U}` 1/1 Legendary Illusion.
 //! Partner with Pir (ETB tutor for the partner — GAP'd, no support).
 //! "Whenever you draw a card, put a +1/+1 counter on Toothy."

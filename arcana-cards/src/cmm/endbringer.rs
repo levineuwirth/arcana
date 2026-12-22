@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Endbringer — `{5}{C}` 5/5 colorless Eldrazi. Untap during each other
 //! player's untap step. `{T}`: deal 1 to any target. `{C}, {T}`: target
 //! creature can't attack or block this turn. `{C}{C}, {T}`: draw a card.

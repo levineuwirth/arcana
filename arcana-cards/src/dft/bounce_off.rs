@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bounce Off — `{U}` instant. "Return target creature or Vehicle to
 //! its owner's hand." Vehicle is a subtype; best-effort target is a
 //! permanent that's a creature or an artifact.

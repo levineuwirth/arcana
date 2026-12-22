@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grotag Bug-Catcher — `{1}{R}` 1/2 Goblin Warrior with Trample.
 //! Whenever this creature attacks, it gets +1/+0 until end of turn for each
 //! creature in your party (up to one each of Cleric, Rogue, Warrior, Wizard).

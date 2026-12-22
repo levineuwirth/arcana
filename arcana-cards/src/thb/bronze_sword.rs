@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bronze Sword — `{1}` artifact — Equipment.
 //! "Equipped creature gets +2/+0." and "Equip {3}". The Bonesplitter
 //! pattern: `with_equip({3})` plus an ETB trigger installing

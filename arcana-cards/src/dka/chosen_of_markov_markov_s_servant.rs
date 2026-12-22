@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chosen of Markov // Markov's Servant
 //!
 //! Front: `{2}{B}` Creature — Human 2/2.

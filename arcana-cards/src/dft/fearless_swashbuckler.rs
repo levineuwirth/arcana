@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fearless Swashbuckler — `{1}{U}{R}` 3/3 Fish Pirate with Haste.
 //!
 //! * Haste.

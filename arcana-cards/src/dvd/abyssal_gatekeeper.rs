@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abyssal Gatekeeper — `{1}{B}` 1/1 black Creature — Horror.
 //! "When this creature dies, each player sacrifices a creature of their choice."
 

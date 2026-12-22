@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza's Construction Drone — `{3}` 3/3 Artifact Creature — Construct.
 //!
 //! Oracle:

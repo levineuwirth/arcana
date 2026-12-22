@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wildwood Tracker — `{G}` 1/1 green Elf Warrior. "Whenever this creature
 //! attacks or blocks, if you control another non-Human creature, this
 //! creature gets +1/+1 until end of turn."

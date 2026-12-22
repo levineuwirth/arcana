@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clammy Prowler — `{3}{U}` 2/5 blue Enchantment Creature — Horror.
 //! "Whenever this creature attacks, another target attacking creature can't be
 //! blocked this turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selesnya Eulogist — `{2}{G}` 3/3 green Centaur Druid. "{2}{G}: Exile
 //! target creature card from a graveyard, then populate."
 //!

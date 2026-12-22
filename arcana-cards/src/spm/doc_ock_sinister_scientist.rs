@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doc Ock, Sinister Scientist — `{4}{U}` 4/5 Legendary Human Scientist Villain.
 //! As long as there are eight or more cards in your graveyard, Doc Ock
 //!   has base power and toughness 8/8.

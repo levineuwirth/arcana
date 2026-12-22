@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mercurial Pretender — `{4}{U}` 0/0 blue Shapeshifter. "You may have this creature
 //! enter as a copy of a creature you control, except it has '{2}{U}{U}: Return this
 //! creature to its owner's hand.'"

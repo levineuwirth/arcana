@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unruly Catapult — `{2}{R}` 0/4 Artifact Creature — Construct with Defender.
 //! "Defender.
 //!  {T}: This creature deals 1 damage to each opponent.

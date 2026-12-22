@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Searing Meditation — `{1}{R}{W}` enchantment.
 //! "Whenever you gain life, you may pay {2}. If you do, this enchantment
 //! deals 2 damage to any target."

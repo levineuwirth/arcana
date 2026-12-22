@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wren's Run Packmaster — `{3}{G}` 5/5 Elf Warrior.
 //! Champion an Elf (GAP — Champion is not a usable keyword and has no
 //! exile/return primitive). "{2}{G}: Create a 2/2 green Wolf creature

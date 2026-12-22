@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soldevi Heretic — `{2}{U}` 2/2 blue Human Cleric. "{W}, {T}: Prevent the
 //! next 2 damage that would be dealt to target creature this turn. Target
 //! opponent may draw a card."

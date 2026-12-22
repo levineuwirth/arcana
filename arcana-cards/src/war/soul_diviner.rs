@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Diviner — `{U}{B}` 2/3 blue/black Zombie Wizard.
 //! `{T}, Remove a counter from an artifact, creature, land, or planeswalker you control: Draw a card.`
 //! GAP: ActivationCost has no "remove a counter from any permanent you control" field;

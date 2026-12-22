@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beetleform Mage — `{1}{G}{U}` 2/2 green/blue Human Insect Wizard.
 //! `{G}{U}: This creature gets +2/+2 and gains flying until end of turn. Activate only once each turn.`
 

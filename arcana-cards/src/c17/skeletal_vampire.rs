@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skeletal Vampire — `{4}{B}{B}` 3/3 Vampire Skeleton with Flying.
 //! "When this creature enters, create two 1/1 black Bat creature tokens
 //! with flying." "{3}{B}{B}, Sacrifice a Bat: Create two 1/1 black Bat

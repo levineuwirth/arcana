@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brutalizer Exarch — `{5}{G}` 3/3 Phyrexian Cleric.
 //! "When this creature enters, choose one —
 //!  • Search your library for a creature card, reveal it, then shuffle

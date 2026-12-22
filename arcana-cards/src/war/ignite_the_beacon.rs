@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ignite the Beacon — `{4}{W}` instant. "Search your library for up
 //! to two planeswalker cards, reveal them, put them into your hand,
 //! then shuffle."

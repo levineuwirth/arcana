@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Basal Thrull — `{B}{B}` 1/2 black Thrull.
 //! "{T}, Sacrifice this creature: Add {B}{B}."
 

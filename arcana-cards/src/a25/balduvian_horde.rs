@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balduvian Horde — `{2}{R}{R}` 5/5 red Human Barbarian.
 //! "When this creature enters, sacrifice it unless you discard a card at random."
 //! ETB trigger: OptionalPayment gate — pay = discard a card (decline = sacrifice

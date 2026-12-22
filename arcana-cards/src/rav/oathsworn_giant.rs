@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oathsworn Giant — `{4}{W}{W}` 3/4 white Giant Soldier with Vigilance.
 //!
 //! Oracle:

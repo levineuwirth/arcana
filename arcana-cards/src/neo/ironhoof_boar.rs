@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ironhoof Boar — `{5}{R}` 5/4 Artifact Creature — Boar.
 //! Trample, haste.
 //! Channel — {1}{R}, Discard this card: Target creature gets +3/+1 and gains

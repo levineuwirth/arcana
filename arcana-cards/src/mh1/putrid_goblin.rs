@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Putrid Goblin — `{1}{B}` 2/2 Zombie Goblin with Persist.
 //! When Putrid Goblin dies, if it had no -1/-1 counters on it, return
 //! it to the battlefield under its owner's control with a -1/-1 counter.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Waterfront Bouncer — `{1}{U}` 1/1 Creature — Merfolk Spellshaper.
 //! `{U}, {T}, Discard a card: Return target creature to its owner's hand.`
 

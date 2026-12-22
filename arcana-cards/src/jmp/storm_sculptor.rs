@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm Sculptor — `{3}{U}` 3/2 Merfolk Wizard.
 //! This creature can't be blocked. (Static; modeled as an ETB trigger
 //! applying CantBeBlocked to itself.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragon-Style Twins — `{3}{R}{R}` 3/3 red Human Monk with Double strike.
 //! GAP: Prowess is not in the usable KeywordAbility surface for this card
 //! class; the "+1/+1 on noncreature cast" static is omitted.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bringer of the Green Dawn — `{7}{G}{G}` 5/5 Bringer with Trample.
 //! "You may pay {W}{U}{B}{R}{G} rather than pay this spell's mana cost."
 //! "At the beginning of your upkeep, you may create a 3/3 green Beast creature

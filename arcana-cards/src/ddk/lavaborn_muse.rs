@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lavaborn Muse — `{3}{R}` 3/3 red creature. "At the beginning of each
 //! opponent's upkeep, if that player has two or fewer cards in hand, this
 //! creature deals 3 damage to that player."

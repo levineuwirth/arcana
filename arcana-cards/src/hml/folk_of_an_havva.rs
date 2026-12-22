@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Folk of An-Havva — `{G}` 1/1 green Creature — Human.
 //! "Whenever this creature blocks, it gets +2/+0 until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Revolutionist — `{5}{R}` 3/3 red Human Wizard.
 //!
 //! Oracle:

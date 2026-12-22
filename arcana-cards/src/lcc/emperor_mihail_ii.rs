@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emperor Mihail II — `{1}{U}{U}` 3/3 Legendary Merfolk Noble.
 //!
 //! Oracle:

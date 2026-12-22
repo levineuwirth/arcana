@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza's Engine — `{5}` 1/5 Artifact Creature — Juggernaut.
 //! Trample.
 //! {3}: This creature gains banding until end of turn.

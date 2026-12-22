@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Breach — `{2}{B}` instant. "Target creature gets +2/+0 and gains
 //! fear until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wand of Denial — `{2}` artifact.
 //! "{T}: Look at the top card of target player's library. If it's a
 //! nonland card, you may pay 2 life. If you do, put it into that

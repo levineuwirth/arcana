@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balduvian Shaman — `{U}` 1/1 blue Human Cleric Shaman.
 //! "{T}: Change the text of target white enchantment you control that
 //! doesn't have cumulative upkeep by replacing all instances of one color

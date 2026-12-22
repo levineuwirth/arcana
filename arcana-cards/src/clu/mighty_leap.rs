@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mighty Leap — `{1}{W}` instant. "Target creature gets +2/+2 and
 //! gains flying until end of turn."
 

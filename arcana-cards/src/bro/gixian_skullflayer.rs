@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gixian Skullflayer — `{2}{B}` 2/3 Phyrexian Human Assassin.
 //! "At the beginning of your upkeep, if there are three or more
 //! creature cards in your graveyard, put a +1/+1 counter on this

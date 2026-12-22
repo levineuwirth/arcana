@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonshadow — `{B}` 7/7 Elemental with Menace.
 //! Enters with six -1/-1 counters on it.
 //! Whenever one or more permanent cards are put into your graveyard from

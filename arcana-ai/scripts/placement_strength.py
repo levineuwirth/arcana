@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """Extract per-archetype MTGTop8 recorded-finish conversion from the Kaggle
 dump, as a validation proxy for the gauntlet rankings (rl-status §6.5 #4).
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knowledge and Power — `{4}{R}` enchantment (Journey into Nyx, 2014).
 //! "Whenever you scry, you may pay {2}. If you do, this enchantment
 //! deals 2 damage to any target."

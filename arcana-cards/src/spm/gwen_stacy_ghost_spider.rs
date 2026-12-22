@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gwen Stacy // Ghost-Spider
 //!
 //! Front face: `{1}{R}` Legendary Creature — Human Performer Hero 2/1.

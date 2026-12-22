@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancestor's Chosen — `{5}{W}{W}` 4/4 Human Cleric.
 //!
 //! First strike.

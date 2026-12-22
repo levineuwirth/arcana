@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hinterland Drake — `{2}{U}` 2/3 Drake with Flying.
 //! "This creature can't block artifact creatures."
 

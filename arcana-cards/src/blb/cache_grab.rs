@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cache Grab — `{1}{G}` instant. "Mill four cards. You may put a
 //! permanent card from among the cards milled this way into your
 //! hand. If you control a Squirrel or returned a Squirrel card to

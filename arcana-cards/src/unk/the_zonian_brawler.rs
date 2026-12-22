@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Zonian Brawler — `{2}{R}{G}` 4/4 Legendary Zonian Gamer.
 //! "If The Zonian Brawler is your commander, your minimum deck size is 60
 //! and your starting life total is 30." (a deck-construction / Brawl rule

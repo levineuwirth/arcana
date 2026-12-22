@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sun-Blessed Healer — `{1}{W}` 3/1 Human Cleric with Lifelink.
 //!
 //! Oracle:

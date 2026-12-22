@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bulk Up — `{1}{R}` instant.
 //! "Double target creature's power until end of turn.
 //! Flashback {4}{R}{R}"

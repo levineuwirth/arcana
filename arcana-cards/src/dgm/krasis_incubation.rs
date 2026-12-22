@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krasis Incubation — `{2}{G}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack or block, and its
 //!  activated abilities can't be activated. {1}{G}{U}, Return this Aura to

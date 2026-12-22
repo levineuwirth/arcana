@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sweatworks Brawler — `{3}{R}` 3/3 Creature — Human Artificer. Red.
 //! Improvise (GAP'd — not in the demonstrated keyword surface; the
 //! artifact-tap cost-reduction cast mechanic is not modeled).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crested Craghorn — `{4}{R}` 4/1 Creature — Goat Beast.
 //!
 //! Oracle:

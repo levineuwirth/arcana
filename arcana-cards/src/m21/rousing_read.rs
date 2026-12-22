@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rousing Read — `{2}{U}` enchantment — Aura.
 //! "Enchant creature.
 //!  When this Aura enters, draw two cards, then discard a card.

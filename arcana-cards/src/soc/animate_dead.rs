@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Animate Dead — `{1}{B}` enchantment — Aura (Limited Edition Alpha).
 //! "Enchant creature card in a graveyard. When this Aura enters, if it's on
 //!  the battlefield, it loses 'enchant creature card in a graveyard' and

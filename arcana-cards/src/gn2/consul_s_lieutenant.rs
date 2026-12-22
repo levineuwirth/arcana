@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Consul's Lieutenant — `{W}{W}` 2/1 Creature — Human Soldier.
 //!
 //! Oracle:

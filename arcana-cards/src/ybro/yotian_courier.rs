@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yotian Courier — `{U}{R}` 2/2 red-blue Human Artificer.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malamet War Scribe — `{3}{W}{W}` 4/3 white Cat Warrior.
 //! "When this creature enters, creatures you control get +2/+1 until end of turn."
 

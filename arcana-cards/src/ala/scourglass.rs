@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scourglass — `{3}{W}{W}` artifact (Shards of Alara).
 //! "{T}, Sacrifice this artifact: Destroy all permanents except for
 //! artifacts and lands. Activate only during your upkeep." A

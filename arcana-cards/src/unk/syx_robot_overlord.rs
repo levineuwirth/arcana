@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syx, Robot Overlord — `{U}{R}` 2/2 Legendary Artifact Creature — Robot Rogue.
 //!
 //! * "Before this game begins, if this is your commander, secretly

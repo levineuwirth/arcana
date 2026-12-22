@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twiddle — `{U}` instant. "You may tap or untap target artifact,
 //! creature, or land."
 

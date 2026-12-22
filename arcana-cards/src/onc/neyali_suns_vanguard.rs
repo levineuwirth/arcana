@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Neyali, Suns' Vanguard — `{2}{R}{W}` 3/3 Legendary Human Rebel (R/W).
 //! Attacking tokens you control have double strike. (GAP — continuous static
 //! keyword grant to a filtered set.)

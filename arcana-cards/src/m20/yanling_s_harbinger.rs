@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yanling's Harbinger — `{3}{U}{U}` 2/4 Bird with Flying.
 //! When this creature enters, you may search your library and/or graveyard
 //! for a card named Mu Yanling, Celestial Wind, reveal it, and put it into

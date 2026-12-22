@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primordial Sage — `{4}{G}{G}` 4/5 green Spirit creature.
 //! "Whenever you cast a creature spell, you may draw a card."
 //!

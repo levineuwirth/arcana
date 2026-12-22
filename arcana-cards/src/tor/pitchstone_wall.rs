@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pitchstone Wall — `{2}{R}` 2/5 Wall.
 //! Defender.
 //! "Whenever you discard a card, you may sacrifice this creature. If you

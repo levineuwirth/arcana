@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Choco, Seeker of Paradise — `{1}{G}{W}{U}` 3/5 Legendary Bird.
 //! Whenever one or more Birds you control attack, look at that many cards from
 //! the top of your library, you may put one into your hand, then put any number

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dusk Imp — `{2}{B}` 2/1 Imp with Flying.
 //! A black Imp with Flying evasion.
 //!

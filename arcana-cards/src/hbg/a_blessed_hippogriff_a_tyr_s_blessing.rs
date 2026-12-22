@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Blessed Hippogriff // A-Tyr's Blessing — `{3}{W}` 2/3 white Hippogriff.
 //! Flying.
 //! "Whenever Blessed Hippogriff attacks, target attacking creature without

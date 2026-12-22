@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphinx of Magosi — `{3}{U}{U}{U}` 6/6 Sphinx.
 //!
 //! "Flying.

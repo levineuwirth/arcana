@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meticulous Artisan — `{3}{R}` 3/3 Djinn Artificer.
 //! When this creature enters, create a Treasure token.
 //!

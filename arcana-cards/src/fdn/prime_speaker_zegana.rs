@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prime Speaker Zegana — `{2}{G}{G}{U}{U}` 1/1 Legendary Creature — Merfolk
 //! Wizard.
 //!

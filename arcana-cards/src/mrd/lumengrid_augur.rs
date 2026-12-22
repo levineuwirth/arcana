@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lumengrid Augur — `{3}{U}` 2/2 blue Vedalken Wizard.
 //! "{1}, {T}: Target player draws a card, then discards a card. If that player discards an
 //! artifact card this way, untap this creature."

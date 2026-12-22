@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Craterous Stomp — `{1}{R}` Kindred Instant — Giant. "Craterous Stomp
 //! deals 3 damage to target creature an opponent controls. Each other
 //! creature that player controls becomes a Coward in addition to its other

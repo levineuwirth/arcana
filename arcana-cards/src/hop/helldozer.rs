@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Helldozer — `{3}{B}{B}{B}` 6/5 black Zombie Giant. "{B}{B}{B}, {T}: Destroy
 //! target land. If that land was nonbasic, untap this creature."
 //!

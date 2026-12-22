@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beacon of Destruction — `{3}{R}{R}` instant. "Beacon of
 //! Destruction deals 5 damage to any target. Shuffle Beacon of
 //! Destruction into its owner's library."

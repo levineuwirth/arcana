@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toofer, Keeper of the Full Grip — `{1}{B}` 2/1 Legendary Human Gamer.
 //! "Whenever a spell you control causes you to gain card advantage, each
 //! opponent loses 2 life."

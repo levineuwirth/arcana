@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conclave Equenaut — `{4}{W}{W}` 3/3 Human Soldier with Flying.
 //! "Convoke. Flying."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ignition Team — `{5}{R}{R}` 0/0 Goblin Warrior.
 //! "This creature enters with X +1/+1 counters on it, where X is the number of tapped
 //! lands on the battlefield." Modeled as an ETB trigger adding X +1/+1 counters to

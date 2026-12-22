@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Graham O'Brien — `{1}{G}` 2/2 Legendary Human Pilot.
 //! "Paradox — Whenever you cast a spell from anywhere other than your hand,
 //! create a Food token." The "from anywhere other than your hand" zone

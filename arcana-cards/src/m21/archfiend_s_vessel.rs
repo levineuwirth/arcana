@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archfiend's Vessel — `{B}` 1/1 Human Cleric with Lifelink.
 //! "When this creature enters, if it entered from your graveyard or you cast it
 //! from your graveyard, exile it. If you do, create a 5/5 black Demon creature

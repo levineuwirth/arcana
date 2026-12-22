@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unscrupulous Contractor — `{2}{B}` 3/2 Human Assassin.
 //! When this creature enters, you may sacrifice a creature. When you do,
 //! target player draws two cards and loses 2 life.

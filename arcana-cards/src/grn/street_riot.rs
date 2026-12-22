@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Street Riot — `{4}{R}` enchantment. "During your turn, creatures you
 //! control get +1/+0 and have trample."
 //!

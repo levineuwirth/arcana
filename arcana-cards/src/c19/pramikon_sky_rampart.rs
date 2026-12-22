@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pramikon, Sky Rampart — `{U}{R}{W}` 1/5 Legendary Wall with Flying and Defender.
 //!
 //! The ETB "choose left or right" attack-direction restriction is a multiplayer

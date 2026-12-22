@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarevok, Deceitful Usurper — `{3}{U}{B}` 4/4 blue/black Legendary
 //! Human Knight.
 //! "At the beginning of combat on your turn, target creature you

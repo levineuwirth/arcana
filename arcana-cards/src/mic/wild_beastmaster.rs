@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Beastmaster — `{2}{G}` 1/1 green Human Shaman.
 //! "Whenever this creature attacks, each other creature you control gets
 //! +X/+X until end of turn, where X is this creature's power."

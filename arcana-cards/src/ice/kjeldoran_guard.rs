@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kjeldoran Guard — `{1}{W}` 1/1 white Human Soldier.
 //! "{T}: Target creature gets +1/+1 until end of turn. When that creature leaves
 //! the battlefield this turn, sacrifice this creature. Activate only during combat

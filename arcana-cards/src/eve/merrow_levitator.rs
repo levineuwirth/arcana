@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merrow Levitator — `{3}{U}` 2/3 Merfolk Wizard.
 //! "{T}: Target creature gains flying until end of turn.
 //!  Whenever you cast a blue spell, you may untap this creature."

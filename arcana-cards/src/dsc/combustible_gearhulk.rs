@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Combustible Gearhulk — `{4}{R}{R}` 6/6 Artifact Creature — Construct.
 //!
 //! Rules text:

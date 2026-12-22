@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Callous Sell-Sword // Burn Together — `{1}{B}` / `{R}` Adventure
 //!
 //! Creature: `{1}{B}` Creature — Human Soldier (2/2)

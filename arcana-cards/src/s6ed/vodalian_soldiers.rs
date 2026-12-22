@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vodalian Soldiers — vanilla 1/2 blue creature for `{1}{U}`.
 //! A Merfolk Soldier with no abilities; pure stats.
 

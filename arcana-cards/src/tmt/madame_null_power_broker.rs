@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Madame Null, Power Broker — `{2}{B}` 1/3 Legendary Demon Advisor with Deathtouch.
 //! "Whenever another creature you control enters, you may pay life equal to its
 //! power. If you do, put that many +1/+1 counters on it."

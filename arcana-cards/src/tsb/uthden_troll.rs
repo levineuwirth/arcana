@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uthden Troll — `{2}{R}` 2/2 red Troll.
 //! "{R}: Regenerate this creature."
 

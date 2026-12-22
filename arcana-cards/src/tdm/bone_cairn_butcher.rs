@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bone-Cairn Butcher — `{1}{R}{W}{B}` 4/4 Demon.
 //!
 //! * Mobilize 2 (Whenever this creature attacks, create two tapped and

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! White Knight — `{W}{W}` 2/2 Human Knight with First strike and
 //! Protection from black.
 //!

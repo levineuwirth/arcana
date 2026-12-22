@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grounded — `{1}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature loses flying."
 //!

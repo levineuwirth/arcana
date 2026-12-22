@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plated Pegasus — `{2}{W}` 1/2 Pegasus.
 //! Flash, Flying.
 //! If a spell would deal damage to a permanent or player, prevent 1

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tezzeret, Cruel Machinist — `{4}{U}{U}` Legendary Planeswalker — Tezzeret,
 //! starting loyalty 5.
 //!

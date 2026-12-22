@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonehoof Chieftain — {7}{G} 8/8 Creature — Centaur Warrior.
 //! Trample, indestructible.
 //! Whenever another creature you control attacks, it gains trample and

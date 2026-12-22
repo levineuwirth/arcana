@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lord of Tresserhorn — `{1}{U}{B}{R}` 10/4 Legendary Zombie.
 //! "When Lord of Tresserhorn enters, you lose 2 life, you sacrifice two
 //! creatures, and target opponent draws two cards.

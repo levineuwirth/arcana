@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Consuming Aetherborn — `{3}{B}` 2/2 Aetherborn Vampire with Lifelink.
 //!
 //! * Backup 1 (When this creature enters, put a +1/+1 counter on target

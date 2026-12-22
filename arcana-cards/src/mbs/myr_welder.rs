@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myr Welder — `{3}` 1/4 Artifact Creature — Myr.
 //! Imprint — {T}: Exile target artifact card from a graveyard.
 //! "This creature has all activated abilities of all cards exiled with it." —

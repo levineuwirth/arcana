@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gev, Scaled Scorch — `{B}{R}` 3/2 Legendary Lizard Mercenary.
 //! "Ward—Pay 2 life.
 //!  Other creatures you control enter with an additional +1/+1 counter on them

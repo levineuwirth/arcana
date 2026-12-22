@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slash the Ranks — `{3}{W}{W}` sorcery. "Destroy all creatures and
 //! planeswalkers except for commanders."
 

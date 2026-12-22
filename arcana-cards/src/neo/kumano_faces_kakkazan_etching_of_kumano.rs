@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kumano Faces Kakkazan // Etching of Kumano — {R} Enchantment — Saga (R).
 //!
 //! (As this Saga enters and after your draw step, add a lore counter.)

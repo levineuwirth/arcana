@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riptide Entrancer — `{1}{U}{U}` 1/1 Human Wizard.
 //! "Whenever this creature deals combat damage to a player, you may sacrifice
 //! it. If you do, gain control of target creature that player controls."

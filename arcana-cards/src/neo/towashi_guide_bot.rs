@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Towashi Guide-Bot — `{4}` 2/1 Artifact Creature — Construct.
 //!
 //! * "When this creature enters, put a +1/+1 counter on target creature

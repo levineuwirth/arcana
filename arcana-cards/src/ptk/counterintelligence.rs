@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Counterintelligence — `{2}{U}{U}` sorcery. "Return one or two
 //! target creatures to their owners' hands."
 

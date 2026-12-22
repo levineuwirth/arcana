@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tajuru Blightblade — `{G}` 1/1 Elf Rogue with Deathtouch.
 //! A cheap green elf rogue that destroys any creature it damages.
 //!

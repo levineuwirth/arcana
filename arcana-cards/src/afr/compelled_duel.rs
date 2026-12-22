@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Compelled Duel — `{1}{G}` sorcery. "Target creature gets +3/+3 until
 //! end of turn and must be blocked this turn if able." The
 //! 'must-be-blocked' rider is not in the catalog — we emit the pump

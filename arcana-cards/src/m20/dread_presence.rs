@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dread Presence — `{3}{B}` 3/3 Nightmare.
 //! Whenever a Swamp you control enters, choose one —
 //! • You draw a card and you lose 1 life.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindstorm Crown — `{3}` artifact (Mercadian Masques, 1999).
 //! "At the beginning of your upkeep, draw a card if you had no cards in
 //! hand at the beginning of this turn. If you had a card in hand, this

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana, Death Mage — `{4}{B}{B}` legendary planeswalker, starting loyalty 5.
 //!
 //! Loyalty abilities (CR 606):

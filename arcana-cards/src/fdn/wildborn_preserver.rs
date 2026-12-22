@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wildborn Preserver — `{1}{G}` 2/2 Creature — Elf Archer.
 //! Flash, Reach.
 //! Whenever another non-Human creature you control enters, you may pay {X}.

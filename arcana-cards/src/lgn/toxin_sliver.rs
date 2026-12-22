@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toxin Sliver — `{3}{B}` 3/3 black Creature — Sliver.
 //! "Whenever a Sliver deals combat damage to a creature, destroy that creature.
 //! It can't be regenerated."

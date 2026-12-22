@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Retrofitted Transmogrant — `{B}` 1/1 Artifact Creature — Zombie.
 //! `{3}{B}: Return this card from your graveyard to the battlefield tapped with two +1/+1 counters on it.`
 //! GAP: ActivationZone::Graveyard not in catalog; using Battlefield placeholder.

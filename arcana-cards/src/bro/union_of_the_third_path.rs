@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Union of the Third Path — `{2}{W}` instant. "Draw a card, then you
 //! gain life equal to the number of cards in your hand."
 

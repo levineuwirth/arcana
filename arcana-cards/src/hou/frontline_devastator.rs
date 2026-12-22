@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frontline Devastator — `{3}{R}` 3/3 Zombie Minotaur Warrior.
 //!
 //! * Afflict 2 — Afflict is not in the usable keyword surface; its

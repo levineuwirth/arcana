@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Copper Carapace — `{1}` artifact — Equipment (New Phyrexia).
 //! "Equipped creature gets +2/+2 and can't block. Equip {3}". The
 //! Equip builder plus an ETB-installed attached +2/+2 pump; the

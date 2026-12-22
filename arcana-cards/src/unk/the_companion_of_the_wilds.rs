@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Companion of the Wilds — `{5}` 3/3 Legendary Creature — Beast Noble
 //! (colorless).
 //!

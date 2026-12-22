@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rewards of Diversity — `{2}{W}` enchantment.
 //! "Whenever an opponent casts a multicolored spell, you gain 4 life."
 //!

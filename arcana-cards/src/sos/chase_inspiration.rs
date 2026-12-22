@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chase Inspiration — `{U}` instant. "Target creature you control
 //! gets +0/+3 and gains hexproof until end of turn."
 

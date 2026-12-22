@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wyll of the Fey Pact — `{3}{R}{R}{G}` 5/5 red/green Legendary Human Warlock.
 //! "When this creature specializes, you may sacrifice another creature or an
 //! artifact. If you do, Wyll of the Fey Pact perpetually gets +3/+3 and gains

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven of Enduring Hope — `{4}{W}` 3/3 Bird Cleric with Flying.
 //! "When this creature enters, you gain 3 life."
 //!

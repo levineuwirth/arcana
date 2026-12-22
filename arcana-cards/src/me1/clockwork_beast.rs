@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clockwork Beast — `{6}` 0/4 Artifact Beast. Enters with seven +1/+0
 //! counters; at end of combat (if it attacked/blocked) removes one; `{X}, {T}:
 //! put up to X +1/+0 counters on it (max seven total), only during upkeep`.

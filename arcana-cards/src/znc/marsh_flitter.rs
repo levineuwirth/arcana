@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marsh Flitter — `{3}{B}` 1/1 black Faerie Rogue.
 //!
 //! Oracle:

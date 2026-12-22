@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragonstorm Forecaster — `{U}` 0/3 blue Human Scout.
 //! "{2}, {T}: Search your library for a card named Dragonstorm Globe or Boulderborn
 //! Dragon, reveal it, put it into your hand, then shuffle."

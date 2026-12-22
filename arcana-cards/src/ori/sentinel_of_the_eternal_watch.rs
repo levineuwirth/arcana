@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sentinel of the Eternal Watch — `{5}{W}` 4/6 Giant Soldier with Vigilance.
 //!
 //! * Vigilance (keyword).

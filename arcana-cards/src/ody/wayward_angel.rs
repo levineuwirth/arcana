@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wayward Angel — `{4}{W}{W}` 4/4 Angel Horror with Flying and Vigilance.
 //! Threshold — As long as there are seven or more cards in your graveyard,
 //! this creature gets +3/+3, is black, has trample, and has "At the beginning

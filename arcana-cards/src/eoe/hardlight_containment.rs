@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hardlight Containment — `{W}` enchantment — Aura.
 //! "Enchant artifact you control. When this Aura enters, exile target
 //!  creature an opponent controls until this Aura leaves the battlefield.

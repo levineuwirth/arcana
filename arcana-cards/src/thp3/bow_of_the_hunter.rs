@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bow of the Hunter — Hero Artifact — Equipment. "Equipped creature
 //! has \"{T}: This creature deals 2 damage to any target.\"
 //! Equip {2}"

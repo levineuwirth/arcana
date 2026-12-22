@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fomori Nomad — vanilla 4/4 red creature for `{4}{R}`.
 //! A Nomad Giant with no abilities; pure stats.
 

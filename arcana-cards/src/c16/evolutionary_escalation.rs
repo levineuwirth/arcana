@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evolutionary Escalation — `{1}{G}` enchantment (Battle for Zendikar,
 //! 2015). "At the beginning of your upkeep, put three +1/+1 counters on
 //! target creature you control and three +1/+1 counters on target creature

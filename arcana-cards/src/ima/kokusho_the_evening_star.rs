@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kokusho, the Evening Star — `{4}{B}{B}` 5/5 Legendary Dragon Spirit.
 //! Flying.
 //! When Kokusho dies, each opponent loses 5 life. You gain life equal to the

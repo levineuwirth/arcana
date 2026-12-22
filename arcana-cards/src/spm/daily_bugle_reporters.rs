@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daily Bugle Reporters — `{3}{W}` 2/3 Human Citizen.
 //! When this creature enters, choose one —
 //!   • Puff Piece — Put a +1/+1 counter on each of up to two target creatures.

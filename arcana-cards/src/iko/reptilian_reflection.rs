@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reptilian Reflection — `{2}{R}` enchantment (Dominaria United,
 //! 2022). "Whenever you cycle a card, you may have this enchantment
 //! become a 5/4 Dinosaur creature with trample and haste in addition

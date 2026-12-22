@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orcish Bloodpainter — `{2}{R}` 2/1 red Orc Shaman.
 //! "{T}, Sacrifice a creature: This creature deals 1 damage to any target."
 //!

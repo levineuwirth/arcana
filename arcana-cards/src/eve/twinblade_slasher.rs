@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twinblade Slasher — `{G}` 1/1 Elf Warrior with Wither.
 //! "{1}{G}: This creature gets +2/+2 until end of turn. Activate only once each
 //! turn."

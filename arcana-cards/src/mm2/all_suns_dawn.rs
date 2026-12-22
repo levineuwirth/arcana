@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! All Suns' Dawn — `{4}{G}` sorcery, "For each color, return up to one
 //! target card of that color from your graveyard to your hand. Exile All
 //! Suns' Dawn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sap Sucker — Artifact — Contraption (no mana cost).
 //! "Whenever you crank this Contraption, add {G}. Until end of turn,
 //! you don't lose this mana as steps and phases end." The crank

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pit Automaton — `{2}` 0/4 Artifact Creature — Construct.
 //! Defender.
 //! {T}: Add {C}{C}. Spend this mana only to activate abilities.

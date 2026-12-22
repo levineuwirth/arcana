@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghost-Lit Stalker — `{B}` 1/1 Spirit.
 //! "{4}{B}, {T}: Target player discards two cards. Activate only as a
 //! sorcery." "Channel — {5}{B}{B}, Discard this card: Target player

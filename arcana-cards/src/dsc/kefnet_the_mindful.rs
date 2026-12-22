@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kefnet the Mindful — `{2}{U}` Legendary 5/5 God with Flying and
 //! Indestructible.
 //! "Kefnet can't attack or block unless you have seven or more cards in hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cinder Hellion — `{4}{R}` 4/4 Hellion with Trample.
 //! When this creature enters, it deals 2 damage to target opponent or
 //! planeswalker.

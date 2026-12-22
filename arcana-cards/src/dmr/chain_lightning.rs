@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chain Lightning — `{R}` sorcery. "Chain Lightning deals 3 damage
 //! to any target. Then that player or that permanent's controller may
 //! pay {R}{R}. If the player does, they may copy this spell and may

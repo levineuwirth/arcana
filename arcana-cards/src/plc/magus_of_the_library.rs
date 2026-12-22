@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Library — `{G}{G}` 1/1 Human Wizard.
 //! {T}: Add {C}.
 //! {T}: Draw a card. Activate only if you have exactly seven cards in hand.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wolf's Quarry — `{4}{G}{G}` sorcery. "Create three 1/1 green Boar
 //! creature tokens with 'When this token dies, create a Food token.'"
 //! The token's death trigger isn't expressible via TokenDefinition —

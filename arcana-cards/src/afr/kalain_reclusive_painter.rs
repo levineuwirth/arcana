@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kalain, Reclusive Painter — `{B}{R}` 1/2 Legendary Human Elf Bard.
 //! "When Kalain enters, create a Treasure token."
 //!

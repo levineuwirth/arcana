@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Water Tribe Rallier — `{1}{W}` 2/2 white Human Soldier Ally.
 //! "Waterbend {5}: Look at the top four cards of your library. You may reveal a creature card with
 //! power 3 or less from among them and put it into your hand. Put the rest on the bottom in random order."

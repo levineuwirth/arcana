@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tezzeret's Simulacrum — `{3}` 2/3 Artifact Creature — Golem.
 //! `{T}: Target opponent loses 1 life. If you control a Tezzeret planeswalker, that player loses 3 life instead.`
 //! GAP: "if you control a Tezzeret planeswalker, 3 life instead" — conditional based on controlling a specific planeswalker type not expressible; emitting 1 life loss unconditionally.

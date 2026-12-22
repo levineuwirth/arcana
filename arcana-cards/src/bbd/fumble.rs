@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fumble — `{1}{U}` instant. "Return target creature to its owner's hand.
 //! Gain control of all Auras and Equipment that were attached to it, then
 //! attach them to another creature." Only the creature bounce is

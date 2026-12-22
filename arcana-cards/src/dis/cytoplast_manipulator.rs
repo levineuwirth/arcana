@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cytoplast Manipulator — `{2}{U}{U}` 0/0 blue Human Wizard Mutant with Graft 2.
 //! "Graft 2 (This creature enters with two +1/+1 counters on it. Whenever another
 //!  creature enters, you may move a +1/+1 counter from this creature onto it.)"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ich-Tekik, Salvage Splicer — `{4}{G}` 1/1 Legendary Phyrexian Human
 //! Artificer.
 //! - "When Ich-Tekik enters, create a 3/3 colorless Phyrexian Golem artifact

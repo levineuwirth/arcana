@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Remove Enchantments — `{W}` instant, "Return to your hand all enchantments
 //! you both own and control, all Auras you own attached to permanents you
 //! control, and all Auras you own attached to attacking creatures your

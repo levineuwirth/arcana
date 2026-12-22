@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancestral Statue — `{4}` 3/4 colorless Artifact Creature — Golem.
 //! "When this creature enters, return a nonland permanent you control
 //! to its owner's hand."

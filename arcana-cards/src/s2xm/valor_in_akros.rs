@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valor in Akros — `{3}{W}` enchantment.
 //! "Whenever a creature you control enters, creatures you control get
 //! +1/+1 until end of turn."

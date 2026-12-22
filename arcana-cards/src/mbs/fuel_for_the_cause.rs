@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fuel for the Cause — `{2}{U}{U}` instant. Counter target spell, then
 //! proliferate. (Proliferate effect not modeled.)
 

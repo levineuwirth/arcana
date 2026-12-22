@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Savant — `{2}` 2/1 colorless Artifact Creature — Goblin Wizard.
 //! "{T}: Exile the top card of your library. If that card is a Goblin or an
 //! artifact card, you may play it this turn."

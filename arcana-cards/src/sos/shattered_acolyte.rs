@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shattered Acolyte — `{1}{W}` 2/2 Dwarf Warlock with Lifelink.
 //! "{1}, Sacrifice this creature: Destroy target artifact or
 //! enchantment."

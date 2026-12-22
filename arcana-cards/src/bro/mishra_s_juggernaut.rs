@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mishra's Juggernaut — `{5}` 5/3 Artifact Creature — Juggernaut with Trample.
 //! This creature attacks each combat if able. (ETB-installed `must_attack`
 //! continuous effect, CR 508.1a.)

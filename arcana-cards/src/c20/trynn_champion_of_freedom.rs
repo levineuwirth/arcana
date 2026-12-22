@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trynn, Champion of Freedom — `{3}{W}` Legendary 3/3 Human Soldier.
 //! "Partner with Silvar" (partner mechanic + its ETB tutor — not a
 //! supported keyword; GAP).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lotho, Corrupt Shirriff — `{W}{B}` 2/1 white-black Legendary Creature —
 //! Halfling Rogue.
 //! "Whenever a player casts their second spell each turn, you lose 1 life and

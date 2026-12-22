@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tidal Force — `{5}{U}{U}{U}` 7/7 blue Elemental.
 //! "At the beginning of each upkeep, you may tap or untap target
 //! permanent."

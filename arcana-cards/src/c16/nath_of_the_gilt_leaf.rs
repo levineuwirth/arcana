@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nath of the Gilt-Leaf — `{3}{B}{G}` 4/4 Legendary Elf Warrior.
 //! "At the beginning of your upkeep, you may have target opponent discard a
 //!  card at random.

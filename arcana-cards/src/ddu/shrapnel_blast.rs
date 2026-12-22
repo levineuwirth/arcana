@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shrapnel Blast — `{1}{R}` instant, "As an additional cost to cast this
 //! spell, sacrifice an artifact. Shrapnel Blast deals 5 damage to any target."
 

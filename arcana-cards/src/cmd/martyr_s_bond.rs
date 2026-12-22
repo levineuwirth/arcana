@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Martyr's Bond — `{4}{W}{W}` enchantment (Commander 2011).
 //! "Whenever this enchantment or another nonland permanent you control is
 //! put into a graveyard from the battlefield, each opponent sacrifices a

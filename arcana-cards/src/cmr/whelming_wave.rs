@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whelming Wave — `{2}{U}{U}` sorcery. "Return all creatures to their
 //! owners' hands except for Krakens, Leviathans, Octopuses, and
 //! Serpents."

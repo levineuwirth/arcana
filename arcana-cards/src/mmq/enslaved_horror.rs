@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enslaved Horror — `{3}{B}` 4/4 black Horror. "When this creature enters,
 //! each other player may return a creature card from their graveyard to the
 //! battlefield." ETB trigger; each opponent may reanimate a creature from

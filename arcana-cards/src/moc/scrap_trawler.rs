@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrap Trawler — `{3}` 3/2 colorless Artifact Creature — Construct.
 //! "Whenever this creature dies or another artifact you control is put into a graveyard
 //! from the battlefield, return to your hand target artifact card in your graveyard with

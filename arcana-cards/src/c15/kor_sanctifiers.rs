@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kor Sanctifiers — `{2}{W}` 2/3 Kor Cleric (Kicker {W}).
 //! When this creature enters, if it was kicked, destroy target artifact or enchantment.
 

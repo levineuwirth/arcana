@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whiptail Wurm — vanilla 8/5 green creature for `{6}{G}`.
 //! A large green Wurm with no abilities; pure stats.
 

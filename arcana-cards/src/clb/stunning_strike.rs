@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stunning Strike — `{2}{U}` enchantment — Aura.
 //! "Flash. Enchant creature. When this Aura enters, tap enchanted
 //! creature and remove it from combat. As long as enchanted creature

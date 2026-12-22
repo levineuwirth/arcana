@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian of the Forgotten — `{3}{W}` 4/4 Elephant Warrior with Vigilance.
 //! Whenever a modified creature you control dies, manifest the top card of
 //! your library.

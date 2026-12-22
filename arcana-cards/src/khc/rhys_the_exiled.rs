@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhys the Exiled — `{2}{G}` 3/2 Legendary Creature — Elf Warrior.
 //!
 //! Oracle:

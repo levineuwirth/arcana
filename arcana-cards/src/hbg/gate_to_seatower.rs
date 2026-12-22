@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gate to Seatower — nonbasic land, Island Gate (Alchemy: Dominaria).
 //! "({T}: Add {U}.)", "Gate to Seatower enters the battlefield tapped."
 //! and "{3}{U}, {T}: Seek a nonland card. Activate only once."

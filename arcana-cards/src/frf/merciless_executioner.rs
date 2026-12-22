@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merciless Executioner — `{2}{B}` 3/1 black Orc Warrior. "When this creature enters,
 //! each player sacrifices a creature of their choice."
 

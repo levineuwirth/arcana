@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deputy of Detention — `{1}{W}{U}` 1/3 blue/white Vedalken Wizard. "When this creature
 //! enters, exile target nonland permanent an opponent controls and all other nonland
 //! permanents that player controls with the same name as that permanent until this

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savage Thallid — `{3}{G}{G}` 5/2 Fungus.
 //!
 //! At the beginning of your upkeep, put a spore counter on this creature.

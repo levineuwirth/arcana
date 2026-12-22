@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hound of Griselbrand — `{2}{R}{R}` 2/2 Elemental Dog.
 //! Double strike.
 //! Undying (When this creature dies, if it had no +1/+1 counters on it,

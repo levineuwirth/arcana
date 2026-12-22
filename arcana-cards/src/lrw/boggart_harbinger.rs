@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boggart Harbinger — `{2}{B}` 2/1 black Goblin Shaman. "When this
 //! creature enters, you may search your library for a Goblin card,
 //! reveal it, then shuffle and put that card on top."

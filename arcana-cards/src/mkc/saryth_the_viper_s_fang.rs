@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saryth, the Viper's Fang — `{2}{G}{G}` 3/4 Legendary Human Warlock.
 //! "Other tapped creatures you control have deathtouch." (static — GAP)
 //! "Other untapped creatures you control have hexproof." (static — GAP)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Martha Jones — `{2}{U}` 3/2 legendary Human Cleric.
 //! "Woman Who Walked the Earth — When Martha Jones enters, investigate."
 //! "Whenever you sacrifice a Clue, Martha Jones and up to one other target

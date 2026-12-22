@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spry and Mighty — `{4}{G}` sorcery.
 //! "Choose exactly two creatures you control. You draw X cards and the chosen
 //! creatures get +X/+X and gain trample until end of turn, where X is the

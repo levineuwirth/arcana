@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreadlight Monstrosity — `{4}{U}{U}` 5/5 Crab Horror with Ward {2}.
 //!
 //! Oracle:

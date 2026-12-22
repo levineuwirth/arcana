@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magic Pot — `{3}` 1/4 Artifact Creature — Goblin Construct.
 //!
 //! (Scryfall "Treasure" is a token-type tag, not a KeywordAbility — no

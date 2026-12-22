@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mark of Eviction — `{U}` enchantment — Aura.
 //! "Enchant creature. At the beginning of your upkeep, return enchanted
 //!  creature and all Auras attached to that creature to their owners' hands."

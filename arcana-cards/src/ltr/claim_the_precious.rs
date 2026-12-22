@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Claim the Precious — `{1}{B}{B}` sorcery. "Destroy target creature.
 //! The Ring tempts you." The Ring-tempts mechanic isn't in the
 //! catalog — best effort: destroy the target.

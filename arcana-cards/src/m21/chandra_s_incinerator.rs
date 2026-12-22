@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra's Incinerator — `{5}{R}` 6/6 Creature — Elemental.
 //!
 //! * "This spell costs {X} less to cast, where X is the total noncombat

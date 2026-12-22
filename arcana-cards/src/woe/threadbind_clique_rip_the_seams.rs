@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Threadbind Clique // Rip the Seams — `{3}{U}` / `{2}{W}` Adventure
 //!
 //! Creature: `{3}{U}` Creature — Faerie (3/3)

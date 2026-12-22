@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kithkin Mourncaller — `{2}{G}` 2/2 green Kithkin Scout.
 //! "Whenever an attacking Kithkin or Elf is put into your graveyard from the battlefield, you may draw a card."
 //! GAP: trigger — "attacking" restriction not filterable on ZoneChange; using ZoneChange creature dies proxy.

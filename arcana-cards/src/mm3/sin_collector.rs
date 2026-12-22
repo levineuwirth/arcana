@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sin Collector — `{1}{W}{B}` 2/1 Creature — Human Cleric.
 //! When this creature enters, target opponent reveals their hand. You choose an instant or
 //! sorcery card from it and exile that card.

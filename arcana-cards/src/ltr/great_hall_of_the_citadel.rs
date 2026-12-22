@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Great Hall of the Citadel — nonbasic land (March of the Machine).
 //! "{T}: Add {C}." and "{1}, {T}: Add two mana in any combination of
 //! colors. Spend this mana only to cast legendary spells."

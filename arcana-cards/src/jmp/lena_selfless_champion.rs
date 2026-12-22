@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lena, Selfless Champion — `{4}{W}{W}` 3/3 Legendary Human Knight.
 //! When Lena enters, create a 1/1 white Soldier creature token for each
 //! nontoken creature you control.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eddytrail Hawk — `{1}{W}` 1/2 Creature — Bird with Flying.
 //! "Flying
 //!  When this creature enters, you get {E}{E} (two energy counters).

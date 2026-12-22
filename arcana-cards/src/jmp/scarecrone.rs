@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scarecrone — `{3}` 1/2 Artifact Creature — Scarecrow.
 //! "{1}, Sacrifice a Scarecrow: Draw a card."
 //! "{4}, {T}: Return target artifact creature card from your graveyard

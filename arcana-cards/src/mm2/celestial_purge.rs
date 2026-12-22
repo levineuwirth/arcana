@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celestial Purge — `{1}{W}` instant. "Exile target black or red
 //! permanent."
 

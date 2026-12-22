@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Masterful Flourish — `{B}` instant. "Target creature you control gets
 //! +1/+0 and gains indestructible until end of turn."
 

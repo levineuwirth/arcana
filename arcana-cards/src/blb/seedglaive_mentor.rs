@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seedglaive Mentor — `{1}{R}{W}` 3/2 Mouse Soldier (R/W) with Vigilance
 //! and Haste.
 //!

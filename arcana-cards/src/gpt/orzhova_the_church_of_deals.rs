@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orzhova, the Church of Deals — nonbasic land (Guildpact, 2006).
 //! "{T}: Add {C}." and "{3}{W}{B}, {T}: Target player loses 1 life and
 //! you gain 1 life." A colorless mana ability plus a targeted drain

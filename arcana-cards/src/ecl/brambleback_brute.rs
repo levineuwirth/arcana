@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brambleback Brute — `{2}{R}` 4/5 Giant Warrior.
 //! GAP: "enters with two -1/-1 counters on it" — ETB counters not
 //! expressible.

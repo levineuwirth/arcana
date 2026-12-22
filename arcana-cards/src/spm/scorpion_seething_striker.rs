@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scorpion, Seething Striker — `{3}{B}` 3/3 Legendary Scorpion Human Villain.
 //! Deathtouch. At the beginning of your end step, if a creature died this turn,
 //! target creature you control connives.

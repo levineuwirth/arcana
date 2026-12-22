@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jhovall Queen — `{4}{W}{W}` 4/7 Cat Rebel with Vigilance.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sly Spy — `{2}{B}` 2/2 black Human Spy creature. "Whenever this
 //! creature deals combat damage to a player, you may destroy target
 //! creature facing left in its art. (Creatures without faces don't

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dream Trawler — `{2}{W}{W}{U}{U}` 3/5 Sphinx with Flying and Lifelink.
 //! Whenever you draw a card, this creature gets +1/+0 until end of turn.
 //! Whenever this creature attacks, draw a card.

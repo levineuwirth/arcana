@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunbaked Canyon — nonbasic land (Modern Horizons, 2019).
 //! "{T}, Pay 1 life: Add {R} or {W}." and "{1}, {T}, Sacrifice this
 //! land: Draw a card." The horizon land: two pay-life mana abilities

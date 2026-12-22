@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liberate — `{1}{W}` instant. "Exile target creature you control.
 //! Return that card to the battlefield under its owner's control at
 //! the beginning of the next end step." Classic flicker: exile then

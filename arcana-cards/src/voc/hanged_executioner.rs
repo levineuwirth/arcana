@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hanged Executioner — `{2}{W}` 1/1 Spirit.
 //! Flying.
 //! When this creature enters, create a 1/1 white Spirit creature token

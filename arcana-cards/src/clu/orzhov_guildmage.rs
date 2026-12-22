@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orzhov Guildmage — `{W/B}{W/B}` 2/2 Human Wizard.
 //! "{2}{W}: Target player gains 1 life.
 //!  {2}{B}: Each player loses 1 life."

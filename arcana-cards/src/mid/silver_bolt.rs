@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silver Bolt — `{1}` artifact (Innistrad: Midnight Hunt era).
 //! "{3}, {T}, Sacrifice this artifact: It deals 3 damage to target
 //! creature. If a Werewolf is dealt damage this way, destroy it." The

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Danny Pink — `{3}{U}` 4/3 Legendary Human Soldier Advisor (U) with Mentor.
 //! The static "Creatures you control have '…counters…draw a card'" is a continuous
 //! ability-granting static, not a triggered/activated ability on this card — GAP'd.

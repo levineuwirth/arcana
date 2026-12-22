@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glint-Eye Nephilim — `{U}{B}{R}{G}` 2/2 Nephilim (four-color).
 //!
 //! Oracle:

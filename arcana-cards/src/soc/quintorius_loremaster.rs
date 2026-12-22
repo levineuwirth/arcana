@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quintorius, Loremaster — `{3}{R}{W}` 3/5 Legendary Elephant Cleric.
 //!
 //! Vigilance.

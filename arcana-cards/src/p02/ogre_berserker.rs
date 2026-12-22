@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ogre Berserker — `{4}{R}` 4/2 Ogre Berserker with Haste.
 //! A straightforward red aggro creature that can attack the turn it
 //! enters the battlefield.

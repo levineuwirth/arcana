@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrilling Discovery — `{R}{W}` sorcery. "You gain 2 life. Then you
 //! may discard two cards. If you do, draw three cards."
 

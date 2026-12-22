@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urborg Elf — `{1}{G}` 1/1 Creature — Elf Druid.
 //! `{T}: Add {B}, {G}, or {U}.`
 //! NOTE: "any one of three colors" player choice not supported. Using Green as approximation.

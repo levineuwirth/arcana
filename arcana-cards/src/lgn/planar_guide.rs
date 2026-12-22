@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Planar Guide — `{W}` 1/1 Human Cleric.
 //! `{3}{W}, Exile this creature: Exile all creatures. At the beginning of the next end step, return those cards to the battlefield under their owners' control.`
 //! GAP: "exile all creatures, return them at end step" — ForEach exile + delayed return-all not expressible with single DelayedAction (which targets a single id); emitting partial implementation.

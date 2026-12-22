@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Portal Mage — `{2}{U}` 2/2 Human Wizard with Flash.
 //! "Flash.
 //!  When this creature enters during the declare attackers step, you may

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hungry Megasloth — `{2}{G}` 3/3 Sloth Beast with Reach.
 //! "{2}, {T}: Put a +1/+1 counter on this creature."
 

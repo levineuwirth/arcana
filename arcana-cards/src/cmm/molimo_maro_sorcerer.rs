@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Molimo, Maro-Sorcerer — `{4}{G}{G}{G}` */* Legendary Elemental
 //! Sorcerer with Trample. Molimo's power and toughness are each equal
 //! to the number of lands you control (CDA — GAP).

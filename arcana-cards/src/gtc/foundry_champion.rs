@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foundry Champion — `{4}{R}{W}` 4/4 Elemental Soldier.
 //! "When this creature enters, it deals damage to any target equal to the
 //! number of creatures you control."

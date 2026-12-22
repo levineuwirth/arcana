@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kavu Lair — `{2}{G}` enchantment.
 //! "Whenever a creature with power 4 or greater enters, its controller
 //! draws a card."

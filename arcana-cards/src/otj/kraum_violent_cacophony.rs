@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kraum, Violent Cacophony — `{2}{U}{R}` 2/3 Legendary Zombie Horror with Flying.
 //! Whenever you cast your second spell each turn, put a +1/+1 counter on Kraum
 //! and draw a card.

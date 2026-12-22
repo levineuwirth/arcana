@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lathnu Sailback — vanilla 5/4 red creature for `{4}{R}`.
 //! No abilities; a Lizard with above-rate stats for five mana.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Klement, Nature Acolyte — `{1}{G}{W}` 4/4 Legendary green-white Tiefling
 //! Cleric. "When Klement, Nature Acolyte leaves the battlefield, create a
 //! 4/4 green Ox creature token." Leaves-battlefield trigger; create Ox token.

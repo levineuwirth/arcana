@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flailing Drake — `{3}{G}` 2/3 green Drake with Flying.
 //! "Whenever this creature blocks or becomes blocked by a creature, that
 //! creature gets +1/+1 until end of turn."

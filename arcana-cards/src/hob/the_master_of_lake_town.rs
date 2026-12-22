@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Master of Lake-town — `{1}{B}{B}` 3/2 Legendary Human Advisor.
 //! Deathtouch.
 //! "Whenever a player loses life, that player mills that many cards."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vex — `{2}{U}` instant. "Counter target spell. That spell's
 //! controller may draw a card."
 

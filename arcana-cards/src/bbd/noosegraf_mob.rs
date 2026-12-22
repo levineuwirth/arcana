@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noosegraf Mob — `{4}{B}{B}` 0/0 Zombie.
 //!
 //! Oracle:

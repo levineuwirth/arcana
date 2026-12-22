@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Show of Valor — `{1}{W}` instant. "Target creature gets +2/+4
 //! until end of turn."
 

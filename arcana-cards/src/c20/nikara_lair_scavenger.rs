@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nikara, Lair Scavenger — `{2}{B}` 2/2 Legendary Human Cleric with Menace.
 //!
 //! Oracle:

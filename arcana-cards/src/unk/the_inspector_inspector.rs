@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Inspector Inspector — `{2}{W}` 1/2 Legendary Human Detective.
 //!
 //! "Other creatures you control enter the battlefield as a copy of

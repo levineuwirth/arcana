@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overlord of the Balemurk — `{3}{B}{B}` 5/5 Enchantment Creature —
 //! Avatar Horror. (Impending alt-cost keyword not in supported
 //! surface — GAP'd.)

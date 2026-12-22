@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agrus Kos, Eternal Soldier — `{3}{W}` 3/4 Legendary Spirit Soldier with
 //! Vigilance.
 //! "Whenever Agrus Kos becomes the target of an ability that targets only it,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Walker of the Wastes — `{4}{C}` 4/4 Eldrazi with Trample.
 //! "This creature gets +1/+1 for each land you control named Wastes."
 //! (The dynamic-static buff is a pure continuous static — GAP'd below.)

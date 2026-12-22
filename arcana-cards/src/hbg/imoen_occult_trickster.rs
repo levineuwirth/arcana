@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imoen, Occult Trickster — `{1}{U}{B}` 3/2 Legendary Human Rogue Wizard.
 //! Imoen, Occult Trickster can't be blocked.
 //! Whenever Imoen deals combat damage to a player, you may exile an

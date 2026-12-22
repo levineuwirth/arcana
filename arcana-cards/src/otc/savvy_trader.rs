@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savvy Trader — `{3}{G}` 3/3 Human Citizen.
 //! "When this creature enters, exile target permanent card from your
 //!  graveyard. You may play that card for as long as it remains exiled."

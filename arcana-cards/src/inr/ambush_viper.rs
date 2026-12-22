@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambush Viper — `{1}{G}` 2/1 green Snake with Flash and Deathtouch.
 
 use arcana_core::effects::KeywordAbility;

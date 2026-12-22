@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thought Eater — `{1}{U}` 2/2 Beast with Flying.
 //! "Your maximum hand size is reduced by three." (static, GAP'd.)
 

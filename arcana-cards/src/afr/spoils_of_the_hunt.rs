@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spoils of the Hunt — `{2}{G}` instant. "Target creature you
 //! control gets +1/+0 until end of turn for each mana from a
 //! Treasure that was spent to cast this spell. Then that creature

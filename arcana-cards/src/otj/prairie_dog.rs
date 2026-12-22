@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prairie Dog — `{1}{W}` 2/2 Creature — Squirrel with Lifelink.
 //!
 //! Oracle:

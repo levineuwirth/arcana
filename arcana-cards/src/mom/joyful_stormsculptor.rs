@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Joyful Stormsculptor — `{3}{U}{R}` 2/3 Human Shaman.
 //! "When this creature enters, create two 1/1 blue and red Elemental creature
 //!  tokens.

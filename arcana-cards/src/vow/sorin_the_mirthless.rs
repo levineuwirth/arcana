@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sorin the Mirthless — `{2}{B}{B}` Legendary Planeswalker — Sorin,
 //! starting loyalty 4.
 //!

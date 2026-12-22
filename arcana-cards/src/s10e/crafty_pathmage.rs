@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crafty Pathmage — `{2}{U}` 1/1 Human Wizard.
 //! `{T}: Target creature with power 2 or less can't be blocked this turn.`
 //! GAP: No Effect variant for "can't be blocked this turn".

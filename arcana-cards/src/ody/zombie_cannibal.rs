@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zombie Cannibal — `{B}` 1/1 black Zombie creature.
 //! "Whenever this creature deals combat damage to a player, you may exile
 //! target card from that player's graveyard."

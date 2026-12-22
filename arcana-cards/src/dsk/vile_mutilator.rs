@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vile Mutilator — `{5}{B}{B}` 6/5 Demon with Flying and Trample.
 //!
 //! Oracle:

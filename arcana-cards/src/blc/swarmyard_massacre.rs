@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swarmyard Massacre — `{3}{B}{B}` sorcery. "Create two 1/1 green
 //! Squirrel creature tokens. Then each creature that isn't an Insect,
 //! Rat, Spider, or Squirrel gets -1/-1 until end of turn for each

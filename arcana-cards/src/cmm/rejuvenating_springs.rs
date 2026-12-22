@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rejuvenating Springs — nonbasic land.
 //! "This land enters tapped unless you have two or more opponents."
 //! and "{T}: Add {G} or {U}."

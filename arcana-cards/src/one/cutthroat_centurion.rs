@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cutthroat Centurion — `{2}{B}` 2/2 black Artifact Creature — Phyrexian
 //! Warrior. "Sacrifice another artifact or creature: This creature gets +2/+2
 //! until end of turn. Activate only once each turn."

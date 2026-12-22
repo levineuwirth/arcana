@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spotted Griffin — `{3}{W}` 2/3 Griffin with Flying.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wildfire Eternal — `{3}{R}` 1/4 Zombie Jackal Cleric.
 //! Afflict 4 — "Whenever this creature becomes blocked, defending
 //!  player loses 4 life." (no KeywordAbility::Afflict; wired as the

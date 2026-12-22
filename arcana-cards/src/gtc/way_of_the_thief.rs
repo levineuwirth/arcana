@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Way of the Thief — `{3}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2. Enchanted creature
 //!  can't be blocked as long as you control a Gate."

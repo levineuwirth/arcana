@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Titan — `{3}{G}{G}` green Enchantment Creature — Saga Giant.
 //! Reach, trample. 7/7. 3 chapters.
 //! I — Mill five cards.

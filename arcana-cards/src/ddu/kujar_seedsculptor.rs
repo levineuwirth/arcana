@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kujar Seedsculptor — `{1}{G}` 1/2 Elf Druid.
 //! "When this creature enters, put a +1/+1 counter on target creature
 //! you control."

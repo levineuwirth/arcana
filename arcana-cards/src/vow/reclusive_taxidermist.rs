@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reclusive Taxidermist — `{1}{G}` 1/2 Creature — Human Druid.
 //! "This creature gets +3/+2 as long as there are four or more creature cards
 //! in your graveyard." "{T}: Add one mana of any color."

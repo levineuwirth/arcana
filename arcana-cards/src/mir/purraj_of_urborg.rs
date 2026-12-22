@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Purraj of Urborg — `{3}{B}{B}` 2/3 Legendary Cat Warrior.
 //!
 //! Purraj has first strike as long as it's attacking.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trigger system — [`TriggerCondition`] matching, [`TriggeredAbilityDef`]
 //! firing, APNAP ordering, and delayed triggers.
 //!

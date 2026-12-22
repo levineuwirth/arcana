@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scandalmonger — `{3}{B}` 3/3 black Boar Monger.
 //! "{2}: Target player discards a card. Any player may activate this ability but only as a sorcery."
 //!

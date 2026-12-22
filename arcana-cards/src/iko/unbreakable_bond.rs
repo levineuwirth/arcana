@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unbreakable Bond — `{4}{B}` sorcery. "Return target creature card
 //! from your graveyard to the battlefield with a lifelink counter on
 //! it." The lifelink counter is wired as `CounterKind::Named("lifelink")`

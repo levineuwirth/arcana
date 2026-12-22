@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiteful Returned — `{1}{B}` 1/1 Enchantment Creature — Zombie (black).
 //! "Bestow {3}{B}.
 //!  Whenever this creature or enchanted creature attacks, defending player

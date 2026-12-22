@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thoughtsteal Sprites — `{1}{U}` 2/1 Faerie Rogue with Flying.
 //!
 //! * Flying.

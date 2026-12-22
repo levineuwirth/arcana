@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pride Guardian — `{W}` 0/3 Cat Monk.
 //! Defender.
 //! Whenever this creature blocks, you gain 3 life.

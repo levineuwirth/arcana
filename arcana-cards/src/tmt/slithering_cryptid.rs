@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slithering Cryptid — `{2}{G/U}` 2/3 green/blue Fish Mutant.
 //! "When this creature enters, create a Mutagen token."
 //!

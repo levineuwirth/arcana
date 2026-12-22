@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earl of Squirrel — `{4}{G}{G}` 4/4 Squirrel Noble Advisor.
 //! Squirrellink (damage it deals also creates that many 1/1 green Squirrels).
 //! Creature tokens you control are Squirrels in addition to their other types.

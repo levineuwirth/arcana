@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boros Battleshaper — `{5}{R}{W}` 5/5 red/white Minotaur Soldier.
 //! "At the beginning of each combat, up to one target creature attacks or blocks this combat
 //! if able and up to one target creature can't attack or block this combat."

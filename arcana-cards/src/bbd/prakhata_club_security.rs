@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prakhata Club Security — vanilla 3/4 black creature for `{3}{B}`.
 //! No abilities; an Aetherborn Warrior with toughness-skewed stats for four mana.
 

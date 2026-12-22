@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Covetous Elegy — `{4}{W}{B}` sorcery. "Each player chooses up to
 //! two creatures they control, then sacrifices the rest. Then you
 //! create a tapped Treasure token for each creature your opponents

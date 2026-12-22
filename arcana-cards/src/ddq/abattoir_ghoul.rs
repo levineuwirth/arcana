@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abattoir Ghoul — `{3}{B}` 3/2 Zombie with First strike.
 //! "Whenever a creature dealt damage by this creature this turn dies, you
 //!  gain life equal to that creature's toughness."

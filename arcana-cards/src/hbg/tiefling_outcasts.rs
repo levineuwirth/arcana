@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tiefling Outcasts — `{R}` 1/1 Tiefling Peasant.
 //! Double team (when this attacks, conjure a duplicate into your hand …).
 //! "Other Demons, Devils, Imps, and Tieflings you control get +1/+0."

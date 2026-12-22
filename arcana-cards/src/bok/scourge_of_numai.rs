@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scourge of Numai — `{3}{B}` 4/4 black Demon Spirit creature.
 //! "At the beginning of your upkeep, you lose 2 life if you don't control an Ogre."
 //!

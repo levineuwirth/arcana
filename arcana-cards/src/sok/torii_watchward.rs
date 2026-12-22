@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torii Watchward — `{4}{W}` 3/3 Spirit with Vigilance and Soulshift 4.
 //!
 //! Oracle:

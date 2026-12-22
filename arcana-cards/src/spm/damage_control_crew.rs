@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Damage Control Crew — `{3}{G}` 3/3 Human Citizen.
 //! ETB choose one: return a mv-4+ card from your graveyard to hand, OR
 //! exile target artifact or enchantment.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inner Struggle — `{3}{R}` instant. "Target creature deals damage to itself
 //! equal to its power."
 

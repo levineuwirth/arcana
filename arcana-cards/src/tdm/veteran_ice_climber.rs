@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veteran Ice Climber — `{1}{U}` 1/3 blue Human Scout with Vigilance.
 //! This creature can't be blocked.
 //! Whenever this creature attacks, up to one target player mills cards equal to

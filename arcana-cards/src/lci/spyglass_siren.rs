@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spyglass Siren — `{U}` 1/1 Siren Pirate (blue).
 //! Flying.
 //! When this creature enters, create a Map token.

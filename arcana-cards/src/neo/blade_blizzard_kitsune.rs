@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blade-Blizzard Kitsune — `{2}{W}` 2/2 Fox Ninja with Double strike.
 //!
 //! GAP: "Ninjutsu {3}{W}" — Ninjutsu is not in the usable KeywordAbility

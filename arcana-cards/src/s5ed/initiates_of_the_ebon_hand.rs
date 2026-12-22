@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Initiates of the Ebon Hand — `{B}` 1/1 black Cleric.
 //! "{1}: Add {B}. If this ability has been activated four or more times this
 //! turn, sacrifice this creature at the beginning of the next end step."

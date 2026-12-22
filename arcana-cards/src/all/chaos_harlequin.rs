@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chaos Harlequin — `{2}{R}{R}` 2/4 red Creature — Human.
 //! {R}: Exile the top card of your library. If that card is a land card, this creature gets -4/-0 until end of turn.
 //!   Otherwise, this creature gets +2/+0 until end of turn.

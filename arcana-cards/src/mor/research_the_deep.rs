@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Research the Deep — `{1}{U}` sorcery. "Draw a card. Clash with an opponent.
 //! If you win, return Research the Deep to its owner's hand."
 

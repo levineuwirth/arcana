@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bearer of the Heavens — `{7}{R}` 10/10 red Giant.
 //! "When this creature dies, destroy all permanents at the beginning of the
 //! next end step."

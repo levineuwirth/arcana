@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tunneler Wurm — `{6}{G}{G}` 6/6 green Wurm.
 //! "Discard a card: Regenerate this creature."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Koma's Faithful — `{2}{B}` 3/1 Elf Cleric with Lifelink.
 //!
 //! Oracle:

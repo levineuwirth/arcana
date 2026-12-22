@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Constable of the Realm — `{4}{W}` 3/3 Creature — Giant Soldier.
 //! Renown 2.
 //! Whenever one or more +1/+1 counters are put on this creature, exile up to

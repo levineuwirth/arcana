@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rise of Eagles — `{4}{U}{U}` sorcery. Create two 2/2 blue Bird
 //! enchantment creature tokens with flying. Scry 1.
 

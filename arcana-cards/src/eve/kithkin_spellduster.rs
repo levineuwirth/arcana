@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kithkin Spellduster — `{4}{W}` 2/3 Kithkin Wizard with Flying and Persist.
 //! "{1}{W}, Sacrifice this creature: Destroy target enchantment."
 

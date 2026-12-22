@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sisay's Ring — `{4}` artifact.
 //! "{T}: Add {C}{C}."
 

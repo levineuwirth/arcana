@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Triceraton Regenta — `{2}{W}` 2/3 Creature — Dinosaur Noble.
 //! Vigilance
 //! Whenever this creature attacks, untap up to one other target creature.

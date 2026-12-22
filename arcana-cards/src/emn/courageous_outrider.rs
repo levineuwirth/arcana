@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Courageous Outrider — `{3}{W}` 3/4 white Creature — Human Scout.
 //! "When this creature enters, look at the top four cards of your
 //! library. You may reveal a Human card from among them and put it

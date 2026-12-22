@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tel-Jilad Lifebreather — `{4}{G}` 3/2 green Troll Shaman.
 //! `{G}, {T}, Sacrifice a Forest: Regenerate target creature.`
 //! GAP: ActivationCost has no "sacrifice a Forest" cost field.

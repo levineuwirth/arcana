@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enthralling Hold — `{3}{U}{U}` enchantment — Aura.
 //! "Enchant creature. You can't choose an untapped creature as this spell's
 //!  target as you cast it. You control enchanted creature."

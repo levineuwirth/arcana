@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jaya, Fiery Negotiator — `{2}{R}{R}` Legendary Planeswalker — Jaya, starting loyalty 4.
 //! +1: Create a 1/1 red Monk creature token with prowess. IMPLEMENTED (prowess omitted — not a
 //!     KeywordAbility variant; GAP note).

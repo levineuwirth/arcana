@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Part the Veil — `{3}{U}` instant — Arcane. "Return all creatures
 //! you control to their owner's hand."
 

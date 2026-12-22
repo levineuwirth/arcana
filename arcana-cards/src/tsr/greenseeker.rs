@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greenseeker — `{G}` 1/1 Elf Spellshaper.
 //! `{G}, {T}, Discard a card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.`
 //! GAP: "Discard a card" (not self) as cost — discard_self used as approximation.

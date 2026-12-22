@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adaptive Snapjaw — `{4}{G}` 6/2 Lizard Beast with Evolve.
 //! Gatecrash common; a Simic evolve creature that grows when larger
 //! creatures enter under your control.

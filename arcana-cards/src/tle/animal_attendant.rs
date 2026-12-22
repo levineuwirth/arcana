@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Animal Attendant — `{1}{G}` 2/2 green Human Citizen.
 //! "{T}: Add one mana of any color. If that mana is spent to cast a non-Human creature
 //! spell, that creature enters with an additional +1/+1 counter on it."

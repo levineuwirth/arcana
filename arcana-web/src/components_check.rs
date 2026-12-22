@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The client's shared components stay shared (A5.2, by D15). The top bar,
 //! panel, modal, meter, buttons, badge, chip, empty state, identity dots and
 //! the dialog are defined once, in `theme.css` and `app.js`; a page's own

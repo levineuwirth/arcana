@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Star of Extinction — `{5}{R}{R}` sorcery. "Destroy target land.
 //! Star of Extinction deals 20 damage to each creature and each
 //! planeswalker."

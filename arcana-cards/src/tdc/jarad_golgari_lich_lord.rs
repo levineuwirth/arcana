@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jarad, Golgari Lich Lord — `{B}{B}{G}{G}` 2/2 Legendary Zombie Elf.
 //! "Jarad gets +1/+1 for each creature card in your graveyard.
 //!  {1}{B}{G}, Sacrifice another creature: Each opponent loses life

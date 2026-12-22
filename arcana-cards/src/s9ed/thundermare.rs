@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thundermare — `{5}{R}` 5/5 Elemental Horse with Haste.
 //! "When this creature enters, tap all other creatures."
 

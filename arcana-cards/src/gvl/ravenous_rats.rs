@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Rats — `{1}{B}` 1/1 black Rat.
 //! "When this creature enters the battlefield, target opponent discards a card."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ketria Crystal — `{3}` artifact (Ikoria crystal cycle).
 //! "{T}: Add {G}, {U}, or {R}." and "Cycling {2}."
 //!

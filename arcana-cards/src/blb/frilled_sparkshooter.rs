@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frilled Sparkshooter — `{3}{R}` 3/3 red Lizard Archer with Menace and
 //! Reach. It enters with a +1/+1 counter on it if an opponent lost life this
 //! turn.

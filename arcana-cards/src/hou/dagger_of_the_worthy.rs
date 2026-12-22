@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dagger of the Worthy — `{2}` artifact — Equipment.
 //! "Equipped creature gets +2/+0 and has afflict 1. Equip {2}."
 //! The +2/+0 static is installed as a layer-7c `attached_pt` continuous

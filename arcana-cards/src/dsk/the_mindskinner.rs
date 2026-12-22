@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Mindskinner — `{U}{U}{U}` 10/1 Legendary Enchantment Creature — Nightmare.
 //! The Mindskinner can't be blocked (applied as a self, while-on-battlefield
 //! CantBeBlocked via its ETB).

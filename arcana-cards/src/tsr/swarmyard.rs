@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swarmyard — nonbasic land (Time Spiral, 2006).
 //! "{T}: Add {C}." and "{T}: Regenerate target Insect, Rat, Spider, or
 //! Squirrel." The tribal regeneration target uses a subtype-OR filter

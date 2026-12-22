@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volcanic Vision — `{5}{R}{R}` sorcery. "Return target instant or
 //! sorcery card from your graveyard to your hand. Volcanic Vision
 //! deals damage equal to that card's mana value to each creature your

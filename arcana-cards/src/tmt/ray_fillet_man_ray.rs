@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ray Fillet, Man Ray — `{3}{U}` 3/3 Legendary Fish Mutant.
 //! Flying.
 //! - "When Ray Fillet enters, create a Mutagen token." (an artifact with

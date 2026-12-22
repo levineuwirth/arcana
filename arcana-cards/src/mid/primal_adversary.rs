@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primal Adversary — `{2}{G}` 4/3 green Wolf.
 //!
 //! Trample.

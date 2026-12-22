@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! `arcana-web` — an MVP web/server GUI for playing a game of Arcana against a
 //! bot in the browser. The first step toward an MTGA/MTGO-style frontend.
 //!

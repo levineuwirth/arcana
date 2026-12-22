@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smaug the Magnificent — `{2}{R}{R}` 4/3 Legendary Creature — Dragon.
 //!
 //! * Flying, Haste — evergreen keywords. (Scryfall's "Treasure" keyword tag is

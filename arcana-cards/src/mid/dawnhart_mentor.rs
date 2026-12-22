@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawnhart Mentor — `{2}{G}` 0/4 Human Warlock (Coven).
 //! "When this creature enters, create a 1/1 white Human creature token."
 //! "Coven — {5}{G}: Target creature you control gets +3/+3 and gains

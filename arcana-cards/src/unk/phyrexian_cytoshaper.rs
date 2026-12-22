@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Cytoshaper — `{2}{G}` 3/3 Phyrexian Mutant Snake.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nephalia Smuggler — `{U}` 1/1 Creature — Human Rogue.
 //! `{3}{U}, {T}: Exile another target creature you control, then return that card to the
 //!  battlefield under your control.`

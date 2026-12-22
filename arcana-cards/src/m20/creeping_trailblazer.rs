@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Creeping Trailblazer — `{R}{G}` 2/2 Elemental.
 //! "Other Elementals you control get +1/+0." (static anthem — GAP)
 //! "{2}{R}{G}: This creature gets +1/+1 until end of turn for each Elemental

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kjeldoran Pride — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+2.
 //!  {2}{U}: Attach this Aura to target creature other than enchanted

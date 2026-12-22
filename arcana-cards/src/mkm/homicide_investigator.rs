@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Homicide Investigator — `{1}{B}` 2/2 black Human Detective.
 //! "Whenever one or more nontoken creatures you control die, investigate.
 //! This ability triggers only once each turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drogskol Captain — `{1}{W}{U}` 2/2 Spirit Soldier (white/blue).
 //! Flying.
 //! Other Spirit creatures you control get +1/+1 and have hexproof.

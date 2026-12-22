@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blurry Beeble — `{U}` 1/1 Artifact Creature — Cyborg Beeble.
 //!
 //! * Blurry (Un-set evasion joke keyword) — GAP: not a modeled

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eaten by Spiders — `{2}{G}` instant. "Destroy target creature with
 //! flying and all Equipment attached to that creature." Only the creature
 //! destruction is expressible; the attached-Equipment sweep is gapped.

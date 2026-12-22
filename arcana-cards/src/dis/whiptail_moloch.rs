@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whiptail Moloch — `{4}{R}` 6/3 red Lizard. "When this creature enters, it
 //! deals 3 damage to target creature you control." ETB trigger; deal 3 damage
 //! to a target creature the controller controls.

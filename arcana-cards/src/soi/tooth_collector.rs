@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tooth Collector — `{2}{B}` 3/2 black Human Rogue.
 //!
 //! When this creature enters, target creature an opponent controls gets

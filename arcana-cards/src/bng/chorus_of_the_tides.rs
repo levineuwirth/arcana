@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chorus of the Tides — `{3}{U}` 3/2 Siren with Flying.
 //! Flying.
 //! Heroic — Whenever you cast a spell that targets this creature, scry 1.

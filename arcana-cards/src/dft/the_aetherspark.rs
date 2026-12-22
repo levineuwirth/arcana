@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Aetherspark — `{4}` legendary artifact planeswalker — Equipment,
 //! colorless, starting loyalty 0 (gains loyalty via its attached static).
 //!

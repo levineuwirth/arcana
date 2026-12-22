@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hammers of Moradin — `{2}{W}` 3/3 Dwarf Cleric.
 //!
 //! * Myriad. GAP: Myriad is not an available KeywordAbility and the per-opponent

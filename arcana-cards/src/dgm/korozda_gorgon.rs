@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Korozda Gorgon — `{3}{B}{G}` 2/5 Creature — Gorgon.
 //! Deathtouch.
 //! `{2}, Remove a +1/+1 counter from a creature you control`: Target creature

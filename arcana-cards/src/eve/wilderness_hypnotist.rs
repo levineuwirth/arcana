@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wilderness Hypnotist — `{2}{U}{U}` 1/3 blue Merfolk Wizard. "{T}: Target
 //! red or green creature gets -2/-0 until end of turn."
 

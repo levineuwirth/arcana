@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glidedive Duo — `{4}{B}` 3/3 Bat Lizard with Flying.
 //! "When this creature enters, each opponent loses 2 life and you gain
 //! 2 life."

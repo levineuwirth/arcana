@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herd Gnarr — `{3}{G}` 2/2 Beast. "Whenever another creature you
 //! control enters, this creature gets +2/+2 until end of turn."
 

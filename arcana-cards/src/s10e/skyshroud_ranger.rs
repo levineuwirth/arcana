@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyshroud Ranger — `{G}` 1/1 Elf Ranger.
 //! `{T}: You may put a land card from your hand onto the battlefield. Activate only as a sorcery.`
 

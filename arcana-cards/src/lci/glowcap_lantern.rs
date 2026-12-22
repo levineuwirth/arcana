@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glowcap Lantern — `{G}` green artifact — Equipment (The Lost Caverns
 //! of Ixalan, 2023). "Equipped creature has 'You may look at the top
 //! card of your library any time' and 'Whenever this creature attacks,

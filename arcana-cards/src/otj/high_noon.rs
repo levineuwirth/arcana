@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! High Noon — `{1}{W}` Enchantment.
 //! "Each player can't cast more than one spell each turn.
 //! {4}{R}, Sacrifice this enchantment: It deals 5 damage to any target."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! East Wind Avatar — `{3}{W}` 2/4 Bird Spirit Avatar.
 //! Flying, vigilance.
 //! Alliance — Whenever another creature you control enters, this creature gets

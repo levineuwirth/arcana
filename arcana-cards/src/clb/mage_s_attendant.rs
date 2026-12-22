@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mage's Attendant — `{2}{W}` 3/2 white Cat Rogue. "When this
 //! creature enters, create a 1/1 blue Wizard creature token with
 //! `{1}, Sacrifice this token: Counter target noncreature spell

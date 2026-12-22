@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wurmcoil Broodmother — `{9}` 9/9 Artifact Creature — Wurm with
 //! Deathtouch and Lifelink.
 //!

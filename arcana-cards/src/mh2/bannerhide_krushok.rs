@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bannerhide Krushok — `{3}{G}` 4/4 Beast with Trample and Scavenge {5}{G}{G}.
 //! Reinforce 2—{1}{G}: {1}{G}, Discard this card: Put two +1/+1 counters
 //! on target creature. (Modeled as a Hand-zone activated ability.)

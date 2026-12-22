@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iron Golem — `{4}` 5/3 colorless Artifact Creature — Golem.
 //!
 //! * Vigilance.

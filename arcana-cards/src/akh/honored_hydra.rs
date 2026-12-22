@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Honored Hydra — `{5}{G}` 6/6 Snake Hydra with Trample.
 //! "Embalm {3}{G} ({3}{G}, Exile this card from your graveyard: Create
 //! a token that's a copy of it, except it's a white Zombie Snake Hydra

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloud, Planet's Champion — `{3}{R}{W}` 4/4 Legendary Human Soldier Mercenary.
 //!
 //! Both printed abilities are GAP'd:

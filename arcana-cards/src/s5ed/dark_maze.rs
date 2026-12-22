@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Maze — `{4}{U}` 4/5 Wall with Defender.
 //! "{0}: This creature can attack this turn as though it didn't have
 //! defender. Exile it at the beginning of the next end step."

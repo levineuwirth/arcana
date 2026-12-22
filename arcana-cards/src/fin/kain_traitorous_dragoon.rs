@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kain, Traitorous Dragoon — `{2}{B}` 2/4 Legendary Human Knight.
 //! Jump — During your turn, Kain has flying. (GAP — no Jump/conditional-keyword primitive)
 //! Whenever Kain deals combat damage to a player, that player gains control of

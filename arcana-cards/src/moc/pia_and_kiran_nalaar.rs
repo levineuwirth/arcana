@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pia and Kiran Nalaar — `{2}{R}{R}` 2/2 Legendary Human Artificer.
 //! When Pia and Kiran Nalaar enters, create two 1/1 colorless Thopter
 //! artifact creature tokens with flying.

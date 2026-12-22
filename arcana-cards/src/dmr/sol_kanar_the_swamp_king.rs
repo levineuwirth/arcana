@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sol'kanar the Swamp King — `{2}{U}{B}{R}` 5/5 Legendary Creature — Demon.
 //! Swampwalk.
 //! "Whenever a player casts a black spell, you gain 1 life."

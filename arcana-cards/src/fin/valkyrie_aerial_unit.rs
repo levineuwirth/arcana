@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valkyrie Aerial Unit — `{5}{U}{U}` 5/4 blue Artifact Creature — Construct.
 //!
 //! Affinity for artifacts (this spell costs {1} less to cast for each artifact

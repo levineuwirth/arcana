@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Scriptures — `{2}{B}{B}` Enchantment — Saga
 //!
 //! I — Put a +1/+1 counter on up to one target creature. That creature becomes

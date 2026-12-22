@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stillmoon Cavalier — `{1}{W/B}{W/B}` 2/1 Creature — Zombie Knight. B/W.
 //!
 //! Oracle:

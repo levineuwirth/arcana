@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Park Re-Entry — `{3}{W}{W}` sorcery. "Return up to two target
 //! creature cards that each have a hat and/or mana value 3 or less
 //! from your graveyard to the battlefield."

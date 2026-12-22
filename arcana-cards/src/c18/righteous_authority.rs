@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Righteous Authority — `{3}{W}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 for each card in its
 //!  controller's hand. At the beginning of the draw step of enchanted

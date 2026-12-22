@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Black Knight — `{B}{B}` 2/2 Human Knight.
 //!
 //! Oracle:

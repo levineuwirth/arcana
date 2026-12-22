@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Molten Primordial — `{5}{R}{R}` 6/4 Avatar with Haste.
 //! "When this creature enters, for each opponent, gain control of up to
 //!  one target creature that player controls until end of turn. Untap

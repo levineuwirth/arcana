@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glitch Ghost Surveyor — `{2}{U}` 2/2 Spirit Scout.
 //!
 //! "Flying.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Securitron Squadron — `{1}{W}` 2/2 white Artifact Creature — Robot.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Terrain Generator — nonbasic land (Nemesis, 2000).
 //! "{T}: Add {C}." and "{2}, {T}: You may put a basic land card from
 //! your hand onto the battlefield tapped."

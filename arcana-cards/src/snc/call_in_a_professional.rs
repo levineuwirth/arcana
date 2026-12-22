@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Call In a Professional — `{2}{R}` instant. Players can't gain life;
 //! damage can't be prevented; deals 3 to any target.
 

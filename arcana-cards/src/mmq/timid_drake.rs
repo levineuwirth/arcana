@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timid Drake — `{2}{U}` 3/3 Drake with Flying.
 //! "When another creature enters, return this creature to its owner's hand."
 //!

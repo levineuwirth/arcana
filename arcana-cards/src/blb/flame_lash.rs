@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flame Lash — `{3}{R}` instant. "Flame Lash deals 4 damage to any
 //! target."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herald of Slaanesh — `{2}{R}` 2/2 Demon.
 //! "Locus of Slaanesh — Demon spells you cast cost {2} less to cast."
 //! "Other Demons you control have haste."

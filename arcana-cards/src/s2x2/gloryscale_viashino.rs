@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gloryscale Viashino — `{1}{R}{G}{W}` 3/3 red-green-white Creature — Lizard Soldier.
 //! "Whenever you cast a multicolored spell, this creature gets +3/+3
 //! until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Expedition Diviner — `{3}{U}` 3/2 Creature — Merfolk Wizard.
 //!
 //! * Flying (keyword).

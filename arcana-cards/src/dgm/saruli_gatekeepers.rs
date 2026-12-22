@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saruli Gatekeepers — `{3}{G}` 2/4 green Creature — Elf Warrior.
 //! "When this creature enters, if you control two or more Gates, you gain
 //! 7 life."

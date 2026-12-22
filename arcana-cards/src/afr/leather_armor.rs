@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leather Armor — `{1}` artifact — Equipment.
 //! "Equipped creature gets +0/+1 and has ward {1}." and "Equip {0}.
 //! Activate only once each turn." The +0/+1 is installed as an

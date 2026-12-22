@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza's Chalice — `{1}` artifact.
 //! "Whenever a player casts an artifact spell, you may pay {1}. If you do,
 //! you gain 1 life."

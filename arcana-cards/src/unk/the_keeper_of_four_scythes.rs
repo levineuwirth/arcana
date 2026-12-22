@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Keeper of Four Scythes — `{3}{W}{W}` 1/1 Legendary Human Wizard.
 //!
 //! Echo {3}{W}{W} (GAP — Echo is not in the usable keyword surface.)

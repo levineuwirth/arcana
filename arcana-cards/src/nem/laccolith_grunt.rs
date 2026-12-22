@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Laccolith Grunt — `{2}{R}` 2/2 red Beast.
 //! "Whenever this creature becomes blocked, you may have it deal damage
 //! equal to its power to target creature. If you do, this creature assigns

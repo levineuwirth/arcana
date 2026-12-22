@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timely Reinforcements — `{2}{W}` sorcery. "If you have less life
 //! than an opponent, you gain 6 life. If you control fewer creatures
 //! than an opponent, create three 1/1 white Soldier creature tokens."

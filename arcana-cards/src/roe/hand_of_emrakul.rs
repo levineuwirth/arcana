@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hand of Emrakul — `{9}` 7/7 Creature — Eldrazi.
 //!
 //! Oracle:

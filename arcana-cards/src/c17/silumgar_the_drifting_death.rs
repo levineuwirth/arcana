@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silumgar, the Drifting Death — `{4}{U}{B}` 3/7 Legendary Dragon with
 //! Flying and Hexproof. "Whenever a Dragon you control attacks, creatures
 //! defending player controls get -1/-1 until end of turn."

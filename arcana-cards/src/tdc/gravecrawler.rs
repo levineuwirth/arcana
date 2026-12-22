@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gravecrawler — `{B}` 2/1 Zombie.
 //!
 //! This creature can't block.

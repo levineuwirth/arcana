@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigarda, Champion of Light — `{1}{G}{W}{W}` 4/4 Legendary Angel.
 //! Flying, trample.
 //! "Humans you control get +1/+1." (static anthem — GAP'd.)

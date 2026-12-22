@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gogo, Mysterious Mime — `{3}{R}` 2/2 red Legendary Wizard.
 //! "At the beginning of combat on your turn, you may have Gogo become a copy of another
 //! target creature you control until end of turn, except its name is Gogo, Mysterious Mime.

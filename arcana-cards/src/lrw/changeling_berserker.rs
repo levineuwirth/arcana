@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Changeling Berserker — `{3}{R}` 5/3 red Shapeshifter.
 //! Changeling, Haste, Champion a creature.
 //!

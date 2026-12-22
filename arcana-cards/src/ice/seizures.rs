@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seizures — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Whenever enchanted creature becomes tapped, this Aura
 //!  deals 3 damage to that creature's controller unless that player pays {3}."

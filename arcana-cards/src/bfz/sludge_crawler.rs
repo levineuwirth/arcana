@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sludge Crawler — `{B}` 1/1 Eldrazi Drone with Devoid (colorless).
 //! Ingest: combat damage to a player → that player exiles the top card of
 //! their library (modeled as Mill — see GAP).

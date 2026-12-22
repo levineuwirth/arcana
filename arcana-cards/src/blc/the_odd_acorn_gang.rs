@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Odd Acorn Gang — `{3}{B}{G}` 5/5 Legendary Squirrel Warrior with
 //! Menace, Trample, Reach.
 //! "Squirrels you control have '{T}: …'" (static ability-grant — GAP).

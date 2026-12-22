@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emperor's Vanguard — `{3}{G}` 4/3 green Human Scout.
 //! "Whenever this creature deals combat damage to a player, it explores."
 

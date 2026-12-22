@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liu Bei, Lord of Shu — `{3}{W}{W}` 2/4 Legendary Human Soldier with
 //! Horsemanship. "Liu Bei gets +2/+2 as long as you control a permanent
 //! named Guan Yu, Sainted Warrior or a permanent named Zhang Fei, Fierce

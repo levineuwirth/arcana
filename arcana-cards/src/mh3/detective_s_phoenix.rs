@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Detective's Phoenix — `{2}{R}` 2/2 red Enchantment Creature — Phoenix.
 //! "Bestow—{R}, Collect evidence 6. Flying, haste. Enchanted creature gets
 //! +2/+2 and has flying and haste. You may cast this card from your

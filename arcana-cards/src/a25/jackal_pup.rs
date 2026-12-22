@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jackal Pup — `{R}` 2/1 Jackal.
 //! Whenever this creature is dealt damage, it deals that much damage to you.
 

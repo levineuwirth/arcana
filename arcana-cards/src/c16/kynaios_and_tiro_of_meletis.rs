@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kynaios and Tiro of Meletis — `{R}{G}{W}{U}` 2/8 red-green-white-blue Legendary
 //! Human Soldier.
 //! "At the beginning of your end step, draw a card. Each player may put a land card

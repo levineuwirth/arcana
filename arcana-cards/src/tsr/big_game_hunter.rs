@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Big Game Hunter — `{1}{B}{B}` 1/1 Human Rebel Assassin.
 //!
 //! Oracle:

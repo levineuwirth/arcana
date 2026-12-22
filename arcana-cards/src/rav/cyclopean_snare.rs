@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cyclopean Snare — `{2}` artifact.
 //! "{3}, {T}: Tap target creature, then return this artifact to its
 //! owner's hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blind Seer — `{2}{U}{U}` 3/3 Legendary Human Wizard.
 //! `{1}{U}:` Target spell or permanent becomes the color of your choice
 //! until end of turn.

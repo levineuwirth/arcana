@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Origin of Spider-Man — {1}{W} Enchantment Saga (3 chapters).
 //! I — Create a 2/1 green Spider creature token with reach.
 //! II — Put a +1/+1 counter on target creature you control.

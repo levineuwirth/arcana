@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surgespanner — `{2}{U}{U}` 2/2 Creature — Merfolk Wizard.
 //! "Whenever this creature becomes tapped, you may pay {1}{U}. If you do, return target permanent to its owner's hand."
 

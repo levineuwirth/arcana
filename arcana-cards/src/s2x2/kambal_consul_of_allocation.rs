@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kambal, Consul of Allocation — `{1}{W}{B}` 2/3 legendary white/black Human Advisor.
 //! "Whenever an opponent casts a noncreature spell, that player loses 2 life and
 //! you gain 2 life."

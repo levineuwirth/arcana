@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Triplicate Titan — `{9}` 9/9 Artifact Golem with Flying, Vigilance,
 //! Trample. "When this creature dies, create a 3/3 colorless Golem
 //! artifact creature token with flying, a 3/3 colorless Golem artifact

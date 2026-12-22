@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mutant Surveyor — `{2}{B}` 2/3 Mutant Scout.
 //! "Start your engines!" (speed mechanic — GAP'd).
 //! "{2}: This creature gets +1/+1 until end of turn."

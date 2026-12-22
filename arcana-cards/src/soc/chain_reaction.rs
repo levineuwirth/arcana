@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chain Reaction — `{2}{R}{R}` sorcery. "Chain Reaction deals X damage to
 //! each creature, where X is the number of creatures on the battlefield."
 

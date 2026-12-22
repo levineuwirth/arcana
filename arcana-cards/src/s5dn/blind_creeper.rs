@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blind Creeper — `{1}{B}` 3/3 black creature. "Whenever a player casts a
 //! spell, this creature gets -1/-1 until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Etherium Spinner — `{2}{U}` 2/1 Artifact Creature — Human Wizard.
 //! "Whenever you cast a spell with mana value 4 or greater, create a
 //! 1/1 colorless Thopter artifact creature token with flying."

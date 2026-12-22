@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mystic Genesis — `{2}{G}{U}{U}` instant. "Counter target spell.
 //! Create an X/X green Ooze creature token, where X is that spell's
 //! mana value." The counter is expressible; the token's X (the

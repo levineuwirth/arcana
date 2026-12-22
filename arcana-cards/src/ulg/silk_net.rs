@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silk Net — `{G}` instant. "Target creature gets +1/+1 and gains
 //! reach until end of turn."
 

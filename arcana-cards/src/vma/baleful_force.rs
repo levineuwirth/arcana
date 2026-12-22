@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baleful Force — `{5}{B}{B}{B}` 7/7 black Creature — Elemental.
 //! "At the beginning of each upkeep, you draw a card and you lose 1 life."
 

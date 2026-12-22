@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serpent's Gift — `{2}{G}` instant. "Target creature gains deathtouch
 //! until end of turn."
 

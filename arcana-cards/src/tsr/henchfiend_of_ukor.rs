@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Henchfiend of Ukor — `{3}{R}` 3/2 Ogre.
 //! Haste.
 //! Echo {1}{B} — GAP: Echo is not in the usable keyword surface; omitted.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bog Elemental — `{3}{B}{B}` 5/4 Elemental.
 //!
 //! * Protection from white — Protection is not a usable `KeywordAbility`

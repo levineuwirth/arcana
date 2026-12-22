@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archers' Parapet — `{1}{G}` 0/5 Wall with Defender.
 //! "{1}{B}, {T}: Each opponent loses 1 life."
 

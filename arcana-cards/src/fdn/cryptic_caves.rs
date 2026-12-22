@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cryptic Caves — nonbasic land (Core Set 2020, 2019).
 //! "{T}: Add {C}." and "{1}, {T}, Sacrifice this land: Draw a card.
 //! Activate only if you control five or more lands."

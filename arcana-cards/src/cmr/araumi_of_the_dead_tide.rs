@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Araumi of the Dead Tide — `{1}{U}{B}` 1/4 legendary blue/black Merfolk
 //! Wizard. "{T}, Exile cards from your graveyard equal to the number of
 //! opponents you have: Target creature card in your graveyard gains encore

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Puresight Merrow — `{W/U}{W/U}` 2/2 Merfolk Wizard.
 //! `{W/U}, {Q}: Look at the top card of your library. You may exile that card.`
 //! ({Q} is the untap symbol — the cost untaps this creature.)

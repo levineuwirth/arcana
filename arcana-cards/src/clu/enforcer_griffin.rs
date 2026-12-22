@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enforcer Griffin — `{4}{W}` 3/4 Griffin with Flying.
 //! Can only be blocked by creatures with flying or reach.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slip Out the Back — `{U}` instant. "Put a +1/+1 counter on target
 //! creature. It phases out."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Streambed Aquitects — `{1}{U}{U}` 2/3 blue Merfolk Scout.
 //! "{T}: Target Merfolk creature gets +1/+1 and gains islandwalk until end of
 //! turn."

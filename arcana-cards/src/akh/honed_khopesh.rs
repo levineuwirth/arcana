@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Honed Khopesh — `{1}` artifact — Equipment.
 //! "Equipped creature gets +1/+1. Equip {1}"
 //! The +1/+1 static is installed as an attached-pt continuous effect via an

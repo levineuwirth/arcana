@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirran Spy — `{2}{U}` 1/3 Drone with Flying.
 //! "Whenever you cast an artifact spell, you may untap target creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tidings of War — `{R}` sorcery.
 //! Amass Goblins 1. If this spell was cast from a graveyard, amass Goblins 3
 //! instead. Flashback `{3}{R}`.

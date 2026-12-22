@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wurm's Tooth — `{2}` artifact.
 //! "Whenever a player casts a green spell, you may gain 1 life."
 

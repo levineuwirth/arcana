@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Silverback — `{4}{G}{G}` 6/5 green Ape.
 //! "{G}: Regenerate this creature."
 

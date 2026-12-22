@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hookhand Mariner // Riphook Raider — `{3}{G}` green Creature — Human Werewolf 4/4.
 //!
 //! Front: Daybound (GAP: day/night cycle not modeled — transform condition not expressible).

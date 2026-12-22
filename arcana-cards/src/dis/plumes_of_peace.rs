@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plumes of Peace — `{1}{W}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature doesn't untap during its controller's
 //!  untap step. Forecast — {W}{U}, Reveal this card from your hand: Tap target

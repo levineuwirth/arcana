@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brimstone Trebuchet — `{2}{R}` 1/3 Artifact Creature — Wall.
 //! Defender, reach.
 //! {T}: This creature deals 1 damage to each opponent.

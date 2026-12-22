@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beetle-Headed Merchants — `{4}{B}` 5/4 Human Citizen.
 //! "Whenever this creature attacks, you may sacrifice another creature or artifact. If you do, draw a card and put a +1/+1 counter on this creature."
 //! NOTE: "another" (exclude source) can't be expressed by SacrificeFilter, so the

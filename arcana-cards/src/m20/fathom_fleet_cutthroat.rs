@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fathom Fleet Cutthroat — `{3}{B}` 3/3 black Human Pirate.
 //! "When this creature enters, destroy target creature an opponent controls
 //! that was dealt damage this turn."

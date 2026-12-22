@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vinereap Mentor — `{B}{G}` 3/2 Squirrel Druid. "When this
 //! creature enters or dies, create a Food token." Two triggers
 //! ride a single oracle clause; the engine has no

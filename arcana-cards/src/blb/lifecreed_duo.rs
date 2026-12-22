@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lifecreed Duo — `{1}{W}` 1/2 Bat Bird with Flying.
 //! "Whenever another creature you control enters, you gain 1 life."
 

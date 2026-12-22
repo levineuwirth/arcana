@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashiok, Sculptor of Fears — `{4}{U}{B}` Legendary Planeswalker — Ashiok,
 //! starting loyalty 5.
 //!

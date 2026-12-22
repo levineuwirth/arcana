@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Augury Adept — `{1}{W/U}{W/U}` 2/2 white/blue Kithkin Wizard.
 //! "Whenever this creature deals combat damage to a player, reveal the
 //! top card of your library and put that card into your hand. You gain

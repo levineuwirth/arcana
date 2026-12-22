@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! All-Star Kicker — `{1}{R}` 2/2 Orc Athlete.
 //!
 //! * Assist kicker {3}. GAP: Assist/kicker is not an available KeywordAbility

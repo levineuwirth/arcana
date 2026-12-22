@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Repeating Barrage — `{1}{R}{R}` sorcery.
 //! "Repeating Barrage deals 3 damage to any target.
 //! Raid — {3}{R}{R}: Return this card from your graveyard to your hand.

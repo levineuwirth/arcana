@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eyes in the Skies — `{3}{W}` instant. "Create a 1/1 white Bird
 //! creature token with flying, then populate."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hooded Assassin — `{2}{B}` 1/2 black Human Assassin.
 //!
 //! Oracle:

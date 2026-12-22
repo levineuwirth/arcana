@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fit of Rage — `{1}{R}` sorcery. Target creature gets +3/+3 and gains
 //! first strike until end of turn.
 

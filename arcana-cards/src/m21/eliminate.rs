@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eliminate — `{1}{B}` instant. "Destroy target creature or
 //! planeswalker with mana value 3 or less."
 

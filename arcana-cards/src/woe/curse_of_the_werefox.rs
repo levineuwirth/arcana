@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Curse of the Werefox — `{2}{G}` sorcery. "Create a Monster Role
 //! token attached to target creature you control. When you do, that
 //! creature fights up to one target creature you don't control."

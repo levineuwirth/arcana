@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iron Bully — `{3}` 1/1 Artifact Creature — Golem with Menace.
 //!
 //! Oracle:

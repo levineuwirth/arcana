@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slickshot Show-Off — `{1}{R}` 1/2 Bird Wizard (R) with Flying and Haste.
 //! Plot is not in the keyword/effect surface — GAP'd.
 //! Whenever you cast a noncreature spell, this creature gets +2/+0 until end of turn.

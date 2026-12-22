@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Slasher — `{1}{R}` 1/2 red Lizard Warrior.
 //! "{R}: This creature gets +1/-1 until end of turn."
 

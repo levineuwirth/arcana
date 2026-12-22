@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brilliant Plan — `{4}{U}` sorcery. "Draw three cards."
 
 use arcana_core::effects::Effect;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stand United — `{1}{G/W}` instant. "Target creature gets +2/+2
 //! until end of turn. If it's an Ally, scry 2." Conditional rider on
 //! subtype not in catalog; emit the pump.

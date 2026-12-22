@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mesmerizing Dose — `{1}{U}{U}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, tap enchanted creature, then
 //!  proliferate. Enchanted creature doesn't untap during its controller's

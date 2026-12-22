@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swooping Protector — `{3}{W}` 2/1 Bird Citizen.
 //!
 //! Flash.

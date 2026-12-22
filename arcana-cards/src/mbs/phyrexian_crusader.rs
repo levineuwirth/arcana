@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Crusader — `{1}{B}{B}` 2/2 Creature — Phyrexian Zombie Knight.
 //! First strike, protection from red and from white. (protection — GAP)
 //! Infect.

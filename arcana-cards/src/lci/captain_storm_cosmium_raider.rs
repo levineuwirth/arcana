@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captain Storm, Cosmium Raider — `{U}{R}` 2/2 legendary R/U Human Pirate.
 //! "Whenever an artifact you control enters, put a +1/+1 counter on target
 //! Pirate you control."

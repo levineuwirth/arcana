@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teachings of the Archaics — `{2}{U}` sorcery. "If an opponent has
 //! more cards in hand than you, draw two cards. Draw three cards
 //! instead if an opponent has at least four more cards in hand than

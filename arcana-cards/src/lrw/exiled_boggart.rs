@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exiled Boggart — `{1}{B}` 2/2 Goblin Rogue. "When this creature dies,
 //! discard a card."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ramroller — `{3}` 2/3 Artifact Creature — Juggernaut.
 //! "This creature attacks each combat if able. (WIRED — self must-attack)
 //!  This creature gets +2/+0 as long as you control another artifact. (static — GAP'd)"

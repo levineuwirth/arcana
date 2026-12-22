@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rotlung Reanimator — `{2}{B}` 2/2 black Zombie Cleric.
 //! "Whenever this creature or another Cleric dies, create a 2/2 black
 //! Zombie creature token."

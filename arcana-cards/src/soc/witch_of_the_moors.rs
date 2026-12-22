@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witch of the Moors — `{3}{B}{B}` 4/4 Human Warlock with Deathtouch.
 //! "At the beginning of your end step, if you gained life this turn, each
 //! opponent sacrifices a creature of their choice and you return up to one

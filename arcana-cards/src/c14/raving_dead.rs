@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raving Dead — `{4}{B}` 2/6 Zombie.
 //! Deathtouch.
 //! At the beginning of combat on your turn, choose an opponent at random.

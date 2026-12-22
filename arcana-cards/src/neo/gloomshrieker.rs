@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gloomshrieker — `{1}{B}{G}` 2/1 Enchantment Creature Cat Beast with Menace.
 //! "When this creature enters, return target permanent card from your graveyard
 //! to your hand."

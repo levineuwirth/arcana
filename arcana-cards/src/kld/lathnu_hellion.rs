@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lathnu Hellion — `{2}{R}` 4/4 Creature — Hellion.
 //! Haste. When this creature enters, you get {E}{E}. At the beginning of your
 //! end step, sacrifice this creature unless you pay {E}{E}.

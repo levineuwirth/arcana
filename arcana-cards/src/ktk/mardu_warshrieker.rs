@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mardu Warshrieker — `{3}{R}` 3/3 Orc Shaman.
 //! "Raid — When this creature enters, if you attacked this turn, add
 //! {R}{W}{B}."

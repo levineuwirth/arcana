@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Setessan Griffin — `{4}{W}` 3/2 Griffin with Flying.
 //! "{2}{G}{G}: This creature gets +2/+2 until end of turn. Activate only
 //!  once each turn."

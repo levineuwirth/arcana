@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of the Ebon Legion — `{B}` 1/2 Vampire Knight.
 //! `{2}{B}: This creature gets +3/+3 and gains deathtouch until end of
 //! turn.` "At the beginning of your end step, if a player lost 4 or more

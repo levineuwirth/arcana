@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garrison Cat — `{W}` 1/1 white Cat creature. "When this creature
 //! dies, create a 1/1 white Human Soldier creature token." A
 //! self-dies trigger producing a vanilla 1/1 W Human Soldier token.

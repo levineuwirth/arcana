@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dimir Signet — `{2}` artifact (Ravnica: City of Guilds, 2005).
 //! "{1}, {T}: Add {U}{B}." One mana ability producing both pips at once.
 

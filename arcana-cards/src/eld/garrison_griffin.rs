@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garrison Griffin — `{2}{W}` 2/2 Griffin with Flying.
 //! "Whenever this creature attacks, target Knight you control gains flying
 //! until end of turn."

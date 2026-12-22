@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stage 3: a card's own free alternative cost in an ordinary priority
 //! window. Catalog clients always come through register_all. Synthetic
 //! variants exercise the shared machinery beyond Once Upon a Time.

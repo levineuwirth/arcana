@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spear of the General — Hero Artifact — Equipment (no mana cost).
 //! "Equipped creature gets +2/+0 and has first strike. Equip {2}"
 //! The +2/+0 installs as a dynamic attached-creature pump; the first strike

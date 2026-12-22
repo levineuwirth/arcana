@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadow Kin — `{3}{U}` 2/2 Shapeshifter with Flash.
 //! "At the beginning of your upkeep, each player mills three cards. You may exile a
 //! creature card from among the cards milled this way. If you do, this creature becomes a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drive to Work — `{W}` instant. Exile target creature or Vehicle.
 //! At the beginning of the next end step, return that card to the
 //! battlefield under its owner's control. Then you may share a story

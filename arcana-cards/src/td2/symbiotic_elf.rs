@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Symbiotic Elf — `{3}{G}` 2/2 green Elf.
 //! "When this creature dies, create two 1/1 green Insect creature tokens."
 

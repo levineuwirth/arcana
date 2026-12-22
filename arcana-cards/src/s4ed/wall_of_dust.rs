@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Dust — `{2}{R}` 1/4 Wall with Defender.
 //! "Whenever this creature blocks a creature, that creature can't attack
 //! during its controller's next turn."

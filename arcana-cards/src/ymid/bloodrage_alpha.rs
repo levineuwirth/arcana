@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodrage Alpha — `{3}{R}` 4/4 Creature — Wolf.
 //!
 //! * When this creature enters the battlefield, choose one —

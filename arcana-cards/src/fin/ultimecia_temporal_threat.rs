@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ultimecia, Temporal Threat — `{4}{U}{U}` 4/4 Legendary Human Warlock.
 //!
 //! Oracle:

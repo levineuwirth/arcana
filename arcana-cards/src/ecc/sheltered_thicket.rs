@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sheltered Thicket — Land — Mountain Forest. "({T}: Add {R} or {G}.)
 //! This land enters tapped. Cycling {2}." A bicycle land: enters
 //! tapped, two basic-land subtypes (the printed mana abilities are

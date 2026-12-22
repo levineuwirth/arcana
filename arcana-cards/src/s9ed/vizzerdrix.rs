@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vizzerdrix — vanilla 6/6 blue creature for `{6}{U}`.
 //! Rabbit Beast with no abilities; pure stats.
 

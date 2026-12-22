@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bringer of the Red Dawn — `{7}{R}{R}` 5/5 red Bringer with Trample.
 //!
 //! Oracle:

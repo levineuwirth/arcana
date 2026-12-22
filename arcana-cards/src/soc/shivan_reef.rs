@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shivan Reef — nonbasic land (Apocalypse, 2001).
 //! "{T}: Add {C}." and "{T}: Add {U} or {R}. This land deals 1 damage
 //! to you." The painland: the colorless ability is a pure mana

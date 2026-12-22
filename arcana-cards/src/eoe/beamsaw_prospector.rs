@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beamsaw Prospector — `{1}{B}` 2/1 black Human Artificer creature.
 //! "When this creature dies, create a Lander token. (It's an artifact with
 //! '{2}, {T}, Sacrifice this token: Search your library for a basic land card,

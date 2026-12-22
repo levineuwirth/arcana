@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snapcaster Mage — `{1}{U}` 2/1 Human Wizard. "When Snapcaster
 //! Mage enters the battlefield, target instant or sorcery card in a
 //! graveyard gains flashback until end of turn. The flashback cost

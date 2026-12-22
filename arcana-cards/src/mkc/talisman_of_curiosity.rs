@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talisman of Curiosity — `{2}` artifact (Modern Horizons, 2019).
 //! "{T}: Add {C}." and "{T}: Add {G} or {U}. This artifact deals 1
 //! damage to you." The colored halves carry the self-damage rider, so

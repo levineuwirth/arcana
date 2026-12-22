@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barbarian Bully — `{2}{R}` 2/2 Human Barbarian.
 //! `Discard a card at random:` This creature gets +2/+2 until end of turn
 //! unless a player has this creature deal 4 damage to them. Activate only

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crypt Creeper — `{1}{B}` 2/1 black Zombie.
 //! `Sacrifice this creature: Exile target card from a graveyard.`
 

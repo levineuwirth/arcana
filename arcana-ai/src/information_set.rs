@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Information-set projection (spec §13).
 //!
 //! [`project`] takes a full [`GameState`] and a perspective player,

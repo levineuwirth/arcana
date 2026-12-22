@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodthirsty Aerialist — `{1}{B}{B}` 2/3 Vampire Rogue.
 //! Flying.
 //! Whenever you gain life, put a +1/+1 counter on this creature.

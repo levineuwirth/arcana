@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vault 112: Sadistic Simulation — `{2}{U}{R}` Enchantment — Saga
 //!
 //! I, II — Tap up to one target creature and put a stun counter on it.

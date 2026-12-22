@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wingcrafter — `{U}` 1/1 blue Human Wizard.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cranial Extraction — `{3}{B}` sorcery. "Choose a nonland card name.
 //! Search target player's graveyard, hand, and library for all cards
 //! with that name and exile them. Then that player shuffles."

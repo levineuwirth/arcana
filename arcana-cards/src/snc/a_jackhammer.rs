@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Jackhammer — `{R}` artifact — Equipment (Alchemy: Innistrad,
 //! 2021). "Equipped creature gets +2/+0. Equip {2}." The Bonesplitter
 //! pattern: `with_equip({2})` plus an ETB-installed layer-7c

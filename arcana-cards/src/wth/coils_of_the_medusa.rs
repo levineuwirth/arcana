@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coils of the Medusa — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/-1. Sacrifice this Aura:
 //! Destroy all non-Wall creatures blocking enchanted creature."

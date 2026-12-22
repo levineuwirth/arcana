@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harbor Guardian — `{2}{W}{U}` 3/4 white-blue Gargoyle with Reach.
 //!
 //! "Reach

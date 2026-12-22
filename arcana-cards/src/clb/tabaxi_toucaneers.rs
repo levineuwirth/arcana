@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tabaxi Toucaneers — `{4}{W}` 3/2 Cat Ranger with Flying.
 //! Flying
 //! Myriad (token-copy-per-opponent attack ability) — GAP'd: Myriad is not

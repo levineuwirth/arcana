@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slith Strider — `{1}{U}{U}` 1/1 Slith.
 //!
 //! Oracle:

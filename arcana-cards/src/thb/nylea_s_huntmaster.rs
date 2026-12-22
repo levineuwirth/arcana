@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nylea's Huntmaster — `{3}{G}` 4/3 green Centaur Shaman. "When this
 //! creature enters, target creature you control gets +X/+0 until end of
 //! turn, where X is your devotion to green."

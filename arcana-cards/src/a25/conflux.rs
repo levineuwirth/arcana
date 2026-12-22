@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conflux — `{3}{W}{U}{B}{R}{G}` sorcery. "Search your library for a
 //! white card, a blue card, a black card, a red card, and a green
 //! card. Reveal those cards, put them into your hand, then shuffle."

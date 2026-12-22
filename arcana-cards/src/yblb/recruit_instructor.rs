@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Recruit Instructor — `{R}{W}` 1/1 Mouse Warrior.
 //! "Whenever Recruit Instructor attacks, draft a card from Recruit
 //! Instructor's spellbook. Valiant — Whenever Recruit Instructor becomes the

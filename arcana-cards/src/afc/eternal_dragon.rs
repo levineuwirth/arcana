@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eternal Dragon — `{5}{W}{W}` 5/5 Creature — Dragon Spirit.
 //! Flying.
 //! "{3}{W}{W}: Return this card from your graveyard to your hand. Activate only

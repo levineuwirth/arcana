@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight
 //!
 //! Front (Eirdu): Legendary Creature — Elemental God {3}{W}{W}, 5/5

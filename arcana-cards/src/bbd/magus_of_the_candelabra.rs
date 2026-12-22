@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Candelabra — `{G}` 1/2 green Human Wizard.
 //! "{X}, {T}: Untap X target lands."
 //!

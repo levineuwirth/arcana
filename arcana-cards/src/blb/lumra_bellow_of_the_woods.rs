@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lumra, Bellow of the Woods — `{4}{G}{G}` */* legendary Elemental Bear.
 //! Vigilance, reach. Power/toughness each equal to lands you control.
 //! When Lumra enters, mill four cards. Then return all land cards from your

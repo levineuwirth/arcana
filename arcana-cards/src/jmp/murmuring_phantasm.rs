@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murmuring Phantasm — `{1}{U}` 0/5 Spirit with Defender.
 //! Theros common; a high-toughness wall that can block but
 //! cannot attack, providing a resilient roadblock at low cost.

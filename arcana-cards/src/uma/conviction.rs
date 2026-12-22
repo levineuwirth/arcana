@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conviction — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+3. {W}: Return this Aura
 //!  to its owner's hand."

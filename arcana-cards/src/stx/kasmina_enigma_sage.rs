@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kasmina, Enigma Sage — `{1}{G}{U}` Legendary Planeswalker — Kasmina,
 //! starting loyalty 5.
 //!

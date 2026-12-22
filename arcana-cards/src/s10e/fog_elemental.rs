@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fog Elemental — `{2}{U}` 4/4 Elemental with Flying.
 //! "When this creature attacks or blocks, sacrifice it at end of combat."
 //!

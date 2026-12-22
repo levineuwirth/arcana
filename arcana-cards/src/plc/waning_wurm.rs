@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Waning Wurm — `{3}{B}` 7/6 Zombie Wurm with Vanishing 2.
 //! Planar Chaos uncommon; a large black wurm that enters with two
 //! time counters and is sacrificed when the last is removed at the

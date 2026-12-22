@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrapwork Mutt — `{2}` 2/1 Artifact Creature — Dog.
 //!
 //! Oracle:

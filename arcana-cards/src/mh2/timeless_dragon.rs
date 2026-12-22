@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timeless Dragon — `{3}{W}{W}` 5/5 Dragon.
 //! Flying. Plainscycling {2} (modeled as generic Cycling {2} — the
 //! type-search variant is not separately modeled).

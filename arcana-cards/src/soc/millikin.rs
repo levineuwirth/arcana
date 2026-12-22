@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Millikin — `{2}` 0/1 colorless Artifact Creature — Construct. "{T}, Mill a
 //! card: Add {C}. (To mill a card, put the top card of your library into your
 //! graveyard.)"

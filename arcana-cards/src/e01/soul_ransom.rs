@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Ransom — `{2}{U}{B}` enchantment — Aura.
 //! "Enchant creature. You control enchanted creature. Discard two cards: This
 //!  Aura's controller sacrifices it, then draws two cards. Only your opponents

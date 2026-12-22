@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Restless Apparition — `{W/B}{W/B}{W/B}` 2/2 white-black Spirit.
 //!
 //! {W/B}{W/B}{W/B}: This creature gets +3/+3 until end of turn.

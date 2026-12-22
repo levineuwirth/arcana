@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Captain of the Watch — `{4}{W}{W}` 3/3 Creature — Human Soldier.
 //! Vigilance.
 //! Other Soldier creatures you control get +1/+1 and have vigilance.

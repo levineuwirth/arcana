@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyshroud Claim — `{3}{G}` sorcery. "Search your library for up to
 //! two Forest cards, put them onto the battlefield, then shuffle."
 //! TutorToBattlefield only supports one search; emit it twice so up to

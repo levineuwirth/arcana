@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Killer Cosplay — `{G}` Artifact — Equipment (Unfinity).
 //! "Whenever this Equipment becomes attached to a creature, choose a
 //! creature card name with an identical mana cost. That creature becomes a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Handy Dandy Clone Machine — `{3}` artifact (Unstable).
 //! "{2}, {T}: Create a 2/2 colorless Homunculus creature token. It
 //! must be represented by a unique hand and two fingers at all times,

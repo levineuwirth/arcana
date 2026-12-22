@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectral Procession — `{2/W}{2/W}{2/W}` sorcery. "Create three 1/1
 //! white Spirit creature tokens with flying."
 

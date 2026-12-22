@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Verduran Emissary — `{2}{G}` 2/3 Human Wizard.
 //! "Kicker {1}{R}."
 //! "When this creature enters, if it was kicked, destroy target artifact.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jor Kadeen, First Goldwarden — `{R}{W}` 2/2 Legendary Human Rebel. Trample.
 //! "Whenever Jor Kadeen attacks, it gets +X/+X until end of turn, where X is the
 //! number of equipped creatures you control. Then if Jor Kadeen's power is 4 or

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gas Guzzler — `{B}` 2/1 Vampire Rogue.
 //! Start your engines! (speed mechanic — GAP).
 //! This creature enters tapped.

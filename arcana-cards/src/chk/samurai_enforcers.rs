@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Samurai Enforcers — `{4}{W}{W}` 4/4 Human Samurai with Bushido 2.
 //! Saviors of Kamigawa uncommon; a powerful white samurai that gets
 //! +2/+2 whenever it blocks or becomes blocked.

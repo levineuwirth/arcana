@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spore Burst — `{3}{G}` sorcery. "Domain — Create a 1/1 green
 //! Saproling creature token for each basic land type among lands you
 //! control."

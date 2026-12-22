@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myojin of Cleansing Fire — `{5}{W}{W}{W}` 4/6 Legendary Spirit.
 //!
 //! Oracle:

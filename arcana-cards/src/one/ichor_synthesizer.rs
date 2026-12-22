@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ichor Synthesizer — `{1}{U}` 1/3 Phyrexian Wizard.
 //!
 //! Whenever you cast a noncreature spell, put an oil counter on this creature.

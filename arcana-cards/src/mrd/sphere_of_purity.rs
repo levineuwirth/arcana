@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphere of Purity — `{3}{W}` enchantment. "If an artifact would
 //! deal damage to you, prevent 1 of that damage."
 //!

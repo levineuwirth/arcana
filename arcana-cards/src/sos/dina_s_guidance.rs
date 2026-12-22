@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dina's Guidance — `{1}{B}{G}` instant. Search your library for a
 //! creature card, reveal it, put it into your hand or graveyard, then
 //! shuffle. (Choice-of-zone not modeled — emit TutorToHand.)

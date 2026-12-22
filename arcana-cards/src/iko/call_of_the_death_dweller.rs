@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Call of the Death-Dweller — `{2}{B}` sorcery. "Return up to two
 //! target creature cards with total mana value 3 or less from your
 //! graveyard to the battlefield. Put a deathtouch counter on either of

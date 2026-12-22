@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anara, Wolvid Familiar — `{3}{G}` 4/4 Legendary Creature — Wolf Beast.
 //! During your turn, commanders you control have indestructible. (static — GAP)
 //! Partner. (keyword not in usable surface — GAP)

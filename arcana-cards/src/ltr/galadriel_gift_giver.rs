@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Galadriel, Gift-Giver — `{3}{G}{G}` 4/4 Legendary Elf Noble.
 //! "Whenever Galadriel enters or attacks, choose one —
 //!  • Put a +1/+1 counter on another target creature.

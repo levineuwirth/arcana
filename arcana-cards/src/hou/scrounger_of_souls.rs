@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrounger of Souls — `{4}{B}` 3/4 Horror with Lifelink.
 //!
 //! # Rules references

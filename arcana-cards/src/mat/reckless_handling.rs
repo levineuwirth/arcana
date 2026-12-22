@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Handling — `{1}{R}` sorcery. "Search your library for an
 //! artifact card, reveal it, put it into your hand, shuffle, then
 //! discard a card at random. If an artifact card was discarded this

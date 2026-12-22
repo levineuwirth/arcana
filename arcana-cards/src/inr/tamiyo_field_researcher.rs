@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tamiyo, Field Researcher — `{1}{G}{W}{U}` Legendary Planeswalker — Tamiyo, starting loyalty 4.
 //!
 //! +1: Choose up to two target creatures. Until your next turn, whenever either of

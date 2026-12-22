@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patriarch's Desire — `{3}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/-2. Threshold — Enchanted
 //! creature gets an additional +2/-2 as long as there are seven or more cards

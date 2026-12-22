@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ridged Kusite — `{B}` 1/1 black Horror Spellshaper.
 //! `{1}{B}, {T}, Discard a card: Target creature gets +1/+0 and gains
 //! first strike until end of turn.`

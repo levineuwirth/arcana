@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5dp and A1.5dq: what an ability sees of a departure.
 //!
 //! An Aura or Equipment that watches its host sees it leave, whichever of the

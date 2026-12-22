@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel
 //!
 //! Front: Legendary Creature — Human Avatar Soldier, {2}{B}, 3/3.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mischievous Sneakling — `{1}{U/B}` 2/2 Shapeshifter with Changeling
 //! and Flash.
 

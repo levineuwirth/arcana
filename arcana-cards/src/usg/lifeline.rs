@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lifeline — `{5}` artifact.
 //! "Whenever a creature dies, if another creature is on the battlefield,
 //! return the first card to the battlefield under its owner's control at

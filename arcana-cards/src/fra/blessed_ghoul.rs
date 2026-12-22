@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blessed Ghoul — `{W/B}` 1/1 Creature — Zombie Cleric.
 //! "Lifelink
 //! {2}{W/B}: Return this card from your graveyard to your hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bond Beetle — `{G}` 0/1 green Insect.
 //! "When this creature enters, put a +1/+1 counter on target creature."
 

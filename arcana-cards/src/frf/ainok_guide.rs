@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ainok Guide — `{1}{G}` 1/1 Dog Scout.
 //! "When this creature enters, choose one —
 //!  • Put a +1/+1 counter on this creature.

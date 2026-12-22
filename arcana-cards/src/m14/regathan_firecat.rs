@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Regathan Firecat — vanilla 4/1 red creature for `{2}{R}`.
 //! No abilities; an Elemental Cat with high power and minimal toughness for three mana.
 

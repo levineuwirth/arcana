@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm Entity — `{1}{R}` 1/1 Elemental with Haste.
 //!
 //! "This creature enters with a +1/+1 counter on it for each other spell

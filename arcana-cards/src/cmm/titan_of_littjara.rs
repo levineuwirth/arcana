@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Titan of Littjara — `{4}{U}{U}` 6/6 Illusion.
 //! "As this creature enters, choose a creature type. This creature is the chosen
 //! type in addition to its other types. Whenever this creature enters or attacks,

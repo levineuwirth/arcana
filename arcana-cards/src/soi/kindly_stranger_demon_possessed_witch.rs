@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kindly Stranger // Demon-Possessed Witch — `{2}{B}` Creature — Human 2/3.
 //! Delirium — {2}{B}: Transform this creature. Activate only if there are four or
 //! more card types among cards in your graveyard. (Delirium condition is a GAP.)

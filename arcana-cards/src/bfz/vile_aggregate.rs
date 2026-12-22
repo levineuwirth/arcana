@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vile Aggregate — `{2}{R}` */5 Eldrazi Drone (colorless, Devoid).
 //!
 //! Oracle:

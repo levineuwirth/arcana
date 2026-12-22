@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oath of the Grey Host — `{3}{B}` black Enchantment — Saga.
 //!
 //! I — You and target opponent each create a Food token.

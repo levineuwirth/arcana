@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Runewing — `{3}{U}` 2/2 Bird.
 //! Flying.
 //! When this creature dies, draw a card.

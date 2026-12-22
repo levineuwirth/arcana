@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra's Defeat — `{R}` instant. "Chandra's Defeat deals 5 damage to
 //! target red creature or red planeswalker. If that permanent is a Chandra
 //! planeswalker, you may discard a card. If you do, draw a card."

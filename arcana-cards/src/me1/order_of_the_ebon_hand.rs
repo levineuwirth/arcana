@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Order of the Ebon Hand — `{B}{B}` 2/1 Cleric Knight.
 //!
 //! * "Protection from white" — GAP: Protection is not a usable

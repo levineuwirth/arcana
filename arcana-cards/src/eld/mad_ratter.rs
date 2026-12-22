@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mad Ratter — `{3}{R}` 1/2 red Goblin. "Whenever you draw your second card
 //! each turn, create two 1/1 black Rat creature tokens."
 //!

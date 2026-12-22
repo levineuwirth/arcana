@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rampaging Raptor — `{2}{R}{R}` 4/4 red Dinosaur with Trample and Haste.
 //!
 //! * `{2}{R}: This creature gets +2/+0 until end of turn.`

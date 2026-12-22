@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suki, Kyoshi Captain — `{2}{W}` 3/3 Legendary Human Warrior Ally.
 //!
 //! Other Warriors you control get +1/+1.  (static anthem — GAP)

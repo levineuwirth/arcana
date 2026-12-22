@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! D'Avenant Healer — `{1}{W}{W}` 1/2 Human Cleric Archer.
 //! `{T}: This creature deals 1 damage to target attacking or blocking
 //! creature.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atris, Oracle of Half-Truths — `{2}{U}{B}` 3/2 Legendary Human Advisor.
 //! Menace. "When Atris enters, target opponent looks at the top three cards of
 //! your library and separates them into a face-down pile and a face-up pile.

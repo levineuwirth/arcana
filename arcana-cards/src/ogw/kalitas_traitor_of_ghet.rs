@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kalitas, Traitor of Ghet — `{2}{B}{B}` 3/4 Legendary Vampire Warrior.
 //!
 //! Oracle:

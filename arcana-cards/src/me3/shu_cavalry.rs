@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shu Cavalry — `{2}{W}` 2/2 Human Soldier with Horsemanship.
 //! Portal Three Kingdoms common; mounted soldiers of the Shu kingdom.
 //!

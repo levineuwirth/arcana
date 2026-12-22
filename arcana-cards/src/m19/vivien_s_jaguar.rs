@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vivien's Jaguar — {2}{G} 3/2 Creature — Cat Spirit.
 //! Reach.
 //! {2}{G}: Return this card from your graveyard to your hand. Activate only

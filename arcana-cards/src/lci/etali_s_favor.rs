@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Etali's Favor — `{2}{R}` enchantment — Aura.
 //! "Enchant creature you control. When this Aura enters, discover 3.
 //!  Enchanted creature gets +1/+1 and has trample."

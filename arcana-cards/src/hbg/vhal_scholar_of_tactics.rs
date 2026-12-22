@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vhal, Scholar of Tactics — `{2}{W}{U}` 4/4 Legendary Creature — Human Wizard.
 //! When this creature specializes, remove all study counters from it. When you
 //! do, distribute that many +1/+1 counters among any number of target

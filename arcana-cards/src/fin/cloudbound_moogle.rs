@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloudbound Moogle — `{3}{W}{W}` 2/3 white Moogle with Flying.
 //! "When this creature enters, put a +1/+1 counter on target creature."
 //! Plainscycling {2} (the engine synthesizes Cycling from the keyword;

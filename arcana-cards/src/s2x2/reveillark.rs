@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reveillark — `{4}{W}` 4/3 white Elemental with Flying.
 //!
 //! Oracle:

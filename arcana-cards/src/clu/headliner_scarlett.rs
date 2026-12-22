@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Headliner Scarlett — `{3}{R}` 3/3 Legendary Human Warlock.
 //! Haste.
 //! When Headliner Scarlett enters, creatures target player controls can't

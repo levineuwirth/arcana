@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beckoning Will-o'-Wisp — `{2}{W}` 1/3 Spirit with Flying.
 //! "Lure the Unwary — At the beginning of combat on your turn, choose
 //! an opponent. Creatures attacking the last chosen player get +1/+0."

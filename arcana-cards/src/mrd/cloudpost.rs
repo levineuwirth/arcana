@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloudpost — nonbasic land, subtype Locus.
 //! "This land enters tapped." and "{T}: Add {C} for each Locus on the
 //! battlefield." Enters-tapped via `EntersWithSpec::Tapped`; the dynamic

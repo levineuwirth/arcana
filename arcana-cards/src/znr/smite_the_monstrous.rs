@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smite the Monstrous — `{3}{W}` instant. Destroy target creature with
 //! power 4 or greater.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Herder — `{G}` 1/1 green Elf.
 //! "{G}: Target creature gains trample until end of turn."
 

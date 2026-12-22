@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vengeance — `{3}{W}` sorcery. "Destroy target tapped creature."
 
 use arcana_core::effects::Effect;

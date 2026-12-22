@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodtallow Candle — `{1}` artifact (Eldritch Moon, 2016).
 //! "{6}, {T}, Sacrifice this artifact: Target creature gets -5/-5
 //! until end of turn."

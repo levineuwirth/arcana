@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Healer's Flock — `{W}{W}{W}` 3/3 Bird with Flying and Lifelink.
 //! A mono-white Bird combining evasion and life gain.
 //!

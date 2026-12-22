@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Child of Gaea — `{3}{G}{G}{G}` 7/7 Elemental.
 //! Trample.
 //! At the beginning of your upkeep, sacrifice this creature unless you

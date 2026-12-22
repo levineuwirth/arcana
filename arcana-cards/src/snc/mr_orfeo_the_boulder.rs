@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mr. Orfeo, the Boulder — `{1}{B}{R}{G}` 2/4 black-red-green Legendary
 //! Creature — Rhino Warrior.
 //! "Whenever you attack, double target creature's power until end of turn."

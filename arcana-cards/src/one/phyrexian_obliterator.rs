@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Obliterator — `{B}{B}{B}{B}` 5/5 Phyrexian Horror with Trample.
 //! "Whenever a source deals damage to this creature, that source's controller
 //! sacrifices that many permanents of their choice."

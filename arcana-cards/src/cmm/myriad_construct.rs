@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myriad Construct — `{4}` 4/4 Artifact Creature — Construct.
 //! Kicker {3}.
 //! If this creature was kicked, it enters with a +1/+1 counter on it for

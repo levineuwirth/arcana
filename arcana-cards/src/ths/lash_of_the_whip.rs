@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lash of the Whip — `{4}{B}` instant. "Target creature gets -4/-4
 //! until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Careful Study — `{U}` sorcery. "Draw two cards, then discard two cards."
 
 use arcana_core::effects::{DiscardChoice, Effect};

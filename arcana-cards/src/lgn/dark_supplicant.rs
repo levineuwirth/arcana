@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Supplicant — `{B}` 1/1 Creature — Human Cleric.
 //! `{T}, Sacrifice three Clerics: Search your graveyard, hand, and/or library for a card
 //!  named Scion of Darkness and put it onto the battlefield.`

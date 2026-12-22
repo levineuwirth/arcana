@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Root Cage — `{1}{G}` enchantment. "Mercenaries don't untap during
 //! their controllers' untap steps."
 //!

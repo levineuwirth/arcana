@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shambling Remains — `{1}{B}{R}` 4/3 Zombie Horror.
 //! This creature can't block. (static — GAP'd)
 //! Unearth {B}{R} ({B}{R}: Return this card from your graveyard to the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frenzied Goblin — `{R}` 1/1 red creature. "Whenever this creature attacks,
 //! you may pay {R}. If you do, target creature can't block this turn."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coming Attraction — `{2}{G}` sorcery. "Search your library for a
 //! basic land card, put it onto the battlefield tapped, then shuffle.
 //! Open an Attraction."

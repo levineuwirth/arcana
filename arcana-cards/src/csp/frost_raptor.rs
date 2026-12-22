@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frost Raptor — `{2}{U}` 2/2 Snow Creature — Bird with Flying.
 //! "{S}{S}: This creature gains shroud until end of turn."
 

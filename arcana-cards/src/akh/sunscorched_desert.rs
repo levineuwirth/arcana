@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunscorched Desert — Land — Desert (Amonkhet).
 //! "When this land enters, it deals 1 damage to target player or
 //! planeswalker." and "{T}: Add {C}."

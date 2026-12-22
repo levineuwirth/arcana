@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Divine Purge — `{1}{W}{W}` sorcery. "Exile all artifacts and
 //! creatures with mana value 3 or less. They perpetually gain 'This
 //! spell costs {2} more to cast' and 'This permanent enters the

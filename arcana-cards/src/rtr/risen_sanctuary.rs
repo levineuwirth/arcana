@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Risen Sanctuary — `{5}{G}{W}` 8/8 Elemental with Vigilance.
 //! Attacking doesn't cause this creature to tap.
 //!

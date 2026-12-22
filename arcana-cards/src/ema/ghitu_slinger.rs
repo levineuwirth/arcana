@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghitu Slinger — `{2}{R}` 2/2 Human Nomad with Echo {2}{R}.
 //!
 //! Echo {2}{R}

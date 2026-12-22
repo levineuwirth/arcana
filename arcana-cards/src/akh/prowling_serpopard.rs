@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prowling Serpopard — `{1}{G}{G}` 4/3 Creature — Cat Snake.
 //!
 //! Oracle:

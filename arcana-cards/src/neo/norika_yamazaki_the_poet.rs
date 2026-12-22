@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Norika Yamazaki, the Poet — `{2}{W}` Legendary 3/2 Human Samurai
 //! with Vigilance.
 //! "Whenever a Samurai or Warrior you control attacks alone, you may

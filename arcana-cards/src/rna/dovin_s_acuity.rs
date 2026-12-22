@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dovin's Acuity — `{1}{W}{U}` enchantment.
 //! "When this enchantment enters, you gain 2 life and draw a card."
 //! "Whenever you cast an instant spell during your main phase, you may return this enchantment to its owner's hand."

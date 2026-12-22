@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nishoba Brawler — `{1}{G}` */3 Cat Warrior with Trample.
 //! Power is defined by Domain (the number of basic land types among
 //! lands you control) — the CDA is GAP'd; power is printed as `*`.

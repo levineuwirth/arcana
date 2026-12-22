@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nettle Guard — `{1}{W}` 3/1 Mouse Soldier.
 //!
 //! Oracle:

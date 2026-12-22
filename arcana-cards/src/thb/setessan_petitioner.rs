@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Setessan Petitioner — `{1}{G}{G}` 2/2 Human Druid.
 //! "When this creature enters, you gain life equal to your devotion to green."
 

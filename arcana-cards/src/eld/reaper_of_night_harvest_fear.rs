@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reaper of Night // Harvest Fear — `{5}{B}{B}` black Specter creature
 //! 4/5 with the Adventure face "Harvest Fear" (`{3}{B}` Sorcery).
 //!

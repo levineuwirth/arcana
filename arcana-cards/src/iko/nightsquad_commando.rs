@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightsquad Commando — `{2}{B}` 2/3 black Human Soldier.
 //! "When this creature enters, if you attacked this turn, create a 1/1 white
 //! Human Soldier creature token."

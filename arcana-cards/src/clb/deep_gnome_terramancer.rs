@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deep Gnome Terramancer — `{1}{W}` 2/2 Creature — Gnome Wizard. Mono-white.
 //!
 //! Oracle:

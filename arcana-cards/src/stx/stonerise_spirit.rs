@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonerise Spirit — `{1}{W}` 1/2 Spirit Bird with Flying.
 //! "{4}, Exile a card from your graveyard: Target creature gains
 //! flying until end of turn."

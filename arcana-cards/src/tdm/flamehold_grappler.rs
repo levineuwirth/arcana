@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flamehold Grappler — `{U}{R}{W}` 3/3 Human Monk with First strike.
 //! "When this creature enters, copy the next spell you cast this turn
 //! when you cast it. You may choose new targets for the copy."

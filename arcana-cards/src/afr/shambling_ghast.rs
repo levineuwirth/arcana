@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shambling Ghast — `{B}` 1/1 Zombie.
 //! When this creature dies, choose one —
 //!   • Target creature an opponent controls gets -1/-1 until end of turn.

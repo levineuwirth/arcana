@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyrophobia — `{1}{R}` sorcery. "Pyrophobia deals 3 damage to target
 //! creature. Cowards can't block this turn."
 

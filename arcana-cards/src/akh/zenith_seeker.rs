@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zenith Seeker — `{3}{U}` 2/2 Bird Wizard.
 //! Flying.
 //! Whenever you cycle or discard a card, target creature gains flying

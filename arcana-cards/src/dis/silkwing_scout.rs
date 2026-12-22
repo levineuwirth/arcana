@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silkwing Scout — `{2}{U}` 2/1 Creature — Faerie Scout with Flying.
 //! "{G}, Sacrifice this creature: Search your library for a basic land card,
 //! put that card onto the battlefield tapped, then shuffle."

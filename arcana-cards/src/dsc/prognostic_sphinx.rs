@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prognostic Sphinx — `{3}{U}{U}` 3/5 Sphinx with Flying.
 //!
 //! Oracle: "Flying. Discard a card: This creature gains hexproof until end

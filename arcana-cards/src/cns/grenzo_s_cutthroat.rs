@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grenzo's Cutthroat — `{1}{R}` 1/1 Creature — Goblin Rogue.
 //!
 //! Oracle:

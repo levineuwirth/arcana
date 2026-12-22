@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arctic Nishoba — `{5}{G}` 6/6 Cat Warrior with Trample.
 //! "Cumulative upkeep {G} or {W}" plus "When this creature dies, you gain 2 life
 //! for each age counter on it."

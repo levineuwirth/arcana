@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruthless Deathfang — `{4}{U}{B}` 4/4 Dragon with Flying.
 //! "Whenever you sacrifice a creature, target opponent sacrifices a creature
 //! of their choice."

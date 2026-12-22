@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Righteous Blow — `{W}` instant. "Righteous Blow deals 2 damage to
 //! target attacking or blocking creature." The attacking-or-blocking
 //! restriction is expressed via ObjectFilter::attacking_or_blocking_only.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tawnos, Solemn Survivor — `{1}{U}` Legendary 1/3 Human Artificer.
 //!
 //! Scryfall lists keyword "Mill", but Mill is not a usable

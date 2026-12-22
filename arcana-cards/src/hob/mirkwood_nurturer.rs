@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirkwood Nurturer — `{2}{G/U}` 3/2 Elf Ranger.
 //! "When this creature enters, return up to one other target permanent you
 //! control to its owner's hand. If you do, put a +1/+1 counter on this

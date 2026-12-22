@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Basri's Aegis — `{2}{W}{W}` sorcery. "Put a +1/+1 counter on each
 //! of up to two target creatures. You may search your library and/or
 //! graveyard for a card named Basri, Devoted Paladin, ..."

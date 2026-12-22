@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mox Opal — `{0}` Legendary Artifact (Scars of Mirrodin).
 //! "Metalcraft — {T}: Add one mana of any color. Activate only if you
 //! control three or more artifacts." Five mana abilities (one per

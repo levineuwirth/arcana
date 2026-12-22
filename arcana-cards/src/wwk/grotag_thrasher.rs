@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grotag Thrasher — `{4}{R}` 3/3 red creature (Lizard).
 //! "Whenever this creature attacks, target creature can't block this
 //! turn."

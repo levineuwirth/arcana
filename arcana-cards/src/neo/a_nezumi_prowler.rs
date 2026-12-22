@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Nezumi Prowler — `{1}{B}` 3/1 artifact Rat Ninja.
 //! When it enters, put a deathtouch counter and a lifelink counter on target
 //! creature you control. Ninjutsu is not an available keyword.

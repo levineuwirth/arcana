@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul of New Phyrexia — `{6}` 6/6 Artifact Creature — Phyrexian Avatar with
 //! Trample.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lat-Nam's Legacy — `{1}{U}` instant. "Shuffle a card from your hand into
 //! your library. If you do, draw two cards at the beginning of the next turn's
 //! upkeep."

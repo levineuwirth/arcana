@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Belligerent Yearling — `{1}{R}` 3/2 Dinosaur with Trample.
 //! "Whenever another Dinosaur you control enters, you may have this
 //! creature's base power become equal to that creature's power until

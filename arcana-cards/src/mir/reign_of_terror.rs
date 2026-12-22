@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reign of Terror — `{3}{B}{B}` sorcery. Destroy all green creatures
 //! or all white creatures; lose 2 life per creature that died.
 

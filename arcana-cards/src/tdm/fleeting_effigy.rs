@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fleeting Effigy — `{R}` 2/2 Creature — Elemental with Haste.
 //!
 //! Oracle:

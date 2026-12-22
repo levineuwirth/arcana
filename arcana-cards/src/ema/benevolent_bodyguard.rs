@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benevolent Bodyguard — `{W}` 1/1 white Human Cleric. "Sacrifice this creature:
 //! Target creature you control gains protection from the color of your choice until
 //! end of turn."

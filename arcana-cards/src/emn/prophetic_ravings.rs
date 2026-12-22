@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prophetic Ravings — `{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has haste and '{T}, Discard a
 //!  card: Draw a card.'"

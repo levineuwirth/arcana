@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lyev Skyknight — `{1}{W}{U}` 3/1 Human Knight.
 //! Flying.
 //! When this creature enters, detain target nonland permanent an opponent

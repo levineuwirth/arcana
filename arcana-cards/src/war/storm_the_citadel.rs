@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm the Citadel — `{4}{G}` sorcery. "Until end of turn,
 //! creatures you control get +2/+2 and gain 'Whenever this creature
 //! deals combat damage to a player or planeswalker, destroy target

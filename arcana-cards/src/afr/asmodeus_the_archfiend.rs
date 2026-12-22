@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Asmodeus the Archfiend — `{4}{B}{B}` 6/6 Legendary Creature — Devil God.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! UST — set module. Auto-created by land_cards.py; add a proper set summary when curating.
 pub mod despondent_killbot;
 pub mod curious_killbot;

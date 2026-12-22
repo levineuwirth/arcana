@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Candlelight Vigil — `{3}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+2 and has vigilance."
 //!

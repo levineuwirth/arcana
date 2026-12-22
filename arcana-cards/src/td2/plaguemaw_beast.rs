@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plaguemaw Beast — `{3}{G}{G}` 4/3 green Phyrexian Beast.
 //! "{T}, Sacrifice a creature: Proliferate."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Petition — `{3}{B}{B}` sorcery. "Search your library for a card,
 //! put that card into your hand, then shuffle. Spell mastery — If there are
 //! two or more instant and/or sorcery cards in your graveyard, add

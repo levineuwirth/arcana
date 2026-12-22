@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battershield Warrior — `{2}{W}` 2/2 Human Warrior.
 //! Boast — `{1}{W}:` Creatures you control get +1/+1 until end of turn.
 //! (Activate only if this creature attacked this turn and only once each turn.)

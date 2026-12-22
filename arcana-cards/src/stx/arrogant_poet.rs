@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arrogant Poet — `{1}{B}` 2/1 Human Warlock. "Whenever this
 //! creature attacks, you may pay 2 life. If you do, it gains flying
 //! until end of turn." Self-attack trigger with an optional life-

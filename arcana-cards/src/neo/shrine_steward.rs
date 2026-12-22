@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shrine Steward — `{5}` 3/2 colorless Artifact Creature — Construct.
 //! "When this creature enters, you may search your library for an Aura or
 //! Shrine card, reveal it, put it into your hand, then shuffle."

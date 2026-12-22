@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moira Brown, Guide Author — `{1}{R}{W}` Legendary 2/3 Human Citizen.
 //!
 //! Oracle text:

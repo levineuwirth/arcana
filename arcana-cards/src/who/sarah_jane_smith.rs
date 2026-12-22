@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarah Jane Smith — `{1}{W}` 2/1 Legendary Human Detective.
 //! "Whenever you cast a historic spell, investigate. This ability
 //! triggers only once each turn." + Doctor's companion.

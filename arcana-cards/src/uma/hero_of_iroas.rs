@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hero of Iroas — `{1}{W}` 2/2 Human Soldier.
 //! The static "Aura spells you cast cost {1} less" is a cost-reduction static
 //! with no expressible form, so it is GAP'd. Heroic is modeled as a

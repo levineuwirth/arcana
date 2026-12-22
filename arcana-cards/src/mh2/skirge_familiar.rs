@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skirge Familiar — `{4}{B}` 3/2 Phyrexian Imp with Flying.
 //! "Discard a card: Add {B}." A discard-fueled mana creature.
 //!

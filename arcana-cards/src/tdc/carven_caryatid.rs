@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carven Caryatid — `{1}{G}{G}` 2/5 Creature — Spirit.
 //!
 //! Oracle:

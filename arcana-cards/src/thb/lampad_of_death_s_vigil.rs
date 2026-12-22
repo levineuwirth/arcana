@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lampad of Death's Vigil — `{1}{B}` 1/3 Enchantment Creature — Nymph.
 //! `{1}, Sacrifice a creature: Each opponent loses 1 life and you gain 1 life.`
 

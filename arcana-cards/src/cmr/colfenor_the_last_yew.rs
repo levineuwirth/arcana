@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colfenor, the Last Yew — `{3}{W}{B}{G}` 3/7 Legendary Treefolk Shaman.
 //!
 //! * Vigilance, Reach.

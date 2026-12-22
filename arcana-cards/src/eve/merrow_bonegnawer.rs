@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merrow Bonegnawer — `{B}` 1/1 Merfolk Rogue.
 //! `{T}: Target player exiles a card from their graveyard.`
 //! "Whenever you cast a black spell, you may untap this creature."

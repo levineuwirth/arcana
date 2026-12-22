@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mind Roots — `{1}{B}{G}` sorcery. Target player discards two cards.
 //! Put up to one land card discarded this way onto the battlefield
 //! tapped under your control. (Land-from-discarded rider not modeled —

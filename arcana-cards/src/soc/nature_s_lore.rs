@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nature's Lore — `{1}{G}` sorcery. "Search your library for a Forest
 //! card, put that card onto the battlefield, then shuffle."
 

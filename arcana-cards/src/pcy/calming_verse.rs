@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Calming Verse — `{3}{G}` sorcery. "Destroy all enchantments you
 //! don't control. Then if you control an untapped land, destroy all
 //! enchantments you control."

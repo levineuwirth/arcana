@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadow Guildmage — `{B}` 1/1 Human Wizard.
 //!
 //! Oracle:

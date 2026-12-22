@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Cloud — `{3}{R}` enchantment.
 //! "Whenever a player casts a red spell, you may pay {R}. If you do,
 //! this enchantment deals 1 damage to any target."

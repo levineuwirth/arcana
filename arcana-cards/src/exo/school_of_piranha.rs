@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! School of Piranha — `{1}{U}` 3/3 blue Fish. "At the beginning of your upkeep,
 //! sacrifice this creature unless you pay {1}{U}."
 

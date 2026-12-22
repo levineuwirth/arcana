@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twilight Panther — `{W}` 1/2 white Cat Spirit. "{B}: This creature gains
 //! deathtouch until end of turn."
 

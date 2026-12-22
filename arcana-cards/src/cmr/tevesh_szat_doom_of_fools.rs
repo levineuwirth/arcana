@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tevesh Szat, Doom of Fools — `{4}{B}` Legendary Planeswalker — Szat.
 //! Printed starting loyalty 5 (CR 113.3c). Color black.
 //!

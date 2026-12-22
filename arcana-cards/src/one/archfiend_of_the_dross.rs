@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archfiend of the Dross — `{2}{B}{B}` 6/6 Phyrexian Demon with Flying.
 //!
 //! Flying

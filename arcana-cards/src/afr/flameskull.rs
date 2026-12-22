@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flameskull — `{1}{R}{R}` 3/1 Skeleton with Flying.
 //!
 //! Oracle:

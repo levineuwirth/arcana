@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gideon's Reproach — `{1}{W}` instant. "Deals 4 damage to target
 //! attacking or blocking creature." The attacking-or-blocking
 //! restriction is expressed via ObjectFilter::attacking_or_blocking_only.

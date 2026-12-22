@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orah, Skyclave Hierophant — `{2}{W}{B}` 3/3 Legendary Kor Cleric.
 //! Lifelink.
 //! Whenever Orah or another Cleric you control dies, return target Cleric card

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strangleroot Geist — `{G}{G}` 2/1 Spirit with Haste and Undying.
 //! Both abilities are evergreen/parametrized keywords on the card; no
 //! triggered or activated abilities to wire (Undying's return is engine

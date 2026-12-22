@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Floodfarm Verge — nonbasic land (verge).
 //! "{T}: Add {W}." and "{T}: Add {U}. Activate only if you control a Plains
 //! or an Island." The blue ability's activation restriction is approximated

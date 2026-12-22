@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Mind — `{4}{U}{U}` 4/5 blue Human Wizard.
 //! "{U}, {T}, Sacrifice this creature: Shuffle your library, then exile the top X
 //! cards where X is one plus the number of spells cast this turn. Until end of turn,

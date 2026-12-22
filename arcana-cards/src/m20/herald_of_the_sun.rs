@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herald of the Sun — `{4}{W}{W}` 4/4 Angel with Flying.
 //! "{3}{W}: Put a +1/+1 counter on another target creature with flying."
 

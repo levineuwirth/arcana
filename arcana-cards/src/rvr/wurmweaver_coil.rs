@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wurmweaver Coil — `{4}{G}{G}` enchantment — Aura.
 //! "Enchant green creature. Enchanted creature gets +6/+6.
 //! {G}{G}{G}, Sacrifice this Aura: Create a 6/6 green Wurm creature

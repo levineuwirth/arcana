@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantom Tiger — `{2}{G}` 1/0 Cat Spirit.
 //! Enters with two +1/+1 counters on it.
 //! Damage-prevention/remove-a-counter "phantom" replacement (GAP).

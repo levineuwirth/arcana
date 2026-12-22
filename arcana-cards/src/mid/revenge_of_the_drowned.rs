@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Revenge of the Drowned — `{3}{U}` instant. "Target creature's
 //! owner puts it on their choice of the top or bottom of their
 //! library. You create a 2/2 black Zombie creature token with

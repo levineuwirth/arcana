@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Martyr of Sands — `{W}` 1/1 white Human Cleric.
 //! "{1}, Reveal X white cards from your hand, Sacrifice this creature: You gain three times X life."
 //! GAP: "Reveal X white cards from your hand" is not an ActivationCost field.

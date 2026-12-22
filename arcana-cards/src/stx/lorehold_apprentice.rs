@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lorehold Apprentice — `{R}{W}` 2/2 red/white Human Cleric.
 //! "Magecraft — Whenever you cast or copy an instant or sorcery spell, until
 //! end of turn, Spirit creatures you control gain '{T}: This creature deals 1

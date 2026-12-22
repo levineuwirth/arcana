@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Resourceful Return — `{1}{B}` sorcery. "Return target creature
 //! card from your graveyard to your hand. If you control an artifact,
 //! draw a card."

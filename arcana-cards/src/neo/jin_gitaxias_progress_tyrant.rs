@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jin-Gitaxias, Progress Tyrant — `{5}{U}{U}` 5/5 Legendary Phyrexian
 //! Praetor.
 //!

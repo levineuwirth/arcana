@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torsten Von Ursus — vanilla 5/5 legendary green-white creature for
 //! `{3}{G}{G}{W}`. A Legendary Human Soldier with no abilities, pure stats.
 

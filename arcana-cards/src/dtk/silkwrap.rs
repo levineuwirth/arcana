@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silkwrap — `{1}{W}` enchantment.
 //! "When this enchantment enters, exile target creature with mana
 //! value 3 or less an opponent controls until this enchantment leaves

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Basri's Acolyte — `{2}{W}{W}` 2/3 Cat Cleric with Lifelink.
 //! "When this creature enters, put a +1/+1 counter on each of up to two
 //!  other target creatures you control."

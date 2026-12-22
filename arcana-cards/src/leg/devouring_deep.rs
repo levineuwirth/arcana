@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devouring Deep — `{2}{U}` 1/2 Fish with Islandwalk.
 //! The Dark common; a blue Fish that is unblockable against
 //! Island-controlling opponents.

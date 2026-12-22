@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nomadic Elf — `{1}{G}` 2/2 green Elf Nomad. "{1}{G}: Add one mana of any color."
 //!
 //! "{1}{G}: Add one mana of any color" is modeled as five mana abilities, one

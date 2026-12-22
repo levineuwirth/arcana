@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tomebound Lich — `{1}{U}{B}` 1/3 Zombie Wizard with Deathtouch and Lifelink.
 //! "Whenever this creature enters or deals combat damage to a player, draw
 //! a card, then discard a card."

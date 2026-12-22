@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hugs, Grisly Guardian — `{X}{R}{R}{G}{G}` Legendary 5/5 Badger Warrior.
 //! Trample.
 //! When Hugs enters, exile the top X cards of your library. Until the end of

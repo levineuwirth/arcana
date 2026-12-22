@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nicol Bolas, the Deceiver — `{5}{U}{B}{R}` Legendary Planeswalker — Bolas,
 //! starting loyalty 7.
 //!

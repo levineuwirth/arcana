@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nim Mongoose — `{B}` 2/1 Zombie Mongoose with Shroud.
 //! "Nim Mongoose enters the battlefield tapped." (modeled as an ETB
 //! self-tap).

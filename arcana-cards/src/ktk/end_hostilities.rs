@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! End Hostilities — `{3}{W}{W}` sorcery. Destroy all creatures and all
 //! permanents attached to creatures.
 

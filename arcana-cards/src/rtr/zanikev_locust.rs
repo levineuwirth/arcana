@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zanikev Locust — `{5}{B}` 3/3 Creature — Insect with Flying and Scavenge {2}{B}{B}.
 //! "Flying
 //!  Scavenge {2}{B}{B} ({2}{B}{B}, Exile this card from your graveyard: Put a number of

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eerie Interlude — `{2}{W}` instant. "Exile any number of target creatures
 //! you control. Return those cards to the battlefield under their owner's
 //! control at the beginning of the next end step."

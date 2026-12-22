@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conduit of Storms // Conduit of Emrakul — `{2}{R}` Werewolf Horror 2/3.
 //! Front face: Whenever this creature attacks, add {R} at the beginning
 //! of your next main phase this turn. {3}{R}{R}: Transform this creature.

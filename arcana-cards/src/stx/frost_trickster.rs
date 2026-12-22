@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frost Trickster — `{2}{U}` 2/2 blue Bird Wizard.
 //! Flying.
 //! When this creature enters, tap target creature an opponent controls.

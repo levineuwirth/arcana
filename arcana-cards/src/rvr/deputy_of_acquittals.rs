@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deputy of Acquittals — `{W}{U}` 2/2 Human Wizard.
 //! Flash.
 //! When this creature enters, you may return another target creature you

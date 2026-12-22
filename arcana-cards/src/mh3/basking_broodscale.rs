@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Basking Broodscale — `{1}{G}` 2/2 Eldrazi Lizard. Devoid (colorless).
 //! "{1}{G}: Adapt 1." (put a +1/+1 counter; the "only if it has no
 //!  +1/+1 counters" Adapt rider is GAP'd.)

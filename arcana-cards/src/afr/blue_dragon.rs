@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blue Dragon — `{5}{U}{U}` 5/5 blue Dragon with Flying.
 //! "Lightning Breath — When this creature enters, until your next turn,
 //! target creature an opponent controls gets -3/-0, up to one other

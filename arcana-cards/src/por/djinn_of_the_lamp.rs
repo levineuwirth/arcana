@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Djinn of the Lamp — `{5}{U}{U}` 5/6 Djinn with Flying.
 //!
 //! # Rules references

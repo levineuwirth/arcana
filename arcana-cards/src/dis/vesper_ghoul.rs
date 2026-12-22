@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vesper Ghoul — `{2}{B}` 1/1 Zombie Druid.
 //! `{T}, Pay 1 life: Add one mana of any color.`
 //! GAP: "any color" choice — emitting {B} mana as placeholder.

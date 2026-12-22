@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thriving Moor — Land.
 //! "This land enters tapped. As it enters, choose a color other than
 //! black." and "{T}: Add {B} or one mana of the chosen color."

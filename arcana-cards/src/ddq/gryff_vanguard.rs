@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gryff Vanguard — `{4}{U}` 3/2 blue Human Knight. Flying.
 //! "Flying. When this creature enters, draw a card."
 //!

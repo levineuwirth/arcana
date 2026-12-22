@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Subversive Acolyte — `{1}{B}` 2/3 black Human.
 //! {2}, Pay 2 life: Choose one. Activate only once.
 //! • This creature becomes a Human Cleric. It gets +1/+1 and gains lifelink.

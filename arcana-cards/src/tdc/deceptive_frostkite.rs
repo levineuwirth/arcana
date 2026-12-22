@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deceptive Frostkite — `{U}{U}` 1/1 Dragon with Flying.
 //!
 //! Flying.

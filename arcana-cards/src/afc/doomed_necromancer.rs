@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doomed Necromancer — `{2}{B}` 2/2 black Human Cleric Mercenary.
 //! "{B}, {T}, Sacrifice this creature: Return target creature card from your
 //! graveyard to the battlefield."

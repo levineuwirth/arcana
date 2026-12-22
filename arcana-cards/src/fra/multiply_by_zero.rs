@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Multiply by Zero — `{1}{B}` instant.
 //! "Target creature has base power and toughness 0/0 until end of turn."
 

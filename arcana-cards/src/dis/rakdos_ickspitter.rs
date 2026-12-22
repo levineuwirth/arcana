@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos Ickspitter — `{1}{B}{R}` 1/1 Thrull.
 //! `{T}: This creature deals 1 damage to target creature and that creature's controller loses 1 life.`
 

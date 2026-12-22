@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skull Catapult — `{4}` artifact (Ice Age).
 //! "{1}, {T}, Sacrifice a creature: This artifact deals 2 damage to
 //! any target." Mana + tap + sacrifice-a-chosen-creature activation

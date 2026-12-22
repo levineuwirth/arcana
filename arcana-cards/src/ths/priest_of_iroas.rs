@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Priest of Iroas — `{R}` 1/1 red Human Cleric. "{3}{W}, Sacrifice this
 //! creature: Destroy target enchantment."
 

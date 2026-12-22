@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Relive the Past — `{5}{G}{W}` sorcery. "Return up to one target
 //! artifact card, up to one target land card, and up to one target
 //! non-Aura enchantment card from your graveyard to the battlefield.

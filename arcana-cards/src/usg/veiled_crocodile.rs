@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veiled Crocodile — `{2}{U}` enchantment.
 //! "When a player has no cards in hand, if this permanent is an
 //! enchantment, it becomes a 4/4 Crocodile creature."

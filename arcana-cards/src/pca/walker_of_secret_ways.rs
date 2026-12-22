@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Walker of Secret Ways — `{2}{U}` 1/2 blue Human Ninja.
 //!
 //! Ninjutsu {1}{U}

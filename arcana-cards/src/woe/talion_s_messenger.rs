@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talion's Messenger — `{2}{U}` 1/3 Creature — Faerie Noble.
 //! Flying.
 //! Whenever you attack with one or more Faeries, draw a card, then discard a card.

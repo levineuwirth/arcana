@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nemesis Phoenix — `{3}{R}{R}` 4/2 red Phoenix with Flying.
 //! "{2}{R}: Return this card from your graveyard to the battlefield tapped
 //! and attacking. Activate only during the declare attackers step and only

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tasteful Offering — `{1}{B}` sorcery. "You get a two-time boon with
 //! 'Whenever you sacrifice one or more permanents, seek a nonland card.'
 //! Create a Food token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nantuko Disciple — `{3}{G}` 2/2 green Insect Druid. "{G}, {T}: Target creature
 //! gets +2/+2 until end of turn."
 

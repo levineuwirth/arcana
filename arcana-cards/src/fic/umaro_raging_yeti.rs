@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Umaro, Raging Yeti — `{5}{R}` 6/6 Legendary Yeti Berserker.
 //! Trample. "At the beginning of combat on your turn, choose one at
 //! random — [+3/+0 & trample to your other creatures / discard hand,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Freyalise, Skyshroud Partisan — `{1}{G}{G}` legendary planeswalker, starting loyalty 3.
 //!
 //! +1: Untap up to one target Elf. That Elf and a random Elf card in

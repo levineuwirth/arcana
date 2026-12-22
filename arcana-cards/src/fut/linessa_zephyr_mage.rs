@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Linessa, Zephyr Mage — `{3}{U}` 3/3 Legendary Human Wizard.
 //! `{X}{U}{U}, {T}: Return target creature with mana value X to its
 //! owner's hand.` (mv=X filter is a GAP — bounce on a target creature.)

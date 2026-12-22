@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orcish Healer — `{R}{R}` 1/1 red Orc Cleric.
 //! "{R}{R}, {T}: Target creature can't be regenerated this turn.
 //!  {B}{B}{R}, {T}: Regenerate target black or green creature.

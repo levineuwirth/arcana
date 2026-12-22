@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slimebind — `{1}{U}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets -4/-0."
 //!

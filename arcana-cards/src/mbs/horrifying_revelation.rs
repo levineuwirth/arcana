@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horrifying Revelation — `{B}` sorcery. "Target player discards a
 //! card, then mills a card."
 

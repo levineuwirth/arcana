@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantasmal Mount — `{1}{U}` 1/1 Creature — Illusion Horse.
 //! Flying. {T}: Target creature you control with toughness 2 or less gets +1/+1
 //! and gains flying until end of turn. (Reflexive leave-the-battlefield sacrifice

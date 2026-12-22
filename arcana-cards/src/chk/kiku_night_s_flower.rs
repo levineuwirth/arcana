@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kiku, Night's Flower — `{B}{B}` 1/1 Legendary black Human Assassin.
 //! "{2}{B}{B}, {T}: Target creature deals damage to itself equal to its power."
 

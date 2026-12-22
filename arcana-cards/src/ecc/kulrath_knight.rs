@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kulrath Knight — `{3}{B/R}{B/R}` 3/3 Elemental Knight with Flying and Wither.
 //! "Creatures your opponents control with counters on them can't attack or
 //! block." (static combat restriction — GAP)

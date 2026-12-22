@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thermopod — `{4}{R}` 4/3 Snow Creature — Slug.
 //! {S}: This creature gains haste until end of turn.
 //! Sacrifice a creature: Add {R}.

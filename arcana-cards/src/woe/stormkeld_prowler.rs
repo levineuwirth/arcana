@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormkeld Prowler — `{1}{U}` 2/1 blue Human Rogue.
 //! "Whenever you cast a spell with mana value 5 or greater, put two +1/+1
 //! counters on this creature."

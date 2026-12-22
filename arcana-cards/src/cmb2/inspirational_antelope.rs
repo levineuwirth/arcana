@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inspirational Antelope — `{1}{G}` 1/3 green Antelope.
 //! "Legacy — Before the game starts, choose a keyword or ability word
 //!  and write it below. Spells with __________ you cast cost {1} less."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Simic Initiate — `{G}` 0/0 Human Mutant with Graft 1.
 //! Dissension common; enters with one +1/+1 counter (Graft 1) and can
 //! move that counter to another creature as it enters.

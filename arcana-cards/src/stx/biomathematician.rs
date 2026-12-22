@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Biomathematician — `{1}{G}{U}` 2/2 green-blue Human Wizard.
 //! "When this creature enters, create a 0/0 green and blue Fractal creature token.
 //! Put a +1/+1 counter on each Fractal you control."

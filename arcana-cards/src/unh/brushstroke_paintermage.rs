@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brushstroke Paintermage — `{3}{U}` 2/3 Human Wizard.
 //! `{T}: Target permanent's artist becomes the artist of your choice until end of turn.`
 //! GAP: "change artist" is a flavor/art-credit rule not modeled in the engine.

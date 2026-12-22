@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horncaller's Chant — `{7}{G}` sorcery. Create a 4/4 green Rhino
 //! creature token with trample, then populate. (Populate not modeled.)
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Slingshot — Artifact — Contraption (no mana cost).
 //! "Whenever you crank this Contraption, creatures you control get
 //! +2/+0 and gain trample until end of turn." The crank mechanic

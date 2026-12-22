@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selfcraft Mechan — `{3}{U}` 3/4 blue Artifact Creature — Robot Artificer.
 //! "When this creature enters, you may sacrifice an artifact. When you do,
 //! put a +1/+1 counter on target creature and draw a card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Death Baron — `{1}{B}{B}` 2/2 Creature — Zombie Wizard.
 //! Skeletons you control and other Zombies you control get +1/+1 and have deathtouch.
 

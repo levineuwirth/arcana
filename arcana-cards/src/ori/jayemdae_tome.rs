@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jayemdae Tome — `{4}` Artifact — Book (Alpha).
 //! "{4}, {T}: Draw a card."
 

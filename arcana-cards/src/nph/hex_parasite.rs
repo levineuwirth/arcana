@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hex Parasite — `{1}` 1/1 colorless Artifact Creature — Phyrexian Insect.
 //! "{X}{B/P}: Remove up to X counters from target permanent. For each counter removed this way,
 //! this creature gets +1/+0 until end of turn."

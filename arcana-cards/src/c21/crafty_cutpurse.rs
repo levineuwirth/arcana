@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crafty Cutpurse — `{3}{U}` 2/2 Human Pirate with Flash.
 //! "When this creature enters, each token that would be created under an
 //! opponent's control this turn is created under your control instead."

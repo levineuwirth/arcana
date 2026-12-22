@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Royal Treatment — `{G}` instant. "Target creature you control gains
 //! hexproof until end of turn. Create a Royal Role token attached to
 //! that creature." Role tokens (auras) are not in the catalog —

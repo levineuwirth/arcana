@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saiba Cryptomancer — `{1}{U}` 0/1 Moonfolk Ninja with Flash and Hexproof.
 //! Flash; Backup 1 (when it enters, put a +1/+1 counter on target creature, and
 //! if that's another creature it gains an ability until end of turn); Hexproof.

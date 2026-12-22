@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aeolipile — `{2}` artifact (Fifth Edition, 1997).
 //! "{1}, {T}, Sacrifice this artifact: It deals 2 damage to any target."
 

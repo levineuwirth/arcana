@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keldon Necropolis — Legendary Land (Invasion, 2000).
 //! "{T}: Add {C}." and "{4}{R}, {T}, Sacrifice a creature: Keldon
 //! Necropolis deals 2 damage to any target." The sacrifice is a chosen

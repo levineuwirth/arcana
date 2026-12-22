@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charging Badger — `{G}` 1/1 Badger with Trample.
 //!
 //! # Rules references

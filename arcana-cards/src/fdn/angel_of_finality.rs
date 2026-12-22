@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Finality — `{3}{W}` 3/4 Creature — Angel.
 //! Flying.
 //! "When this creature enters, exile target player's graveyard."

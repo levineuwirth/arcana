@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warrior Angel — `{4}{W}{W}` 3/4 Angel Warrior.
 //!
 //! Flying

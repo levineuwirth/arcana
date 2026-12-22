@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage of the Falls — `{4}{U}` 2/5 blue Merfolk Wizard. "Whenever this creature
 //! or another non-Human creature you control enters, you may draw a card. If
 //! you do, discard a card." ZoneChange trigger on non-Human friendly creature

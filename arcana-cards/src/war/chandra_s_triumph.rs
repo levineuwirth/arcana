@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra's Triumph — `{1}{R}` instant. "Chandra's Triumph deals 3
 //! damage to target creature or planeswalker an opponent controls.
 //! Chandra's Triumph deals 5 damage instead if you control a Chandra

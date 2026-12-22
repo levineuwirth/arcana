@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Champions of the Perfect — `{3}{G}` 6/6 Elf Warrior.
 //! "As an additional cost to cast this spell, behold an Elf and exile it."
 //! "Whenever you cast a creature spell, draw a card."

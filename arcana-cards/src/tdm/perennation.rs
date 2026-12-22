@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Perennation — `{3}{W}{B}{G}` sorcery. "Return target permanent
 //! card from your graveyard to the battlefield with a hexproof counter
 //! and an indestructible counter on it." The hexproof counter rides the

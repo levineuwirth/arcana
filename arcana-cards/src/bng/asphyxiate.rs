@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Asphyxiate — `{1}{B}{B}` sorcery. "Destroy target untapped
 //! creature."
 

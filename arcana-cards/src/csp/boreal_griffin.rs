@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boreal Griffin — `{3}{W}{W}` 3/2 Snow Creature — Griffin.
 //!
 //! Flying.

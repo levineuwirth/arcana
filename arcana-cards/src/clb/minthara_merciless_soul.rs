@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minthara, Merciless Soul — `{2}{W}{B}` 2/2 Legendary Elf Cleric.
 //! Ward {X} (X = experience counters). At your end step, if a permanent
 //! you controlled left the battlefield this turn, gain an experience

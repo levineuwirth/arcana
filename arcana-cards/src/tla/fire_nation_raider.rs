@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Nation Raider — `{3}{R}` 4/2 red Human Soldier.
 //! "Raid — When this creature enters, if you attacked this turn, create a Clue
 //! token. (It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Larder Zombie — `{U}` 1/3 blue Zombie with Defender.
 //! "Tap three untapped creatures you control: Surveil 1."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vishgraz, the Doomhive — `{2}{W}{B}{G}` 3/3 Legendary Phyrexian Insect.
 //!
 //! * Menace, Toxic 1 (keywords).

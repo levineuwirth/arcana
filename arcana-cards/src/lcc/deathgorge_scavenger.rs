@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathgorge Scavenger — `{2}{G}` 3/2 green Dinosaur creature. "Whenever
 //! this creature enters or attacks, you may exile target card from a
 //! graveyard. If a creature card is exiled this way, you gain 2 life. If a

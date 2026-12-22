@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! News Helicopter — `{3}` 1/1 colorless Artifact Creature — Construct.
 //!
 //! Flying.

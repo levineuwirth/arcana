@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gustcloak Harrier — `{1}{W}{W}` 2/2 Bird Soldier with Flying.
 //! "Whenever this creature becomes blocked, you may untap it and remove it from combat."
 

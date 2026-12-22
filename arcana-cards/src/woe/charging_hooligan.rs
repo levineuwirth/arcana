@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charging Hooligan — `{3}{R}` 3/3 red Human Peasant.
 //! "Whenever this creature attacks, it gets +1/+0 until end of turn
 //! for each attacking creature. If a Rat is attacking, this creature

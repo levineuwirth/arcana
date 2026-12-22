@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana's Influence — `{4}{B}{B}` sorcery.
 //! "Put a -1/-1 counter on each creature you don't control. You may search your library
 //! and/or graveyard for a card named Liliana, Death Wielder, reveal it, and put it into

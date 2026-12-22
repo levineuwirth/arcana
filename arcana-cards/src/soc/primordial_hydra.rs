@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primordial Hydra — `{X}{G}{G}` 0/0 Hydra.
 //! "This creature enters with X +1/+1 counters on it."
 //! "At the beginning of your upkeep, double the number of +1/+1 counters

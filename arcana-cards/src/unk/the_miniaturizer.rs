@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Miniaturizer — `{4}{W}` 5/5 Legendary Human Artificer.
 //! "When The Miniaturizer enters, soospect up to one target creature."
 //! "{4}{W}, Exile a creature card from your graveyard: Create a token that's

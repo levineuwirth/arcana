@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imperial Recruiter — `{2}{R}` 1/1 Human Advisor. "When this
 //! creature enters, search your library for a creature card with
 //! power 2 or less, reveal it, put it into your hand, then shuffle."

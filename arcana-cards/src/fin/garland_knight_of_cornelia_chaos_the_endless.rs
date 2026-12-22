@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garland, Knight of Cornelia // Chaos, the Endless — {B}{R}
 //!
 //! Front: Legendary Creature — Human Knight 3/2

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quicksilver Fisher — `{3}{U}{U}` 4/3 Phyrexian Drake with Flying.
 //!
 //! * Flying — base keyword.

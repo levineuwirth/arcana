@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulknife Spy — `{2}{U}` 3/2 blue Elf Rogue. "Whenever this creature
 //! deals combat damage to a player, draw a card."
 

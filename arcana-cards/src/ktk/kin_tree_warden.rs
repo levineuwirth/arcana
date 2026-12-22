@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kin-Tree Warden — `{G}` 1/1 green Human Warrior.
 //!
 //! * `{2}: Regenerate this creature.`

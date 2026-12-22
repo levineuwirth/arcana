@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Realms Uncharted — `{2}{G}` instant. Search for up to four land cards
 //! with different names, reveal, opponent chooses two for graveyard, rest
 //! to hand.

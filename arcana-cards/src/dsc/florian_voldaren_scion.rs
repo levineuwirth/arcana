@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Florian, Voldaren Scion — `{1}{B}{R}` 3/3 Legendary Creature — Vampire Noble.
 //! First strike.
 //! At the beginning of each of your postcombat main phases, look at the top X

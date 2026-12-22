@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nivix Barrier — `{3}{U}` 0/4 Illusion Wall with Flash and Defender.
 //! When this creature enters, target attacking creature gets -4/-0 until end of
 //! turn.

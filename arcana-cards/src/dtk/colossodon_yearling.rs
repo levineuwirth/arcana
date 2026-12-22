@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colossodon Yearling — vanilla 2/4 green creature for `{2}{G}`.
 //! No abilities; a Beast with toughness-skewed stats for three mana.
 

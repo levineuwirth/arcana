@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shattered Sanctum — nonbasic land (Crimson Vow slowland).
 //! "This land enters tapped unless you control two or more other lands."
 //! and "{T}: Add {W} or {B}."

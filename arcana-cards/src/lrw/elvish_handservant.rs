@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Handservant — `{G}` 1/1 green Elf Warrior. "Whenever a player casts
 //! a Giant spell, you may put a +1/+1 counter on this creature."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spire Monitor — `{4}{U}` 3/3 Phyrexian Drake with Flash and Flying.
 //! Both abilities are evergreen keywords on the card; no triggered or
 //! activated abilities to wire.

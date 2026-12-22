@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hagi Mob — `{4}{R}` 5/4 red Troll Berserker.
 //! "Boast — {1}{R}: This creature deals 1 damage to any target.
 //! (Activate only if this creature attacked this turn and only once each turn.)"

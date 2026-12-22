@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oilskelion — `{5}` 4/4 Construct (colorless).
 //! Oil Sunburst (enters with an oil counter per color of mana spent) is GAP'd.
 //! Remove an oil counter: deals 1 damage to any target.

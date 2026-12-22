@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trusty Packbeast — `{2}{W}` 2/3 Creature — Beast. "When this
 //! creature enters, return target artifact card from your graveyard
 //! to your hand." ETB-trigger with a graveyard-card target.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fog Bank — `{1}{U}` 0/2 blue Wall with Flying and Defender.
 //! "Prevent all combat damage that would be dealt to and dealt by this creature."
 //!

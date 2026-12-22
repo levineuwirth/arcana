@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghost-Lit Nourisher — `{2}{G}` 2/1 green Spirit.
 //! {2}{G}, {T}: Target creature gets +2/+2 until end of turn.
 //! Channel — {3}{G}, Discard this card: Target creature gets +4/+4 until EOT.

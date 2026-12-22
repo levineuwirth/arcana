@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brass's Bounty — `{6}{R}` sorcery. "For each land you control,
 //! create a Treasure token."
 

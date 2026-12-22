@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shelkin Brownie — `{1}{G}` 1/1 green Ouphe.
 //! "{T}: Target creature loses all 'bands with other' abilities until end of turn."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squall, SeeD Mercenary — `{2}{W}{B}` 3/4 Legendary Human Knight
 //! Mercenary (white/black).
 //!

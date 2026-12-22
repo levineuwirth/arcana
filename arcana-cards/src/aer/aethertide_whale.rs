@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aethertide Whale — `{4}{U}{U}` 6/4 Whale with Flying.
 //! "When this creature enters, you get six {E} (energy counters)."
 //! "Pay {E}{E}{E}{E}: Return this creature to its owner's hand."

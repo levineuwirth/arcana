@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conifer Wurm — `{4}{G}` 4/4 Snow Creature — Wurm with Trample.
 //! "{3}{G}: This creature gets +X/+X until end of turn, where X is the number
 //! of snow permanents you control."

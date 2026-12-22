@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weathered Sentinels — `{3}` 2/5 Artifact Creature — Wall.
 //! Defender, vigilance, reach, trample.
 //! Can attack players who attacked you last turn as though it didn't have

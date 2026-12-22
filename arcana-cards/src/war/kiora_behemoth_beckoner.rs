@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kiora, Behemoth Beckoner — `{2}{G/U}` Legendary Planeswalker — Kiora.
 //! Colors G, U (the hybrid pip is both green and blue). Starting loyalty 7
 //! (oracle).

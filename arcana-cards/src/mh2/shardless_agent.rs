@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shardless Agent — `{1}{G}{U}` 2/2 Artifact Creature — Human Rogue with Cascade.
 //! Planechase 2012 / Modern Horizons 2 uncommon; a blue-green artifact creature
 //! whose Cascade ability (exile cards until finding a cheaper nonland, cast it free)

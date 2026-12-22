@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slate of Ancestry — `{4}` artifact.
 //! "{4}, {T}, Discard your hand: Draw a card for each creature you
 //! control."

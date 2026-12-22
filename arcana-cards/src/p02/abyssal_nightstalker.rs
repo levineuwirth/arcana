@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abyssal Nightstalker — `{3}{B}` 2/2 black creature. "Whenever this creature
 //! attacks and isn't blocked, defending player discards a card."
 

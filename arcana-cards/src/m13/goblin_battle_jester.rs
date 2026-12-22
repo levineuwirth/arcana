@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Battle Jester — `{3}{R}` 2/2 red Creature — Goblin.
 //! "Whenever you cast a red spell, target creature can't block this turn."
 

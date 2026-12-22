@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unfinished Business — `{3}{W}{W}` sorcery. "Return target
 //! creature card from your graveyard to the battlefield, then return
 //! up to two target Aura and/or Equipment cards from your graveyard

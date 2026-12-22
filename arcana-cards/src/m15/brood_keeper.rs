@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brood Keeper — `{3}{R}` 2/3 red Human Shaman creature.
 //! "Whenever an Aura becomes attached to this creature, create a 2/2 red Dragon creature
 //! token with flying. It has '{R}: This creature gets +1/+0 until end of turn.'"

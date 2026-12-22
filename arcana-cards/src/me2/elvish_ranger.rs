@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Ranger — vanilla 4/1 green creature for `{2}{G}`.
 //! No abilities; pure stats.
 

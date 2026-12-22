@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thought Shucker — `{1}{U}` 1/3 blue Rat Rogue.
 //! "Threshold — {1}{U}: Put a +1/+1 counter on this creature and draw a card.
 //! Activate only if there are seven or more cards in your graveyard and only once."

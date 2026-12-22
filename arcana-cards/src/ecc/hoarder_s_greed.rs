@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hoarder's Greed — `{3}{B}` sorcery. "You lose 2 life and draw two
 //! cards, then clash with an opponent. If you win, repeat this
 //! process."

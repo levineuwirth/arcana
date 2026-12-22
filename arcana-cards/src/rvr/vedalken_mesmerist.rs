@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vedalken Mesmerist — `{1}{U}` 2/1 blue Vedalken Wizard.
 //! "Whenever this creature attacks, target creature an opponent
 //! controls gets -2/-0 until end of turn."

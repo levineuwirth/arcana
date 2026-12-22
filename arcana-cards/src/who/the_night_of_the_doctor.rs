@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Night of the Doctor — `{4}{W}{W}` white Enchantment — Saga.
 //! I — Destroy all creatures.
 //! II — Return target legendary creature card from your graveyard to the

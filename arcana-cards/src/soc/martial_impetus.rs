@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Martial Impetus — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 and is goaded.
 //!  Whenever enchanted creature attacks, each other creature that's

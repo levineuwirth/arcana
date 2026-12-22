@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Locthwain Paladin — `{3}{B}` 3/2 Human Knight with Menace. Adamant — if at
 //! least three black mana was spent to cast it, it enters with a +1/+1 counter.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5bg, completed: a token's own "when this dies" trigger fires. The
 //! granted-ability scan read live objects only, and a dead token has left
 //! its id, so the trigger never fired: Garruk, Cursed Huntsman's Wolf died

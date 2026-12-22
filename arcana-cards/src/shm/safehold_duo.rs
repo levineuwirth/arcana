@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Safehold Duo — `{3}{G/W}` 2/4 Elf Warrior Shaman.
 //! Whenever you cast a green spell, this creature gets +1/+1 until end of turn.
 //! Whenever you cast a white spell, this creature gains vigilance until end of turn.

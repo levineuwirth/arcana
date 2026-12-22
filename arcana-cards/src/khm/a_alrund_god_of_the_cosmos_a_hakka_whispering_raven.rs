@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Alrund, God of the Cosmos // A-Hakka, Whispering Raven
 //!
 //! Front face: `{3}{U}{U}` blue Legendary Creature — God 1/1.

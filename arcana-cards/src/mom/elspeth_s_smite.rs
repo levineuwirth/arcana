@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elspeth's Smite — `{W}` instant. "Deals 3 damage to target
 //! attacking or blocking creature. If that creature would die this
 //! turn, exile it instead." The combat-state restriction is enforced

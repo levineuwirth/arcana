@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meandering River — nonbasic land (tapland).
 //! "This land enters tapped." and "{T}: Add {W} or {U}." Enters-tapped via
 //! `EntersWithSpec::Tapped`; the two-color choice is modeled as TWO mana

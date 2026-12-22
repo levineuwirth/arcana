@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glory Seeker — vanilla 2/2 white creature for `{1}{W}`.
 //! No abilities; pure stats.
 

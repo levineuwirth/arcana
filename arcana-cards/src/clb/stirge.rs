@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stirge — `{B}` 1/1 Insect Bat with Flying.
 //!
 //! Flying.

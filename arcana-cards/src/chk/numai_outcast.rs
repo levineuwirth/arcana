@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Numai Outcast — {3}{B} 1/1 Creature — Human Samurai.
 //! Bushido 2.
 //! {B}, Pay 5 life: Regenerate this creature.

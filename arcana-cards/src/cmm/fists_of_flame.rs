@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fists of Flame — `{1}{R}` instant. "Draw a card. Until end of turn,
 //! target creature gains trample and gets +1/+0 for each card you've
 //! drawn this turn."

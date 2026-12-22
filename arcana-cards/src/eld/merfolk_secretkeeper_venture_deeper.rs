@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk Secretkeeper // Venture Deeper — `{U}` / `{U}` Adventure
 //!
 //! Creature: `{U}` Creature — Merfolk Wizard (0/4)

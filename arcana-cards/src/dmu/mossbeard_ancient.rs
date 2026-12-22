@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mossbeard Ancient — `{5}{G}{G}` 7/7 Treefolk with Trample.
 //! "When this creature enters, you gain 5 life."
 //!

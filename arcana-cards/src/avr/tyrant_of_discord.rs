@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyrant of Discord — `{4}{R}{R}{R}` 7/7 red Creature — Elemental.
 //! "When this creature enters, target opponent chooses a permanent they control at random and
 //! sacrifices it. If a nonland permanent is sacrificed this way, repeat this process."

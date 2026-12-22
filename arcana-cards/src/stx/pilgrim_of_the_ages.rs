@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pilgrim of the Ages — `{2}{W}` 2/1 white Spirit.
 //! "When this creature enters, you may search your library for a basic
 //!  Plains card, reveal it, put it into your hand, then shuffle.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knowledge Is Power — `{3}{W}{U}` enchantment. "Creatures you control
 //! get +X/+X, where X is the number of cards you've drawn this turn."
 //!

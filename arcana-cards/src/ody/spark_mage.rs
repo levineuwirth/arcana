@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spark Mage — `{R}` 1/1 red Dwarf Wizard. "Whenever this creature deals
 //! combat damage to a player, you may have this creature deal 1 damage to
 //! target creature that player controls." DamageDealt trigger; optional 1

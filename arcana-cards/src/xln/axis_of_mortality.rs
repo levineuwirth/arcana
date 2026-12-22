@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Axis of Mortality — `{4}{W}{W}` enchantment.
 //! "At the beginning of your upkeep, you may have two target players
 //! exchange life totals."

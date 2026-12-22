@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trusted Advisor — `{U}` 1/2 Human Advisor.
 //! "Your maximum hand size is increased by two." (static — GAP)
 //! "At the beginning of your upkeep, return a blue creature you

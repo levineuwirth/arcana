@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ram Through — `{1}{G}` instant. "Target creature you control deals
 //! damage equal to its power to target creature you don't control. If
 //! the creature you control has trample, excess damage is dealt to that

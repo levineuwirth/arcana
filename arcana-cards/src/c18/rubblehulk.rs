@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rubblehulk — `{4}{R}{G}` */* Elemental.
 //! "Rubblehulk's power and toughness are each equal to the number of
 //!  lands you control." (a characteristic-defining ability — `*/*` bones

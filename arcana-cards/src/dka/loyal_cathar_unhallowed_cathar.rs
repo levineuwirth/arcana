@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loyal Cathar // Unhallowed Cathar — `{W}{W}` Creature — Human Soldier 2/2.
 //!
 //! Front face — Loyal Cathar:

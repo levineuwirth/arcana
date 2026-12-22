@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grim Reaper's Sprint — `{4}{R}` enchantment — Aura.
 //! "Morbid — costs {3} less if a creature died this turn. Enchant creature.
 //!  When this Aura enters, untap each creature you control; if it's your main

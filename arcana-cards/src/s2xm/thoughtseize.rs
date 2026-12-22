@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thoughtseize — `{B}` sorcery. "Target player reveals their hand.
 //! You choose a nonland card from it. That player discards that card.
 //! You lose 2 life." Map to a single targeted discard

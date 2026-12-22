@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Leviathan — `{4}{U}{U}` Enchantment Creature — Saga Leviathan (6/6)
 //!
 //! Ward {2}.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leering Gargoyle — `{1}{W}{U}` 2/2 Gargoyle with Flying.
 //! "{T}: This creature gets -2/+2 and loses flying until end of turn."
 

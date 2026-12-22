@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Threefold Thunderhulk — `{7}` 0/0 Artifact Creature — Gnome.
 //!
 //! Oracle:

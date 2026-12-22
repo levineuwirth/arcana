@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atraxa's Skitterfang — `{3}` 2/2 colorless Phyrexian Insect Artifact
 //! Creature. "This creature enters with three oil counters on it." (GAP'd
 //! — no shown enters-with-counters builder.)

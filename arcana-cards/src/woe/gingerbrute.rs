@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gingerbrute — `{1}` 1/1 colorless Artifact Creature — Food Golem
 //! with Haste.
 //! "{1}: This creature can't be blocked this turn except by creatures

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grimoire Thief — `{U}{U}` 2/2 Merfolk Rogue.
 //! "Whenever this creature becomes tapped, exile the top three cards of
 //!  target opponent's library face down."

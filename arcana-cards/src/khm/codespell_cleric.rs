@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Codespell Cleric — `{W}` 1/1 Human Cleric.
 //! Vigilance.
 //! When this creature enters, if it was the second spell you cast this turn,

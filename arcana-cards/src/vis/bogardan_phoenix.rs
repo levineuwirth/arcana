@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bogardan Phoenix — `{2}{R}{R}{R}` 3/3 Phoenix with Flying.
 //! "When this creature dies, exile it if it had a death counter on it.
 //! Otherwise, return it to the battlefield under your control and put a

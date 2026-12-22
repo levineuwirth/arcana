@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirage Mesa — nonbasic land — Desert.
 //! "This land enters tapped. As it enters, choose a color." and
 //! "{T}: Add one mana of the chosen color."

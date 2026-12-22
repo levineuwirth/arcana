@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rampaging Aetherhood — `{4}{G}` 4/4 green Snake Hydra with Trample
 //! and Ward {2}.
 //!

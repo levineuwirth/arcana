@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temple of Deceit — nonbasic land (Foundations).
 //! "This land enters tapped.
 //! When this land enters, scry 1.

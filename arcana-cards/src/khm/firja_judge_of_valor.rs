@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firja, Judge of Valor — `{2}{W}{B}{B}` 2/4 Legendary white-black
 //! Angel Cleric.
 //!

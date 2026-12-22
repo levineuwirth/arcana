@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paired Tactician — `{2}{W}` 3/2 white Creature — Human Warrior.
 //! "Whenever this creature and at least one other Warrior attack, put a +1/+1
 //! counter on this creature."

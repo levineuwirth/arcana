@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lattice-Blade Mantis — `{3}{G}` 4/3 Phyrexian Insect.
 //! "This creature enters with two oil counters on it."
 //! "Whenever this creature attacks, you may remove an oil counter from

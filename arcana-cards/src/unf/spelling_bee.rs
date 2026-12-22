@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spelling Bee — `{2}{G}` 1/1 green Alien Insect.
 //!
 //! Flying, deathtouch.

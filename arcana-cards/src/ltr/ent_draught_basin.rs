@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ent-Draught Basin — `{2}` artifact (The Lord of the Rings: Tales of
 //! Middle-earth class). "{X}, {T}: Put a +1/+1 counter on target
 //! creature with power X. Activate only as a sorcery."

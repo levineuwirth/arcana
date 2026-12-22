@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sand Strangler — `{3}{R}` 3/3 red Beast.
 //! "When this creature enters, if you control a Desert or there is a Desert
 //! card in your graveyard, you may have this creature deal 3 damage to target

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frontier Guide — `{1}{G}` 1/1 green Elf Scout. "{3}{G}, {T}: Search your
 //! library for a basic land card, put it onto the battlefield tapped, then
 //! shuffle."

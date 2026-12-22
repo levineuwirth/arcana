@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of Glory — `{1}{W}` 2/1 Creature — Human Knight.
 //! "Protection from black
 //!  Exalted"

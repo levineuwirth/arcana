@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mourning Patrol // Morning Apparition
 //!
 //! Front face: `{2}{W}` Creature — Human Soldier 2/3.

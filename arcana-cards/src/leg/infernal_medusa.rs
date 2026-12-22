@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infernal Medusa — `{3}{B}{B}` 2/4 Gorgon.
 //!
 //! * Whenever this creature blocks a creature, destroy that creature at end of

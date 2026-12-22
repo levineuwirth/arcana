@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulscour — `{7}{W}{W}{W}` sorcery. "Destroy all nonartifact
 //! permanents."
 

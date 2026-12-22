@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ankle Shanker — `{2}{R}{W}{B}` 2/2 Goblin Berserker with Haste.
 //!
 //! * Haste (keyword).

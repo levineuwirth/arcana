@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Masons — `{1}{R}` 2/1 red Goblin creature. "When this creature
 //! dies, destroy target Wall."
 //! GAP: Wall subtype filter is not expressible via ObjectFilter API

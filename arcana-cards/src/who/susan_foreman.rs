@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Susan Foreman — `{1}{G}` 1/1 Legendary Time Lord.
 //!
 //! Oracle:

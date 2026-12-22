@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malcolm, Keen-Eyed Navigator — `{2}{U}` 2/2 Legendary Siren Pirate
 //! with Flying.
 //! "Whenever one or more Pirates you control deal damage to your

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Team Mage — `{2}{U}` 2/2 blue Creature — Human Wizard.
 //! "When Team Mage enters, search your library for an artifact card with mana
 //! value 4 or greater if you're on Team Cloudspire or an artifact card with

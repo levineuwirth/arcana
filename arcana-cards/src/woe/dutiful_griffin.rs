@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dutiful Griffin — `{3}{W}{W}` 4/4 Griffin with Flying.
 //! "{2}{W}, Sacrifice two enchantments: Return this card from your graveyard to
 //! your hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silverskin Armor — {2} artifact — Equipment. "Equipped creature
 //! gets +1/+1 and is an artifact in addition to its other types.
 //! Equip {2}"

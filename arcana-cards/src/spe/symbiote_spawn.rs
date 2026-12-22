@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Symbiote Spawn — `{2}{B}` 3/2 black Creature — Symbiote Villain.
 //! "When this creature dies, each opponent loses 2 life and you gain 2 life."
 

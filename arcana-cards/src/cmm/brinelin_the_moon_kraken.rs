@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brinelin, the Moon Kraken — `{6}{U}{U}` 6/8 Legendary Kraken.
 //! "When Brinelin enters and whenever you cast a spell with mana value 6 or
 //!  greater, you may return target nonland permanent to its owner's hand.

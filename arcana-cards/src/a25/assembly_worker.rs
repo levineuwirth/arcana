@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Assembly-Worker — `{3}` 2/2 colorless Artifact Creature — Assembly-Worker.
 //! "{T}: Target Assembly-Worker creature gets +1/+1 until end of turn."
 

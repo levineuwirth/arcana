@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Netherborn Phalanx — `{5}{B}` 2/4 black Horror.
 //!
 //! When this creature enters, each opponent loses 1 life for each

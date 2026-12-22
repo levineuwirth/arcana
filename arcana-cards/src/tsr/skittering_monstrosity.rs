@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skittering Monstrosity — `{3}{B}{B}` 5/5 Creature — Horror.
 //! "When you cast a creature spell, sacrifice this creature."
 

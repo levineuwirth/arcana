@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shock Brigade — `{1}{R}` 1/3 red Goblin Soldier with Menace and Mobilize 1.
 //!
 //! "Menace

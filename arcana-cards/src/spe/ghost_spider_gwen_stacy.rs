@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghost-Spider, Gwen Stacy — `{3}{R}{R}` 4/4 Legendary Spider Human Hero with
 //! Menace. Whenever Ghost-Spider attacks, she deals X damage to defending
 //! player, where X is the number of attacking creatures.

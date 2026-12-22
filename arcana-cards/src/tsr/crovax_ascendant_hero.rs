@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crovax, Ascendant Hero — `{4}{W}{W}` 4/4 Legendary Human Noble.
 //!
 //! Two static anthems ("Other white creatures get +1/+1." and "Nonwhite

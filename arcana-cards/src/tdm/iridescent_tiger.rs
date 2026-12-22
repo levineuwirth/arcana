@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iridescent Tiger — `{4}{R}` 3/4 red Cat creature. "When this
 //! creature enters, if you cast it, add {W}{U}{B}{R}{G}." Models the
 //! ETB trigger and the five-color mana production; the "if you cast

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stern Marshal — `{2}{W}` 2/2 Creature — Human Soldier.
 //! `{T}: Target creature gets +2/+2 until end of turn. Activate only during your turn, before attackers are declared.`
 

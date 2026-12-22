@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Assault Intercessor — `{1}{W}{B}` 3/2 Astartes Warrior.
 //! First strike, menace.
 //! Chainsword — Whenever a creature an opponent controls dies, that

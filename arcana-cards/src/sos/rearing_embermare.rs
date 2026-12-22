@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rearing Embermare — `{4}{R}` 4/5 Horse Beast with Reach and Haste.
 //! Can block creatures with flying; can attack the turn it enters.
 //!

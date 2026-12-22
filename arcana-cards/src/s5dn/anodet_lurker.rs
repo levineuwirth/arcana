@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anodet Lurker — `{5}` 3/3 colorless Artifact Creature — Construct.
 //! "When this creature dies, you gain 3 life."
 

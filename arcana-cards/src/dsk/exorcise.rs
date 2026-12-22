@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exorcise — `{1}{W}` sorcery. "Exile target artifact, enchantment,
 //! or creature with power 4 or greater." We split the disjunction:
 //! the artifact-or-enchantment slot is wide-open; the

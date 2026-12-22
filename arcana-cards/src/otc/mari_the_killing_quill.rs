@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mari, the Killing Quill — `{1}{B}{B}` 3/2 Legendary Vampire Assassin.
 //!
 //! * Whenever a creature an opponent controls dies, exile it with a hit

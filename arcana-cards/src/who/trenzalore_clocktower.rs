@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trenzalore Clocktower — legendary land (Doctor Who, 2023).
 //! "{T}: Add {U}. Put a time counter on Trenzalore Clocktower." and
 //! "{1}{U}, {T}, Remove twelve time counters from Trenzalore Clocktower

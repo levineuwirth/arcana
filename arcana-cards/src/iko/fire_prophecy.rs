@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Prophecy — `{1}{R}` instant. "Fire Prophecy deals 3 damage to
 //! target creature. You may put a card from your hand on the bottom of
 //! your library. If you do, draw a card."

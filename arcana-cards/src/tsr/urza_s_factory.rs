@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urza's Factory — Land — Urza's.
 //! "{T}: Add {C}." and "{7}, {T}: Create a 2/2 colorless
 //! Assembly-Worker artifact creature token."

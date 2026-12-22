@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrath of Leknif — `{1}{W}{W}{U}` sorcery. "Destroy all creatures.
 //! They can't be regenerated. Untap up to four lands you control."
 

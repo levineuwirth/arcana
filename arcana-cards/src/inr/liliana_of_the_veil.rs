@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana of the Veil — `{1}{B}{B}` Legendary Planeswalker — Liliana.
 //! Starting loyalty 3.
 //!

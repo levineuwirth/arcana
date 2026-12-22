@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Windreader Sphinx — `{5}{U}{U}` 3/7 Sphinx with Flying.
 //!
 //! * Flying.

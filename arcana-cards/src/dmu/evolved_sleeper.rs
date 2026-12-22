@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evolved Sleeper — `{B}` 1/1 black Human.
 //! A three-step level-up creature, all activated:
 //!   {B}: becomes a Human Cleric with base P/T 2/2.

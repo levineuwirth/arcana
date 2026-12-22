@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roiling Terrain — `{2}{R}{R}` sorcery. "Destroy target land, then
 //! Roiling Terrain deals damage to that land's controller equal to
 //! the number of land cards in that player's graveyard."

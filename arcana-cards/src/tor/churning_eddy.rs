@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Churning Eddy — `{3}{U}` sorcery. Return target creature and target
 //! land to their owners' hands.
 

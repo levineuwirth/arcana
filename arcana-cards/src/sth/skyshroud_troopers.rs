@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyshroud Troopers — `{3}{G}` 3/3 Elf Druid Warrior.
 //! `{T}: Add {G}.`
 

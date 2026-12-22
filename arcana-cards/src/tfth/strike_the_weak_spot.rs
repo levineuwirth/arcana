@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Strike the Weak Spot — Sorcery. "Destroy target Head. If that Head
 //! was elite, the Hydra takes an extra turn after this one."
 //!

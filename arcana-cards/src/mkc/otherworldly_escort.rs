@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Otherworldly Escort — `{3}{W}` 4/3 Human Detective.
 //! "Flash.
 //!  When this creature dies, if it's not a Spirit, return it to the battlefield

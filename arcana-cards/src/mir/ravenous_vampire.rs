@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Vampire — `{3}{B}{B}` 3/3 black Vampire with Flying.
 //! "At the beginning of your upkeep, you may sacrifice a nonartifact creature.
 //! If you do, put a +1/+1 counter on this creature. If you don't, tap this

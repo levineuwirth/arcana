@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pallimud — `{2}{R}` */3 Beast.
 //! As this creature enters, choose an opponent.
 //! "Pallimud's power is equal to the number of tapped lands the chosen

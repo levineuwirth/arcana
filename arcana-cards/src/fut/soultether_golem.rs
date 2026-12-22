@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soultether Golem — `{2}` 3/3 Artifact Creature — Golem with Vanishing 1.
 //!
 //! * Vanishing 1 (keyword line).

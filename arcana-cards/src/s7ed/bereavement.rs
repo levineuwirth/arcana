@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bereavement — `{1}{B}` enchantment.
 //! "Whenever a green creature dies, its controller discards a card."
 //!

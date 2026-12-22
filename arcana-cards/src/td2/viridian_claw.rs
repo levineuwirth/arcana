@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viridian Claw — `{2}` artifact — Equipment.
 //! "Equipped creature gets +1/+0 and has first strike. Equip {1}."
 //! The +1/+0 half is a layer-7c `attached_pt` continuous effect installed

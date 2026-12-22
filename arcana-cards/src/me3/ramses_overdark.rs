@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ramses Overdark — `{2}{U}{U}{B}{B}` 4/3 Legendary Creature — Human Assassin.
 //! `{T}: Destroy target enchanted creature.`
 //! GAP: "enchanted creature" filter — ObjectFilter has no method for "has an Aura attached to it".

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Secrets of the Dead — `{2}{U}` enchantment.
 //! "Whenever you cast a spell from your graveyard, draw a card."
 //!

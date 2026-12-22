@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treeguard Duo — `{3}{G}` 3/4 green Frog Rabbit creature. "When this
 //! creature enters, until end of turn, target creature you control gains
 //! vigilance and gets +X/+X, where X is the number of creatures you control."

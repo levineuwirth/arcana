@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trail of Evidence — `{2}{U}` enchantment (Shadows over Innistrad).
 //! "Whenever you cast an instant or sorcery spell, investigate.
 //! (Create a Clue token. It's an artifact with \"{2}, Sacrifice this

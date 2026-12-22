@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charmed Griffin — `{3}{W}` 3/3 Griffin with Flying.
 //! "When this creature enters, each other player may put an artifact or
 //! enchantment card onto the battlefield from their hand."

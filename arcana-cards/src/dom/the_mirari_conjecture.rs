@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Mirari Conjecture — `{4}{U}` blue Enchantment — Saga.
 //! I — Return target instant card from your graveyard to your hand.
 //! II — Return target sorcery card from your graveyard to your hand.

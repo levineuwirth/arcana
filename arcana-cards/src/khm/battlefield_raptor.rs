@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battlefield Raptor — `{W}` 1/2 Bird with Flying and First Strike.
 //!
 //! # Rules references

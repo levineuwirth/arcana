@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furnace Brood — `{3}{R}` 3/3 Elemental.
 //! `{R}: Target creature can't be regenerated this turn.`
 //! GAP: "can't be regenerated" — no Effect variant for anti-regeneration.

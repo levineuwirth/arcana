@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cat Burglar — `{3}{B}` 2/2 Creature — Kor Rogue Minion.
 //! `{2}{B}, {T}: Target player discards a card. Activate only as a sorcery.`
 

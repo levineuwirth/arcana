@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plague Dogs — `{4}{B}` 3/3 Creature — Phyrexian Zombie Dog.
 //! When it dies, all creatures get -1/-1 until end of turn.
 //! {2}, Sacrifice this creature: Draw a card.

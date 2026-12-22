@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razor Rings — `{1}{W}` instant. "Razor Rings deals 4 damage to
 //! target attacking or blocking creature. You gain life equal to the
 //! excess damage dealt this way." The combat-state restriction is

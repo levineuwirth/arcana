@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ore-Scale Guardian — `{5}{R}{R}` 4/4 Dragon.
 //! "This spell costs {1} less to cast for each land card in your
 //!   graveyard." — GAP (a static cast-cost reduction; not a triggered/

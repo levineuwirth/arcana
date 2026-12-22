@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merchant of Venom — `{3}{B}` 1/1 Creature — Cat Warlock.
 //!
 //! * Menace.

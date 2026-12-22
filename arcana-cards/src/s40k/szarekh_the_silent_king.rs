@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Szarekh, the Silent King — `{1}{B}{B}{B}` 3/4 Legendary Artifact Creature —
 //! Necron, with Flying.
 //!

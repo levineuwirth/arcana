@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Idyllic Tutor — `{2}{W}` sorcery. "Search your library for an
 //! enchantment card, reveal it, put it into your hand, then shuffle."
 

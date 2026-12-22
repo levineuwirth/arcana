@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bastion Enforcer — vanilla 3/2 white creature for `{2}{W}`. No
 //! abilities; pure stats as a Dwarf Soldier.
 

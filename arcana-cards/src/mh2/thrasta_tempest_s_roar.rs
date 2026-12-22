@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrasta, Tempest's Roar — `{10}{G}{G}` 7/7 Legendary Dinosaur.
 //! This spell costs {3} less to cast for each other spell cast this turn. (cost reduction — GAP)
 //! Trample, haste.

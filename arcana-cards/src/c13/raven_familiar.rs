@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raven Familiar — `{2}{U}` 1/2 Bird with Flying.
 //! Flying.
 //! Echo {2}{U}.

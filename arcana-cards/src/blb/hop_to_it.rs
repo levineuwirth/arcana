@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hop to It — `{2}{W}` sorcery. "Create three 1/1 white Rabbit creature
 //! tokens."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raksha Golden Cub — `{5}{W}{W}` 3/4 Legendary Cat Soldier with Vigilance.
 //!
 //! Oracle text:

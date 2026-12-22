@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hateflayer — `{5}{R}{R}` 5/5 Elemental with Wither.
 //!
 //! Oracle:

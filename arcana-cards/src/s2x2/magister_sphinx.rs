@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magister Sphinx — `{4}{W}{U}{B}` 5/5 Artifact Creature — Sphinx with
 //! Flying.
 //! "When this creature enters, target player's life total becomes 10."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deny Entry — `{2}{U}` instant. "Counter target creature spell.
 //! Draw a card, then discard a card."
 

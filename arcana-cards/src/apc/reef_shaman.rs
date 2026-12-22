@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reef Shaman — `{U}` 0/2 blue Merfolk Shaman.
 //! "{T}: Target land becomes the basic land type of your choice until end
 //! of turn."

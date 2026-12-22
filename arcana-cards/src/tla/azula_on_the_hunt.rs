@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azula, On the Hunt — `{3}{B}` 4/3 Legendary Human Noble.
 //! "Firebending 2 (Whenever this creature attacks, add {R}{R}. This mana
 //!  lasts until end of combat.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jace, Cunning Castaway — `{1}{U}{U}` Legendary Planeswalker — Jace,
 //! starting loyalty 3.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seller of Songbirds — `{2}{W}` 1/2 white Human.
 //! "When this creature enters, create a 1/1 white Bird creature token
 //! with flying."

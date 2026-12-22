@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smelt-Ward Minotaur — `{2}{R}` 2/3 red Minotaur Warrior.
 //! "Whenever you cast an instant or sorcery spell, target creature an opponent controls
 //! can't block this turn."

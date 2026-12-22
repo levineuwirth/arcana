@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Odric's Outrider — `{3}{W}` 2/4 white Creature — Human Knight.
 //! "Whenever this creature or another creature you control dies, put a
 //! +1/+1 counter on target creature you control."

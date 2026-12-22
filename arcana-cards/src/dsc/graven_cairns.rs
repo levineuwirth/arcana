@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Graven Cairns — nonbasic land (filter land).
 //! "{T}: Add {C}." and "{B/R}, {T}: Add {B}{B}, {B}{R}, or {R}{R}."
 //! The three-way filter output is modeled as three separately

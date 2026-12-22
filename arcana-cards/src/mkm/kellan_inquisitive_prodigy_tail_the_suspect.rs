@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kellan, Inquisitive Prodigy // Tail the Suspect — `{2}{G}{U}` // `{G}{U}` green/blue Adventure creature.
 //! Legendary Creature — Human Faerie Detective. 3/4. Flying, vigilance.
 //! Whenever Kellan attacks, destroy up to one target artifact. If you controlled that permanent, draw a card.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nekusar, the Mindrazer — `{2}{U}{B}{R}` 2/4 Legendary Zombie Wizard.
 //! "At the beginning of each player's draw step, that player draws an additional
 //! card." "Whenever an opponent draws a card, Nekusar deals 1 damage to that player."

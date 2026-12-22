@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kamiz, Obscura Oculus — `{1}{W}{U}{B}` 2/4 legendary white-blue-black Octopus Rogue.
 //! "Whenever you attack, target attacking creature can't be blocked this turn.
 //! It connives. Then choose another attacking creature with lesser power.

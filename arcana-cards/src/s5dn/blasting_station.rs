@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blasting Station — `{3}` Artifact.
 //! "{T}, Sacrifice a creature: This artifact deals 1 damage to any target.
 //! Whenever a creature enters, you may untap this artifact."

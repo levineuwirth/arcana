@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Final Parting — `{3}{B}{B}` sorcery. "Search your library for two
 //! cards. Put one into your hand and the other into your graveyard.
 //! Then shuffle."

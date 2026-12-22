@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venus, Torn Between Worlds — `{4}{G}` 5/5 Legendary Mutant Frog Turtle.
 //!
 //! Oracle:

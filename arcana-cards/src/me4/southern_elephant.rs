@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Southern Elephant — vanilla 3/4 green creature for `{3}{G}`.
 //! An Elephant with no abilities; pure stats.
 

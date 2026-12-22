@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arasta of the Endless Web — `{2}{G}{G}` 3/5 Legendary Enchantment
 //! Creature — Spider with Reach.
 //! "Whenever an opponent casts an instant or sorcery spell, create a

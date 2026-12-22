@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Recoil — `{1}{U}{B}` instant. "Return target permanent to its
 //! owner's hand. Then that player discards a card."
 

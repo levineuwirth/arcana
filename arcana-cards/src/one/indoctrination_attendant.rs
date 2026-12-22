@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Indoctrination Attendant — `{3}{W}` 3/4 white Phyrexian Cleric with
 //! Toxic 1. The ETB ability ("you may return another permanent you
 //! control to its owner's hand. If you do, create a 1/1 Phyrexian Mite

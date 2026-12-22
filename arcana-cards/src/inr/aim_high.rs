@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aim High — `{1}{G}` instant. Untap target creature. It gets +2/+2 and
 //! gains reach until end of turn.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soulreaper of Mogis — `{2}{B}` 2/3 black Enchantment Creature — Minotaur Shaman.
 //! `{2}{B}, Sacrifice a creature: Draw a card.`
 //! GAP: ActivationCost has no "sacrifice any creature" cost field (only sacrifice self).

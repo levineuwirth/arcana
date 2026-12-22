@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swat — `{1}{B}{B}` instant.
 //! "Destroy target creature with power 2 or less."
 //! "Cycling {2}"

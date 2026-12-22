@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sylvan Primordial — `{5}{G}{G}` 6/8 Avatar.
 //! "Reach"
 //! "When this creature enters, for each opponent, destroy target noncreature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bounding Felidar — `{5}{W}` 4/7 white Cat Beast Mount.
 //! "Whenever this creature attacks while saddled, put a +1/+1 counter on each
 //! other creature you control. You gain 1 life for each of those creatures.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Recorded games read from disk: teacher-corpus shards
 //! (`arcana_ai`'s `search::teacher_corpus`, tab-separated `cfg`, `game`,
 //! `lab` and `end` rows) and [`GameRecord`] JSON written by

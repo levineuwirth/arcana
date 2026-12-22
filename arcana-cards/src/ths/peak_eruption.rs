@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peak Eruption — `{2}{R}` sorcery. "Destroy target Mountain. Peak
 //! Eruption deals 3 damage to that land's controller."
 

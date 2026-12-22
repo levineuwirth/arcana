@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hearthcage Giant — `{6}{R}{R}` 5/5 Creature — Giant Warrior.
 //!
 //! * When this creature enters, create two 3/1 red Elemental Shaman creature tokens.

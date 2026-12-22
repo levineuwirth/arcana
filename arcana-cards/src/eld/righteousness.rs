@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Righteousness — `{W}` instant. Target blocking creature gets +7/+7
 //! until end of turn.
 

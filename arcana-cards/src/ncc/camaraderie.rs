@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Camaraderie — `{4}{G}{W}` sorcery. "You gain X life and draw X cards,
 //! where X is the number of creatures you control. Creatures you control get
 //! +1/+1 until end of turn."

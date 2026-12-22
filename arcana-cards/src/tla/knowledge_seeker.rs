@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knowledge Seeker — `{1}{U}` 2/1 Fox Spirit.
 //!
 //! Vigilance

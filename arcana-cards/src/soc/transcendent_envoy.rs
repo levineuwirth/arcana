@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Transcendent Envoy — `{1}{W}` 1/2 Enchantment Creature — Griffin with
 //! Flying.
 //! "Aura spells you cast cost {1} less to cast" is a static cost-reduction

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pride of the Road — `{3}{W}` 2/5 Creature — Zombie Cat Warrior with Vigilance.
 //!
 //! * Vigilance (keyword). (Max speed / Start your engines! are speed-mechanic

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flight of Equenauts — `{7}{W}` 4/5 Human Knight with Flying.
 //! Convoke is not in the usable keyword surface (GAP — no KeywordAbility
 //! variant) and is a casting-cost mechanic, not a triggered/activated ability.

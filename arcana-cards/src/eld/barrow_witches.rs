@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barrow Witches — `{4}{B}` 3/4 Human Warlock.
 //! "When this creature enters, return target Knight card from your
 //! graveyard to your hand."

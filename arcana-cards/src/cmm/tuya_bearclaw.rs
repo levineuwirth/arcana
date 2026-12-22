@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tuya Bearclaw — `{1}{R}{G}` 2/2 legendary red-green Human Warrior.
 //! "Whenever Tuya Bearclaw attacks, it gets +X/+X until end of turn,
 //! where X is the greatest power among other creatures you control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cage of Hands — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack or block. {1}{W}: Return
 //!  this Aura to its owner's hand."

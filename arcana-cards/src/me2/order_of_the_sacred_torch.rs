@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Order of the Sacred Torch — `{1}{W}{W}` 2/2 Human Knight.
 //! `{T}, Pay 1 life:` Counter target black spell.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bramblesnap — `{1}{G}` 1/1 Elemental with Trample.
 //!
 //! * Trample.

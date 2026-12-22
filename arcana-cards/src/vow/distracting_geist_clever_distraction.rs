@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Distracting Geist // Clever Distraction
 //!
 //! Front face: {2}{W} Creature — Spirit 2/1

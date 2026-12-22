@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Splinter, the Mentor — `{1}{B}` 2/2 Legendary Creature — Mutant Ninja Rat.
 //!
 //! * Menace (keyword).

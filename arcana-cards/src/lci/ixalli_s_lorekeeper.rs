@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ixalli's Lorekeeper — `{G}` 1/1 green Human Druid. "{T}: Add one mana of any
 //! color. Spend this mana only to cast a Dinosaur spell or activate an ability of
 //! a Dinosaur source."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiny Starfish — `{2}{U}` 0/1 Starfish.
 //! "{U}: Regenerate this creature."
 //! "At the beginning of each end step, if this creature regenerated this turn,

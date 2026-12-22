@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rod of Spanking — `{1}` artifact (Unhinged).
 //! "{2}, {T}: This artifact deals 1 damage to target player. Then
 //! untap this artifact unless that player says \"Thank you, sir. May I

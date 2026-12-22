@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hoard-Smelter Dragon — `{4}{R}{R}` 5/5 Dragon. Flying.
 //! {3}{R}: Destroy target artifact. This creature gets +X/+0 until end of
 //! turn, where X is that artifact's mana value.

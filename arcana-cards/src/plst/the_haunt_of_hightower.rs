@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Haunt of Hightower — `{4}{B}{B}` 3/3 Legendary Vampire with Flying, Lifelink.
 //! "Whenever The Haunt of Hightower attacks, defending player discards a card."
 //! "Whenever a card is put into an opponent's graveyard from anywhere, put a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zodiac Ox — `{3}{G}` 3/3 Ox with Swampwalk.
 //!
 //! # Rules references

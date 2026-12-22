@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Artificer's Hex — `{B}` enchantment — Aura.
 //! "Enchant Equipment. At the beginning of your upkeep, if enchanted
 //! Equipment is attached to a creature, destroy that creature."

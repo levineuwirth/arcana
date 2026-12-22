@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vulturous Zombie — `{3}{B}{G}` 3/3 Plant Zombie with Flying.
 //! "Flying. Whenever a card is put into an opponent's graveyard from
 //!  anywhere, put a +1/+1 counter on this creature."

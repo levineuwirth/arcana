@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thran Turbine — `{1}` artifact.
 //! "At the beginning of your upkeep, you may add {C}{C}. You can't
 //! spend this mana to cast spells."

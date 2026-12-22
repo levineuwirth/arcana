@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zombie Goliath — vanilla 4/3 black creature for `{4}{B}`. A
 //! Zombie Giant with no abilities, pure stats.
 

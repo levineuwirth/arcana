@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Great Divide Guide — `{1}{G}` 2/3 green Human Scout Ally.
 //! "Each land and Ally you control has '{T}: Add one mana of any color.'"
 //! GAP: granting activated abilities to other permanents is not in the

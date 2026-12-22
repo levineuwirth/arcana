@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctimony — `{1}{W}` enchantment.
 //! "Whenever an opponent taps a Mountain for mana, you may gain 1
 //! life."

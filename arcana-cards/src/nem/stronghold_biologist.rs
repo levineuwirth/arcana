@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stronghold Biologist — `{2}{U}` 1/1 blue Human Spellshaper.
 //! `{U}{U}, {T}, Discard a card: Counter target creature spell.`
 

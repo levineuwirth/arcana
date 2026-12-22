@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Death Watch — `{B}` enchantment — Aura.
 //! "Enchant creature. When enchanted creature dies, its controller loses
 //!  life equal to its power and you gain life equal to its toughness."

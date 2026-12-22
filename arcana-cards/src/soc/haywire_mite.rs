@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haywire Mite — `{1}` 1/1 Artifact Creature — Insect.
 //! "When this creature dies, you gain 2 life."
 //! "{G}, Sacrifice this creature: Exile target noncreature artifact or

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Failed Conversion — `{4}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -4/-4. When enchanted
 //! creature dies, surveil 2."

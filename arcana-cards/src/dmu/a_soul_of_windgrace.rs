@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Soul of Windgrace — `{1}{B}{R}{G}` 5/4 Legendary Cat Avatar.
 //!
 //! Oracle:

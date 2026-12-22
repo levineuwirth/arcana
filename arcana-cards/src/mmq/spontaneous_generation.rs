@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spontaneous Generation — `{3}{G}` sorcery. "Create a 1/1 green
 //! Saproling creature token for each card in your hand."
 

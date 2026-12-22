@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hammerheim Deadeye — `{3}{R}` 3/3 red Giant Warrior.
 //! ETB: "destroy target creature with flying."
 //! GAP: Echo is not in the usable KeywordAbility surface; its upkeep

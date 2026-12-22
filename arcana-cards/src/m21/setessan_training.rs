@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Setessan Training — `{1}{G}` enchantment — Aura.
 //! "Enchant creature you control. When this Aura enters, draw a card.
 //!  Enchanted creature gets +1/+0 and has trample."

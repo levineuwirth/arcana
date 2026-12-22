@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindblade Render — `{1}{B}` 1/3 black Azra Warrior.
 //! "Whenever your opponents are dealt combat damage, if any of that damage
 //! was dealt by a Warrior, you draw a card and you lose 1 life."

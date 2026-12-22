@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Breathkeeper Seraph — `{4}{W}{W}` 4/4 Angel with Flying and Soulbond.
 //! As long as it is paired, each paired creature has "When this creature
 //! dies, you may return it to the battlefield at the beginning of your

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rushwood Herbalist — `{2}{G}` 2/2 green Human Spellshaper. "{G}, {T},
 //! Discard a card: Regenerate target creature."
 //!

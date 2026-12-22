@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhox Oracle — `{4}{G}` 4/2 green Rhino Monk. "When this creature enters,
 //! draw a card."
 

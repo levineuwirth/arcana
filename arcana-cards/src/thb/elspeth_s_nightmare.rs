@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elspeth's Nightmare — `{2}{B}` black Enchantment — Saga.
 //! I — Destroy target creature an opponent controls with power 2 or less.
 //! II — Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.

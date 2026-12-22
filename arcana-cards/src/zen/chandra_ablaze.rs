@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra Ablaze — `{4}{R}{R}` legendary planeswalker, starting loyalty 5.
 //!
 //! Loyalty abilities (CR 606):

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duelist of the Mind — `{1}{U}` */3 Creature — Human Advisor (blue).
 //!
 //! Oracle:

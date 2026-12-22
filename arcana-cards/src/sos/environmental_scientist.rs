@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Environmental Scientist — `{1}{G}` 2/2 Human Druid.
 //! "When this creature enters, you may search your library for a basic
 //! land card, reveal it, put it into your hand, then shuffle."

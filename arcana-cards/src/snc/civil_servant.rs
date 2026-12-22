@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Civil Servant — `{G}{W}` 2/3 green-white Creature — Cat Citizen.
 //! "Whenever this creature attacks, you may tap another untapped Citizen you
 //! control. If you do, this creature gets +1/+0 and gains lifelink until end

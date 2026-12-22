@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sinister Gnarlbark — `{2}{B}` 0/4 black Treefolk Warlock.
 //! "At the beginning of your end step, draw a card and blight 1."
 //! Blight is not in the engine effect catalog; GAP noted. Draw a card

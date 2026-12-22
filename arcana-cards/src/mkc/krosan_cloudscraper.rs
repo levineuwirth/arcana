@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krosan Cloudscraper — `{7}{G}{G}{G}` 13/13 Creature — Beast Mutant.
 //!
 //! * At the beginning of your upkeep, sacrifice this creature unless you pay

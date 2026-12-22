@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Coercive Recruiter — `{4}{R}` 4/3 red Creature — Orc Pirate.
 //! "Whenever this creature or another Pirate you control enters, gain control
 //! of target creature until end of turn. Untap that creature. It gains haste

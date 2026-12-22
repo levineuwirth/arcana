@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emrakul's Hatcher — `{4}{R}` 3/3 red Eldrazi Drone. "When this creature
 //! enters, create three 0/1 colorless Eldrazi Spawn creature tokens. They
 //! have 'Sacrifice this token: Add {C}.'"

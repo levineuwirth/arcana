@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saffi Eriksdotter — `{G}{W}` 2/2 green/white Legendary Human Scout.
 //! "Sacrifice Saffi Eriksdotter: When target creature is put into your
 //! graveyard this turn, return that card to the battlefield."

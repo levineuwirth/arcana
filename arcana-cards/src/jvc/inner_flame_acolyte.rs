@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inner-Flame Acolyte — `{1}{R}{R}` 2/2 Elemental Shaman.
 //! When this creature enters, target creature gets +2/+0 and gains haste until
 //! end of turn.

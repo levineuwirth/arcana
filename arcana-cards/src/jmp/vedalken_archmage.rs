@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vedalken Archmage — `{2}{U}{U}` 0/2 blue creature. "Whenever you cast an
 //! artifact spell, draw a card."
 

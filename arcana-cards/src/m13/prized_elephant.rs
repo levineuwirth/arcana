@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prized Elephant — `{3}{W}` 3/3 Elephant.
 //!
 //! Oracle:

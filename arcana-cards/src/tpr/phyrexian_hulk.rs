@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Hulk — vanilla 5/4 colorless Artifact Creature for `{6}`.
 //! A Phyrexian Golem with no abilities; pure stats.
 

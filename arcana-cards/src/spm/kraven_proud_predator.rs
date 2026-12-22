@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kraven, Proud Predator — `{1}{R}{G}` */4 legendary R/G Human Warrior
 //! Villain.
 //!

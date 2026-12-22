@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Visions of Beyond — `{U}` instant. "Draw a card. If a graveyard
 //! has twenty or more cards in it, draw three cards instead." GAP:
 //! 'any graveyard >= 20' condition primitive not in catalog; emit the

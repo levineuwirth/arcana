@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elegant Parlor — nonbasic land — Mountain Plains (Murders at Karlov
 //! Manor, 2024). "({T}: Add {R} or {W}.)", "This land enters tapped."
 //! and "When this land enters, surveil 1."

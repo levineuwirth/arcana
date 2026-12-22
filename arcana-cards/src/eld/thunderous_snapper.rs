@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunderous Snapper — `{G/U}{G/U}{G/U}{G/U}` 4/4 green-blue Turtle Hydra.
 //! "Whenever you cast a spell with mana value 5 or greater, draw a
 //! card."

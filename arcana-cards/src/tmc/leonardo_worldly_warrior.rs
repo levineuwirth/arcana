@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonardo, Worldly Warrior — {7}{W} 5/5 Legendary Mutant Ninja Turtle.
 //! Affinity for creatures. Double strike.
 

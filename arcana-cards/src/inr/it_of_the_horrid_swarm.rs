@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! It of the Horrid Swarm — `{8}` 4/4 Eldrazi Insect.
 //! Emerge {6}{G} (alternative cast cost — GAP, not a keyword variant).
 //! When you cast this spell, create two 1/1 green Insect creature tokens.

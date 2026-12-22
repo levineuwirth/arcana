@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Troyan, Gutsy Explorer — `{1}{G}{U}` 1/3 Legendary Vedalken Scout (green/blue).
 //!
 //! * "{T}: Add {G}{U}. Spend this mana only to cast spells with mana value 5

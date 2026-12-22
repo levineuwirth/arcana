@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Binding of the Titans — `{1}{G}` green Enchantment — Saga.
 //! I — Each player mills three cards.
 //! II — Exile up to two target cards from graveyards. For each creature card exiled this way, you gain 1 life.

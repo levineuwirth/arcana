@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nuisance Engine — `{3}` artifact.
 //! "{2}, {T}: Create a 0/1 colorless Pest artifact creature token."
 

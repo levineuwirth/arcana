@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mahadi, Emporium Master — `{1}{B}{R}` 3/3 legendary black/red Devil creature.
 //! "At the beginning of your end step, create a Treasure token for each creature
 //! that died this turn." Fully implemented: uses script::creatures_died_this_turn

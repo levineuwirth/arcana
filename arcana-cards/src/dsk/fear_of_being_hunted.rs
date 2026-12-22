@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fear of Being Hunted — `{1}{R}{R}` 4/2 Enchantment Creature — Nightmare.
 //!
 //! * Haste (keyword).

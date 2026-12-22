@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Brute — `{1}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+0.
 //! {R}{R}{R}: Regenerate enchanted creature."

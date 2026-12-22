@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maximus, Knight Apparent — `{3}{R}` 4/4 Legendary Human Knight with Trample.
 //! ETB: you may search your library for a mana-value-2 Equipment card, reveal,
 //!   put into hand, then shuffle.

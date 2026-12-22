@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Basilisk Collar — {1} artifact — Equipment. "Equipped creature has
 //! deathtouch and lifelink. Equip {2}"
 //!

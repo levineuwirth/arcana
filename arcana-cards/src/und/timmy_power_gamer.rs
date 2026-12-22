@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timmy, Power Gamer — `{2}{G}{G}` 1/1 green Legendary Human Gamer.
 //! "{4}: You may put a creature card from your hand onto the battlefield."
 

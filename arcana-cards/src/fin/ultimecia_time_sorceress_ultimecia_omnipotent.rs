@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ultimecia, Time Sorceress // Ultimecia, Omnipotent — `{3}{U}{B}` Legendary
 //! Creature — Human Warlock 4/5. Whenever she enters or attacks, surveil 2.
 //! At beginning of your end step, you may pay {4}{U}{U}{B}{B} and exile eight

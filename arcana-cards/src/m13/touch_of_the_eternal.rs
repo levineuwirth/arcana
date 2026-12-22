@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Touch of the Eternal — `{5}{W}{W}` enchantment.
 //! "At the beginning of your upkeep, count the number of permanents
 //! you control. Your life total becomes that number."

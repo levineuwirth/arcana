@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leovold, Emissary of Trest — `{B}{G}{U}` 3/3 Legendary Creature —
 //! Elf Advisor.
 //! "Each opponent can't draw more than one card each turn."

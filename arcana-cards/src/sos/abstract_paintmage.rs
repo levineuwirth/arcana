@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abstract Paintmage — `{U}{U/R}{R}` 2/2 red-blue Djinn Sorcerer.
 //! "At the beginning of your first main phase, add {U}{R}. Spend
 //! this mana only to cast instant and sorcery spells."

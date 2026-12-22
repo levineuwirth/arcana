@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shacklegeist — `{1}{U}` 2/2 Spirit with Flying.
 //! "This creature can block only creatures with flying.
 //!  Tap two untapped Spirits you control: Tap target creature you

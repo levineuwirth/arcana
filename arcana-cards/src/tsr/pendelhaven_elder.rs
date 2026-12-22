@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pendelhaven Elder — `{1}{G}` 1/1 green Elf Shaman. "{T}: Each 1/1 creature
 //! you control gets +1/+2 until end of turn."
 

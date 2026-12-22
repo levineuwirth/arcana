@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Divinity of Pride — `{W/B}{W/B}{W/B}{W/B}{W/B}` 4/4 Spirit Avatar with Flying
 //! and Lifelink.
 //! "This creature gets +4/+4 as long as you have 25 or more life." (static — GAP).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jubilation — `{5}{G}` 5/5 Elemental Incarnation.
 //! "When this creature enters, creatures you control get +2/+2 and gain trample
 //!  until end of turn. Encore {7}{G}{G}."

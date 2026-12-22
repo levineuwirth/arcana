@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tenement Crasher — `{5}{R}` 5/4 Beast with Haste.
 //! A large red Beast that can attack immediately upon entering.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conciliator's Duelist — `{W}{W}{B}{B}` 4/3 Creature — Kor Warlock.
 //!
 //! * When this creature enters, draw a card. Each player loses 1 life.

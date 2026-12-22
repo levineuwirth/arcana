@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karlach, Raging Tiefling — `{1}{R}` 2/2 Legendary Tiefling Barbarian.
 //! First strike.
 //! Rage Beyond Death — Specialize {6}. You may also activate this ability if

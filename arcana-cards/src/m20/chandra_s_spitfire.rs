@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra's Spitfire — `{2}{R}` 1/3 red Elemental.
 //! Flying.
 //! Whenever an opponent is dealt noncombat damage, this creature gets

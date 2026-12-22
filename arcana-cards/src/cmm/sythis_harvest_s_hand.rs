@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sythis, Harvest's Hand — `{G}{W}` 1/2 green/white Legendary Enchantment Creature — Nymph.
 //! "Whenever you cast an enchantment spell, you gain 1 life and draw a card."
 

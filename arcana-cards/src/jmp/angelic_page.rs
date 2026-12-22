@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Page — `{1}{W}` 1/1 Angel Spirit with Flying.
 //! {T}: Target attacking or blocking creature gets +1/+1 until end of
 //! turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wicked Visitor — `{1}{B}` 2/2 black Nightmare. "Whenever an enchantment you
 //! control is put into a graveyard from the battlefield, each opponent loses 1 life."
 

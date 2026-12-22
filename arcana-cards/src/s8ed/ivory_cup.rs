@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ivory Cup — `{1}` artifact (Limited Edition Alpha, 1993).
 //! "Whenever a player casts a white spell, you may pay {1}. If you
 //! do, you gain 1 life."

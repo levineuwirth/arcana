@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mosswood Dreadknight // Dread Whispers — `{1}{G}` Human Knight creature 3/2
 //! with the Adventure face "Dread Whispers" (`{1}{B}` sorcery, "You draw a
 //! card and you lose 1 life").

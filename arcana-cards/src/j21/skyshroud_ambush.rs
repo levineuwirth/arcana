@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyshroud Ambush — `{1}{G}` instant. "Target creature you control
 //! fights target creature you don't control. When the creature you
 //! control wins the fight, draw a card."

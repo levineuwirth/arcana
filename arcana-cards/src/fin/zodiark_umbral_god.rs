@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zodiark, Umbral God — `{B}{B}{B}{B}{B}` 5/5 Legendary Creature — God.
 //! Indestructible.
 //! When Zodiark enters, each player sacrifices half the non-God creatures

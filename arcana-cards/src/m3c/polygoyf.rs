@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Polygoyf — `{2}{G}` */1+* Lhurgoyf with Trample.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! April, Reporter of the Weird — `{2}{U}` 2/2 legendary blue Human Detective.
 //! "Whenever April deals combat damage to a player, draw that many cards, then
 //! discard a card."

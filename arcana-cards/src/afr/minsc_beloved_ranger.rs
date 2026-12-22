@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minsc, Beloved Ranger — `{R}{G}{W}` 3/3 Legendary Human Ranger.
 //! "When Minsc enters, create Boo, a legendary 1/1 red Hamster creature
 //! token with trample and haste. {X}: Until end of turn, target creature you

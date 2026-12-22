@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Headless Skaab — `{2}{U}` 3/6 Zombie Warrior.
 //! As an additional cost to cast this spell, exile a creature card from your
 //! graveyard. (GAP: additional cast cost not expressible.)

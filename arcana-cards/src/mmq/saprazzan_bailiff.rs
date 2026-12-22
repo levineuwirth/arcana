@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saprazzan Bailiff — `{3}{U}{U}` 2/2 Merfolk.
 //! When this creature enters, exile all artifact and enchantment cards
 //! from all graveyards.

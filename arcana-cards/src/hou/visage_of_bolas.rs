@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Visage of Bolas — `{4}` artifact (Alchemy Horizons: Baldur's
 //! Gate adjacent — Bolas tutor rock).
 //! "When this artifact enters, you may search your library and/or

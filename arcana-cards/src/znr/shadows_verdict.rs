@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadows' Verdict — `{3}{B}{B}` sorcery. Exile all creatures and
 //! planeswalkers with mana value 3 or less; also creature and planeswalker
 //! cards with MV 3 or less from all graveyards.

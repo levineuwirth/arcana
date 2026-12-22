@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Borborygmos — `{3}{R}{R}{G}{G}` 6/7 Legendary Cyclops.
 //! Trample.
 //! Whenever Borborygmos deals combat damage to a player, put a +1/+1 counter on

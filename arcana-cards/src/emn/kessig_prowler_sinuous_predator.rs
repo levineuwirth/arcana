@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kessig Prowler // Sinuous Predator — `{G}` Werewolf Horror 2/1.
 //!
 //! Front face: `{4}{G}: Transform this creature.`

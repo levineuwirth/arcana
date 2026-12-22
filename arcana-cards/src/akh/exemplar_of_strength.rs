@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exemplar of Strength — `{1}{G}` 4/4 Human Warrior.
 //! ETB: put three -1/-1 counters on target creature you control.
 //! Attacks: remove a -1/-1 counter from it; if you do, gain 1 life.

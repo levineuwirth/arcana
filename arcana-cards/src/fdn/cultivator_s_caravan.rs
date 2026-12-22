@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cultivator's Caravan — `{3}` artifact — Vehicle, 5/5 (Foundations).
 //! "{T}: Add one mana of any color."
 //! "Crew 3 (Tap any number of creatures you control with total power 3 or more:

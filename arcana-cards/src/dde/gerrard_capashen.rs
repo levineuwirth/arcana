@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gerrard Capashen — `{3}{W}{W}` 3/4 Legendary Human Soldier.
 //!
 //! Oracle:

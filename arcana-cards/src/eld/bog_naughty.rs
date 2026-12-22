@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bog Naughty — `{3}{B}{B}` 3/3 Faerie with Flying.
 //! "{2}{B}, Sacrifice a Food: Target creature gets -3/-3 until end of
 //! turn."

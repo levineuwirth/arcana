@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blossombind — `{1}{U}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, tap enchanted creature.
 //! Enchanted creature can't become untapped and can't have counters put

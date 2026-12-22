@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Go-Shintai of Shared Purpose — `{3}{W}` 1/3 Legendary Enchantment
 //! Creature — Shrine with Vigilance.
 //!

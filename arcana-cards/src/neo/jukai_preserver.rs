@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jukai Preserver — `{3}{G}` 3/3 Enchantment Creature — Human Druid.
 //! When this creature enters, put a +1/+1 counter on target creature you control.
 //! Channel — {2}{G}, Discard this card: Put a +1/+1 counter on each of up to two

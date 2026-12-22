@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akoum Battlesinger — `{1}{R}` 1/1 Human Berserker Ally with Haste.
 //! "Whenever this creature or another Ally you control enters, you may
 //! have Ally creatures you control get +1/+0 until end of turn."

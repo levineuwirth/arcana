@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cunning Evasion — `{1}{U}` enchantment.
 //! "Whenever a creature you control becomes blocked, you may return it to its
 //! owner's hand."

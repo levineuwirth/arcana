@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Martyred Rusalka — `{W}` 1/1 white Spirit.
 //! "{W}, Sacrifice a creature: Target creature can't attack this turn."
 //! GAP: "Sacrifice a creature (not self)" not in ActivationCost. No ForbidAttacking

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Novice Inspector — `{W}` 1/2 white Human Detective.
 //! "When this creature enters, investigate."
 

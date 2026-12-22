@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aisling Leprechaun — `{G}` 1/1 green Faerie. "Whenever this creature
 //! blocks or becomes blocked by a creature, that creature becomes green.
 //! (This effect lasts indefinitely.)"

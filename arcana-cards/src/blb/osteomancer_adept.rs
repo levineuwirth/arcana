@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Osteomancer Adept — `{1}{B}` 2/2 black Squirrel Warlock with Deathtouch.
 //!
 //! * Deathtouch → base keyword.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! It That Betrays — `{12}` 11/11 Eldrazi.
 //! Annihilator 2; "Whenever an opponent sacrifices a nontoken permanent,
 //! put that card onto the battlefield under your control."

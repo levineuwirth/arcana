@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sky Scourer — `{1}{B}` 1/2 Creature — Eldrazi Drone with Devoid and Flying.
 //!
 //! * Devoid (CR 702.114) — the card has no color. Modeled as

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marshland Bloodcaster — `{4}{B}` 3/5 Vampire Warlock.
 //! Flying.
 //! "{1}{B}, {T}: Rather than pay the mana cost of the next spell you cast

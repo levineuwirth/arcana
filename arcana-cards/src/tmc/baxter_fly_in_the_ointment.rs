@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baxter, Fly in the Ointment — `{3}{U}` 2/2 Legendary Insect Mutant Scientist.
 //! "Whenever Baxter enters or attacks, each creature you control with a counter
 //! on it gains flying until end of turn.

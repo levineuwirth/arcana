@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk Looter — `{1}{U}` 1/1 blue Merfolk Rogue.
 //! `{T}: Draw a card, then discard a card.`
 

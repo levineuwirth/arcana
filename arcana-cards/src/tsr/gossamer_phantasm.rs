@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gossamer Phantasm — `{1}{U}` 2/1 Illusion with Flying.
 //! "When ~ becomes the target of a spell or ability, sacrifice it."
 

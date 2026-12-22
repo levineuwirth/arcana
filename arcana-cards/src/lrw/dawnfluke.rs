@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawnfluke — `{3}{W}` 0/3 Elemental with Flash.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faithful Pikemaster — `{3}{W}` 3/4 Rhino Monk Soldier.
 //! "When this creature enters, scry 2.
 //!  As long as it's your turn, this creature has first strike."

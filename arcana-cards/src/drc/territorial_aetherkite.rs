@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Territorial Aetherkite — `{4}{R}{R}` 6/5 Cat Dragon with Flying, Haste.
 //! "When this creature enters, you get {E}{E} (two energy counters). Then you may
 //!  pay one or more {E}. When you do, this creature deals that much damage to each

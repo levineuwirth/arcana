@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deeproot Wayfinder — `{1}{G}` 2/3 Merfolk Scout.
 //! Keywords: Surveil
 //! "Whenever this creature deals combat damage to a player or battle,

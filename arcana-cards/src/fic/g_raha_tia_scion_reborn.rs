@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! G'raha Tia, Scion Reborn — `{W}{U}{B}` 2/3 Legendary Cat Wizard.
 //! Lifelink.
 //! Throw Wide the Gates — Whenever you cast a noncreature spell, you may pay X

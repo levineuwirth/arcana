@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wistful Thinking — `{2}{U}` sorcery. "Target player draws two
 //! cards, then discards four cards."
 

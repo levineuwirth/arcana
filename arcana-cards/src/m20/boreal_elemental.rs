@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boreal Elemental — `{4}{U}` 3/4 blue Elemental.
 //!
 //! Oracle:

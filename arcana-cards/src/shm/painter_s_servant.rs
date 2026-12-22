@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Painter's Servant — `{2}` 1/3 Artifact Creature — Scarecrow.
 //! As this creature enters, choose a color.
 //! All cards that aren't on the battlefield, spells, and permanents are

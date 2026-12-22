@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jungle Creeper — `{1}{B}{G}` 3/3 black/green Elemental.
 //! "{3}{B}{G}: Return this card from your graveyard to your hand."
 //! Activated from graveyard — using ActivationZone::Battlefield as approximation

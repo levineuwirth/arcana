@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cosmos Elixir — `{4}` artifact.
 //! "At the beginning of your end step, draw a card if your life total
 //! is greater than your starting life total. Otherwise, you gain 2

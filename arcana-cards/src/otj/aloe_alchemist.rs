@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aloe Alchemist — `{1}{G}` 3/2 Creature — Plant Warlock.
 //! Trample. "When this card becomes plotted, target creature gets +3/+2 and
 //! gains trample until end of turn." Plot {1}{G}.

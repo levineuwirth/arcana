@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Buoyancy — `{1}{U}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature has flying."
 //!

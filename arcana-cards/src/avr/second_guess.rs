@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Second Guess — `{1}{U}` instant. "Counter target spell that's the
 //! second spell cast this turn."
 //!

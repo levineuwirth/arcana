@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Future Flight — `{2}{U}{U}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw two cards.
 //!  Enchanted creature gets +2/+0 and has flying."

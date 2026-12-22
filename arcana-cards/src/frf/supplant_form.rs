@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Supplant Form — `{4}{U}{U}` instant. "Return target creature to its
 //! owner's hand. You create a token that's a copy of that creature."
 //! 'Copy of an existing creature' isn't a TokenDefinition shape we can

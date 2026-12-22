@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gríma, Saruman's Footman — `{2}{U}{B}` 1/4 Legendary Creature — Human
 //! Advisor (blue/black).
 //!

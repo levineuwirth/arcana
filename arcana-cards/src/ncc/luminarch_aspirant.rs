@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Luminarch Aspirant — `{1}{W}` 1/1 white creature. "At the beginning
 //! of combat on your turn, put a +1/+1 counter on target creature you
 //! control." Demonstrates a combat-phase triggered ability with a

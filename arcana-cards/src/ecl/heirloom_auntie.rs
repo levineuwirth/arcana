@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heirloom Auntie — `{2}{B}` 4/4 Goblin Warlock (B).
 //! Surveil (keyword line; not in the supported keyword surface — Surveil
 //! appears here as an effect, not a base keyword).

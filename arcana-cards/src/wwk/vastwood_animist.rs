@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vastwood Animist — `{2}{G}` 1/1 Creature — Elf Shaman Ally.
 //! `{T}: Target land you control becomes an X/X Elemental creature until end of turn,
 //!  where X is the number of Allies you control. It's still a land.`

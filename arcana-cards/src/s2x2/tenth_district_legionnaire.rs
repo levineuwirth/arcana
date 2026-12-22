@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tenth District Legionnaire — `{R}{W}` 2/2 Human Soldier. "Haste. Whenever
 //! you cast a spell that targets this creature, put a +1/+1 counter on this
 //! creature, then scry 1."

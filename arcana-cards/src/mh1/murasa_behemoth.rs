@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murasa Behemoth — `{4}{G}{G}` 5/5 Beast with Trample.
 //! Gets +3/+3 as long as there is a land card in your graveyard
 //!   (conditional continuous static — GAP).

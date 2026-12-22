@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glamermite — `{2}{U}` 2/2 Faerie Rogue with Flash and Flying.
 //! "When this creature enters, choose one — Tap target creature; or
 //! Untap target creature."

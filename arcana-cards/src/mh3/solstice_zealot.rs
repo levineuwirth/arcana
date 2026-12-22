@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Solstice Zealot — `{2}{W}` 2/3 Rhino Cleric.
 //! "When this creature enters, you get {E}{E} (two energy counters)."
 //! "{T}, Pay {E}: Tap target creature."

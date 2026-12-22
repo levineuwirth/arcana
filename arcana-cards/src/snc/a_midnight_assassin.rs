@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Midnight Assassin — `{2}{B}` 1/3 Vampire Assassin with Flying and
 //! Deathtouch.
 //!

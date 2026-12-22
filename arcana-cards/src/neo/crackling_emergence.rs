@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crackling Emergence — `{1}{R}` enchantment — Aura.
 //! "Enchant land you control. Enchanted land is a 3/3 red Spirit creature with
 //!  haste. It's still a land. If enchanted land would be destroyed, instead

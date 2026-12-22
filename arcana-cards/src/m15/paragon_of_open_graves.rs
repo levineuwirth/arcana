@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paragon of Open Graves — `{3}{B}` 2/2 Skeleton Warrior.
 //! Other black creatures you control get +1/+1. (static — GAP)
 //! {2}{B}, {T}: Another target black creature you control gains deathtouch

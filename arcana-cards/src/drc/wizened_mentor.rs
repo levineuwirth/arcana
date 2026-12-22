@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wizened Mentor — `{1}{W}` 2/2 white creature (Zombie Cleric).
 //! "Whenever an opponent activates an ability of a permanent that isn't a
 //! mana ability, you create a 1/1 white Zombie creature token. This ability

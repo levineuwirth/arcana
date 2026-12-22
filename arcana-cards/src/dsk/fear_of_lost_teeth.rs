@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fear of Lost Teeth — `{B}` 1/1 black Enchantment Creature — Nightmare.
 //! "When this creature dies, it deals 1 damage to any target and you gain 1 life."
 

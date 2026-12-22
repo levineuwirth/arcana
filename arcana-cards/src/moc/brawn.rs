@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brawn — `{3}{G}` 3/3 Incarnation with Trample.
 //! "As long as this card is in your graveyard and you control a Forest, creatures
 //!  you control have trample." (graveyard-static — GAP)

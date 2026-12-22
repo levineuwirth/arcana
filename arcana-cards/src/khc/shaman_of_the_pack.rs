@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shaman of the Pack — `{1}{B}{G}` 3/2 Creature — Elf Shaman.
 //! "When this creature enters, target opponent loses life equal to the number of Elves you control."
 

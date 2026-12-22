@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Trivia Mastermind — `{1}{U}{B}{R}` 1/4 Legendary Human Gamer.
 //! {1}, {T}: Look at the top three cards of your library. Choose one and an
 //! opponent guesses a category about it; if they guess wrong, put it into your

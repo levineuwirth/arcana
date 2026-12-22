@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sibsig Muckdraggers — `{8}{B}` 3/6 black Zombie.
 //!
 //! * Delve. (No KeywordAbility::Delve variant — GAP.)

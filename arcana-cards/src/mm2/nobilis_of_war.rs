@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nobilis of War — `{R/W}{R/W}{R/W}{R/W}{R/W}` 3/4 Spirit Avatar.
 //! Flying.
 //! Attacking creatures you control get +2/+0. (A pure static continuous

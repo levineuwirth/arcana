@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunscape Familiar — `{1}{W}` 0/3 white Wall with Defender.
 //! "Green spells and blue spells you cast cost {1} less to cast." is a
 //! static cost-reduction effect — not a triggered or activated ability

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cyclopean Giant — `{2}{B}{B}` 4/2 black creature. "When this creature dies,
 //! target land becomes a Swamp. Exile this card."
 //!

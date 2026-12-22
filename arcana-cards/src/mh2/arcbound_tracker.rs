@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Tracker — `{2}{R}` 0/0 Artifact Creature — Dog. Menace, Modular 2.
 //! "Whenever you cast a spell other than your first spell each turn, put a +1/+1 counter
 //! on this creature." (Intervening-if: 2+ spells cast this turn, i.e. not the first.)

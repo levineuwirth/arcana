@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ragged Veins — `{1}{B}` enchantment — Aura.
 //! "Flash. Enchant creature. Whenever enchanted creature is dealt damage,
 //!  its controller loses that much life."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drogskol Infantry // Drogskol Armaments — `{1}{W}` Creature — Spirit
 //! Soldier 2/2.
 //!

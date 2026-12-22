@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sudden Spinnerets — `{G}` instant. "Target creature gets +1/+3
 //! until end of turn. Put a reach counter on it. Untap it."
 //!

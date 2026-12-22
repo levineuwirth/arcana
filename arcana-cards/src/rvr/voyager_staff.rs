@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voyager Staff — `{1}` artifact.
 //! "{2}, Sacrifice this artifact: Exile target creature. Return the
 //! exiled card to the battlefield under its owner's control at the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Artificer's Epiphany — `{2}{U}` instant. "Draw two cards. If you
 //! control no artifacts, discard a card."
 

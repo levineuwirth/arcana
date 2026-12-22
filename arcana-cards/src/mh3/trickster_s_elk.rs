@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trickster's Elk — `{2}{G}` 3/3 green Enchantment Creature — Elk.
 //!
 //! Oracle:

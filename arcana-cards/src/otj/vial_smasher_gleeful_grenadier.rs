@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vial Smasher, Gleeful Grenadier — `{B}{R}` 3/2 legendary black-red creature.
 //! "Whenever another outlaw you control enters, Vial Smasher deals 1 damage to
 //! target opponent."

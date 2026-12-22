@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Hexhunter — `{G/W}` 1/1 green/white Elf Shaman. "{G/W}, {T},
 //! Sacrifice this creature: Destroy target enchantment."
 

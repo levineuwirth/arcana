@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pulling Teeth — `{1}{B}` sorcery. "Clash with an opponent. If you
 //! win, target player discards two cards. Otherwise, that player
 //! discards a card." Clash isn't in the catalog — best effort:

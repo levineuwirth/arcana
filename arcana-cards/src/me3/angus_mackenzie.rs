@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angus Mackenzie — `{G}{W}{U}` 2/2 Legendary Human Cleric.
 //! `{G}{W}{U}, {T}: Prevent all combat damage that would be dealt this turn. Activate only
 //! before the combat damage step.`

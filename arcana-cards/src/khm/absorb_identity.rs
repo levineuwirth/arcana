@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Absorb Identity — `{1}{U}` instant. "Return target creature to its
 //! owner's hand. You may have Shapeshifters you control become copies
 //! of that creature until end of turn."

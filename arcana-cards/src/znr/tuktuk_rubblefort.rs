@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tuktuk Rubblefort — `{2}{R}` 0/3 Wall.
 //!
 //! Oracle:

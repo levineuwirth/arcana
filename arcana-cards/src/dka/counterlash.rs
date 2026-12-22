@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Counterlash — `{4}{U}{U}` instant. "Counter target spell. You may
 //! cast a spell that shares a card type with it from your hand
 //! without paying its mana cost." Cast-without-paying rider not in

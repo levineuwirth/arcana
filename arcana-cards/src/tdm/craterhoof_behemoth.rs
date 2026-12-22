@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Craterhoof Behemoth — `{5}{G}{G}{G}` 5/5 Beast with Haste.
 //! When it enters, creatures you control gain trample and get +X/+X until
 //! end of turn, where X is the number of creatures you control.

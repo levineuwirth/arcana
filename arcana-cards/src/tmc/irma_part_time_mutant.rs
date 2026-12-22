@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Irma, Part-Time Mutant — `{2}{U}` 1/1 Legendary Human Mutant Shapeshifter.
 //! "At the beginning of combat on your turn, Irma becomes a copy of
 //! up to one other target creature you control, except her name is

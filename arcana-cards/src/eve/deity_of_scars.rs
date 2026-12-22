@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deity of Scars — `{B/G}{B/G}{B/G}{B/G}{B/G}` 7/7 Spirit Avatar.
 //! Trample. Enters with two -1/-1 counters.
 //! `{B/G}, Remove a -1/-1 counter from this creature: Regenerate this

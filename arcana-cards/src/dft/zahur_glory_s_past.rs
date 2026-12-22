@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zahur, Glory's Past — `{W}{B}` 3/2 Legendary Zombie Cat Warrior.
 //!
 //! "Start your engines! (speed mechanic)

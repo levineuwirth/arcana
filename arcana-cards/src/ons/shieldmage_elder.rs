@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shieldmage Elder — `{5}{W}` 2/3 Human Cleric Wizard.
 //! "Tap two untapped Clerics you control: Prevent all damage target creature
 //!   would deal this turn." — the tap-two-Clerics cost and the creature

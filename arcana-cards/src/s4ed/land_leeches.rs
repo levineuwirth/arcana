@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Land Leeches — `{1}{G}{G}` 2/2 Leech with First Strike.
 //!
 //! # Rules references

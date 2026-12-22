@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindcrank — `{2}` artifact (New Phyrexia, 2011).
 //! "Whenever an opponent loses life, that player mills that many
 //! cards. (Damage causes loss of life.)"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Land Tax — `{W}` enchantment.
 //! "At the beginning of your upkeep, if an opponent controls more lands
 //! than you, you may search your library for up to three basic land

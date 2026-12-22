@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Koya, Death from Above — `{2}{W}` 2/1 Legendary Mutant Ninja Bird.
 //! Flying.
 //! "When Koya enters, exile up to one other target creature. At the beginning

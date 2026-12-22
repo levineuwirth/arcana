@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Access Tunnel — nonbasic land.
 //! "{T}: Add {C}." and "{3}, {T}: Target creature with power 3 or
 //! less can't be blocked this turn." Utility-land archetype: a

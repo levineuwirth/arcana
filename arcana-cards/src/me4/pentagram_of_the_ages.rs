@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pentagram of the Ages — `{4}` artifact.
 //! "{4}, {T}: The next time a source of your choice would deal damage to
 //! you this turn, prevent that damage." Modeled with a this-turn

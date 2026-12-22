@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tithe Taker — `{1}{W}` 2/1 Human Soldier.
 //! During your turn, spells your opponents cast cost {1} more and
 //! abilities your opponents activate cost {1} more unless they're mana

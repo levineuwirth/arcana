@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Queen's Bay Paladin — `{3}{B}{B}` 5/4 black creature. "Whenever this
 //! creature enters or attacks, return up to one target Vampire card from your
 //! graveyard to the battlefield with a finality counter on it. You lose life

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yes Man, Personal Securitron — `{2}{W}` 2/2 Legendary Artifact Creature — Robot.
 //! {T}: Target opponent gains control of Yes Man. When they do, you draw two
 //! cards and put a quest counter on Yes Man. Activate only during your turn.

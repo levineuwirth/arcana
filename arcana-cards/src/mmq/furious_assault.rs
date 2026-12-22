@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Furious Assault — `{2}{R}` enchantment.
 //! "Whenever you cast a creature spell, this enchantment deals 1
 //! damage to target player or planeswalker."

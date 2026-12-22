@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stika, Playtestress — `{2}{W}` 2/3 white Legendary Human Druid.
 //! "Whenever you cast a playtest card, draw a card. This ability triggers only once each turn."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Eulogist — `{G}` 1/1 Creature — Elf Shaman.
 //! `Sacrifice this creature: You gain 1 life for each Elf card in your graveyard.`
 //! NOTE: "for each Elf card in your graveyard" requires graveyard_size with a filter.

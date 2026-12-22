@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Racecourse Fury — `{R}` enchantment — Aura.
 //! "Enchant land. Enchanted land has
 //!  \"{T}: Target creature gains haste until end of turn.\""

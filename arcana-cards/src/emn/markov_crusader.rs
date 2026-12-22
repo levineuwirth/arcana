@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Markov Crusader — `{4}{B}` 4/3 Vampire Knight with Lifelink.
 //!
 //! Oracle:

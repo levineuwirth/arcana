@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firebrand Archer — `{1}{R}` 2/1 Human Archer.
 //! "Whenever you cast a noncreature spell, this creature deals 1
 //! damage to each opponent."

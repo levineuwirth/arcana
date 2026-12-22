@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jace Beleren — `{1}{U}{U}` Legendary Planeswalker — Jace, loyalty 3.
 //!
 //! +2: Each player draws a card.

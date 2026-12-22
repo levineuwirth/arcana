@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spontaneous Mutation — `{U}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets -X/-0, where X is the
 //!  number of cards in your graveyard."

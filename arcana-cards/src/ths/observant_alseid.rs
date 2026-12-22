@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Observant Alseid — `{2}{W}` 2/2 Enchantment Creature — Nymph.
 //!
 //! Oracle:

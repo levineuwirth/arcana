@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orzhov Guildgate — nonbasic land, subtype Gate.
 //! "This land enters tapped." and "{T}: Add {W} or {B}." The tapland
 //! archetype: `EntersWithSpec::Tapped` plus a two-color mana choice

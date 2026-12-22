@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Polar Kraken — `{8}{U}{U}{U}` 11/11 Kraken with Trample.
 //! "This creature enters tapped."
 //! "Cumulative upkeep—Sacrifice a land."

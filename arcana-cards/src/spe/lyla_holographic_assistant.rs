@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lyla, Holographic Assistant — `{3}{U}` 2/2 legendary blue Artifact
 //! Creature — Illusion Advisor. "Whenever you draw a card, put a +1/+1
 //! counter on target creature."

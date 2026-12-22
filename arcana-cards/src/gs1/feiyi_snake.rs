@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feiyi Snake — `{1}{G}` 2/1 Snake with Reach.
 //! Portal Three Kingdoms common; a ground creature capable of
 //! blocking flying attackers thanks to Reach, despite having

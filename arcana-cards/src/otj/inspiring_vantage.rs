@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inspiring Vantage — nonbasic land (Kaladesh fastland).
 //! "This land enters tapped unless you control two or fewer other lands."
 //! and "{T}: Add {R} or {W}." The fast-land condition ("unless you

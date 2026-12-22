@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ebon Praetor — `{4}{B}{B}` 5/5 Avatar Praetor with First strike and Trample.
 //! "At the beginning of your upkeep, put a -2/-2 counter on this creature."
 //! "Sacrifice a creature: Remove a -2/-2 counter from this creature. If the sacrificed

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruff, Underdog Champ — `{2}{W}{W}` 3/2 Legendary Dog Soldier with First
 //! strike and Lifelink.
 //! "All Hounds are Dogs." (static type-changing rule — GAP)

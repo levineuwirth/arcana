@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zevlor, Elturel Exile — `{1}{U}{B}{R}` 4/2 Legendary Tiefling Warrior with
 //! Haste.
 //! "{2}, {T}: When you next cast an instant or sorcery spell that targets only

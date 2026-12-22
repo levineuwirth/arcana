@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mausoleum Harpy — `{4}{B}` 3/3 Harpy.
 //! Flying.
 //! Ascend — GAP: city's-blessing is not in the usable keyword/predicate surface.

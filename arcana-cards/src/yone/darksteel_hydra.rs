@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Darksteel Hydra — `{X}{W}{B}{G}` */* Phyrexian Hydra (Artifact Creature).
 //! Indestructible.
 //! Darksteel Hydra enters with X oil counters on it.

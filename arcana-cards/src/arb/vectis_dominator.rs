@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vectis Dominator — `{1}{W}{B}` 0/2 black/white Artifact Creature — Human Wizard.
 //! "{T}: Tap target creature unless its controller pays 2 life."
 

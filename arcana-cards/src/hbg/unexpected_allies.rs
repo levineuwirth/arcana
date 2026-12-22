@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unexpected Allies — `{1}{R}` sorcery. "Target nontoken creature
 //! you control gets +2/+0 and gains double team until end of turn. It
 //! also gains first strike until end of turn if it has the same name

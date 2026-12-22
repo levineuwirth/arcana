@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seismic Wave — `{2}{R}` instant. "Deals 2 damage to any target and
 //! 1 damage to each nonartifact creature target opponent controls."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mercenary Informer — `{2}{W}` 2/1 Human Rebel Mercenary.
 //!
 //! Oracle:

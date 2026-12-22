@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anticognition — `{1}{U}` instant. "Counter target creature or
 //! planeswalker spell unless its controller pays {2}. If an opponent has
 //! eight or more cards in their graveyard, instead counter that spell,

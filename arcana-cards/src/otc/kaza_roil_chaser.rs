@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaza, Roil Chaser — `{U}{R}` 1/2 Legendary Human Wizard with Flying
 //! and Haste.
 //! "{T}: The next instant or sorcery spell you cast this turn costs {X}

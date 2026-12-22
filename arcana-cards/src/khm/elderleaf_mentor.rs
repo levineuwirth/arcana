@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elderleaf Mentor — `{3}{G}` 3/2 green Elf Warrior creature.
 //! "When this creature enters, create a 1/1 green Elf Warrior
 //! creature token."

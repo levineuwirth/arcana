@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ur-Golem's Eye — `{4}` artifact (Darksteel).
 //! "{T}: Add {C}{C}."
 //!

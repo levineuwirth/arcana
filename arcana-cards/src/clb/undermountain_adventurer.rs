@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undermountain Adventurer — `{3}{G}` 3/4 Giant Warrior with Vigilance.
 //! "When this creature enters, you take the initiative."
 //! "{T}: Add {G}{G}. If you've completed a dungeon, add six {G} instead."

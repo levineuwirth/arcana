@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ampryn Tactician — `{2}{W}{W}` 3/3 Creature — Human Soldier.
 //! "When this creature enters, creatures you control get +1/+1 until end of turn."
 

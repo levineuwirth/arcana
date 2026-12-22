@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Delta Bloodflies — `{1}{B}` 1/2 Insect.
 //! Flying.
 //! "Whenever this creature attacks, if you control a creature with a counter

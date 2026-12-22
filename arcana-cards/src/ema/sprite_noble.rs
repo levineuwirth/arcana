@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sprite Noble — `{1}{U}{U}` 2/2 Faerie Noble with Flying.
 //!
 //! Oracle:

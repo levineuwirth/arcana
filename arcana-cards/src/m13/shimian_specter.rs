@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shimian Specter — `{2}{B}{B}` 2/2 Specter with Flying.
 //! "Whenever this creature deals combat damage to a player, that player
 //! reveals their hand. You choose a nonland card from it. Search that

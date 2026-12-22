@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Predator Ooze — `{G}{G}{G}` 1/1 Ooze.
 //! Indestructible.
 //! "Whenever this creature attacks, put a +1/+1 counter on it."

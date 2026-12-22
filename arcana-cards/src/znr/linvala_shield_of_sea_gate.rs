@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Linvala, Shield of Sea Gate — `{1}{W}{U}` 3/3 Legendary Angel Wizard with Flying.
 //! "At the beginning of combat on your turn, if you have a full party, choose target
 //! nonland permanent an opponent controls. Until your next turn, it can't attack or

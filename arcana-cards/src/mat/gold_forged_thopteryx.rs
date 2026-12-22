@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gold-Forged Thopteryx — `{W}{U}` 1/3 Artifact Creature — Dinosaur Thopter.
 //! Flying, lifelink.
 //! Each legendary permanent you control has ward {2}.

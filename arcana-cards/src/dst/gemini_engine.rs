@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gemini Engine — `{6}` 3/4 Artifact Creature — Construct.
 //! "Whenever this creature attacks, create a colorless Construct
 //! artifact creature token named Twin that's attacking. Its power is

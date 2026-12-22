@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agadeem Occultist — `{2}{B}` 0/2 black Human Shaman Ally.
 //! "{T}: Put target creature card from an opponent's graveyard onto the battlefield
 //! under your control if its mana value is less than or equal to the number of Allies

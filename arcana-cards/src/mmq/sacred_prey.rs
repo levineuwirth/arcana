@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sacred Prey — `{G}` 1/1 green Creature — Horse.
 //! "Whenever this creature becomes blocked, you gain 1 life."
 

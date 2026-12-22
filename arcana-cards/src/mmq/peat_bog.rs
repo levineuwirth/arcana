@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peat Bog — nonbasic land (Mercadian Masques).
 //! "This land enters tapped with two depletion counters on it." and
 //! "{T}, Remove a depletion counter from this land: Add {B}{B}. If

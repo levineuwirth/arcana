@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Island — basic land. `{T}: Add {U}.`
 
 use arcana_core::effects::Effect;

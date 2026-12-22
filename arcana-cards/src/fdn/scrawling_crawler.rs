@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrawling Crawler — `{3}` 3/2 colorless Artifact Creature — Phyrexian
 //! Construct.
 //! "At the beginning of your upkeep, each player draws a card.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oasis Gardener — `{3}` 2/2 Artifact Creature — Scarecrow.
 //! "When this creature enters, you gain 2 life."
 //! "{T}: Add one mana of any color." — modeled as five mana abilities, one per

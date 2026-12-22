@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vault 11: Voter's Dilemma — {2}{W}{B} Enchantment — Saga
 //! I: For each opponent, create a 1/1 white Human Soldier creature token.
 //! II, III: Each player secretly votes for up to one creature; those votes revealed.

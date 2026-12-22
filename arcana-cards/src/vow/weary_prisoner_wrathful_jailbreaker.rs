@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weary Prisoner // Wrathful Jailbreaker — `{3}{R}` Human Werewolf 2/6 (front) with
 //! Defender and Daybound. Transforms into a Werewolf (back) that attacks each combat if
 //! able and has Nightbound.

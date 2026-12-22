@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faerie Duelist — `{1}{U}` 1/2 Faerie Rogue with Flash and Flying.
 //! "When this creature enters, target creature an opponent controls gets
 //! -2/-0 until end of turn."

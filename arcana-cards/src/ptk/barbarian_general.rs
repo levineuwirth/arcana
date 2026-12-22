@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barbarian General — `{4}{R}` 3/2 Human Barbarian Soldier with Horsemanship.
 //!
 //! # Rules references

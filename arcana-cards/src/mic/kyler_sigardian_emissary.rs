@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kyler, Sigardian Emissary — `{3}{G}{W}` 2/2 Legendary Human Cleric.
 //! "Whenever another Human you control enters, put a +1/+1 counter on Kyler.
 //!  Other Humans you control get +1/+1 for each counter on Kyler."

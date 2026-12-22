@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arctic Flats — Snow Land (Coldsnap, 2006).
 //! "This land enters tapped." and "{T}: Add {G} or {W}." A snow tapland:
 //! `SupertypeSet::SNOW` plus enters-tapped plus two mana abilities.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aladdin — `{2}{R}{R}` 1/1 red Human Rogue.
 //! "{1}{R}{R}, {T}: Gain control of target artifact for as long as you control this creature."
 //! Using ChangeControl (permanent) as approximation; the "while you control this creature"

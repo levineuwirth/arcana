@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hopeful Eidolon — {W} 1/1 Enchantment Creature — Spirit.
 //! Lifelink.
 //! Bestow {3}{W} (GAP — Bestow is not an expressible KeywordAbility; the

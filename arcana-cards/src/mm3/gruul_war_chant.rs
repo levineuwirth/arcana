@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gruul War Chant — `{2}{R}{G}` enchantment. "Attacking creatures you
 //! control get +1/+0 and have menace."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kodama of the North Tree — `{2}{G}{G}{G}` 6/4 Legendary Spirit with Trample
 //! and Shroud.
 

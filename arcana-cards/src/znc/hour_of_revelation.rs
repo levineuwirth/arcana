@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hour of Revelation — `{3}{W}{W}{W}` sorcery.
 //! "This spell costs {3} less to cast if there are ten or more nonland
 //! permanents on the battlefield.

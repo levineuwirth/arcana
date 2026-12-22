@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tibalt's Rager — `{1}{R}` 1/2 red Devil.
 //! "When this creature dies, it deals 1 damage to any target." plus
 //! "{1}{R}: This creature gets +2/+0 until end of turn."

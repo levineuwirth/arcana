@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sower of Temptation — `{2}{U}{U}` 2/2 blue Faerie Wizard.
 //!
 //! Oracle:

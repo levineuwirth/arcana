@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nova Cleric — `{W}` 1/2 Creature — Human Cleric.
 //! `{2}{W}, {T}, Sacrifice this creature: Destroy all enchantments.`
 

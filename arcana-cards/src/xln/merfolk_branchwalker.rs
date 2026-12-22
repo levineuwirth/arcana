@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk Branchwalker — `{1}{G}` 2/1 green Merfolk Scout.
 //! "When this creature enters, it explores."
 

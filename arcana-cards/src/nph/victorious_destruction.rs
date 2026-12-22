@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Victorious Destruction — `{4}{R}` sorcery. Destroy target artifact
 //! or land. Its controller loses 1 life.
 

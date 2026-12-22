@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Miles "Tails" Prower — `{1}{W}{U}` 3/1 Legendary Fox Artificer.
 //! Flash, Flying.
 //! "Whenever a Vehicle you control enters, draw a card if it has flying.

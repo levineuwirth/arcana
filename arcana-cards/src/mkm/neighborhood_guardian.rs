@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Neighborhood Guardian — `{1}{W}` 2/2 white Unicorn. "Whenever another
 //! creature you control with power 2 or less enters, target creature you
 //! control gets +1/+1 until end of turn."

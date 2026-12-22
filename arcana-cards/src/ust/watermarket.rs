@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Watermarket — nonbasic land. "{T}: Add {C}{C}. Spend this mana
 //! only to cast spells with watermarks."
 //!

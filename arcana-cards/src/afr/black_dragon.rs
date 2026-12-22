@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Black Dragon — `{5}{B}{B}` 4/4 Creature — Dragon.
 //! Flying. Acid Breath — When this creature enters, target creature an opponent
 //! controls gets -3/-3 until end of turn.

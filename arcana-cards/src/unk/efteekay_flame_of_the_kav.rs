@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Efteekay, Flame of the Kav — `{4}{R}{G}` 4/2 Legendary Kavu Soldier.
 //!
 //! Eminence — As long as Efteekay is in the command zone or on the

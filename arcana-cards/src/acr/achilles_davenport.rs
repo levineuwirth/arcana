@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Achilles Davenport — `{2}{U}{B}` 3/3 Legendary Human Assassin.
 //!
 //! * Freerunning {U}{B}. (Alternative-cost keyword — not modeled; GAP.)

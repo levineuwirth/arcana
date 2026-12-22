@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Noble — vanilla 3/2 black creature for `{2}{B}`.
 //! No abilities; pure stats.
 

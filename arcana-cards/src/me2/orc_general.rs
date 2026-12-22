@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orc General — `{2}{R}` 2/2 red Orc Warrior.
 //! `{T}, Sacrifice another Orc or Goblin: Other Orc creatures get +1/+1 until end of turn.`
 //! GAP: ActivationCost has no "sacrifice a permanent matching a subtype filter" field (only sacrifice self).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unstable Glyphbridge // Sandswirl Wanderglyph (transforming DFC).
 //!
 //! Front face: Artifact {3}{W}{W}. "When this artifact enters, if you cast it,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Luminous Guardian — `{3}{W}` 1/4 white Human Nomad.
 //!
 //! * `{W}: This creature gets +0/+1 until end of turn.`

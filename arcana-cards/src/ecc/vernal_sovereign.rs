@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vernal Sovereign — `{4}{G}{W}` 4/4 green/white Elemental Elk. "Whenever
 //! this creature enters or attacks, create a green and white Elemental
 //! creature token with 'This token's power and toughness are each equal to

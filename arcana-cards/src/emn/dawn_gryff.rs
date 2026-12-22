@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawn Gryff — `{2}{W}` 2/2 Hippogriff with Flying.
 //! A simple white Hippogriff with Flying.
 //!

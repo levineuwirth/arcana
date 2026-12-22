@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Donnie & April, Adorkable Duo — `{4}{U}` 3/3 Legendary Creature —
 //! Mutant Ninja Human Turtle. "When Donnie & April enter, choose one or both.
 //! Each mode must target a different player. • Target player draws two cards.

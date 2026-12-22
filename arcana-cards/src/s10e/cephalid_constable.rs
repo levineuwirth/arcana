@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cephalid Constable — `{1}{U}{U}` 1/1 blue Octopus Wizard.
 //! "Whenever this creature deals combat damage to a player, return up to that many
 //! target permanents that player controls to their owner's hand."

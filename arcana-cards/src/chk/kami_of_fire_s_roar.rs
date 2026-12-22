@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kami of Fire's Roar — `{3}{R}` 2/3 red Spirit. "Whenever you cast a
 //! Spirit or Arcane spell, target creature can't block this turn."
 //! Filtered cast trigger (Spirit OR Arcane subtype) + a targeted

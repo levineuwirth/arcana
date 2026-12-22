@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wilderness Elemental — `{1}{R}{G}` */3 Creature — Elemental.
 //! Trample.
 //! "Wilderness Elemental's power is equal to the number of nonbasic lands your

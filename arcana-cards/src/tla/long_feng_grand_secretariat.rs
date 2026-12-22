@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Long Feng, Grand Secretariat — `{1}{B/G}{B/G}` 2/3 Legendary Creature — Human Advisor.
 //! "Whenever another creature you control or a land you control is put into a graveyard from the battlefield, put a +1/+1 counter on target creature you control."
 

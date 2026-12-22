@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seven Dwarves — `{1}{R}` 2/2 Dwarf.
 //!
 //! * "This creature gets +1/+1 for each other creature named Seven

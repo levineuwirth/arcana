@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Firebug — `{1}{R}` 2/2 red Creature — Goblin.
 //! "When this creature leaves the battlefield, sacrifice a land."
 //! GAP: trigger — no TriggerCondition variant for "leaves the battlefield"

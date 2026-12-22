@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhino's Rampage — `{R/G}` sorcery. "Target creature you control
 //! gets +1/+0 until end of turn. It fights target creature an
 //! opponent controls. When excess damage is dealt to the creature an

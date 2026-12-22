@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phabine, Boss's Confidant — `{3}{R}{G}{W}` 3/6 Legendary Cat Advisor.
 //! "Creature tokens you control have haste."; Parley — "At the
 //! beginning of combat on your turn, each player reveals the top card

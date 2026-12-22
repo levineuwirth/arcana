@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Return to Battle — `{B}` sorcery. "Return target creature card from
 //! your graveyard to your hand."
 

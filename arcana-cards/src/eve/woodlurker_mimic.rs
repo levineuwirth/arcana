@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Woodlurker Mimic — `{1}{B/G}` 2/1 black-green Shapeshifter.
 //! "Whenever you cast a spell that's both black and green, this creature has
 //! base power and toughness 4/5 until end of turn and gains wither until end

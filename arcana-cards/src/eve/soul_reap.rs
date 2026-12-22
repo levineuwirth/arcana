@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Reap — `{1}{B}` sorcery. "Destroy target nongreen creature. Its
 //! controller loses 3 life if you've cast another black spell this turn."
 //! The rider is gated in the resolver on `script::spells_cast_this_turn`

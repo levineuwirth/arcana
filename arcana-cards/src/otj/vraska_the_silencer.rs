@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vraska, the Silencer — `{1}{B}{G}` 3/3 Legendary Gorgon Assassin.
 //! Deathtouch. "Whenever a nontoken creature an opponent controls dies, you may
 //! pay {1}. If you do, return that card to the battlefield tapped under your

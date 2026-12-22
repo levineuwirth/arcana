@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Ixalan // Belligerent Regisaur
 //!
 //! Front face: Battle — Siege, {1}{G}, enters with 4 defense counters.

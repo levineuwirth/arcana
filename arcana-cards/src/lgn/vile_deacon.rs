@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vile Deacon — `{2}{B}{B}` 2/2 black creature. "Whenever this creature
 //! attacks, it gets +X/+X until end of turn, where X is the number of Clerics
 //! on the battlefield."

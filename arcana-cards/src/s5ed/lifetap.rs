@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lifetap — `{U}{U}` enchantment (Legends, 1994).
 //! "Whenever a Forest an opponent controls becomes tapped, you gain 1
 //! life."

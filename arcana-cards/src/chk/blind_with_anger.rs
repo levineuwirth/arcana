@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blind with Anger — `{3}{R}` instant — Arcane. "Untap target
 //! nonlegendary creature and gain control of it until end of turn.
 //! That creature gains haste until end of turn."

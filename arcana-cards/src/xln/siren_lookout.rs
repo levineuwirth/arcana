@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Siren Lookout — `{2}{U}` 1/2 Siren Pirate with Flying.
 //! "When this creature enters, it explores."
 //!

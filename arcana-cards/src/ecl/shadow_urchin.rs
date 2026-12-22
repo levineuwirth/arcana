@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadow Urchin — `{2}{B/R}` 3/4 black/red Ouphe.
 //! Whenever this creature attacks, blight 1. (Put a -1/-1 counter on a
 //! creature you control.)

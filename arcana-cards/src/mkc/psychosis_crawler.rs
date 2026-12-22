@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psychosis Crawler — `{5}` */* Artifact Creature — Phyrexian Horror.
 //! "Psychosis Crawler's power and toughness are each equal to the number of
 //!  cards in your hand. Whenever you draw a card, each opponent loses 1 life."

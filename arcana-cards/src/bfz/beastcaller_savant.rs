@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beastcaller Savant — `{1}{G}` 1/1 Elf Shaman Ally with Haste.
 //! "{T}: Add one mana of any color. Spend this mana only to cast a
 //! creature spell."

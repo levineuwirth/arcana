@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Electrify — `{3}{R}` instant. "Electrify deals 4 damage to target
 //! creature."
 

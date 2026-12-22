@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quirion Trailblazer — `{3}{G}` 1/2 green Creature — Elf Scout.
 //! "When this creature enters, you may search your library for a basic land
 //! card, put that card onto the battlefield tapped, then shuffle."

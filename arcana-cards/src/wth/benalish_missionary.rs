@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benalish Missionary — `{W}` 1/1 white Human Cleric.
 //! "{1}{W}, {T}: Prevent all combat damage that would be dealt by target blocked creature this turn."
 //! GAP: "target blocked creature" — no ObjectFilter for "blocked" state.

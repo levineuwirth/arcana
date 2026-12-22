@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benthicore — `{6}{U}` 5/5 blue Elemental.
 //!
 //! * "When this creature enters, create two 1/1 blue Merfolk Wizard

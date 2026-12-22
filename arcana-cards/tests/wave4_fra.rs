@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! End-to-end integration tests for Reality Fracture (`fra`) Wave 4 cards,
 //! pinning the 3 audit fixes and the trickiest set mechanics:
 //! - Edgar, Moonlit Sovereign (end-step intervening-if survives stack LKI release)

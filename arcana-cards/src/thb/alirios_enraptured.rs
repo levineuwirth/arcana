@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alirios, Enraptured — `{2}{U}` Legendary 2/3 Human.
 //! Alirios enters tapped. (GAP: enters-tapped replacement not expressible.)
 //! Alirios doesn't untap during your untap step if you control a Reflection.

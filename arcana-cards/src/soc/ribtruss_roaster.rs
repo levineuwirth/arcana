@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ribtruss Roaster — `{4}{G}` 3/3 Troll Druid with Devour 1.
 //! "At the beginning of your end step, create a number of 1/1 black and green
 //! Pest creature tokens equal to the number of +1/+1 counters on this

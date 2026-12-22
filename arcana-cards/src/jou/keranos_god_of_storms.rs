@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keranos, God of Storms — `{3}{U}{R}` 6/5 Legendary Enchantment Creature —
 //! God, with Indestructible (R/U).
 //!

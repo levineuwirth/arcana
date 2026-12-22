@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balthor the Defiled — `{2}{B}{B}` 2/2 Legendary Zombie Dwarf.
 //!
 //! Minion creatures get +1/+1.  (static anthem — GAP)

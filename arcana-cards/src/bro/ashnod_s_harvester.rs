@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashnod's Harvester — `{2}` 3/1 Artifact Creature — Construct.
 //!
 //! Oracle:

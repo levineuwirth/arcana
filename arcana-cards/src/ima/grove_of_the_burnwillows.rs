@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grove of the Burnwillows — nonbasic land.
 //! "{T}: Add {C}." and "{T}: Add {R} or {G}. Each opponent gains 1
 //! life."

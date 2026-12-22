@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frenzied Gorespawn — `{3}{B}{R}` 4/4 Horror.
 //! "When this creature enters, for each opponent, goad target creature
 //! that player controls." (Goad keyword is an Effect, not a usable

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mycoid Shepherd — `{1}{G}{G}{W}` 5/4 Fungus creature. "Whenever
 //! this creature or another creature you control with power 5 or
 //! greater dies, you may gain 5 life." Modeled as a single

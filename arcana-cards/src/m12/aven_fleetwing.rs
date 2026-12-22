@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Fleetwing — `{3}{U}` 2/2 blue Bird Soldier with Flying and Hexproof.
 
 use arcana_core::effects::KeywordAbility;

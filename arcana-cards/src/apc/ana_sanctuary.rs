@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ana Sanctuary — `{2}{G}` enchantment.
 //! "At the beginning of your upkeep, if you control a blue or black
 //! permanent, target creature gets +1/+1 until end of turn. If you

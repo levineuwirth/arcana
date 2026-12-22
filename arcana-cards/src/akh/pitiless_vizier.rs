@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pitiless Vizier — `{3}{B}` 4/2 black Creature — Minotaur Cleric.
 //! "Whenever you cycle or discard a card, this creature gains indestructible
 //! until end of turn."

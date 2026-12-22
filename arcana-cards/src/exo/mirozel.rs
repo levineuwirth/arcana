@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirozel — `{3}{U}` 2/3 blue Illusion with Flying.
 //! "When this creature becomes the target of a spell or ability, return
 //! this creature to its owner's hand." wired as a SelfBecomesTarget

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Intruder — `{1}{R}` 1/2 Creature — Gremlin.
 //! Sacrifice an artifact: This creature gets +2/+2 until end of turn.
 //! "Sacrifice an artifact" cost modeled via `sacrifice_other` (artifact filter).

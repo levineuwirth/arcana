@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cut Down — `{B}` instant. "Destroy target creature with total
 //! power and toughness 5 or less."
 

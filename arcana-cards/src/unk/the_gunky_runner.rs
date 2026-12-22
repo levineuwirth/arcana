@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Gunky Runner — `{5}{B}` 5/5 Legendary Slug Gamer.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Keeper of the Yellow Hat — `{W}{U}` 1/1 Legendary Human Wizard.
 //!
 //! * "You can't cast Keeper of the Yellow Hat during your first seven turns of the

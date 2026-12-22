@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spawn-Gang Commander — `{3}{R}{R}` 2/2 colorless Eldrazi Goblin (Devoid).
 //!
 //! Devoid (This card has no color.)

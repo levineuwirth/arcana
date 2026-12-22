@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lacerate Flesh — `{4}{R}` sorcery. "Lacerate Flesh deals 4 damage to
 //! target creature. Create a number of Blood tokens equal to the amount
 //! of excess damage dealt to that creature this way." 'Excess damage'

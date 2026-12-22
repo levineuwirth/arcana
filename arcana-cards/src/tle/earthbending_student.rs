@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earthbending Student — `{2}{G}` 1/3 Human Warrior Ally.
 //! "When this creature enters, earthbend 2."
 //! "Land creatures you control have vigilance."

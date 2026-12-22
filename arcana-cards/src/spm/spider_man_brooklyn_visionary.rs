@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider-Man, Brooklyn Visionary — `{4}{G}` 4/3 Legendary Creature — Spider
 //! Human Hero.
 //!

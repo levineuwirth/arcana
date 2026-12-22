@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Priest of the Wakening Sun — `{W}` 1/1 Human Cleric.
 //! At the beginning of your upkeep, you may reveal a Dinosaur card from
 //! your hand. If you do, you gain 2 life.

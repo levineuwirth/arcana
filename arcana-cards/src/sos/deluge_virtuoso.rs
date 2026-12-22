@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deluge Virtuoso — `{2}{U}` 2/2 Creature — Human Wizard.
 //! Keyword "Opus" is an ability-word label, not a usable `KeywordAbility`.
 //! * "When this creature enters, tap target creature an opponent controls and

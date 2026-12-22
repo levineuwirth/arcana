@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zenith Chronicler — `{2}` 3/1 colorless Artifact Creature — Phyrexian Construct.
 //! "Whenever a player casts their first multicolored spell each turn, each other player
 //! draws a card."

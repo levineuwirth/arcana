@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrathful Raptors — `{4}{R}` 5/5 red Dinosaur.
 //!
 //! Trample.

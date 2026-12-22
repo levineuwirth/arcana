@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Serpent — `{X}{R}` 2/1 Elemental Serpent.
 //!
 //! * Trample, haste.

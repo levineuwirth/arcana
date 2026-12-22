@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quillmane Baku — `{4}{U}` 3/3 Spirit.
 //! Whenever you cast a Spirit or Arcane spell, you may put a ki counter
 //! on this creature. (SpellCast filtered to Spirit/Arcane subtypes; the

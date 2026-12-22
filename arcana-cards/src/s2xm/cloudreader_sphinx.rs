@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloudreader Sphinx — `{4}{U}` 3/4 Sphinx.
 //! Flying.
 //! When this creature enters, scry 2.

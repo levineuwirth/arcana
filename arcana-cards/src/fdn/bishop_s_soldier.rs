@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bishop's Soldier — `{1}{W}` 2/2 Vampire Soldier with Lifelink.
 //!
 //! # Rules references

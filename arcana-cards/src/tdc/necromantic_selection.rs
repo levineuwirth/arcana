@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necromantic Selection — `{4}{B}{B}{B}` sorcery. "Destroy all
 //! creatures, then return a creature card put into a graveyard this
 //! way to the battlefield under your control. It's a black Zombie in

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """End-to-end smoke tests for the arcana Python bindings.
 
 Run with `maturin develop && pytest arcana-py/tests/`. Requires the

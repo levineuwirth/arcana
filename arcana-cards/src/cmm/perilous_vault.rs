@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Perilous Vault — `{4}` artifact (Magic 2015, 2014).
 //! "{5}, {T}, Exile this artifact: Exile all nonland permanents."
 //! One activated ability: mana + tap + exile-self, sweeping every

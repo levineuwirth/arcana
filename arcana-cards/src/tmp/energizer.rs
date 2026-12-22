@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Energizer — `{4}` 2/2 colorless Artifact Creature — Juggernaut.
 //! "{2}, {T}: Put a +1/+1 counter on this creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauthi Mercenary — `{2}{B}` 2/1 Creature — Dauthi Knight Mercenary.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silverback Elder — `{2}{G}{G}{G}` 5/7 Ape Shaman.
 //! "Whenever you cast a creature spell, choose one —
 //!  • Destroy target artifact or enchantment.

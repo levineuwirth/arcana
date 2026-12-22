@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mwonvuli Ooze — `{G}` Ooze.
 //! Cumulative upkeep {2}.
 //! Power and toughness are each equal to 1 plus twice the number of age

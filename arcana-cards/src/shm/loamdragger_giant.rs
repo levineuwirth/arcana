@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loamdragger Giant — vanilla 7/6 red-green creature for `{4}{R/G}{R/G}{R/G}`.
 //! A Giant Warrior with no abilities; pure stats.
 

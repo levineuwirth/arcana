@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nahiri, Heir of the Ancients — `{2}{R}{W}` Legendary Planeswalker — Nahiri,
 //! starting loyalty 4.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kalitas, Bloodchief of Ghet — `{5}{B}{B}` 5/5 Legendary Creature — Vampire Warrior.
 //! `{B}{B}{B}, {T}: Destroy target creature. If that creature dies this way, create a black
 //!  Vampire creature token with power/toughness equal to that creature's power/toughness.`

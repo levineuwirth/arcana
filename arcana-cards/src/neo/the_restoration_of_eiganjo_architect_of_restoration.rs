@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Restoration of Eiganjo // Architect of Restoration (Saga // transforming creature back).
 //!
 //! Front (Enchantment — Saga, {2}{W}, white):

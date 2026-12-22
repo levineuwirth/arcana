@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primordial Gnawer — `{4}{B}` 5/2 black Insect Horror.
 //! "When this creature dies, discover 3."
 

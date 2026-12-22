@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guarded Heir — `{5}{W}` 1/1 Human Noble with Lifelink.
 //! "When this creature enters, create two 3/3 white Knight creature tokens."
 

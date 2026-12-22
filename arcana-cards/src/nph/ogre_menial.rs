@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ogre Menial — `{3}{R}` 0/4 Phyrexian Ogre.
 //! Infect. {R}: This creature gets +1/+0 until end of turn.
 

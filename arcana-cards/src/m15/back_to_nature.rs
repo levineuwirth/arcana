@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Back to Nature — `{1}{G}` instant. "Destroy all enchantments."
 
 use arcana_core::effects::Effect;

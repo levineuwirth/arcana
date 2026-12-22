@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sparktongue Dragon — `{3}{R}{R}` 3/3 Dragon with Flying.
 //! "When this creature enters, you may pay {2}{R}. When you do, it deals 3
 //! damage to any target."

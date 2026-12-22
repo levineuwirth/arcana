@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stillness in Motion — `{1}{U}` enchantment (March of the Machine:
 //! The Aftermath-adjacent pool). "At the beginning of your upkeep,
 //! mill three cards. Then if your library has no cards in it, exile

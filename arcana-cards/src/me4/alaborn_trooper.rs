@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alaborn Trooper — vanilla 2/3 white creature for `{2}{W}`.
 //! No abilities; pure stats.
 

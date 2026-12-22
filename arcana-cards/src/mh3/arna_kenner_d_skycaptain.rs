@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arna Kennerüd, Skycaptain — `{2}{W}{U}{B}` 4/4 Legendary Human Knight
 //! (white/blue/black) with Flying and Lifelink.
 //!

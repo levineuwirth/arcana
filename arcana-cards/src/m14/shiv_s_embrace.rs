@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shiv's Embrace — `{2}{R}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2 and has flying.
 //!  {R}: Enchanted creature gets +1/+0 until end of turn."

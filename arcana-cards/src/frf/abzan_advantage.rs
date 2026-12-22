@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abzan Advantage — `{1}{W}` instant. "Target player sacrifices an
 //! enchantment of their choice. Bolster 1."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Morbid Bloom — `{4}{B}{G}` sorcery. "Exile target creature card
 //! from a graveyard, then create X 1/1 green Saproling creature
 //! tokens, where X is the exiled card's toughness."

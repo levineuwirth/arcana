@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Essence Backlash — `{2}{U}{R}` instant. "Counter target creature
 //! spell. Essence Backlash deals damage equal to that spell's power to
 //! its controller." Reading a creature spell's power off the stack is

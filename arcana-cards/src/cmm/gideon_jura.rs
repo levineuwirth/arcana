@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gideon Jura — `{3}{W}{W}` Legendary Planeswalker — Gideon, starting
 //! loyalty 6.
 //!

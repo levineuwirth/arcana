@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master Skald — `{4}{W}` 4/4 white Dwarf Warrior. "When this creature enters,
 //! you may exile a creature card from your graveyard. If you do, return target
 //! artifact or enchantment card from your graveyard to your hand."

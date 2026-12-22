@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inspiring Captain — `{3}{W}` 3/3 white Human Knight. "When this creature
 //! enters, creatures you control get +1/+1 until end of turn." ETB trigger;
 //! pump all friendly creatures +1/+1.

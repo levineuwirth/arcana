@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patchwork Beastie — `{G}` 3/3 Artifact Creature — Beast.
 //! "Delirium — This creature can't attack or block unless there are four
 //!  or more card types among cards in your graveyard." (a conditional

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Banishing — `{2}{B}` instant. "Destroy target nonblack
 //! creature. It can't be regenerated."
 

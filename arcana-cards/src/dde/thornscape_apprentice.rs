@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thornscape Apprentice — `{G}` 1/1 Human Wizard.
 //! `{R}, {T}: Target creature gains first strike until end of turn.`
 //! `{W}, {T}: Tap target creature.`

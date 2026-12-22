@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! M'Odo, the Gnarled Oracle — `{B}{U}{G}` 0/3 Legendary Zombie Elf Wizard.
 //! Eminence — `{X}, Discard a card:` target player reveals cards from the top
 //! of their library until a creature card with mana value X or less is revealed;

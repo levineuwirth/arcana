@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Declare Dominance — `{3}{G}{G}` sorcery. "Target creature gets
 //! +3/+3 until end of turn. All creatures able to block it this turn
 //! do so."

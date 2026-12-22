@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dukhara Scavenger — `{5}{B}` 4/6 black creature (Crocodile).
 //! "When this creature enters, you may put target artifact or creature
 //! card from your graveyard on top of your library."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demonic Rising — `{3}{B}{B}` enchantment (Avacyn Restored, 2012).
 //! "At the beginning of your end step, if you control exactly one creature,
 //! create a 5/5 black Demon creature token with flying."

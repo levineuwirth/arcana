@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voldaren Epicure — `{R}` 1/1 red Vampire.
 //! "When this creature enters, it deals 1 damage to each opponent.
 //! Create a Blood token."

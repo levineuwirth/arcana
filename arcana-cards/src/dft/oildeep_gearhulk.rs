@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oildeep Gearhulk — `{U}{U}{B}{B}` 4/4 Artifact Creature — Construct.
 //!
 //! Oracle:

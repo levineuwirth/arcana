@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vicious Kavu — `{1}{B}{R}` 2/2 black-red creature (Kavu).
 //! "Whenever this creature attacks, it gets +2/+0 until end of turn."
 

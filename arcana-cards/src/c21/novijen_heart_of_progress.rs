@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Novijen, Heart of Progress — nonbasic land (Dissension, 2006).
 //! "{T}: Add {C}." and "{G}{U}, {T}: Put a +1/+1 counter on each
 //! creature that entered the battlefield this turn." The utility

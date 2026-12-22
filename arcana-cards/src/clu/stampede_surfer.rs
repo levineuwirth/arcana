@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stampede Surfer — `{3}{R/G}{R/G}` 4/4 red-green Human Warrior with Haste.
 //! "Whenever this creature attacks, for each opponent, you create a 2/2 green
 //! Boar creature token that's tapped and attacking that opponent."

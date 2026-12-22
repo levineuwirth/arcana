@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cavern Lampad — `{3}{B}` 2/2 Enchantment Creature — Nymph with Intimidate.
 //! Bestow {5}{B}; "Enchanted creature gets +2/+2 and has intimidate."
 

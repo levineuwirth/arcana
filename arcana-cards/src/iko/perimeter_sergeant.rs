@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Perimeter Sergeant — `{2}{W}` 3/2 white Human Soldier. "Whenever this
 //! creature attacks, other Humans you control get +1/+0 until end of turn."
 //! Attack trigger; pump all other friendly Humans +1/+0.

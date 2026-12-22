@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Renegade Rallier — `{1}{G}{W}` 3/2 Human Warrior.
 //! "Revolt — When this creature enters, if a permanent left the battlefield
 //! under your control this turn, return target permanent card with mana value

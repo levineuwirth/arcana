@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nexus of Becoming — `{6}` artifact.
 //! "At the beginning of combat on your turn, draw a card. Then you may
 //! exile an artifact or creature card from your hand. If you do, create a

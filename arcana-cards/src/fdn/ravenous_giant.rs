@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Giant — `{2}{R}{R}` 5/5 red Giant creature.
 //! "At the beginning of your upkeep, this creature deals 1 damage to you."
 

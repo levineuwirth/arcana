@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gadwick, the Wizened — `{X}{U}{U}{U}` 3/3 Legendary Human Wizard.
 //! "When Gadwick enters, draw X cards." and "Whenever you cast a blue
 //! spell, tap target nonland permanent an opponent controls."

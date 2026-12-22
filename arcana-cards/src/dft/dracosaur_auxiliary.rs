@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dracosaur Auxiliary — `{4}{R}{R}` 4/4 red Dinosaur Dragon Mount with
 //! Flying and Haste.
 //!

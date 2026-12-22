@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gyruda, Doom of Depths — `{4}{U/B}{U/B}` 6/6 legendary Demon Kraken.
 //! Companion — even mana values. When Gyruda enters, each player mills four
 //! cards. Put a creature card with an even mana value from among the milled

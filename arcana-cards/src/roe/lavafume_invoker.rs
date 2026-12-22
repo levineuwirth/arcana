@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lavafume Invoker — `{2}{R}` 2/2 Goblin Shaman.
 //! `{8}: Creatures you control get +3/+0 until end of turn.`
 

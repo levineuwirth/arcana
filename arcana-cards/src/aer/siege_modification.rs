@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Siege Modification — `{1}{R}{R}` enchantment — Aura.
 //! "Enchant creature or Vehicle. As long as enchanted permanent is a
 //!  Vehicle, it's a creature in addition to its other types. Enchanted

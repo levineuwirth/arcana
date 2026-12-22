@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shrapnel Slinger — `{1}{R}` 2/2 red artifact creature. "When this creature
 //! enters, you may sacrifice a creature. When you do, destroy target artifact
 //! an opponent controls."

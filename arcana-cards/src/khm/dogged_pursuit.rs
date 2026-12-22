@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dogged Pursuit — `{3}{B}` enchantment.
 //! "At the beginning of your end step, each opponent loses 1 life and
 //! you gain 1 life."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Asmoranomardicadaistinaculdacar — Legendary 3/3 Human Wizard (B/R),
 //! no printed mana cost. ETB tutors for The Underworld Cookbook by name;
 //! "Sacrifice two Foods: Target creature deals 6 damage to itself."

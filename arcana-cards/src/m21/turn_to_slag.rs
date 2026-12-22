@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Turn to Slag — `{3}{R}{R}` sorcery. "Turn to Slag deals 5 damage to
 //! target creature. Destroy all Equipment attached to that creature."
 

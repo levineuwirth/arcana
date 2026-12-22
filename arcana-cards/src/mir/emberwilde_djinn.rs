@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emberwilde Djinn — `{2}{R}{R}` 5/4 Djinn with Flying.
 //! "At the beginning of each player's upkeep, that player may pay {R}{R} or
 //! 2 life. If the player does, they gain control of this creature."

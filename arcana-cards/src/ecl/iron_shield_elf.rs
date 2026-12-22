@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iron-Shield Elf — `{1}{B}` 3/1 Elf Warrior.
 //! `Discard a card: This creature gains indestructible until end of turn. Tap it.`
 //! GAP: "Discard a card" (not self) as cost — discard_self used as approximation.

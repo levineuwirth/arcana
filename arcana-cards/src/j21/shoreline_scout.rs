@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shoreline Scout — `{U}` 1/1 Merfolk Scout.
 //! "When Shoreline Scout enters the battlefield, you may exile a Merfolk card
 //! or a land card from your hand. If you do, conjure a card named Tropical

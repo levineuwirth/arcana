@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Assassin Initiate — `{B}` 1/1 black Human Assassin.
 //! "{1}: This creature gains your choice of flying, deathtouch, or lifelink until end of turn."
 //!

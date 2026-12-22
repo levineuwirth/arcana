@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Creepy Crawler — `{3}{B}` 2/4 Spider.
 //! Menace, reach.
 //! Whenever Creepy Crawler deals combat damage to a player who is afraid of

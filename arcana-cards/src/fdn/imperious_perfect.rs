@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imperious Perfect — `{2}{G}` 2/2 Elf Warrior.
 //! "Other Elves you control get +1/+1." (static anthem — GAP)
 //! "{G}, {T}: Create a 1/1 green Elf Warrior creature token."

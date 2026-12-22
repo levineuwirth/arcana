@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iridescent Drake — `{3}{U}` 2/2 Drake with Flying.
 //! "When this creature enters, put target Aura card from a graveyard
 //!  onto the battlefield under your control attached to this creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Petrahydrox — `{3}{U/R}` 3/3 Weird (red/blue).
 //! "When this creature becomes the target of a spell or ability, return
 //! this creature to its owner's hand."

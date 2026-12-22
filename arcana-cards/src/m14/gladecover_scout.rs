@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gladecover Scout — `{G}` 1/1 Elf Scout with Hexproof.
 //!
 //! # Rules references

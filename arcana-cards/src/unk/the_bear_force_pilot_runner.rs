@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Bear Force Pilot Runner — `{1}{G}` Legendary 2/2 Bear Pilot Gamer.
 //! "When The Bear Force Pilot Runner enters, create a 0/0 colorless Vehicle artifact
 //!  token with flying, 'This creature gets +1/+1 for each Bear you control,' and crew 2."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloudhoof Kirin — `{3}{U}{U}` 4/4 Legendary Kirin Spirit.
 //! Flying.
 //! Whenever you cast a Spirit or Arcane spell, you may have target player

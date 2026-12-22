@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jegantha, the Wellspring — `{4}{R/G}` 5/5 Legendary Creature — Elemental Elk.
 //!
 //! Companion — No card in your starting deck has more than one of the same

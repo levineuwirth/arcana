@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lorehold, the Historian — `{3}{R}{W}` 5/5 Legendary Elder Dragon with
 //! Flying and Haste.
 //! "Each instant and sorcery card in your hand has miracle {2}."

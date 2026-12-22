@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bristling Hydra — `{2}{G}{G}` 4/3 Hydra.
 //! "When this creature enters, you get {E}{E}{E} (three energy counters).
 //!  Pay {E}{E}{E}: Put a +1/+1 counter on this creature. It gains hexproof

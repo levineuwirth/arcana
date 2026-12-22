@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grisly Spectacle — `{2}{B}{B}` instant. "Destroy target nonartifact
 //! creature. Its controller mills cards equal to that creature's
 //! power."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fomori Vault — nonbasic land (March of the Machine, 2023).
 //! "{T}: Add {C}." and "{3}, {T}, Discard a card: Look at the top X cards
 //! of your library, where X is the number of artifacts you control. Put

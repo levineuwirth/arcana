@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tolarian Entrancer — `{1}{U}` 1/1 blue Human Wizard.
 //! "Whenever this creature becomes blocked by a creature, gain control of that creature
 //! at end of combat."

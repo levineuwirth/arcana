@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fathom Fleet Captain — `{1}{B}` 2/1 Human Pirate with Menace.
 //! "Whenever this creature attacks, if you control another nontoken Pirate,
 //! you may pay {2}. If you do, create a 2/2 black Pirate creature token with

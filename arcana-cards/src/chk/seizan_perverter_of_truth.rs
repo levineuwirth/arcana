@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seizan, Perverter of Truth — `{3}{B}{B}` 6/5 Legendary black Demon Spirit.
 //! "At the beginning of each player's upkeep, that player loses 2 life and
 //! draws two cards." Upkeep trigger (any player); that player loses 2 and draws 2.

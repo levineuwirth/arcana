@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Visage of Dread // Dread Osseosaur — `{1}{B}` Artifact.
 //!
 //! Front face (Visage of Dread — Artifact):

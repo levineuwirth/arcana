@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana's Defeat — `{B}` sorcery. Destroy target black creature or
 //! black planeswalker. If that permanent was a Liliana planeswalker,
 //! her controller loses 3 life.

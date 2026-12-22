@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keleth, Sunmane Familiar — `{1}{W}` 1/1 Legendary Horse.
 //! "Whenever a commander you control attacks, put a +1/+1 counter on it."
 //! "Partner"

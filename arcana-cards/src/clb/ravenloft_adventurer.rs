@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenloft Adventurer — `{3}{B}` 3/4 Human Rogue Assassin.
 //! "When this creature enters, you take the initiative."
 //! "If a creature an opponent controls would die, instead exile it and put a

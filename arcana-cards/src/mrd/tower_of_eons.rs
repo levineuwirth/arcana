@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tower of Eons — `{4}` artifact (Mirrodin, 2003).
 //! "{8}, {T}: You gain 10 life."
 

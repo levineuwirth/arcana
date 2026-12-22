@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chrome Companion — `{2}` colorless 2/1 Artifact Creature — Dog.
 //! "Whenever this creature becomes tapped, you gain 1 life."
 //! "{2}, {T}: Put target card from a graveyard on the bottom of its owner's

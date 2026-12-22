@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garbage Elemental — `{4}{R}` 6/5 Elemental.
 //! "Last strike. Battalion — Whenever this creature and at least two
 //! other creatures attack, target creature can't block this turn."

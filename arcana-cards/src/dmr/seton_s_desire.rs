@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seton's Desire — `{2}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2. Threshold — As long
 //!  as there are seven or more cards in your graveyard, all creatures

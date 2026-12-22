@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Immortal Phoenix — `{4}{R}{R}` 5/3 red Creature — Phoenix.
 //! Flying.
 //! When this creature dies, return it to its owner's hand.

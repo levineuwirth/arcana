@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adarkar Unicorn — `{1}{W}{W}` 2/2 Unicorn.
 //! `{T}: Add {U} or {C}{U}. Spend this mana only to pay cumulative upkeep costs.`
 //! GAP: "{U} or {C}{U}" choice mana + "spend only for cumulative upkeep" restriction not expressible; emitting plain {U} mana.

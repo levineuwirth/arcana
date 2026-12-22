@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lukamina, Scorpion Form — `{2}{B}{G}` 4/4 Legendary Scorpion Druid.
 //! Deathtouch. "Lukamina must be blocked if able." "When Lukamina dies, it
 //! unspecializes. If it unspecializes this way, return it to the battlefield

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invading Manticore — `{5}{R}` 4/5 red Creature — Zombie Manticore. "When
 //! this creature enters, amass Zombies 2." (Put two +1/+1 counters on an
 //! Army you control — it's also a Zombie — or create a 0/0 black Zombie Army

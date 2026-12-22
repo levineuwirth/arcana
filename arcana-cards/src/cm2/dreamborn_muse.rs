@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreamborn Muse — `{2}{U}{U}` 2/2 blue Spirit creature.
 //! "At the beginning of each player's upkeep, that player mills X cards,
 //! where X is the number of cards in their hand."

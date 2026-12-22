@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Engine Rat — `{B}` 1/1 Zombie Rat with Deathtouch.
 //! "{5}{B}: Each opponent loses 2 life."
 

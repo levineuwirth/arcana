@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Head of the Homestead — `{3}{G/W}{G/W}` 3/2 green/white Creature — Rabbit
 //! Citizen. "When this creature enters, create two 1/1 white Rabbit creature
 //! tokens."

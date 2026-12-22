@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Samut, Voice of Dissent — `{3}{R}{G}` 3/4 Legendary Human Warrior.
 //! Flash. Double strike, vigilance, haste.
 //! Other creatures you control have haste. (static — GAP)

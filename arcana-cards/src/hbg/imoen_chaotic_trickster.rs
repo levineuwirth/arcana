@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imoen, Chaotic Trickster — `{1}{U}{R}` 3/2 Legendary Human Rogue Wizard.
 //! "Imoen can't be blocked."
 //! "Whenever Imoen deals combat damage to a player, you may exile an instant

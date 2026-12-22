@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Resilient Khenra — `{1}{G}` 2/2 Jackal Wizard.
 //! ETB: target creature gets +X/+X until end of turn, X = this creature's
 //! power. Eternalize {4}{G}{G} (GAP).

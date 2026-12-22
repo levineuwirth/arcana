@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghastly Demise — `{B}` instant. "Destroy target nonblack creature
 //! if its toughness is less than or equal to the number of cards in
 //! your graveyard." The toughness-vs-graveyard-size comparison is

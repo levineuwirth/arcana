@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deduce — `{1}{U}` instant. "Draw a card. Investigate."
 
 use arcana_core::effects::Effect;

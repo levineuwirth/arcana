@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pursued Whale — `{5}{U}{U}` 8/8 Whale.
 //!
 //! Oracle:

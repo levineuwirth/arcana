@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maulfist Doorbuster — `{3}{R}` 4/2 red Human Warrior.
 //! When this creature enters, you get {E}{E} (two energy counters).
 //! Whenever this creature attacks, you may pay {E}. If you do, target creature

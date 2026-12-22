@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Votary of the Conclave — `{W}` 1/1 white Human Soldier. "{2}{G}: Regenerate
 //! this creature."
 

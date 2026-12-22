@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Outcome-blind diagnostic counters (A2.3's D43: one replay of a slow arm-X
 //! block, counting boards, continuous effects and characteristics queries
 //! inside rollouts).

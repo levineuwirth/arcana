@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathknell Berserker — `{1}{B}` 2/2 black Elf Berserker creature.
 //! "When this creature dies, if its power was 3 or greater, create a 2/2 black Zombie
 //! Berserker creature token."

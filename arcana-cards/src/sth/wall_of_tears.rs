@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Tears — `{1}{U}` 0/4 Wall (blue) with Defender.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyswimmer Koi — `{3}{U}` 3/3 blue Fish with Flying.
 //!
 //! Oracle:

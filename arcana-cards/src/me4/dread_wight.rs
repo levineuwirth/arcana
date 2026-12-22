@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dread Wight — `{3}{B}{B}` 3/4 Zombie.
 //! At end of combat, put a paralyzation counter on each creature blocking
 //! or blocked by this creature and tap those creatures. Each doesn't untap

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruination Wurm — vanilla 7/6 red-green creature for `{4}{R}{G}`. Creature — Wurm.
 //! No abilities; pure stats.
 

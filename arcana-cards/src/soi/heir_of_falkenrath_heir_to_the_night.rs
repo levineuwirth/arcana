@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heir of Falkenrath // Heir to the Night — `{1}{B}` Vampire 2/1 (front) /
 //! Vampire Berserker (back, Flying).
 //!

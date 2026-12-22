@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! River of Tears — nonbasic land (Future Sight, 2007).
 //! "{T}: Add {U}. If you played a land this turn, add {B} instead."
 //! GAP: the 'if you played a land this turn, add {B} instead'

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Druid of the Cowl — `{1}{G}` 1/3 green Elf Druid.
 //! "{T}: Add {G}."
 

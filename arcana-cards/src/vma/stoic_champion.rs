@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stoic Champion — `{W}{W}` 2/2 white Human Soldier.
 //! "Whenever a player cycles a card, this creature gets +2/+2 until end of turn."
 //!

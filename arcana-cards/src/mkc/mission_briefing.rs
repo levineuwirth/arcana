@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mission Briefing — `{U}{U}` instant. "Surveil 2, then choose an
 //! instant or sorcery card in your graveyard. You may cast it this turn."
 

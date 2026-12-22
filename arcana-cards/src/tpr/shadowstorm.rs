@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadowstorm — `{R}` sorcery. "Shadowstorm deals 2 damage to each
 //! creature with shadow."
 

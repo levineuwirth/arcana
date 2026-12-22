@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Neurok Hoversail — `{1}` artifact — Equipment.
 //! "Equipped creature has flying. Equip `{2}`."
 //! The Equip half is wired via `with_equip`; the flying half installs an

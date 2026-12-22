@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earth Kingdom Soldier — `{4}{G/W}` 3/4 Human Soldier.
 //! Vigilance.
 //! When this creature enters, put a +1/+1 counter on each of up to two

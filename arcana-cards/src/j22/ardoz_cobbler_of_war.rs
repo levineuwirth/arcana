@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ardoz, Cobbler of War — `{1}{R}` 1/1 Legendary Goblin Shaman.
 //! Haste.
 //! Whenever Ardoz or another creature you control enters, that creature

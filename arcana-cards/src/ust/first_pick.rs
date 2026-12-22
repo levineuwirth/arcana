@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! First Pick — `{3}{G}` instant. "Destroy target artifact or
 //! enchantment. Assemble a Contraption." Contraptions are silver-
 //! border / Un-set; no engine support — best-effort: destroy the

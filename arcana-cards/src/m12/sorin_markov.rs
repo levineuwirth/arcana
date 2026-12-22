@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sorin Markov — `{3}{B}{B}{B}` legendary planeswalker, starting loyalty 4.
 //! Subtype Sorin.
 //!

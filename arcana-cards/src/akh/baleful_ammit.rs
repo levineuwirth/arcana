@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baleful Ammit — `{2}{B}` 4/3 black Crocodile Demon.
 //!
 //! Lifelink.

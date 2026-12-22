@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Markov Blademaster — `{1}{R}{R}` 1/1 Vampire Warrior with Double strike.
 //! "Whenever this creature deals combat damage to a player, put a +1/+1
 //! counter on it."

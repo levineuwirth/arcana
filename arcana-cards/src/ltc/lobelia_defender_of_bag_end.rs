@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lobelia, Defender of Bag End — `{2}{B}` 2/2 Legendary Creature — Halfling
 //! Citizen.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riptide Laboratory — nonbasic land.
 //! "{T}: Add {C}." and "{1}{U}, {T}: Return target Wizard you control to
 //! its owner's hand."

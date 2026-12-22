@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fleeting Image — `{2}{U}` 2/1 Illusion with Flying.
 //! "{1}{U}: Return this creature to its owner's hand."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambuscade Shaman — `{2}{B}` 2/2 Creature — Orc Shaman.
 //! "Whenever this creature or another creature you control enters,
 //! that creature gets +2/+2 until end of turn."

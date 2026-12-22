@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Totem Speaker — `{4}{G}` 3/3 green Creature — Elf Druid.
 //! "Whenever a Beast enters, you may gain 3 life."
 

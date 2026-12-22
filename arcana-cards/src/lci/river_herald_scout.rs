@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! River Herald Scout — `{1}{U}` 1/2 blue Merfolk Scout.
 //! "When this creature enters, it explores."
 

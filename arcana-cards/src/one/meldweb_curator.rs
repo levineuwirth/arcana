@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meldweb Curator — `{3}{U}` 3/4 blue creature. "When this creature enters, put
 //! up to one target instant or sorcery card from your graveyard on top of your
 //! library."

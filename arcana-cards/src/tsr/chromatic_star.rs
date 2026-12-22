@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chromatic Star — `{1}` artifact.
 //! "{1}, {T}, Sacrifice this artifact: Add one mana of any color.
 //! When this artifact is put into a graveyard from the battlefield, draw a

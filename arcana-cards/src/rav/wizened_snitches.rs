@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wizened Snitches — `{3}{U}` 1/3 blue Faerie Rogue.
 //! Flying.
 //! Players play with the top card of their libraries revealed.

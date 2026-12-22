@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vorosh, the Hunter — `{3}{B}{G}{U}` 6/6 Legendary Dragon with Flying.
 //!
 //! Flying

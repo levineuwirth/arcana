@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Go-Shintai of Life's Origin — `{3}{G}` 3/4 Legendary Enchantment Creature — Shrine (G).
 //! {W}{U}{B}{R}{G}, {T}: Return target enchantment card from your graveyard to
 //!   the battlefield.

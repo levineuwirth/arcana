@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tergrid, God of Fright // Tergrid's Lantern
 //!
 //! Front face: Legendary Creature — God, {3}{B}{B}, Menace.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vedalken Certarch — `{U}` 1/1 blue Vedalken Wizard.
 //! "Metalcraft — {T}: Tap target artifact, creature, or land. Activate only
 //! if you control three or more artifacts."

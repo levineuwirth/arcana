@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nebelgast Beguiler — `{4}{W}` 2/5 white Spirit.
 //! "{W}, {T}: Tap target creature."
 

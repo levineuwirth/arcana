@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Giant's Fury — `{1}{R}` sorcery. "Target Giant you control
 //! gets +2/+2 and gains trample until end of turn. Whenever it deals
 //! combat damage to a player this turn, exile that many cards from

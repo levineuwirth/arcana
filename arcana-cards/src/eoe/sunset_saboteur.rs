@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunset Saboteur — `{1}{B}` 4/1 Creature — Human Rogue.
 //!
 //! * Menace.

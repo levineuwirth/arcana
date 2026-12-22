@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ravenous Baboons — `{3}{R}` 2/2 red Monkey creature.
 //! "When this creature enters, destroy target nonbasic land."
 

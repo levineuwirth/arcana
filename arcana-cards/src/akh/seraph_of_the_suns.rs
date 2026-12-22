@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seraph of the Suns — `{5}{W}{W}` 4/4 Angel with Flying and
 //! Indestructible.
 

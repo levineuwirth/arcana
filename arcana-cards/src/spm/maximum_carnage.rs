@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maximum Carnage — `{4}{R}` Enchantment — Saga
 //!
 //! I — Until your next turn, each creature attacks each combat if able and attacks a player

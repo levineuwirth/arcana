@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dominator Drone — `{2}{B}` 3/2 Eldrazi Drone (colorless via Devoid).
 //! Devoid (no color).
 //! Ingest (combat damage to a player → that player exiles top of library).

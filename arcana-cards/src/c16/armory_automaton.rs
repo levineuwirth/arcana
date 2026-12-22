@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armory Automaton — `{3}` 2/2 colorless Artifact Creature — Construct.
 //! "Whenever this creature enters or attacks, you may attach any number of
 //! target Equipment to it."

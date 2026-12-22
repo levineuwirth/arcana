@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jovial Evil — `{2}{B}` sorcery. "Jovial Evil deals X damage to
 //! target opponent, where X is twice the number of white creatures
 //! that player controls."

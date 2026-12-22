@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sludge Strider — `{1}{W}{U}{B}` 3/3 white-blue-black Artifact Creature — Insect.
 //! "Whenever another artifact you control enters or leaves the
 //! battlefield, you may pay {1}. If you do, target player loses 1 life

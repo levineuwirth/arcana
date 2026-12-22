@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Destined Warrior — `{1}{W}{U}{B}` 3/3 Legendary Human Warrior.
 //! First strike, vigilance, menace.
 //! "Cleric, Rogue, Warrior, and Wizard spells you cast cost {1} less to

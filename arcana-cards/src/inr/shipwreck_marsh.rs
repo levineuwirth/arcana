@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shipwreck Marsh — nonbasic land (Midnight Hunt slow land).
 //! "This land enters tapped unless you control two or more other
 //! lands." and "{T}: Add {U} or {B}." The two-color mana choice is

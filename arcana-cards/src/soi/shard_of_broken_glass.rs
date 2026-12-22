@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shard of Broken Glass — `{1}` artifact — Equipment.
 //! "Equipped creature gets +1/+0.
 //! Whenever equipped creature attacks, you may mill two cards.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orcish Conscripts — `{R}` 2/2 Orc.
 //! "This creature can't attack unless at least two other creatures attack.
 //!  This creature can't block unless at least two other creatures block."

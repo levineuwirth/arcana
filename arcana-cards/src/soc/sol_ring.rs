@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sol Ring — `{1}` artifact.
 //! "{T}: Add {C}{C}." A single mana ability whose effect carries two
 //! colorless `ManaUnit`s (CR 605.1a — no stack, no target).

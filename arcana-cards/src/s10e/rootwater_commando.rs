@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rootwater Commando — `{2}{U}` 2/2 Merfolk with Islandwalk.
 //! Nemesis common; a blue merfolk that can't be blocked as long
 //! as the defending player controls an Island.

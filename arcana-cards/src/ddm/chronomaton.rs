@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chronomaton — `{1}` 1/1 Artifact Creature — Golem.
 //! `{1}, {T}: Put a +1/+1 counter on this creature.`
 

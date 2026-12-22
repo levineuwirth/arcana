@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diffusion Sliver — `{1}{U}` 1/1 blue Sliver.
 //! "Whenever a Sliver creature you control becomes the target of a spell
 //! or ability an opponent controls, counter that spell or ability unless

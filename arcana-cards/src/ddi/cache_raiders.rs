@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cache Raiders — `{3}{U}{U}` 4/4 blue Merfolk Rogue.
 //! "At the beginning of your upkeep, return a permanent you control to its owner's hand."
 

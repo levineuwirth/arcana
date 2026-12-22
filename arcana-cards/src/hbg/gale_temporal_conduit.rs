@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gale, Temporal Conduit — `{3}{U}{U}` 4/5 legendary blue creature.
 //! "Whenever you cast an instant or sorcery spell, draw a card, then
 //! discard a card."

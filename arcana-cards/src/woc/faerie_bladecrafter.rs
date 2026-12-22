@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faerie Bladecrafter — {2}{B} 2/2 Faerie Rogue.
 //! Flying. Whenever one or more Faeries you control deal combat damage to a
 //! player, put a +1/+1 counter on it. When it dies, each opponent loses X life

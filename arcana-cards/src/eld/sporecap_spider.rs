@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sporecap Spider — `{2}{G}` 1/5 Spider with Reach.
 //! A green spider that can block creatures with flying,
 //! representing its web-spinning ability to catch aerial threats.

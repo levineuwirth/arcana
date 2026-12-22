@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Descent of the Dragons — `{4}{R}{R}` sorcery. "Destroy any number
 //! of target creatures. For each creature destroyed this way, its
 //! controller creates a 4/4 red Dragon creature token with flying."

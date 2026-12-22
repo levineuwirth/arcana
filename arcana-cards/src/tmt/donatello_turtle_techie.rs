@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Donatello, Turtle Techie — `{3}{U}` 3/4 legendary blue creature. "When
 //! Donatello enters, if you control an artifact, draw a card."
 //!

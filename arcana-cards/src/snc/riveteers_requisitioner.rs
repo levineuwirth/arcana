@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riveteers Requisitioner — `{1}{R}` 3/1 Lizard Rogue.
 //! When this creature dies, create a Treasure token.
 //! Blitz {2}{R}. (alternative-cast keyword not in the usable surface — GAP)

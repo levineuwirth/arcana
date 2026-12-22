@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5bk: death replacements apply to every death, and regeneration to
 //! destruction only. Before, only the state-based check consulted them,
 //! so a regeneration shield or an "exile it instead" did nothing against

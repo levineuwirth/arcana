@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defiant Salvager — `{2}{B}` 2/2 black Aetherborn Artificer.
 //! "Sacrifice an artifact or creature: Put a +1/+1 counter on this creature. Activate only as a sorcery."
 //!

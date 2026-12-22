@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Death in the Family — `{1}{B}` instant. "Exile target creature
 //! with mana value 3 or less."
 

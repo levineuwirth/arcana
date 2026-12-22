@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frozen Aether — `{3}{U}` enchantment. "Artifacts, creatures, and
 //! lands your opponents control enter tapped."
 //!

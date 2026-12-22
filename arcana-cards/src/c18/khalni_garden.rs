@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Khalni Garden — nonbasic land.
 //! "This land enters tapped."
 //! "When this land enters, create a 0/1 green Plant creature token."

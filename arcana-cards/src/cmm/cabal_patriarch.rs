@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cabal Patriarch — `{3}{B}{B}{B}` 5/5 Legendary Human Wizard.
 //! "{2}{B}, Sacrifice a creature: Target creature gets -2/-2 until end of turn."
 //! "{2}{B}, Exile a creature card from your graveyard: Target creature gets

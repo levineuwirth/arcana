@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Finishing Blow — `{4}{B}` instant. "Destroy target creature or
 //! planeswalker."
 

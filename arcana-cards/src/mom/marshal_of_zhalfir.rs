@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marshal of Zhalfir — `{W}{U}` 2/2 Human Knight.
 //! "{W}{U}, {T}: Tap another target creature."
 //! The "Other Knights you control get +1/+1" anthem static is GAP'd.

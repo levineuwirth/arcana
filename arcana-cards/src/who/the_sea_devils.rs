@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Sea Devils — `{2}{G}` Enchantment — Saga (green).
 //! I, II — Create a 2/2 green Alien Salamander creature token with islandwalk.
 //! III — Until end of turn, whenever a Salamander deals combat damage to a player, it deals

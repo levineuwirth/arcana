@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tenza, Godo's Maul — `{3}` legendary artifact — Equipment
 //! (Betrayers of Kamigawa, 2005). "Equipped creature gets +1/+1. As
 //! long as it's legendary, it gets an additional +2/+2. As long as

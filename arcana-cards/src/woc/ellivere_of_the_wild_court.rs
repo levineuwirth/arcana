@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ellivere of the Wild Court — `{2}{G}{W}` 4/4 Legendary Human Knight.
 //! "Whenever Ellivere enters or attacks, create a Virtuous Role token
 //!  attached to another target creature you control."

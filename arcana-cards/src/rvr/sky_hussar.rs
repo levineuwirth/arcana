@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sky Hussar — `{3}{W}{U}` 4/3 Human Knight with Flying.
 //! "When this creature enters, untap all creatures you control.
 //!  Forecast — Tap two untapped white and/or blue creatures you control,

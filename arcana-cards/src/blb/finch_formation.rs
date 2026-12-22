@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Finch Formation — `{2}{U}` 2/2 Bird Scout with Flying.
 //! "When this creature enters, target creature you control gains flying
 //! until end of turn."

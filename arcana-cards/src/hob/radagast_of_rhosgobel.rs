@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radagast of Rhosgobel — `{2}{G}{G}` 2/5 Legendary Avatar Wizard.
 //! "The first creature spell you cast each turn costs {2} less to cast and can
 //! be cast as though it had flash."

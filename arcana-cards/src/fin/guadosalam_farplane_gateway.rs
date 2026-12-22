@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guadosalam, Farplane Gateway — Land — Town (Final Fantasy).
 //! "This land enters tapped." and "{T}: Add {G} or {U}." The tapland
 //! shape: `EntersWithSpec::Tapped` plus a two-color mana choice

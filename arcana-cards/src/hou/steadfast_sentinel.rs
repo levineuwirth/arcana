@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steadfast Sentinel — `{3}{W}` 2/3 Human Cleric with Vigilance.
 //! Eternalize {4}{W}{W} (GAP: not a supported keyword variant; the
 //! graveyard-activated token-copy mechanic is not expressible here).

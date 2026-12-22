@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambergris, Agent of Balance — `{2}{R}{G}` 4/3 Legendary Dwarf Cleric.
 //! Haste.
 //! Whenever Ambergris attacks, you may discard your hand and draw two cards.

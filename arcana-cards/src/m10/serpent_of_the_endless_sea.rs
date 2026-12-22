@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serpent of the Endless Sea — `{4}{U}` */* Serpent.
 //! "Serpent of the Endless Sea's power and toughness are each equal to the
 //!  number of Islands you control.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ichor Wellspring — `{2}` artifact.
 //! "When this artifact enters or is put into a graveyard from the
 //! battlefield, draw a card."

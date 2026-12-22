@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brokers Hideout — nonbasic land. "When this land enters, sacrifice
 //! it. When you do, search your library for a basic Forest, Plains, or
 //! Island card, put it onto the battlefield tapped, then shuffle and

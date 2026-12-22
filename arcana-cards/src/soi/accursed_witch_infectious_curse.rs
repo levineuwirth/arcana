@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Accursed Witch // Infectious Curse — `{3}{B}` Human Shaman creature 4/2.
 //! Spells your opponents cast that target this creature cost {1} less to cast.
 //! When this creature dies, return it to the battlefield transformed under

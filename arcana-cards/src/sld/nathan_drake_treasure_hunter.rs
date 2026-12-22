@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nathan Drake, Treasure Hunter — `{U}{B}{R}` 3/2 Legendary Creature — Human Rogue.
 //! First strike.
 //! "You may spend mana as though it were mana of any color to cast spells you

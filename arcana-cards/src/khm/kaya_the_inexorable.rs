@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaya the Inexorable — `{3}{W}{B}` Legendary Planeswalker — Kaya, starting loyalty 5.
 //! +1: Put a ghostform counter on up to one target nontoken creature; it gains a leaves-the-battle
 //!     return ability. IMPLEMENTED — the named "ghostform" counter is added; the conferred

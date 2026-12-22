@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Survivor of the Unseen — `{2}{U}` 2/1 Human Wizard.
 //!
 //! Oracle:

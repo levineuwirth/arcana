@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kiora's Dambreaker — `{5}{U}` 5/6 blue Creature — Leviathan.
 //! "When this creature enters, proliferate."
 

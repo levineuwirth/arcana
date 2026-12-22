@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Smokespew Invoker — `{2}{B}` 3/1 black Zombie Mutant.
 //! `{7}{B}: Target creature gets -3/-3 until end of turn.`
 

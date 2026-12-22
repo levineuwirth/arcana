@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Suspicions — `{2}{B}{B}` enchantment.
 //! "At the beginning of each opponent's upkeep, that player loses X
 //! life, where X is the number of cards in that player's hand minus the

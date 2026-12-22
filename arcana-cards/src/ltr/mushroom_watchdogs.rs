@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mushroom Watchdogs — `{1}{G}` 2/2 green Dog.
 //! "Sacrifice a Food: Put a +1/+1 counter on this creature. It gains
 //! vigilance until end of turn. Activate only as a sorcery."

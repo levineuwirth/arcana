@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Starscape Cleric — `{1}{B}` 2/1 Bat Cleric with Flying.
 //! "Whenever you gain life, each opponent loses 1 life."
 //! Offspring {2}{B} (additional-cost — GAP) and "can't block" (static — GAP).

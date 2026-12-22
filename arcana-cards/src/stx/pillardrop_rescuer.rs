@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pillardrop Rescuer — `{4}{W}` 2/2 Spirit Cleric with Flying.
 //!
 //! Oracle:

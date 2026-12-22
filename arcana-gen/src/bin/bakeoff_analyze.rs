@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! `cargo run -p arcana-gen --bin bakeoff_analyze` — analyzer CLI.
 //!
 //! Reads a JSONL run file written by the `bakeoff` binary and emits

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mad Auntie — `{2}{B}` 2/2 Creature — Goblin Shaman.
 //! Other Goblin creatures you control get +1/+1. (Static anthem —
 //! GAP'd: a pure continuous P/T boost is not expressible here.)

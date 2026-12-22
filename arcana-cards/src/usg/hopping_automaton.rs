@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hopping Automaton — `{3}` 2/2 colorless Artifact Creature — Construct.
 //! `{0}: This creature gets -1/-1 and gains flying until end of turn.`
 

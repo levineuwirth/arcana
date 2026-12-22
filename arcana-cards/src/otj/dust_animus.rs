@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dust Animus — `{1}{W}` 2/3 Creature — Spirit with Flying.
 //!
 //! Oracle text:

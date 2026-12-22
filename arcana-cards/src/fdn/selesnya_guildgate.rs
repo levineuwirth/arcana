@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selesnya Guildgate — nonbasic land, subtype Gate (Return to
 //! Ravnica). "This land enters tapped." and "{T}: Add {G} or {W}."
 //! Enters-tapped via `EntersWithSpec::Tapped`; the two-color mana

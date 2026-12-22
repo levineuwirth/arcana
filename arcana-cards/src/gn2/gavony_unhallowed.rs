@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gavony Unhallowed — `{3}{B}` 2/4 black Zombie. "Whenever another creature you
 //! control dies, put a +1/+1 counter on this creature."
 //! ZoneChange(BF->GY) trigger for your creatures.

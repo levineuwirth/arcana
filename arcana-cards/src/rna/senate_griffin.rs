@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Senate Griffin — `{2}{W/U}{W/U}` 3/2 Griffin.
 //! Flying.
 //! When this creature enters, scry 1.

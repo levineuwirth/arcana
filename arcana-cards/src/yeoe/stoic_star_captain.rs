@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stoic Star-Captain — `{1}{W}` 2/3 Human Pilot (W).
 //! "Each creature you control crews Vehicles and stations permanents as though
 //! its power were 2 greater."

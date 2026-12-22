@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Judge Unworthy — `{1}{W}` instant. "Choose target attacking or
 //! blocking creature. Scry 3, then reveal the top card of your library.
 //! Judge Unworthy deals damage equal to that card's mana value to that

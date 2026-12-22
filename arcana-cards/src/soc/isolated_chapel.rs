@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Isolated Chapel — nonbasic land.
 //! "This land enters tapped unless you control a Plains or a Swamp."
 //! and "{T}: Add {W} or {B}." The two-color mana choice is modeled as

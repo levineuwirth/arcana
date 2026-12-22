@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Trap Door Spider — `{1}{R}{G}` 2/3 red/green Spider.
 //! "{1}{R}{G}, {T}: Exile this creature and target creature without flying that's
 //! attacking you."

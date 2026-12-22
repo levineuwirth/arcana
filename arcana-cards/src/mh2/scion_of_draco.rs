@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scion of Draco — `{12}` 4/4 Artifact Creature — Dragon with Flying.
 //!
 //! * Domain — costs {2} less per basic land type among lands you control. GAP: cost

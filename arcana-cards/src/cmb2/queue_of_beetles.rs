@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Queue of Beetles — `{3}{R}` 3/3 Insect with Haste.
 //!
 //! * Haste (keyword).

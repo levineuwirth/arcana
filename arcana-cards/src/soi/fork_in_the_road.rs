@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fork in the Road — `{1}{G}` sorcery. "Search your library for up
 //! to two basic land cards and reveal them. Put one into your hand
 //! and the other into your graveyard. Then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Baleful Beholder — `{4}{B}{B}` 7/5 Beholder.
 //!
 //! When Baleful Beholder enters, choose one —

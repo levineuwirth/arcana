@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonardo, Big Brother — `{2}{W}` 1/3 Legendary Mutant Ninja Turtle.
 //! "Sneak {W}" — GAP (an alternative-cast keyword not in the usable
 //!   KeywordAbility surface; no alternative-cost cast primitive).

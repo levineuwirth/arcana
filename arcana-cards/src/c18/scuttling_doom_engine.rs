@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scuttling Doom Engine — `{6}` 6/6 Artifact Creature — Construct.
 //!
 //! This creature can't be blocked by creatures with power 2 or less.

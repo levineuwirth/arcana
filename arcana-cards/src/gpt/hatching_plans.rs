@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hatching Plans — `{1}{U}` enchantment.
 //! "When this enchantment is put into a graveyard from the battlefield,
 //! draw three cards."

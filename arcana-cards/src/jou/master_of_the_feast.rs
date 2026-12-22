@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Master of the Feast — `{1}{B}{B}` 5/5 Enchantment Creature — Demon with
 //! Flying. "At the beginning of your upkeep, each opponent draws a card."
 

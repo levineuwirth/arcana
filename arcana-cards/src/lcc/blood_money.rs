@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood Money — `{5}{B}{B}` sorcery. Destroy all creatures. For each
 //! nontoken creature destroyed this way, create a tapped Treasure
 //! token.

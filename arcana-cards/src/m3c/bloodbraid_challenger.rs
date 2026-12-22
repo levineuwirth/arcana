@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodbraid Challenger — `{3}{R}{G}` 4/3 Elf Berserker with Haste.
 //! Cascade and Escape are cast-time mechanics not in the usable
 //! KeywordAbility surface for this card class.

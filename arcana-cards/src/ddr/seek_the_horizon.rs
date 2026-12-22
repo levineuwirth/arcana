@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seek the Horizon — `{3}{G}` sorcery. "Search your library for up to
 //! three basic land cards, reveal them, put them into your hand, then
 //! shuffle."

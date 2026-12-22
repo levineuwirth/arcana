@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reprisal — `{1}{W}` instant. "Destroy target creature with power
 //! 4 or greater. It can't be regenerated." GAP: 'can't be regenerated'
 //! rider not in catalog.

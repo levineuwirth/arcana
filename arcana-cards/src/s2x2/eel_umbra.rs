@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eel Umbra — `{1}{U}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets +1/+1. Umbra armor (If
 //!  enchanted creature would be destroyed, instead remove all damage from it

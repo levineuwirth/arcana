@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wildwood Scourge — `{X}{G}` 0/0 Hydra. "This creature enters with X
 //! +1/+1 counters on it." "Whenever one or more +1/+1 counters are put on
 //! another non-Hydra creature you control, put a +1/+1 counter on this

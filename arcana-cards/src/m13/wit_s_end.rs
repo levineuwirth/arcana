@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wit's End — `{5}{B}{B}` sorcery. "Target player discards their
 //! hand." Use script::hand_size for dynamic discard count.
 

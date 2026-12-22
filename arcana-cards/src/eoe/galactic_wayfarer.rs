@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Galactic Wayfarer — `{2}{G}` 3/3 green Human Scout creature.
 //! "When this creature enters, create a Lander token."
 

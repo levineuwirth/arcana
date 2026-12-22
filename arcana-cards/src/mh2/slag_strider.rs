@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slag Strider — `{5}{R}{R}` 3/3 Elemental.
 //! "Affinity for artifacts." (GAP: Affinity cost-reduction is not an
 //! available keyword — emitted as no keyword.)

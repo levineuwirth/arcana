@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ponyback Brigade — `{3}{R}{W}{B}` 2/2 Goblin Warrior.
 //! "When this creature enters or is turned face up, create three 1/1 red
 //! Goblin creature tokens."

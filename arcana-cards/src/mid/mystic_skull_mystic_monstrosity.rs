@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mystic Skull // Mystic Monstrosity (transforming DFC, layout "transform")
 //!
 //! Front face: Mystic Skull — {2} Artifact.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Painwracker Oni — `{3}{B}{B}` 5/4 Demon Spirit.
 //! Fear.
 //! At the beginning of your upkeep, sacrifice a creature if you don't

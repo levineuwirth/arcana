@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paradise Mantle — `{0}` artifact — Equipment.
 //! "Equipped creature has \"{T}: Add one mana of any color.\" Equip {1}"
 //! The Equip activation is real; granting an activated mana ability to the

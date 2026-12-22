@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Astrid Peth — `{1}{W}` Legendary 2/2 Human.
 //! "Whenever Astrid Peth enters or attacks, create a Food token."
 //! "Brand-new Sky — Whenever you sacrifice a Clue or Food, Astrid Peth explores."

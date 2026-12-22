@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Biblioplex Assistant — {4} 2/1 Artifact Creature — Gargoyle.
 //! Flying.
 //! When this creature enters, put up to one target instant or sorcery card

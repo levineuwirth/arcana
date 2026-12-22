@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kin-Tree Nurturer — `{2}{B}` 2/1 Human Druid with Lifelink.
 //!
 //! Oracle:

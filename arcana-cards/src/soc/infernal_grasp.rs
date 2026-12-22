@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infernal Grasp — `{1}{B}` instant. "Destroy target creature. You
 //! lose 2 life."
 

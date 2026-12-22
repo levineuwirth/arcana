@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Searing Spear — `{1}{R}` instant. "Searing Spear deals 3 damage to
 //! any target."
 

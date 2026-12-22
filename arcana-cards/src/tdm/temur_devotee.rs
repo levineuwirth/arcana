@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temur Devotee — `{1}{U}` 3/3 Human Druid with Defender.
 //! "{1}: Add {G}, {U}, or {R}. Activate only once each turn." — modeled
 //! as a once-per-turn mana ability. The player's color CHOICE among

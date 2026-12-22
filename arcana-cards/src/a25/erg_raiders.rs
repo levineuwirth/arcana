@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Erg Raiders — `{1}{B}` 2/3 black Human Warrior. "At the beginning of your
 //! end step, if this creature didn't attack this turn, it deals 2 damage to
 //! you unless it came under your control this turn."

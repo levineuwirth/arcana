@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Protector of Gondor — `{3}{W}` 3/3 white Creature — Human Soldier.
 //! "When this creature enters, create a 1/1 white Human Soldier creature token."
 

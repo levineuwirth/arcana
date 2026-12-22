@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra, the Firebrand — `{3}{R}` Legendary Planeswalker — Chandra,
 //! starting loyalty 1. Mono-red.
 //!

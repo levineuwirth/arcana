@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feral Animist — `{1}{R}{G}` 2/1 red/green Goblin Shaman.
 //! "{3}: This creature gets +X/+0 until end of turn, where X is its power."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mona Lisa, Science Geek — `{2}{G}` 1/3 Legendary Creature — Lizard Mutant.
 //! Reach.
 //! {T}: Add X mana of any one color, where X is Mona Lisa's power.

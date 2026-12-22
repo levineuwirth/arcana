@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ivory Gargoyle — `{4}{W}` 2/2 white Gargoyle with Flying.
 //!
 //! * Flying.

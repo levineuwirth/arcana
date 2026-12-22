@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gird for Battle — `{W}` sorcery. Put a +1/+1 counter on each of up
 //! to two target creatures.
 

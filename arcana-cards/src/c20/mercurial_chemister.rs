@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mercurial Chemister — `{3}{U}{R}` 2/3 Human Wizard.
 //!
 //! Oracle:

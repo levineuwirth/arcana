@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defiant Greatmaw — `{2}{G}` 4/5 green Hippo.
 //! ETB: "put two -1/-1 counters on target creature you control."
 //! "Whenever you put one or more -1/-1 counters on this creature, remove a

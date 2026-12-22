@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyroclastic Elemental — `{3}{R}{R}` 5/4 red Elemental.
 //! "{1}{R}{R}: This creature deals 1 damage to target player."
 

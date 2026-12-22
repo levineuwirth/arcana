@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lurrus of the Dream-Den — `{1}{W/B}{W/B}` 3/2 Legendary Cat Nightmare.
 //! * Companion — a deckbuilding restriction / outside-the-game ability;
 //!   GAP (not expressible).

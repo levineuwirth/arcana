@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hound of Urabrask — `{3}{R}{R}` 3/3 Phyrexian.
 //!
 //! Oracle:

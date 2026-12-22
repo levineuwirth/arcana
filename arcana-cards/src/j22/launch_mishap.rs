@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Launch Mishap — `{2}{U}` instant. "Counter target creature or
 //! planeswalker spell. Create a 1/1 colorless Thopter artifact creature
 //! token with flying."

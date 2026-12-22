@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Network Disruptor — `{U}` 1/1 Artifact Creature — Moonfolk Rogue with Flying.
 //! When this creature enters, tap target permanent.
 

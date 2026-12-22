@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yotian Frontliner — `{1}` 1/1 Artifact Creature — Soldier.
 //! Whenever this creature attacks, another target creature you control gets
 //! +1/+1 until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voracious Varmint — `{1}{G}` 2/2 Creature — Varmint.
 //! Vigilance; "{1}, Sacrifice this creature: Destroy target artifact or
 //! enchantment."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Electrostatic Blast — `{1}{R}` instant. "Electrostatic Blast deals
 //! 2 damage to any target. You get a one-time boon with [...]."
 //!

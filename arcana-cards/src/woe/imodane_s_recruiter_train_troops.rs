@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imodane's Recruiter // Train Troops — `{2}{R}` // `{4}{W}` red Adventure creature.
 //! Creature: 2/2 Human Knight. When this creature enters, creatures you control get +1/+0 and haste until end of turn.
 //! Adventure (Train Troops — Sorcery): Create two 2/2 white Knight creature tokens with vigilance.

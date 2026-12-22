@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormsurge Kraken — `{3}{U}{U}` 5/5 Kraken with Hexproof.
 //!
 //! GAP: "Lieutenant — As long as you control your commander, this creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goldnight Redeemer — `{4}{W}{W}` 4/4 Angel with Flying.
 //!
 //! * Flying.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wakening Sun's Avatar — `{5}{W}{W}{W}` 7/7 white Dinosaur Avatar.
 //! "When this creature enters, if you cast it from your hand, destroy all
 //! non-Dinosaur creatures."

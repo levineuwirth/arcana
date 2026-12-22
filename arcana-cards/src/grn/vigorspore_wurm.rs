@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vigorspore Wurm — `{5}{G}` 6/4 green Wurm.
 //! Undergrowth — When this creature enters, target creature gains
 //! vigilance and gets +X/+X until end of turn, where X is the number of

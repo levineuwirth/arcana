@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pillar of War — `{3}` 3/3 Artifact Creature — Golem with Defender.
 //! As long as this creature is enchanted, it can attack as though it didn't
 //! have defender. (Static — GAP'd.)

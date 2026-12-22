@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Naga Oracle — `{3}{U}` 2/4 blue Snake Cleric. "When this creature enters,
 //! surveil 3." ETB trigger; surveil 3.
 

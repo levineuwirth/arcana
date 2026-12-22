@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Odious Trow — `{B/G}` 1/1 Troll.
 //! `{1}{B/G}: Regenerate this creature.`
 

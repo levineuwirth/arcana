@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ondu War Cleric — `{1}{W}` 2/2 white Human Cleric Ally.
 //! Cohort — `{T}, Tap an untapped Ally you control: You gain 2 life.`
 //!

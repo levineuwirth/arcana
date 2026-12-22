@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Graveblade Marauder — `{2}{B}` 1/4 Creature — Human Warrior.
 //! Deathtouch.
 //! "Whenever this creature deals combat damage to a player, that player

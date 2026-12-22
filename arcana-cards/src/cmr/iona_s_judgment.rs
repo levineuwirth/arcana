@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iona's Judgment — `{4}{W}` sorcery. "Exile target creature or
 //! enchantment."
 

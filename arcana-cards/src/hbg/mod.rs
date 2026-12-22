@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! HBG — set module. Auto-created by land_cards.py; add a proper set summary when curating.
 pub mod giant_fire_beetles;
 pub mod ranger_squadron;

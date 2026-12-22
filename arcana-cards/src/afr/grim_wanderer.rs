@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grim Wanderer — `{1}{B}` 5/3 black Goblin Warlock.
 //! Flash.
 //! Tragic Backstory — Cast this spell only if a creature died this turn.

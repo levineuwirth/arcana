@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyrant of Kher Ridges — `{4}{R}{R}` 4/5 Dragon with Flying.
 //! "When this creature enters, it deals 4 damage to any target.
 //!  {R}: This creature gets +1/+0 until end of turn."

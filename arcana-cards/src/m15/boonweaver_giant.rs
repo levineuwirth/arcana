@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boonweaver Giant — `{6}{W}` 4/4 white Giant Monk.
 //! "When this creature enters, you may search your graveyard, hand, and/or library for
 //! an Aura card and put it onto the battlefield attached to this creature. If you search

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quarum Trench Gnomes — `{3}{R}` 1/1 Gnome.
 //! `{T}: If target Plains is tapped for mana, it produces colorless mana instead of white mana.`
 //! GAP: No Effect for modifying mana produced by a specific land permanently.

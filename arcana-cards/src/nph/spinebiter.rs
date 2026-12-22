@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spinebiter — `{4}{G}{G}` 3/4 Creature — Phyrexian Beast with Infect.
 //!
 //! Oracle:

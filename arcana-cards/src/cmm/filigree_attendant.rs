@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Filigree Attendant — `{2}{U}{U}` */3 Artifact Creature — Homunculus.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Galvanic Bombardment — `{R}` instant. Deals X damage to target
 //! creature, X = 2 + cards named Galvanic Bombardment in your
 //! graveyard.

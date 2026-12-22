@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grey Havens Navigator — `{2}{U}` 3/2 Elf Pilot.
 //!
 //! Flash.

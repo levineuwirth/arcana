@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Etched Familiar — `{2}{B}` 3/2 black artifact creature. "When this creature
 //! dies, each opponent loses 2 life and you gain 2 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Magic Bandit — `{3}{B}` 3/2 Legendary Creature — Human Rogue.
 //!
 //! * "When The Magic Bandit deals combat damage to an opponent, exile the top

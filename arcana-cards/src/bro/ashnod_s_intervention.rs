@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashnod's Intervention — `{B}` instant. "Until end of turn, target
 //! creature gets +2/+0 and gains 'When this creature dies or is put into
 //! exile from the battlefield, return it to its owner's hand.'"

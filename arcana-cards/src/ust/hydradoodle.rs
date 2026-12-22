@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hydradoodle — `{X}{X}{G}{G}` 0/0 Creature — Hydra Dog.
 //! Reach, trample.
 //! GAP: "As this creature enters, roll X six-sided dice. This creature enters

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faerie Impostor — `{U}` 2/1 Faerie Rogue with Flying.
 //!
 //! "When this creature enters, sacrifice it unless you return another

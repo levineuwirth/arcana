@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shinka Gatekeeper — `{2}{R}` 3/2 red Ogre Warrior. "Whenever this
 //! creature is dealt damage, it deals that much damage to you."
 

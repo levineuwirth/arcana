@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volcanic Dragon — `{4}{R}{R}` 4/4 Dragon with Flying and Haste.
 //!
 //! # Rules references

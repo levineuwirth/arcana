@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Indomitable Ancients — vanilla 2/10 white creature for `{2}{W}{W}`. A
 //! Treefolk Warrior with no abilities; a massive toughness wall at four mana.
 

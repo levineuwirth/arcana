@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunfall — `{3}{W}{W}` sorcery. "Exile all creatures. Incubate X,
 //! where X is the number of creatures exiled this way."
 

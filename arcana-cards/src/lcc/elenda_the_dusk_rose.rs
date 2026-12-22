@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elenda, the Dusk Rose — `{2}{W}{B}` 1/1 Legendary Vampire Knight.
 //! Lifelink.
 //! Whenever another creature dies, put a +1/+1 counter on Elenda.

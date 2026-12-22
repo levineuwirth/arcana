@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syr Konrad, the Grim — `{3}{B}{B}` 5/4 Legendary Human Knight.
 //!
 //! * Whenever another creature dies, or a creature card is put into a

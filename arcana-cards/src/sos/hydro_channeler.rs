@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hydro-Channeler — `{1}{U}` 1/3 Merfolk Wizard.
 //! "{T}: Add {U}. Spend this mana only to cast an instant or sorcery spell."
 //! "{1}, {T}: Add one mana of any color. Spend this mana only to cast an

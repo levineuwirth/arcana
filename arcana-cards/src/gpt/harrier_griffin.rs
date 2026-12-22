@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harrier Griffin — `{5}{W}` 3/3 Griffin with Flying.
 //! "At the beginning of your upkeep, tap target creature."
 //!

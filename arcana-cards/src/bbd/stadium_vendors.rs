@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stadium Vendors — `{3}{R}` 3/3 red Goblin. "When this creature enters, choose a
 //! player. That player adds two mana of any one color they choose."
 //!

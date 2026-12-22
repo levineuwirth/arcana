@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pyretic Prankster // Glistening Goremonger — `{1}{R}` Devil creature 2/1.
 //! Front face: {3}{B/P}: Transform this creature. Activate only as a sorcery.
 //! ({B/P} can be paid with either {B} or 2 life.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nin, the Pain Artist — `{U}{R}` 1/1 blue/red Legendary Vedalken Wizard.
 //! "{X}{U}{R}, {T}: Nin deals X damage to target creature. That creature's controller
 //! draws X cards."

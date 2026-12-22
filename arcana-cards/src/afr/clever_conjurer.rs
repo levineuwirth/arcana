@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clever Conjurer — `{2}{U}` 2/3 Gnome Wizard.
 //! Mage Hand — `{T}:` Untap target permanent not named Clever Conjurer.
 //! Activate only as a sorcery.

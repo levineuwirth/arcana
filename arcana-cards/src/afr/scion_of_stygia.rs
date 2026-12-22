@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scion of Stygia — `{2}{U}` 2/1 Tiefling Shaman with Flash.
 //! "Cone of Cold — When this creature enters, choose target creature an
 //! opponent controls, then roll a d20. 1–9: Tap that creature. 10–20: Tap

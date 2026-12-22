@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frost Bite — `{R}` snow instant. "Frost Bite deals 2 damage to
 //! target creature or planeswalker. If you control three or more snow
 //! permanents, it deals 3 damage instead." Snow supertype isn't in

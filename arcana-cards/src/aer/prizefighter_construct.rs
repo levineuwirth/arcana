@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prizefighter Construct — vanilla 6/2 colorless artifact creature for `{5}`.
 //! No abilities; pure stats.
 

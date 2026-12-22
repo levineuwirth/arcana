@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirror Entity — `{2}{W}` 1/1 Shapeshifter with Changeling.
 //! "{X}: Until end of turn, creatures you control have base power and
 //! toughness X/X and gain all creature types."

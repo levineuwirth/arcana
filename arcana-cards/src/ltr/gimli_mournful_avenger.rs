@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gimli, Mournful Avenger — `{1}{R}{G}` 3/2 Legendary Dwarf Warrior.
 //! "Gimli has indestructible as long as two or more creatures died under
 //! your control this turn." (conditional static — GAP)

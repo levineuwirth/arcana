@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! End-to-end integration tests for The Hobbit (`hob`) Wave 5 cards,
 //! pinning the 4 audit fixes, the single `behavioral_allowlist` FP, and the
 //! trickiest set mechanics:

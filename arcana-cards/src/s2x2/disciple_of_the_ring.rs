@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disciple of the Ring — `{3}{U}{U}` 3/4 blue Human Wizard.
 //!
 //! Oracle:

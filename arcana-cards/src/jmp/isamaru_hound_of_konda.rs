@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Isamaru, Hound of Konda — vanilla legendary 2/2 white creature for `{W}`.
 //! Dog with no abilities; pure stats.
 

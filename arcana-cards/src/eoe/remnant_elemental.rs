@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Remnant Elemental — `{1}{R}` 0/4 Elemental with Reach.
 //! "Reach
 //!  Landfall — Whenever a land you control enters, this creature gets +2/+0

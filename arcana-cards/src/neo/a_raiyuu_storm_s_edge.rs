@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Raiyuu, Storm's Edge — `{2}{R}{W}` 4/4 Legendary Human Samurai with
 //! First strike.
 //! "Whenever a Samurai or Warrior you control attacks alone, untap it. If it's

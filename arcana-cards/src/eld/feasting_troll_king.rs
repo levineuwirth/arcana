@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feasting Troll King — `{2}{G}{G}{G}{G}` 7/6 Troll Noble with Vigilance,
 //! Trample.
 //! ETB: "if you cast it from your hand, create three Food tokens." The

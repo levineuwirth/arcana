@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sylvan Scavenging — `{1}{G}{G}` enchantment.
 //! "At the beginning of your end step, choose one —
 //! • Put a +1/+1 counter on target creature you control.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rathi Fiend — `{3}{B}` 2/2 Phyrexian Horror Mercenary.
 //! "When this creature enters, each player loses 3 life.
 //!  {3}, {T}: Search your library for a Mercenary permanent card with

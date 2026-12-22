@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambergris, Agent of Tyranny — `{2}{B}{R}` 4/3 Legendary Dwarf Cleric, Haste.
 //! "Whenever Ambergris attacks, you may discard your hand and draw two cards.
 //!  When you do, target creature an opponent controls gets -X/-X until end of

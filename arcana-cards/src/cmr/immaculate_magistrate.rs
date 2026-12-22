@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Immaculate Magistrate — `{3}{G}` 2/2 Creature — Elf Shaman.
 //! `{T}: Put a +1/+1 counter on target creature for each Elf you control.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wellwisher — `{1}{G}` 1/1 Elf.
 //! `{T}: You gain 1 life for each Elf on the battlefield.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teyo, the Shieldmage — `{2}{W}` Legendary Planeswalker — Teyo.
 //! Printed starting loyalty 5 (CR 113.3c). Color white.
 //!

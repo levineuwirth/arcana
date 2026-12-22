@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sky Terror — `{R}{W}` 2/2 red-white Dinosaur with Flying and Menace.
 //!
 //! # Rules references

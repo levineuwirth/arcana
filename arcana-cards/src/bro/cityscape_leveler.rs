@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cityscape Leveler — `{8}` 8/8 Artifact Creature — Construct.
 //! Trample.
 //! "When you cast this spell and whenever this creature attacks, destroy

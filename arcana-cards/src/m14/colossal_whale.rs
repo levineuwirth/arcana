@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colossal Whale — `{5}{U}{U}` 5/5 Creature — Whale.
 //! Islandwalk.
 //! Whenever this creature attacks, you may exile target creature

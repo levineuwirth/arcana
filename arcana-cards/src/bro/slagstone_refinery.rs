@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slagstone Refinery — `{4}` artifact (The Brothers' War, 2022).
 //! "Whenever this artifact or another nontoken artifact you control is
 //! put into a graveyard from the battlefield or is put into exile from

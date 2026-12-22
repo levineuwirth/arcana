@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wingshield Agent — `{2}{U}` 2/3 Human Soldier.
 //! Enters with a shield counter on it.
 //! Whenever this creature attacks, up to one other target creature gains flying

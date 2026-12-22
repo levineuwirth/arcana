@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earth Kingdom Protectors — `{W}` 1/1 Human Soldier Ally.
 //! Vigilance.
 //! "Sacrifice this creature: Another target Ally you control gains

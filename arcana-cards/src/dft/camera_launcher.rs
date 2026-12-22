@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Camera Launcher — `{3}` 2/2 Artifact Creature — Construct.
 //! `Exhaust — {3}: Put a +1/+1 counter on this creature. Create a 1/1 colorless Thopter artifact creature token with flying. (Activate each exhaust ability only once.)`
 //! GAP: "Exhaust" mechanic (activate only once) — no ActivationCost field for once-only; emitting normal activated ability.

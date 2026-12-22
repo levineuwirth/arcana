@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Soothsayer — `{R}` 1/1 red Goblin Shaman.
 //! "{R}, {T}, Sacrifice a Goblin: Red creatures get +1/+1 until end of turn."
 //!

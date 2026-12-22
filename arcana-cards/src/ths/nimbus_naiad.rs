@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nimbus Naiad — `{2}{U}` 2/2 Enchantment Creature — Nymph.
 //!
 //! * Flying.

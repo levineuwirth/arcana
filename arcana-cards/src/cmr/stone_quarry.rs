@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stone Quarry — nonbasic land (Innistrad, 2011).
 //! "This land enters tapped." and "{T}: Add {R} or {W}." The tapland
 //! archetype: `EntersWithSpec::Tapped` plus two mana abilities, one

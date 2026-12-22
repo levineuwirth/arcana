@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Great Desert Prospector — `{4}{W}` 3/2 white Human Artificer. "When this creature
 //! enters, create a tapped Powerstone token for each other creature you control."
 

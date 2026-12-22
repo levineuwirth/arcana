@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frog-Squirrels — `{1}{G}` 2/2 Frog Squirrel with Reach.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syr Elenora, the Discerning — `{3}{U}{U}` */4 Legendary Creature — Human Knight.
 //! "Syr Elenora's power is equal to the number of cards in your hand.
 //!  When Syr Elenora enters, draw a card.

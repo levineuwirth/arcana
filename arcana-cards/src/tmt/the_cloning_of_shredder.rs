@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Cloning of Shredder — `{4}{B}{B}` black Enchantment — Saga.
 //! I — Exile target creature card from your graveyard. Create a token that's a copy of it,
 //!   except it isn't legendary and is a Mutant in addition to its other types.

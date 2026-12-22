@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thalakos Dreamsower — `{2}{U}` 1/1 Thalakos Wizard.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magic 2011 (M11) — 2010. Canonical printing for Typhoid Rats
 //! (Deathtouch wiring) and Preordain (sequential multi-effect
 //! resolution: Scry 2 then draw).

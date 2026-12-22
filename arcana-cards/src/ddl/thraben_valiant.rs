@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thraben Valiant — `{1}{W}` 2/1 Human Soldier with Vigilance.
 //! A white human soldier that attacks without tapping, always
 //! remaining ready to block.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Colossal Badger // Dig Deep — `{5}{G}` // `{1}{G}` green Adventure creature.
 //! Creature: 6/5 Badger. When this creature enters, you gain 3 life.
 //! Adventure (Dig Deep — Sorcery): Choose target creature. Mill four cards, then put a +1/+1 counter

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Takeno's Cavalry — `{3}{W}` 1/1 Human Samurai Archer with Bushido 1.
 //! "{T}: This creature deals 1 damage to target attacking or blocking
 //! Spirit."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kitsune Loreweaver — `{1}{W}` 2/1 Fox Cleric.
 //! `{1}{W}: This creature gets +0/+X until end of turn, where X is the number of cards in your hand.`
 

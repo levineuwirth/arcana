@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctum Seeker — `{2}{B}{B}` 3/4 black Vampire Knight.
 //! "Whenever a Vampire you control attacks, each opponent loses 1 life and you gain 1 life."
 

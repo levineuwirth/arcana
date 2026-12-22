@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Death's Duet — `{2}{B}` sorcery. "Return two target creature
 //! cards from your graveyard to your hand."
 

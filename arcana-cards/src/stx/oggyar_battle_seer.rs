@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oggyar Battle-Seer — `{3}{U}{R}` 3/4 Ogre Shaman.
 //!
 //! Haste.

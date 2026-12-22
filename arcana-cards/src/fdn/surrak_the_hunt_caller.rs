@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surrak, the Hunt Caller — `{2}{G}{G}` 5/4 Legendary green Human Warrior.
 //!
 //! "Formidable — At the beginning of combat on your turn, if creatures you

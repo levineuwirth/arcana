@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kill-Zone Acrobat — `{2}{B}` 3/2 Human Soldier.
 //! "Whenever this creature attacks, you may sacrifice another creature
 //! or artifact. If you do, this creature gains flying until end of

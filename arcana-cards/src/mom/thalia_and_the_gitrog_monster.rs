@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thalia and The Gitrog Monster — `{1}{W}{B}{G}` 4/4 Legendary Creature —
 //! Human Frog Horror.
 //! First strike, deathtouch.

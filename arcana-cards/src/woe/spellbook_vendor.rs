@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spellbook Vendor — `{1}{W}` 2/2 white Human Peasant with Vigilance.
 //! "At the beginning of combat on your turn, you may pay {1}. When you
 //! do, create a Sorcerer Role token attached to target creature you

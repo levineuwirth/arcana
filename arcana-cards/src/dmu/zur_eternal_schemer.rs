@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zur, Eternal Schemer — `{W}{U}{B}` 1/4 Legendary Creature —
 //! Human Wizard.
 //!

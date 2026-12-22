@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xantcha, Sleeper Agent — `{1}{B}{R}` 5/5 Legendary Phyrexian Minion.
 //! Enters under an opponent's control; attacks each combat if able and can't
 //! attack its owner; {3}: Xantcha's controller loses 2 life and you draw a

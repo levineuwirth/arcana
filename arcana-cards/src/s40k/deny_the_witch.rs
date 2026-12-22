@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deny the Witch — `{1}{W}{U}{B}` instant. Counter target spell,
 //! activated ability, or triggered ability. Its controller loses life
 //! equal to the number of creatures you control.

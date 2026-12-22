@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Curio Vendor — vanilla 2/1 blue creature for `{1}{U}`.
 //! Vedalken with no abilities; pure stats.
 

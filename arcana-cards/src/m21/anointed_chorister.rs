@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anointed Chorister — `{W}` 1/1 Human Cleric with Lifelink.
 //!
 //! Lifelink

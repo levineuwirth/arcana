@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blade Instructor — `{2}{W}` 3/1 Human Soldier with Mentor.
 //! Guilds of Ravnica common; a three-mana white creature that places
 //! +1/+1 counters on weaker attackers via Mentor.

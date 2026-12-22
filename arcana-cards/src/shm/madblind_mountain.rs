@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Madblind Mountain — nonbasic land, subtype Mountain.
 //! "({T}: Add {R}.)", "This land enters tapped.", and "{R}, {T}:
 //! Shuffle your library. Activate only if you control two or more

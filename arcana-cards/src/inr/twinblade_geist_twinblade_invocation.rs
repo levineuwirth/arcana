@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twinblade Geist // Twinblade Invocation
 //!
 //! Front face: {1}{W} Creature — Spirit Warrior 1/1, Double strike.

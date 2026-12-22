@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undying Evil — `{B}` instant. Target creature gains undying until
 //! end of turn. (Granted via GrantKeyword Undying.)
 

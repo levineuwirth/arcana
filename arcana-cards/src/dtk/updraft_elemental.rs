@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Updraft Elemental — `{2}{U}` 1/4 Elemental with Flying.
 //!
 //! # Rules references

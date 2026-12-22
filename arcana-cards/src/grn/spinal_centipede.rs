@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spinal Centipede — `{2}{B}` 3/2 black Insect. "When this creature dies, put a
 //! +1/+1 counter on target creature you control."
 

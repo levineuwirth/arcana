@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The [`Action`] enum — every decision a player can make, expressed as
 //! data.
 //!

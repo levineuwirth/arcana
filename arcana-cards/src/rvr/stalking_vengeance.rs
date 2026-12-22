@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stalking Vengeance — `{5}{R}{R}` 5/5 Avatar with Haste.
 //! "Whenever another creature you control dies, it deals damage equal to its
 //! power to target player or planeswalker."

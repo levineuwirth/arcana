@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yuki-Onna — `{3}{R}` 3/1 Spirit.
 //! When this creature enters, destroy target artifact.
 //! Whenever you cast a Spirit or Arcane spell, you may return this

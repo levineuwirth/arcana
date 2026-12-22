@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hana Kami — `{G}` 1/1 green Spirit.
 //! `{1}{G}, Sacrifice this creature: Return target Arcane card from
 //! your graveyard to your hand.`

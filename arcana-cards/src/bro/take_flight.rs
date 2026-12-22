@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Take Flight — `{3}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+0 and has flying and
 //! \"Whenever this creature attacks, draw a card.\""

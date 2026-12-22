@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viridian Zealot — `{G}{G}` 2/1 green Elf Warrior.
 //! `{1}{G}, Sacrifice this creature: Destroy target artifact or enchantment.`
 

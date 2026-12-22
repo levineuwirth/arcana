@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weirding Wood — `{2}{G}` enchantment — Aura.
 //! "Enchant land. When this Aura enters, investigate. Enchanted land has
 //!  \"{T}: Add two mana of any one color.\""

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonin Warleader — `{2}{W}{W}` 4/4 white Cat Soldier. "Whenever this
 //! creature attacks, create two 1/1 white Cat creature tokens with lifelink
 //! that are tapped and attacking."

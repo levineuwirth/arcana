@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shatter the Oath — `{3}{B}{B}` sorcery. "Destroy target creature or
 //! enchantment. Create a Wicked Role token attached to up to one
 //! target creature you control." Role tokens / aura-attachment isn't

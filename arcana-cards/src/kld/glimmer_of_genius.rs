@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glimmer of Genius — `{3}{U}` instant. "Scry 2, then draw two
 //! cards. You get {E}{E} (two energy counters)."
 

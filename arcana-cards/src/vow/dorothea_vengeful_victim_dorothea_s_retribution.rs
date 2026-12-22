@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dorothea, Vengeful Victim // Dorothea's Retribution
 //! {W}{U} Legendary Creature — Spirit (4/4) / Enchantment — Aura
 //! Front: Flying. When Dorothea attacks or blocks, sacrifice it at end of combat.

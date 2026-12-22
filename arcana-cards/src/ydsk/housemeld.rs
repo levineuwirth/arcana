@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Housemeld — `{2}{U}{U}` sorcery. "Exile target creature. The
 //! exiled card perpetually becomes an enchantment. At the beginning
 //! of your next end step, put it onto the battlefield under your

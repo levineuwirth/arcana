@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exquisite Blood — `{4}{B}` enchantment.
 //! "Whenever an opponent loses life, you gain that much life."
 

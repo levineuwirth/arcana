@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcane Epiphany — `{3}{U}{U}` instant.
 //! "This spell costs {1} less to cast if you control a Wizard.
 //! Draw three cards."

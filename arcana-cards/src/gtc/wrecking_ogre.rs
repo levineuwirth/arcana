@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrecking Ogre — `{4}{R}` 3/3 Ogre Warrior with Double strike.
 //! Bloodrush — `{3}{R}{R}, Discard this card: Target attacking creature
 //! gets +3/+3 and gains double strike until end of turn.` Wired as a

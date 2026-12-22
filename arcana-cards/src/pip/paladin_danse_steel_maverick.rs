@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paladin Danse, Steel Maverick — `{2}{W}` 3/3 Legendary Artifact
 //! Creature — Synth Knight.
 //!

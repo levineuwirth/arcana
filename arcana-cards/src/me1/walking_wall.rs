@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Walking Wall — `{4}` 0/6 Artifact Creature — Wall.
 //! Defender.
 //! {3}: This creature gets +3/-1 until end of turn and can attack this

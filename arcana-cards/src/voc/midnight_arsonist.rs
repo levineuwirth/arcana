@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Midnight Arsonist — `{3}{R}` 3/2 red Vampire.
 //! "When this creature enters, destroy up to X target artifacts without mana abilities, where X
 //! is the number of Vampires you control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Expedition Envoy — vanilla 2/1 white creature for `{W}`.
 //! No abilities; a Human Scout Ally with aggressive stats for one white mana.
 

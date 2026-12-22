@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Redtooth Vanguard — `{1}{G}` 3/1 Elf Warrior with Trample.
 //! "Whenever an enchantment you control enters, you may pay {2}. If you do,
 //! return this card from your graveyard to your hand."

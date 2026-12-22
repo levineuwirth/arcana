@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Calming Licid — `{2}{W}` 2/2 white Licid.
 //!
 //! {W}, {T}: This creature loses this ability and becomes an Aura

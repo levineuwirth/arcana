@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slogurk, the Overslime — `{1}{G}{U}` 3/3 legendary Ooze with Trample.
 //! - Whenever a land card is put into your graveyard from anywhere, put a
 //!   +1/+1 counter on Slogurk.

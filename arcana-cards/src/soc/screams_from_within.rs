@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Screams from Within — `{1}{B}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -1/-1. When enchanted
 //! creature dies, return this card from your graveyard to the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brigid, Who's Seen Some Stuff — `{2}{W}{W}` 3/3 Legendary Kithkin Archer.
 //!
 //! # Rules text

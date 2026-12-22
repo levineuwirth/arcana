@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrapyard Salvo — `{1}{R}{R}` sorcery. "Scrapyard Salvo deals
 //! damage to target player or planeswalker equal to the number of
 //! artifact cards in your graveyard."

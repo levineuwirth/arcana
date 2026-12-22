@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chronic Flooding — `{1}{U}` enchantment — Aura.
 //! "Enchant land. Whenever enchanted land becomes tapped, its controller mills
 //!  three cards."

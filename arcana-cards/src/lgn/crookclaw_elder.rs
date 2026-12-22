@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crookclaw Elder — `{5}{U}` 3/2 Creature — Bird Wizard.
 //!
 //! Flying.

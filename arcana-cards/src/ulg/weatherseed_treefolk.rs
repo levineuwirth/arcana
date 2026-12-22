@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weatherseed Treefolk — `{2}{G}{G}{G}` 5/3 Treefolk with Trample.
 //!
 //! * Trample (keyword).

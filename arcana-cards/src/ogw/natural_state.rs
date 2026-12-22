@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Natural State — `{G}` instant. "Destroy target artifact or
 //! enchantment with mana value 3 or less."
 

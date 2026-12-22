@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riot Devils — vanilla 2/3 red creature for `{2}{R}`.
 //! Devil with no abilities; pure stats.
 

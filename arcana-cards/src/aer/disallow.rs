@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disallow — `{1}{U}{U}` instant. "Counter target spell, activated
 //! ability, or triggered ability." The spell-or-ability target union
 //! is modeled as a choose-one modal (CR 700.2): clause 0 targets a

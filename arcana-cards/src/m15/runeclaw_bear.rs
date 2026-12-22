@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Runeclaw Bear — vanilla 2/2 green creature for `{1}{G}`. No abilities;
 //! pure stats. A functional reprint of Grizzly Bears used across the seed set
 //! for combat and summoning-sickness tests.

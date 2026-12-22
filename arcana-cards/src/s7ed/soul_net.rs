@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Net — `{1}` artifact (Alpha, 1993).
 //! "Whenever a creature dies, you may pay {1}. If you do, you gain 1
 //! life." A creature-dies trigger with an optional mana payment.

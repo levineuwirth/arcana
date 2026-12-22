@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Soldier — `{1}{R}` 2/1 Dwarf Soldier.
 //! "Whenever this creature blocks or becomes blocked by one or more
 //! Orcs, this creature gets +0/+2 until end of turn."

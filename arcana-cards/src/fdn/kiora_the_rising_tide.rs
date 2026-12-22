@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kiora, the Rising Tide — `{2}{U}` 3/2 legendary Merfolk Noble.
 //! "When Kiora enters, draw two cards, then discard two cards."
 //! "Threshold — Whenever Kiora attacks, if there are seven or more cards in

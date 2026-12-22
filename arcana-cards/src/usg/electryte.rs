@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Electryte — `{3}{R}{R}` 3/3 red Trilobite Beast.
 //! "Whenever this creature deals combat damage to defending player,
 //! it deals damage equal to its power to each blocking creature."

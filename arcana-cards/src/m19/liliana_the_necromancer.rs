@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana, the Necromancer — `{3}{B}{B}` Legendary Planeswalker — Liliana.
 //! Color B. Starting loyalty 5.
 //!

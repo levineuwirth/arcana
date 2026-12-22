@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blademane Baku — `{1}{R}` 1/1 Spirit.
 //! "Whenever you cast a Spirit or Arcane spell, you may put a ki counter
 //! on this creature."

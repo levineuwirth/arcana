@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undergrowth Champion — `{1}{G}{G}` 2/2 green Elemental.
 //! If damage would be dealt to it while it has a +1/+1 counter, prevent that
 //! damage and remove a counter instead (replacement — GAP'd). Landfall —

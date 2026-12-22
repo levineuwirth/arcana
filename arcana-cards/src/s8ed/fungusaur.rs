@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fungusaur — `{3}{G}` 2/2 green Fungus Dinosaur. "Whenever this creature is
 //! dealt damage, put a +1/+1 counter on it."
 //!

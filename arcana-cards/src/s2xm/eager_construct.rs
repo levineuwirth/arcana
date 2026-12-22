@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eager Construct — `{2}` 2/2 colorless Artifact Creature — Construct.
 //! "When this creature enters, each player may scry 1."
 

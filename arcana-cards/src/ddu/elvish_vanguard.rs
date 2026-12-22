@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Vanguard — `{1}{G}` 1/1 green creature (Elf Warrior).
 //! "Whenever another Elf enters, put a +1/+1 counter on this creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forum Filibuster — `{3}{W}{W}` enchantment.
 //! "At the beginning of your upkeep, create a 2/1 white and black
 //! Inkling creature token with flying. When you do, return up to one

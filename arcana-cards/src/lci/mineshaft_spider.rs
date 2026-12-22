@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mineshaft Spider — `{3}{G}` 3/4 Creature — Spider.
 //!
 //! * Reach.

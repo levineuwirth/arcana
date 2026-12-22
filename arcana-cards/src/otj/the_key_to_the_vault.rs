@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Key to the Vault — `{1}{U}` Legendary artifact — Equipment.
 //! "Whenever equipped creature deals combat damage to a player, look at
 //! that many cards from the top of your library. You may exile a nonland

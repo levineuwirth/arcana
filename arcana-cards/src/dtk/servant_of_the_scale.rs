@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Servant of the Scale — `{G}` 0/0 Human Soldier.
 //!
 //! * "This creature enters with a +1/+1 counter on it." GAP: an

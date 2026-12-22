@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boggart Birth Rite — `{B}` Kindred Sorcery — Goblin. "Return
 //! target Goblin card from your graveyard to your hand."
 

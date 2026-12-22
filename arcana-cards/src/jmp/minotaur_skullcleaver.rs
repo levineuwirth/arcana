@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minotaur Skullcleaver — `{2}{R}` 2/2 Minotaur Berserker with Haste.
 //! "When this creature enters, it gets +2/+0 until end of turn."
 

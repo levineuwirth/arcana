@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ayara, Widow of the Realm // Ayara, Furnace Queen
 //!
 //! Front face: Legendary Creature — Elf Noble, 3/3, {1}{B}{B}

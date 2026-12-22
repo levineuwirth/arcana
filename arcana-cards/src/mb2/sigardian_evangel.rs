@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigardian Evangel — `{1}{W}` 3/1 Human Cleric (W).
 //!
 //! * When this enters, conjure a card named Sigardian Evangel into

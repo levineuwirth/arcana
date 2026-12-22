@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deputized Protester — `{2}{R}` 2/1 Human Warrior with Menace.
 //! Melee (Whenever this creature attacks, it gets +1/+1 until end of turn
 //! for each opponent you attacked this combat.)

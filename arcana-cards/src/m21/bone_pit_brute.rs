@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bone Pit Brute — `{4}{R}{R}` 4/5 Cyclops with Menace.
 //! "When this creature enters, target creature gets +4/+0 until end
 //! of turn."

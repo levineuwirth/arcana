@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Face of Divinity — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2. As long as another
 //!  Aura is attached to enchanted creature, it has first strike and

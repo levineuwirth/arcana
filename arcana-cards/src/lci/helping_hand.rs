@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Helping Hand — `{W}` sorcery. "Return target creature card with
 //! mana value 3 or less from your graveyard to the battlefield
 //! tapped." "Enters tapped" rider is not in the catalog; reanimate

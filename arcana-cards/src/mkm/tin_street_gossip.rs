@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tin Street Gossip — `{2}{R}{G}` 4/4 Lizard Advisor.
 //! Vigilance.
 //! {T}: Add {R}{G}. (The restriction "Spend this mana only to cast face-down

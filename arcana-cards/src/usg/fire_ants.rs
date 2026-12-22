@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Ants — `{2}{R}` 2/1 red Insect.
 //! "{T}: This creature deals 1 damage to each other creature without flying."
 

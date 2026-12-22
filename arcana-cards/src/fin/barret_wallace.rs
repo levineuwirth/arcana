@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barret Wallace — `{3}{R}` 4/4 Legendary Human Rebel.
 //! Reach.
 //! Whenever Barret Wallace attacks, it deals damage equal to the number of

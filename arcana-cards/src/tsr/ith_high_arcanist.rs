@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ith, High Arcanist — `{5}{W}{U}` 3/5 Legendary Creature — Human Wizard
 //! (white/blue) with Vigilance.
 //!

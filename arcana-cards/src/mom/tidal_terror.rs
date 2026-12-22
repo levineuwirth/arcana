@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tidal Terror — `{4}{U}{U}` 5/6 Octopus.
 //! Whenever it attacks, you may tap two other untapped creatures you control;
 //! if you do, it can't be blocked this turn.

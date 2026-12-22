@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Commander Mustard — `{3}{R}{W}` 5/5 Legendary Human Soldier with
 //! Vigilance and Trample.
 //! "Other Soldiers you control have vigilance, trample, and haste." (GAP:

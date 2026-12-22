@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Incubation Triformer — `{2}{B}` 3/3 Creature — Phyrexian Cleric.
 //!
 //! * "When Incubation Triformer enters the battlefield, incubate 1." — wired

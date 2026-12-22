@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Charcoal Diamond — `{2}` artifact.
 //! "This artifact enters tapped." and "{T}: Add {B}."
 //! The classic Diamond mana rock: enters-tapped plus a single-color

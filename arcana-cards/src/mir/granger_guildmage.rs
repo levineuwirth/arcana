@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Granger Guildmage — `{G}` 1/1 Human Wizard.
 //! "{R}, {T}: This creature deals 1 damage to any target and 1 damage to
 //!  you."

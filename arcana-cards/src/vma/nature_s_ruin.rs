@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nature's Ruin — `{2}{B}` sorcery. Destroy all green creatures.
 
 use arcana_core::effects::Effect;

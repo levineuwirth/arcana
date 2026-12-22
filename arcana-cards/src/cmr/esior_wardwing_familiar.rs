@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Esior, Wardwing Familiar — `{1}{U}` 1/3 Legendary Bird with Flying.
 //! "Spells your opponents cast that target one or more commanders you
 //!  control cost {3} more to cast."

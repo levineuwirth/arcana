@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Root Spider — `{3}{G}` 2/2 green Creature — Spider.
 //! "Whenever this creature blocks, it gets +1/+0 and gains first strike
 //! until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bone Dragon — `{3}{B}{B}` 5/4 Creature — Dragon Skeleton.
 //!
 //! Oracle:

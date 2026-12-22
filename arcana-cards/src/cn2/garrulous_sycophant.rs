@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garrulous Sycophant — `{2}{B}` 1/4 black Human Advisor creature.
 //! "At the beginning of your end step, if you're the monarch, each opponent loses 1 life
 //! and you gain 1 life."

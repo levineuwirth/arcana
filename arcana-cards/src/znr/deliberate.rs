@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deliberate — `{1}{U}` instant. "Scry 2, then draw a card."
 
 use arcana_core::effects::Effect;

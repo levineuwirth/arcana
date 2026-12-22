@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Genju of the Spires — `{R}` enchantment — Aura.
 //! "Enchant Mountain. {2}: Enchanted Mountain becomes a 6/1 red Spirit
 //!  creature until end of turn. It's still a land. When enchanted Mountain

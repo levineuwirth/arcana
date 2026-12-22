@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! S.N.E.A.K. Dispatcher — `{1}{U}` 2/1 blue Human Spy.
 //! "{2}{U}, {T}: Look at the top card of target player's library. If it
 //! has an Agents of S.N.E.A.K. watermark, you may reveal it and put it

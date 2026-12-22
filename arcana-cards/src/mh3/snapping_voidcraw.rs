@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snapping Voidcraw — `{1}{G}{U}` 1/3 Eldrazi Turtle, Devoid (colorless).
 //! `{T}: Add {C}{C}.`  `{3}{C}, {T}: Draw a card.`
 

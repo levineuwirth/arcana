@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veteran Ghoulcaller — `{1}{B}` 2/2 Human Rogue with Menace.
 //! "Whenever a card in your graveyard is put into your hand, conjure a
 //!  duplicate of that card into your hand." (Conjure — GAP)

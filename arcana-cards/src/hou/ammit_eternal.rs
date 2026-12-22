@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ammit Eternal — `{2}{B}` 5/5 Creature — Zombie Crocodile Demon.
 //!
 //! * "Afflict 3 (Whenever this creature becomes blocked, defending player

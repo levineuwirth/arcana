@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelfire Crusader — `{3}{W}` 2/3 white Human Soldier Knight. "{R}: This
 //! creature gets +1/+0 until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Return to the Light Realms — `{7}{W}{W}` sorcery, "Return all nonland
 //! permanent cards from your graveyard to the battlefield."
 

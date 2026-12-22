@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nature's Will — `{2}{G}{G}` enchantment.
 //! "Whenever one or more creatures you control deal combat damage to a
 //! player, tap all lands that player controls and untap all lands you

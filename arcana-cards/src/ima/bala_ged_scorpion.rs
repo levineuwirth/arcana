@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bala Ged Scorpion — `{3}{B}` 2/3 black Scorpion creature.
 //! "When this creature enters, you may destroy target creature with power 1 or less."
 

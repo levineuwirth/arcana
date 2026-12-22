@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surge of Thoughtweft — `{1}{W}` Kindred Instant — Kithkin.
 //! "Creatures you control get +1/+1 until end of turn. If you
 //! control a Kithkin, draw a card."

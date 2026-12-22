@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adipose Offspring — `{3}{W}` 2/2 Alien.
 //! Emerge {5}{W} — not in the usable keyword surface → GAP'd.
 //! "When this creature enters, create a 2/2 white Alien creature token.

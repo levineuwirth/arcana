@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Spearhunter — `{2}{R}` 2/1 Lizard Warrior with First Strike.
 //!
 //! # Rules references

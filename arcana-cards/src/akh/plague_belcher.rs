@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plague Belcher — `{2}{B}` 5/4 black Zombie Beast.
 //!
 //! * Menace (keyword).

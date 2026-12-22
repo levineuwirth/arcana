@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Specimen Collector — `{4}{U}` 2/1 Vedalken Wizard.
 //! ETB: create a 1/1 green Squirrel and a 0/3 blue Crab.
 //! Dies: create a token that's a copy of target token you control.

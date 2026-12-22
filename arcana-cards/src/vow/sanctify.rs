@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanctify — `{1}{W}` sorcery. "Destroy target artifact or enchantment.
 //! You gain 3 life."
 

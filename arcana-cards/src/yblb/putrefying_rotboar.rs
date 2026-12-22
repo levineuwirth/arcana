@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Putrefying Rotboar — `{2}{B}{B}` 4/5 Elemental Boar with Lifelink.
 //!
 //! * Lifelink (keyword).

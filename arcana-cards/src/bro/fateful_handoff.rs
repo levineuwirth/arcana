@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fateful Handoff — `{3}{B}` sorcery. "Draw cards equal to the mana
 //! value of target artifact or creature you control. An opponent gains
 //! control of that permanent." Reading a permanent's CMC and a permanent

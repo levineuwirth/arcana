@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Secret Door — `{U}` 0/4 Artifact Creature — Wall with Defender.
 //! "{4}{U}: Venture into the dungeon. Activate only as a sorcery."
 //!

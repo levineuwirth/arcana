@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cephalid Facetaker — `{2}{U}` 1/4 Octopus Rogue.
 //! "This creature can't be blocked." (static)
 //! "At the beginning of combat on your turn, you may have this creature

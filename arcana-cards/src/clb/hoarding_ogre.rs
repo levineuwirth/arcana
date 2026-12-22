@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hoarding Ogre — `{3}{R}` 3/3 Ogre.
 //! "Whenever this creature attacks, roll a d20.
 //!  1—9  | Create a Treasure token.

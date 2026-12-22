@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Peerless Samurai — `{1}{R}` 2/1 Human Samurai.
 //! Menace.
 //! Whenever a Samurai or Warrior you control attacks alone, the next spell

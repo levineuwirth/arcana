@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raphael, Fiendish Savior — `{3}{B}{R}` 4/4 Legendary Devil Noble.
 //!
 //! * Flying.

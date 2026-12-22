@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stronghold Rats — `{2}{B}` 2/1 Rat with Shadow.
 //! "Whenever this creature deals combat damage to a player, each player discards
 //! a card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eldrazi Mimic — `{2}` 2/1 colorless Creature — Eldrazi.
 //! "Whenever another colorless creature you control enters, you may change
 //! this creature's base power and toughness to that creature's power and

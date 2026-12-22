@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vedalken Squirrel-Whacker — `{3}{U}` */* Vedalken Guest.
 //!
 //! Oracle (both lines set base P/T from six-sided-die ROLLS — the

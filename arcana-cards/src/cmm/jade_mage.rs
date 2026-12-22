@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jade Mage — `{1}{G}` 2/1 Human Shaman.
 //! `{2}{G}: Create a 1/1 green Saproling creature token.`
 

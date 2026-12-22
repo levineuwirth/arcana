@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soldier of Fortune — `{R}` 1/1 red Human Mercenary.
 //! "{R}, {T}: Target player shuffles their library."
 //! GAP: "Target player shuffles their library" as an isolated effect (not

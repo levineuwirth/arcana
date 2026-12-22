@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taunting Arbormage — `{2}{G}` 2/3 Elf Wizard.
 //! "Kicker {3}. When this creature enters, if it was kicked, all
 //! creatures able to block target creature this turn do so."

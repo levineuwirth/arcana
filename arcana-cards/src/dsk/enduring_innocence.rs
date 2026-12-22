@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Enduring Innocence — `{1}{W}{W}` 2/1 Enchantment Creature — Sheep Glimmer.
 //! Lifelink.
 //! Whenever one or more other creatures you control with power 2 or less enter,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raven Wings — `{2}` artifact — Equipment (Kaldheim).
 //! "Equipped creature gets +1/+0, has flying, and is a Bird in
 //! addition to its other types. Equip {2}."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ty Lee, Artful Acrobat — `{2}{R}` 3/2 legendary Human Performer.
 //!
 //! Rules text:

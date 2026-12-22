@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cautery Sliver — `{R}{W}` 2/2 Sliver.
 //! "All Slivers have '{1}, Sacrifice this permanent: This permanent deals 1
 //!  damage to any target.'"

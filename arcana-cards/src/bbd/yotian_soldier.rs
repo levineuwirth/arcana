@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yotian Soldier — `{3}` 1/4 Artifact Creature — Soldier with Vigilance.
 //! A colorless artifact creature from the Antiquities era; its high
 //! toughness and Vigilance let it attack and still defend.

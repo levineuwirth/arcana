@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Destructive Flow — `{B}{R}{G}` enchantment.
 //! "At the beginning of each player's upkeep, that player sacrifices a
 //! nonbasic land of their choice."

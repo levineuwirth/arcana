@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golem Foundry — `{3}` Artifact.
 //! "Whenever you cast an artifact spell, you may put a charge counter on this artifact.
 //! Remove three charge counters from this artifact: Create a 3/3 colorless Golem artifact creature token."

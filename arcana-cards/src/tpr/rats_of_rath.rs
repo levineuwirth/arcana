@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rats of Rath — `{1}{B}` 2/1 Rat.
 //! `{B}: Destroy target artifact, creature, or land you control.`
 

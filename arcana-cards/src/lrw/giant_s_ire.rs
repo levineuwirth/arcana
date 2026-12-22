@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant's Ire — `{3}{R}` Kindred Sorcery — Giant. "Giant's Ire deals
 //! 4 damage to target player or planeswalker. If you control a Giant,
 //! draw a card." We can target player-or-planeswalker via

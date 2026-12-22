@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiral into Solitude — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack or block. {1}{W},
 //!  Blight 1, Sacrifice this Aura: Exile enchanted creature."

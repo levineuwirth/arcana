@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Immolating Glare — `{1}{W}` instant. "Destroy target attacking
 //! creature."
 

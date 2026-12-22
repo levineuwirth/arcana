@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lys Alana Informant — `{1}{G}` 3/1 green Elf Scout.
 //! "When this creature enters or dies, surveil 1."
 

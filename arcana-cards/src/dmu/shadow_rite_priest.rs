@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadow-Rite Priest — `{1}{B}` 2/2 Creature — Human Cleric.
 //! Other Clerics you control get +1/+1. (GAP: static anthem.)
 //! {3}{B}{B}, {T}, Sacrifice another Cleric: Search your library for a black

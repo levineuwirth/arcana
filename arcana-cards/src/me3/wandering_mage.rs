@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wandering Mage — `{W}{U}{B}` 0/3 Human Cleric Wizard.
 //! Three damage-prevention activated abilities.
 //! - "{W}, Pay 1 life: Prevent the next 2 damage that would be dealt to

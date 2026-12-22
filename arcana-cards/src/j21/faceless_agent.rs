@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faceless Agent — `{3}` 2/2 Shapeshifter.
 //! Changeling.
 //! When Faceless Agent enters the battlefield, seek a creature card of the

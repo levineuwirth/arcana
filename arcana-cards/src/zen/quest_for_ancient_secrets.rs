@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quest for Ancient Secrets — `{U}` enchantment.
 //! "Whenever a card is put into your graveyard from anywhere, you may put a
 //! quest counter on this enchantment."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elder Owyn Lyons — `{2}{W}{U}` 3/3 Legendary Human Knight.
 //! "Artifacts you control have ward {1}."
 //! "When Elder Owyn Lyons enters or dies, return target artifact card from your

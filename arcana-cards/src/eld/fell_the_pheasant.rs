@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fell the Pheasant — `{1}{G}` instant. Deals 5 damage to target creature
 //! with flying. Create a Food token.
 

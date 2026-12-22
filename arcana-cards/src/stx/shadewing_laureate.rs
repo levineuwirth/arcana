@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadewing Laureate — `{W}{W/B}{B}` 2/2 Human Warlock with Flying.
 //!
 //! * Flying.

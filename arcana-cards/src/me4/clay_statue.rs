@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clay Statue — `{4}` 3/1 Artifact Creature — Golem.
 //! `{2}:` Regenerate this creature.
 

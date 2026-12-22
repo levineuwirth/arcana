@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barishi — `{2}{G}{G}` 4/3 green Creature — Elemental.
 //! "When this creature dies, exile it, then shuffle all creature cards from
 //! your graveyard into your library."

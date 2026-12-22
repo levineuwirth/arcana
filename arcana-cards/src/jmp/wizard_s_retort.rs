@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wizard's Retort — `{1}{U}{U}` instant. "This spell costs {1} less to
 //! cast if you control a Wizard. Counter target spell."
 

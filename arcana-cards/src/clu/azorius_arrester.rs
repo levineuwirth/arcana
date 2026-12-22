@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azorius Arrester — `{1}{W}` 2/1 white creature. "When this creature
 //! enters, detain target creature an opponent controls."
 //!

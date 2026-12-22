@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fanatic of Rhonas — `{1}{G}` 1/4 Snake Druid (green).
 //! {T}: Add {G}.
 //! Ferocious — {T}: Add {G}{G}{G}{G}. Activate only if you control a creature

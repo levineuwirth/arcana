@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mesa Enchantress — `{1}{W}{W}` 0/2 white Human Druid.
 //! "Whenever you cast an enchantment spell, you may draw a card."
 

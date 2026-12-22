@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Essence Warden — `{G}` 1/1 Creature — Elf Shaman.
 //! "Whenever another creature enters, you gain 1 life."
 

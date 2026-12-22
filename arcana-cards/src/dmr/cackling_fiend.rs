@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cackling Fiend — `{2}{B}{B}` 2/1 black Creature — Zombie.
 //! "When this creature enters, each opponent discards a card."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spike Feeder — `{1}{G}{G}` 0/0 green Spike.
 //! * Enters with two +1/+1 counters on it (modeled as an ETB trigger that
 //!   adds two +1/+1 counters to itself).

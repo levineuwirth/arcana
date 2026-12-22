@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Castle Garenbrig — ELD utility land. "This land enters tapped unless you
 //! control a Forest" (`EntersWithSpec::TappedUnlessControl`), "{T}: Add {G}",
 //! and "{2}{G}{G}, {T}: Add six {G}. Spend this mana only to cast creature

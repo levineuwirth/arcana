@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grenzo's Rebuttal — `{4}{R}{R}` sorcery. Create a 4/4 red Ogre
 //! creature token. Each player chooses an artifact, a creature, and a
 //! land from the next player's permanents; destroy each chosen.

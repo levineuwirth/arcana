@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fang, Roku's Companion — `{3}{R}{R}` 4/4 Legendary Dragon with Flying.
 //! "Whenever Fang attacks, another target legendary creature you control
 //!  gets +X/+0 until end of turn, where X is Fang's power."

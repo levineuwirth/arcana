@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kellan, the Fae-Blooded // Birthright Boon — `{2}{R}` / `{1}{W}` Adventure
 //!
 //! Creature: `{2}{R}` Legendary Creature — Human Faerie (2/2)

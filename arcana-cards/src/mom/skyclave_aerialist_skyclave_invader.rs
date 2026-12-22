@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyclave Aerialist // Skyclave Invader — `{1}{U}` blue transform creature.
 //! Front: Merfolk Scout 2/1, Flying.
 //!   "{4}{G/P}: Transform this creature. Activate only as a sorcery."

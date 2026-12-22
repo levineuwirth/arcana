@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necroskitter — `{1}{B}{B}` 1/4 Elemental with Wither.
 //!
 //! * Wither (keyword).

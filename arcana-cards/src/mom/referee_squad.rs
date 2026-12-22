@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Referee Squad — `{2}{U}` 2/2 Homunculus with Vigilance.
 //! Convoke (unavailable keyword — GAP'd).
 //! Vigilance

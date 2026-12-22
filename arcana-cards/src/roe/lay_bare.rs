@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lay Bare — `{2}{U}{U}` instant. "Counter target spell. Look at
 //! its controller's hand." We emit the counter; the look-at-hand
 //! information effect isn't in the catalog.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Isleback Spawn — `{5}{U}{U}` 4/8 Kraken.
 //! Shroud.
 //! This creature gets +4/+8 as long as a library has twenty or fewer cards.

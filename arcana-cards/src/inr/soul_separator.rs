@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Separator — `{3}` artifact.
 //! "{5}, {T}, Sacrifice this artifact: Exile target creature card from
 //! your graveyard. Create a token that's a copy of that card, except

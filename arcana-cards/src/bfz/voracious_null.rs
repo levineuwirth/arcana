@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voracious Null — `{2}{B}` 2/2 black Zombie.
 //! "{1}{B}, Sacrifice another creature: Put two +1/+1 counters on this creature. Activate only as a sorcery."
 //!

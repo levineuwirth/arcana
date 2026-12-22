@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wojek Bodyguard — `{2}{R}` 3/3 red Human Soldier.
 //! Mentor.
 //! This creature can't attack or block alone. (Static — GAP, not

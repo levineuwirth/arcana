@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Varchild's Crusader — `{3}{R}` 3/2 red Human Knight.
 //! "{0}: This creature can't be blocked this turn except by Walls. Sacrifice this
 //! creature at the beginning of the next end step."

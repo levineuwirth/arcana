@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greenhilt Trainee — `{3}{G}` 2/3 green Elf Warrior.
 //! "{T}: Target creature gets +4/+4 until end of turn. Activate only if this creature's power
 //! is 4 or greater."

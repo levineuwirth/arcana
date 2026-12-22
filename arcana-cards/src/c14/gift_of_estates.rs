@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gift of Estates — `{1}{W}` sorcery, "If an opponent controls more
 //! lands than you, search your library for up to three Plains cards,
 //! reveal them, put them into your hand, then shuffle."

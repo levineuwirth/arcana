@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirkwood Meditator — `{2}{U}` 2/4 Elf Druid.
 //! "Landfall — Whenever a land you control enters, you may have this
 //! creature's base power and toughness become 4/2 until end of turn."

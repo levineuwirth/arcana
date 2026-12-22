@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cartouche of Ambition — `{2}{B}` enchantment — Aura Cartouche.
 //! "Enchant creature you control. When this Aura enters, you may put a -1/-1
 //!  counter on target creature. Enchanted creature gets +1/+1 and has

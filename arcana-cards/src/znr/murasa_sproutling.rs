@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Murasa Sproutling — `{2}{G}` 3/3 Plant Elemental.
 //! Kicker {1}{G}.
 //! When this creature enters, if it was kicked, return target card with a

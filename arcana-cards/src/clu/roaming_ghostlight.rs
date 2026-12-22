@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roaming Ghostlight — `{3}{U}{U}` 3/2 Spirit with Flying.
 //! "When this creature enters, return up to one target non-Spirit creature to
 //! its owner's hand."

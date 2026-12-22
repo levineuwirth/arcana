@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Laboratory Drudge — `{3}{U}` 3/4 blue Zombie Horror. "At the beginning
 //! of each end step, draw a card if you've cast a spell from a graveyard
 //! or activated an ability of a card in a graveyard this turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Consuming Corruption — `{B}{B}` instant. "Consuming Corruption
 //! deals X damage to target creature or planeswalker and you gain X
 //! life, where X is the number of Swamps you control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ensoul Artifact — `{1}{U}` enchantment — Aura.
 //! "Enchant artifact. Enchanted artifact is a creature with base power and
 //!  toughness 5/5 in addition to its other types."

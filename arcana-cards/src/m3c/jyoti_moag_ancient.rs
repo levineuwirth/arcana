@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jyoti, Moag Ancient — `{2}{G}{U}` 2/4 Legendary Elemental (G/U).
 //!
 //! Oracle:

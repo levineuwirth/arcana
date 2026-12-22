@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wasteland — nonbasic land.
 //! "{T}: Add {C}." and "{T}, Sacrifice this land: Destroy target
 //! nonbasic land."

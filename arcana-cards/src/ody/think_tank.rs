@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Think Tank — `{2}{U}` enchantment (Commander 2015).
 //! "At the beginning of your upkeep, surveil 1."
 

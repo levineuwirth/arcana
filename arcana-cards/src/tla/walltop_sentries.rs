@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Walltop Sentries — `{2}{G}` 2/3 Creature — Human Soldier Ally with
 //! Reach and Deathtouch.
 //! "When this creature dies, if there's a Lesson card in your

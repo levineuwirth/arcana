@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Time Spiral — `{4}{U}{U}` sorcery. "Exile Time Spiral. Each
 //! player shuffles their hand and graveyard into their library, then
 //! draws seven cards. You untap up to six lands."

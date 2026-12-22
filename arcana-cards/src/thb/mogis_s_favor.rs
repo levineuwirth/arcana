@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mogis's Favor — `{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/-1. Escape—{2}{B}, Exile
 //!  two other cards from your graveyard."

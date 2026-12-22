@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brave-Kin Duo — `{W}` 1/1 white Rabbit Mouse.
 //! `{1}, {T}: Target creature gets +1/+1 until end of turn. Activate
 //! only as a sorcery.`

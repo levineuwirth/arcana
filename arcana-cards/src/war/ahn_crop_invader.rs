@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ahn-Crop Invader — `{2}{R}` 2/2 red Zombie Minotaur Warrior.
 //!
 //! Oracle:

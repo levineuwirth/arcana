@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viashino Slaughtermaster — `{1}{R}` 1/1 red Lizard Warrior.
 //! * Double strike (keyword).
 //! * `{B}{G}: This creature gets +1/+1 until end of turn. Activate only once

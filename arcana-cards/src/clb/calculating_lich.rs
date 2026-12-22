@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Calculating Lich — `{4}{B}{B}` 5/5 Creature — Zombie Wizard.
 //! Menace.
 //! Whenever a creature attacks one of your opponents, that player loses 1 life.

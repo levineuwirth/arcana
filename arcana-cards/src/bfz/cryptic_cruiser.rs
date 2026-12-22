@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cryptic Cruiser — `{3}{U}` 3/3 Creature — Eldrazi Processor.
 //! Devoid (this card has no color). "{2}{U}, Put a card an opponent owns from
 //! exile into that player's graveyard: Tap target creature."

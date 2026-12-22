@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alseid of Life's Bounty — `{W}` 1/1 Enchantment Creature — Nymph
 //! with Lifelink.
 //! "{1}, Sacrifice this creature: Target creature or enchantment you

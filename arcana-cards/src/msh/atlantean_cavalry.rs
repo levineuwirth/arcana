@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atlantean Cavalry — `{2}{U}` 3/2 Merfolk Soldier with Vigilance.
 //! "Whenever you draw your second card each turn, put a +1/+1 counter on this
 //! creature."

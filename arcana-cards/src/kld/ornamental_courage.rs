@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ornamental Courage — `{G}` instant. "Untap target creature. It
 //! gets +1/+3 until end of turn."
 

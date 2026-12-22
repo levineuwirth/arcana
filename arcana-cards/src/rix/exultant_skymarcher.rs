@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exultant Skymarcher — `{1}{W}{W}` 2/3 Vampire Soldier with Flying.
 //!
 //! # Rules references

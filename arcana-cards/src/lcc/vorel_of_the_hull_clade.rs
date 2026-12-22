@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vorel of the Hull Clade — `{1}{G}{U}` 1/4 green/blue Legendary Human Merfolk.
 //! `{G}{U}, {T}: Double the number of each kind of counter on target artifact, creature, or land.`
 //! GAP: "double counters of each kind on target" not modeled in engine effect catalog.

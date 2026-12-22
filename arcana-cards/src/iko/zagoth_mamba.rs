@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zagoth Mamba — `{B}` 1/1 black Nightmare Snake.
 //! "Whenever this creature mutates, target creature an opponent controls
 //! gets -2/-2 until end of turn."

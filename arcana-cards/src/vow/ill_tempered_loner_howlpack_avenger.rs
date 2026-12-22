@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ill-Tempered Loner // Howlpack Avenger — `{2}{R}{R}` red Creature — Human Werewolf / Werewolf.
 //!
 //! Front face (Ill-Tempered Loner): 3/3

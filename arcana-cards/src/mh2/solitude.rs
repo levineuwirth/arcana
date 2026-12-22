@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Solitude — `{3}{W}{W}` 3/2 Creature — Elemental Incarnation.
 //! Flash, Lifelink.
 //! When this creature enters, exile up to one other target creature. That

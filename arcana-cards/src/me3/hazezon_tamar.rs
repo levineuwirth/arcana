@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hazezon Tamar — `{4}{R}{G}{W}` 2/4 Legendary Human Warrior.
 //!
 //! When Hazezon enters, create X 1/1 Sand Warrior creature tokens that are

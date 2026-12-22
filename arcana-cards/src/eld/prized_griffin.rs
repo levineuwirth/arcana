@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prized Griffin — `{4}{W}` 3/4 Griffin with Flying.
 //! A solid white flier; above-curve stats with evasion via Flying.
 //!

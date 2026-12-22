@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Edge Rover — `{G}` 2/2 Artifact Creature — Robot Scout with Reach.
 //! "When this creature dies, each player creates a Lander token." The Lander's
 //! printed activated ability (sacrifice to fetch a basic land) is not wired

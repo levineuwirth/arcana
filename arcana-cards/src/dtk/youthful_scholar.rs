@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Youthful Scholar — `{3}{U}` 2/2 blue Human Wizard.
 //! "When this creature dies, draw two cards."
 

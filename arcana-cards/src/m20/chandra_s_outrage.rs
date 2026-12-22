@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra's Outrage — `{2}{R}{R}` instant. "Chandra's Outrage deals
 //! 4 damage to target creature and 2 damage to that creature's
 //! controller."

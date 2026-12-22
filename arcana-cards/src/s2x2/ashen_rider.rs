@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashen Rider — `{4}{W}{W}{B}{B}` 5/5 Archon.
 //! Flying.
 //! "When this creature enters or dies, exile target permanent." (modeled as

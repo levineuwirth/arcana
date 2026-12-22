@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mounted Archers — `{3}{W}` 2/3 Human Soldier Archer.
 //! Reach.
 //! {W}: This creature can block an additional creature this turn.

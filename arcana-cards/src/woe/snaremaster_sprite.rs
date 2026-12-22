@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snaremaster Sprite — `{U}` 1/1 blue Faerie Wizard with Flying.
 //!
 //! * Flying — keyword line.

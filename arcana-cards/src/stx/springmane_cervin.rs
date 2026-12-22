@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Springmane Cervin — `{2}{G}` 3/2 green Elk.
 //! "When this creature enters, you gain 2 life."
 

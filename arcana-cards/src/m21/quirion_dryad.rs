@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quirion Dryad — `{1}{G}` 1/1 Dryad.
 //! "Whenever you cast a spell that's white, blue, black, or red, put
 //! a +1/+1 counter on this creature."

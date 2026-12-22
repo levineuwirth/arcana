@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beza, the Bounding Spring — `{2}{W}{W}` 4/5 legendary white Elemental Elk.
 //! "When Beza enters, create a Treasure token if an opponent controls more
 //! lands than you. You gain 4 life if an opponent has more life than you.

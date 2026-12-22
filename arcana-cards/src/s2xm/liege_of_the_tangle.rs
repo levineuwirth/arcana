@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liege of the Tangle — `{6}{G}{G}` 8/8 Elemental with Trample.
 //! "Whenever this creature deals combat damage to a player, you may choose any number
 //! of target lands you control and put an awakening counter on each of them." We

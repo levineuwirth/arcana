@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormtide Leviathan — `{5}{U}{U}{U}` 8/8 Leviathan.
 //! Islandwalk.
 //! "All lands are Islands in addition to their other types." (static — GAP)

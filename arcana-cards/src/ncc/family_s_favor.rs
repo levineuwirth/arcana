@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Family's Favor — `{2}{G}` enchantment.
 //! "Whenever you attack, put a shield counter on target attacking
 //! creature. Until end of turn, it gains 'Whenever this creature

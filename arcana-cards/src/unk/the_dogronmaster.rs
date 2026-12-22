@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Dogronmaster — `{2}{W}{R}{G}` 3/2 Legendary Dragon Dog with Flying.
 //! Whenever this or another Dragon or Dog enters under your control,
 //! create a token that's a copy of Armadillo Cloak and attach it to that creature.

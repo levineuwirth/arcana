@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Iron Apprentice — `{1}` 0/0 Artifact Creature — Construct.
 //! This creature enters with a +1/+1 counter on it.
 //! When this creature dies, if it had counters on it, put those counters on

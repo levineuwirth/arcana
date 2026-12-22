@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unstickerify — `{W}` enchantment — Aura (Unfinity).
 //! "Enchant permanent. If enchanted permanent isn't a stickered playtest
 //! card, it can't attack or block. (The stickered-card branch is an

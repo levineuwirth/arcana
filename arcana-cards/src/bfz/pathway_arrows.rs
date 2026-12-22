@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pathway Arrows — `{1}` artifact — Equipment.
 //! "Equipped creature has \"{2}, {T}: This creature deals 1 damage to target
 //! creature. If a colorless creature is dealt damage this way, tap it.\"

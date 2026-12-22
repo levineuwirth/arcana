@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ashiok's Skulker — `{4}{U}` 3/5 Nightmare.
 //! `{3}{U}: This creature can't be blocked this turn.`
 //! GAP: No Effect variant for "can't be blocked this turn".

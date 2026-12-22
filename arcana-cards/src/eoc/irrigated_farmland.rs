@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Irrigated Farmland — nonbasic land, subtypes Plains Island.
 //! "({T}: Add {W} or {U}.)" (intrinsic to the basic land types,
 //! wired explicitly here), "This land enters tapped.", and

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathless Behemoth — `{6}` 6/6 Eldrazi. Vigilance.
 //! "Sacrifice two Eldrazi Scions: Return this card from your graveyard to your
 //! hand. Activate only as a sorcery." — graveyard-activated.

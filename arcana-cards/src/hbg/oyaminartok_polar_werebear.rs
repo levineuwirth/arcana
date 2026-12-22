@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oyaminartok, Polar Werebear — `{2}{G}{G}` 4/5 Legendary Giant Bear.
 //! Combat damage to a player → create a Food token.
 //! Static conditional hexproof and the spellbook-draft activation are GAP'd.

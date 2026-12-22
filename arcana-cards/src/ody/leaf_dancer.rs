@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leaf Dancer — `{1}{G}{G}` 2/2 Centaur with Forestwalk.
 //!
 //! # Rules references

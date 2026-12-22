@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Sculptor — `{2}{W}` 1/1 white Human.
 //! "{1}{W}, {T}: Target creature becomes an enchantment and loses all
 //! abilities until a player casts a creature spell."

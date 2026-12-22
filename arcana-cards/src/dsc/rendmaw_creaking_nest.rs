@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rendmaw, Creaking Nest — `{3}{B}{G}` 5/5 Legendary Artifact Creature —
 //! Scarecrow. Menace, reach.
 //! When Rendmaw enters AND whenever you play a card with two or more card types,

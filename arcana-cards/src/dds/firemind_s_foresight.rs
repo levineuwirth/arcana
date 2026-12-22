@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firemind's Foresight — `{5}{U}{R}` instant. "Search your library
 //! for an instant card with mana value 3, reveal it, and put it into
 //! your hand. Then repeat this process for instant cards with mana

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dalkovan Packbeasts — `{2}{W}` 0/4 Ox with Vigilance.
 //! Mobilize 3 — "Whenever this creature attacks, create three tapped
 //! and attacking 1/1 red Warrior creature tokens. Sacrifice them at

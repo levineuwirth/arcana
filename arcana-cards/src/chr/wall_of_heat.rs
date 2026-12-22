@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Heat — `{2}{R}` 2/6 Wall with Defender.
 //!
 //! # Rules references

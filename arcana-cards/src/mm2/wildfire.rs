@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wildfire — `{4}{R}{R}` sorcery. "Each player sacrifices four
 //! lands of their choice. Wildfire deals 4 damage to each creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rain of Embers — `{1}{R}` sorcery. "Rain of Embers deals 1 damage to
 //! each creature and each player."
 

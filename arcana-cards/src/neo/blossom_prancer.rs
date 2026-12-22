@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blossom Prancer — `{3}{G}{G}` 4/4 Creature — Spirit.
 //! Reach.
 //! When this creature enters, look at the top five cards of your

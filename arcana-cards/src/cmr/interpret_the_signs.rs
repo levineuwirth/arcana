@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Interpret the Signs — `{5}{U}` sorcery. Scry 3, then reveal the top
 //! card of your library. Draw cards equal to that card's mana value.
 //! (Cannot inspect a single top-library card's CMC — emit only the

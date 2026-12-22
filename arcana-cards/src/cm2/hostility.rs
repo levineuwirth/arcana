@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hostility — `{3}{R}{R}{R}` 6/6 Elemental Incarnation.
 //!
 //! * Haste.

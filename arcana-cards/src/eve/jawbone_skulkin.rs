@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jawbone Skulkin — `{1}` 1/1 colorless Artifact Creature — Scarecrow.
 //! `{2}: Target red creature gains haste until end of turn.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Filigree Vector — `{3}{W}` 1/1 Artifact Creature — Phyrexian Construct.
 //!
 //! * When this creature enters, put a +1/+1 counter on each of any number of

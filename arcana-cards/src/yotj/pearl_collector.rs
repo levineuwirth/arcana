@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pearl Collector — `{2}{B}` 3/3 Human Warlock.
 //! Deathtouch, Lifelink.
 //! At the beginning of your second main phase, if you gained 4 or more life

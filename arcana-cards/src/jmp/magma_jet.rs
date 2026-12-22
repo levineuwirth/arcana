@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magma Jet — `{1}{R}` instant. "Magma Jet deals 2 damage to any target.
 //! Scry 2."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Act on Impulse — `{2}{R}` sorcery. "Exile the top three cards of
 //! your library. Until end of turn, you may play those cards." The
 //! archetypal impulse-draw: `Effect::ImpulseExile` moves the top three

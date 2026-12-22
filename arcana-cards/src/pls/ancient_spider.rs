@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Spider — `{2}{G}{W}` 2/5 green-white Spider with First Strike and
 //! Reach.
 //!

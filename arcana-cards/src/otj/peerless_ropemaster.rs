@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peerless Ropemaster — `{4}{U}` 4/4 blue Human Rogue.
 //! "When this creature enters, return up to one target tapped creature to its owner's hand."
 

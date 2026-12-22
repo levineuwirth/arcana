@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kavaron Skywarden — `{4}{R}` 4/5 red Kavu Soldier.
 //! Reach.
 //! Void — At the beginning of your end step, if a nonland permanent left the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moggcatcher — `{2}{R}{R}` 2/2 Creature — Human Mercenary.
 //! `{3}, {T}: Search your library for a Goblin permanent card, put it onto the battlefield,
 //!  then shuffle.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Endless Atlas — `{2}` artifact.
 //! "{2}, {T}: Draw a card. Activate only if you control three or more
 //! lands with the same name." The activation precondition is a GAP.

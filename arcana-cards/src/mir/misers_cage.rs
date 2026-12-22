@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Misers' Cage — `{3}` artifact (Mirage, 1996).
 //! "At the beginning of each opponent's upkeep, if that player has
 //! five or more cards in hand, this artifact deals 2 damage to that

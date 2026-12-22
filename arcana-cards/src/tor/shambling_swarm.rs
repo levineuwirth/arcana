@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shambling Swarm — `{1}{B}{B}{B}` 3/3 black Horror. "When this
 //! creature dies, distribute three -1/-1 counters among one, two, or
 //! three target creatures. For each -1/-1 counter you put on a

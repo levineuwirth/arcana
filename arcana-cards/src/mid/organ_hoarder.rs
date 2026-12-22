@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Organ Hoarder — `{3}{U}` 3/2 blue Zombie.
 //! "When this creature enters, look at the top three cards of your
 //! library, then put one of them into your hand and the rest into

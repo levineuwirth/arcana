@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrecking Beast — `{5}{G}{G}` 6/6 Beast with Riot and Trample.
 
 use arcana_core::effects::KeywordAbility;

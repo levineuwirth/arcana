@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ydwen Efreet — `{R}{R}{R}` 3/6 red Creature — Efreet. "Whenever this
 //! creature blocks, flip a coin. If you lose the flip, remove this
 //! creature from combat and it can't block this turn. Creatures it was

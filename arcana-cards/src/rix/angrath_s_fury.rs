@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angrath's Fury — `{3}{B}{R}` sorcery. Destroy target creature; deal
 //! 3 damage to target player or planeswalker; search-for-Angrath rider
 //! is a gap.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! General Traag, Heart of Stone — `{3}{R}{R}` 4/3 Legendary Artifact
 //! Creature — Elemental Soldier. Trample.
 //! "When General Traag enters, you may sacrifice another artifact.

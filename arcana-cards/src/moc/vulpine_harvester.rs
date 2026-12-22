@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vulpine Harvester — `{3}{W}` 3/3 white Phyrexian Fox.
 //! "Whenever one or more Phyrexians you control attack, return target artifact card
 //! from your graveyard to the battlefield if its mana value is less than or equal

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torrent Sculptor // Flamethrower Sonata — MDFC.
 //!
 //! Front: {2}{U}{U} Creature — Merfolk Wizard 2/2, Ward {2}.

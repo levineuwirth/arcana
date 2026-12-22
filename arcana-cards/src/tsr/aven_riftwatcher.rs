@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Riftwatcher — `{2}{W}` 2/3 Bird Rebel Soldier with Flying and
 //! Vanishing 3.
 //! "Flying

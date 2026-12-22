@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trade Route Envoy — `{3}{G}` 4/3 green creature. "When this creature
 //! enters, draw a card if you control a creature with a counter on it. If you
 //! don't draw a card this way, put a +1/+1 counter on this creature."

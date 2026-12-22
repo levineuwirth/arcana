@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clinging Darkness — `{1}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets -4/-1."
 //!

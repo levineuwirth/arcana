@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sighted-Caste Sorcerer — `{1}{W}` 1/1 Human Wizard Sorcerer.
 //! Exalted.
 //! {U}: This creature gains shroud until end of turn.

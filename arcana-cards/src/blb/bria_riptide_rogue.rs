@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bria, Riptide Rogue — `{2}{U}{R}` 3/3 Legendary Otter Rogue.
 //! * Prowess — NOT in the supported keyword surface; GAP (keywords empty).
 //! * "Other creatures you control have prowess." — a static keyword-grant

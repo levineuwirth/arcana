@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakdos Cluestone — `{3}` artifact.
 //! "{T}: Add {B} or {R}." and "{B}{R}, {T}, Sacrifice this artifact:
 //! Draw a card." Two mana abilities (the color choice) plus a

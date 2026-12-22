@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! View from Above — `{1}{U}` instant. "Target creature gains flying
 //! until end of turn. If you control a white permanent, return View from
 //! Above to its owner's hand."

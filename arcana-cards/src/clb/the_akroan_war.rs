@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Akroan War — `{3}{R}` Enchantment — Saga
 //!
 //! I — Gain control of target creature for as long as this Saga remains on

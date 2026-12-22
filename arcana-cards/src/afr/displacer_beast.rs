@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Displacer Beast — `{2}{U}` 3/2 Cat Beast (U).
 //!
 //! * "When this creature enters, venture into the dungeon." → ETB

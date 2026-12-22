@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cruel Somnophage // Can't Wake Up — `{1}{B}` // `{1}{U}` black Adventure creature.
 //! Creature: *//* Nightmare. "P/T = number of creature cards in all graveyards."
 //! Adventure (Can't Wake Up — Sorcery): Target player mills four cards.

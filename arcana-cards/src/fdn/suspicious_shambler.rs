@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suspicious Shambler — `{3}{B}` 4/2 black Zombie.
 //! "{4}{B}{B}, Exile this card from your graveyard: Create two 2/2 black Zombie creature tokens.
 //! Activate only as a sorcery."

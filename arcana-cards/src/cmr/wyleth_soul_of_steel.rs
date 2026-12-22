@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wyleth, Soul of Steel — `{1}{R}{W}` 2/2 Legendary Creature — Human Warrior
 //! with Trample.
 //!

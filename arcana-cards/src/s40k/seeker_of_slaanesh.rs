@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seeker of Slaanesh — `{3}{R}` 3/3 Demon with Haste.
 //!
 //! Oracle:

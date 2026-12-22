@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Muldrotha, the Gravetide — `{3}{B}{G}{U}` 6/6 Legendary Elemental Avatar.
 //! "During each of your turns, you may play a land and cast a permanent spell of
 //!  each permanent type from your graveyard." (static permission — GAP)

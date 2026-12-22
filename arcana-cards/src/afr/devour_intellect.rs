@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Devour Intellect — `{B}` sorcery. "Target opponent discards a
 //! card. If mana from a Treasure was spent to cast this spell,
 //! instead that player reveals their hand, you choose a nonland card

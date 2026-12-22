@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mantis Engine — {5} 3/3 Artifact Creature — Insect.
 //! {2}: gains flying until end of turn. {2}: gains first strike until end of turn.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skullcap Snail — `{1}{B}` 1/1 black Fungus Snail.
 //! "When this creature enters, target opponent exiles a card from their hand."
 //! GAP: ExileFromHand not modeled — using Discard as approximation.

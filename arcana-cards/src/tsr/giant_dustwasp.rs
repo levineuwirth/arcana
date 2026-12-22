@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Dustwasp — `{3}{G}{G}` 3/3 Insect with Flying.
 //! "Flying
 //!  Suspend 4—{1}{G}"

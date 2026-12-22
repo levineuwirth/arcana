@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fellwar Stone — `{2}` artifact.
 //! "{T}: Add one mana of any color that a land an opponent controls
 //! could produce." Modeled as five mana abilities, one per WUBRG

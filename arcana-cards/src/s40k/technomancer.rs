@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Technomancer — `{5}{B}{B}` 5/1 black Artifact Creature — Necron Wizard.
 //! "When this creature enters, mill three cards, then return any number of
 //! artifact creature cards with total mana value 6 or less from your

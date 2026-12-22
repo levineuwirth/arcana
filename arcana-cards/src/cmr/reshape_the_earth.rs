@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reshape the Earth — `{6}{G}{G}{G}` sorcery. "Search your library for
 //! up to ten land cards, put them onto the battlefield tapped, then
 //! shuffle." Tutor primitive is single-card; emit ten of them

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Outcaster Greenblade — `{2}{G}` 1/2 Human Mercenary.
 //!
 //! Oracle:

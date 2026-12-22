@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gemstone Caverns — Legendary Land (Time Spiral, 2006).
 //! "If this card is in your opening hand and you're not the starting
 //! player, you may begin the game with Gemstone Caverns on the

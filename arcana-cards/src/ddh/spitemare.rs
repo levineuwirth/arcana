@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spitemare — `{2}{R/W}{R/W}` 3/3 red/white Elemental. "Whenever this
 //! creature is dealt damage, it deals that much damage to any target."
 

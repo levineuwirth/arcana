@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Druid of Purification — `{3}{G}` 2/3 green Creature — Human Druid.
 //! "When this creature enters, starting with you, each player may choose an artifact or
 //! enchantment you don't control. Destroy each permanent chosen this way."

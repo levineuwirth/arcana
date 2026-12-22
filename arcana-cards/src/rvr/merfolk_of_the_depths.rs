@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk of the Depths — `{4}{G/U}{G/U}` 4/2 Merfolk Soldier with Flash.
 //! Dissension uncommon; a flash creature that can be cast at instant speed,
 //! representing the merfolk ambush tactics in the Simic guild.

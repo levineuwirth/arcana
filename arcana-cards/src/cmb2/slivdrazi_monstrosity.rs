@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slivdrazi Monstrosity — `{C}{W}{U}{B}{R}{G}` 8/8 Legendary Creature —
 //! Sliver Eldrazi (all five colors).
 //!

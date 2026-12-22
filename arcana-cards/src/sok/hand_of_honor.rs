@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hand of Honor — `{W}{W}` 2/2 Creature — Human Samurai.
 //! "Protection from black"
 //! "Bushido 1" (Whenever this creature blocks or becomes blocked, it gets

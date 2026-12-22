@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sylvan Messenger — `{3}{G}` 2/2 Elf with Trample.
 //!
 //! Oracle:

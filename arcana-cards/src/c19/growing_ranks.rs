@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Growing Ranks — `{2}{G/W}{G/W}` enchantment.
 //! "At the beginning of your upkeep, populate. (Create a token that's a
 //! copy of a creature token you control.)"

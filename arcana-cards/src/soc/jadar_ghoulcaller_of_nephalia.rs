@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jadar, Ghoulcaller of Nephalia — `{1}{B}` 1/1 Legendary Human
 //! Wizard. "At the beginning of your end step, if you control no
 //! creatures with decayed, create a 2/2 black Zombie creature token

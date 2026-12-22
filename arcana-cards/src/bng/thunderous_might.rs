@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thunderous Might — `{1}{R}` enchantment — Aura.
 //! "Enchant creature. Whenever enchanted creature attacks, it gets +X/+0
 //! until end of turn, where X is your devotion to red."

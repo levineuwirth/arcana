@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invisible Stalker — `{1}{U}` 1/1 Human Rogue with Hexproof.
 //! "This creature can't be blocked."
 //!

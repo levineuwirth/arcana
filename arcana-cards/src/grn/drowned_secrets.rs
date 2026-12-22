@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drowned Secrets — `{1}{U}` enchantment (Guilds of Ravnica, 2018).
 //! "Whenever you cast a blue spell, target player mills two cards."
 //!

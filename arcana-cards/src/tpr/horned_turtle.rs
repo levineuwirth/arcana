@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horned Turtle — vanilla 1/4 blue creature for `{2}{U}`. A
 //! Turtle with no abilities, pure stats.
 

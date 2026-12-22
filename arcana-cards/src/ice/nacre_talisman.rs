@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nacre Talisman — `{2}` artifact (Ice Age, 1995).
 //! "Whenever a player casts a white spell, you may pay {3}. If you do,
 //! untap target permanent."

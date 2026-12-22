@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bronzebeak Moa — `{2}{G}{W}` 2/2 Creature — Bird.
 //! "Whenever another creature you control enters, this creature gets +3/+3 until end of turn."
 

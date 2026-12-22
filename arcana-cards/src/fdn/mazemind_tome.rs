@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mazemind Tome — `{2}` artifact — Book (Foundations).
 //! "{T}, Put a page counter on this artifact: Scry 1."
 //! "{2}, {T}, Put a page counter on this artifact: Draw a card."

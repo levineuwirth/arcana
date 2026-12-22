@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ainok Strike Leader — `{1}{W}` 2/2 white Dog Warrior.
 //! "Whenever you attack with this creature and/or your commander, for
 //! each opponent, create a 1/1 red Goblin creature token that's tapped

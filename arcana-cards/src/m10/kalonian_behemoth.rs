@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kalonian Behemoth — `{5}{G}{G}` 9/9 Beast with Shroud.
 //! A green creature from Magic 2013; a massive finisher protected
 //! from targeted spells and abilities.

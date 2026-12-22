@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Multani, Yavimaya's Avatar — `{4}{G}{G}` 0/0 legendary Elemental Avatar
 //! with Reach and Trample.
 //! "Multani gets +1/+1 for each land you control and each land card in your

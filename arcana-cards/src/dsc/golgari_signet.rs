@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golgari Signet — `{2}` artifact (Ravnica: City of Guilds).
 //! "{1}, {T}: Add {B}{G}." A single mana ability producing one black
 //! and one green mana.

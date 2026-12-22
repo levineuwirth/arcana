@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mystic of the Hidden Way — `{4}{U}` 3/2 Human Monk.
 //! This creature can't be blocked.
 //! Morph {2}{U}.

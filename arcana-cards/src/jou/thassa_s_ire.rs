@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thassa's Ire — `{U}` enchantment.
 //! "{3}{U}: You may tap or untap target creature."
 

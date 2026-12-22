@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deeproot Warrior — `{1}{G}` 2/2 green creature. "Whenever this creature
 //! becomes blocked, it gets +1/+1 until end of turn."
 

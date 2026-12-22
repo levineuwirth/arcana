@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flamecast Wheel — `{1}` artifact (Magic Origins, 2015).
 //! "{5}, {T}, Sacrifice this artifact: It deals 3 damage to target
 //! creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Willow Elf — vanilla 1/1 green creature for `{G}`.
 //! Elf; no abilities, pure stats.
 

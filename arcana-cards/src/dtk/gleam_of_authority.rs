@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gleam of Authority — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 for each +1/+1
 //!  counter on other creatures you control. Enchanted creature has

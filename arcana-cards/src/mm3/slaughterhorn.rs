@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slaughterhorn — `{2}{G}` 3/2 green Beast. "Bloodrush — {G}, Discard this
 //! card: Target attacking creature gets +3/+2 until end of turn."
 //!

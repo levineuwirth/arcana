@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Birds of Paradise — `{G}` 0/1 Bird with Flying.
 //! {T}: Add one mana of any color.
 //!

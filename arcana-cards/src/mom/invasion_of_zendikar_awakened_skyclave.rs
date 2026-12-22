@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Zendikar // Awakened Skyclave — `{3}{G}` green Battle — Siege (front face).
 //! Enters with 4 defense counters. When this Siege enters, search your library for up to
 //! two basic land cards, put them onto the battlefield tapped, then shuffle.

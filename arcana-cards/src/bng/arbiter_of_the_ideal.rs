@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arbiter of the Ideal — `{4}{U}{U}` 4/5 Sphinx with Flying.
 //! Inspired — Whenever this creature becomes untapped, reveal the top card
 //! of your library; if it's an artifact, creature, or land card, you may

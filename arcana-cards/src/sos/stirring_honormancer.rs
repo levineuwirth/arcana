@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stirring Honormancer — `{2}{W}{W/B}{B}` 4/5 Rhino Bard. "When this
 //! creature enters, look at the top X cards of your library, where X is the
 //! number of creatures you control. Put one of those cards into your hand and

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cross-invocation determinism guard.
 //!
 //! These tests exist specifically to fail if `arcana-core` ever

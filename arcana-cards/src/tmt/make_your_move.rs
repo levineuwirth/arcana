@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Make Your Move — `{2}{W}` instant. "Destroy target artifact,
 //! enchantment, or creature with power 4 or greater." The disjunction
 //! (artifact OR enchantment OR creature-with-min-power-4) isn't a

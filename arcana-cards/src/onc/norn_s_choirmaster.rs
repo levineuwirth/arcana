@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Norn's Choirmaster — `{3}{W}{W}` 5/4 Phyrexian Angel.
 //! Flying, first strike.
 //! "Whenever a commander you control enters or attacks, proliferate."

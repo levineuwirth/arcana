@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thundermaw Hellkite — `{3}{R}{R}` 5/5 Dragon.
 //!
 //! * Flying.

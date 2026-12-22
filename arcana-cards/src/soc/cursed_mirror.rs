@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cursed Mirror — `{2}{R}` artifact (red).
 //! "{T}: Add {R}." and "As this artifact enters, you may have it become a
 //! copy of any creature on the battlefield until end of turn, except it has

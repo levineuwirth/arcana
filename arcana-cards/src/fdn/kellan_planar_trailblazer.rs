@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kellan, Planar Trailblazer — `{R}` 2/1 Legendary Human Faerie Scout.
 //! 1. "{1}{R}: If Kellan is a Scout, it becomes a Human Faerie Detective
 //!    and gains 'Whenever Kellan deals combat damage to a player, exile

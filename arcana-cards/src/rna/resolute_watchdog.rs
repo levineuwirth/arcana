@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Resolute Watchdog — `{W}` 1/3 Dog with Defender.
 //! "{1}, Sacrifice this creature: Target creature you control gains
 //!  indestructible until end of turn."

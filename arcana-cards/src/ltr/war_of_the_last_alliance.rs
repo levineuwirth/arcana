@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! War of the Last Alliance — `{3}{W}` Enchantment — Saga
 //!
 //! I, II — Search your library for a legendary creature card, reveal it, put

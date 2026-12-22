@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dalek Drone — `{3}{B}{B}` 3/3 Artifact Creature — Dalek.
 //!
 //! * Flying, menace.

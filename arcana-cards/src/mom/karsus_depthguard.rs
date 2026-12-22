@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karsus Depthguard — `{2}{R}` 4/3 Lizard Warrior with Defender.
 //! "As long as this creature's power is 5 or greater, it can attack as
 //! though it didn't have defender." (conditional static — GAP)

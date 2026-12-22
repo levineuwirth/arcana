@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savai Sabertooth — vanilla 3/1 white creature for `{1}{W}`.
 //! Cat with no abilities; pure stats.
 

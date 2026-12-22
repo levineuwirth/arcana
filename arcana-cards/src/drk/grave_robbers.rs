@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grave Robbers — `{1}{B}{B}` 1/1 Human Rogue.
 //! `{B}, {T}: Exile target artifact card from a graveyard. You gain 2 life.`
 

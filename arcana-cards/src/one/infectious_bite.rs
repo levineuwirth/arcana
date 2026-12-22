@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infectious Bite — `{1}{G}` instant. "Target creature you control
 //! deals damage equal to its power to target creature you don't
 //! control. Each opponent gets a poison counter." Poison counters on

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yennett, Cryptic Sovereign — `{2}{W}{U}{B}` 3/5 Legendary Sphinx.
 //! Flying, vigilance, menace.
 //! "Whenever Yennett attacks, reveal the top card of your library. You

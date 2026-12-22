@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Queen Kayla bin-Kroog — `{1}{R}{W}` 2/3 Legendary Human Noble.
 //! `{4}, {T}: Discard all the cards in your hand, then draw that many cards. You may choose
 //! an artifact or creature card with mana value 1 you discarded this way, then do the same

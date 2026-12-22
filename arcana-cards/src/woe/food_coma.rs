@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Food Coma — `{3}{W}` enchantment.
 //! "When this enchantment enters, exile target creature an opponent
 //! controls until this enchantment leaves the battlefield. Create a Food

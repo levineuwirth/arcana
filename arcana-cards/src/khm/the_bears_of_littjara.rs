@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Bears of Littjara — `{1}{G}{U}` green/blue Enchantment — Saga.
 //! I — Create a 2/2 blue Shapeshifter creature token with changeling.
 //! II — Any number of target Shapeshifter creatures you control have base power and toughness 4/4.

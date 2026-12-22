@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Archivist — `{1}{G}` 0/1 green Elf Artificer.
 //!
 //! * Whenever one or more artifacts you control enter, put two +1/+1

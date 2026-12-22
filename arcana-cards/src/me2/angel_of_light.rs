@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angel of Light — `{4}{W}` 3/3 Angel with Flying and Vigilance.
 //!
 //! # Rules references

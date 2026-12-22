@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rite of Renewal — `{3}{G}` sorcery. "Return up to two target
 //! permanent cards from your graveyard to your hand. Target player
 //! shuffles up to four target cards from their graveyard into their

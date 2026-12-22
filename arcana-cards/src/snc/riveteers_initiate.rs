@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riveteers Initiate — `{1}{R}` 2/2 red Lizard Citizen.
 //! "{1}{B/G}: This creature gains deathtouch until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hanna, Ship's Navigator — `{1}{W}{U}` 1/2 Legendary Human Artificer.
 //! `{1}{W}{U}, {T}: Return target artifact or enchantment card from your graveyard to your hand.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chillerpillar — `{3}{U}` 3/3 Snow Insect.
 //! "{4}{S}{S}: Monstrosity 2." and "As long as this creature is monstrous,
 //! it has flying." Monstrosity state is unmodeled; the counter portion of

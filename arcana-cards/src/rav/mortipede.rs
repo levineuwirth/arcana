@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mortipede — `{3}{B}` 4/1 Insect.
 //! `{2}{G}: All creatures able to block this creature this turn do so.`
 //! GAP: "all creatures able to block this creature do so" — no Effect for forced-block-all;

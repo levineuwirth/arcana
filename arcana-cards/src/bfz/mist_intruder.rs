@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mist Intruder — `{1}{U}` 1/2 Eldrazi Drone.
 //! Devoid (this card has no color). Flying.
 //! Ingest — Whenever this creature deals combat damage to a player, that

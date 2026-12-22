@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Queza, Augur of Agonies — `{1}{W}{U}{B}` 3/4 Legendary Octopus Advisor
 //! with Vigilance. "Whenever you draw a card, target opponent loses 1 life
 //! and you gain 1 life."

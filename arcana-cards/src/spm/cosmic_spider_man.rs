@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cosmic Spider-Man — `{W}{U}{B}{R}{G}` 5/5 Legendary Spider Human Hero.
 //! Flying, first strike, trample, lifelink, haste.
 //! At the beginning of combat on your turn, other Spiders you control gain

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heart of Ramos — `{3}` artifact (Mercadian Masques, 1999).
 //! "{T}: Add {R}." and "Sacrifice this artifact: Add {R}."
 

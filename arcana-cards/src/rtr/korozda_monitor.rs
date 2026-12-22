@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Korozda Monitor — `{2}{G}{G}` 3/3 Creature — Lizard with Trample and
 //! Scavenge {5}{G}{G}.
 //!

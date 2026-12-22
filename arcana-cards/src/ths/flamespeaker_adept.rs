@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flamespeaker Adept — `{2}{R}` 2/3 red Creature — Human Shaman.
 //! "Whenever you scry, this creature gets +2/+0 and gains first strike
 //! until end of turn."

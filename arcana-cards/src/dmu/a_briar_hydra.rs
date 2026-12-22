@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Briar Hydra — `{3}{G}` 5/5 Plant Hydra with Trample.
 //! "Domain — Whenever Briar Hydra deals combat damage to a player, put
 //!  X +1/+1 counters on target creature you control, where X is the

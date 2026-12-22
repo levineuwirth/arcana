@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Splinter & Leo, Father & Son — `{2}{W}` 2/2 Legendary Creature —
 //! Mutant Ninja Rat Turtle.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Advance Scout — `{1}{W}` 1/1 white Human Soldier Scout with First strike.
 //! "{W}: Target creature gains first strike until end of turn."
 

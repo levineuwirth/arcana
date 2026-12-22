@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flying Men — `{U}` 1/1 Human with Flying.
 //!
 //! # Rules references

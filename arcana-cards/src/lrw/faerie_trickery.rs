@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faerie Trickery — `{1}{U}{U}` Kindred Instant — Faerie. "Counter
 //! target non-Faerie spell. If that spell is countered this way, exile
 //! it instead of putting it into its owner's graveyard." Spell-filter

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ral, Crackling Wit — `{2}{U}{R}` Legendary Planeswalker — Ral, starting loyalty 3.
 //! Static triggered: whenever you cast a noncreature spell, put a loyalty counter on Ral.
 //! +1: Create a 1/1 blue and red Otter token with prowess (prowess omitted — not a KeywordAbility variant).

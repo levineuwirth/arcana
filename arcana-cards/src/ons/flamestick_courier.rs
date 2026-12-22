@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flamestick Courier — `{2}{R}` 2/1 Goblin.
 //!
 //! * You may choose not to untap this creature during your untap step.

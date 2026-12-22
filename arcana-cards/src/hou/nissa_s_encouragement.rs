@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nissa's Encouragement — `{4}{G}` sorcery. "Search your library and
 //! graveyard for a card named Forest, a card named Brambleweft Behemoth,
 //! and a card named Nissa, Genesis Mage. Reveal those cards, put them

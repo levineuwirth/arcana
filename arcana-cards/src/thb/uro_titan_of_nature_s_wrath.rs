@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Uro, Titan of Nature's Wrath — `{1}{G}{U}` 6/6 Legendary Creature —
 //! Elder Giant.
 //! When Uro enters, sacrifice it unless it escaped.

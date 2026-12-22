@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Insatiable Skittermaw — `{2}{B}` 2/2 Insect Horror with Menace.
 //! "Void — At the beginning of your end step, if a nonland permanent left the
 //!  battlefield this turn or a spell was warped this turn, put a +1/+1 counter

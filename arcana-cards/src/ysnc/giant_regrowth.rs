@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Regrowth — `{1}{G}{G}` instant. "Return target card from
 //! your graveyard to your hand. If it's a creature card, it perpetually
 //! gets +3/+3." Perpetual P/T modification is not in the catalog;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mai and Zuko — `{1}{U}{B}{R}` 3/5 Legendary Human Noble Ally.
 //! "Firebending 3
 //!  You may cast Ally spells and artifact spells as though they had

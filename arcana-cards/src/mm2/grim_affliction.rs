@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grim Affliction — `{2}{B}` instant. "Put a -1/-1 counter on target
 //! creature, then proliferate."
 //!

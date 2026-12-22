@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilt-Leaf Alchemist — `{G}` 1/1 Elf Druid with Deathtouch.
 //! "{T}: Conjure a card named Forest onto the battlefield. Activate
 //! only if two or more Elf cards are in your graveyard."

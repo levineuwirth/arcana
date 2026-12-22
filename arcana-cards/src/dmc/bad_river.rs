@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bad River — nonbasic land (Mirage, 1996). "This land enters
 //! tapped." and "{T}, Sacrifice this land: Search your library for an
 //! Island or Swamp card, put it onto the battlefield, then shuffle."

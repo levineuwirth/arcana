@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Molten Rain — `{1}{R}{R}` sorcery. "Destroy target land. If that
 //! land was nonbasic, Molten Rain deals 2 damage to the land's
 //! controller."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Generous Gift — `{2}{W}` instant. Destroy target permanent. Its
 //! controller creates a 3/3 green Elephant creature token.
 

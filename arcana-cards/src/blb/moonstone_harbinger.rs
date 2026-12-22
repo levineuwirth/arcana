@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonstone Harbinger — `{2}{B}` 1/3 Bat Warrior with Flying and Deathtouch.
 //! "Whenever you gain or lose life during your turn, Bats you control get +1/+0
 //! and gain deathtouch until end of turn. This ability triggers only once each

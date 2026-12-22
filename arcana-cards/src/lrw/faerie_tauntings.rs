@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faerie Tauntings — `{2}{B}` Kindred Enchantment — Faerie (Lorwyn,
 //! 2007). "Whenever you cast a spell during an opponent's turn, you
 //! may have each opponent lose 1 life."

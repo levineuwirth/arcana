@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loch Dragon — `{U/R}{U/R}{U/R}{U/R}` 3/2 Dragon with Flying.
 //!
 //! * Flying (keyword).

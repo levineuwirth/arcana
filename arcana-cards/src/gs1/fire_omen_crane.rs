@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire-Omen Crane — `{3}{R}{R}` 3/3 Bird Spirit with Flying.
 //! "Whenever this creature attacks, it deals 1 damage to target creature an
 //! opponent controls."

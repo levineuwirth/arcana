@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nightmares and Daydreams — `{2}{U}` blue Enchantment — Saga. 4 chapters.
 //! I, II, III — Until your next turn, whenever you cast an instant or sorcery spell, target player mills
 //!   cards equal to that spell's mana value.

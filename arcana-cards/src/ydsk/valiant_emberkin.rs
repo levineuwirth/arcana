@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valiant Emberkin — `{1}{R}{W}` 1/2 Enchantment Creature — Mouse Glimmer
 //! with Haste. Whenever it enters or attacks, target creature you control
 //! perpetually gets +1/+0. Plus a static doubling triggered abilities caused

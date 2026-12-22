@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawnhart Wardens — `{1}{G}{W}` 3/3 Human Warlock with Vigilance.
 //! Coven — At the beginning of combat on your turn, if you control three
 //! or more creatures with different powers, creatures you control get

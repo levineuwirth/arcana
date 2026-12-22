@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Channeler Initiate — `{1}{G}` 3/4 Human Druid.
 //!
 //! Oracle:

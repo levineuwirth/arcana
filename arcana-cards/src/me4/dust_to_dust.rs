@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dust to Dust — `{1}{W}{W}` sorcery. "Exile two target artifacts."
 
 use arcana_core::effects::Effect;

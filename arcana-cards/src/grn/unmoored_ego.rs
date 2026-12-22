@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unmoored Ego — `{1}{U}{B}` sorcery. "Choose a card name. Search target
 //! opponent's graveyard, hand, and library for up to four cards with that
 //! name and exile them. That player shuffles, then draws a card for each

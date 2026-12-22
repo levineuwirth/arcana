@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chrome Cat — `{3}` 3/2 colorless Artifact Creature — Cat.
 //! "When this creature enters, scry 1."
 //! Keywords (Scryfall-parsed): Scry (handled via trigger)

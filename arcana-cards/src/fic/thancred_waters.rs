@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thancred Waters — `{4}{W}` 3/5 Legendary Human Warrior with Flash.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Trader — vanilla 1/1 red creature for `{R}`.
 //! No abilities; a Dwarf with minimal stats for one red mana.
 

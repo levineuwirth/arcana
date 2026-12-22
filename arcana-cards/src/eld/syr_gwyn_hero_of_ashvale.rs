@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syr Gwyn, Hero of Ashvale — `{3}{R}{W}{B}` 5/5 Legendary Human Knight.
 //! Vigilance, menace.
 //! "Whenever an equipped creature you control attacks, you draw a card and

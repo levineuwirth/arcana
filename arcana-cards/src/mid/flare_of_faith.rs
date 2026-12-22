@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flare of Faith — `{1}{W}` instant. "Target creature gets +2/+2
 //! until end of turn. If it's a Human, instead it gets +3/+3 and gains
 //! indestructible until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xenic Poltergeist — `{1}{B}{B}` 1/1 black Spirit. "{T}: Until your next
 //! upkeep, target noncreature artifact becomes an artifact creature with power
 //! and toughness each equal to its mana value."

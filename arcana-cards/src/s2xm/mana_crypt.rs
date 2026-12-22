@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mana Crypt — `{0}` artifact (Book promo, 1996). "At the beginning of
 //! your upkeep, flip a coin. If you lose the flip, this artifact deals 3
 //! damage to you." and "{T}: Add {C}{C}."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feast of Flesh — `{B}` sorcery. "Feast of Flesh deals X damage to
 //! target creature and you gain X life, where X is 1 plus the number of
 //! cards named Feast of Flesh in all graveyards."

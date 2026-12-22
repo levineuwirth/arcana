@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dire Fleet Captain — `{B}{R}` 2/2 black/red Creature — Orc Pirate.
 //! "Whenever this creature attacks, it gets +1/+1 until end of turn for each other attacking Pirate."
 

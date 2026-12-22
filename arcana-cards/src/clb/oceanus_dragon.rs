@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oceanus Dragon — `{4}{U}{U}` 3/5 Dragon with Flying.
 //! When this creature enters, tap target creature an opponent controls.
 //! Goad it.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Weaponsmith — `{1}{R}` 1/1 red Dwarf Artificer.
 //! `{T}, Sacrifice an artifact: Put a +1/+1 counter on target creature.
 //! Activate only during your upkeep.`

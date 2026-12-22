@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skycloud Egg — `{1}` artifact (Odyssey, 2001). "{2}, {T}, Sacrifice
 //! this artifact: Add {W}{U}. Draw a card."
 //!

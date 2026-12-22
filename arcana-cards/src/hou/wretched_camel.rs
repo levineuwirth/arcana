@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wretched Camel — `{1}{B}` 2/1 black creature. "When this creature dies, if
 //! you control a Desert or there is a Desert card in your graveyard, target
 //! player discards a card."

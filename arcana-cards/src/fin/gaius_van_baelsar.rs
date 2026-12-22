@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gaius van Baelsar — `{2}{B}{B}` Legendary 3/2 black Human Soldier.
 //!
 //! Rules text:

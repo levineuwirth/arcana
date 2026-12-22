@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skullmulcher — `{4}{G}` 3/3 Elemental with Devour 1.
 //!
 //! Devour 1 (As this creature enters, you may sacrifice any number of

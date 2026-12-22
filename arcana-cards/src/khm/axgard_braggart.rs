@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Axgard Braggart — `{3}{W}` 3/3 white Dwarf Warrior.
 //! "Boast — {1}{W}: Untap this creature. Put a +1/+1 counter on it.
 //! (Activate only if this creature attacked this turn and only once each turn.)"

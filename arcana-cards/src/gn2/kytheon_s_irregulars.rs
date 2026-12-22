@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kytheon's Irregulars — `{2}{W}{W}` 4/3 Human Soldier.
 //! Renown 1; `{W}{W}: Tap target creature.`
 //!

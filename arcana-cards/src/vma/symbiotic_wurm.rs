@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Symbiotic Wurm — `{5}{G}{G}{G}` 7/7 green Wurm. "When this creature dies,
 //! create seven 1/1 green Insect creature tokens."
 

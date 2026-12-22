@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tithe Drinker — `{W}{B}` 2/1 Creature — Vampire.
 //! Lifelink. Extort (whenever you cast a spell, you may pay {W/B}; if you do,
 //! each opponent loses 1 life and you gain that much life).

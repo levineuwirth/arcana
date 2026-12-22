@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goldmeadow Nomad — `{W}` 1/2 white Kithkin Scout.
 //! "{W}, Exile this card from your graveyard: Create a 1/1 green and white Kithkin
 //! creature token. Activate only as a sorcery."

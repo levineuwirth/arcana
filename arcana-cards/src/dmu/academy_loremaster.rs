@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Academy Loremaster — `{U}{U}` 2/3 blue Human Wizard.
 //! "At the beginning of each player's draw step, that player may draw an additional card.
 //! If they do, spells they cast this turn cost {2} more to cast."

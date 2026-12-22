@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kuldotha Cackler — `{2}{R}` 2/3 Creature — Phyrexian Hyena.
 //! Trample.
 //! Whenever this creature attacks, it gets +X/+0 until end of turn, where X is

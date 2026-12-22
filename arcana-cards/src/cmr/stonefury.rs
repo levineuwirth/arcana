@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stonefury — `{3}{R}{R}` instant. "Stonefury deals damage to target
 //! creature equal to the number of lands you control."
 

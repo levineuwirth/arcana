@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cartouche of Strength — `{2}{G}` enchantment — Aura Cartouche.
 //! "Enchant creature you control.
 //! When this Aura enters, you may have enchanted creature fight target creature

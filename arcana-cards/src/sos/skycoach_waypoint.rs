@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skycoach Waypoint — nonbasic land (custom set; "Prepared").
 //! "{T}: Add {C}." and "{3}, {T}: Target creature becomes prepared.
 //! (Only creatures with prepare spells can become prepared.)"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imaginary Pet — `{1}{U}` 4/4 Illusion.
 //! "At the beginning of your upkeep, if you have a card in hand,
 //! return this creature to its owner's hand."

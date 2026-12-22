@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Essenceknit Scholar — `{B}{B/G}{G}` 3/1 Creature — Dryad Warlock.
 //! "When this creature enters, create a 1/1 black and green Pest creature token
 //!  with 'Whenever this token attacks, you gain 1 life.'

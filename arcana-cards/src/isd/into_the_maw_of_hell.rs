@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Into the Maw of Hell — `{4}{R}{R}` sorcery. "Destroy target land.
 //! Into the Maw of Hell deals 13 damage to target creature."
 

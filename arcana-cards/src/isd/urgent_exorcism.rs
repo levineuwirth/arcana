@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urgent Exorcism — `{1}{W}` instant. "Destroy target Spirit or
 //! enchantment." We target an enchantment broadly (Spirit subtype
 //! filter via TargetFilter::Permanent + ObjectFilter cannot OR with a

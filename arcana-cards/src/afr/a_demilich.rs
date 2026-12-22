@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Demilich — `{U}{U}{U}{U}` 4/4 Skeleton Wizard.
 //! This spell costs {U} less for each instant/sorcery cast this turn. (GAP — cost reduction)
 //! Whenever Demilich attacks, exile up to one target instant or sorcery card

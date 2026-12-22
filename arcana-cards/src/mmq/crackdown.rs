@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crackdown — `{2}{W}` enchantment. "Nonwhite creatures with power 3
 //! or greater don't untap during their controllers' untap steps."
 //!

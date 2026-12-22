@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necrogen Rotpriest — `{2}{B}{G}` 1/5 Phyrexian Zombie Cleric with Toxic 2.
 //! "Whenever a creature you control with toxic deals combat damage to a
 //!  player, that player gets an additional poison counter."

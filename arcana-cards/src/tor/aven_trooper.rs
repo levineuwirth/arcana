@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Trooper — `{3}{W}` 1/1 Bird Soldier with Flying.
 //!
 //! * Flying.

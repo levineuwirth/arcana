@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vodalian Merchant — `{1}{U}` 1/2 blue Merfolk.
 //! "When this creature enters, draw a card, then discard a card."
 

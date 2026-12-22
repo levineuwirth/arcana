@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sadistic Obsession — `{3}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has \"{B}, {T}: Put a -1/-1
 //!  counter on target creature.\""

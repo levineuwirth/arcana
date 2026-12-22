@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Offering — `{4}{B}{B}` sorcery. "Destroy target nonblack
 //! creature. You gain 3 life."
 

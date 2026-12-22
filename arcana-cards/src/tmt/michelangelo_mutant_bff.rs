@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Michelangelo, Mutant BFF — `{2}{G}{G}` 4/4 Legendary Mutant Ninja Turtle.
 //!
 //! Oracle:

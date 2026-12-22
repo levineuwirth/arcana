@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obeka, Brute Chronologist — `{1}{U}{B}{R}` 3/4 Legendary Creature — Ogre Wizard.
 //! `{T}: The player whose turn it is may end the turn.`
 //! GAP: "end the turn" — no Effect::EndTurn variant in the engine catalog.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lurking Arynx — `{4}{G}` 3/5 green Cat Beast.
 //! "Formidable — {2}{G}: Target creature blocks this creature this turn if able. Activate only
 //! if creatures you control have total power 8 or greater."

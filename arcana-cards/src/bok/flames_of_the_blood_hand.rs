@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flames of the Blood Hand — `{2}{R}` instant. "Flames of the Blood
 //! Hand deals 4 damage to target player or planeswalker. The damage
 //! can't be prevented. If that player or that planeswalker's

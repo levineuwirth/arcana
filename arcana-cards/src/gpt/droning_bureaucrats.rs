@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Droning Bureaucrats — `{3}{W}` 1/4 white Human Advisor.
 //! `{X}, {T}: Each creature with mana value X can't attack or block this turn.`
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Walking Sponge — `{1}{U}` 1/1 blue Sponge. "{T}: Target creature loses your
 //! choice of flying, first strike, or trample until end of turn."
 //!

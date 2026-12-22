@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glint Hawk Idol — `{2}` artifact.
 //! "Whenever another artifact you control enters, you may have this artifact become a 2/2 Bird artifact creature with flying until end of turn."
 //! "{W}: This artifact becomes a 2/2 Bird artifact creature with flying until end of turn."

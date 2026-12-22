@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myojin of Night's Reach — `{5}{B}{B}{B}` 5/2 Legendary Spirit.
 //! Enters with a divinity counter if cast from hand (GAP). Has indestructible
 //! while it has a divinity counter (GAP — conditional static keyword).

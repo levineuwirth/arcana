@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ogre Leadfoot — `{4}{R}` 3/3 red Ogre.
 //! "Whenever this creature becomes blocked by an artifact creature, destroy that
 //! creature."

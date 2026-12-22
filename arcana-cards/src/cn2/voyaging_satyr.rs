@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voyaging Satyr — `{1}{G}` 1/2 green Satyr Druid.
 //! "{T}: Untap target land."
 

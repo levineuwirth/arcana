@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lotus-Eye Mystics — `{3}{W}` 3/2 Human Monk.
 //! - Prowess is not in the usable KeywordAbility surface — GAP'd (keywords
 //!   left empty).

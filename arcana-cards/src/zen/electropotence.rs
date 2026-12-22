@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Electropotence — `{2}{R}` enchantment.
 //! "Whenever a creature you control enters, you may pay {2}{R}. If you
 //! do, that creature deals damage equal to its power to any target."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rampant Rejuvenator — `{3}{G}` 0/0 green Plant Hydra.
 //!
 //! * This creature enters with two +1/+1 counters on it.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! City of Ass — nonbasic land (Unhinged).
 //! "This land enters tapped." and "{T}: Add one and one-half mana of any
 //! one color."

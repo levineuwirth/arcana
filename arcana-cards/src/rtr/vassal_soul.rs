@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vassal Soul — `{1}{W/U}{W/U}` 2/2 Spirit with Flying.
 //!
 //! Colors: U, W (hybrid mana cost; both colors apply per engine

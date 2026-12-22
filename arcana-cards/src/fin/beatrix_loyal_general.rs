@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beatrix, Loyal General — `{4}{W}{W}` 4/4 Legendary Human Soldier.
 //! Vigilance.
 //! At the beginning of combat on your turn, you may attach any number of

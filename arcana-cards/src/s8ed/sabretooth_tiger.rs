@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sabretooth Tiger — `{2}{R}` 2/1 Cat with First Strike.
 //!
 //! # Rules references

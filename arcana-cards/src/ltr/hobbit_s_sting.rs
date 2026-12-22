@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hobbit's Sting — `{1}{W}` instant. "Hobbit's Sting deals X damage
 //! to target creature, where X is the number of creatures you control
 //! plus the number of Foods you control."

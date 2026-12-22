@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Buzzard-Wasp Colony — `{3}{B}` 2/2 Bird Insect with Flying.
 //! "Flying.
 //! When this creature enters, you may sacrifice an artifact or creature. If

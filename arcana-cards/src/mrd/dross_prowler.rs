@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dross Prowler — `{2}{B}` 2/1 Zombie with Fear.
 //! Mirrodin common; a black Zombie that can only be blocked by
 //! artifact creatures and/or black creatures.

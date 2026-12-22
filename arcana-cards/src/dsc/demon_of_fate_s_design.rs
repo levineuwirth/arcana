@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demon of Fate's Design — `{4}{B}{B}` 6/6 Enchantment Creature — Demon with Flying, Trample.
 //!
 //! * Flying, Trample (keywords).

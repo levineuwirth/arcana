@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Will — `{2}{B}` 3/3 black Human Wizard.
 //! "{2}{B}, {T}, Exile this creature: Until end of turn, you may play lands and cast spells
 //! from your graveyard. If a card would be put into your graveyard from anywhere this turn,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deep Freeze — `{2}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has base power and toughness 0/4, has
 //!  defender, loses all other abilities, and is a blue Wall in addition to its

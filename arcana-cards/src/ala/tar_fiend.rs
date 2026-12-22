@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tar Fiend — `{5}{B}` 4/4 Elemental with Devour 2.
 //!
 //! Devour 2

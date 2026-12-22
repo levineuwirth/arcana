@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Butterbur, Bree Innkeeper — `{2}{G}{W}` 3/3 Legendary Human Peasant.
 //! "At the beginning of your end step, if you don't control a Food,
 //! create a Food token."

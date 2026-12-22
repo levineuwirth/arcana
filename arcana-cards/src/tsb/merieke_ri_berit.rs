@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merieke Ri Berit — `{W}{U}{B}` 1/1 legendary Human.
 //! "Merieke Ri Berit doesn't untap during your untap step."
 //! "{T}: Gain control of target creature for as long as you control

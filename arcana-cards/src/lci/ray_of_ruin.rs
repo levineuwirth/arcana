@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ray of Ruin — `{4}{B}` sorcery. "Exile target creature, Vehicle,
 //! or nonbasic land. Scry 1."
 

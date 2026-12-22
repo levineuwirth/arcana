@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rith's Attendant — `{5}` 3/3 Artifact Creature — Golem.
 //! `{1}, Sacrifice this creature: Add {R}{G}{W}.`
 

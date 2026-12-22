@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Patchwork Crawler — `{1}{U}` 1/2 Zombie Horror.
 //! "{2}{U}: Exile target creature card from your graveyard and put a +1/+1
 //! counter on this creature." Static: "This creature has all activated

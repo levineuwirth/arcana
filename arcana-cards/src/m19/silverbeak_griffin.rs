@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silverbeak Griffin — `{W}{W}` 2/2 Griffin with Flying.
 
 use arcana_core::effects::KeywordAbility;

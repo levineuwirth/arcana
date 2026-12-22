@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cadric, Soul Kindler — `{2}{R}{W}` 4/3 Legendary Creature — Dwarf Wizard.
 //! "The legend rule doesn't apply to tokens you control."
 //! "Whenever another nontoken legendary permanent you control enters, you may

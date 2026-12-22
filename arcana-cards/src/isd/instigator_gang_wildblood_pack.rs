@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Instigator Gang // Wildblood Pack — `{3}{R}` Human Werewolf 2/3 (front).
 //! Front: Attacking creatures you control get +1/+0. At the beginning of each upkeep, if
 //! no spells were cast last turn, transform.

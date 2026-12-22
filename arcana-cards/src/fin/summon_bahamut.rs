@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Bahamut — `{9}` colorless Enchantment Creature — Saga Dragon.
 //! Flying. 9/9. 4 chapters.
 //! I, II — Destroy up to one target nonland permanent.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra's Ignition — `{3}{R}{R}` sorcery. "Target creature you
 //! control deals damage equal to its power to each other creature and
 //! each opponent."

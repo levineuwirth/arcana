@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodthorn Flail — `{B}` artifact — Equipment (Duskmourn).
 //! "Equipped creature gets +2/+1. Equip—Pay {3} or discard a card."
 //!

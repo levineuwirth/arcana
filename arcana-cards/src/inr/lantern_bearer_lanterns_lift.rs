@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lantern Bearer // Lanterns' Lift — `{U}` Spirit creature 1/1 with Flying.
 //! Disturb {2}{U}: You may cast this card from your graveyard transformed for its
 //! disturb cost.

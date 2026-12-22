@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Defiance — `{2}{G}` enchantment.
 //! "Whenever a creature you control becomes the target of an instant or
 //! sorcery spell, that creature gets +3/+3 until end of turn."

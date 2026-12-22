@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Castle Locthwain — ELD utility land. "This land enters tapped unless you
 //! control a Swamp" (`EntersWithSpec::TappedUnlessControl`), "{T}: Add {B}",
 //! and "{1}{B}{B}, {T}: Draw a card, then you lose life equal to the number of

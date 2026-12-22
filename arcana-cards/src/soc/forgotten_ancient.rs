@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forgotten Ancient — `{3}{G}` 0/3 Elemental.
 //! "Whenever a player casts a spell, you may put a +1/+1 counter on this creature."
 //! "At the beginning of your upkeep, you may move any number of +1/+1 counters

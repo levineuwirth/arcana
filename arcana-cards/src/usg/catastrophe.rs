@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Catastrophe — `{4}{W}{W}` sorcery. "Destroy all lands or all
 //! creatures." Modal choice (lands vs creatures) without a true modal
 //! UI; treat as 'destroy all creatures' (the more common board-wipe

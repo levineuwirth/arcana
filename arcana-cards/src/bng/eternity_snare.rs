@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eternity Snare — `{5}{U}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw a card. Enchanted
 //! creature doesn't untap during its controller's untap step."

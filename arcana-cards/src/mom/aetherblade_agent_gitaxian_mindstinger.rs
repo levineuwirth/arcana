@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aetherblade Agent // Gitaxian Mindstinger — `{1}{B}` Human Rogue 1/1 with Deathtouch (front).
 //! {4}{U/P}: Transform this creature. Activate only as a sorcery.
 //! ({U/P} can be paid with either {U} or 2 life.)

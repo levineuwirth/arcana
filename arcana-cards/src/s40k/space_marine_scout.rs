@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Space Marine Scout — `{2}{W}` 2/1 Astartes Scout.
 //! First strike, vigilance.
 //! Concealed Position — When this creature enters, if an opponent controls more

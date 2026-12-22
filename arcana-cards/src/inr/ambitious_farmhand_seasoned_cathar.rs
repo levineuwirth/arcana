@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambitious Farmhand // Seasoned Cathar — `{1}{W}` Human Peasant creature 1/1.
 //! Front: When this creature enters, you may search your library for a basic
 //!   Plains card, reveal it, put it into your hand, then shuffle.

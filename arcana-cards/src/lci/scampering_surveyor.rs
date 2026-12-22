@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scampering Surveyor — `{4}` 3/2 colorless artifact creature. "When this
 //! creature enters, search your library for a basic land card or Cave card,
 //! put it onto the battlefield tapped, then shuffle."

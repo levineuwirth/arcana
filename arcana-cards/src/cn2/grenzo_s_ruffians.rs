@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grenzo's Ruffians — `{2}{R}{R}` 2/2 Goblin.
 //! Melee (not in the usable keyword surface — GAP'd).
 //! "Whenever this creature deals combat damage to an opponent, it deals

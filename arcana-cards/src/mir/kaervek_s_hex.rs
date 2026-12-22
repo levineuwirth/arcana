@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kaervek's Hex — `{3}{B}` sorcery. "Kaervek's Hex deals 1 damage to
 //! each nonblack creature and an additional 1 damage to each green
 //! creature."

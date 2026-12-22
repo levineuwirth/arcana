@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ao, the Dawn Sky — `{3}{W}{W}` Legendary 5/4 Creature — Dragon Spirit.
 //! Flying, vigilance.
 //! "When Ao dies, choose one —

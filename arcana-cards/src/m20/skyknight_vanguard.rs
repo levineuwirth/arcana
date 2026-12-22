@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyknight Vanguard — `{R}{W}` 1/2 red/white Human Knight with Flying.
 //!
 //! Oracle:

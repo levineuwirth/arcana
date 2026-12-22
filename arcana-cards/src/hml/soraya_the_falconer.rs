@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soraya the Falconer — `{1}{W}{W}` 2/2 Legendary Human.
 //!
 //! * "Bird creatures get +1/+1." — a static continuous anthem with no

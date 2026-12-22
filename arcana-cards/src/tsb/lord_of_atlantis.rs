@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lord of Atlantis — `{U}{U}` 2/2 blue Merfolk.
 //!
 //! "Other Merfolk get +1/+1 and have islandwalk."

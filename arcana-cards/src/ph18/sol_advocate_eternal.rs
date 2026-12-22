@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sol, Advocate Eternal — `{G}{W}{U}{B}` 4/4 Legendary Dragon Angel.
 //! Flying, vigilance.
 //! "Legendary partner" (commander-construction static — GAP).

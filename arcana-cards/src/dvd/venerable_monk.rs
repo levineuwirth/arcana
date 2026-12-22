@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Venerable Monk — `{2}{W}` 2/2 white Human Monk Cleric.
 //! "When this creature enters, you gain 2 life."
 

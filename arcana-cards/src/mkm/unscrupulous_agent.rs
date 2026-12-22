@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unscrupulous Agent — `{1}{B}` 1/1 black Elf Detective.
 //! "When this creature enters, target opponent exiles a card from their hand."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weaver of Blossoms // Blossom-Clad Werewolf
 //!
 //! Front face: Creature — Human Werewolf, 2/3, {2}{G}

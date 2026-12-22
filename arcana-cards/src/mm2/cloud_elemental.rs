@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloud Elemental — `{2}{U}` 2/3 Elemental with Flying.
 //!
 //! * Flying — base keyword.

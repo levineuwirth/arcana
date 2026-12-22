@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelheart Protector — `{2}{W}` 3/2 white Human Cleric creature.
 //! "When this creature enters, target creature you control gains indestructible until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Night of Souls' Betrayal — `{2}{B}{B}` legendary enchantment. "All
 //! creatures get -1/-1."
 //!

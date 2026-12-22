@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sagu Archer — `{4}{G}` 2/5 Snake Archer with Reach.
 //! GAP: Morph {4}{G} — Morph is not in the usable KeywordAbility
 //! surface for this card class; the face-down cast / turn-face-up

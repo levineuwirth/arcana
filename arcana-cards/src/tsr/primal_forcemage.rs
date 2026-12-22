@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primal Forcemage — `{2}{G}` 2/2 green creature. "Whenever another
 //! creature you control enters, that creature gets +3/+3 until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Djeru, With Eyes Open — `{3}{W}{W}` 4/3 Legendary Human Warrior.
 //! Vigilance.
 //! When Djeru enters, you may search your library for a planeswalker card,

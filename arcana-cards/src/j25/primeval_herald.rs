@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primeval Herald — `{3}{G}` 3/1 green Elf Scout.
 //!
 //! Trample.

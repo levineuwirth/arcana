@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inferno of the Star Mounts — `{4}{R}{R}` Legendary 6/6 Creature — Dragon.
 //! "This spell can't be countered."
 //! "Flying, haste"

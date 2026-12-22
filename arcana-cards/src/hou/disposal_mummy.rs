@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disposal Mummy — `{2}{W}` 2/3 white Zombie Jackal. "When this creature enters, exile
 //! target card from an opponent's graveyard."
 

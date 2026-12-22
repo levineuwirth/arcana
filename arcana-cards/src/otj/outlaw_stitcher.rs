@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Outlaw Stitcher — `{3}{U}` 1/4 blue Human Warlock.
 //! ETB creates a 2/2 blue-black Zombie Rogue token; the rider ("then put two
 //! +1/+1 counters on that token for each spell you've cast this turn other than

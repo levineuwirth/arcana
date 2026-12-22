@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pendrell Drake — `{3}{U}` 2/3 Drake with Flying and Cycling {2}.
 
 use arcana_core::effects::KeywordAbility;

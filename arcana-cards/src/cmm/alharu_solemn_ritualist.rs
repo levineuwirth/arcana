@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Alharu, Solemn Ritualist — `{4}{W}` 3/3 Legendary Human Monk.
 //! When Alharu enters, put a +1/+1 counter on each of up to two other
 //! target creatures.

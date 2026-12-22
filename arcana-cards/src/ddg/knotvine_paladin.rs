@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knotvine Paladin — `{G}{W}` 2/2 Human Knight. "Whenever this
 //! creature attacks, it gets +1/+1 until end of turn for each
 //! untapped creature you control." Self-attacks trigger that

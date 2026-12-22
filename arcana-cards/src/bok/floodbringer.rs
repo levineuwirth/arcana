@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Floodbringer — `{1}{U}` 1/2 Moonfolk Wizard.
 //!
 //! * Flying.

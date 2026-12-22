@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foundational types used throughout the engine.
 //!
 //! Addendum Section 2.1, Phase 1 Task #1. No dependencies on other engine

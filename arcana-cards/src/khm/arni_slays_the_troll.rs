@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arni Slays the Troll — `{R}{G}` Enchantment — Saga
 //!
 //! I — Target creature you control fights up to one target creature you don't

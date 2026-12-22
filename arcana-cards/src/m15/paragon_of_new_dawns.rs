@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paragon of New Dawns — `{3}{W}` 2/2 Human Soldier.
 //! "Other white creatures you control get +1/+1."
 //! "{W}, {T}: Another target white creature you control gains vigilance

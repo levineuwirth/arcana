@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fear of Failed Tests — `{4}{U}` 2/7 blue enchantment creature
 //! (Nightmare). "Whenever this creature deals combat damage to a player,
 //! draw that many cards."

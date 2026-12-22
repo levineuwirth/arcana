@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merciless Harlequin — `{2}{B}` 2/1 Human Assassin.
 //! Freerunning {1}{B} (alternative cost — not modeled, see GAP).
 //! "When this creature enters, you draw a card and you lose 1 life."

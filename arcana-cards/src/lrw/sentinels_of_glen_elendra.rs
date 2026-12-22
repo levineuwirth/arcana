@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sentinels of Glen Elendra — `{3}{U}` 2/3 blue Faerie Soldier.
 //! "Flash. Flying." A pure vanilla-keyword creature.
 

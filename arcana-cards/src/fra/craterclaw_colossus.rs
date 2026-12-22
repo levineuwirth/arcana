@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Craterclaw Colossus — `{4}{R}{R}{R}` 5/5 Artifact Creature — Beast Construct.
 //! Haste. When this creature enters, creatures you control gain trample and get
 //! +X/+0 until end of turn, where X is the number of artifacts you control.

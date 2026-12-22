@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dovin's Veto — `{W}{U}` instant. "This spell can't be countered. Counter
 //! target noncreature spell."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geist of the Lonely Vigil — `{1}{W}` 2/3 Spirit Cleric.
 //!
 //! * Defender, flying.

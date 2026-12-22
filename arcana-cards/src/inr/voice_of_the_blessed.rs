@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voice of the Blessed — `{W}{W}` 2/2 Spirit Cleric.
 //! Whenever you gain life, put a +1/+1 counter on this creature.
 //! As long as this creature has four or more +1/+1 counters on it, it has

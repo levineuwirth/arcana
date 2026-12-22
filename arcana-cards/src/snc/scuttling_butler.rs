@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scuttling Butler — `{3}` 4/1 colorless artifact creature. "At the beginning
 //! of combat on your turn, if you control two or more multicolored permanents,
 //! this creature gains double strike until end of turn."

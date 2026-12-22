@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ranger's Hawk — `{W}` 1/1 Bird with Flying.
 //!
 //! "{3}, {T}, Tap another untapped creature you control: Venture into the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weed Strangle — `{3}{B}{B}` sorcery, "Destroy target creature.
 //! Clash with an opponent. If you win, you gain life equal to that
 //! creature's toughness."

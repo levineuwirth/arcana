@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garza Zol, Plague Queen — `{4}{U}{B}{R}` 5/5 legendary Vampire Noble
 //! with Flying and Haste.
 //! "Whenever a creature dealt damage by Garza Zol this turn dies, put a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeweled Spirit — `{3}{W}{W}` 3/3 Spirit with Flying.
 //! "Sacrifice two lands: This creature gains protection from artifacts
 //! or from the color of your choice until end of turn."

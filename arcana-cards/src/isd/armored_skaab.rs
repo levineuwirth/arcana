@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armored Skaab — `{2}{U}` 1/4 blue Creature — Zombie Warrior.
 //! "When this creature enters, mill four cards."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gulping Scraptrap — `{4}{B}` 4/4 black Phyrexian Horror.
 //! "When this creature enters or dies, proliferate."
 

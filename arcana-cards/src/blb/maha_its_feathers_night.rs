@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maha, Its Feathers Night — `{3}{B}{B}` 6/5 Legendary Elemental Bird
 //! with Flying and Trample.
 //! "Ward—Discard a card." (non-mana ward; not expressible)

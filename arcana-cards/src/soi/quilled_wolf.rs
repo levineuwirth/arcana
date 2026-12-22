@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quilled Wolf — `{1}{G}` 2/2 green Wolf.
 //! "{5}{G}: This creature gets +4/+4 until end of turn."
 

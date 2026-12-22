@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fylamarid — `{1}{U}{U}` 1/3 Creature — Squid Beast.
 //!
 //! Flying.

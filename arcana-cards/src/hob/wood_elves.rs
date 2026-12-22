@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wood Elves — `{2}{G}` 1/1 green Creature — Elf Scout.
 //! "When this creature enters, search your library for a Forest card, put that
 //! card onto the battlefield, then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghost Town — nonbasic land (Tempest, 1997).
 //! "{T}: Add {C}." and "{0}: Return Ghost Town to its owner's hand.
 //! Activate only if it's not your turn."

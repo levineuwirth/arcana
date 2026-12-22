@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Awakening Zone — `{2}{G}` enchantment (Rise of the Eldrazi, 2010).
 //! "At the beginning of your upkeep, you may create a 0/1 colorless Eldrazi
 //! Spawn creature token. It has 'Sacrifice this token: Add {C}.'"

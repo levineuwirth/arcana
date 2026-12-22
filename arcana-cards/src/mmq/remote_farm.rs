@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Remote Farm — nonbasic land. "This land enters tapped with two
 //! depletion counters on it. {T}, Remove a depletion counter from this
 //! land: Add {W}{W}. If there are no depletion counters on this land,

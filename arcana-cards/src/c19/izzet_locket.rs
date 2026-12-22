@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Izzet Locket — `{3}` artifact (Ravnica Allegiance, 2019).
 //! "{T}: Add {U} or {R}." and "{U/R}{U/R}{U/R}{U/R}, {T}, Sacrifice this
 //! artifact: Draw two cards." The two-color mana rock with a late-game

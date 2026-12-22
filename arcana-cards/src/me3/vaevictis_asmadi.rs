@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vaevictis Asmadi — `{2}{B}{B}{R}{R}{G}{G}` 7/7 Legendary Creature — Elder Dragon.
 //! Flying.
 //! At the beginning of your upkeep, sacrifice Vaevictis Asmadi unless you pay

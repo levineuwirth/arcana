@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chandra, Acolyte of Flame — `{1}{R}{R}` Legendary Planeswalker —
 //! Chandra, starting loyalty 4.
 //!

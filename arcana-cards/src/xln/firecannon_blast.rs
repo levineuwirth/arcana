@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firecannon Blast — `{1}{R}{R}` sorcery.
 //! "Firecannon Blast deals 3 damage to target creature.
 //! Raid — Firecannon Blast deals 6 damage instead if you attacked this turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crossway Vampire — `{1}{R}{R}` 3/2 red creature (Vampire).
 //! "When this creature enters, target creature can't block this turn."
 //!

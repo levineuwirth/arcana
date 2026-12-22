@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Great Fang Chroniclers — `{1}{G}` 2/2 Ape Druid.
 //! "Double team" (not a usable KeywordAbility — GAP'd).
 //! "{3}{G}: Conjure a card named Muraganda Petroglyphs onto the battlefield,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kemba, Kha Enduring — `{1}{W}` 2/2 Legendary Creature — Cat Cleric.
 //!
 //! Oracle:

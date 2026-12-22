@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Filigree Crawler — `{4}` 2/2 colorless artifact creature (Insect).
 //! "When this creature dies, create a 1/1 colorless Thopter artifact
 //! creature token with flying."

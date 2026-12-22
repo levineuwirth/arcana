@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infestation Expert // Infested Werewolf — `{4}{G}` Creature — Human Werewolf // Werewolf 3/4
 //!
 //! Front: Whenever this creature enters or attacks, create a 1/1 green Insect creature token.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Killer // Chop Down — `{W}` / `{2}{W}` Adventure
 //!
 //! Creature: `{W}` Creature — Human Peasant (1/2)

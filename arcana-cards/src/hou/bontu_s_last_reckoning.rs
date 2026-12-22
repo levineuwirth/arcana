@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bontu's Last Reckoning — `{1}{B}{B}` sorcery. "Destroy all
 //! creatures. Lands you control don't untap during your next untap
 //! step." The land-skip-untap rider isn't in the catalog; we emit the

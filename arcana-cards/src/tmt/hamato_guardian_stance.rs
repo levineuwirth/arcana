@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hamato Guardian Stance — `{W}` instant. "Target creature gets +1/+3
 //! and gains flying until end of turn. Scry 1."
 

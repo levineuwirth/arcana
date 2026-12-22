@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shackles of Treachery — `{2}{R}` sorcery. "Gain control of target
 //! creature until end of turn. Untap that creature. Until end of turn,
 //! it gains haste and 'Whenever this creature deals damage, destroy

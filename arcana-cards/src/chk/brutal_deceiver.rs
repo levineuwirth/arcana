@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brutal Deceiver — `{2}{R}` 2/2 Spirit.
 //! 1. "{1}: Look at the top card of your library." (GAP: "look at the
 //!    top card" has no Effect — it's pure information with no library

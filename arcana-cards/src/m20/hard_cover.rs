@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hard Cover — `{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +0/+2 and has '{T}: Draw a card,
 //!  then discard a card.'"

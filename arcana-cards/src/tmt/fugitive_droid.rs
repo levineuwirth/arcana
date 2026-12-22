@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fugitive Droid — `{U}` 1/1 Artifact Creature — Robot Scientist.
 //!
 //! * GAP (static): "This creature can't be blocked if an artifact entered the

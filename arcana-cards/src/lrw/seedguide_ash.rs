@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seedguide Ash — `{4}{G}` 4/4 green Treefolk Druid creature.
 //! "When this creature dies, you may search your library for up to three Forest cards,
 //! put them onto the battlefield tapped, then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampire Nighthawk — `{1}{B}{B}` 2/3 Vampire Shaman.
 //! Flying, deathtouch, lifelink.
 

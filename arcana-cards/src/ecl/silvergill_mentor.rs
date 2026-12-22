@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silvergill Mentor — `{1}{U}` 2/1 Merfolk Wizard.
 //! "As an additional cost to cast this spell, behold a Merfolk or pay {2}."
 //! "When this creature enters, create a 1/1 white and blue Merfolk creature

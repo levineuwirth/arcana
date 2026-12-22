@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spark Elemental — `{R}` 3/1 Elemental with Trample and Haste.
 //! "At the beginning of the end step, sacrifice this creature."
 

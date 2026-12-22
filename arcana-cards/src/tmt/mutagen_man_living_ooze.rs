@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mutagen Man, Living Ooze — `{X}{G}{G}` 2/3 Legendary Ooze Mutant.
 //! Trample.
 //! "Activated abilities of artifact tokens you control cost {1} less." —

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Double Negative — `{U}{U}{R}` instant. "Counter up to two target spells."
 
 use arcana_core::effects::Effect;

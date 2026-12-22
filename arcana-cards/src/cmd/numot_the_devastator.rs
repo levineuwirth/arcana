@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Numot, the Devastator — `{3}{U}{R}{W}` 6/6 Legendary Dragon.
 //!
 //! * Flying.

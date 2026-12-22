@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Screeching Bat // Stalking Vampire — `{2}{B}` Bat creature 2/2 with Flying (front) /
 //! Vampire creature (back). Transform TDFC.
 //!

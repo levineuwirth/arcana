@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saltskitter — `{3}{W}` 3/4 Wurm.
 //! "Whenever another creature enters, exile this creature. Return
 //! this creature to the battlefield under its owner's control at the

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gathering of Darkness — `{3}{B}` sorcery.
 //! "Return up to one target creature card from your graveyard to your hand.
 //! Amass Goblins 3."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Fiend — `{6}` 0/0 colorless Artifact Creature — Horror with
 //! Fear and Modular 3.
 //!

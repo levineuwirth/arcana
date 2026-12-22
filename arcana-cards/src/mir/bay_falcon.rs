@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bay Falcon — `{1}{U}` 1/1 Bird with Flying and Vigilance.
 //! Mirage common; a lightweight flyer that can attack freely
 //! without leaving the player defenseless, due to Vigilance

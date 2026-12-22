@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Runescale Stormbrood // Chilling Screech — `{3}{R}` Dragon creature 2/4
 //! with Flying. Whenever you cast a noncreature spell or a Dragon spell, this
 //! creature gets +2/+0 until end of turn.

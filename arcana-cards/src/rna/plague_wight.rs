@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plague Wight — `{1}{B}` 2/1 black Zombie.
 //! "Whenever this creature becomes blocked, each creature blocking it gets -1/-1 until end of turn."
 //! "Each creature blocking it" is enumerated via `script::blockers_of`.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Excavation Explosion — `{2}{R}` sorcery. "Excavation Explosion
 //! deals 3 damage to any target. Create a tapped Powerstone token."
 //! Powerstone's mana-restricted activated ability and 'enter tapped'

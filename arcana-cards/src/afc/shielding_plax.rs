@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shielding Plax — `{2}{G/U}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw a card. Enchanted
 //! creature can't be the target of spells or abilities your opponents

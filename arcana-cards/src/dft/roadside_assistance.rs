@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Roadside Assistance — `{2}{W}` enchantment — Aura.
 //! "Enchant creature or Vehicle. When this Aura enters, create a 1/1
 //! colorless Pilot creature token with '...saddles Mounts and crews

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadowborn Demon — `{3}{B}{B}` 5/6 Demon.
 //! Flying.
 //! When this creature enters, destroy target non-Demon creature.

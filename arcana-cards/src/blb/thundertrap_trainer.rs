@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thundertrap Trainer — `{1}{U}` 1/2 Creature — Otter Wizard. Mono-blue.
 //!
 //! Oracle:

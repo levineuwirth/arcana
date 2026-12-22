@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soratami Cloudskater — `{1}{U}` 1/1 Moonfolk Rogue with Flying.
 //! `{2}, Return a land you control to its owner's hand: Draw a card,
 //! then discard a card.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pride of the Perfect — `{3}{B}` enchantment. "Elves you control
 //! get +2/+0."
 //!

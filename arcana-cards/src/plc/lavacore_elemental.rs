@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lavacore Elemental — `{2}{R}` 5/3 Elemental with Vanishing 1.
 //! Whenever a creature you control deals combat damage to a player, put a
 //! time counter on this creature.

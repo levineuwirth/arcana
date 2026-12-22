@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Visionary Augmenter — `{2}{W}{W}` 2/1 Dwarf Artificer with Fabricate 2.
 //! Fabricate is a keyword ability not represented in the demonstrated
 //! KeywordAbility variants; keywords left empty for verify pipeline.

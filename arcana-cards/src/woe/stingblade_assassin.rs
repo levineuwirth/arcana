@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stingblade Assassin — `{3}{B}` 3/1 Creature — Faerie Assassin.
 //!
 //! Oracle:

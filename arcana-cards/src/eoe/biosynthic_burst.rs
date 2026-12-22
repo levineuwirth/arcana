@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Biosynthic Burst — `{1}{G}` instant. "Put a +1/+1 counter on
 //! target creature you control. It gains reach, trample, and
 //! indestructible until end of turn. Untap it."

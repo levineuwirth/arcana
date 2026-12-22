@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fang Skulkin — `{2}` 2/1 colorless Artifact Creature — Scarecrow.
 //! "{2}: Target black creature gains wither until end of turn."
 

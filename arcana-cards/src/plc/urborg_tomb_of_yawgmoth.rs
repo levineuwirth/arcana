@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urborg, Tomb of Yawgmoth — Legendary Land.
 //! "Each land is a Swamp in addition to its other land types."
 //!

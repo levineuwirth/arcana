@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karumonix, the Rat King — `{1}{B}{B}` 3/3 Legendary Phyrexian Rat.
 //! "Toxic 1. Other Rats you control have toxic 1. When Karumonix enters, look
 //!  at the top five cards of your library. You may reveal any number of Rat

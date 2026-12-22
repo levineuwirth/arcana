@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Euru, Acorn Scrounger — `{2}{B}{G}` 3/3 Legendary Squirrel Soldier.
 //! Forage and Conjure are not in the usable keyword surface (GAP — no
 //! KeywordAbility variants for them).

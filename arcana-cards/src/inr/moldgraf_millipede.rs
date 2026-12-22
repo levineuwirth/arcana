@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moldgraf Millipede — `{4}{G}` 2/2 green Insect Horror creature.
 //! "When this creature enters, mill three cards, then put a +1/+1 counter on this
 //! creature for each creature card in your graveyard."

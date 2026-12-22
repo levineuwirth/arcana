@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aya of Alexandria — `{2}{R}{W}` 4/3 Legendary Human Assassin.
 //!
 //! * Menace, Lifelink.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auntie's Hovel — nonbasic land (Lorwyn, 2007).
 //! "As this land enters, you may reveal a Goblin card from your hand.
 //! If you don't, this land enters tapped." and "{T}: Add {B} or {R}."

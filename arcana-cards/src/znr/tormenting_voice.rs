@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tormenting Voice — `{1}{R}` sorcery.
 //! "As an additional cost to cast this spell, discard a card.
 //! Draw two cards."

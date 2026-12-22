@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Insatiable Appetite — `{1}{G}` instant. "You may sacrifice a Food.
 //! If you do, target creature gets +5/+5 until end of turn.
 //! Otherwise, that creature gets +3/+3 until end of turn."

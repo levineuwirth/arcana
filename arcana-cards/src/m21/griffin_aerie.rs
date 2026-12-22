@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Griffin Aerie — `{1}{W}` enchantment.
 //! "At the beginning of your end step, if you gained 3 or more life this
 //! turn, create a 2/2 white Griffin creature token with flying."

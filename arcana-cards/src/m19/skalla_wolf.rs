@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skalla Wolf — `{3}{G}{G}` 3/3 green Wolf Spirit. "When this creature enters,
 //! look at the top five cards of your library. You may reveal a green card from
 //! among them and put it into your hand. Put the rest on the bottom of your

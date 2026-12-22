@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rampaging Geoderm — `{2}{R}{G}` 3/3 Dinosaur Beast with Trample, Haste.
 //! "Whenever you attack, target attacking creature gets +1/+1 until end of
 //! turn. If it's attacking a battle, put a +1/+1 counter on it instead."

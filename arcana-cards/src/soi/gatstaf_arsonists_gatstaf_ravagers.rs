@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gatstaf Arsonists // Gatstaf Ravagers
 //! {4}{R} Creature — Human Werewolf // Creature — Werewolf
 //! Front (5/4): At the beginning of each upkeep, if no spells were cast last turn, transform.

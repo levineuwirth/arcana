@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian Archon — `{4}{W}{W}` 5/5 white Archon with Flying.
 //! "As this creature enters, secretly choose an opponent." is a hidden
 //! as-enters choice with no demonstrated primitive (GAP). The activated

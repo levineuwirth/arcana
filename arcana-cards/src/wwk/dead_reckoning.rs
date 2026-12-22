@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dead Reckoning — `{1}{B}{B}` sorcery. "You may put target creature card
 //! from your graveyard on top of your library. If you do, Dead Reckoning
 //! deals damage equal to that card's power to target creature." X reads the

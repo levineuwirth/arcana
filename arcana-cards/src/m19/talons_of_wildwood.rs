@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talons of Wildwood — `{1}{G}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+1 and has trample.
 //!  {2}{G}: Return this card from your graveyard to your hand."

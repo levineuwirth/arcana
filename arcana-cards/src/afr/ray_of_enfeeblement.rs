@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ray of Enfeeblement — `{B}` instant. "Target creature gets -4/-1
 //! until end of turn. If that creature is white, it gets -4/-4 until
 //! end of turn instead."

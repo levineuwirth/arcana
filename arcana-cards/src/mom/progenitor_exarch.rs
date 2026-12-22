@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Progenitor Exarch — `{X}{X}{W}` 1/2 Phyrexian Cat Cleric.
 //! "When this creature enters, incubate 3 X times."
 //! "{T}: Transform target Incubator token you control."

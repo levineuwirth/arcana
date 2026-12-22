@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Draconian Gate-Bot — `{5}` 4/2 Artifact Creature — Robot.
 //! When this creature enters, choose one —
 //!   • Open an Attraction.

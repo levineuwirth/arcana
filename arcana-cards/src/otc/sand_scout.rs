@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sand Scout — `{1}{W}` 2/2 white Human Scout.
 //! ETB (conditional): search for a Desert and put it onto the battlefield
 //! tapped. Lands-to-graveyard trigger: make a Sand Warrior token once a turn.

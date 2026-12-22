@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benalish Faithbonder — `{1}{W}` 1/3 Human Cleric with Vigilance and Enlist.
 //!
 //! * Vigilance.

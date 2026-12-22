@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Filigree Familiar — `{3}` 2/2 Artifact Creature — Fox.
 //!
 //! * `When this creature enters, you gain 2 life.`

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agonizing Syphon — `{3}{B}` sorcery. "Agonizing Syphon deals 3
 //! damage to any target and you gain 3 life."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elgaud Inquisitor — `{3}{W}` 2/2 Human Cleric.
 //! Lifelink.
 //! When this creature dies, create a 1/1 white Spirit creature token with

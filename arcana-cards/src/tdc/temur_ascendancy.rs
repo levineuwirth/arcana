@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temur Ascendancy — `{G}{U}{R}` enchantment.
 //! "Creatures you control have haste."
 //! "Whenever a creature you control with power 4 or greater enters, you may draw a card."

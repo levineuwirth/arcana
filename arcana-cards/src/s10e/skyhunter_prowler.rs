@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyhunter Prowler — `{2}{W}` 1/3 Cat Knight with Flying and Vigilance.
 //! A defensive white Cat Knight combining Flying evasion with Vigilance.
 //!

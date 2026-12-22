@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marshal of the Lost — `{2}{W}{B}` 3/3 white-black Orc Warrior.
 //!
 //! Deathtouch.

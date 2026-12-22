@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oketra the True — `{3}{W}` 3/6 legendary God with Double strike and
 //! Indestructible.
 //! "Oketra can't attack or block unless you control at least three

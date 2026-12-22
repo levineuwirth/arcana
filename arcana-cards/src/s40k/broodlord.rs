@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Broodlord — `{X}{3}{G}` 3/3 Tyranid.
 //!
 //! * Ravenous (enters with X +1/+1 counters; if X is 5 or more, draw a card when

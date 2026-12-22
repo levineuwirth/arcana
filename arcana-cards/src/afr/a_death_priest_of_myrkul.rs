@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Death-Priest of Myrkul — `{2}{B}{B}` 3/3 Tiefling Cleric.
 //!
 //! "Skeletons, Vampires, and Zombies you control get +1/+1." (static anthem)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Divine Favor — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, you gain 3 life. Enchanted
 //!  creature gets +1/+3."

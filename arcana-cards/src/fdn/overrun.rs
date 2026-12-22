@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overrun — `{2}{G}{G}{G}` sorcery, "Creatures you control get +3/+3 and gain
 //! trample until end of turn."
 

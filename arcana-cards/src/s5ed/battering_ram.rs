@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battering Ram — `{2}` 1/1 Artifact Creature — Construct.
 //! At the beginning of combat on your turn, this creature gains banding
 //! until end of combat.

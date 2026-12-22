@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hostile Negotiations — `{3}{B}` instant. "Exile the top three
 //! cards of your library in a face-down pile, then exile the top
 //! three cards of your library in another face-down pile. Look at

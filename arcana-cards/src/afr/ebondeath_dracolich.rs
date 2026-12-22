@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ebondeath, Dracolich — `{2}{B}{B}` 5/2 Legendary Zombie Dragon with Flash and Flying.
 //!
 //! Oracle:

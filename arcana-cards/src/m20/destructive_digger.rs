@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Destructive Digger — `{2}{R}` 3/2 Creature — Goblin.
 //! `{3}, {T}, Sacrifice an artifact or land: Draw a card.`
 //! NOTE: "Sacrifice an artifact or land" — ActivationCost.sacrifice = true sacrifices SELF.

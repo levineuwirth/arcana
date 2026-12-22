@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Rebellious Intelligence — `{5}` 5/5 Legendary Artifact Creature — Rebel.
 //!
 //! Oracle:

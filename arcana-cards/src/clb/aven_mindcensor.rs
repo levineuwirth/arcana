@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Mindcensor — `{2}{W}` 2/1 white Bird Wizard.
 //!
 //! * Flash.

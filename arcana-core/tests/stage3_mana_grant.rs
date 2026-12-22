@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stage 3, tranche 1: the filtered mana-ability grant. Rishkar, Peema
 //! Renegade's "each creature you control with a counter on it has
 //! '{T}: Add {G}.'", with the registered card and three synthetic ones

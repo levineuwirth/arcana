@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Helm of Chatzuk — `{1}` artifact (Limited Edition Alpha).
 //! "{1}, {T}: Target creature gains banding until end of turn."
 //!

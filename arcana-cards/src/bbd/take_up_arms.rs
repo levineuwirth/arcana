@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Take Up Arms — `{4}{W}` instant. Create three 1/1 white Warrior
 //! creature tokens.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azorius Guildgate — land — Gate.
 //! "This land enters tapped." and "{T}: Add {W} or {U}."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghor-Clan Rampager — `{2}{R}{G}` 4/4 Beast with Trample.
 //! "Bloodrush — {R}{G}, Discard this card: Target attacking creature
 //! gets +4/+4 and gains trample until end of turn."

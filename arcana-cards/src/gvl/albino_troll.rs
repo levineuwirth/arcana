@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Albino Troll — `{1}{G}` 3/3 green Troll.
 //!
 //! Echo {1}{G}  — GAP: Echo is not in the usable KeywordAbility surface.

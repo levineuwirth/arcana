@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sluiceway Scorpion — `{2}{B}{G}` 2/2 Creature — Scorpion (B/G).
 //!
 //! * Deathtouch — base keyword.

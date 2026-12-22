@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gobbling Ooze — `{4}{G}` 3/3 Ooze.
 //! `{G}, Sacrifice another creature:` Put a +1/+1 counter on this creature.
 

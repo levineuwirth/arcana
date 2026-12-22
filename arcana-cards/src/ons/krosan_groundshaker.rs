@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krosan Groundshaker — `{4}{G}{G}{G}` 6/6 green Creature — Beast.
 //! "{G}: Target Beast creature gains trample until end of turn."
 

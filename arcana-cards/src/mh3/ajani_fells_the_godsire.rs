@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani Fells the Godsire — `{3}{W}{W}` white Enchantment — Saga.
 //! I — Exile target creature an opponent controls with power 3 or greater.
 //! II — Create a 2/1 white Cat Warrior creature token, then put a vigilance counter on a creature you control.

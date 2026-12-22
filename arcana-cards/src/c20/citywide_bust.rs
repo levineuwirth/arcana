@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Citywide Bust — `{1}{W}{W}` sorcery. "Destroy all creatures with
 //! toughness 4 or greater." A filtered board wipe: enumerate every
 //! creature whose toughness is at least 4 and destroy each.

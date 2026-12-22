@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cunning Nightbonder — `{U/B}{U/B}` 2/2 Human Rogue with Flash.
 //! "Spells with flash you cast cost {1} less to cast and can't be countered."
 //! (static cost-reduction + uncounterable rider — GAP'd)

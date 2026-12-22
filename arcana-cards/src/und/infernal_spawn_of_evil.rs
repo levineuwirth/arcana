@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infernal Spawn of Evil — `{6}{B}{B}{B}` 7/7 Beast with Flying and First strike.
 //! `{1}{B}, Reveal this card from your hand, Say "It's coming": This card deals
 //!  1 damage to target opponent or planeswalker. Activate only during your

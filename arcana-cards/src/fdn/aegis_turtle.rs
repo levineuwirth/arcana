@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aegis Turtle — vanilla 0/5 blue creature for `{U}`.
 //! No abilities; a Turtle with pure defensive toughness for one blue mana.
 

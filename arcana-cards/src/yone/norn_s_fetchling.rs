@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Norn's Fetchling — `{1}{W}` 1/1 Phyrexian Insect with Toxic 1.
 //!
 //! Toxic 1

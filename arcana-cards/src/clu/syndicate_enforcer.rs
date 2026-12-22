@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syndicate Enforcer — `{3}{B}` 3/2 Human Rogue.
 //! Scryfall keyword: Extort. Extort is not expressible with the current
 //! `KeywordAbility` API; the verify pipeline will flag this gap.

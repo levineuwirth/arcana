@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tajic, Legion's Valor — `{2}{R}{W}` 1/1 legendary Human Soldier with
 //! Indestructible and Haste.
 //! "At the beginning of combat on your turn, put a +1/+1 counter on Tajic.

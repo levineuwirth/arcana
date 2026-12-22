@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cogwork Archivist — `{6}` 4/5 Artifact Creature — Construct.
 //!
 //! Reach.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aether Channeler — `{2}{U}` 2/1 blue Human Wizard.
 //! When this creature enters, choose one —
 //! • Create a 1/1 white Bird creature token with flying.

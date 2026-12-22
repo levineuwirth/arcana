@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Champions of Minas Tirith — `{5}{W}` 4/6 Human Soldier.
 //! "When this creature enters, you become the monarch."
 //! "At the beginning of combat on each opponent's turn, if you're the monarch,

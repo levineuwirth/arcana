@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infernius Spawnington III, Esq. — `{10}{B}` 9/9 Demon Beast Grandchild.
 //! Flying, first strike, trample, haste.
 //! "This spell costs {3} less to cast for each card you've revealed this turn." (GAP — cost reduction)

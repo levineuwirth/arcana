@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Benevolent Ancestor — `{2}{W}` 0/4 Spirit.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mutalith Vortex Beast — `{4}{U}{R}` 6/6 Mutant Beast with Trample.
 //!
 //! Oracle:

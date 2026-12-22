@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inner Calm, Outer Strength — `{2}{G}` instant (Arcane). "Target
 //! creature gets +X/+X until end of turn, where X is the number of
 //! cards in your hand."

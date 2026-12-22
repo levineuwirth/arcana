@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Mending of Dominaria — `{3}{G}{G}` Enchantment — Saga
 //!
 //! I, II — Mill two cards, then you may return a creature card from your

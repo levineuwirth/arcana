@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Morcant's Loyalist — `{1}{B}{G}` 3/2 Elf Warrior.
 //!
 //! * "Other Elves you control get +1/+1." — GAP: a continuous static anthem

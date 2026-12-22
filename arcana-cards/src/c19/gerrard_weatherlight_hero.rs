@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gerrard, Weatherlight Hero — `{2}{R}{W}` 3/3 Legendary Human Soldier.
 //!
 //! First strike.

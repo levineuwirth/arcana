@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snow Villiers — `{2}{W}` */3 Legendary Creature — Human Rebel Monk
 //! with Vigilance.
 //! "Snow Villiers's power is equal to the number of creatures you

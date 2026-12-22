@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scrib Nibblers — `{2}{B}` 1/1 Rat.
 //! "{T}: Exile the top card of target player's library. If it's a
 //! land card, you gain 1 life." (see GAP) and

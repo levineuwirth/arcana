@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steward of Solidarity — `{1}{W}` 2/2 white Human Warrior.
 //! "{T}, Exert this creature: Create a 1/1 white Warrior creature token with vigilance."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liability — `{1}{B}{B}` enchantment.
 //! "Whenever a nontoken permanent is put into a player's graveyard from
 //! the battlefield, that player loses 1 life."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gateway Shade — `{2}{B}` 1/1 black Shade.
 //!
 //! * `{B}: This creature gets +1/+1 until end of turn.` — the classic

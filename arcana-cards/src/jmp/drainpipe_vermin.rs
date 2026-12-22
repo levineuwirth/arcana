@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drainpipe Vermin — `{B}` 1/1 Rat. "When this creature dies, you may pay
 //! {B}. If you do, target player discards a card."
 //!

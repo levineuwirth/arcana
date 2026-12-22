@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scorching Spear — `{R}` sorcery. "Scorching Spear deals 1 damage
 //! to any target."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Festering Mummy — `{B}` 1/1 black creature. "When this creature dies, you
 //! may put a -1/-1 counter on target creature."
 

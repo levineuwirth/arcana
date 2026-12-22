@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barrow Naughty — `{1}{B}` 1/3 Faerie with Flying.
 //! "This creature has lifelink as long as you control another Faerie." —
 //!   conditional static; not expressible as a triggered/activated ability (GAP).

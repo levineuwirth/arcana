@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dizzying Gaze — `{R}` enchantment — Aura.
 //! "Enchant creature you control. {R}: Enchanted creature deals 1 damage
 //!  to target creature with flying."

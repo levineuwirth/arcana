@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Kargan Warleader — `{1}{R}{W}` 3/3 Human Warrior with Ward {1}.
 //! "Other Warriors you control get +1/+1 and have ward {1}." (static anthem — GAP)
 

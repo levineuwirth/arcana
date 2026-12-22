@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clarion Spirit — `{1}{W}` 2/2 white Spirit. "Whenever you cast your second
 //! spell each turn, create a 1/1 white Spirit creature token with flying."
 //!

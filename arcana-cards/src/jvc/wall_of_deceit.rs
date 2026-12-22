@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Deceit — `{1}{U}` 0/5 blue Wall with Defender.
 //!
 //! Oracle text:

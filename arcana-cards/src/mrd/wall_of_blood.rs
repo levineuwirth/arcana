@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Blood — `{2}{B}` 0/2 black Wall with Defender.
 //!
 //! * Defender — keyword.

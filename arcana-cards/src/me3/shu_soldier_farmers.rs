@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shu Soldier-Farmers — `{4}{W}` 2/4 white Human Soldier creature.
 //! "When this creature enters, you gain 4 life."
 

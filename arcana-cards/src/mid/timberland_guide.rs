@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timberland Guide — `{1}{G}` 1/1 green Human Scout. "When this creature enters, put
 //! a +1/+1 counter on target creature."
 

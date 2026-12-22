@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golgari Keyrune — `{3}` artifact (Return to Ravnica, 2012).
 //! "{T}: Add {B} or {G}." and "{B}{G}: This artifact becomes a 2/2 black
 //! and green Insect artifact creature with deathtouch until end of turn."

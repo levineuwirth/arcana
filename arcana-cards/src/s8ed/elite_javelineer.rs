@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elite Javelineer — `{2}{W}` 2/2 white Human Soldier creature.
 //! "Whenever this creature blocks, it deals 1 damage to target attacking
 //! creature."

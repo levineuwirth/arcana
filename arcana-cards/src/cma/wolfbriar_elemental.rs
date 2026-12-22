@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wolfbriar Elemental — `{2}{G}{G}` 4/4 Elemental.
 //!
 //! Multikicker {G}; when it enters, create a 2/2 green Wolf token for

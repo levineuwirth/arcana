@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wanderlust — `{2}{G}` enchantment — Aura.
 //! "Enchant creature. At the beginning of the upkeep of enchanted
 //!  creature's controller, this Aura deals 1 damage to that player."

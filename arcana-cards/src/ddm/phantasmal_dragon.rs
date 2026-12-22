@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phantasmal Dragon — `{2}{U}{U}` 5/5 Creature — Dragon Illusion with
 //! Flying.
 //!

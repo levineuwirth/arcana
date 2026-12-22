@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Omniclown Colossus // Pie-roclasm — `{8}{R}{R}` / `{3}{R}{R}` Adventure
 //!
 //! Creature: `{8}{R}{R}` Artifact Creature — Clown Robot (7/7)

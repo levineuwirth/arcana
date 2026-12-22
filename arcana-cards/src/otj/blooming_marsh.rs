@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blooming Marsh — nonbasic land (fastland).
 //! "This land enters tapped unless you control two or fewer other lands."
 //! and "{T}: Add {B} or {G}." The two-color mana choice is modeled as two

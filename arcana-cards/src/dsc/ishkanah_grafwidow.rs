@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ishkanah, Grafwidow — `{4}{G}` 3/5 Legendary Spider with Reach.
 //! "Delirium — When Ishkanah enters, if there are four or more card types
 //! among cards in your graveyard, create three 1/2 green Spider creature

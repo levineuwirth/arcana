@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aberrant — `{X}{1}{G}` 0/0 Tyranid Mutant with Trample.
 //!
 //! "Ravenous (enters with X +1/+1 counters; if X >= 5 draw a card).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Renegade's Getaway — `{2}{B}` instant. "Target permanent gains
 //! indestructible until end of turn. Create a 1/1 colorless Servo
 //! artifact creature token."

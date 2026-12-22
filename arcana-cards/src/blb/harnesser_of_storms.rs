@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harnesser of Storms — `{2}{R}` 1/4 red Otter Wizard. "Whenever you
 //! cast a noncreature or Otter spell, you may exile the top card of your
 //! library. Until end of turn, you may play that card. This ability

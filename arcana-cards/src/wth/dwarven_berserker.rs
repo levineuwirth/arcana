@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwarven Berserker — `{1}{R}` 1/1 red Dwarf Berserker creature. "Whenever
 //! this creature becomes blocked, it gets +3/+0 and gains trample until end
 //! of turn."

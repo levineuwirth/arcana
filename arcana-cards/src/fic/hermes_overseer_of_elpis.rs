@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hermes, Overseer of Elpis — `{3}{U}` 2/4 Legendary Elder Wizard.
 //! "Whenever you cast a noncreature spell, create a 1/1 blue Bird creature
 //!  token with flying and vigilance.

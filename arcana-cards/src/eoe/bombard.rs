@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bombard — `{2}{R}` instant. Deals 4 damage to target creature.
 
 use arcana_core::effects::Effect;

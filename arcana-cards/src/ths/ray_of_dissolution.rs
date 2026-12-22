@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ray of Dissolution — `{2}{W}` instant. "Destroy target
 //! enchantment. You gain 3 life."
 

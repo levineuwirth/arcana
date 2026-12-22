@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilder Bairn — `{1}{G/U}{G/U}` 1/3 green/blue Ouphe.
 //! `{2}{G/U}, {Q}: Double the number of each kind of counter on target
 //! permanent.` ({Q} is the untap symbol.)

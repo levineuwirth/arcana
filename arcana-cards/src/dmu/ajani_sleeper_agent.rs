@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani, Sleeper Agent — `{1}{G}{G/W/P}{W}` Legendary Planeswalker — Ajani,
 //! starting loyalty 3. Colors G/W.
 //!

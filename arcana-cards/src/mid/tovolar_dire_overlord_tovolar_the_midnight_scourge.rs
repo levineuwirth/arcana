@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tovolar, Dire Overlord // Tovolar, the Midnight Scourge — `{1}{R}{G}` Legendary Human Werewolf 3/3.
 //! Front: Whenever a Wolf or Werewolf you control deals combat damage to a player, draw a card.
 //! At the beginning of your upkeep, if you control three or more Wolves and/or Werewolves, it becomes

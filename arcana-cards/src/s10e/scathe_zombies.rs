@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scathe Zombies — vanilla 2/2 black creature for `{2}{B}`.
 //! Zombie; no abilities, pure stats.
 

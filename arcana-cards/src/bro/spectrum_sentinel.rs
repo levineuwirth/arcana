@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectrum Sentinel — `{1}` 1/2 Artifact Creature — Soldier. Colorless.
 //!
 //! Oracle text:

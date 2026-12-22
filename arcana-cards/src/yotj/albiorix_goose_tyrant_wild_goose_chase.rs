@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Albiorix, Goose Tyrant // Wild Goose Chase — `{1}{G}{U}` // `{G}{U}` green/blue Adventure creature.
 //! Legendary Creature — Bird. Flying, Trample, Ward {1}.
 //! Whenever you sacrifice a token, Albiorix perpetually gets +1/+1 (also in exile).

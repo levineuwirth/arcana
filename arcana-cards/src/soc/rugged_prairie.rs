@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rugged Prairie — Land.
 //! "{T}: Add {C}." and "{R/W}, {T}: Add {R}{R}, {R}{W}, or {W}{W}."
 //! The filter-land's three-way output choice is three separate mana

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gallows at Willow Hill — `{3}` artifact.
 //! "{3}, {T}, Tap three untapped Humans you control: Destroy target
 //! creature. Its controller creates a 1/1 white Spirit creature token

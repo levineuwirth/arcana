@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mutiny — `{R}` sorcery. "Target creature an opponent controls
 //! deals damage equal to its power to another target creature that
 //! player controls." One-way fight using power_of.

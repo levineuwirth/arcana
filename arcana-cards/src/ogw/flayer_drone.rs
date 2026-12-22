@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flayer Drone — `{1}{B}{R}` 3/1 Eldrazi Drone. Devoid (colorless),
 //! First strike. Whenever another colorless creature you control enters,
 //! target opponent loses 1 life.

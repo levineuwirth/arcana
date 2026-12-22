@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rekindling Phoenix — `{2}{R}{R}` 4/3 red Phoenix with Flying.
 //! "When this creature dies, create a 0/1 red Elemental creature token
 //! with 'At the beginning of your upkeep, sacrifice this token and return

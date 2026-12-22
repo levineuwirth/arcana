@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garruk, Apex Predator — `{5}{B}{G}` Legendary Planeswalker — Garruk, starting loyalty 5.
 //!
 //! +1: Destroy another target planeswalker. ("another" self-exclusion not

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atzocan Archer — `{2}{G}` 1/4 Human Archer with Reach. When it
 //! enters, you may have it fight another target creature.
 

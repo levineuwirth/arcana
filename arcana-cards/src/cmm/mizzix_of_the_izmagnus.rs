@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mizzix of the Izmagnus — `{2}{U}{R}` 2/2 Legendary Goblin Wizard.
 //! "Whenever you cast an instant or sorcery spell with mana value greater than
 //! the number of experience counters you have, you get an experience counter."

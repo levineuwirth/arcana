@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aethersphere Harvester — `{3}` Artifact — Vehicle, 3/5, Flying, Crew 1.
 //! (GAP: "when this enters, you get {E}{E}" + "Pay {E}: gains lifelink until
 //! end of turn" — the energy mechanic is not modeled; the Flying body + Crew 1

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hunted Horror — `{B}{B}` 7/7 Horror with Trample.
 //!
 //! * Trample (keyword).

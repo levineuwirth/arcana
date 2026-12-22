@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herald of Vengeance — `{3}{W}{W}` 4/5 Angel with Flying.
 //! "When Herald of Vengeance enters the battlefield, destroy each permanent you
 //!  don't control that has the same name as a permanent that dealt damage to

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloaked Siren — `{3}{U}` 3/2 blue Siren with Flash and Flying.
 //!
 //! Oracle:

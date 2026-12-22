@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! AI-facing utilities: legal action enumeration, observation encoding,
 //! reward computation, information-set projection, self-play harness.
 

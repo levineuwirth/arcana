@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pitchburn Devils — `{4}{R}` 3/3 Devil.
 //! "When this creature dies, it deals 3 damage to any target."
 

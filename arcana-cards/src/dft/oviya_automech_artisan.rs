@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oviya, Automech Artisan — `{3}{G}` Legendary 1/2 Human Artificer.
 //! "Each creature that's attacking one of your opponents has trample." (static)
 //! "{G}, {T}: You may put a creature or Vehicle card from your hand onto the

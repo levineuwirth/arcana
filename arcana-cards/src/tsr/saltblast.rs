@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saltblast — `{3}{W}{W}` sorcery. "Destroy target nonwhite permanent."
 
 use arcana_core::effects::Effect;

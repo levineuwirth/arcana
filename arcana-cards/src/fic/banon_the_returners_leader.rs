@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Banon, the Returners' Leader — `{R}{W}` 1/3 Legendary Human Cleric Rebel.
 //! Pray — Once during each of your turns, you may cast a creature spell from
 //! among cards in your graveyard that were put there from anywhere other than

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Highland Lake — nonbasic land (Magic Origins, 2015).
 //! "This land enters tapped." / "{T}: Add {U} or {R}."
 

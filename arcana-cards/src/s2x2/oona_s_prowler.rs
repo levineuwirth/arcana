@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oona's Prowler — `{1}{B}` 3/1 Faerie Rogue with Flying.
 //!
 //! Oracle:

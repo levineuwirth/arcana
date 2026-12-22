@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! MJ, Rising Star — `{2}{W}` 2/3 Legendary Human Performer.
 //!
 //! * Vigilance (keyword).

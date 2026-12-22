@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necromantic Thirst — `{2}{B}{B}` enchantment — Aura.
 //! "Enchant creature.
 //! Whenever enchanted creature deals combat damage to a player, you may return

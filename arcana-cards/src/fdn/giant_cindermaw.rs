@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Cindermaw — `{2}{R}` 4/3 Creature — Dinosaur Beast.
 //! Trample.
 //! Players can't gain life. (Static continuous life-gain prohibition — GAP.)

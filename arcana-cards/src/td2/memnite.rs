@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Memnite — vanilla 1/1 colorless artifact creature for `{0}`.
 //! No abilities; a Construct that costs nothing to cast, the quintessential
 //! zero-cost creature for aggro and combo test-cases.

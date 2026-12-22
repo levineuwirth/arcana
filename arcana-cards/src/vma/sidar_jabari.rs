@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sidar Jabari — `{3}{W}` 2/2 Legendary Human Knight with Flanking.
 //! "Whenever Sidar Jabari attacks, tap target creature defending player
 //! controls." (Approximated as "target creature an opponent controls" —

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fleet Swallower — `{5}{U}{U}` 6/6 blue Fish.
 //! "Whenever this creature attacks, target player mills half their
 //! library, rounded up."

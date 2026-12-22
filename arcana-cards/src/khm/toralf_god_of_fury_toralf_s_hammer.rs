@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toralf, God of Fury // Toralf's Hammer
 //!
 //! Front face: `{2}{R}{R}` Legendary Creature — God, 5/4.

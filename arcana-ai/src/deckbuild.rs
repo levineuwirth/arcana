@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Constrained deckbuilding optimizer inside a frozen **capsule** — the first
 //! closed deckbuilding loop: real corpus → covered card pool → mutate/build
 //! decklists → evaluate vs a fixed field → see what the objective rewards.

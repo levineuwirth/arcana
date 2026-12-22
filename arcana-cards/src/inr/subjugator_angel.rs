@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Subjugator Angel — `{4}{W}{W}` 4/3 Angel with Flying.
 //! "When this creature enters, tap all creatures your opponents control."
 

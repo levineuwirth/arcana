@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirit of the Night — `{6}{B}{B}{B}` 6/5 Legendary Demon Spirit.
 //! Flying, trample, haste, protection from black.
 //! "Spirit of the Night has first strike as long as it's attacking."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Orcish Bowmasters — `{1}{B}` 1/1 Orc Archer with Flash.
 //! "Whenever an opponent draws a card except the first one they draw in each of
 //! their draw steps, Orcish Bowmasters deals 1 damage to any target. Then amass

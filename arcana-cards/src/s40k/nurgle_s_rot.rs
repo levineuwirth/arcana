@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nurgle's Rot — `{B}` enchantment — Aura.
 //! "Enchant creature an opponent controls. When enchanted creature dies,
 //! return this card to its owner's hand and you create a 1/3 black Demon

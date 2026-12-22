@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brood Butcher — `{3}{B}{G}` 3/3 colorless Eldrazi Drone (Devoid).
 //!
 //! Oracle:

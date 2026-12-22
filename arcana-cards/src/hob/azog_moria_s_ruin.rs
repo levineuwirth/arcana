@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azog, Moria's Ruin — `{2}{B}` 1/3 Legendary Goblin Soldier.
 //! "When Azog enters, destroy up to one other target creature. Its controller
 //! amasses Goblins X, where X is that creature's power. If you controlled that

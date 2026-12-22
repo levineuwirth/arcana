@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauntless Veteran — `{1}{W}{W}` 2/2 white Human Soldier.
 //! "Whenever this creature attacks, other creatures you control get +1/+1 until end of turn."
 

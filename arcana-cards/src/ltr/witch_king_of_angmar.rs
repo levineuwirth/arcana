@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Witch-king of Angmar — `{3}{B}{B}` 5/3 Legendary Creature — Wraith Noble.
 //!
 //! Oracle:

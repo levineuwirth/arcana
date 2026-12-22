@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brass Man — `{1}` 1/3 Artifact Creature — Construct.
 //! This creature doesn't untap during your untap step. (static — GAP)
 //! At the beginning of your upkeep, you may pay {1}. If you do, untap this

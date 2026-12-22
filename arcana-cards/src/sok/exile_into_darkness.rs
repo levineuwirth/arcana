@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exile into Darkness — `{4}{B}` Sorcery.
 //! "Target player sacrifices a creature of their choice with mana value 3 or less.
 //! At the beginning of your upkeep, if you have more cards in hand than each opponent, you may return this card from your graveyard to your hand."

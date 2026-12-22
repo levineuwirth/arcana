@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skanos, White Dragon Vassal — `{4}{G}{W}` 4/4 Legendary Dragon Ranger
 //! with Lifelink.
 //! "Whenever Skanos attacks, another target attacking creature gains lifelink

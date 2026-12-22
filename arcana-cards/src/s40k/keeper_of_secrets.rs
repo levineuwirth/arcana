@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keeper of Secrets — `{5}{R}` 6/4 Demon with First strike and Haste.
 //! "Symphony of Pain — Whenever you cast a spell from anywhere other than your
 //! hand, this creature deals damage equal to that spell's mana value to target

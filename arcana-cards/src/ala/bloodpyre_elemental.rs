@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodpyre Elemental — `{4}{R}` 4/1 red Elemental.
 //! "Sacrifice this creature: It deals 4 damage to target creature. Activate only as a sorcery."
 

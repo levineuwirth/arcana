@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emberheart Challenger — `{1}{R}` 2/2 red Mouse Warrior.
 //!
 //! Haste.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xolatoyac, the Smiling Flood — `{4}{G}{U}` 6/6 Legendary Salamander Serpent.
 //! "Whenever Xolatoyac enters or attacks, put a flood counter on target land.
 //! That land is an Island in addition to its other types for as long as it has

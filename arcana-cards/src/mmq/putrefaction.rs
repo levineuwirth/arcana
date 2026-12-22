@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Putrefaction — `{4}{B}` enchantment.
 //! "Whenever a player casts a green or white spell, that player
 //! discards a card."

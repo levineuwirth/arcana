@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disciple of Tevesh Szat — `{2}{B}{B}` 3/1 Human Cleric.
 //!
 //! Oracle:

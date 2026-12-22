@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blinding Mage — `{1}{W}` 1/2 Human Wizard.
 //! `{W}, {T}: Tap target creature.`
 

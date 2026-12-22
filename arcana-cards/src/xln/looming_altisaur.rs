@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Looming Altisaur — vanilla 1/7 white creature for `{3}{W}`. A
 //! Dinosaur with no abilities, pure stats.
 

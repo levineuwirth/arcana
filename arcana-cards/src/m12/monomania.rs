@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monomania — `{3}{B}{B}` sorcery. "Target player chooses a card in
 //! their hand and discards the rest." Discarding hand-minus-one is
 //! dynamic on the target's hand size; we make the target discard

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noxious Gearhulk — {4}{B}{B} 5/4 Artifact Creature — Construct.
 //! Menace.
 //! When this creature enters, you may destroy another target creature. If a

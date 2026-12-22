@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zareth San, the Trickster — `{3}{U}{B}` 4/4 Legendary Merfolk Rogue with Flash.
 //!
 //! Oracle:

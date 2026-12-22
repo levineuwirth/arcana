@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Broken Wings — `{2}{G}` instant. "Destroy target artifact, enchantment, or
 //! creature with flying."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prairie Stream — nonbasic land, subtypes Plains Island.
 //! "({T}: Add {W} or {U}.)"
 //! "This land enters tapped unless you control two or more basic lands."

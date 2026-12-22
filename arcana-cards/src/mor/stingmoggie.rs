@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stingmoggie — `{3}{R}` 0/0 Elemental.
 //! "This creature enters with two +1/+1 counters on it.
 //!  {3}{R}, Remove a +1/+1 counter from this creature: Destroy target

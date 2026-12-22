@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Otepec Huntmaster — `{1}{R}` 1/2 red Human Shaman.
 //! Dinosaur spells you cast cost {1} less to cast (static cost reduction — GAP).
 //! {T}: Target Dinosaur gains haste until end of turn.

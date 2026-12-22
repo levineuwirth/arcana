@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cyclone Sire — `{4}{U}` 3/4 blue Elemental with Flying.
 //! "When this creature dies, you may put three +1/+1 counters on target
 //! land you control. If you do, that land becomes a 0/0 Elemental creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eclipsed Elf — `{B/G}{B/G}{B/G}` 3/2 black/green Elf Scout.
 //! "When this creature enters, look at the top four cards of your library.
 //! You may reveal an Elf, Swamp, or Forest card from among them and put it

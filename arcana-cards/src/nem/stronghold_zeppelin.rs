@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stronghold Zeppelin — `{2}{U}{U}` 3/3 Human with Flying.
 //!
 //! Flying

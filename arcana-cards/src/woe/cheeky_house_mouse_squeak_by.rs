@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cheeky House-Mouse // Squeak By — `{W}` // `{W}` white Adventure creature.
 //! Creature: 2/1 Mouse. No oracle abilities printed.
 //! Adventure (Squeak By — Sorcery): Target creature you control gets +1/+1 until end of turn.

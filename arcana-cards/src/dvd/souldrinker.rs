@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Souldrinker — `{3}{B}` 2/2 black Spirit.
 //! `Pay 3 life: Put a +1/+1 counter on this creature.`
 

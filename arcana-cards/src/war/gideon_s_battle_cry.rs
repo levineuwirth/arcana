@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gideon's Battle Cry — `{2}{W}{W}` sorcery. "Put a +1/+1 counter on
 //! each creature you control. You may search your library and/or
 //! graveyard for a card named Gideon, the Oathsworn, reveal it, and

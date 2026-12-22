@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sacred Guide — `{W}` 1/1 white Human Cleric.
 //! "{1}{W}, Sacrifice this creature: Reveal cards from the top of your library until you
 //! reveal a white card. Put that card into your hand and exile all other cards revealed this way."

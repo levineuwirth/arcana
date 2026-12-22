@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghalta, Primal Hunger — `{10}{G}{G}` 12/12 Legendary Elder Dinosaur
 //! with Trample. Costs {X} less to cast where X is the total power of
 //! creatures you control.

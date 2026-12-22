@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Scorpion God — `{3}{B}{R}` 6/5 Legendary Creature — God.
 //! "Whenever a creature with a -1/-1 counter on it dies, draw a card."
 //! "{1}{B}{R}: Put a -1/-1 counter on another target creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deepwood Elder — `{G}{G}` 2/2 Creature — Dryad Spellshaper.
 //! `{X}{G}{G}, {T}, Discard a card: X target lands become Forests until end of turn.`
 //! GAP: "become Forests until end of turn" — no Effect variant for land type-changing.

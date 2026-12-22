@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Censor — `{1}{U}` instant. "Counter target spell unless its controller pays
 //! {1}." (Cycling {U} is GAP'd — the counter mode only; cycling is a
 //! from-hand activated ability not yet modeled here.)

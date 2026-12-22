@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Icatian Lieutenant — `{W}{W}` 1/2 white Human Soldier. "{1}{W}: Target
 //! Soldier creature gets +1/+0 until end of turn."
 

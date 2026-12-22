@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lulu, Vengeful Hollyphant — `{2}{W}{B}` 2/4 Legendary Elephant Angel.
 //! Flying.
 //! Whenever you attack with one or more other creatures with flying, each

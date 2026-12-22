@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amphin Mutineer — `{3}{U}` 3/3 Salamander Pirate.
 //! When this creature enters, exile up to one target non-Salamander creature.
 //! That creature's controller creates a 4/3 blue Salamander Warrior token.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abzan Falconer — `{2}{W}` 2/3 Human Soldier.
 //! Outlast {W} — `{W}, {T}: Put a +1/+1 counter on this creature.
 //!   Outlast only as a sorcery.` (modeled as a sorcery-speed activated

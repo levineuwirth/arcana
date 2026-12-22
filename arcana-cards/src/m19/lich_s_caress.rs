@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lich's Caress — `{3}{B}{B}` sorcery. "Destroy target creature. You
 //! gain 3 life."
 

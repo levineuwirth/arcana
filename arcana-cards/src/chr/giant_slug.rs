@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Slug — `{1}{B}` 1/1 Slug.
 //! `{5}: At the beginning of your next upkeep, choose a basic land type. This creature gains
 //! landwalk of the chosen type until the end of that turn.`

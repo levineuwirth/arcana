@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sin, Spira's Punishment — `{4}{B}{G}{U}` 7/7 Legendary Leviathan Avatar
 //! with Flying.
 //! "Whenever Sin enters or attacks, exile a permanent card from your

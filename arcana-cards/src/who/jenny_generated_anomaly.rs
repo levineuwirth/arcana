@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jenny, Generated Anomaly — `{2}{R}{W}` 2/3 Legendary Time Lord Soldier
 //! with Double strike.
 //! "Whenever Jenny deals combat damage to a player, it explores." — wired as

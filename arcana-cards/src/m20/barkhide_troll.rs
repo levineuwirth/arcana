@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barkhide Troll — `{G}{G}` 2/2 Troll.
 //! "This creature enters with a +1/+1 counter on it." (enters-with-counter
 //! static — GAP)

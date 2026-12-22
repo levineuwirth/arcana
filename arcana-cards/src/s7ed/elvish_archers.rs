@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elvish Archers — `{1}{G}` 2/1 Elf Archer with First Strike.
 //! Deals combat damage before creatures without first strike.
 //!

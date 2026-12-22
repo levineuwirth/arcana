@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tenacious Tomeseeker — `{2}{U}` 3/2 Human Knight. "Bargain. When
 //! this creature enters, if it was bargained, return target instant or
 //! sorcery card from your graveyard to your hand."

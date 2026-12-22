@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minion of the Mighty — `{R}` 0/1 Creature — Kobold.
 //!
 //! Oracle:

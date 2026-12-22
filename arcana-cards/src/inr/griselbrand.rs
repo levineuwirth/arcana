@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Griselbrand — `{4}{B}{B}{B}{B}` 7/7 Legendary Creature — Demon.
 //! Flying, lifelink.
 //! "Pay 7 life: Draw seven cards."

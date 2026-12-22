@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Olivia's Midnight Ambush — `{1}{B}` instant. Target creature gets
 //! -2/-2 until end of turn (night double-down rider is a gap).
 

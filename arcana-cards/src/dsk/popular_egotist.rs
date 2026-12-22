@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Popular Egotist — `{2}{B}` 3/2 black Human Rogue.
 //! "{1}{B}, Sacrifice another creature or enchantment: This creature gains
 //! indestructible until end of turn. Tap it."

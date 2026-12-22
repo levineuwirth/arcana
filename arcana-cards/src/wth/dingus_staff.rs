@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dingus Staff — `{4}` artifact.
 //! "Whenever a creature dies, this artifact deals 2 damage to that
 //! creature's controller."

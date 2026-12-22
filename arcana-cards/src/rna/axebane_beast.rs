@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Axebane Beast — vanilla 3/4 green creature for `{3}{G}`.
 //! No abilities; a Beast with toughness-skewed stats for four mana.
 

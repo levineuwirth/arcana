@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seedship Impact — `{1}{G}` instant. "Destroy target artifact or
 //! enchantment. If its mana value was 2 or less, create a Lander
 //! token." Lander's activated ability ({2},{T},sac→tutor basic land

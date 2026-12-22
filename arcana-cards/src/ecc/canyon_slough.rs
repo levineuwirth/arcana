@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Canyon Slough — nonbasic land, subtypes Swamp Mountain (Amonkhet,
 //! 2017). "({T}: Add {B} or {R}.) This land enters tapped.
 //! Cycling {2}." Enters tapped, two mana abilities (one per color),

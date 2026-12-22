@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sidisi, Regent of the Mire — `{1}{B}` 1/3 Legendary Zombie Snake Warlock.
 //! `{T}, Sacrifice a creature you control with mana value X other than Sidisi: Return target creature card with mana value X plus 1 from your graveyard to the battlefield. Activate only as a sorcery.`
 //! GAP: "Sacrifice a creature with mana value X" as cost — ActivationCost.sacrifice is self-sacrifice only; sacrificing another creature with specific CMC not supported.

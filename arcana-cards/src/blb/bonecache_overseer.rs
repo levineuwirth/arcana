@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bonecache Overseer — `{B}` 1/1 Squirrel Warlock.
 //! `{T}, Pay 1 life:` Draw a card. Activate only if three or more cards left
 //! your graveyard this turn or if you've sacrificed a Food this turn.

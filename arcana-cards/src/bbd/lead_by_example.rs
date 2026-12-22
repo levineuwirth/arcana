@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lead by Example — `{1}{G}` instant. "Support 2. (Put a +1/+1 counter
 //! on each of up to two target creatures.)" Modeled with two
 //! up-to-1-creature TargetRequirements and a per-target AddCounters.

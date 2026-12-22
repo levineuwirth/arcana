@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dune Chanter — `{2}{G}` 2/3 green Plant Druid.
 //!
 //! Reach.

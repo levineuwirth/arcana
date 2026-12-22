@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gliding Licid — `{2}{U}` 2/2 Licid.
 //! "{U}, {T}: This creature loses this ability and becomes an Aura
 //! enchantment with enchant creature. Attach it to target creature. You

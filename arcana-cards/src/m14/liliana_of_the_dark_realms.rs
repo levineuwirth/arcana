@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana of the Dark Realms — `{2}{B}{B}` Legendary Planeswalker — Liliana, starting loyalty 3.
 //!
 //! +1: Search your library for a Swamp card, reveal it, put it into your

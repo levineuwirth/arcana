@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Indrik Umbra — `{4}{G}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +4/+4 and has first strike,
 //!  and all creatures able to block it do so. Umbra armor (If enchanted

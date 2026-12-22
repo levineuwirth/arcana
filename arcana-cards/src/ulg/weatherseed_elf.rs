@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Weatherseed Elf — `{G}` 1/1 Elf.
 //! `{T}: Target creature gains forestwalk until end of turn.`
 

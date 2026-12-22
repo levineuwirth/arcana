@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dual Shot — `{R}` instant. "Dual Shot deals 1 damage to each of up
 //! to two target creatures."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Appa, Aang's Companion — `{3}{W}` 2/4 Legendary Creature — Bison Ally with
 //! Flying.
 //!

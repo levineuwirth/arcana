@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frostbridge Guard — `{1}{W}` 2/2 Elemental Soldier.
 //! `{2}{W}, {T}:` Tap target creature.
 

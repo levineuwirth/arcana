@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kykar, Zephyr Awakener — `{2}{W}{U}` 3/4 Legendary Bird Wizard with Flying.
 //! "Whenever you cast a noncreature spell, choose one —
 //!   • Exile another target creature you control. Return that card to the

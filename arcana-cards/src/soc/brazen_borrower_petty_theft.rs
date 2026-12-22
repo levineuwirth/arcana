@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brazen Borrower // Petty Theft — `{1}{U}{U}` // `{1}{U}` blue Adventure creature.
 //! Creature: 3/1 Faerie Rogue. Flash, flying.
 //! "This creature can block only creatures with flying." (not expressible with current keyword catalog)

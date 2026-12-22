@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dauntless Dourbark — `{3}{G}` */* green Treefolk Warrior.
 //! Its power and toughness are each equal to the number of Forests you
 //! control plus the number of Treefolk you control.

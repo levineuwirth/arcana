@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bill Ferny, Bree Swindler — `{1}{U}` 2/1 legendary Human Rogue.
 //! "Whenever Bill Ferny becomes blocked, choose one —
 //!   • Create a Treasure token.

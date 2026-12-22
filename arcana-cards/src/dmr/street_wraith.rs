@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Street Wraith — `{3}{B}{B}` 3/4 Wraith. Swampwalk.
 //! "Cycling—Pay 2 life. (Pay 2 life, Discard this card: Draw a card.)"
 //! The Cycling keyword variant only carries a MANA cost; this card's

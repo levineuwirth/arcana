@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tangle Kelp — `{U}` enchantment — Aura.
 //! "Enchant creature
 //!  When this Aura enters, tap enchanted creature.

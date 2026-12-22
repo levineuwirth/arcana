@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kangee's Lieutenant — `{2}{W}` 1/1 Bird Soldier with Flying.
 //!
 //! Oracle:

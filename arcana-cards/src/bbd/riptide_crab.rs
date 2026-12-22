@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riptide Crab — `{1}{W}{U}` 1/3 Crab with Vigilance.
 //!
 //! Oracle:

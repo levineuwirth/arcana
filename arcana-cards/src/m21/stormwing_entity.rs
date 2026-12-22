@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormwing Entity — `{3}{U}{U}` 3/3 Creature — Elemental.
 //!
 //! * This spell costs {2}{U} less to cast if you've cast an instant or

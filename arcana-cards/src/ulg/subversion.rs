@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Subversion — `{3}{B}{B}` enchantment.
 //! "At the beginning of your upkeep, each opponent loses 1 life. You
 //! gain life equal to the life lost this way."

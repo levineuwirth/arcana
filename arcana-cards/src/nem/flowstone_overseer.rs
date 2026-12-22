@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flowstone Overseer — `{2}{R}{R}{R}` 4/4 Beast.
 //! `{R}{R}: Target creature gets +1/-1 until end of turn.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dalkovan Outrider — `{1}{B}{R}` 3/4 Orc Warrior.
 //! Mobilize 2. (GAP — Mobilize not in usable keyword surface)
 //! Whenever you sacrifice a permanent, the topmost creature card in your library

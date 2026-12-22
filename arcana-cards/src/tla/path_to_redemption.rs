@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Path to Redemption — `{1}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature can't attack or block.
 //!  {5}, Sacrifice this Aura: Exile enchanted creature. Create a 1/1

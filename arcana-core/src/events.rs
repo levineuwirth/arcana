@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! `GameEvent` taxonomy — the backbone of triggers, replacement effects,
 //! and replay.
 //!

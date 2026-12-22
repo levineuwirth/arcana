@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ivory Guardians — `{4}{W}{W}` 3/3 Creature — Giant Cleric.
 //! Protection from red.
 //! Creatures named Ivory Guardians get +1/+1 as long as an opponent

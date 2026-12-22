@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Okiba Reckoner Raid // Nezumi Road Captain — transforming Saga // creature DFC.
 //!
 //! Front (Okiba Reckoner Raid): {B} Enchantment — Saga.

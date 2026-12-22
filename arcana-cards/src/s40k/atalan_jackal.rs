@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atalan Jackal — `{1}{R}{G}` 2/2 Creature — Human Tyranid Scout.
 //!
 //! Oracle:

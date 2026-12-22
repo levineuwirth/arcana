@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tonic Peddler — `{1}{W}` 1/1 white Human Spellshaper.
 //! "{W}, {T}, Discard a card: Target player gains 3 life."
 

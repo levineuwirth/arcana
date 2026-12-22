@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Book of Rass — `{6}` artifact — Book.
 //! "{2}, Pay 2 life: Draw a card."
 //! One activated ability whose cost combines {2} mana and 2 life on a

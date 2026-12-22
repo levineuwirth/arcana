@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scroll of Griselbrand — `{1}` artifact.
 //! "{1}, Sacrifice this artifact: Target opponent discards a card. If you
 //! control a Demon, that player loses 3 life." The Demon check is a

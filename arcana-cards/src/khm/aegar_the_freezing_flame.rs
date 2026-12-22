@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aegar, the Freezing Flame — `{1}{U}{R}` legendary 3/3 Giant Wizard.
 //! "Whenever a creature or planeswalker an opponent controls is dealt
 //! excess damage, if a Giant, Wizard, or spell you controlled dealt

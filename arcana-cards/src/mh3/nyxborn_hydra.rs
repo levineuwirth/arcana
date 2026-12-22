@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nyxborn Hydra — `{X}{G}` 0/1 Enchantment Creature — Hydra with Reach and
 //! Trample. Bestow `{X}{G}{G}`.
 //! "This permanent enters with X +1/+1 counters on it."

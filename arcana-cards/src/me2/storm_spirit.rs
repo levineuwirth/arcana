@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm Spirit — `{3}{G}{W}{U}` 3/3 Elemental Spirit with Flying.
 //!
 //! Oracle:

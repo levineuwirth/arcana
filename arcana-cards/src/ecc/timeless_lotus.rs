@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timeless Lotus — `{5}` Legendary Artifact (DMU).
 //! "Timeless Lotus enters tapped." and "{T}: Add {W}{U}{B}{R}{G}."
 

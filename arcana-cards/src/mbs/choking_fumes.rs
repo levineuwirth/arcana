@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Choking Fumes — `{2}{W}` instant, "Put a -1/-1 counter on each attacking
 //! creature."
 

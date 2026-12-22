@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Leotau — `{2}{G}{G}` 5/4 green Cat creature.
 //! "At the beginning of your upkeep, sacrifice this creature unless you pay {G}."
 //! GAP: "unless you pay {G}" optional mana payment not expressible.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vine Dryad — `{3}{G}` 1/3 Dryad with Flash and Forestwalk.
 //!
 //! "You may exile a green card from your hand rather than pay this

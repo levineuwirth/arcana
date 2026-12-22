@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crimson Manticore — `{2}{R}{R}` 2/2 Manticore with Flying.
 //! "{R}, {T}: This creature deals 1 damage to target attacking or
 //! blocking creature."

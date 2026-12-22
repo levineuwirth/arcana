@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Private Eye — `{1}{W}{U}` 3/3 Creature — Homunculus Detective.
 //!
 //! Oracle:

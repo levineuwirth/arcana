@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirit of Resilience — `{2}{R}` 2/2 red creature. "Whenever one or more
 //! cards leave your graveyard, put a +1/+1 counter on this creature, then you
 //! may have this creature become a copy of an artifact or creature card from

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vogar, Necropolis Tyrant — `{3}{B}{B}` 4/4 Legendary Zombie Giant.
 //! Menace.
 //! Whenever another creature dies during your turn, put a +1/+1 counter on Vogar.

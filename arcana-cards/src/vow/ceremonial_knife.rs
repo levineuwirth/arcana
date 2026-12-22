@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ceremonial Knife — `{1}` artifact — Equipment.
 //! "Equipped creature gets +1/+0 and has 'Whenever this creature
 //! deals combat damage, create a Blood token.' Equip {2}"

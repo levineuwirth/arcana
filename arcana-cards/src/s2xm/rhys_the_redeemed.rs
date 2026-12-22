@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhys the Redeemed — `{G/W}` 1/1 Legendary Elf Warrior.
 //! {2}{G/W}, {T}: Create a 1/1 green and white Elf Warrior creature token.
 //! {4}{G/W}{G/W}, {T}: For each creature token you control, create a token

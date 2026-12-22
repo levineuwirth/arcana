@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cartographer's Companion — `{3}` colorless 2/1 Artifact Creature
 //! — Gnome. "When this creature enters, create a Map token." The
 //! Map token is a colorless artifact with `{1}, {T}, Sacrifice this

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snake Pit — `{3}{G}` enchantment.
 //! "Whenever an opponent casts a blue or black spell, you may create a
 //! 1/1 green Snake creature token."

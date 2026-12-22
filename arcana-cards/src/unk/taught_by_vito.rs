@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taught by Vito — `{2}{B}` enchantment — Aura.
 //! "Commander enchantment. When you cast Taught by Vito, draw a card.
 //!  Enchanted creature gets +1/+1 and has lifelink."

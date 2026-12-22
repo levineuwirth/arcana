@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vorrac Battlehorns — `{2}` artifact — Equipment.
 //! "Equipped creature has trample and can't be blocked by more than one
 //! creature." and "Equip {1}". The Equip half is wired via `with_equip`;

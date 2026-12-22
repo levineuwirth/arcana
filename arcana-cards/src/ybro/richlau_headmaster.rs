@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Richlau, Headmaster — `{1}{W}{U}` 2/4 Legendary Human Advisor.
 //! At the beginning of your end step, you may pay {1}. When you do,
 //! target artifact card in your graveyard perpetually gains "This spell

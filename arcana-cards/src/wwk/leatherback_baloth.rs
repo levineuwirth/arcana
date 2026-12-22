@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leatherback Baloth — vanilla 4/5 green creature for `{G}{G}{G}`.
 //! Beast with no abilities; pure stats.
 

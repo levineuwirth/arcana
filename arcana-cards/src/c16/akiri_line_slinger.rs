@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akiri, Line-Slinger — `{R}{W}` 0/3 Legendary Kor Soldier Ally.
 //! First strike, vigilance. "Akiri gets +1/+0 for each artifact you
 //! control." Partner.

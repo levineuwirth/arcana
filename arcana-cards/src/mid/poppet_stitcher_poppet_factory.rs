@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Poppet Stitcher // Poppet Factory — `{2}{U}` Creature — Human Wizard 2/3.
 //!
 //! Front face (Poppet Stitcher):

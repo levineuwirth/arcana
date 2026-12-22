@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moonlit Lamenter — `{2}{W}` 2/5 Treefolk Cleric.
 //!
 //! * This creature enters with a -1/-1 counter on it. → ETB trigger that

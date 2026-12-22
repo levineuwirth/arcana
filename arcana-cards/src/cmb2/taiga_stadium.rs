@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taiga Stadium — nonbasic land.
 //! "Taiga Stadium enters tapped unless you control a white, blue, or
 //! black permanent." and "{T}: Add {R} or {G}."

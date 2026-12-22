@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Samut, Tyrant Smasher — `{2}{R/G}{R/G}` legendary planeswalker, starting loyalty 5.
 //!
 //! Static: Creatures you control have haste (static ability, not a

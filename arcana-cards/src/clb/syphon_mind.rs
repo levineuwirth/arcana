@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syphon Mind — `{3}{B}` sorcery. "Each other player discards a card.
 //! You draw a card for each card discarded this way."
 

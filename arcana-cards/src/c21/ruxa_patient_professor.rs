@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ruxa, Patient Professor — `{2}{G}{G}` 4/4 Legendary Bear Druid.
 //! "Whenever Ruxa enters or attacks, return target creature card with
 //! no abilities from your graveyard to your hand."

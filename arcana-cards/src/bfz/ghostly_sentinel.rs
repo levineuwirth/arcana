@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghostly Sentinel — `{4}{W}` 3/3 Kor Spirit with Flying and Vigilance.
 //!
 //! # Rules references

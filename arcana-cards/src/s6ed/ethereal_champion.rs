@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ethereal Champion — `{2}{W}{W}{W}` 3/4 white Avatar.
 //! "Pay 1 life: Prevent the next 1 damage that would be dealt to this creature this turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Telim'Tor — `{4}{R}` 2/2 Legendary Human Knight with Flanking.
 //! "Whenever Telim'Tor attacks, all attacking creatures with flanking
 //! get +1/+1 until end of turn."

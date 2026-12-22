@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manic Vandal — `{2}{R}` 2/2 red Human Warrior. "When this creature enters,
 //! destroy target artifact." ETB trigger; destroy a target artifact.
 

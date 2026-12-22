@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Honden of Cleansing Fire — `{3}{W}` Legendary Enchantment — Shrine
 //! (Champions of Kamigawa, 2004). "At the beginning of your upkeep, you
 //! gain 2 life for each Shrine you control."

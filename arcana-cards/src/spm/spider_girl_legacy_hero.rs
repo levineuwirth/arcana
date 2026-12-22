@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider-Girl, Legacy Hero — `{G}{W}` 2/2 Legendary Spider Human Hero.
 //! "During your turn, Spider-Girl has flying."
 //! "When Spider-Girl leaves the battlefield, create a 1/1 green and white Human

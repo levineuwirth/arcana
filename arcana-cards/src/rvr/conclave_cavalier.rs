@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conclave Cavalier — `{G}{G}{W}{W}` 4/4 Centaur Knight with Vigilance.
 //! "When this creature dies, create two 2/2 green and white Elf Knight
 //!  creature tokens with vigilance."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kindlespark Duo — `{2}{R}` 1/3 Lizard Otter.
 //! {T}: This creature deals 1 damage to target opponent.
 //! Whenever you cast a noncreature spell, untap this creature.

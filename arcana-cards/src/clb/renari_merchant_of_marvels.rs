@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Renari, Merchant of Marvels — `{3}{U}` 2/4 Legendary Dragon Artificer.
 //! Both lines are static / format-only: "You may cast Dragon spells and artifact
 //! spells as though they had flash" is a continuous casting-permission static, and

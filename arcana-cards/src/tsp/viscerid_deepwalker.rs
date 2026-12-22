@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viscerid Deepwalker — `{4}{U}` 2/3 Homarid Warrior.
 //! `{U}: This creature gets +1/+0 until end of turn.`
 //! Suspend 4—{U} is not in the usable keyword surface (no `KeywordAbility::Suspend`),

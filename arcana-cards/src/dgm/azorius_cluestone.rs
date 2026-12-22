@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azorius Cluestone — `{3}` artifact.
 //! "{T}: Add {W} or {U}." and "{W}{U}, {T}, Sacrifice this artifact:
 //! Draw a card." Two mana abilities (the color choice) plus a

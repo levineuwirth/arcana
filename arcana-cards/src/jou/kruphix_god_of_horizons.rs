@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kruphix, God of Horizons — `{3}{G}{U}` 4/7 Legendary Enchantment Creature — God.
 //! Indestructible.
 //! As long as your devotion to green and blue is less than seven, Kruphix isn't a creature.

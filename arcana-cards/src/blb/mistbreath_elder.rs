@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mistbreath Elder — `{G}` 2/2 green Frog Warrior. "At the beginning of your upkeep,
 //! return another creature you control to its owner's hand. If you do, put a +1/+1
 //! counter on this creature. Otherwise, you may return this creature to its owner's hand."

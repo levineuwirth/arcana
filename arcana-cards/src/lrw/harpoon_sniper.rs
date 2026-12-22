@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harpoon Sniper — `{2}{W}` 2/2 Creature — Merfolk Archer.
 //! `{W}, {T}: This creature deals X damage to target attacking or blocking creature, where X
 //!  is the number of Merfolk you control.`

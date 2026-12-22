@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nadir Kraken — `{1}{U}{U}` 2/3 blue Kraken.
 //! "Whenever you draw a card, you may pay {1}. If you do, put a +1/+1
 //! counter on this creature and create a 1/1 blue Tentacle creature token."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Peace Strider — `{4}` 3/3 colorless Artifact Creature — Construct.
 //! "When this creature enters, you gain 3 life." Standard ETB
 //! life-gain trigger on a colorless artifact body.

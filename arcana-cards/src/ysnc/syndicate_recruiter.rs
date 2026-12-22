@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Syndicate Recruiter — `{2}{U}{B}` 4/5 Vampire Rogue (B/U).
 //!
 //! Oracle:

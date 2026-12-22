@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! White Rhystic Study — `{2}{W}` enchantment (Mystery Booster
 //! playtest card). "Whenever an opponent casts a spell, you may draw a
 //! card unless that player pays {1}."

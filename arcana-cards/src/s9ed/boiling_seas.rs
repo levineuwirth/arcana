@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boiling Seas — `{3}{R}` sorcery. "Destroy all Islands."
 
 use arcana_core::effects::Effect;

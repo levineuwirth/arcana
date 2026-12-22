@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bramble Familiar // Fetch Quest — `{1}{G}` / `{5}{G}{G}` Adventure
 //!
 //! Creature: `{1}{G}` Creature — Elemental Raccoon (2/2)

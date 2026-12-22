@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armguard Familiar — `{1}{U}` 2/1 Artifact Creature — Equipment Beast.
 //! Ward {2}. The "Equipped creature gets +2/+1 and has ward {2}" static
 //! and the Reconfigure {4} ability are GAP (Equipment-attach static and

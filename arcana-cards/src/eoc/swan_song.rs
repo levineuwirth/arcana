@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swan Song — `{U}` instant. "Counter target enchantment, instant,
 //! or sorcery spell. Its controller creates a 2/2 blue Bird creature
 //! token with flying."

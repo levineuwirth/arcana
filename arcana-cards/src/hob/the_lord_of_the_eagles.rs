@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Lord of the Eagles — `{7}{U}{U}` 8/8 Legendary Bird Noble.
 //! Flash, flying.
 //! "This spell costs `{X}` less to cast, where X is the total power of creatures

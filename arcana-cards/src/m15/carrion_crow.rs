@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Carrion Crow — `{2}{B}` 2/2 Zombie Bird with Flying.
 //!
 //! "Flying. This creature enters tapped."

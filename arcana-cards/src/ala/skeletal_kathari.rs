@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skeletal Kathari — `{4}{B}` 3/2 Bird Skeleton with Flying.
 //!
 //! * Flying.

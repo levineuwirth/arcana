@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Citywatch Sphinx — `{5}{U}` 5/4 blue Sphinx with Flying.
 //! "Flying. When this creature dies, surveil 2."
 //!

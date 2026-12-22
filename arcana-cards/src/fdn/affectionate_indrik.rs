@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Affectionate Indrik — `{5}{G}` 4/4 green Creature — Beast.
 //! "When this creature enters, you may have it fight target creature you don't control."
 //! (Fight keyword listed in Scryfall; handled as an ETB trigger with optional fight effect.)

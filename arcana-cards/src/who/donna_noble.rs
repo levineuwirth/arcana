@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Donna Noble — `{3}{R}` Legendary 2/4 Human.
 //! "Whenever Donna Noble or a creature it's paired with is dealt damage,
 //!  Donna Noble deals that much damage to target opponent."

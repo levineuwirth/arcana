@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Owlin Spiralmancer — `{3}{U}` 3/4 Bird Wizard with Flying and
 //! Vigilance. "Whenever you cast your first spell with {X} in its mana cost
 //! each turn, you may copy it. You may choose new targets for the copy."

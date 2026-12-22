@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A Real Handful — `{3}{B}` 1/1 Alien Child Guest.
 //! "As long as one or more hands are touching this creature, it gets +2/+2."
 //! "As long as two or more hands are touching this creature, it has menace."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mother Bear — `{1}{G}` 2/2 green Bear.
 //! "{3}{G}{G}, Exile this card from your graveyard: Create two 2/2 green
 //! Bear creature tokens. Activate only as a sorcery."

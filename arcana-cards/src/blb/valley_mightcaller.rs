@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valley Mightcaller — `{G}` 1/1 Frog Warrior with Trample.
 //! Whenever another Frog, Rabbit, Raccoon, or Squirrel you control
 //! enters, put a +1/+1 counter on this creature.

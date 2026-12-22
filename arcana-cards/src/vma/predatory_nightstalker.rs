@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Predatory Nightstalker — `{3}{B}{B}` 3/2 black Creature — Nightstalker.
 //! "When this creature enters, you may have target opponent sacrifice a
 //! creature of their choice."

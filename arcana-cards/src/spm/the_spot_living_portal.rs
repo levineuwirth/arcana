@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Spot, Living Portal — `{3}{W}{B}` 4/4 Legendary Creature —
 //! Human Scientist Villain.
 //! When The Spot enters, exile up to one target nonland permanent and up to

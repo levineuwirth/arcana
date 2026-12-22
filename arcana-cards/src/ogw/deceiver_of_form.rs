@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deceiver of Form — `{6}{C}` 8/8 colorless Eldrazi.
 //! "At the beginning of combat on your turn, reveal the top card of your
 //! library. If a creature card is revealed this way, you may have creatures you

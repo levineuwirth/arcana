@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Essence Capture — `{U}{U}` instant. Counter target creature spell.
 //! Put a +1/+1 counter on up to one target creature you control.
 

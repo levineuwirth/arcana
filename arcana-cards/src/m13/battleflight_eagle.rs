@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battleflight Eagle — `{4}{W}` 2/2 Bird with Flying.
 //! "When this creature enters, target creature gets +2/+2 and gains
 //! flying until end of turn."

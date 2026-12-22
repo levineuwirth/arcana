@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cult Guildmage — `{B}{R}` 2/2 Human Shaman.
 //! "{3}{B}, {T}: Target player discards a card. Activate only as a sorcery."
 //! "{R}, {T}: This creature deals 1 damage to target opponent or planeswalker."

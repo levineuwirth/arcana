@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gamekeeper — `{3}{G}` 2/2 green Elf.
 //! "When this creature dies, you may exile it. If you do, reveal cards from
 //! the top of your library until you reveal a creature card. Put that card

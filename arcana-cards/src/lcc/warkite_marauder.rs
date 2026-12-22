@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warkite Marauder — `{1}{U}` 2/1 Human Pirate with Flying.
 //!
 //! * Flying.

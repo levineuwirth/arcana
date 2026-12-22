@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Discerning Financier — `{2}{W}` 2/3 white Human Noble.
 //! At the beginning of your upkeep, if an opponent controls more lands than
 //! you, create a Treasure token.

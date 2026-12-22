@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Territorial Hellkite — `{2}{R}{R}` 6/5 Dragon.
 //! Flying, haste.
 //! At the beginning of combat on your turn, choose an opponent at random

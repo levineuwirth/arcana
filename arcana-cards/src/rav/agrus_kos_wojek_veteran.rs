@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agrus Kos, Wojek Veteran — `{3}{R}{W}` 3/3 legendary red-white Human Soldier.
 //! "Whenever Agrus Kos attacks, attacking red creatures get +2/+0 and
 //! attacking white creatures get +0/+2 until end of turn."

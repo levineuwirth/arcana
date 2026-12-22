@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summon: Kujata — `{5}{R}` red Enchantment Creature — Saga Ox. 7/5. Trample, haste.
 //! I — Lightning — This creature deals 3 damage to each of up to two target creatures.
 //! II — Ice — Up to three target creatures can't block this turn.

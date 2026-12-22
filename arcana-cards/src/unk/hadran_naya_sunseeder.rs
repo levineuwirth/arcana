@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hadran, Naya Sunseeder — `{1}{R}{G}` 2/2 Legendary Cat Warrior.
 //! "Rulebreaker — ..." (deck-construction static, not a gameplay
 //! ability).

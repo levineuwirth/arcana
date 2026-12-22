@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Sharpshooter — `{2}{R}` 1/1 red Goblin.
 //! * "This creature doesn't untap during your untap step." — a static untap
 //!   restriction; not expressible, GAP'd.

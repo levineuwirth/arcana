@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stronghold Confessor — `{B}` 1/1 Human Cleric.
 //! Kicker {3} — GAP: Kicker is not in the usable keyword surface (no
 //! additional-cost-as-cast mechanism for this card class).

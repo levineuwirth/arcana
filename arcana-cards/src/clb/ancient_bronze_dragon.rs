@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Bronze Dragon — `{5}{G}{G}` 7/7 Elder Dragon with Flying.
 //! Whenever this creature deals combat damage to a player, roll a d20.
 //! When you do, put X +1/+1 counters on each of up to two target

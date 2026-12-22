@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Realmwright — `{U}` 1/1 Vedalken Wizard.
 //! "As this creature enters, choose a basic land type. Lands you control are
 //! the chosen type in addition to their other types." Both are an as-enters

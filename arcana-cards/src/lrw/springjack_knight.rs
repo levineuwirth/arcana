@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Springjack Knight — `{2}{W}` 2/1 white Kithkin Knight.
 //! "Whenever this creature attacks, clash with an opponent. If you win,
 //! target creature gains double strike until end of turn."

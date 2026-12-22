@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infected Vermin — `{2}{B}` 1/1 Rat.
 //! "{2}{B}: This creature deals 1 damage to each creature and each player."
 //! "Threshold — {3}{B}: This creature deals 3 damage to each creature

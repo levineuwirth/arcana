@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jawbone Duelist — `{1}{W}` 1/1 white Phyrexian Soldier.
 //!
 //! * Double strike.

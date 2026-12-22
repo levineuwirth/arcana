@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garruk the Slayer — Legendary Planeswalker — Garruk (B/G, no mana cost).
 //! 0: Put a 2/2 green Wolf creature token onto the battlefield.
 //! +4: Target Wolf creature gets +1/+0 and gains deathtouch until end of turn.

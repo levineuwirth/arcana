@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Errand of Duty — `{1}{W}` instant. "Create a 1/1 white Knight
 //! creature token with banding."
 

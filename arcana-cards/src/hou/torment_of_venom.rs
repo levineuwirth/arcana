@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Torment of Venom — `{2}{B}{B}` instant. "Put three -1/-1 counters
 //! on target creature. Its controller loses 3 life unless they
 //! sacrifice another nonland permanent of their choice or discard a

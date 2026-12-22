@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cold Case Cracker — `{3}{U}` 3/3 blue Spirit Detective with Flying.
 //! "When this creature dies, investigate." wired as a SelfDies trigger
 //! that mints a Clue token via the commodity-token primitive. The

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avenger of the Fallen — `{2}{B}` 2/4 Human Warrior with Deathtouch.
 //! Mobilize X (X = creature cards in your graveyard): "Whenever this
 //! creature attacks, create X tapped-and-attacking 1/1 red Warrior tokens;

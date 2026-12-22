@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tectonic Hellion — `{5}{R}{R}` 8/5 Hellion.
 //! Haste.
 //! Whenever this creature attacks, each player who controls the most lands

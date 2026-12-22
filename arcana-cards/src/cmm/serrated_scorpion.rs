@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serrated Scorpion — `{B}` 1/2 black Creature — Scorpion.
 //! "When this creature dies, it deals 2 damage to each opponent and you gain
 //! 2 life."

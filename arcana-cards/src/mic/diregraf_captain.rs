@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diregraf Captain — `{1}{U}{B}` 2/2 Zombie Soldier with Deathtouch.
 //! Other Zombie creatures you control get +1/+1 (static anthem — GAP).
 //! Whenever another Zombie you control dies, target opponent loses 1 life.

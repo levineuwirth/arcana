@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fire Diamond — `{2}` artifact.
 //! "This artifact enters tapped." and "{T}: Add {R}." A mana rock
 //! that enters the battlefield tapped.

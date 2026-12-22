@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stitcher Geralf — `{3}{U}{U}` 3/4 blue Legendary Human Wizard.
 //! "{2}{U}, {T}: Each player mills three cards. Exile up to two creature
 //! cards put into graveyards this way. Create an X/X blue Zombie creature

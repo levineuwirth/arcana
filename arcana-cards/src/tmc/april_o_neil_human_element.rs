@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! April O'Neil, Human Element — `{3}{U}` 2/5 Legendary blue Human Detective.
 //! "Whenever a player casts an artifact, instant, or sorcery spell, you create
 //! a Mutagen token." SpellCast trigger (any caster, artifact/instant/sorcery);

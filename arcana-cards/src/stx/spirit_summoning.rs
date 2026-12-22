@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirit Summoning — `{1}{R/W}{R/W}` sorcery — Lesson. Create a 3/2
 //! red and white Spirit creature token.
 

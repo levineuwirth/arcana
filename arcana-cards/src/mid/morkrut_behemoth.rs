@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Morkrut Behemoth — `{4}{B}` 7/6 Zombie Giant with Menace.
 //!
 //! Oracle:

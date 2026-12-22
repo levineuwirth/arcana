@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Summit Prowler — vanilla 4/3 red creature for `{2}{R}{R}`.
 //! Yeti with no abilities; pure stats.
 

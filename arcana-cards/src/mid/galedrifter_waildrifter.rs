@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Galedrifter // Waildrifter — `{3}{U}` Creature — Hippogriff 3/2 (front) /
 //! Creature — Hippogriff Spirit (back). Transform/Disturb.
 //!

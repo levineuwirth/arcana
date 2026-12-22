@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faerie Swarm — `{3}{U}` */* Faerie with Flying.
 //! "Faerie Swarm's power and toughness are each equal to the number of blue
 //! permanents you control" — a characteristic-defining ability; not

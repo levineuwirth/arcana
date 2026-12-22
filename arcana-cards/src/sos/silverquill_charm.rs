@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silverquill Charm — `{W}{B}` instant.
 //! "Choose one —
 //! • Put two +1/+1 counters on target creature.

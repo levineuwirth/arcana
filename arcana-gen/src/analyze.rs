@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! JSONL analyzer for bake-off runs.
 //!
 //! Reads a file written by [`crate::bakeoff`] and produces an

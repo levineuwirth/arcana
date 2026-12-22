@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oath of Chandra — `{1}{R}` legendary enchantment.
 //! "When Oath of Chandra enters, it deals 3 damage to target creature an
 //! opponent controls."

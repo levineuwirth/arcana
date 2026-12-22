@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unifying Theory — `{1}{U}` enchantment.
 //! "Whenever a player casts a spell, that player may pay {2}. If the
 //! player does, they draw a card."

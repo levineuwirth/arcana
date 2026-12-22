@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Krark, the Thumbless — `{1}{R}` 2/2 Legendary Goblin Wizard.
 //! "Whenever you cast an instant or sorcery spell, flip a coin. If you
 //! lose the flip, return that spell to its owner's hand. If you win the

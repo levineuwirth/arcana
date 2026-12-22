@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Pyre-Sledge Arsonist — `{2}{R}` 2/3 red Lizard Shaman.
 //! `{1}, {T}: Pyre-Sledge Arsonist deals X damage to any target,
 //! where X is the number of permanents you've sacrificed this turn.`

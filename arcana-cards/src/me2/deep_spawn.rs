@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deep Spawn — `{5}{U}{U}{U}` 6/6 Creature — Homarid.
 //! Trample.
 //! At the beginning of your upkeep, sacrifice this creature unless you mill

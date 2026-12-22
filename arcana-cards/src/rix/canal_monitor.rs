@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Canal Monitor — vanilla 5/3 black creature for `{4}{B}`.
 //! A Lizard with no abilities; pure stats.
 

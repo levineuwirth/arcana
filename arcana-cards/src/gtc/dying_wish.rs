@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dying Wish — `{1}{B}` enchantment — Aura.
 //! "Enchant creature you control. When enchanted creature dies, target
 //!  player loses X life and you gain X life, where X is its power."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oyobi, Who Split the Heavens — `{6}{W}` Legendary 3/6 Spirit with
 //! Flying. "Whenever you cast a Spirit or Arcane spell, create a 3/3
 //! white Spirit creature token with flying."

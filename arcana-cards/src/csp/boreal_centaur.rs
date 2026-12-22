@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boreal Centaur — `{1}{G}` 2/2 Snow Creature — Centaur Warrior.
 //! `{S}: This creature gets +1/+1 until end of turn. Activate only once each turn.`
 //! GAP: "{S}" (snow mana) — ManaCost::parse("{S}") may not parse; using {1} approximation.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Search for Dagger — `{1}{W}` enchantment.
 //! "Whenever your commander enters or attacks, look at the top six
 //! cards of your library. You may reveal a legendary creature card

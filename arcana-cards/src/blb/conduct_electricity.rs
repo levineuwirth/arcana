@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conduct Electricity — `{4}{R}` instant. "Conduct Electricity deals
 //! 6 damage to target creature and 2 damage to up to one target
 //! creature token."

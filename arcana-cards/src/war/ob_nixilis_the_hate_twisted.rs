@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ob Nixilis, the Hate-Twisted — `{3}{B}{B}` legendary planeswalker, starting loyalty 5.
 //!
 //! Static trigger: Whenever an opponent draws a card, Ob Nixilis deals 1

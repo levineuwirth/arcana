@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ramosian Sergeant — `{W}` 1/1 white Human Rebel.
 //! "{3}, {T}: Search your library for a Rebel permanent card with mana value
 //! 2 or less, put it onto the battlefield, then shuffle."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skyward Eye Prophets — `{3}{G}{W}{U}` 3/3 Human Wizard with Vigilance.
 //! "{T}: Reveal the top card of your library. If it's a land card, put it
 //! onto the battlefield. Otherwise, put it into your hand."

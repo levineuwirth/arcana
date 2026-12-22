@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aurora Eidolon — `{3}{W}` 2/2 Spirit.
 //! "{W}, Sacrifice this creature: Prevent the next 3 damage that would
 //!  be dealt to any target this turn."

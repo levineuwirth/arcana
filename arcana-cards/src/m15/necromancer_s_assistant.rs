@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necromancer's Assistant — `{2}{B}` 3/1 black creature. "When this creature
 //! enters, mill three cards." Keyword `Mill` not in supported keyword list;
 //! emitting `keywords: vec![]`.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teferi, Hero of Dominaria — `{3}{W}{U}` Legendary Planeswalker — Teferi, starting loyalty 4.
 //!
 //! +1: Draw a card. At the beginning of the next end step, untap up to two lands.

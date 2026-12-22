@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Whirlpool Rider — `{1}{U}` 1/1 blue Merfolk.
 //! "When this creature enters, shuffle the cards from your hand into your library, then draw that many cards."
 //! GAP: "shuffle hand into library" + "draw that many" not modeled; using hand_size to count then draw.

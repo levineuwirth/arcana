@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chitin Gravestalker — `{5}{B}` 5/4 Insect Warrior.
 //! "This spell costs {1} less to cast for each artifact and/or creature
 //!  card in your graveyard."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bane of Bala Ged — `{7}` 7/5 colorless Eldrazi. "Whenever this creature
 //! attacks, defending player exiles two permanents they control."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wandering Champion — `{1}{W}` 3/1 Human Monk. "Whenever this creature
 //! deals combat damage to a player, if you control a blue or red permanent,
 //! you may discard a card. If you do, draw a card."

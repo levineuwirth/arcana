@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paragon of Fierce Defiance — `{3}{R}` 2/2 Human Warrior (red).
 //! Other red creatures you control get +1/+1.
 //! {R}, {T}: Another target red creature you control gains haste until end of

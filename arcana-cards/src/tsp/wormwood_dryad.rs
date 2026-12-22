@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wormwood Dryad — `{2}{G}` 3/1 Creature — Dryad.
 //! {G}: This creature gains forestwalk until end of turn and deals 1 damage
 //! to you.

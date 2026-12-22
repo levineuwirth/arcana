@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodline Shaman — `{1}{G}` 1/1 Elf Wizard Shaman.
 //! `{T}: Choose a creature type. Reveal the top card of your library. If that card is a creature
 //! card of the chosen type, put it into your hand. Otherwise, put it into your graveyard.`

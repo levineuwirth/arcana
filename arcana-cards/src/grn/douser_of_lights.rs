@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Douser of Lights — vanilla 4/5 black creature for `{4}{B}`.
 //! No abilities; a Horror with toughness-skewed bulk at five mana.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Krydle of Baldur's Gate — `{U}{B}` 1/3 Legendary Human Elf Rogue.
 //! "Whenever Krydle deals combat damage to a player, that player loses 1
 //! life and mills a card, then you gain 1 life and scry 1."

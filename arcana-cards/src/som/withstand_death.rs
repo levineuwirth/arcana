@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Withstand Death — `{G}` instant. "Target creature gains indestructible
 //! until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Insatiable Souleater — `{4}` 5/1 colorless Artifact Creature — Phyrexian Beast.
 //! "{G/P}: This creature gains trample until end of turn."
 //! ({G/P} can be paid with either {G} or 2 life.)

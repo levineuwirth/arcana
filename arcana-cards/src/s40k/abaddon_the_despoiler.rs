@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abaddon the Despoiler — `{2}{U}{B}{R}` 5/5 Legendary Astartes Warrior with Trample.
 //! "Mark of Chaos Ascendant — During your turn, spells you cast from your hand with
 //! mana value X or less have cascade, where X is the total amount of life your

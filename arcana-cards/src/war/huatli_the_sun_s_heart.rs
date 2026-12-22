@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Huatli, the Sun's Heart — `{2}{G/W}` Legendary Planeswalker — Huatli, loyalty 7.
 //!
 //! Static: Each creature you control assigns combat damage equal to its

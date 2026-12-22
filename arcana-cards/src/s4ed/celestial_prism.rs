@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Celestial Prism — {3} artifact (Limited Edition Alpha, 1993).
 //! "{2}, {T}: Add one mana of any color." Modeled as five mana
 //! abilities, one per WUBRG color, each costing {2} + tap — choosing

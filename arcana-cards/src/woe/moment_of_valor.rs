@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moment of Valor — `{2}{W}` instant.
 //! "Choose one —
 //! • Untap target creature. It gets +1/+0 and gains indestructible until end of turn.

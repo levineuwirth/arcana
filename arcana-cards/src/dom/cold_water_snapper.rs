@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cold-Water Snapper — `{5}{U}` 4/5 Turtle with Hexproof.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Get Lost — `{1}{W}` instant. "Destroy target creature,
 //! enchantment, or planeswalker. Its controller creates two Map
 //! tokens." Map tokens have an activated explore ability that is

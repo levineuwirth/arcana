@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! First Family — `{2}{G}{U}` instant.
 //! "You draw X cards and gain X life, where X is the number of colors among
 //! permanents you control and spells you've cast this turn."

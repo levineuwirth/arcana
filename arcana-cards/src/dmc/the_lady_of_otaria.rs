@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Lady of Otaria — `{3}{R}{G}` 5/5 Legendary Avatar.
 //! Alternative cost "tap three untapped Dwarves you control" is GAP'd
 //! (alternative casting costs aren't expressible). At the beginning of each

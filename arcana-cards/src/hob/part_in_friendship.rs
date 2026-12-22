@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Part in Friendship — `{4}{G}` Enchantment.
 //! "Whenever a nontoken creature you control dies, reveal cards from the top of
 //! your library until you reveal a creature card. If its mana value is less

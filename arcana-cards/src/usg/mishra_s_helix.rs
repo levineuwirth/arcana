@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mishra's Helix — `{5}` artifact.
 //! "{X}, {T}: Tap X target lands."
 //! X-cost activation; the chosen targets (declared against the X

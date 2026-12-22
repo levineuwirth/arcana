@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nimble Mongoose — `{G}` 1/1 Creature — Mongoose.
 //! Shroud.
 //! Threshold — This creature gets +2/+2 as long as there are seven or

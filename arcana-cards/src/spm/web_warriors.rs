@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Web-Warriors — `{4}{G/W}` 4/3 green/white Spider Hero. "When this creature enters,
 //! put a +1/+1 counter on each other creature you control."
 

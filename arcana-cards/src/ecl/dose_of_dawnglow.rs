@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dose of Dawnglow — `{4}{B}` instant. "Return target creature card
 //! from your graveyard to the battlefield. Then if it isn't your main
 //! phase, blight 2." Blight is unimplemented; we emit the reanimate

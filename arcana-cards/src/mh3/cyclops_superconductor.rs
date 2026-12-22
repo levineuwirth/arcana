@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cyclops Superconductor — `{1}{U}{R}` 2/2 Cyclops Wizard.
 //! Prowess.
 //! When this creature enters, you get {E}{E}{E} (three energy counters).

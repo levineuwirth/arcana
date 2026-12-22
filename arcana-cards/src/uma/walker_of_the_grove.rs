@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Walker of the Grove — `{6}{G}{G}` 7/7 green Elemental.
 //!
 //! Oracle:

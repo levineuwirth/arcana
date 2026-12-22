@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tivadar's Crusade — `{1}{W}{W}` sorcery. "Destroy all Goblins."
 
 use arcana_core::effects::Effect;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Earthblighter — `{1}{B}` 1/1 black Human Cleric. "{2}{B}, {T}, Sacrifice a
 //! Goblin: Destroy target land."
 //! GAP: "Sacrifice a Goblin" as activation cost is not in ActivationCost.

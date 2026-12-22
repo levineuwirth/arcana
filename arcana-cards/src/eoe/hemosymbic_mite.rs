@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hemosymbic Mite — `{G}` 1/1 green creature. "Whenever this creature
 //! becomes tapped, another target creature you control gets +X/+X until
 //! end of turn, where X is this creature's power."

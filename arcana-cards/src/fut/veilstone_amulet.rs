@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Veilstone Amulet — `{3}` artifact.
 //! "Whenever you cast a spell, creatures you control can't be the
 //! targets of spells or abilities your opponents control this turn."

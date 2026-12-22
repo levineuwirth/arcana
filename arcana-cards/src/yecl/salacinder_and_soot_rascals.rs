@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Salacinder and Soot, Rascals — `{2}{U}{R}` 3/3 Legendary Elemental.
 //! Prowess (not an expressible keyword — GAP'd), Trample.
 //! When Salacinder and Soot enters and whenever you cast an Elemental spell,

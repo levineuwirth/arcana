@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormcloud Spirit — `{3}{U}{U}` 4/4 Spirit with Flying.
 //! A large blue flyer that can only be blocked by creatures with Flying
 //! or Reach.

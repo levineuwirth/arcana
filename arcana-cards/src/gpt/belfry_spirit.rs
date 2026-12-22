@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Belfry Spirit — `{3}{W}{W}` 1/1 white Spirit.
 //! Flying.
 //! Haunt (when it dies, exile it haunting target creature).

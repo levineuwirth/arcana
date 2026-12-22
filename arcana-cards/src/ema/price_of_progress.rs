@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Price of Progress — `{1}{R}` instant. "Price of Progress deals
 //! damage to each player equal to twice the number of nonbasic lands
 //! that player controls." Dynamic, per-player damage: count each

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyrannical Pitlord — `{4}{B}{B}` 6/6 Demon with Flying and Trample.
 //! As this enters, choose another creature you control; it gets +3/+3 and has flying.
 //! When this leaves the battlefield, sacrifice the chosen creature.

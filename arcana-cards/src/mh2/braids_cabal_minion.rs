@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Braids, Cabal Minion — `{2}{B}{B}` 2/2 legendary black Human Minion.
 //! "At the beginning of each player's upkeep, that player sacrifices an artifact,
 //! creature, or land of their choice."

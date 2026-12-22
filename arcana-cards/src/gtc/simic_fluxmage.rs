@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Simic Fluxmage — `{2}{U}` 1/2 Merfolk Wizard.
 //! Evolve.
 //! `{1}{U}, {T}: Move a +1/+1 counter from this creature onto target creature.`

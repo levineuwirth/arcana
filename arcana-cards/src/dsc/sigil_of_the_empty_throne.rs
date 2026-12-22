@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigil of the Empty Throne — `{3}{W}{W}` enchantment (Conflux).
 //! "Whenever you cast an enchantment spell, create a 4/4 white Angel
 //! creature token with flying."

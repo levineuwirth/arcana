@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heartmender — `{2}{G/W}{G/W}` 2/2 Elemental with Persist.
 //! At the beginning of your upkeep, remove a -1/-1 counter from each
 //! creature you control.

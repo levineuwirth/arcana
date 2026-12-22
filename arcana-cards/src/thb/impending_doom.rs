@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Impending Doom — `{2}{R}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+3 and attacks each
 //!  combat if able. When enchanted creature dies, this Aura deals 3

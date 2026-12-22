@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Salvage Scuttler — `{4}{U}` 4/4 blue creature. "Whenever this creature
 //! attacks, return an artifact you control to its owner's hand."
 

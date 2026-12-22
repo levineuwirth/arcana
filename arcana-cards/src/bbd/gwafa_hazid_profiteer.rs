@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gwafa Hazid, Profiteer — `{1}{W}{U}` 2/2 Legendary Human Rogue (white/blue).
 //! "{W}{U}, {T}: Put a bribery counter on target creature you don't control.
 //!  Its controller draws a card.

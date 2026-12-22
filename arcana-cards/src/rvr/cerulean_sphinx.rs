@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cerulean Sphinx — `{4}{U}{U}` 5/5 blue Creature — Sphinx.
 //! Flying.
 //! {U}: This creature's owner shuffles it into their library.

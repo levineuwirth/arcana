@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonin Skyhunter — `{W}{W}` 2/2 Cat Knight with Flying.
 //!
 //! # Rules references

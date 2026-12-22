@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Worldspine Wurm — `{8}{G}{G}{G}` 15/15 green Wurm with Trample.
 //!
 //! * Trample.

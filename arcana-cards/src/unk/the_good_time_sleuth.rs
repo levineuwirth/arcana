@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Good Time Sleuth — `{3}{W}{B}` 3/3 Legendary Human.
 //! When it enters, exile the top card of your library and each nontoken
 //! creature you control in a face-down pile, shuffle it, then manifest those

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unassuming Sage — `{1}{W}` 2/2 white Human Peasant Wizard.
 //! "When this creature enters, you may pay {2}. If you do, create a Sorcerer Role token
 //! attached to it."

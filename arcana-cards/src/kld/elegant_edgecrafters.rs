@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elegant Edgecrafters — `{4}{G}{G}` 3/4 green Elf Artificer.
 //!
 //! This creature can't be blocked by creatures with power 2 or less.

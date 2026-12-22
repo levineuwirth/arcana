@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tyrant Guard — `{X}{2}{G}` 3/3 Tyranid.
 //! Ravenous and Shieldwall are not supported keywords — keyword line empty.
 //! "Ravenous (enters with X +1/+1 counters; if X ≥ 5, draw a card when it enters)" —

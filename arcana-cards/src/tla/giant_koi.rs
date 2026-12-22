@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Koi — `{4}{U}{U}` 5/7 Fish.
 //! Waterbend {3}: This creature can't be blocked this turn. (Waterbend is an
 //! Avatar-set mechanic with no engine support — GAP.)

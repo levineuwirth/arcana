@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kitesail Scout — `{W}` 1/1 Kor Scout with Flying.
 //!
 //! # Rules references

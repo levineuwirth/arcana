@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archon of Valor's Reach — `{4}{G}{W}` 5/6 Archon with Flying, Vigilance,
 //! and Trample.
 //! "As this creature enters, choose artifact, enchantment, instant, sorcery,

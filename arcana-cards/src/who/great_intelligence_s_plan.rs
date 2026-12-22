@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Great Intelligence's Plan — `{4}{U}{B}` sorcery. "Draw three
 //! cards. Then target opponent faces a villainous choice — They
 //! discard three cards, or you may cast a spell from your hand

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bothersome Noisemaker — `{1}{R}` 2/2 Goblin Bard.
 //! "Whenever you cast a noncreature spell, amass Goblins 1."
 

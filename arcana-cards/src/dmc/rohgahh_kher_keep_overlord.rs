@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rohgahh, Kher Keep Overlord — `{3}{B}{R}` 4/4 Legendary Kobold Warrior (B/R).
 //! Anthem static "Other Kobolds you control get +2/+2" is GAP'd.
 //! Whenever you cast a Kobold spell, you may pay {2} → create a 4/4 red Dragon w/ flying.

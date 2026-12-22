@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Irencrag Pyromancer — `{2}{R}` 0/4 red Human Wizard. "Whenever you
 //! draw your second card each turn, this creature deals 3 damage to any
 //! target." Modeled as a once-per-turn card-draw trigger that deals 3

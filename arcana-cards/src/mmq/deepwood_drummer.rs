@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deepwood Drummer — `{1}{G}` 1/1 green Human Spellshaper. "{G}, {T}, Discard
 //! a card: Target creature gets +2/+2 until end of turn."
 //!

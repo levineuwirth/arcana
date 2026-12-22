@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sibsig's Artisan — `{1}{B}` 3/2 black Human Artificer.
 //! "Renew — {1}{B}{B}, Exile this card from your graveyard: Put three +1/+1 counters on target
 //! creature you control. It perpetually gains this ability. Activate only as a sorcery."

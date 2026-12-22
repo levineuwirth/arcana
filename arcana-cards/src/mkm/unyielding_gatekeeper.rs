@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unyielding Gatekeeper — `{1}{W}` 3/2 Elephant Cleric (white).
 //!
 //! Oracle:

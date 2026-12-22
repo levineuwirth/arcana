@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prophesied End — `{1}{W}` instant, "Destroy target creature. If it wasn't
 //! attacking, its controller draws a card."
 

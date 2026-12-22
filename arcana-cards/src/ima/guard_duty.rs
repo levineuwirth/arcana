@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guard Duty — `{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has defender."
 //!

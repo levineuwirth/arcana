@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Regna, the Redeemer — `{5}{W}` 4/4 Legendary Angel with Flying.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loxodon Stalwart — `{3}{W}{W}` 3/3 Elephant Soldier with Vigilance.
 //!
 //! "{W}: This creature gets +0/+1 until end of turn." — activated pump.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ribbons of the Reikai — `{4}{U}` sorcery — Arcane. "Draw a card
 //! for each Spirit you control."
 

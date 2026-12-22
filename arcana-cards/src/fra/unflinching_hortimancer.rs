@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unflinching Hortimancer — `{1}{W}` 2/1 white Human Cleric.
 //! Ward `{1}`. Whenever you gain life, put a +1/+1 counter on this creature.
 

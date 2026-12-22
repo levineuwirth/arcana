@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Segovia // Caetus, Sea Tyrant of Segovia
 //!
 //! Front face: Battle — Siege, {2}{U}, enters with 3 defense counters.

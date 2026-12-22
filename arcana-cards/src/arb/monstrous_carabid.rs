@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monstrous Carabid — `{3}{B}{R}` 4/4 Insect.
 //!
 //! * This creature attacks each combat if able. (ETB-installed

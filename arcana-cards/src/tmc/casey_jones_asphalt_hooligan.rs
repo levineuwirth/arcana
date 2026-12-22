@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Casey Jones, Asphalt Hooligan — `{2}{R}` 2/2 Legendary Human Berserker
 //! with Double strike. `{4}: Double Casey Jones's power until end of turn.`
 //! ("Any player may activate this ability" is not expressible — there is

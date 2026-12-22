@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Rockslide Sorcerer — `{2}{R}` 2/2 red Human Wizard Sorcerer.
 //! "Whenever you cast an instant, sorcery, or Wizard spell, this
 //! creature deals 1 damage to any target."

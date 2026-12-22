@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balthor the Stout — `{1}{R}{R}` 2/2 Legendary Dwarf Barbarian.
 //! "Other Barbarian creatures get +1/+1."
 //! "{R}: Another target Barbarian creature gets +1/+0 until end of turn."

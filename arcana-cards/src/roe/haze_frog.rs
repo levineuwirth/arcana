@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Haze Frog — `{3}{G}{G}` 2/1 Frog with Flash. ETB: prevent all combat damage
 //! that other creatures would deal this turn.
 

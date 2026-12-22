@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zabaz, the Glimmerwasp — `{1}` 0/0 Legendary Artifact Creature — Insect.
 //! Modular 1.
 //! {R}: Destroy target artifact you control.

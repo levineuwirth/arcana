@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Artist's Talent — {1}{R} Enchantment — Class
 //!
 //! Level 1: Whenever you cast a noncreature spell, you may discard a card. If you do, draw a card.

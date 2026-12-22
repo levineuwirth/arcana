@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sun-Blessed Guardian // Furnace-Blessed Conqueror — `{1}{W}` Creature —
 //! Human Cleric 2/2 (front).
 //! Front: `{5}{R/P}: Transform this creature. Activate only as a sorcery.`

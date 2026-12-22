@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volcanic Hammer — `{1}{R}` sorcery. Deals 3 damage to any target.
 
 use arcana_core::effects::Effect;

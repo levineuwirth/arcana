@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sorin, Vampire Lord — `{4}{B}{B}` planeswalker, starting loyalty 5.
 //! Legendary Planeswalker — Sorin.
 //!

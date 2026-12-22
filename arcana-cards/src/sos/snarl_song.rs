@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Snarl Song — `{5}{G}` sorcery. "Converge — Create two 0/0 green and
 //! blue Fractal creature tokens. Put X +1/+1 counters on each of them and
 //! you gain X life, where X is the number of colors of mana spent to cast

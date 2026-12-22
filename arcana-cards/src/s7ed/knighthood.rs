@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knighthood — `{2}{W}` enchantment. "Creatures you control have
 //! first strike."
 //!

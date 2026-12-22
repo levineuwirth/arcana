@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aphelia, Viper Whisperer — `{1}{B}` 1/3 Legendary Gorgon Assassin with Deathtouch.
 //! "Whenever Aphelia attacks, you may pay {1}{B/G}. If you do, create a 1/1
 //!  black Snake creature token with deathtouch."

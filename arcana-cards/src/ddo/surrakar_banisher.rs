@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surrakar Banisher — `{4}{U}` 3/3 blue Surrakar.
 //! "When this creature enters, you may return target tapped creature to its
 //! owner's hand."

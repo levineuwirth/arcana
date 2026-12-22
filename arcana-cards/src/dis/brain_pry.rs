@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brain Pry — `{1}{B}` sorcery. "Choose a nonland card name. Target
 //! player reveals their hand. That player discards a card with that
 //! name. If they can't, you draw a card."

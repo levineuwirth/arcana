@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Incinerate — `{1}{R}` instant. "Incinerate deals 3 damage to any
 //! target. A creature dealt damage this way can't be regenerated this
 //! turn." The 'can't be regenerated this turn' rider isn't a catalog

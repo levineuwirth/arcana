@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raging Ravine — Worldwake-style creature-land. "This land enters tapped." Taps for
 //! its colors, and "{2}{R}{G}: until end of turn this land becomes a 3/3
 //! creature. It's still a land." (the attack-trigger +1/+1 counter is GAP'd.) Animation reuses the

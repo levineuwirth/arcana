@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Maze Sentinel — `{5}{W}` 3/6 white Elemental with Vigilance.
 //!
 //! Oracle:

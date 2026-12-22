@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pharika's Chosen — `{B}` 1/1 Snake with Deathtouch.
 //!
 //! # Rules references

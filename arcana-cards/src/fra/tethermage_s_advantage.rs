@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tethermage's Advantage — `{G}` instant, "Target creature gets +2/+2 and gains
 //! reach until end of turn. Untap it."
 

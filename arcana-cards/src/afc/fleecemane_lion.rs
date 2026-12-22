@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fleecemane Lion — `{G}{W}` 3/3 Cat.
 //! {3}{G}{W}: Monstrosity 1. (Approximated as putting a +1/+1 counter on
 //! this creature; the "becomes monstrous" flag is unmodeled.)

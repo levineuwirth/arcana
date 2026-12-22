@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aragorn, the Uniter — `{R}{G}{W}{U}` 5/5 Legendary Human Noble.
 //! "Whenever you cast a white spell, create a 1/1 white Human Soldier
 //! creature token."

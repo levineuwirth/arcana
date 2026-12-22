@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pongify — `{U}` instant. "Destroy target creature. It can't be
 //! regenerated. Its controller creates a 3/3 green Ape creature token."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Suspend Aggression — `{1}{R}{W}` instant. "Exile target nonland
 //! permanent and the top card of your library. For each of those
 //! cards, its owner may play it until the end of their next turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sylvan Basilisk — `{3}{G}{G}` 2/4 green Basilisk.
 //! "Whenever this creature becomes blocked by a creature, destroy that
 //! creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spectral Rider — `{W}{W}` 2/2 Spirit Knight with Intimidate.
 //! Innistrad common; an aggressive white creature that uses
 //! Intimidate to slip past many blockers.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dance with Devils — `{3}{R}` instant. "Create two 1/1 red Devil
 //! creature tokens. They have 'When this token dies, it deals 1
 //! damage to any target.'"

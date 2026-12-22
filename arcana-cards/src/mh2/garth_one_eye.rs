@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garth One-Eye — `{W}{U}{B}{R}{G}` 5/5 Legendary Human Wizard.
 //! `{T}: Choose a card name from a list, create a copy of that card and optionally cast it.`
 //! GAP: "Choose a card name" and "create a copy of named card" — registry-by-name lookup

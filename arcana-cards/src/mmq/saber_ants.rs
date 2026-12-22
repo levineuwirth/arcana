@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saber Ants — `{3}{G}` 2/3 green Insect.
 //! "Whenever this creature is dealt damage, you may create that many
 //! 1/1 green Insect creature tokens."

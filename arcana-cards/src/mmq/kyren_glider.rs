@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kyren Glider — `{1}{R}` 1/1 red Goblin.
 //!
 //! Flying.

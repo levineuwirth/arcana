@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ocular Halo — `{3}{U}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has \"{T}: Draw a card.\" {W}:
 //!  Enchanted creature gains vigilance until end of turn."

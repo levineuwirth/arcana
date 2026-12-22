@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ranger's Firebrand — `{R}` sorcery. "Ranger's Firebrand deals 2
 //! damage to any target. The Ring tempts you."
 

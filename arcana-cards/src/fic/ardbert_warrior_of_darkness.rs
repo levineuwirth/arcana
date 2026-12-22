@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ardbert, Warrior of Darkness — `{1}{W}{B}` 2/2 Legendary Spirit Warrior.
 //!
 //! * Whenever you cast a white spell, put a +1/+1 counter on each legendary creature

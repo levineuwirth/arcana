@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tannuk, Steadfast Second — `{2}{R}{R}` 3/5 Legendary Kavu Pilot.
 //!
 //! Other creatures you control have haste.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nomad Mythmaker — `{2}{W}` 2/2 Human Nomad Cleric.
 //! `{W}, {T}: Put target Aura card from a graveyard onto the battlefield under your control
 //! attached to a creature you control.`

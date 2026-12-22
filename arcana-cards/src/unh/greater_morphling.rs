@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greater Morphling — `{6}{U}{U}` 5/5 blue Shapeshifter.
 //! A stack of `{2}` activated abilities. The "gains your choice of …",
 //! "becomes the colors of your choice", "becomes the creature type of

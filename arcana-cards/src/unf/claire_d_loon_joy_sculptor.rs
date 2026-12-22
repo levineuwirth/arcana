@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Claire D'Loon, Joy Sculptor — `{W}{U}` 2/3 Legendary Human Performer.
 //!
 //! Oracle:

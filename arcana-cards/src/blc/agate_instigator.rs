@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agate Instigator — `{1}{R}` 1/3 Lizard Rogue.
 //! Offspring {1}{R}.
 //! Whenever another creature you control enters, this creature deals 1 damage

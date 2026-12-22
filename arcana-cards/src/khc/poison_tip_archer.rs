@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Poison-Tip Archer — `{2}{B}{G}` 2/3 black-green Elf Archer.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sinstriker's Will — `{3}{W}` enchantment — Aura (Shadowmoor).
 //! "Enchant creature. Enchanted creature has '{T}: This creature deals
 //!  damage equal to its power to target attacking or blocking creature.'"

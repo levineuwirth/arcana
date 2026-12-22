@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skymarcher Aspirant — `{W}` 2/1 white Vampire Soldier.
 //!
 //! Oracle:

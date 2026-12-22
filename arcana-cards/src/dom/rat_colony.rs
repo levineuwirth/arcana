@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rat Colony — `{1}{B}` 2/1 Rat.
 //! "This creature gets +1/+0 for each other Rat you control." (static
 //!   dynamic P/T — no trigger/cost; GAP'd)

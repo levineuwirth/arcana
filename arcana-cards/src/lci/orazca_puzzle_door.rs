@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orazca Puzzle-Door — {U} artifact. "{1}, {T}, Sacrifice this
 //! artifact: Look at the top two cards of your library. Put one of
 //! those cards into your hand and the other into your graveyard."

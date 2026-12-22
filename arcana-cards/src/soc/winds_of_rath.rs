@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Winds of Rath — `{3}{W}{W}` sorcery. "Destroy all creatures that
 //! aren't enchanted. They can't be regenerated." "Enchanted" status
 //! filter not in ObjectFilter; wipe all creatures as best effort.

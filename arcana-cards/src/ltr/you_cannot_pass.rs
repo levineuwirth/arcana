@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! You Cannot Pass! — `{W}` instant. Destroy target creature that
 //! blocked or was blocked by a legendary creature this turn.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bonds of Quicksilver — `{3}{U}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature doesn't untap during its
 //!  controller's untap step."

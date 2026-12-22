@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Returned Centaur — `{3}{B}` 2/4 black Zombie Centaur.
 //! "When this creature enters, target player mills four cards."
 

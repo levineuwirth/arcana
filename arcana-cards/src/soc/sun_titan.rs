@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sun Titan — `{4}{W}{W}` 6/6 Giant with Vigilance.
 //! "Whenever this creature enters or attacks, you may return target
 //! permanent card with mana value 3 or less from your graveyard to the

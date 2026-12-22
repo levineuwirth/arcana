@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! End-Raze Forerunners — `{5}{G}{G}{G}` 7/7 Boar with Vigilance, Trample, Haste.
 //! "When this creature enters, other creatures you control get +2/+2 and gain vigilance
 //! and trample until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Purestrain Genestealer — `{2}{G}` 1/1 Tyranid.
 //!
 //! * "This creature enters with two +1/+1 counters on it." —

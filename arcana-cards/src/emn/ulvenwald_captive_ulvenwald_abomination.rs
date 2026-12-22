@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ulvenwald Captive // Ulvenwald Abomination — `{1}{G}` transform creature.
 //! Front: Werewolf Horror 1/2, Defender.
 //!   {T}: Add {G}.

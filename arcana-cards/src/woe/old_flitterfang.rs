@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Old Flitterfang — `{4}{B}` 3/4 Legendary Rat Faerie with Flying.
 //! "At the beginning of each end step, if a creature died this turn, create a
 //! Food token."

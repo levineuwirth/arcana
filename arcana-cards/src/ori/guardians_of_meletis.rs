@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardians of Meletis — `{3}` 0/6 Artifact Creature — Golem with Defender.
 //! Colorless artifact creature.
 //!

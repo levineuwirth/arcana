@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orochi Soul-Reaver — `{5}{B}` 5/4 Snake Ninja Rogue.
 //! Ninjutsu {3}{B}. Whenever one or more creatures you control deal combat
 //! damage to a player, create a Treasure token and manifest the top card of

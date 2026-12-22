@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battlefield Medic — `{1}{W}` 1/1 white Human Cleric.
 //! "{T}: Prevent the next X damage that would be dealt to target creature this turn, where X is
 //! the number of Clerics on the battlefield."

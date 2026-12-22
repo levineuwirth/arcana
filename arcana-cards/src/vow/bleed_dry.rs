@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bleed Dry — `{2}{B}{B}` instant. "Target creature gets -13/-13
 //! until end of turn. If that creature would die this turn, exile it
 //! instead." GAP: 'would-die-replace-with-exile' rider not in

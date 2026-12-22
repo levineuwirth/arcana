@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scavenging Ghoul — `{3}{B}` 2/2 Creature — Zombie.
 //! At the beginning of each end step, put a corpse counter on this creature
 //! for each creature that died this turn.

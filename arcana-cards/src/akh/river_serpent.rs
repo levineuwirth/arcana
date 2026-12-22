@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! River Serpent — `{5}{U}` 5/5 Serpent with Cycling {U}.
 //! "This creature can't attack unless there are five or more cards in your
 //! graveyard." (static attack restriction — GAP'd below.)

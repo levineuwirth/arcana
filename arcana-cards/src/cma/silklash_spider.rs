@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silklash Spider — `{3}{G}{G}` 2/7 Creature — Spider (green).
 //!
 //! * Reach.

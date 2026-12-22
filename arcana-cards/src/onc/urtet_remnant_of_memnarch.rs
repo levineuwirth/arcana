@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Urtet, Remnant of Memnarch — `{3}` 2/2 Legendary Artifact Creature — Myr.
 //! Whenever you cast a Myr spell, create a 1/1 colorless Myr artifact
 //! creature token.

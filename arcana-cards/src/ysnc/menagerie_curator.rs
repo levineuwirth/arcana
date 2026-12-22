@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Menagerie Curator — `{1}{G}` 1/3 Human Citizen.
 //! "{T}: Add one mana of any one color. Spend this mana only to cast a
 //! creature spell."

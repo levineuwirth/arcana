@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swooping Lookout — `{W}` 1/2 white Artifact Creature — Phyrexian Construct
 //! with Flying and Vigilance.
 //!

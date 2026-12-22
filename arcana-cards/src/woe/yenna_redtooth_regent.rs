@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yenna, Redtooth Regent — `{2}{G}{W}` 4/4 green/white Legendary Elf Noble.
 //! "{2}, {T}: Choose target enchantment you control that doesn't have the same
 //! name as another permanent you control. Create a token that's a copy of it..."

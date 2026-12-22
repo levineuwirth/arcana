@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Essence Extraction — `{1}{B}{B}` instant. "Essence Extraction
 //! deals 3 damage to target creature and you gain 3 life."
 

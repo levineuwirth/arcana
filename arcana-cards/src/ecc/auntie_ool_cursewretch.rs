@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Auntie Ool, Cursewretch — `{1}{B}{R}{G}` 4/4 Legendary Goblin Warlock.
 //!
 //! Ward—Blight 2. (A non-mana, "put two -1/-1 counters on a creature you

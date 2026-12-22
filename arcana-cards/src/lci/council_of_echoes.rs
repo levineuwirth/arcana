@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Council of Echoes — `{4}{U}{U}` 4/4 blue Creature — Spirit Advisor.
 //!
 //! Flying

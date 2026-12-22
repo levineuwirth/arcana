@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thief of Hope — `{2}{B}` 2/2 Spirit.
 //! "Whenever you cast a Spirit or Arcane spell, target opponent loses 1 life
 //!  and you gain 1 life.

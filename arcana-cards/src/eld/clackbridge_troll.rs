@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clackbridge Troll — `{3}{B}{B}` 8/8 Troll with Trample and Haste.
 //! "When this creature enters, target opponent creates three 0/1 white Goat
 //! creature tokens."

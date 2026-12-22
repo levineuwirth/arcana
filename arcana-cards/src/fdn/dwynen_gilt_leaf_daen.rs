@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dwynen, Gilt-Leaf Daen — `{2}{G}{G}` 3/4 Legendary Elf Warrior with Reach.
 //!
 //! "Reach

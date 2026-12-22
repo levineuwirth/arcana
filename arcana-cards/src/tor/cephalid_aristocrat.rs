@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cephalid Aristocrat — `{4}{U}` 3/3 blue Octopus Noble.
 //! "Whenever this creature becomes the target of a spell or ability, mill
 //! two cards."

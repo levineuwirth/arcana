@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gerrard's Irregulars — `{4}{R}` 4/2 Human Soldier with Trample and Haste.
 //!
 //! # Rules references

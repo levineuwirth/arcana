@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gimli, Counter of Kills — `{3}{R}` 4/3 Legendary Dwarf Warrior.
 //! Trample.
 //! Whenever a creature an opponent controls dies, Gimli deals 1 damage

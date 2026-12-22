@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Grand Tour — `{1}{U}` instant. "Exile target permanent, then
 //! put it into its owner's hand. That player discards that card,
 //! then puts it on top of their library. Then they put it onto the

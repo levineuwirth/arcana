@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Council's Deliberation — `{1}{U}` Instant.
 //! "Draw a card.
 //! Whenever you scry, if you control an Island, you may exile this card from your graveyard. If you do, draw a card."

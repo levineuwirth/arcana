@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Realmbreaker's Grasp — `{1}{W}` enchantment — Aura (March of the Machine).
 //! "Enchant artifact or creature. Enchanted permanent can't attack or
 //!  block, and its activated abilities can't be activated unless they're

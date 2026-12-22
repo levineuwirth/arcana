@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fan Bearer — `{W}` 1/2 white Zombie. "{2}, {T}: Tap target creature."
 
 use arcana_core::effects::Effect;

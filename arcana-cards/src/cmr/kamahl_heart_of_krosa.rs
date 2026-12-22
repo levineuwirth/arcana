@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kamahl, Heart of Krosa — `{6}{G}{G}` 5/5 Legendary Human Druid. Partner.
 //! At the beginning of combat on your turn, creatures you control get +3/+3
 //! and gain trample until end of turn.

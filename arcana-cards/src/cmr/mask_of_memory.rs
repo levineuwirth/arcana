@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mask of Memory — `{2}` artifact — Equipment (Mirrodin).
 //! "Whenever equipped creature deals combat damage to a player, you
 //! may draw two cards. If you do, discard a card. Equip {1}"

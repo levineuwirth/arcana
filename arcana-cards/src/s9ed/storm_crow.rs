@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm Crow — `{1}{U}` 1/2 Bird with Flying.
 //! The meme-tier card of legend; a simple Flying Bird that became an
 //! in-joke for overpowered blue cards.

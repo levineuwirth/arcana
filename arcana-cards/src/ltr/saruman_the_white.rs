@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saruman the White — `{4}{U}` 4/4 Legendary Avatar Wizard.
 //!
 //! Oracle:

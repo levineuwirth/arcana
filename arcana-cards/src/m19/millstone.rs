@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Millstone — `{2}` artifact (Antiquities, 1994).
 //! "{2}, {T}: Target player mills two cards." The namesake mill artifact:
 //! one targeted activated ability.

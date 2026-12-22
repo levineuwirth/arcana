@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tin Street Cadet — `{R}` 1/1 red Goblin creature. "Whenever this
 //! creature becomes blocked, create a 1/1 red Goblin creature token."
 //! Combat-trigger token generator using `SelfBecomesBlocked`.

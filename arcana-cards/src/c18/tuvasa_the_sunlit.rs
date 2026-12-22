@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tuvasa the Sunlit — `{G}{W}{U}` 1/1 Legendary Merfolk Shaman.
 //!
 //! * Tuvasa gets +1/+1 for each enchantment you control. (Static

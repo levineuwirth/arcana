@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ancient Cellarspawn — `{1}{B}{B}` 3/3 Enchantment Creature — Horror.
 //!
 //! * "Each spell you cast that's a Demon, Horror, or Nightmare costs {1} less."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kinetic Ooze — `{X}{G}` 0/0 Ooze.
 //! This creature enters with X +1/+1 counters on it.
 //! When this creature enters, destroy up to one target artifact or

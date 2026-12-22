@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gallant Fowlknight — `{3}{W}` 3/4 white Kithkin Knight.
 //! "When this creature enters, creatures you control get +1/+0 until end of turn. Kithkin
 //! creatures you control also gain first strike until end of turn."

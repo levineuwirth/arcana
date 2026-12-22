@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Worldslayer — `{5}` artifact — Equipment.
 //! "Whenever equipped creature deals combat damage to a player,
 //! destroy all permanents other than this Equipment."

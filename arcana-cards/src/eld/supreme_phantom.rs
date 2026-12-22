@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Supreme Phantom — `{1}{U}` Creature — Spirit, 1/3, Flying.
 //! "Other Spirit creatures you control get +1/+1." — WIRED as an ETB-installed
 //! `ContinuousEffect::filtered_pump` (Spirit creatures you control), lasting

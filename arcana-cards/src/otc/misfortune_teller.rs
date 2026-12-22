@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Misfortune Teller — `{3}{B}` 3/1 Human Warlock with Deathtouch.
 //! "Whenever this creature enters or deals combat damage to a player, exile
 //!  target card from a graveyard. If it was a creature card, create a 2/2

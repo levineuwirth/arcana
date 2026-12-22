@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horn of Ramos — `{3}` artifact.
 //! "{T}: Add {G}." and "Sacrifice this artifact: Add {G}."
 //! Two mana abilities: a tap-for-green and a sacrifice-for-green.

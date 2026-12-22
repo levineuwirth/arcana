@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sweep Away — `{2}{U}` instant. "Return target creature to its owner's
 //! hand. If that creature is attacking, you may put it on top of its
 //! owner's library instead."

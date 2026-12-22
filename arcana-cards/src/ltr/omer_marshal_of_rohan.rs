@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Éomer, Marshal of Rohan — `{2}{R}{R}` 4/4 Legendary Human Knight.
 //! Haste.
 //! Whenever one or more other attacking legendary creatures you control

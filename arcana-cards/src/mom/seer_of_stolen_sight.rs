@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seer of Stolen Sight — `{2}{B}` 2/3 Phyrexian Warlock with Menace.
 //! "Whenever one or more artifacts and/or creatures you control are put
 //! into a graveyard from the battlefield, surveil 1."

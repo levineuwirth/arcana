@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Altar of the Wretched // Wretched Bonemass — `{2}{B}` Artifact (front),
 //! Craft transforming DFC into a Skeleton Horror creature (back).
 //!

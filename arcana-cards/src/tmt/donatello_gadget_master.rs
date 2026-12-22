@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Donatello, Gadget Master — `{2}{U}` 3/2 Legendary Mutant Ninja Turtle.
 //!
 //! Sneak {1}{U} — an alternative-cost cast keyword not in the usable

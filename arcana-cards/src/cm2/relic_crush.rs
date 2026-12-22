@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Relic Crush — `{4}{G}` instant. "Destroy target artifact or
 //! enchantment and up to one other target artifact or enchantment."
 

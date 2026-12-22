@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Geist Snatch — `{2}{U}{U}` instant. "Counter target creature
 //! spell. Create a 1/1 blue Spirit creature token with flying."
 

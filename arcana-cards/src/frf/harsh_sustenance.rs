@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harsh Sustenance — `{1}{W}{B}` instant. "Harsh Sustenance deals X
 //! damage to any target and you gain X life, where X is the number of
 //! creatures you control."

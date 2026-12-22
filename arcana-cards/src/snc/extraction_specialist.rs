@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Extraction Specialist — `{2}{W}` 3/2 Human Rogue with Lifelink.
 //! When it enters, return target creature card with mana value 2 or less
 //! from your graveyard to the battlefield. (The "can't attack or block

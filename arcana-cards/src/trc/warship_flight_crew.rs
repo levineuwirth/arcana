@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warship Flight Crew — `{1}{R}` 2/2 red Klingon Pilot creature (vanilla).
 
 use arcana_core::mana::ManaCost;

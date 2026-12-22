@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riptide Director — `{2}{U}{U}` 2/3 blue Human Wizard.
 //! "{2}{U}{U}, {T}: Draw a card for each Wizard you control."
 

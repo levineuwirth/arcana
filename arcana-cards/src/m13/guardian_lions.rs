@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian Lions — `{4}{W}` 1/6 Cat with Vigilance.
 //!
 //! # Rules references

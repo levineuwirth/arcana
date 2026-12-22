@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Repository Skaab — `{3}{U}` 3/3 Zombie.
 //!
 //! * Exploit (ETB: you may sacrifice a creature.) — Exploit has no dedicated

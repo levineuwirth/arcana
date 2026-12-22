@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Call to Serve — `{1}{W}` enchantment — Aura.
 //! "Enchant nonblack creature. Enchanted creature gets +1/+2, has flying, and
 //!  is an Angel in addition to its other types."

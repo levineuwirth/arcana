@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sarkhan, Fireblood — `{1}{R}{R}` Legendary Planeswalker — Sarkhan.
 //! Starting loyalty inferred 4.
 //! +1: You may discard a card. If you do, draw a card.

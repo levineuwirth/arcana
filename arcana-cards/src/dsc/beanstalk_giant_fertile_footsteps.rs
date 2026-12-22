@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beanstalk Giant // Fertile Footsteps — `{6}{G}` / `{2}{G}` Adventure
 //!
 //! Creature: `{6}{G}` Creature — Giant (*/*)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Breath of Malfegor — `{3}{B}{R}` instant. "Breath of Malfegor deals
 //! 5 damage to each opponent."
 

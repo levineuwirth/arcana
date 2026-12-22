@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hag of Inner Weakness — `{2}{B}` 2/2 black Creature — Hag Warlock.
 //! "At the beginning of your upkeep, target creature an opponent controls gets
 //! -2/-1 until your next turn."

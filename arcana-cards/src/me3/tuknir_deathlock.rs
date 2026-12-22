@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tuknir Deathlock — `{R}{R}{G}{G}` 2/2 Legendary Human Wizard (red/green).
 //! Flying.
 //! {R}{G}, {T}: Target creature gets +2/+2 until end of turn.

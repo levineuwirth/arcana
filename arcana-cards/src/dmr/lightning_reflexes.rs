@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Reflexes — `{1}{R}` enchantment — Aura.
 //! "You may cast this spell as though it had flash. (If cast at instant speed,
 //!  it is sacrificed at the next cleanup.) Enchant creature. Enchanted creature

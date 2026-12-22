@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kederekt Creeper — `{U}{B}{R}` 2/3 Horror.
 //! Menace, Deathtouch.
 

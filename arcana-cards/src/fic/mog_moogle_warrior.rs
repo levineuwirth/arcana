@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mog, Moogle Warrior — `{1}{R}{W}` 1/2 Legendary Moogle Warrior.
 //! Lifelink.
 //!

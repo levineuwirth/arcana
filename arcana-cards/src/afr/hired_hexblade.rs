@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hired Hexblade — `{1}{B}` 2/2 black creature (Elf Warlock).
 //! "When this creature enters, if mana from a Treasure was spent to cast it,
 //! you draw a card and you lose 1 life."

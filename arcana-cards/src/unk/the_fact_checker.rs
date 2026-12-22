@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Fact Checker — `{1}{W}{U}` 3/3 Legendary Human Wizard.
 //!
 //! GAP: "If you would guess a card, instead just choose the outcome you want."

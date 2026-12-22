@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vampiric Embrace — `{2}{B}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2 and has flying.
 //!  Whenever a creature dealt damage by enchanted creature this turn dies,

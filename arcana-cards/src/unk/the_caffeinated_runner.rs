@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Caffeinated Runner — `{1}{R}{W}` 3/2 Legendary Elemental Gamer.
 //! "Whenever The Caffeinated Runner enters or attacks, create a Food token."
 //! "Sacrifice a Food: Target creature gains haste until end of turn. Whenever it

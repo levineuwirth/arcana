@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Apprentice Necromancer — `{1}{B}` 1/1 black Zombie Wizard.
 //! "{B}, {T}, Sacrifice this creature: Return target creature card from your
 //! graveyard to the battlefield. That creature gains haste. At the beginning

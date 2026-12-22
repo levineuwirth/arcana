@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stinging Barrier — `{2}{U}{U}` 0/4 Wall with Defender.
 //! "{U}, {T}: This creature deals 1 damage to any target."
 

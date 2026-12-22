@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Faithbearer Paladin — `{4}{W}` 3/4 Human Knight with Lifelink.
 //!
 //! # Rules references

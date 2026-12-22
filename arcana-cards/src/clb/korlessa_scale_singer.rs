@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Korlessa, Scale Singer — `{G}{U}` 1/4 Legendary Dragon Bard.
 //! You may look at the top card of your library any time. (static — GAP)
 //! You may cast Dragon spells from the top of your library. (static — GAP)

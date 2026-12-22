@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodthirsty Adversary — `{1}{R}` 2/2 red Vampire.
 //! Haste.
 //! When this creature enters, you may pay {2}{R} any number of times. When

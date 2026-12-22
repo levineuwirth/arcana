@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul of the Rapids — `{3}{U}{U}` 3/2 Elemental with Flying and Hexproof.
 
 use arcana_core::effects::KeywordAbility;

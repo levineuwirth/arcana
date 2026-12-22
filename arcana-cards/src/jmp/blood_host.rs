@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood Host — `{3}{B}{B}` 3/3 black Vampire.
 //! "{1}{B}, Sacrifice another creature: Put a +1/+1 counter on this creature
 //! and you gain 2 life."

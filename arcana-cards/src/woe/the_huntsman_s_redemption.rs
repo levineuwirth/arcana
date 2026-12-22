@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Huntsman's Redemption — `{2}{G}` green Enchantment — Saga.
 //! I — Create a 3/3 green Beast creature token.
 //! II — You may sacrifice a creature. If you do, search your library for a creature or basic land card, reveal it, put to hand.

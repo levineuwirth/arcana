@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcbound Lancer — `{7}` 0/0 Artifact Creature — Beast.
 //! First strike. Modular 4 (enters with four +1/+1 counters; when it dies, you
 //! may move its +1/+1 counters to target artifact creature).

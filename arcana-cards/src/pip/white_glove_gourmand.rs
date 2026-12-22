@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! White Glove Gourmand — `{2}{W}{B}` 2/2 Human Noble.
 //! Food (keyword reminder — not an expressible KeywordAbility variant).
 //! "When this creature enters, create two 1/1 white Human Soldier creature

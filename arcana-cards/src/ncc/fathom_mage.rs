@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fathom Mage — `{2}{G}{U}` 1/1 Human Wizard (G/U) with Evolve.
 //!
 //! "Whenever a +1/+1 counter is put on this creature, you may draw a card."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanguine Spy — `{2}{B}` 2/3 Vampire Rogue.
 //! Menace, lifelink.
 //! {1}, Sacrifice another creature: Surveil 1.

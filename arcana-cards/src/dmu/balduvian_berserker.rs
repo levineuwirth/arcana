@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balduvian Berserker — `{2}{R}` 1/3 Kor Berserker with Enlist.
 //! "When this creature dies, it deals damage equal to its power to any
 //! target."

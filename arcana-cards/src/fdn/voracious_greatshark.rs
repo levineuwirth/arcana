@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voracious Greatshark — `{3}{U}{U}` 5/4 Creature — Shark with Flash.
 //! "When this creature enters, counter target artifact or creature spell."
 //!

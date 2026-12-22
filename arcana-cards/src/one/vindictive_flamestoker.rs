@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vindictive Flamestoker — `{R}` 1/2 Phyrexian Wizard.
 //! "Whenever you cast a noncreature spell, put an oil counter on this
 //! creature."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karona, False God — `{1}{W}{U}{B}{R}{G}` 5/5 Legendary Avatar with
 //! Haste.
 //! * "At the beginning of each player's upkeep, that player untaps Karona

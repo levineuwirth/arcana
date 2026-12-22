@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mary Jane Watson — `{1}{G/W}` 2/2 Legendary Human Performer.
 //! "Whenever a Spider you control enters, draw a card. This ability
 //! triggers only once each turn."

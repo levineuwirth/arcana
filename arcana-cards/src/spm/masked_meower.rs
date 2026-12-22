@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Masked Meower — `{R}` 1/1 Spider Cat Hero with Haste.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hazel's Nocturne — `{3}{B}` instant. "Return up to two target creature
 //! cards from your graveyard to your hand. Each opponent loses 2 life and
 //! you gain 2 life."

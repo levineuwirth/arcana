@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Senate Courier — `{2}{U}` 1/4 Creature — Bird.
 //! Flying.
 //! "{1}{W}: This creature gains vigilance until end of turn."

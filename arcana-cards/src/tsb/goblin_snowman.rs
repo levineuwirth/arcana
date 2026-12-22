@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Snowman — `{3}{R}` 1/1 Goblin.
 //!
 //! Oracle:

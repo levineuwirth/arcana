@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shard Convergence — `{3}{G}` sorcery. Search your library for a
 //! Plains, an Island, a Swamp, and a Mountain. Put them into your hand.
 

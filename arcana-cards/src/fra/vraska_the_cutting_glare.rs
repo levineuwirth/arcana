@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vraska, the Cutting Glare — `{B}{B}{G}` 4/4 legendary black/green Gorgon
 //! Assassin. Deathtouch. When Vraska enters, if you control six or more lands,
 //! destroy target permanent an opponent controls. They create a Treasure token.

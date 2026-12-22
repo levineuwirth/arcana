@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dowsing Shaman — `{4}{G}` 3/4 Centaur Shaman.
 //! `{2}{G}, {T}: Return target enchantment card from your graveyard to your hand.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dirtcowl Wurm — `{4}{G}` 3/4 green Wurm creature.
 //! "Whenever an opponent plays a land, put a +1/+1 counter on this creature."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sabertooth Wyvern — `{4}{R}` 3/2 Drake with Flying and First Strike.
 //!
 //! # Rules references

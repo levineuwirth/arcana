@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Llanowar Druid — `{1}{G}` 1/2 green Elf Druid. "{T}, Sacrifice this
 //! creature: Untap all Forests."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Freeze in Place — `{1}{U}` sorcery. "Tap target creature an
 //! opponent controls and put three stun counters on it. Scry 2."
 

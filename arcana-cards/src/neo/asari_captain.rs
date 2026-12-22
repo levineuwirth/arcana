@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Asari Captain — `{3}{R}{W}` 4/3 Human Samurai with Haste.
 //! "Whenever a Samurai or Warrior you control attacks alone, it gets +1/+0
 //! until end of turn for each Samurai or Warrior you control."

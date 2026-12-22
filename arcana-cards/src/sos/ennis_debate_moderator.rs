@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ennis, Debate Moderator — `{1}{W}` 1/1 legendary Human Cleric.
 //! When Ennis enters, exile up to one other target creature you control.
 //! Return that card to the battlefield at the beginning of the next end step.

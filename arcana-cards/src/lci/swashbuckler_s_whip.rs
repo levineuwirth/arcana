@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Swashbuckler's Whip — `{1}` artifact — Equipment (The Lost Caverns
 //! of Ixalan, 2023). "Equipped creature has reach, \"{2}, {T}: Tap
 //! target artifact or creature,\" and \"{8}, {T}: Discover 10.\"

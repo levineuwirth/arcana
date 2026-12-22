@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Victory's Envoy — `{3}{W}{W}` 3/3 white Human Cleric.
 //! "At the beginning of your upkeep, put a +1/+1 counter on each other creature
 //! you control."

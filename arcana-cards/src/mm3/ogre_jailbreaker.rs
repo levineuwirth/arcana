@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ogre Jailbreaker — `{3}{B}` 4/4 Ogre Rogue with Defender.
 //! "This creature can attack as though it didn't have defender as long
 //! as you control a Gate."

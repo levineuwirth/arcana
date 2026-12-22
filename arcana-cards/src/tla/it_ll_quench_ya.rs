@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! It'll Quench Ya! — `{1}{U}` instant (Lesson). "Counter target spell
 //! unless its controller pays {2}." Lesson subtype isn't expressible
 //! via Characteristics here; the spell text itself maps cleanly to

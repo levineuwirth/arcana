@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lukamina, Crocodile Form — `{2}{G}{U}` 4/4 Legendary Crocodile Druid.
 //!
 //! * When this creature specializes, tap target nonland permanent an opponent

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hired Blade — `{2}{B}` 3/2 Human Assassin with Flash. A black creature
 //! from Core Set 2019; can be cast at instant speed to ambush attackers
 //! or interact at the end of an opponent's turn.

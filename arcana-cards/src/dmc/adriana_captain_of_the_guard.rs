@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adriana, Captain of the Guard — `{3}{R}{W}` 4/4 Legendary Human Knight.
 //! Melee. Other creatures you control have melee.
 //!

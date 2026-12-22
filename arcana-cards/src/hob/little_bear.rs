@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Little Bear — `{2}{G}` 3/2 Bear.
 //! Flash.
 //! "When this creature enters, untap another target creature you control. If

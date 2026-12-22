@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aven Heartstabber — `{U}{B}` 1/1 Creature — Bird Assassin.
 //! Flying
 //! As long as there are five or more mana values among cards in your

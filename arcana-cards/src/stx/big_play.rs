@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Big Play — `{1}{G}` instant. "Target creature gets +2/+2 and
 //! gains reach until end of turn. Put a +1/+1 counter on it."
 

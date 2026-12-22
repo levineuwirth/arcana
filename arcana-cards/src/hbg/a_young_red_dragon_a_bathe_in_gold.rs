@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Young Red Dragon // A-Bathe in Gold — `{3}{R}` / `{1}{R}` Adventure
 //!
 //! Creature: `{3}{R}` Creature — Dragon (3/1)

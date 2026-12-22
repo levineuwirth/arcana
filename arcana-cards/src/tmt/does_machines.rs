@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Does Machines — `{1}{U}` blue Enchantment — Class.
 //! Level 1: When this Class enters, mill 2, draw 2, then discard 2.
 //! {1}{U}: Level 2. When this Class becomes level 2, return up to two target

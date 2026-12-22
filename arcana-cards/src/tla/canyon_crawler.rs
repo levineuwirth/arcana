@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Canyon Crawler — `{4}{B}{B}` 6/6 Spider Beast with Deathtouch.
 //!
 //! Oracle:

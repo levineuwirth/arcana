@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wildwood Patrol — `{2}{G}` 4/2 Centaur Scout with Trample.
 //!
 //! # Rules references

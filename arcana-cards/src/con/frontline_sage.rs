@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Frontline Sage — `{2}{U}` 0/1 Human Wizard with Exalted.
 //! "{U}, {T}: Draw a card, then discard a card."
 //!

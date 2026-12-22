@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Guardian Project — `{3}{G}` enchantment.
 //! "Whenever a nontoken creature you control enters, if it doesn't have
 //! the same name as another creature you control or a creature card in

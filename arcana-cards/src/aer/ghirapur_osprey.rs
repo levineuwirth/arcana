@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghirapur Osprey — `{2}{W}` 2/2 Bird with Flying.
 //!
 //! # Rules references

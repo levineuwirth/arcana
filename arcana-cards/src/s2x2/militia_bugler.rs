@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Militia Bugler — `{2}{W}` 2/3 white Human Soldier.
 //! Vigilance.
 //! When this creature enters, look at the top four cards of your library. You

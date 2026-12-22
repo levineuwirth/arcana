@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kindred Denial — `{2}{U}{U}` instant. "Counter target spell. Seek
 //! a card with the same mana value as that spell."
 

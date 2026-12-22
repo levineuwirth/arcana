@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mystic Crusader — `{1}{W}{W}` 2/1 Human Nomad Mystic.
 //! Protection from black and from red; Threshold — as long as there are
 //! seven or more cards in your graveyard, this creature gets +1/+1 and

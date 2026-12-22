@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eviscerator — `{3}{B}{B}` 5/5 Creature — Phyrexian Horror.
 //! Protection from white.
 //! When this creature enters, you lose 5 life.

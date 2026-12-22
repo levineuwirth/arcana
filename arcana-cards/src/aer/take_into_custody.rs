@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Take into Custody — `{U}` instant. "Tap target creature. It
 //! doesn't untap during its controller's next untap step."
 

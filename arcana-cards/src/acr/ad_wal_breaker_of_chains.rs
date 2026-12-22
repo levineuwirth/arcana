@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adéwalé, Breaker of Chains — `{1}{U}{B}` 4/1 Legendary Human Assassin
 //! Pirate (black/blue).
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Teroh's Faithful — `{3}{W}` 1/4 white creature. "When this creature
 //! enters, you gain 4 life."
 

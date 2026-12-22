@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conquer — `{3}{R}{R}` enchantment — Aura.
 //! "Enchant land
 //!  You control enchanted land."

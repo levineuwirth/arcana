@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unshakable Tail — `{2}{B}` 3/2 Zombie Detective.
 //!
 //! * When this creature enters and at the beginning of your upkeep,

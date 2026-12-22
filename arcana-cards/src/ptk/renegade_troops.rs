@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Renegade Troops — `{4}{R}` 4/2 Human Soldier with Haste.
 //!
 //! # Rules references

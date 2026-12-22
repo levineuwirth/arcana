@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stage-2 card sweep: registered definitions through legal engine actions.
 use arcana_core::actions::{Action, ChoiceResponse};
 use arcana_core::effects::{CommodityToken, Effect};

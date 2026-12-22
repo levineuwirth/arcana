@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Air Nomad Student — `{3}{W}` 2/2 Creature — Human Monk.
 //! Flying.
 //! At the beginning of your end step, if this creature didn't attack this

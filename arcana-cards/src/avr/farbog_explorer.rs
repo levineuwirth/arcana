@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Farbog Explorer — `{2}{W}` 2/3 Human Scout with Swampwalk.
 //!
 //! # Rules references

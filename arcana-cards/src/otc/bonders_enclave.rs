@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bonders' Enclave — nonbasic land (Ikoria: Lair of Behemoths, 2020).
 //! "{T}: Add {C}." and "{3}, {T}: Draw a card. Activate only if you
 //! control a creature with power 4 or greater."

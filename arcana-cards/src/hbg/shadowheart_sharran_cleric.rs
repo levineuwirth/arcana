@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shadowheart, Sharran Cleric — `{1}{B}` 2/2 Legendary Creature — Human Elf Cleric.
 //! Deathtouch.
 //! Specialize {2}. Activate only if a player has 13 or less life.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mire Blight — `{B}` enchantment — Aura.
 //! "Enchant creature.
 //!  When enchanted creature is dealt damage, destroy it."

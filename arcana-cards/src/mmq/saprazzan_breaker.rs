@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Saprazzan Breaker — `{4}{U}` 3/3 Beast.
 //! `{U}: Mill a card. If a land card was milled this way, this creature can't be blocked
 //! this turn.`

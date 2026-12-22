@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bellowing Bruiser // Beat a Path — `{4}{R}` / `{2}{R}` Adventure
 //!
 //! Creature: `{4}{R}` Creature — Ogre (4/4)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lie in Wait — `{B}{G}{U}` sorcery. "Return target creature card
 //! from your graveyard to your hand. Lie in Wait deals damage equal
 //! to that card's power to target creature."

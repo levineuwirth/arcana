@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tale of Tinúviel — `{3}{W}{W}` white Enchantment — Saga.
 //! I — Target creature you control gains indestructible for as long as you control this Saga.
 //! II — Return target creature card from your graveyard to the battlefield.

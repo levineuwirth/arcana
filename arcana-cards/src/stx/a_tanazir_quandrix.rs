@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Tanazir Quandrix — `{3}{G}{U}` 5/5 legendary Elder Dragon with Flying,
 //! Trample.
 //! ETB: double the number of +1/+1 counters on target creature you control.

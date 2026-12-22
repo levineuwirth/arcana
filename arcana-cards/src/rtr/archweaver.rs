@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Archweaver — `{5}{G}{G}` 5/5 Spider with Reach and Trample.
 //!
 //! # Rules references

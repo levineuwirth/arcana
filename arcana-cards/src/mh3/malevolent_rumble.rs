@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malevolent Rumble — `{1}{G}` sorcery. "Reveal the top four cards
 //! of your library. You may put a permanent card from among them into
 //! your hand. Put the rest into your graveyard. Create a 0/1

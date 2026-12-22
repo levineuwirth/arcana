@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Expedition Map — `{1}` artifact (Zendikar, 2009).
 //! "{2}, {T}, Sacrifice this artifact: Search your library for a
 //! land card, reveal it, put it into your hand, then shuffle."

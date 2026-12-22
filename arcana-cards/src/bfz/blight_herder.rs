@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blight Herder — `{5}` 4/5 colorless Eldrazi Processor.
 //! "When you cast this spell, you may put two cards your opponents own
 //! from exile into their owners' graveyards. If you do, create three

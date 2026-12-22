@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Picnic Ruiner // Stolen Goodies — `{1}{R}` Goblin Rogue 2/2
 //!
 //! Creature face:

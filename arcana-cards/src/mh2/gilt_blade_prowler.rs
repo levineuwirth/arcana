@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gilt-Blade Prowler — `{2}{B}` 2/3 black Human Rogue.
 //! "{1}, {T}, Pay 1 life: Draw a card. Activate only if you've discarded a card this turn."
 //!

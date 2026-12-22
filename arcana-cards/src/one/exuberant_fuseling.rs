@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Exuberant Fuseling — `{R}` 0/1 Phyrexian Goblin Warrior with Trample.
 //! Gets +1/+0 for each oil counter on it. When it enters, and whenever another
 //! creature or artifact you control is put into a graveyard from the

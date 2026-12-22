@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Gardener — `{3}{R}` 2/1 red Goblin creature.
 //! "When this creature dies, destroy target land."
 

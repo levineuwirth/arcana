@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orochi Leafcaller — `{G}` 1/1 green Snake Shaman.
 //! "{G}: Add one mana of any color." — modeled as five mana abilities, one per
 //! WUBRG color, each costing {G}; the player picks the color by choosing which

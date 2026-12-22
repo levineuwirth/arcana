@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goretusk Firebeast — `{5}{R}` 2/2 red Elemental Boar Beast creature.
 //! "When this creature enters, it deals 4 damage to target player or planeswalker."
 

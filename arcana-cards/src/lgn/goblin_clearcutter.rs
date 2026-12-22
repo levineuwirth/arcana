@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Clearcutter — `{3}{R}` 3/3 red Goblin.
 //! "{T}, Sacrifice a Forest: Add three mana in any combination of {R} and/or {G}."
 //! GAP: "sacrifice a Forest" (typed sacrifice not self) not in ActivationCost.

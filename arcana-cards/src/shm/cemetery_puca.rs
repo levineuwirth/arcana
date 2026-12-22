@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cemetery Puca — `{1}{U/B}{U/B}` 1/2 blue/black Shapeshifter. "Whenever a
 //! creature dies, you may pay {1}. If you do, this creature becomes a copy of
 //! that creature, except it has this ability."

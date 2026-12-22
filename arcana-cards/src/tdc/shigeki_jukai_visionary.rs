@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shigeki, Jukai Visionary — `{1}{G}` 1/3 Legendary Enchantment
 //! Creature — Snake Druid.
 //! First ability ("{1}{G}, {T}, Return Shigeki to its owner's hand:

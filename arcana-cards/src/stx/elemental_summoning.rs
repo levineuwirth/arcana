@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elemental Summoning — `{3}{U/R}{U/R}` sorcery — Lesson. "Create a
 //! 4/4 blue and red Elemental creature token."
 

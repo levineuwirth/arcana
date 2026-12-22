@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vizkopa Confessor — `{3}{W}{B}` 1/3 Human Cleric with Extort.
 //!
 //! Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each

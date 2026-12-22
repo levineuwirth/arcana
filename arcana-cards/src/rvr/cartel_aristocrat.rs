@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cartel Aristocrat — `{W}{B}` 2/2 white/black Human Advisor.
 //! `Sacrifice another creature: This creature gains protection from
 //! the color of your choice until end of turn.`

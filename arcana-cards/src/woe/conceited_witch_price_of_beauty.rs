@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Conceited Witch // Price of Beauty — `{2}{B}` // `{B}` black Adventure creature.
 //! Creature: 2/3 Human Warlock. Menace.
 //! Adventure (Price of Beauty — Sorcery): Create a Wicked Role token attached to target creature you control.

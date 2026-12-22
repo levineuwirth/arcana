@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elven Ambush — `{3}{G}` instant. "Create a 1/1 green Elf Warrior
 //! creature token for each Elf you control."
 

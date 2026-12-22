@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Crystal's Chosen — `{5}{W}{W}` sorcery. "Create four 1/1 colorless Hero
 //! creature tokens. Then put a +1/+1 counter on each creature you control."
 

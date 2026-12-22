@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seismic Rupture — `{2}{R}` sorcery. "Seismic Rupture deals 2
 //! damage to each creature without flying."
 

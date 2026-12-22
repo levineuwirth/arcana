@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wort, Boggart Auntie — `{2}{B}{R}` 3/3 Legendary Goblin Shaman (B/R).
 //! Fear.
 //! At the beginning of your upkeep, you may return target Goblin card from your

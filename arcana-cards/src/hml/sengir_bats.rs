@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sengir Bats — `{1}{B}{B}` 1/2 black Bat with Flying.
 //! Whenever a creature dealt damage by this creature this turn dies, put a
 //! +1/+1 counter on this creature.

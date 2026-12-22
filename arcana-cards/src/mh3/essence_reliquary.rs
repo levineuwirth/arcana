@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Essence Reliquary — `{2}{W}` artifact.
 //! "{T}: Return another target permanent you control and all Auras you
 //! control attached to it to their owner's hand. Activate only during

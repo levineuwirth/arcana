@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diregraf Scavenger — `{3}{B}` 2/3 Zombie Bear with Deathtouch.
 //!
 //! "When this creature enters, exile up to one target card from a graveyard.

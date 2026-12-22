@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pteramander — `{U}` 1/1 Salamander Drake.
 //! Flying.
 //! {7}{U}: Adapt 4. This ability costs {1} less to activate for each

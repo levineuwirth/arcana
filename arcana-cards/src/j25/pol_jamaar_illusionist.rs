@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pol Jamaar, Illusionist — `{4}{U}{U}` 4/5 Legendary Human Illusion Wizard
 //! with Flying. ETB: choose a creature type, draw a card for each creature you
 //! control of that type.

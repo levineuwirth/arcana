@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herald of Ilharg — `{2}{R}{G}` 3/3 Boar Beast with Trample.
 //!
 //! Oracle:

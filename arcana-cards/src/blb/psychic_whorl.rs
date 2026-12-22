@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psychic Whorl — `{2}{B}` sorcery. "Target opponent discards two
 //! cards. Then if you control a Rat, surveil 2." The conditional
 //! 'if you control a Rat' surveil is approximated: we emit the

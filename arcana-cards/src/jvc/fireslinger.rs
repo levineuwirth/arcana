@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fireslinger — `{1}{R}` 1/1 Human Wizard.
 //! `{T}: This creature deals 1 damage to any target and 1 damage to you.`
 //! A pinger whose ability also pings its controller (ActivatedAbilityCreature shape).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gnarlroot Trapper — `{B}` 1/1 Elf Druid.
 //! "{T}, Pay 1 life: Add {G}. Spend this mana only to cast an Elf
 //! creature spell." (the spend-restriction is a fidelity GAP)

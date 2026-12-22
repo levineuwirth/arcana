@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slimefoot's Survey — `{4}{G}` sorcery. "Domain — Search your
 //! library for up to two land cards that each have a basic land type,
 //! put them onto the battlefield tapped, then shuffle. Look at the top

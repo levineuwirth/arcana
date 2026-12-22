@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Great Juggernaut — `{3}{R}` 5/3 Legendary Artifact Creature —
 //! Juggernaut.
 //! "At the beginning of your upkeep, sacrifice The Great Juggernaut

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barricade Breaker — `{7}` 7/5 Artifact Creature — Juggernaut.
 //! * "Improvise" (artifacts help cast this spell).
 //! * "This creature attacks each combat if able."

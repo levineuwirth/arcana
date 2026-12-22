@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Generous Visitor — `{G}` 1/1 green Spirit creature.
 //! "Whenever you cast an enchantment spell, put a +1/+1 counter on target creature."
 

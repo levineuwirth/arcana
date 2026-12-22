@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stern Mentor — `{3}{U}` 2/2 Human Wizard.
 //! "Soulbond
 //!  As long as this creature is paired with another creature, each of

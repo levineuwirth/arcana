@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knightfisher — `{3}{U}{U}` 4/5 Bird Knight.
 //! Flying.
 //! Whenever another nontoken Bird you control enters, create a 1/1 blue

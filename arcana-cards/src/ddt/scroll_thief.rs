@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scroll Thief — `{2}{U}` 1/3 blue creature. "Whenever this creature deals
 //! combat damage to a player, draw a card."
 

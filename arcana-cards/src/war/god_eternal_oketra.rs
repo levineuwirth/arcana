@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! God-Eternal Oketra — `{3}{W}{W}` 3/6 Legendary Zombie God.
 //! Double strike.
 //! Whenever you cast a creature spell, create a 4/4 black Zombie Warrior

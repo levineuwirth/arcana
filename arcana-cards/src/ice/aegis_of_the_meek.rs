@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aegis of the Meek — `{3}` artifact.
 //! "{1}, {T}: Target 1/1 creature gets +1/+2 until end of turn."
 //! The 1/1 target restriction is approximated with power == 1 and

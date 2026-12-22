@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zurzoth, Chaos Rider — `{2}{R}` 2/3 Legendary Devil.
 //! "Whenever an opponent draws their first card each turn, if it's not their
 //! turn, you create a 1/1 red Devil token with 'When this token dies, it deals

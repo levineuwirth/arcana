@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shapers' Sanctuary — `{G}` enchantment.
 //! "Whenever a creature you control becomes the target of a spell or
 //! ability an opponent controls, you may draw a card."

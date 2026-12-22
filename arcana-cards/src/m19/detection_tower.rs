@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Detection Tower — nonbasic land.
 //! "{T}: Add {C}." and "{1}, {T}: Until end of turn, your opponents
 //! and creatures your opponents control with hexproof can be the

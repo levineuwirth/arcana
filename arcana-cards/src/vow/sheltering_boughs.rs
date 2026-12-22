@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sheltering Boughs — `{2}{G}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, draw a card. Enchanted creature
 //!  gets +1/+3."

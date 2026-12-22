@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wilson, Urbane Bear — `{1}{G}{W}` 3/4 Legendary Bear Warrior with Reach,
 //! Trample, Lifelink, and Ward {2}.
 //! "{1}{G}{W}, Exile Wilson, Urbane Bear from your graveyard: Target creature

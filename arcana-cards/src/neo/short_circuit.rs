@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Short Circuit — `{1}{U}` enchantment — Aura. Flash.
 //! "Enchant artifact or creature. As long as enchanted permanent is a
 //! creature, it gets -3/-0 and loses flying."

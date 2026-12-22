@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rubblebelt Braggart — `{4}{R}` 5/5 red Lizard Warrior.
 //! "Whenever this creature attacks, if it's not suspected, you may suspect it."
 //! Keyword: Suspect (the intervening-if "if not suspected" is a GAP — modeled as None).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skirk Drill Sergeant — `{1}{R}` 2/1 red Goblin.
 //! "Whenever this creature or another Goblin dies, you may pay {2}{R}. If you do, reveal the top card of your library. If it's a Goblin permanent card, put it onto the battlefield. Otherwise, put it into your graveyard."
 //! GAP: OptionalPayment + conditional TutorToBattlefield-or-graveyard-from-top-of-library not fully expressible; using OptionalPayment with TutorToBattlefield as best approximation (graveyard fallback not modeled).

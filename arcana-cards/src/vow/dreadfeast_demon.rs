@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreadfeast Demon — `{5}{B}{B}` 6/6 Demon with Flying.
 //! At the beginning of your end step, sacrifice a non-Demon creature.
 //! If you do, create a token that's a copy of this creature.

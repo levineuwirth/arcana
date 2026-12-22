@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Opportunity — `{2}{G}` sorcery. "You may sacrifice two Foods. If you do, create a 7/7
 //! green Giant creature token. Otherwise, create three Food tokens."
 //! GAP: optional sacrifice-two-Foods cost choice + conditional token branch not expressible.

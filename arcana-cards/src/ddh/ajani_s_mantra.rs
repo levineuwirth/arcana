@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani's Mantra — `{1}{W}` enchantment.
 //! "At the beginning of your upkeep, you may gain 1 life."
 

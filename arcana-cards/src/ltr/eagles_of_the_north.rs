@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eagles of the North — `{5}{W}` 3/3 white Bird Soldier with Flying.
 //!
 //! Oracle:

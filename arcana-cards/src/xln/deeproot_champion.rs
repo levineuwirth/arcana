@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deeproot Champion — `{1}{G}` 1/1 green Merfolk Shaman.
 //! "Whenever you cast a noncreature spell, put a +1/+1 counter on this creature."
 

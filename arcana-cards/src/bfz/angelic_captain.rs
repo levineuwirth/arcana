@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Angelic Captain — `{3}{R}{W}` 4/3 Creature — Angel Ally. R/W.
 //! Flying.
 //! "Whenever this creature attacks, it gets +1/+1 until end of turn for each

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ego Drain — `{B}` sorcery. "Target opponent reveals their hand.
 //! You choose a nonland card from it. That player discards that card.
 //! If you don't control a Faerie, exile a card from your hand."

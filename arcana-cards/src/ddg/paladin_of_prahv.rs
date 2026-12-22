@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paladin of Prahv — `{4}{W}{W}` 3/4 Human Knight. Whenever it deals damage,
 //! you gain that much life. Forecast — `{1}{W}, Reveal this card from your
 //! hand: Whenever target creature deals damage this turn, you gain that much

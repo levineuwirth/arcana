@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seismic Elemental — `{3}{R}{R}` 4/4 red Elemental. "When this creature
 //! enters, creatures without flying can't block this turn."
 //!

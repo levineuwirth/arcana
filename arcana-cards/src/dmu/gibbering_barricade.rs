@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gibbering Barricade — `{2}{B}` 2/4 Nightmare Wall with Defender.
 //! "{2}{B}, Sacrifice a creature: You gain 1 life and draw a card."
 

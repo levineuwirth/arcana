@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horizon Canopy — nonbasic land (Future Sight, 2007).
 //! "{T}, Pay 1 life: Add {G} or {W}." and "{1}, {T}, Sacrifice this
 //! land: Draw a card." The or-color mana ability is modeled as two

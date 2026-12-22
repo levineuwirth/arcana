@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drakuseth, Maw of Flames — `{4}{R}{R}{R}` 7/7 Legendary Dragon, Flying.
 //! "Whenever Drakuseth attacks, it deals 4 damage to any target and 3
 //! damage to each of up to two other targets."

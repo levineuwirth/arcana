@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quagmire Lamprey — `{2}{B}` 1/1 black Fish.
 //! "Whenever this creature becomes blocked by a creature, put a -1/-1 counter on that creature."
 

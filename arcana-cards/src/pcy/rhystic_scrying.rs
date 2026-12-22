@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhystic Scrying — `{2}{U}{U}` sorcery. "Draw three cards. Then if any
 //! player pays {2}, discard three cards."
 

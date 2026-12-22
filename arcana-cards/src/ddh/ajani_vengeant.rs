@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani Vengeant — `{2}{R}{W}` legendary planeswalker, starting loyalty 3.
 //! Subtype Ajani; red-white.
 //!

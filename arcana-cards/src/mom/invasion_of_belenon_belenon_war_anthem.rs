@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Invasion of Belenon // Belenon War Anthem — `{2}{W}` Battle — Siege
 //!
 //! Front face (Battle): When this Siege enters, create a 2/2 white and blue

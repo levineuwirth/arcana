@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yisan, the Wanderer Bard — `{2}{G}` 2/3 Legendary Human Rogue Bard.
 //! `{2}{G}, {T}, Put a verse counter on Yisan: Search your library for a
 //! creature card with mana value equal to the number of verse counters on

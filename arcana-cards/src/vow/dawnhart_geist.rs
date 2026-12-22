@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dawnhart Geist — `{1}{W}` 1/3 white Creature — Spirit Warlock.
 //! "Whenever you cast an enchantment spell, you gain 2 life."
 

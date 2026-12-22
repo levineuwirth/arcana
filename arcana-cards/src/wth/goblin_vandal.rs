@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Vandal — `{R}` 1/1 red Goblin Rogue.
 //! "Whenever this creature attacks and isn't blocked, you may pay {R}. If you do,
 //! destroy target artifact defending player controls and this creature assigns no

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stitcher's Apprentice — `{1}{U}` 1/2 Homunculus.
 //! `{1}{U}, {T}: Create a 2/2 blue Homunculus creature token, then sacrifice a creature.`
 

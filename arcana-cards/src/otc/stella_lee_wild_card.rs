@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stella Lee, Wild Card — `{1}{U}{R}` 2/4 Legendary Human Rogue.
 //!
 //! Whenever you cast your second spell each turn, exile the top card of your

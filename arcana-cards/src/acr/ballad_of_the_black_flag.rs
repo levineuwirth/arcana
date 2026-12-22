@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ballad of the Black Flag — `{1}{U}{U}` Enchantment — Saga
 //!
 //! I, II, III — Mill three cards. You may put a historic card from among

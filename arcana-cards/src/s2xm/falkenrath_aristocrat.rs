@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Falkenrath Aristocrat — `{2}{B}{R}` 4/1 black-red Vampire Noble with
 //! Flying and Haste.
 //! "Sacrifice a creature: This creature gains indestructible until end

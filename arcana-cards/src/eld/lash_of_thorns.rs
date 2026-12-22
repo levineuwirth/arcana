@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lash of Thorns — `{B}` instant. "Target creature gets +2/+1 and
 //! gains deathtouch until end of turn."
 

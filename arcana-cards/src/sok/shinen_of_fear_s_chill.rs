@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shinen of Fear's Chill — `{4}{B}` 3/2 Spirit.
 //!
 //! This creature can't block.

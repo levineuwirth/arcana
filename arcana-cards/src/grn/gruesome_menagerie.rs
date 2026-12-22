@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gruesome Menagerie — `{3}{B}{B}` sorcery. "Choose a creature card
 //! with mana value 1 in your graveyard, then do the same for creature
 //! cards with mana value 2 and 3. Return those cards to the

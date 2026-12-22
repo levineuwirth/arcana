@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aethergeode Miner — `{1}{W}` 3/1 Dwarf Scout.
 //! "Whenever this creature attacks, you get {E}{E}." plus "Pay {E}{E}: Exile
 //! this creature, then return it to the battlefield under its owner's control."

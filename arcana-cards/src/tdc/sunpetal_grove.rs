@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunpetal Grove — nonbasic land.
 //! "This land enters tapped unless you control a Forest or a Plains."
 //! and "{T}: Add {G} or {W}." The check-land condition ("unless you

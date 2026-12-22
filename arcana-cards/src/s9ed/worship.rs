@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Worship — `{3}{W}` enchantment. "If you control a creature, damage
 //! that would reduce your life total to less than 1 reduces it to 1
 //! instead."

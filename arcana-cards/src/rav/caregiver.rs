@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caregiver — `{W}` 1/1 Human Cleric. "{W}, Sacrifice a creature:
 //! Prevent the next 1 damage that would be dealt to any target this
 //! turn." An ActivatedAbilityCreature: a mana + sacrifice-a-creature

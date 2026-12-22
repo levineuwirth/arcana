@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Beluna Grandsquall // Seek Thrills — `{G}{U}{R}` / `{2}{G}{U}{R}` Adventure
 //!
 //! Creature: `{G}{U}{R}` Legendary Creature — Giant Noble (4/4)

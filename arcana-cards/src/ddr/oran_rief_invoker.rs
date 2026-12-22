@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oran-Rief Invoker — `{1}{G}` 2/2 Creature — Human Shaman.
 //! `{8}: This creature gets +5/+5 and gains trample until end of turn.`
 

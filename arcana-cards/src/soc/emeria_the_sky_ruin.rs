@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emeria, the Sky Ruin — nonbasic land.
 //! "This land enters tapped.
 //! At the beginning of your upkeep, if you control seven or more Plains, you

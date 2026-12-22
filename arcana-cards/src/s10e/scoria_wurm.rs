@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scoria Wurm — `{4}{R}` 7/7 red Wurm.
 //! "At the beginning of your upkeep, flip a coin. If you lose the flip,
 //! return this creature to its owner's hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirrorshell Crab — `{5}{U}{U}` 5/7 Artifact Creature — Crab.
 //! Ward {3}.
 //! Channel — {2}{U}, Discard this card: Counter target spell or ability

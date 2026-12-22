@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seed Spark — `{3}{W}` instant. "Destroy target artifact or enchantment. If
 //! {G} was spent to cast this spell, create two 1/1 green Saproling creature
 //! tokens."

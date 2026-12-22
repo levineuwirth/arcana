@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Worthy Knight — `{1}{W}` 2/2 white Human Knight.
 //! "Whenever you cast a Knight spell, create a 1/1 white Human creature
 //! token."

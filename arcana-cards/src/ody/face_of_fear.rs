@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Face of Fear — `{5}{B}` 3/4 black Horror.
 //! `{2}{B}, Discard a card: This creature gains fear until end of turn.`
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cyclone — `{2}{G}{G}` enchantment (Arabian Nights, 1993).
 //! "At the beginning of your upkeep, put a wind counter on this
 //! enchantment, then sacrifice this enchantment unless you pay {G} for

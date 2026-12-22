@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stensia Innkeeper — `{3}{R}` 3/3 red creature. "When this creature enters,
 //! tap target land an opponent controls. That land doesn't untap during its
 //! controller's next untap step."

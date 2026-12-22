@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiteful Prankster — `{2}{R}` 3/2 Devil.
 //! During your turn, this creature has first strike.
 //! Whenever another creature dies, this creature deals 1 damage to target

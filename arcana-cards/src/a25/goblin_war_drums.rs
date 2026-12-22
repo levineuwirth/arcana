@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin War Drums — `{2}{R}` enchantment. "Creatures you control have
 //! menace. (They can't be blocked except by two or more creatures.)"
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inspiring Commander — `{4}{W}{W}` 1/4 white Human Soldier creature.
 //! "Whenever another creature you control with power 2 or less enters, you gain 1 life
 //! and draw a card."

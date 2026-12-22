@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crimson Honor Guard — `{3}{R}{R}` 4/5 Vampire Knight with Trample.
 //!
 //! * Trample.

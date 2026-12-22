@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Batterhorn — `{4}{R}` 4/3 red Beast creature. "When this creature enters,
 //! you may destroy target artifact."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Love Song of Night and Day — `{2}{W}` white Enchantment — Saga.
 //! Read ahead (not modeled; standard lore counter mechanic used).
 //! I — You and target opponent each draw two cards.

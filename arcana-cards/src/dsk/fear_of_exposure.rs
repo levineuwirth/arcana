@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fear of Exposure — `{2}{G}` 5/4 Enchantment Creature — Nightmare.
 //! As an additional cost to cast this spell, tap two untapped creatures
 //! and/or lands you control. (additional cast cost — GAP)

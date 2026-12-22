@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Reckless Bushwhacker — `{2}{R}` 2/1 Goblin Warrior Ally with Haste (and
 //! Surge).
 //!

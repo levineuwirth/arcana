@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of the Reliquary — `{1}{G}{W}` 2/2 Human Knight.
 //!
 //! Rules text:

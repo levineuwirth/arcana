@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dual-Sun Adepts — `{2}{W}` 2/2 white Human Soldier with Double strike.
 //!
 //! "Double strike

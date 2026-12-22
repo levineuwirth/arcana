@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prize Wall — `{1}{U}` 0/4 Wall with Defender.
 //! "Defender"
 //! "{U}, {T}: You get {TK}." (acquire a Ticket — Un-set mechanic, GAP)

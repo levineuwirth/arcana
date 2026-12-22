@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Consecrated by Blood — `{2}{B}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +2/+2 and has flying and
 //!  'Sacrifice two other creatures: Regenerate this creature.'"

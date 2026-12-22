@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vorthos, Steward of Myth — `{1}{R}` 1/3 Legendary Creature — Human Gamer.
 //!
 //! "As Vorthos, Steward of Myth enters, choose a named Magic character.

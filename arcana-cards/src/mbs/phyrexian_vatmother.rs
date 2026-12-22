@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Vatmother — `{2}{B}{B}` 4/5 Phyrexian Horror.
 //!
 //! * Infect.

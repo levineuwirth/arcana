@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cultivator Drone — `{2}{U}` 2/3 Eldrazi Drone.
 //!
 //! Oracle:

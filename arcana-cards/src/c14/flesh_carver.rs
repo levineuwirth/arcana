@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flesh Carver — `{2}{B}` 2/2 black Human Wizard.
 //! Intimidate.
 //! {1}{B}, Sacrifice another creature: Put two +1/+1 counters on this creature.

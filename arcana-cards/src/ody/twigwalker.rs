@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twigwalker — `{2}{G}` 2/2 green Insect.
 //! "{1}{G}, Sacrifice this creature: Two target creatures each get +2/+2 until end of turn."
 

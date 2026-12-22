@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Innocuous Rat — `{1}{B}` 1/1 black Rat.
 //! "When this creature dies, manifest dread. (Look at the top two cards of your
 //! library. Put one onto the battlefield face down as a 2/2 creature and the other

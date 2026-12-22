@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fearsome Goblin Pair — `{2}{B/R}` 1/1 Goblin Soldier.
 //! "When this creature dies, amass Goblins 4."
 

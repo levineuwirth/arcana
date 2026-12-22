@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rot Farm Skeleton — `{2}{B}{G}` 4/1 Plant Skeleton.
 //!
 //! This creature can't block. (GAP — static "can't block" with no

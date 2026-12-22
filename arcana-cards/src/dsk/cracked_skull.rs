@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cracked Skull — `{2}{B}` enchantment — Aura.
 //! "Enchant creature. When this Aura enters, look at target player's hand. You
 //!  may choose a nonland card from it. That player discards that card.

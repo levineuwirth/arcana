@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Two-Headed Giant — `{2}{R}{R}` 4/4 red Giant Warrior. "Whenever
 //! this creature attacks, flip two coins. If both coins come up heads,
 //! this creature gains double strike until end of turn. If both coins

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stirring Wildwood — Worldwake-style creature-land. "This land enters tapped." Taps for
 //! its colors, and "{1}{G}{W}: until end of turn this land becomes a 3/4
 //! creature with reach. It's still a land." Animation reuses the

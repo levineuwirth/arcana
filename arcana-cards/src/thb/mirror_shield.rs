@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirror Shield — `{2}` artifact — Equipment.
 //! "Equipped creature gets +0/+2 and has hexproof and \"Whenever a creature
 //! with deathtouch blocks or becomes blocked by this creature, destroy that

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eriette's Whisper — `{3}{B}` sorcery. "Target opponent discards two
 //! cards. Create a Wicked Role token attached to up to one target
 //! creature you control." Role tokens / aura-attachment isn't in the

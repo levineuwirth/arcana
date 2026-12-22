@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kilo, Apogee Mind — `{U}{R}{W}` 3/3 Legendary Artifact Creature —
 //! Robot Artificer with Haste.
 //! "Whenever Kilo becomes tapped, proliferate."

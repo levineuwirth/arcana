@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fae of Wishes // Granted — `{1}{U}` / `{3}{U}` Adventure
 //!
 //! Creature: `{1}{U}` Creature — Faerie Wizard (1/4)

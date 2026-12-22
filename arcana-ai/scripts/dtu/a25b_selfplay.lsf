@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 # a25b_selfplay.lsf — A2.5b on-policy learned_sampled self-play corpus generation on HPC LSF.
 #
 # Usage (from ~/arcana-runs):

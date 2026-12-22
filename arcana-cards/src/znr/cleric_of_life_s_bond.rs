@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cleric of Life's Bond — `{W}{B}` 2/2 Vampire Cleric.
 //! Whenever another Cleric you control enters, you gain 1 life.
 //! Whenever you gain life for the first time each turn, put a +1/+1 counter on

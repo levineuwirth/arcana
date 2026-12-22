@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Incremental Blight — `{3}{B}{B}` sorcery, "Put a -1/-1 counter on
 //! target creature, two -1/-1 counters on another target creature, and
 //! three -1/-1 counters on a third target creature."

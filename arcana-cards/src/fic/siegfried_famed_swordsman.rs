@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Siegfried, Famed Swordsman — `{3}{B}` 2/2 Legendary Human Warrior Rogue
 //! with Menace. "When Siegfried enters, mill three cards. Then put X +1/+1
 //! counters on Siegfried, where X is twice the number of creature cards in

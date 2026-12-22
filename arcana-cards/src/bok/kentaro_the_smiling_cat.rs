@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kentaro, the Smiling Cat — `{1}{W}` 2/1 Legendary Human Samurai.
 //! Bushido 1 (keyword).
 //! GAP: "You may pay {X} rather than the mana cost for Samurai spells

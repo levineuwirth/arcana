@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unwanted Remake — `{W}` instant. "Destroy target creature. Its
 //! controller manifests dread."
 

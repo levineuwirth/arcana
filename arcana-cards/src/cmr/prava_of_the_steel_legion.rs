@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prava of the Steel Legion — `{2}{W}` 1/4 Legendary Cat Soldier.
 //!
 //! "During your turn, creature tokens you control get +1/+4." — GAP:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Skycutter — `{1}{R}` 2/1 red Goblin Warrior. "Sacrifice this
 //! creature: It deals 2 damage to target creature with flying. That creature
 //! loses flying until end of turn."

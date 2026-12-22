@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Etched Slith — `{1}{B}` 1/1 black Artifact Phyrexian Slith with Menace.
 //! Whenever it deals combat damage to a player, put a +1/+1 counter on it.
 //! (The reflexive "When you do, you may remove a counter…" is GAP'd.)

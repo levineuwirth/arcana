@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Masticore — `{4}` 4/4 Artifact Creature — Masticore.
 //! "At the beginning of your upkeep, sacrifice this creature unless you
 //! discard a card. {2}: This creature deals 1 damage to target creature.

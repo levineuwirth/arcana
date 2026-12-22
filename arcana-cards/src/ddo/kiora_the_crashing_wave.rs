@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kiora, the Crashing Wave — `{2}{G}{U}` Legendary Planeswalker — Kiora, starting loyalty 2.
 //!
 //! +1: Until your next turn, prevent all damage that would be dealt to and dealt

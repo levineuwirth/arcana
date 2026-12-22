@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vigorbloom Charm — `{G}{W}` instant.
 //! "Choose one —
 //! • Target permanent you control gains hexproof and indestructible until end of turn.

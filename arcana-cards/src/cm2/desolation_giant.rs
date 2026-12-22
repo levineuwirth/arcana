@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desolation Giant — `{2}{R}{R}` 3/3 Creature — Giant.
 //! Kicker {W}{W}. (Kicker is not a usable KeywordAbility variant — GAP.)
 //! When this creature enters, destroy all other creatures you control. If it

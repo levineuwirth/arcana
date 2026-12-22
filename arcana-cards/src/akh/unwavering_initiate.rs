@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unwavering Initiate — `{2}{W}` 3/2 Human Warrior with Vigilance.
 //! "Embalm {4}{W}" (GAP — Embalm is not a usable keyword and the
 //! graveyard "create a token that's a copy of this card" is not expressible

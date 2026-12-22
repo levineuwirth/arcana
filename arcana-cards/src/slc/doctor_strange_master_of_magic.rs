@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Doctor Strange, Master of Magic — `{2}{W}{U}` 2/3 Legendary Human Sorcerer Hero.
 //! "Flying, vigilance, prowess
 //! {T}: Draw a card. Activate only if you've cast a noncreature spell this turn."

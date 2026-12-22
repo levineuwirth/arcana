@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aegis of the Heavens — `{1}{W}` instant. Target creature gets +1/+7
 //! until end of turn.
 

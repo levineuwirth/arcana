@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Proper Laboratory Attire — `{1}` artifact — Equipment.
 //! "Equipped creature gets +2/+1 and has protection from die rolls.
 //! Equip {2}." The +2/+1 static is installed via an ETB

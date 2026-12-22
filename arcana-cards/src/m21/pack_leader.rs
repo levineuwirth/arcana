@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pack Leader — `{1}{W}` 2/2 Dog.
 //! "Other Dogs you control get +1/+1." (static anthem — GAP)
 //! "Whenever this creature attacks, prevent all combat damage that would be

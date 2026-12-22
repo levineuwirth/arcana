@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Second Chance — `{2}{U}` enchantment.
 //! "At the beginning of your upkeep, if you have 5 or less life, sacrifice
 //! this enchantment and take an extra turn after this one."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood Age General — `{1}{R}` 2/2 red Spirit Warrior.
 //! "{T}: Attacking Spirits get +1/+0 until end of turn."
 

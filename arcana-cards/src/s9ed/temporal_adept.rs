@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Temporal Adept — `{1}{U}{U}` 1/1 Human Wizard.
 //! `{U}{U}{U}, {T}:` Return target permanent to its owner's hand.
 

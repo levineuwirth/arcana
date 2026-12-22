@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The draw step and combat as the Comprehensive Rules have them: each
 //! step's turn-based action happens as the step begins, before anyone has
 //! priority (A1.5ct); damage is divided among blockers freely (A1.5cs);

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gohn, Town of Ruin — nonbasic land, subtype Town.
 //! "This land enters tapped." and "{T}: Add {B} or {G}." The tapland
 //! archetype with the Town subtype interned.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mosquito Guard — `{W}` 1/1 white Kithkin Soldier.
 //!
 //! Oracle:

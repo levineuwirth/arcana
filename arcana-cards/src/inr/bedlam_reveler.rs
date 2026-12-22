@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bedlam Reveler — `{6}{R}{R}` 3/4 red Devil Horror.
 //! Cost reduction per instant/sorcery in graveyard; Prowess; ETB discard
 //! your hand, then draw three cards.

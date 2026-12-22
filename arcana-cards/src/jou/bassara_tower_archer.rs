@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bassara Tower Archer — `{G}{G}` 2/1 Human Archer with Reach and Hexproof.
 
 use arcana_core::effects::KeywordAbility;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mikey & Don, Party Planners — `{2}{G/U}{G/U}` 3/3 Legendary Mutant Ninja
 //! Turtle with Ward {2}.
 //! "You may look at the top card of your library any time." → GAP (static).

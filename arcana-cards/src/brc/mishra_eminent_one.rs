@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mishra, Eminent One — `{2}{U}{B}{R}` 5/4 legendary Human
 //! Artificer. "At the beginning of combat on your turn, create a
 //! token that's a copy of target noncreature artifact you control,

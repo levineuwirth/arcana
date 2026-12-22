@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oath of Kaya — `{1}{W}{B}` legendary enchantment.
 //! "When Oath of Kaya enters, it deals 3 damage to any target and you gain 3
 //! life. Whenever an opponent attacks a planeswalker you control with one or

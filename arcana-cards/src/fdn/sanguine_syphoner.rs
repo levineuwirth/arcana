@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sanguine Syphoner — `{1}{B}` 1/3 black creature. "Whenever this creature
 //! attacks, each opponent loses 1 life and you gain 1 life."
 

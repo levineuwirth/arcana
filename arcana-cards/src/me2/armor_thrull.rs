@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Armor Thrull — `{2}{B}` 1/3 black Thrull.
 //! "{T}, Sacrifice this creature: Put a +1/+2 counter on target creature."
 //! The +1/+2 counter is wired as `CounterKind::Named("+1/+2")` plus a

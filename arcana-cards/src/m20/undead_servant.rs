@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undead Servant — `{3}{B}` 3/2 black creature. "When this creature enters,
 //! create a 2/2 black Zombie creature token for each card named Undead Servant
 //! in your graveyard."

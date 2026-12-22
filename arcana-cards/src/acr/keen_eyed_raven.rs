@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keen-Eyed Raven — `{2}{W}` 2/2 Bird with Flying.
 //! "When this creature enters, put a +1/+1 counter on another target creature
 //! you control."

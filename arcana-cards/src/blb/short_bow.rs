@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Short Bow — `{2}` artifact — Equipment.
 //! "Equipped creature gets +1/+1 and has vigilance and reach. Equip {1}"
 //!

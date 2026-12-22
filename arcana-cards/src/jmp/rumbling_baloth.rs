@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rumbling Baloth — vanilla 4/4 green creature for `{2}{G}{G}`.
 //! Beast with no abilities; pure stats.
 

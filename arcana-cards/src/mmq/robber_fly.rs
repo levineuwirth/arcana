@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Robber Fly — `{2}{R}` 1/1 Creature — Insect with Flying.
 //!
 //! Oracle text:

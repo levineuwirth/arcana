@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oft-Nabbed Goat — `{1}{B}` 0/5 Goat.
 //! {1}: Draw a card. Gain control of this creature and put a -1/-1 counter on
 //! it. Only your opponents may activate this ability and only as a sorcery.

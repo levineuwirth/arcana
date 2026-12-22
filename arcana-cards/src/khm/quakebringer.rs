@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quakebringer — `{3}{R}{R}` 5/4 Creature — Giant Berserker.
 //!
 //! * Your opponents can't gain life. (Static replacement — not expressible;

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Concealed Courtyard — nonbasic land (Kaladesh, 2016).
 //! "This land enters tapped unless you control two or fewer other lands."
 //! / "{T}: Add {W} or {B}."

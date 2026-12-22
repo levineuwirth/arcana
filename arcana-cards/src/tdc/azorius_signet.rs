@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Azorius Signet — `{2}` artifact (Dissension, 2006).
 //! "{1}, {T}: Add {W}{U}." One mana ability producing both pips at once.
 

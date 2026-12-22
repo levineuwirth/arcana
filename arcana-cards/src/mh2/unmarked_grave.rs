@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unmarked Grave — `{1}{B}` sorcery.
 //! "Search your library for a nonlegendary card, put that card into your
 //! graveyard, then shuffle."

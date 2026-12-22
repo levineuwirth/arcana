@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spike Rogue — `{1}{G}{G}` 0/0 green Spike.
 //! "This creature enters with two +1/+1 counters on it."
 //! "{2}, Remove a +1/+1 counter from this creature: Put a +1/+1 counter on

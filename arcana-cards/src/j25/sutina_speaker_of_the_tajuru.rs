@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sutina, Speaker of the Tajuru — `{2}{G}` 2/2 Legendary Creature — Elf Scout.
 //!
 //! * When Sutina enters, search your library for a basic land card, put it

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Okiba Salvage — `{4}{B}` sorcery. "Return target creature or
 //! Vehicle card from your graveyard to the battlefield. Then put two
 //! +1/+1 counters on that permanent if you control an artifact and

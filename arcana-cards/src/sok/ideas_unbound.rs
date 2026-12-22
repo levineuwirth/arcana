@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ideas Unbound — `{U}{U}` sorcery (Arcane). "Draw three cards.
 //! Discard three cards at the beginning of the next end step."
 //! Sorcery — Arcane subtype isn't expressible at the Characteristics

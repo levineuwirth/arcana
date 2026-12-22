@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rock Hydra — `{X}{R}{R}` 0/0 Creature — Hydra.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tetzimoc, Primal Death — `{4}{B}{B}` 6/6 Legendary Elder Dinosaur
 //! with Deathtouch.
 //! Ability 1 ("{B}, Reveal this card from your hand: Put a prey counter

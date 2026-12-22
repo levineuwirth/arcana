@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Megatherium — `{2}{G}` 4/4 Beast with Trample. "When this creature
 //! enters, sacrifice it unless you pay {1} for each card in your hand."
 //! The "unless you pay" gate's punishment is sacrificing THIS specific

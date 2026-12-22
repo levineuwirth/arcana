@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blacklance Paragon — `{1}{B}` 3/1 Human Knight with Flash.
 //! Flash.
 //! When this creature enters, target Knight gains deathtouch and

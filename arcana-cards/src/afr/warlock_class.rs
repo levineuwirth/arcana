@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warlock Class — `{B}` black Enchantment — Class.
 //! Level 1: At the beginning of your end step, if a creature died this turn,
 //!   each opponent loses 1 life.

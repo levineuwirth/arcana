@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Salt Road Skirmish — `{3}{B}` sorcery. "Destroy target creature.
 //! Create two 1/1 red Warrior creature tokens. They gain haste until
 //! end of turn. Sacrifice them at the beginning of the next end

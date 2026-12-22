@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Broodspinner — `{B}{G}` 2/3 Spider.
 //! Reach.
 //! When this creature enters, surveil 2.

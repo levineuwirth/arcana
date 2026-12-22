@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Afterlife — `{2}{W}` instant. Destroy target creature. Its
 //! controller creates a 1/1 white Spirit creature token with flying.
 

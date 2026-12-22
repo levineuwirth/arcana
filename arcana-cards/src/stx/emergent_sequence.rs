@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emergent Sequence — `{1}{G}` sorcery. "Search your library for a
 //! basic land card, put it onto the battlefield tapped, then shuffle.
 //! That land becomes a 0/0 green and blue Fractal creature that's still

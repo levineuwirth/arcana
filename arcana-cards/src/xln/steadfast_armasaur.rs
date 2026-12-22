@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Steadfast Armasaur — `{3}{W}` 2/3 white Dinosaur with Vigilance.
 //! {1}{W}, {T}: This creature deals damage equal to its toughness to target
 //!   creature blocking or blocked by it.

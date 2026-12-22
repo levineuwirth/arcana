@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loyal Guardian — `{4}{G}` 4/4 Creature — Rhino with Trample.
 //!
 //! Oracle text:

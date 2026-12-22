@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forest Bear — vanilla 2/2 green creature for `{1}{G}`.
 //! A Bear with no abilities; pure stats.
 

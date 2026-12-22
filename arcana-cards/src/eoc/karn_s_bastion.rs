@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karn's Bastion — nonbasic land (War of the Spark).
 //! "{T}: Add {C}." and "{4}, {T}: Proliferate."
 //!

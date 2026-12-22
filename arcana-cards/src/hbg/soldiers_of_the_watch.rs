@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soldiers of the Watch — `{1}{W}` 2/1 Human Soldier.
 //! Has Double team / Conjure (Arena-only keywords not in engine API; best-effort stub).
 //!

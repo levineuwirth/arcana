@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wildsear, Scouring Maw — `{3}{R}{G}` 6/6 Legendary Elemental Wolf with
 //! Trample.
 //!

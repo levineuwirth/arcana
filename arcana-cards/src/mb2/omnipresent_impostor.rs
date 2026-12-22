@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Omnipresent Impostor — `{2}` 2/1 Basic Creature — Shapeshifter,
 //! changeling. The two non-keyword abilities are static and have no
 //! expressible primitive, so this is bones + Changeling only.

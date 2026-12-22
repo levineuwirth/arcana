@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gerrard's Command — `{G}{W}` instant. "Untap target creature. It
 //! gets +3/+3 until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rathi Intimidator — `{1}{B}{B}` 2/1 Phyrexian Horror Mercenary with Fear.
 //! "{2}, {T}: Search your library for a Mercenary permanent card with mana
 //! value 2 or less, put it onto the battlefield, then shuffle."

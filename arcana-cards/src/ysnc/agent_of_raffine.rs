@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agent of Raffine — `{U}` 1/2 blue Human Rogue.
 //! "{2}, {T}: Choose target opponent. Conjure a duplicate of the top card of their library into
 //! your hand... Then they exile the top card of their library face down."

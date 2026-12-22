@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Threnody Singer — `{1}{U}` 1/3 Siren with Flash and Flying.
 //! "When this creature enters, target creature an opponent controls
 //! gets -X/-0 until end of turn, where X is your devotion to blue."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moat — `{2}{W}{W}` enchantment. "Creatures without flying can't
 //! attack."
 //!

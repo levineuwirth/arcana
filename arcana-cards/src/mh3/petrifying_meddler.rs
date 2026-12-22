@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Petrifying Meddler — `{4}{U}` 4/5 Eldrazi with Reach. Devoid (no
 //! color).
 //! "When you cast this spell, tap up to one target creature and put a

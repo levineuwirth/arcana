@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blade of the Sixth Pride — vanilla 3/1 white creature for `{1}{W}`.
 //! Cat Rebel with no abilities; pure stats.
 

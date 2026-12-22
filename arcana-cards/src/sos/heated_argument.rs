@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heated Argument — `{4}{R}` instant. "Heated Argument deals 6
 //! damage to target creature. You may exile a card from your
 //! graveyard. If you do, Heated Argument also deals 2 damage to that

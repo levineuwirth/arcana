@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storm Shaman — `{2}{R}` 0/4 red Human Cleric Shaman.
 //! "{R}: This creature gets +1/+0 until end of turn."
 

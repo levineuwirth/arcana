@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gruesome Encore — `{2}{B}` sorcery. "Put target creature card from
 //! an opponent's graveyard onto the battlefield under your control.
 //! It gains haste. Exile it at the beginning of the next end step. If

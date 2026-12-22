@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hashep Oasis — HOU "Land — Desert". "{T}: Add {C}." "{T}, Pay 1 life: Add
 //! {G}." (The "{1}{G}{G}, {T}, Sacrifice a Desert: target creature gets +3/+3"
 //! sorcery-speed pump is GAP'd — mana base only.)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Izzet Chronarch — `{3}{U}{R}` 2/2 Human Wizard. "When this
 //! creature enters, return target instant or sorcery card from your
 //! graveyard to your hand." An ETB-trigger with a single targeted

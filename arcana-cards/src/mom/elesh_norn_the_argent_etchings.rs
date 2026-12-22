@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Elesh Norn // The Argent Etchings — `{2}{W}{W}` Legendary Creature — Phyrexian Praetor 3/5.
 //! Vigilance.
 //! Whenever a source an opponent controls deals damage to you or a permanent you control,

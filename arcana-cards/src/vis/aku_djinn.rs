@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Aku Djinn — `{3}{B}{B}` 5/6 black Djinn with Trample.
 //! "At the beginning of your upkeep, put a +1/+1 counter on each creature
 //! each opponent controls."

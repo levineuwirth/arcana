@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Proctor's Gaze — `{2}{G}{U}` instant. "Return up to one target
 //! nonland permanent to its owner's hand. Search your library for a
 //! basic land card, put it onto the battlefield tapped, then shuffle."

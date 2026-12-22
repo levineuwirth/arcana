@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Offering to Asha — `{2}{W}{U}` instant. "Counter target spell
 //! unless its controller pays {4}. You gain 4 life."
 

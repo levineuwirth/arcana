@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wing Splicer — `{3}{U}` 1/1 blue Phyrexian Human Artificer.
 //!
 //! When this creature enters, create a 3/3 colorless Phyrexian Golem

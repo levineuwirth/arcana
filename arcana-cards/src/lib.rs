@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Card catalog for the Arcana engine.
 //!
 //! This crate is a thin catalog: every card is a `pub fn register(reg:

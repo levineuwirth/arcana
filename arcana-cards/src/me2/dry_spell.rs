@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dry Spell — `{1}{B}` sorcery. "Dry Spell deals 1 damage to each creature
 //! and each player."
 

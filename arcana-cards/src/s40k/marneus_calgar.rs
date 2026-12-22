@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marneus Calgar — `{2}{W}{U}{B}` 3/5 Legendary Astartes Warrior with
 //! Double strike.
 //!

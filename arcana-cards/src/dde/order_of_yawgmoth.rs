@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Order of Yawgmoth — `{2}{B}{B}` 2/2 Phyrexian Zombie Knight with
 //! Fear.
 //!

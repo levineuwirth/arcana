@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Fifteenth Doctor — `{2}{U}{R}` 3/3 Legendary Time Lord Doctor.
 //! "Whenever The Fifteenth Doctor enters or attacks, mill three cards.
 //! You may put an artifact card with mana value 2 or 3 from among them

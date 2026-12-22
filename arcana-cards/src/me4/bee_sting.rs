@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bee Sting — `{3}{G}` sorcery. "Bee Sting deals 2 damage to any
 //! target."
 

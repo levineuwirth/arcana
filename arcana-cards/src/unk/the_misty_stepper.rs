@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Misty Stepper — `{4}{U}` Legendary 2/2 Human Wizard.
 //! You may have The Misty Stepper enter as a copy of a creature you
 //! control, except its name is The Misty Stepper and it has its other

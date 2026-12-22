@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fourth Bridge Prowler — `{B}` 1/1 black Human Rogue creature.
 //! "When this creature enters, you may have target creature get -1/-1 until end of turn."
 

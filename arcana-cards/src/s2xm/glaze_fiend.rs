@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Glaze Fiend — `{1}{B}` 0/1 Artifact Creature — Illusion with Flying.
 //! "Whenever another artifact you control enters, this creature gets
 //! +2/+2 until end of turn."

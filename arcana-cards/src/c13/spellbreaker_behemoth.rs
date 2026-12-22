@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spellbreaker Behemoth — `{1}{R}{G}{G}` 5/5 Beast (G/R).
 //!
 //! "This spell can't be countered.

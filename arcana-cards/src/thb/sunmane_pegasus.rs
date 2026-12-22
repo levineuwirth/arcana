@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sunmane Pegasus — `{3}{W}` 2/3 Pegasus with Flying.
 //!
 //! Oracle:

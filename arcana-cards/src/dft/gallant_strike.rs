@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gallant Strike — `{1}{W}` instant.
 //! "Destroy target creature with toughness 4 or greater."
 //! "Cycling {2}"

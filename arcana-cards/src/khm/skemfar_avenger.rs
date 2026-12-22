@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skemfar Avenger — `{1}{B}` 3/1 black Creature — Elf Berserker.
 //! "Whenever another nontoken Elf or Berserker you control dies, you draw a
 //! card and you lose 1 life."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minotaur Abomination — vanilla 4/6 black creature for `{4}{B}{B}`.
 //! No abilities; pure stats.
 

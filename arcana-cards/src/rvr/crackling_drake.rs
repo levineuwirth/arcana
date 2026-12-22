@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crackling Drake — `{U}{U}{R}{R}` */4 Drake with Flying.
 //!
 //! * Flying.

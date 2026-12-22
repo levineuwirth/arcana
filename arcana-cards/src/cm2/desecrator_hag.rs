@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Desecrator Hag — `{2}{B/G}{B/G}` 2/2 black/green Hag.
 //! When this creature enters, return to your hand the creature card in your
 //! graveyard with the greatest power (you choose among ties).

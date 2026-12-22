@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paragon of Eternal Wilds — `{3}{G}` 2/2 Human Druid.
 //! "Other green creatures you control get +1/+1."
 //! `{G}, {T}: Another target green creature you control gains trample until end of

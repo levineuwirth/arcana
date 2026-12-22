@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Craving of Yeenoghu — `{2}{R}` enchantment — Aura.
 //! "Enchant creature you control. Enchanted creature gets +3/+2, has haste,
 //!  and attacks each combat if able. {R}: Return Craving of Yeenoghu from your

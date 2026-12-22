@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tameshi, Reality Architect — `{2}{U}` 2/3 Legendary Moonfolk Wizard.
 //! * "Whenever one or more noncreature permanents are returned to hand,
 //!   draw a card. This ability triggers only once each turn."

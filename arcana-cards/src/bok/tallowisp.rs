@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tallowisp — `{1}{W}` 1/3 Spirit.
 //! "Whenever you cast a Spirit or Arcane spell, you may search your
 //! library for an Aura card with enchant creature, reveal it, put it

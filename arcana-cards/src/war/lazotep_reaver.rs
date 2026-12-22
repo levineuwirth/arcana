@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lazotep Reaver — `{1}{B}` 1/2 black Zombie Beast. "When this
 //! creature enters, amass Zombies 1." (Put a +1/+1 counter on an Army
 //! you control — it becomes a Zombie — or first create a 0/0 black

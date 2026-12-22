@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Predatory Advantage — `{3}{R}{G}` enchantment.
 //! "At the beginning of each opponent's end step, if that player
 //! didn't cast a creature spell this turn, create a 2/2 green Lizard

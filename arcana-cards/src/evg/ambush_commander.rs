@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambush Commander — `{3}{G}{G}` 2/2 Elf.
 //!
 //! Forests you control are 1/1 green Elf creatures that are still lands.

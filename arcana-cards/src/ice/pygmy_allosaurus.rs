@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pygmy Allosaurus — `{2}{G}` 2/2 Dinosaur with Swampwalk.
 //! Ice Age common; a small dinosaur that can slip through swampy terrain.
 //!

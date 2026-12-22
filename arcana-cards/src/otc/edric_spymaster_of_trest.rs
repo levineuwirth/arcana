@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Edric, Spymaster of Trest — `{1}{G}{U}` 2/2 green-blue Legendary Creature —
 //! Elf Rogue.
 //! "Whenever a creature deals combat damage to one of your opponents, its

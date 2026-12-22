@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yidris, Maelstrom Wielder — `{U}{B}{R}{G}` 5/4 legendary Ogre Wizard
 //! with Trample. "Whenever Yidris deals combat damage to a player, as you
 //! cast spells from your hand this turn, they gain cascade."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Initiate's Companion — `{1}{G}` 3/1 green Cat.
 //! "Whenever this creature deals combat damage to a player, untap
 //! target creature or land."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bog Wraith — `{3}{B}` 3/3 Wraith with Swampwalk.
 //! Alpha uncommon; a classic swamp-dwelling wraith that passes through
 //! swampy terrain unstopped.

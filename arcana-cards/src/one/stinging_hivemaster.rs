@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stinging Hivemaster — `{2}{B}` 3/2 Phyrexian Warlock with Toxic 1.
 //!
 //! Oracle:

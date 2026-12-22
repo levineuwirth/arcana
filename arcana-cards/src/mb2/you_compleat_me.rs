@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! You Compleat Me — `{1}{B}{B}` sorcery. "If your life total is greater than
 //! 10, it becomes 10. For the rest of the game, your maximum life total is 10.
 //! You get an emblem with ..."

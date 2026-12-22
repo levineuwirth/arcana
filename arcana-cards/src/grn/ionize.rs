@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ionize — `{1}{U}{R}` instant. "Counter target spell. Ionize deals 2
 //! damage to that spell's controller."
 

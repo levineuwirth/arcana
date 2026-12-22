@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rockshard Elemental — `{5}{R}{R}` 4/3 Elemental with Double strike.
 //!
 //! "Morph {4}{R}{R}" — GAP: Morph is not in the supported keyword

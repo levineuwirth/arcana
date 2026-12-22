@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vault Skirge — `{1}{B/P}` 1/1 Artifact Creature — Phyrexian Imp (B).
 //! Flying, Lifelink. Both are evergreen keyword abilities carried as
 //! base characteristics; no triggered/activated abilities.

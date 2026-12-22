@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Viscera Seer — `{B}` 1/1 Vampire Wizard.
 //! `Sacrifice a creature:` Scry 1.
 

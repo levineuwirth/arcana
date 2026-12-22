@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obzedat's Aid — `{3}{W}{B}` sorcery. "Return target permanent
 //! card from your graveyard to the battlefield."
 

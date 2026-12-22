@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wrath of Sod — `{2}{G}{W}` sorcery. "Put a manabond counter on all
 //! creatures. (They lose all other abilities and become lands with
 //! "{T}: Add one mana of this card's color.")"

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tetsuko Umezawa, Pursuer — `{3}{R}` 2/4 Legendary Human Mercenary with Double Strike and Prowess.
 //! "Double strike
 //! Prowess

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sentinel of the Pearl Trident — `{4}{U}` 3/3 Merfolk Soldier (blue).
 //! Flash.
 //! When this creature enters, you may exile target historic permanent you

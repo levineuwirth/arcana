@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tawnos, Urza's Apprentice — `{U}{R}` 1/3 Legendary Human Artificer with Haste.
 //! "{U}{R}, {T}: Copy target activated or triggered ability you control from an
 //!  artifact source. You may choose new targets for the copy."

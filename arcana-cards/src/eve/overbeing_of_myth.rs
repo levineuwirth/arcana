@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overbeing of Myth — `{G/U}{G/U}{G/U}{G/U}{G/U}` */* Spirit Avatar.
 //! "Overbeing of Myth's power and toughness are each equal to the number
 //!  of cards in your hand.

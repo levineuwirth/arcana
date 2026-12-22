@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Diseased Vermin — `{2}{B}` 1/1 Rat.
 //! "Whenever this creature deals combat damage to a player, put an infection
 //!  counter on it."

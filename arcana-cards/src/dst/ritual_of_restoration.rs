@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ritual of Restoration — `{W}` sorcery. "Return target artifact card
 //! from your graveyard to your hand."
 

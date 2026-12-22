@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lurking Green Dragon — `{3}{G}` 4/4 Dragon with Flying.
 //! "This creature can't attack unless defending player controls a
 //! creature with flying."

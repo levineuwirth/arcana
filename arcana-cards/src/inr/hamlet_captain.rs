@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hamlet Captain — `{1}{G}` 2/2 green creature. "Whenever this creature
 //! attacks or blocks, other Humans you control get +1/+1 until end of turn."
 

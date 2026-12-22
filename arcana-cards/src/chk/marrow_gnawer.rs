@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marrow-Gnawer — `{3}{B}{B}` 2/3 Legendary Rat Rogue.
 //! All Rats have fear (static — GAP).
 //! {T}, Sacrifice a Rat: Create X 1/1 black Rat creature tokens, where

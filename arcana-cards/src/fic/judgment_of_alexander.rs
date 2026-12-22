@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Judgment of Alexander — `{2}{W}` instant. "Prevent all damage that
 //! would be dealt to you this turn by sources your opponents control.
 //! Whenever damage from a creature is prevented this way, each commander

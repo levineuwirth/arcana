@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nogi, Draco-Zealot — `{1}{R}{R}` 3/3 Legendary Kobold Shaman.
 //! "Dragon spells you cast cost {1} less to cast. Whenever Nogi attacks, if you
 //! control three or more Dragons, until end of turn, Nogi becomes a Dragon with

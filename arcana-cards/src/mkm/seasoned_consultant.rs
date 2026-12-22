@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seasoned Consultant — `{1}{W}` 1/3 Human Detective. "Whenever you attack
 //! with three or more creatures, this creature gets +2/+0 until end of turn."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider-Man 2099 — `{U}{R}` 2/3 Legendary Spider Human Hero.
 //! From the Future — You can't cast Spider-Man 2099 during your first,
 //! second, or third turns of the game. (GAP: cast-timing restriction.)

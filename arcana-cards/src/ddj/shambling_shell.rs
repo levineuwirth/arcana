@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shambling Shell — `{1}{B}{G}` 3/1 Plant Zombie.
 //! Sacrifice this creature: Put a +1/+1 counter on target creature.
 //! Dredge 3 (GAP — Dredge not in the usable keyword surface).

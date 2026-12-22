@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fangren Pathcutter — `{4}{G}{G}` 4/6 Beast.
 //! "Whenever this creature attacks, attacking creatures gain trample
 //! until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garenbrig Paladin — `{4}{G}` 4/4 green Giant Knight.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oath of the Ancient Wood — `{2}{G}` enchantment.
 //! "Whenever this enchantment or another enchantment you control enters,
 //! you may put a +1/+1 counter on target creature."

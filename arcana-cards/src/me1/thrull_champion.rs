@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thrull Champion — `{4}{B}` 2/2 Thrull.
 //! "Thrull creatures get +1/+1." — GAP (static anthem).
 //! "{T}: Gain control of target Thrull for as long as you control this

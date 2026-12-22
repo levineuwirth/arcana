@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demolition Field — nonbasic land.
 //! "{T}: Add {C}." and "{2}, {T}, Sacrifice this land: Destroy target
 //! nonbasic land an opponent controls. That land's controller may

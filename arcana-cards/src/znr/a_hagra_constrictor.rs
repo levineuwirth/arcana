@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Hagra Constrictor — `{1}{B}` 0/0 Snake.
 //! "Hagra Constrictor enters with two +1/+1 counters on it."
 //! "Each creature you control with a +1/+1 counter on it has menace."

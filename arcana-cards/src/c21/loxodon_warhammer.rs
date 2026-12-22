@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Loxodon Warhammer — {3} artifact — Equipment. "Equipped creature
 //! gets +3/+0 and has trample and lifelink. Equip {3}"
 //!

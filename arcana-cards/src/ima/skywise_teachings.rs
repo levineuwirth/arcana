@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Skywise Teachings — `{3}{U}` enchantment.
 //! "Whenever you cast a noncreature spell, you may pay {1}{U}. If you
 //! do, create a 2/2 blue Djinn Monk creature token with flying."

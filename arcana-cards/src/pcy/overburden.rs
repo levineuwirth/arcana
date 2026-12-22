@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overburden — `{1}{U}` enchantment.
 //! "Whenever a player puts a nontoken creature onto the battlefield,
 //! that player returns a land they control to its owner's hand."

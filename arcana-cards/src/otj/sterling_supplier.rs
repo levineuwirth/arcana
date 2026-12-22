@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sterling Supplier — `{4}{W}` 3/4 Bird Soldier with Flying.
 //!
 //! * Flying (keyword).

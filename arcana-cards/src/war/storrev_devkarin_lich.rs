@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Storrev, Devkarin Lich — `{1}{B}{B}{G}` 5/4 Legendary Zombie Elf Wizard.
 //! Trample.
 //! "Whenever Storrev deals combat damage to a player or planeswalker,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sea Snidd — `{4}{U}` 3/3 blue Beast.
 //! "{T}: Target land becomes the basic land type of your choice until end of turn."
 //! GAP: No Effect variant for changing a land's subtype/type to a chosen basic land

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Falkenrath Pit Fighter — `{R}` 2/1 red Vampire Warrior. "{1}{R}, Discard a
 //! card, Sacrifice a Vampire: Draw two cards. Activate only if an opponent lost
 //! life this turn."

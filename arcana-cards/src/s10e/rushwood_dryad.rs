@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rushwood Dryad — `{1}{G}` 2/1 Dryad with Forestwalk.
 //! Mercadian Masques common; an efficient early green beater
 //! that punishes Forest-heavy opponents.

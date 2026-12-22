@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daring Saboteur — `{1}{U}` 2/1 blue Human Pirate.
 //! "{2}{U}: This creature can't be blocked this turn."
 //! "Whenever this creature deals combat damage to a player, you may draw a

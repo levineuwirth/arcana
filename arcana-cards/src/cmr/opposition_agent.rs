@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Opposition Agent — `{2}{B}` 3/2 Human Rogue with Flash.
 //!
 //! "You control your opponents while they're searching their

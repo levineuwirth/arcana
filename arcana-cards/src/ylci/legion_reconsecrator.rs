@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Legion Reconsecrator — `{2}{B}` 3/2 Vampire Soldier.
 //! "Whenever ~ attacks, exile up to one target creature card from a graveyard.
 //!  If you do, conjure a duplicate of it into your graveyard. The duplicate

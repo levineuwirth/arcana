@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mons's Goblin Waiters — `{R}` 1/1 red Goblin Waiter. "Sacrifice a creature
 //! or land: Add {HR}."
 //!

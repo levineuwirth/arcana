@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pygmy Giant — `{1}{R}{R}` 0/2 red Giant.
 //! "{R}, {T}, Sacrifice a creature: This creature deals X damage to
 //! target creature, where X is a number in the sacrificed creature's

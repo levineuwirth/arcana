@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jiffy, Vehicle Repairer — `{R}{W}` Legendary 3/2 Dwarf Artificer.
 //!
 //! GAP (static): "Vehicles in your graveyard have jump-start" grants an

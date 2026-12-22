@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radiating Lightning — `{3}{R}` instant. "Radiating Lightning deals
 //! 3 damage to target player and 1 damage to each creature that
 //! player controls."

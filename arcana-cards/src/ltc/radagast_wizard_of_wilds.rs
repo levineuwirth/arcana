@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Radagast, Wizard of Wilds — `{2}{G}{U}` 3/5 Legendary Avatar Wizard.
 //!
 //! Ward {1}.

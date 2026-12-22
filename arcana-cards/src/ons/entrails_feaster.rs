@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Entrails Feaster — `{B}` 1/1 black Zombie Cat.
 //! "At the beginning of your upkeep, you may exile a creature card from a graveyard.
 //! If you do, put a +1/+1 counter on this creature. If you don't, tap this creature."

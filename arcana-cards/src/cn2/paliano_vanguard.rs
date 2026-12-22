@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Paliano Vanguard — `{1}{W}` 2/2 Human Soldier. Draft-matters card:
 //! "Draft this card face up. As you draft a creature card, you may
 //! reveal it, note its creature types, then turn this card face down.

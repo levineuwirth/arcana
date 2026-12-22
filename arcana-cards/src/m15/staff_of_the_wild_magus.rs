@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Staff of the Wild Magus — `{3}` artifact.
 //! "Whenever you cast a green spell or a Forest you control enters,
 //! you gain 1 life."

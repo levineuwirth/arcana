@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Defiler of Souls — `{3}{B}{B}{R}` 5/5 Demon with Flying.
 //! "At the beginning of each player's upkeep, that player sacrifices a
 //! monocolored creature of their choice."

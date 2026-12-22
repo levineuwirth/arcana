@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rite of the Serpent — `{4}{B}{B}` sorcery. "Destroy target creature. If
 //! that creature had a +1/+1 counter on it, create a 1/1 green Snake creature
 //! token."

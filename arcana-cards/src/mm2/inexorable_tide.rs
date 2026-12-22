@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Inexorable Tide — `{3}{U}{U}` enchantment.
 //! "Whenever you cast a spell, proliferate."
 //!

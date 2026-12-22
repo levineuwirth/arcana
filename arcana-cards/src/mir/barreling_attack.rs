@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barreling Attack — `{2}{R}{R}` instant. "Target creature gains
 //! trample until end of turn. When that creature becomes blocked this
 //! turn, it gets +1/+1 until end of turn for each creature blocking

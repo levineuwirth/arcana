@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lose Hope — `{B}` instant. "Target creature gets -1/-1 until end of
 //! turn. Scry 2."
 

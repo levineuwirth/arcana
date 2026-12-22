@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tower of Champions — `{4}` artifact (Eighth Edition, 2003).
 //! "{8}, {T}: Target creature gets +6/+6 until end of turn."
 

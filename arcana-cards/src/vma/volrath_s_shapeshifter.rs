@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volrath's Shapeshifter — `{1}{U}{U}` 0/1 Phyrexian Shapeshifter.
 //!
 //! * As long as the top card of your graveyard is a creature card, this

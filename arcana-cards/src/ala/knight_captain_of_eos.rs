@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight-Captain of Eos — `{4}{W}` 2/2 Human Knight.
 //! "When this creature enters, create two 1/1 white Soldier creature
 //!  tokens. {W}, Sacrifice a Soldier: Prevent all combat damage that

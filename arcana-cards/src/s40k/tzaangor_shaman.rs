@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tzaangor Shaman — `{2}{U}{R}` 3/3 Mutant Shaman with Flying.
 //! Sorcerous Elixir — Whenever this creature deals combat damage to a
 //! player, copy the next instant or sorcery spell you cast this turn when

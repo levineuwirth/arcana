@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thundering Tanadon — `{4}{G/P}{G/P}` 5/4 Phyrexian Beast Artifact
 //! Creature with Trample. ({G/P} can be paid with either {G} or 2 life.)
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kydele, Chosen of Kruphix — `{2}{G}{U}` 2/3 Legendary Human Wizard.
 //!
 //! "{T}: Add {C} for each card you've drawn this turn." (a tap mana ability with

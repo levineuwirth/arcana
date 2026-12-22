@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bond of Revival — `{4}{B}` sorcery. Return target creature card from
 //! your graveyard to the battlefield. It gains haste until your next
 //! turn.

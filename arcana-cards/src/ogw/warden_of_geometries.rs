@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warden of Geometries — `{4}` 2/3 colorless Eldrazi Drone.
 //! Vigilance.
 //! {T}: Add {C}.

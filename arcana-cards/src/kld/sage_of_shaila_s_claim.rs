@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage of Shaila's Claim — `{1}{G}` 2/1 green Elf Druid. "When this
 //! creature enters, you get {E}{E}{E} (three energy counters)."
 

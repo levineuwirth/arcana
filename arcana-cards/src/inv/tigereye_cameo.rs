@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tigereye Cameo — `{3}` artifact.
 //! "{T}: Add {G} or {W}."
 //!

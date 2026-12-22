@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Selhoff Entomber — `{1}{U}` 1/3 Zombie.
 //! `{T}, Discard a creature card: Draw a card.`
 //! GAP: "Discard a creature card" (specific type, not self) as cost — discard_self used as approximation.

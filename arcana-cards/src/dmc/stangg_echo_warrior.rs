@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stangg, Echo Warrior — `{2}{R}{G}` 3/4 Legendary red/green Human Warrior.
 //! "Whenever Stangg attacks, create Stangg Twin, a legendary 3/4 red and green
 //! Human Warrior creature token. It enters tapped and attacking. For each Aura

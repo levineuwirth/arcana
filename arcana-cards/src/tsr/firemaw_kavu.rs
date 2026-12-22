@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Firemaw Kavu — `{5}{R}` 4/2 red Creature — Kavu.
 //!
 //! Echo {5}{R}. When this creature enters, it deals 2 damage to target

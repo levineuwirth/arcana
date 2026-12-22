@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Erebos, Bleak-Hearted — `{3}{B}` 5/6 Legendary Enchantment Creature — God.
 //! Indestructible.
 //! As long as your devotion to black is less than five, Erebos isn't a creature. (static — GAP)

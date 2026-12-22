@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Retro-Mutation — `{2}{U}` enchantment — Aura. Flash.
 //! "Enchant creature. Enchanted creature is a Turtle with base power and
 //! toughness 0/1. It can't attack and loses all abilities. (It also loses all

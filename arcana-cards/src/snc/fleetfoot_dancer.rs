@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fleetfoot Dancer — `{1}{R}{G}{W}` 4/4 Elf Druid with Trample, Lifelink,
 //! and Haste. A three-color (R/G/W) creature from Streets of New Capenna.
 //!

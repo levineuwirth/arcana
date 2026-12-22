@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Greataxe — `{1}` Artifact — Equipment (Magic Origins).
 //! "Equipped creature gets +4/+0. Equip {5}."
 //!

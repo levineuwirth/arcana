@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Voracious Vampire — `{2}{B}` 2/2 Vampire Knight with Menace.
 //! When this creature enters, target Vampire you control gets +1/+1 and gains
 //! menace until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Choke — `{2}{G}` enchantment. "Islands don't untap during their
 //! controllers' untap steps."
 //!

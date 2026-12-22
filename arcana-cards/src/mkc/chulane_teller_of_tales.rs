@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chulane, Teller of Tales — `{2}{G}{W}{U}` 2/4 Legendary Human Druid.
 //!
 //! Oracle:

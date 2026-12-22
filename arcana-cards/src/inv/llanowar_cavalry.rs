@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Llanowar Cavalry — `{2}{G}` 1/4 green Human Soldier.
 //! "{W}: This creature gains vigilance until end of turn."
 

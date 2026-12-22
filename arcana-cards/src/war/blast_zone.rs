@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blast Zone — WAR land. "{T}: Add {C}." (The enters-with-charge-counter, the
 //! "{X}{X}, {T}: put X charge counters" ability, and the "{3}, {T}, Sacrifice:
 //! destroy each nonland permanent with mana value equal to the charge counters"

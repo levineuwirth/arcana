@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Primeval Shambler — `{4}{B}` 3/3 black Horror Mercenary.
 //! `{B}: This creature gets +1/+1 until end of turn.`
 

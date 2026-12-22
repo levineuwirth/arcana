@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wild Pack Squad — `{2}{W}` 2/3 white Human Mercenary.
 //! "At the beginning of combat on your turn, up to one target creature gains first strike
 //! and vigilance until end of turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thriving Rhino — `{2}{G}` 2/3 Rhino.
 //! "When this creature enters, you get {E}{E}."
 //! "Whenever this creature attacks, you may pay {E}{E}. If you do, put a

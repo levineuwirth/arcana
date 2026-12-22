@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Arcane Signet — `{2}` artifact.
 //! "{T}: Add one mana of any color in your commander's color
 //! identity."

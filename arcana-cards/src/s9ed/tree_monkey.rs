@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tree Monkey — `{G}` 1/1 Monkey with Reach.
 //! A cheap green monkey that can block creatures with flying,
 //! representing its ability to grab at aerial threats from the trees.

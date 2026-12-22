@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mystical Teachings — `{3}{U}` instant, "Search your library for an instant
 //! card or a card with flash, reveal it, put it into your hand, then shuffle.
 //! Flashback {5}{B}."

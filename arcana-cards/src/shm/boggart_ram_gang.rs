@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boggart Ram-Gang — `{R/G}{R/G}{R/G}` 3/3 Goblin Warrior with Haste and
 //! Wither.
 

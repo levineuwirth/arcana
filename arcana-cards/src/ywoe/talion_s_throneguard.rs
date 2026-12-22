@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Talion's Throneguard — `{2}{U}{U}` 4/2 Faerie Wizard with Flash and
 //! Flying. "When Talion's Throneguard enters, return up to one target
 //! spell or nonland permanent to its owner's hand. If Talion's

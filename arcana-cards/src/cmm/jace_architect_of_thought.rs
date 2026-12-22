@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jace, Architect of Thought — `{2}{U}{U}` Legendary Planeswalker —
 //! Jace, starting loyalty 4. Blue.
 //!

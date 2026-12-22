@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Intimidation — `{2}{B}{B}{B}` enchantment. "Creatures you control
 //! have fear. (They can't be blocked except by artifact creatures
 //! and/or black creatures.)"

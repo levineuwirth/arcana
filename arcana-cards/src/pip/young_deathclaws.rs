@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Young Deathclaws — `{2}{B}{G}` 4/2 Lizard Mutant with Menace.
 //! "Each creature card in your graveyard has scavenge. The scavenge
 //! cost is equal to its mana cost."

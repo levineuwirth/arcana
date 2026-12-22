@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shimmering Barrier — `{1}{W}` 1/3 Wall.
 //! Defender, First strike, Cycling {2}.
 

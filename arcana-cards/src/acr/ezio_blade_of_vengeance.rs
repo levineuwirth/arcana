@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ezio, Blade of Vengeance — `{3}{U}{B}` 5/5 Legendary Creature — Human Assassin.
 //!
 //! Oracle:

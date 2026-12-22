@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herald of the Host — `{3}{W}{W}` 4/4 Angel with Flying and
 //! Vigilance.
 //! Myriad (keyword unsupported for this card class — GAP).

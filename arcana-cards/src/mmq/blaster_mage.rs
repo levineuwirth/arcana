@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blaster Mage — `{2}{R}` 2/2 red Human Spellshaper.
 //! "{R}, {T}, Discard a card: Destroy target Wall."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flicker — `{1}{W}` sorcery. "Exile target nontoken permanent,
 //! then return it to the battlefield under its owner's control."
 

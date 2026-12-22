@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Redcap Raiders — `{2}{R}` 3/2 Goblin Warrior.
 //! Whenever this creature attacks, you may tap an untapped non-Human creature you control.
 //! If you do, this creature gets +1/+1 and gains trample until end of turn.

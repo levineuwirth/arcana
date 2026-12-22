@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mosscoat Goriak — `{2}{G}` 2/4 Beast with Vigilance.
 //!
 //! # Rules references

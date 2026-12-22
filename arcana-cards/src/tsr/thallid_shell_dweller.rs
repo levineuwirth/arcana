@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thallid Shell-Dweller — `{1}{G}` 0/5 Fungus with Defender.
 //! "At the beginning of your upkeep, put a spore counter on this creature."
 //! "Remove three spore counters from this creature: Create a 1/1 green

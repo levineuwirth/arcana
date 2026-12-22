@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lothlórien Lookout — `{1}{G}` 1/3 green creature (Elf Scout).
 //! "Whenever this creature attacks, scry 1."
 

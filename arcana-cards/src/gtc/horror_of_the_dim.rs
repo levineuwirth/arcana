@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Horror of the Dim — `{4}{B}` 3/4 Horror.
 //! `{U}:` This creature gains hexproof until end of turn.
 

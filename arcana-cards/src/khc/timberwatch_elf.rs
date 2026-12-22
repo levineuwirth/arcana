@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Timberwatch Elf — `{2}{G}` 1/2 green Elf.
 //! "{T}: Target creature gets +X/+X until end of turn, where X is the number of Elves on the battlefield."
 

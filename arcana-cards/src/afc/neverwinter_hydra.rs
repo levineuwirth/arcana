@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Neverwinter Hydra — `{X}{X}{G}{G}` 0/0 Creature — Hydra.
 //!
 //! Oracle:

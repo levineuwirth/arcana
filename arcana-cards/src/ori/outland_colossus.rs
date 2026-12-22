@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Outland Colossus — `{3}{G}{G}` 6/6 Giant with Renown 6.
 //! "This creature can't be blocked by more than one creature."
 //!

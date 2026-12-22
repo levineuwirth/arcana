@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silhana Starfletcher — `{2}{G}` 1/3 Elf Druid Archer with Reach.
 //!
 //! * Reach (keyword).

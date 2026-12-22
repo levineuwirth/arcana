@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undo — `{1}{U}{U}` sorcery. "Return two target creatures to their
 //! owners' hands."
 

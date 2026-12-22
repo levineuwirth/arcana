@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hungry Spriggan — `{2}{G}` 1/1 Goblin Warrior.
 //!
 //! Trample

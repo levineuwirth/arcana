@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hajar, Loyal Bodyguard — `{R}{G}` 3/3 red/green Legendary Human Soldier.
 //! `Sacrifice Hajar: Legendary creatures you control get +1/+0 and gain indestructible until end of turn.`
 

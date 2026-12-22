@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lunar Force — `{2}{U}` enchantment.
 //! "When an opponent casts a spell, sacrifice this enchantment and
 //! counter that spell."

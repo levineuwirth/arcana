@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chameleon, Master of Disguise — `{3}{U}` 2/3 Legendary Creature — Human
 //! Shapeshifter Villain.
 //!

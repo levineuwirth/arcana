@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ferropede — `{3}` 1/1 colorless Artifact Creature — Insect.
 //!
 //! * "This creature can't be blocked." — modeled as the sanctioned self

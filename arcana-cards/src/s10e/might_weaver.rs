@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Might Weaver — `{1}{G}` 2/1 green Human Wizard.
 //! `{2}: Target red or white creature gains trample until end of turn.`
 

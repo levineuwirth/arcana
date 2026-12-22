@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sleep-Cursed Faerie — `{U}` 3/3 blue Faerie Wizard with Flying and
 //! Ward {2}.
 //!

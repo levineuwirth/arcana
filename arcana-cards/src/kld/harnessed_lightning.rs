@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Harnessed Lightning — `{1}{R}` instant. "Choose target creature.
 //! You get {E}{E}{E} (three energy counters), then you may pay any
 //! amount of {E}. Harnessed Lightning deals that much damage to that

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rootha, Mastering the Moment — `{2}{U}{R}` 3/4 blue/red Legendary Orc Sorcerer.
 //! "At the beginning of combat on your turn, if you've cast an instant or sorcery spell
 //! this turn, create an X/X blue and red Elemental creature token with flying and haste,

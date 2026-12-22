@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Relentless Hunter — `{1}{R}{G}` 3/3 Creature — Human Warrior.
 //! `{1}{R}{G}: This creature gets +1/+1 and gains trample until end of turn.`
 

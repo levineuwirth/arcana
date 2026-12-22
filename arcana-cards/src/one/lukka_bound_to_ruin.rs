@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lukka, Bound to Ruin — `{2}{R}{R/G/P}{G}` Legendary Planeswalker — Lukka,
 //! starting loyalty 5. Colors G, R.
 //!

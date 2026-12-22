@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sindbad — `{1}{U}` 1/1 Human.
 //! `{T}: Draw a card and reveal it. If it isn't a land card, discard it.`
 //! GAP: "draw a card and reveal it; if not a land, discard it" —

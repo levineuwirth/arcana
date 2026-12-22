@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spirit of the Hearth — `{4}{W}{W}` 4/5 Cat Spirit with Flying.
 //! "You have hexproof."
 //!

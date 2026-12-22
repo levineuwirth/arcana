@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Sentry, Golden Guardian — `{3}{W}` 5/5 Legendary Human Hero with
 //! Flying, Vigilance, and Indestructible.
 //! "When The Sentry enters, target opponent creates The Void, a legendary 5/5

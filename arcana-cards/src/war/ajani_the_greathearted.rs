@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ajani, the Greathearted — `{2}{G}{W}` Legendary Planeswalker — Ajani,
 //! starting loyalty 5.
 //!

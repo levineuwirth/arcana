@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bottomless Pit — `{1}{B}{B}` enchantment.
 //! "At the beginning of each player's upkeep, that player discards a card
 //! at random."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feral Throwback — `{4}{G}{G}` 3/3 Beast with Amplify 2 and Provoke.
 //! * Amplify 2 — as it enters, put two +1/+1 counters on it per Beast
 //!   card revealed from hand.

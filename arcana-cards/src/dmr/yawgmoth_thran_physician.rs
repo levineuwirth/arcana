@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yawgmoth, Thran Physician — `{2}{B}{B}` 2/4 Legendary Creature — Human Cleric.
 //! Protection from Humans (GAP'd — Protection is not an available keyword).
 //! Pay 1 life, Sacrifice another creature: Put a -1/-1 counter on up to one

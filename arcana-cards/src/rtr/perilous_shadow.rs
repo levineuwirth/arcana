@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Perilous Shadow — `{2}{B}{B}` 0/4 Insect Shade.
 //! `{1}{B}: This creature gets +2/+2 until end of turn.`
 

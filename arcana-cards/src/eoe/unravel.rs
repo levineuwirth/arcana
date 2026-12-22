@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Unravel — `{1}{U}{U}` instant. "Counter target spell. If the
 //! amount of mana spent to cast that spell was less than its mana
 //! value, you draw a card." The mana-spent-vs-mana-value predicate

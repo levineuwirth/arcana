@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dread Drone — `{4}{B}` 4/1 black Eldrazi Drone.
 //! "When this creature enters, create two 0/1 colorless Eldrazi Spawn creature tokens with
 //! 'Sacrifice this creature: Add {C}.'"

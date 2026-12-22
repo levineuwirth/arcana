@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pale Wayfarer — `{5}{W}{W}` 4/4 white Spirit Giant. "{2}{W}{W}, {Q}: Target
 //! creature gains protection from the color of its controller's choice until
 //! end of turn. ({Q} is the untap symbol.)"

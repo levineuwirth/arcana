@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Triceraton Commander — `{X}{X}{W}{W}` 2/2 Dinosaur Soldier.
 //! Flying.
 //! Whenever this creature attacks, Dinosaurs you control other than this

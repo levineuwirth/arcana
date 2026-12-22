@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flashfires — `{3}{R}` sorcery. "Destroy all Plains."
 
 use arcana_core::effects::Effect;

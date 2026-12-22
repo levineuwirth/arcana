@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kederekt Parasite — `{B}` 1/1 black Horror.
 //! "Whenever an opponent draws a card, if you control a red permanent, you
 //! may have this creature deal 1 damage to that player."

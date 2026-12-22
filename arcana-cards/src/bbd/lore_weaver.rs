@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lore Weaver — `{3}{U}` 2/2 Creature — Human Wizard. U.
 //! "Partner with Ley Weaver" — Partner / Partner with are not in the
 //! demonstrated keyword surface, and the ETB tutor-a-named-card-for-a-

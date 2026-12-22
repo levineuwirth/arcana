@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chittering Illuminator — `{G}{G}` 2/2 Enchantment Creature —
 //! Squirrel Glimmer.
 //!

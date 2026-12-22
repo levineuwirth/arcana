@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Broadside Bombardiers — `{2}{R}` 2/2 Goblin Pirate with Menace and
 //! Haste.
 //!

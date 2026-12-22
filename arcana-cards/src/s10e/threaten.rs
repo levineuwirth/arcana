@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Threaten — `{2}{R}` sorcery. "Untap target creature and gain
 //! control of it until end of turn. That creature gains haste until
 //! end of turn."

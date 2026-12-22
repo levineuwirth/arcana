@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dread Wanderer — `{B}` 2/1 Zombie Jackal.
 //! "This creature enters tapped."
 //! "{2}{B}: Return this card from your graveyard to the battlefield. Activate

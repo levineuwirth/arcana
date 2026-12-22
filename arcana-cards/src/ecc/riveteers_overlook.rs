@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riveteers Overlook — nonbasic land (Streets of New Capenna, 2022).
 //! "When this land enters, sacrifice it. When you do, search your
 //! library for a basic Swamp, Mountain, or Forest card, put it onto

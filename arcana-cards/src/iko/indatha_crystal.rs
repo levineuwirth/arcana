@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Indatha Crystal — `{3}` artifact (Ikoria crystal cycle).
 //! "{T}: Add {W}, {B}, or {G}." and "Cycling {2}." The three-color
 //! choice is three separate mana abilities; Cycling is the

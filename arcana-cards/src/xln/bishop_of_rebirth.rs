@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bishop of Rebirth — `{3}{W}{W}` 3/4 Vampire Cleric with Vigilance.
 //! "Whenever this creature attacks, you may return target creature card with
 //! mana value 3 or less from your graveyard to the battlefield."

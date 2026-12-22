@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigil of Valor — `{2}` artifact — Equipment (M15).
 //! "Whenever equipped creature attacks alone, it gets +1/+1 until end of turn
 //!  for each other creature you control. Equip {1}"

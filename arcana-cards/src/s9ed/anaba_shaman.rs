@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Anaba Shaman — `{3}{R}` 2/2 Minotaur Shaman.
 //! `{R}, {T}: This creature deals 1 damage to any target.`
 //! Pinger with {R}+tap cost.

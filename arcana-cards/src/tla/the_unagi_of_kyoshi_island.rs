@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Unagi of Kyoshi Island — `{3}{U}{U}` 5/5 Legendary Serpent.
 //! Flash; Ward—Waterbend {4}; whenever an opponent draws their second
 //! card each turn, you draw two cards.

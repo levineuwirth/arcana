@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bastion Mastodon — `{5}` 4/5 Artifact Creature — Elephant.
 //! `{W}: This creature gains vigilance until end of turn.`
 

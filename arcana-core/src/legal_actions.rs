@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! [`legal_actions`] — the single source of truth for "what can the
 //! priority-holder do right now?" Drives the AI interface: every
 //! [`crate::engine::EngineYield::PendingDecision`] presents this list

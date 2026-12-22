@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Return of the Nightstalkers — `{5}{B}{B}` sorcery. "Return all
 //! Nightstalker permanent cards from your graveyard to the
 //! battlefield. Then destroy all Swamps you control."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Courier Hawk — `{1}{W}` 1/2 Bird with Flying and Vigilance.
 //!
 //! # Rules references

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Naga Eternal — vanilla 3/2 blue creature for `{2}{U}`. No
 //! abilities; pure stats. A Zombie Snake from Hour of Devastation.
 

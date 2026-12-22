@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodthorn Taunter — `{1}{R}` 1/1 Creature — Human Scout.
 //! Haste.
 //! {T}: Target creature with power 5 or greater gains haste until end of turn.

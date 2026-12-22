@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grappler Spider — `{1}{G}` 2/1 Spider with Reach.
 //!
 //! # Rules references

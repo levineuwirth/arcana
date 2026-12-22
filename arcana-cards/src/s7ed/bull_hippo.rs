@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bull Hippo — `{3}{G}` 3/3 Hippo with Islandwalk.
 //! Mirage common; a green Hippo with islandwalk, threatening
 //! Island-controlling blue opponents.

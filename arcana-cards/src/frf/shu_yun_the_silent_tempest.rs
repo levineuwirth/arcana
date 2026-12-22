@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shu Yun, the Silent Tempest — `{2}{U}` 3/2 Legendary Human Monk.
 //! Prowess (decomposed to a triggered +1/+1) plus: "Whenever you cast a
 //! noncreature spell, you may pay {R/W}{R/W}. If you do, target creature

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sandstorm — `{G}` instant, "Sandstorm deals 1 damage to each attacking creature."
 
 use arcana_core::effects::Effect;

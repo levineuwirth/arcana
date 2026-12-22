@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demonic Embrace — `{1}{B}{B}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +3/+1, has flying, and is a
 //!  Demon in addition to its other types. You may cast this card from your

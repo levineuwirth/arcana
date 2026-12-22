@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Crackling Spellslinger — `{3}{R}{R}` 2/2 Human Wizard with Flash.
 //! "When this creature enters, if you cast it, the next instant or sorcery
 //!  spell you cast this turn has storm."

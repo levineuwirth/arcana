@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wind Zendikon — `{U}` enchantment — Aura.
 //! "Enchant land. Enchanted land is a 2/2 blue Elemental creature with flying.
 //!  It's still a land. When enchanted land dies, return that card to its

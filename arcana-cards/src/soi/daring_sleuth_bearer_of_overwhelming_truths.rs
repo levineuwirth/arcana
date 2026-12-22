@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daring Sleuth // Bearer of Overwhelming Truths — {1}{U} Creature — Human Rogue // Human Wizard (2/1)
 //! Front: When you sacrifice a Clue, transform this creature.
 //! Back: Prowess (GAP: Prowess not in engine keyword surface).

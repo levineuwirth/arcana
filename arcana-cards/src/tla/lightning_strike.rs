@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lightning Strike — `{1}{R}` instant. "Lightning Strike deals 3
 //! damage to any target."
 

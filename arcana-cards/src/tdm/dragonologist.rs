@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragonologist — `{2}{U}` 1/3 Human Wizard.
 //!
 //! When this creature enters, look at the top six cards of your

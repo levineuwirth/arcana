@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Topiary Panther — `{4}{G}{G}` 6/5 Plant Cat with Trample.
 //! "Basic landcycling {1}{G}" — modeled as generic Cycling {1}{G}
 //! (the basic-land-search variant is not separately modeled).

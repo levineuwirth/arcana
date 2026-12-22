@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oko, Thief of Crowns — `{1}{G}{U}` legendary planeswalker, starting
 //! loyalty 4. Subtype Oko; green-blue.
 //!

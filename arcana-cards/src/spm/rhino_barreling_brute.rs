@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhino, Barreling Brute — `{3}{R}{R}{G}{G}` 6/7 Legendary Human
 //! Villain.
 //! Vigilance, trample, haste.

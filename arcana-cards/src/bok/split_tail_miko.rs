@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Split-Tail Miko — `{1}{W}` 1/1 white Fox Cleric.
 //! `{W}, {T}: Prevent the next 2 damage that would be dealt to any
 //! target this turn.`

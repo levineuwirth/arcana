@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shard of the Nightbringer — `{5}{B}{B}{B}` 8/8 C'tan with Flying.
 //!
 //! Oracle:

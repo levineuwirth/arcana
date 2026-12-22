@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Karakas — legendary land (Legends, 1994).
 //! "{T}: Add {W}." and "{T}: Return target legendary creature to its
 //! owner's hand."

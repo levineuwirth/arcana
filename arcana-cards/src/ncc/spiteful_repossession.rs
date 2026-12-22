@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spiteful Repossession — `{4}{R}` sorcery. "Spiteful Repossession
 //! deals damage to each opponent who controls more lands than you
 //! equal to the difference. Then create a number of Treasure tokens

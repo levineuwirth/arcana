@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slab Hammer — {2} artifact — Equipment. "Whenever equipped
 //! creature attacks, you may return a land you control to its
 //! owner's hand. If you do, the creature gets +2/+2 until end of

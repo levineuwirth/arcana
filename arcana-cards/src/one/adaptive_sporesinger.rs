@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Adaptive Sporesinger — `{2}{G}` 2/2 Phyrexian Druid with Vigilance.
 //!
 //! Oracle text:

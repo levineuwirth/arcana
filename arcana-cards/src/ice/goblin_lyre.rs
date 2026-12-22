@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Lyre — `{3}` artifact.
 //! "Sacrifice this artifact: Flip a coin. If you win the flip, this
 //! artifact deals damage to target opponent or planeswalker equal to

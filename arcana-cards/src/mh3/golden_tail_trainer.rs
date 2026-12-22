@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Golden-Tail Trainer — `{1}{G}{W}` 1/3 Fox Samurai.
 //! Aura/Equipment spells you cast cost {X} less (static cost reduction —
 //! gapped). Whenever it attacks, other modified creatures you control get

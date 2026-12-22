@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fen Hauler — `{6}{B}` 5/5 black Insect.
 //!
 //! * Improvise. — GAP: Improvise (a cast-time cost-reduction mechanic) is

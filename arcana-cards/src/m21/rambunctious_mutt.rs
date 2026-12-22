@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rambunctious Mutt — `{3}{W}{W}` 3/4 white creature. "When this creature
 //! enters, destroy target artifact or enchantment an opponent controls."
 

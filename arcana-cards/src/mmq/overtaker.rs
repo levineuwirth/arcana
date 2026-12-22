@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overtaker — `{1}{U}` 1/1 blue Merfolk Spellshaper.
 //! "{3}{U}, {T}, Discard a card: Untap target creature and gain control of
 //! it until end of turn. That creature gains haste until end of turn."

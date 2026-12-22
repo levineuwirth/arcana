@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhystic Tutor — `{2}{B}` sorcery. "Unless any player pays {2},
 //! search your library for a card, put that card into your hand,
 //! then shuffle." The 'unless any player pays' rider isn't in the

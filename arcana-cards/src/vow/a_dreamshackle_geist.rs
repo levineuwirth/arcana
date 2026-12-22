@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Dreamshackle Geist — `{1}{U}{U}` 3/2 Spirit with Flying.
 //! "At the beginning of combat on your turn, choose up to one —
 //!  • Tap target creature.

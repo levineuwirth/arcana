@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silent Observer — `{3}{U}` 1/5 Spirit with Flying.
 //!
 //! # Rules references

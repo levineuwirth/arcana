@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Earth — `{1}{R}` 0/6 Wall with Defender.
 
 use arcana_core::effects::KeywordAbility;

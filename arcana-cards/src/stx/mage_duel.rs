@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mage Duel — `{2}{G}` sorcery.
 //! "This spell costs {2} less to cast if you've cast another instant or sorcery spell this turn.
 //! Target creature you control gets +1/+2 until end of turn. Then it fights target creature you

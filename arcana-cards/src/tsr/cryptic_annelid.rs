@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cryptic Annelid — `{3}{U}` 1/4 blue Worm Beast. "When this creature enters,
 //! scry 1, then scry 2, then scry 3." Keywords: Scry.
 

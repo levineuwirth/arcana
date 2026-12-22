@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Temper — `{2}{R}` instant. Deals 2 damage to target creature.
 //! If you control a black permanent, destroy the creature instead.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Daring Piracy — `{2}{R}` enchantment.
 //! "At the beginning of combat on your turn, create a 1/1 red Pirate
 //! creature token with menace and haste. Exile it at the beginning of

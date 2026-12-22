@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heidar, Rimewind Master — `{4}{U}` 3/3 blue Legendary Human Wizard.
 //! "{2}, {T}: Return target permanent to its owner's hand.
 //! Activate only if you control four or more snow permanents."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mysterious Stranger — `{2}{R}{R}` 3/2 Human Rogue with Flash.
 //!
 //! Oracle:

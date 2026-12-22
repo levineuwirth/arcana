@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sigarda, Font of Blessings — `{2}{G}{W}` 4/4 Legendary Angel (G/W). Flying.
 //! "Other permanents you control have hexproof."
 //! "You may look at the top card of your library any time."

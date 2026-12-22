@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tarox Bladewing — `{2}{R}{R}{R}` 4/3 Legendary Dragon.
 //!
 //! "Flying, haste.

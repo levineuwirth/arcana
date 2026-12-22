@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thousand-Faced Shadow — `{U}` 1/1 Human Ninja with Flying (and Ninjutsu).
 //!
 //! Oracle:

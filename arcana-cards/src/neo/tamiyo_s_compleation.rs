@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tamiyo's Compleation — `{3}{U}` enchantment — Aura.
 //! "Flash
 //!  Enchant artifact, creature, or planeswalker

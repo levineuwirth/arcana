@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dream Leash — `{3}{U}{U}` enchantment — Aura.
 //! "Enchant permanent. You can't choose an untapped permanent as this
 //!  spell's target as you cast it. You control enchanted permanent."

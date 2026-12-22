@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bloodlord of Vaasgoth — `{3}{B}{B}` 3/3 Vampire Warrior.
 //!
 //! Oracle:

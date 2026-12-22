@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slinn Voda, the Rising Deep — `{6}{U}{U}` 8/8 Legendary Leviathan.
 //! Kicker {1}{U}.
 //! When Slinn Voda enters, if it was kicked, return all creatures to

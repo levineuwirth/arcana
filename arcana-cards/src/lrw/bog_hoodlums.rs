@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bog Hoodlums — `{5}{B}` 4/1 Goblin Warrior.
 //! "This creature can't block."
 //! "When this creature enters, clash with an opponent. If you win, put a

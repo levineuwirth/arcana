@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul of Magma — `{3}{R}{R}` 2/2 Creature — Spirit.
 //! "Whenever you cast a Spirit or Arcane spell, this creature deals 1 damage to target creature."
 //! GAP: Spirit/Arcane type filter not expressible; using Any-caster SpellCast as closest.

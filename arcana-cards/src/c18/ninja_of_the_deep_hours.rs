@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ninja of the Deep Hours — `{3}{U}` 2/2 Human Ninja.
 //! Ninjutsu {1}{U} (alternative cast cost — not in usable keyword surface).
 //! "Whenever this creature deals combat damage to a player, you may draw a card."

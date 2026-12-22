@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Delraich — `{6}{B}` 6/6 Creature — Horror.
 //! Trample.
 //! "You may sacrifice three black creatures rather than pay this spell's mana

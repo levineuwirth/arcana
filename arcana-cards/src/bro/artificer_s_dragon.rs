@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Artificer's Dragon — `{6}` 4/4 Artifact Creature — Dragon.
 //! Flying.
 //! {R}: Artifact creatures you control get +1/+0 until end of turn.

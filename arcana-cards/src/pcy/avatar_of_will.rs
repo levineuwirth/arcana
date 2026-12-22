@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avatar of Will — `{6}{U}{U}` 5/6 Avatar with Flying.
 //! "If an opponent has no cards in hand, this spell costs {6} less to cast.
 //!  Flying"

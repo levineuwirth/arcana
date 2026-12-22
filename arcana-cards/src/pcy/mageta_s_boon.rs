@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mageta's Boon — `{1}{W}` enchantment — Aura.
 //! "Flash. Enchant creature. Enchanted creature gets +1/+2."
 //!

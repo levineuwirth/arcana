@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ben-Ben, Akki Hermit — `{2}{R}{R}` 1/1 Legendary red Goblin Shaman.
 //! `{T}: Ben-Ben deals damage to target attacking creature equal to
 //! the number of untapped Mountains you control.`

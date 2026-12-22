@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grizzled Outrider — vanilla 5/5 green creature for `{4}{G}`.
 //! An Elf Warrior with no abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Graypelt Hunter — `{3}{G}` 2/2 Human Warrior Ally. Trample.
 //! Whenever this creature or another Ally you control enters, you may put a
 //! +1/+1 counter on this creature.

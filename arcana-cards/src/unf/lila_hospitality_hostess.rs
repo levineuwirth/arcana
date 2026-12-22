@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lila, Hospitality Hostess — `{2}{G}{W}` 3/3 Legendary Creature — Elf
 //! Employee. G/W.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zur the Enchanter — `{1}{W}{U}{B}` 1/4 Legendary Human Wizard.
 //! Flying.
 //! Whenever Zur attacks, you may search your library for an enchantment

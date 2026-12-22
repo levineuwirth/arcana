@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blood Curdle — `{3}{B}` instant. "Destroy target creature. Put a
 //! menace counter on a creature you control." The menace counter is
 //! wired as `CounterKind::Named("menace")` plus a permanent Menace

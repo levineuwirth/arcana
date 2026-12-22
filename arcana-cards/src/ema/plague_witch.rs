@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Plague Witch — `{1}{B}` 1/1 black Elf Spellshaper.
 //! "{B}, {T}, Discard a card: Target creature gets -1/-1 until end of turn."
 //! GAP: "Discard a card" (nonself) — not in ActivationCost. Approximated as {B}+tap.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Case the Joint — `{4}{U}` sorcery. Draw three cards, then look at
 //! the top card of each player's library.
 

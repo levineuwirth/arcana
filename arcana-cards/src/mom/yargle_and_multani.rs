@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yargle and Multani — vanilla 18/6 legendary black-green creature for `{3}{B}{B}{G}`.
 //! No abilities; pure stats.
 

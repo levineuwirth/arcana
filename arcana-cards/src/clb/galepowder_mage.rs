@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Galepowder Mage — `{3}{W}` 3/3 Kithkin Wizard with Flying.
 //!
 //! * Flying (keyword).

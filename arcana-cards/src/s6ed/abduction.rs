@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Abduction — `{2}{U}{U}` enchantment — Aura.
 //! "Enchant creature.
 //!  When this Aura enters, untap enchanted creature.

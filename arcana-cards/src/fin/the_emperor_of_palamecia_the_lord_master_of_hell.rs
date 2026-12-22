@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Emperor of Palamecia // The Lord Master of Hell
 //!
 //! Front face (Legendary Creature — Human Noble Wizard, 2/2, {U}{R}):

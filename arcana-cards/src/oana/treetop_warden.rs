@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Treetop Warden — vanilla 2/2 green creature for `{1}{G}`.
 //! Elf Warrior with no abilities; pure stats.
 

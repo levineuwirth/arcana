@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghoulcaller Gisa — `{3}{B}{B}` 3/4 black Legendary Human Wizard.
 //! "{B}, {T}, Sacrifice another creature: Create X 2/2 black Zombie creature
 //! tokens, where X is the sacrificed creature's power."

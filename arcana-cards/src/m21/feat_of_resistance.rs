@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feat of Resistance — `{1}{W}` instant. "Put a +1/+1 counter on
 //! target creature you control. It gains protection from the color of
 //! your choice until end of turn."

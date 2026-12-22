@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Emperor Crocodile — `{3}{G}` 5/5 green Crocodile.
 //! "When you control no other creatures, sacrifice this creature."
 //! GAP: "when you control no other creatures" is a state-based condition,

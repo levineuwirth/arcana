@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Oil-Gorger Troll — `{3}{G}{G}` 3/4 green Phyrexian Troll Warrior. "When this
 //! creature enters, you gain 3 life. Then if you control a permanent with an oil
 //! counter on it, draw a card." ETB trigger; unconditional 3 life + conditional

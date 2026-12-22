@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Theft of Dreams — `{2}{U}` sorcery. "Draw a card for each tapped
 //! creature target opponent controls." Dynamic count via
 //! script::count_matching with controller=Opponent and tapped_only.

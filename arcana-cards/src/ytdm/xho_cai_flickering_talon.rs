@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Xho Cai, Flickering Talon — `{U}{R}{W}` 2/4 Legendary Bird Monk with
 //! Flying, Vigilance, Haste.
 //! "When Xho Cai enters, the next noncreature spell you cast costs {1} less

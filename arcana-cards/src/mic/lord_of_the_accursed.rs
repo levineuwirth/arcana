@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lord of the Accursed — `{2}{B}` 2/3 Creature — Zombie.
 //! * "Other Zombies you control get +1/+1." — GAP: pure static continuous
 //!   anthem; not a triggered/activated ability.

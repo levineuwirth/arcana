@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ceta Disciple — `{U}` 1/1 blue Merfolk Wizard.
 //! {R}, {T}: Target creature gets +2/+0 until end of turn.
 //! {G}, {T}: Add one mana of any color.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Founding of Omashu — `{2}{R}` Enchantment — Saga.
 //!
 //! I — Create two 1/1 white Ally creature tokens.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nucklavee — `{4}{U/R}{U/R}` 4/4 Beast (red/blue).
 //!
 //! Oracle:

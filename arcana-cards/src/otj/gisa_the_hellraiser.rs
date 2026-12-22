@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gisa, the Hellraiser — `{3}{B}{B}` 4/4 Legendary Human Warlock.
 //! "Ward—{2}, Pay 2 life."
 //! "Skeletons and Zombies you control get +1/+1 and have menace."

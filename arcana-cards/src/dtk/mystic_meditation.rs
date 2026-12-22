@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mystic Meditation — `{3}{U}` sorcery. "Draw three cards. Then
 //! discard two cards unless you discard a creature card."
 //! GAP: the unless-payment is "discard a CREATURE card" — a TYPED discard.

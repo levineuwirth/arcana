@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fruitcake Elemental — `{1}{G}{G}` 7/7 Elemental.
 //! "Fruitcake Elemental is indestructible.
 //!  At the end of your turn, Fruitcake Elemental deals 7 damage to you.

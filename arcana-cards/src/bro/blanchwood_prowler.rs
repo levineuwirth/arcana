@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blanchwood Prowler — `{1}{G}` 1/1 green Creature — Elemental.
 //! "When this creature enters, mill three cards. You may put a land card from
 //! among the cards milled this way into your hand. If you don't, put a +1/+1

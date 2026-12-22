@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Atzocan Seer — `{1}{G}{W}` 2/3 Human Druid.
 //!
 //! * `{T}: Add one mana of any color.` — a mana ability. The "any

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Zariel, Archduke of Avernus — `{2}{R}{R}` Legendary Planeswalker — Zariel, starting loyalty 4.
 //!
 //! +1: Creatures you control get +1/+0 and gain haste until end of turn. The +1/+0

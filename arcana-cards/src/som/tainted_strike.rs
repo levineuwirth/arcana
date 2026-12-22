@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tainted Strike — `{B}` instant. "Target creature gets +1/+0 and
 //! gains infect until end of turn."
 

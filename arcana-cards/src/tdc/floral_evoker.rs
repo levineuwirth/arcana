@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Floral Evoker — `{2}{G}` 2/3 Snake Druid (G).
 //!
 //! * "Landfall — Whenever a land you control enters, put a +1/+1 counter on this

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Battle Mastery — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature has double strike."
 //!

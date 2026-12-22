@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kemba, Kha Regent — `{1}{W}{W}` 2/4 white Legendary Creature — Cat Cleric.
 //! "At the beginning of your upkeep, create a 2/2 white Cat creature token for each
 //! Equipment attached to Kemba."

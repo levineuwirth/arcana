@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cavalier of Flame — `{2}{R}{R}{R}` 6/5 Elemental Knight.
 //!
 //! * `{1}{R}: Creatures you control get +1/+0 and gain haste until end of turn.`

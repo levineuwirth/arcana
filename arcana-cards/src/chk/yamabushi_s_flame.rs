@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yamabushi's Flame — `{2}{R}` instant. "Yamabushi's Flame deals 3
 //! damage to any target. If a creature dealt damage this way would
 //! die this turn, exile it instead." Replacement effect "exile if it

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreamstalker Manticore — `{2}{R}` 4/2 red Enchantment Creature — Manticore.
 //! "Whenever you cast your first spell during each opponent's turn, this creature
 //! deals 1 damage to any target."

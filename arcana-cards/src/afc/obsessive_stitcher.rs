@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obsessive Stitcher — `{1}{U}{B}` 0/3 Human Wizard.
 //! "{T}: Draw a card, then discard a card." and
 //! "{2}{U}{B}, {T}, Sacrifice this creature: Return target creature card

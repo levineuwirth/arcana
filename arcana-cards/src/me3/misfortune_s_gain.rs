@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Misfortune's Gain — `{3}{W}` sorcery. "Destroy target creature.
 //! Its owner gains 4 life."
 

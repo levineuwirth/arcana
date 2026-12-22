@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spoils of Blood — `{B}` instant. "Create an X/X black Horror creature
 //! token, where X is the number of creatures that died this turn."
 //! Dynamic X via script::creatures_died_this_turn.

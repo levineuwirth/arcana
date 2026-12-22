@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Garruk's Uprising — `{2}{G}` enchantment.
 //! "When this enchantment enters, if you control a creature with power 4 or
 //! greater, draw a card."

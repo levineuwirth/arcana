@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Undercity Shade — `{4}{B}` 1/1 Shade with Fear.
 //! {B}: This creature gets +1/+1 until end of turn.
 

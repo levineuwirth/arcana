@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brimaz, Blight of Oreskos — `{2}{W}{B}` 3/4 Legendary Phyrexian Cat.
 //! * "Whenever you cast a Phyrexian creature or artifact creature spell,
 //!   incubate X, where X is that spell's mana value."

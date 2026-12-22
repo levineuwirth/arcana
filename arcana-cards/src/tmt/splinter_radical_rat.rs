@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Splinter, Radical Rat — `{1}{W/B}{W/B}` 2/4 Legendary Mutant Ninja
 //! Rat.
 //! "If a triggered ability of a Ninja creature you control triggers,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Overzealous Muscle — `{4}{B}` 5/4 black Ogre Mercenary. "Whenever you
 //! commit a crime during your turn, this creature gains indestructible until
 //! end of turn."

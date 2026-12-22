@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sleeper Agent — `{B}` 3/3 Creature — Phyrexian Minion.
 //! "When this creature enters, target opponent gains control of it."
 //! "At the beginning of your upkeep, this creature deals 2 damage to you."

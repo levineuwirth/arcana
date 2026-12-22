@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Orcish Oriflamme — `{3}{R}` enchantment. "Attacking creatures you
 //! control get +1/+0."
 //!

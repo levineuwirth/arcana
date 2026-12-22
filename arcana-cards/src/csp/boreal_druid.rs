@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boreal Druid — `{G}` 1/1 Snow Elf Druid. `{T}: Add {C}.` A
 //! snow-permanent mana dork that taps for one colorless mana.
 

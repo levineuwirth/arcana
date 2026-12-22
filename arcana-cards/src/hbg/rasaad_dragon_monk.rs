@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rasaad, Dragon Monk — `{2}{W}{U}` 4/4 white-blue Legendary Human Monk.
 //! "When Rasaad, Dragon Monk dies, create two 1/1 blue Faerie Dragon creature tokens with flying."
 

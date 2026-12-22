@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Forestfolk — `{2}{U}{G}` 2/2 green/blue Elf Wizard.
 //! When Forestfolk enters the battlefield, you may search your library for a
 //! basic land card, put it onto the battlefield tapped, then shuffle.

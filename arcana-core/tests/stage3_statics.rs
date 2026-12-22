@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A1.5br witnesses: printed statics installed by the engine as their
 //! permanent enters, using the registered clients and three synthetic
 //! statics where no registered card has the shape.

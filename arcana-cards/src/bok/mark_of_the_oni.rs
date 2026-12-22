@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mark of the Oni — `{2}{B}` enchantment — Aura.
 //! "Enchant creature. You control enchanted creature. At the beginning of the
 //!  end step, if you control no Demons, sacrifice this Aura."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Balduvian Hydra — `{X}{R}{R}` 0/1 Hydra.
 //!
 //! This creature enters with X +1/+0 counters on it.

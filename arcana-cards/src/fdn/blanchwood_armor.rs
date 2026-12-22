@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blanchwood Armor — `{2}{G}` enchantment — Aura.
 //! "Enchant creature
 //! Enchanted creature gets +1/+1 for each Forest you control."

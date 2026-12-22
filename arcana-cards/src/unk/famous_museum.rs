@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Famous Museum — `{3}` artifact.
 //! "Whenever a creature you control dies, put an art counter on Famous Museum."
 //! "{T}: Add {C}, plus an additional {C} for each art counter on Famous Museum."

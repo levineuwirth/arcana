@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Descent into Avernus — `{2}{R}` enchantment (Adventures in the
 //! Forgotten Realms, 2021).
 //! "At the beginning of your upkeep, put two descent counters on this

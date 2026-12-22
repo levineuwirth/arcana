@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fractal Mascot — `{4}{G}{U}` 6/6 Fractal Elk.
 //!
 //! Oracle:

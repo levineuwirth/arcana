@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dutiful Attendant — `{2}{B}` 1/2 black Human Warrior. "When this creature
 //! dies, return another target creature card from your graveyard to your hand."
 //! SelfDies trigger targeting a creature card in graveyard.

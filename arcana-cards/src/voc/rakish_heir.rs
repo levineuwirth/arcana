@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rakish Heir — `{2}{R}` 2/2 red Vampire.
 //! "Whenever a Vampire you control deals combat damage to a player, put a +1/+1
 //! counter on it."

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Levi Neuwirth
+# SPDX-License-Identifier: MIT
 """Training-loop scaffolding for arcana self-play.
 
 Primitives for collecting episodes, computing returns, assembling

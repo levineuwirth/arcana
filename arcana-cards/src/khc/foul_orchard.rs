@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Foul Orchard — nonbasic land (Innistrad, 2011).
 //! "This land enters tapped." and "{T}: Add {B} or {G}."
 //! The tapland archetype: `EntersWithSpec::Tapped` plus the two-color

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wall of Granite — `{2}{R}` 0/7 Wall with Defender.
 //! A classic red Wall with high toughness that cannot attack.
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disciple of Bolas — `{3}{B}` 2/1 black Human Wizard.
 //! "When this creature enters, sacrifice another creature. You gain X life and
 //! draw X cards, where X is that creature's power."

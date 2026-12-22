@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Petrify — `{1}{W}` enchantment — Aura.
 //! "Enchant artifact or creature. Enchanted permanent can't attack or
 //! block, and its activated abilities can't be activated."

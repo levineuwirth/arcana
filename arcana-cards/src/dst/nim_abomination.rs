@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nim Abomination — `{2}{B}` 3/4 black Zombie. "At the beginning of your end step,
 //! if this creature is untapped, you lose 3 life."
 //! StepBegins End trigger; "if this creature is untapped" modeled via

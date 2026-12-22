@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Esthetician — `{3}{R}` 4/3 Artifact Creature — Phyrexian Cleric
 //! with Haste.
 //! Oil Scavenge {3}{R} — {3}{R}, Exile this card from your graveyard: put a

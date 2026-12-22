@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Minotaur Sureshot — `{2}{R}` 2/3 Minotaur Archer with Reach.
 //! {1}{R}: This creature gets +1/+0 until end of turn.
 

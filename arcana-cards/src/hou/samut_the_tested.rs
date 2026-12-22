@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Samut, the Tested — `{2}{R}{G}` Legendary Planeswalker — Samut, starting loyalty 5.
 //!
 //! +1: Up to one target creature gains double strike until end of turn.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Into the Wilds — `{3}{G}` enchantment (Theros, 2013).
 //! "At the beginning of your upkeep, look at the top card of your library.
 //! If it's a land card, you may put it onto the battlefield."

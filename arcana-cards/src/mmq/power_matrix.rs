@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Power Matrix — `{4}` artifact.
 //! "{T}: Target creature gets +1/+1 and gains flying, first strike,
 //! and trample until end of turn."

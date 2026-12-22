@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tanufel Rimespeaker — `{3}{U}` 2/4 blue Elemental Wizard. "Whenever you cast a
 //! spell with mana value 4 or greater, draw a card."
 //! SpellCast trigger filtered to mana value >= 4.

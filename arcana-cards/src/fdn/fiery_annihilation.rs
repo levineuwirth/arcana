@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fiery Annihilation — `{2}{R}` instant. "Fiery Annihilation deals
 //! 5 damage to target creature. Exile up to one target Equipment
 //! attached to that creature. If that creature would die this turn,

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Chomping Mastasaur — `{4}{R}{R}` 6/6 red Dinosaur. "Whenever this creature
 //! enters or attacks, discard a card, then seek a nonland card. When you
 //! discard a card this way, this creature deals damage equal to the discarded

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Caustic Hound — `{5}{B}` 4/4 black creature (Phyrexian Dog).
 //! "When this creature dies, each player loses 4 life."
 

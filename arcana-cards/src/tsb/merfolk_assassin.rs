@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Merfolk Assassin — `{U}{U}` 1/2 blue Merfolk Assassin.
 //! "{T}: Destroy target creature with islandwalk."
 //! GAP: "target creature with islandwalk" — no ObjectFilter for checking keywords on permanents.

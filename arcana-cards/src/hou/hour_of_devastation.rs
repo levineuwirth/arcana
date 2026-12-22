@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hour of Devastation — `{3}{R}{R}` sorcery. "All creatures lose
 //! indestructible until end of turn. Hour of Devastation deals 5
 //! damage to each creature and each non-Bolas planeswalker."

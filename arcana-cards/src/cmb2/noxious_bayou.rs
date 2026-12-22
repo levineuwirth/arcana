@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noxious Bayou — nonbasic land.
 //! "{T}: Add {B} or {G}. You get a poison counter." The two-color choice
 //! is modeled as TWO mana abilities (CR 605.1a / CR 106.3); each adds its

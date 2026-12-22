@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bond of Passion — `{4}{R}{R}` sorcery. Gain control of target creature
 //! eot. Untap it. It gains haste eot. Deals 2 damage to any other target.
 

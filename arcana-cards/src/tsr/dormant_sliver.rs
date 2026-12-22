@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dormant Sliver — `{2}{G}{U}` 2/2 Creature — Sliver.
 //!
 //! Oracle:

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stoic Sphinx — `{2}{U}{U}` 5/3 blue Sphinx.
 //! Flash, Flying.
 //! This creature has hexproof as long as you haven't cast a spell this turn.

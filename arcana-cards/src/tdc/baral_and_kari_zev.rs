@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Baral and Kari Zev — `{1}{U}{R}` 2/4 Legendary Creature — Human with First strike
 //! and Menace.
 //! "Whenever you cast your first instant or sorcery spell each turn, you may cast a

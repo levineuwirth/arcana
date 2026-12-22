@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silent Skimmer — `{3}{B}` 0/4 Creature — Eldrazi Drone.
 //!
 //! * Devoid — the card has no color (colorless). Devoid is a marker keyword

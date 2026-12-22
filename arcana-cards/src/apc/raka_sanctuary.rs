@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raka Sanctuary — `{2}{R}` enchantment.
 //! "At the beginning of your upkeep, if you control a white or blue
 //! permanent, this enchantment deals 1 damage to target creature. If you

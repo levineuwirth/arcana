@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Belltower Sphinx — `{4}{U}` 2/5 Sphinx with Flying.
 //! "Whenever a source deals damage to this creature, that source's
 //! controller mills that many cards."

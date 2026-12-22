@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Savage Lands — nonbasic land (Shards tri-land).
 //! "This land enters tapped." and "{T}: Add {B}, {R}, or {G}."
 //! Enters-tapped via `EntersWithSpec::Tapped`; the three-color choice is

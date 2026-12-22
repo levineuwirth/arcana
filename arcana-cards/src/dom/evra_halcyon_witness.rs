@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Evra, Halcyon Witness — `{4}{W}{W}` 4/4 Legendary Creature — Avatar (W).
 //! Lifelink.
 //! `{4}: Exchange your life total with Evra's power.`

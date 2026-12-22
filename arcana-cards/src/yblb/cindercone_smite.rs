@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cindercone Smite — `{R}` sorcery. "Cindercone Smite deals 2 damage
 //! to target creature. Then create a Treasure token if you weren't the
 //! starting player." Starting-player check is not in helpers; we

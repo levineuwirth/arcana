@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nylea's Presence — `{1}{G}` enchantment — Aura.
 //! "Enchant land. When this Aura enters, draw a card. Enchanted land is
 //! every basic land type in addition to its other types."

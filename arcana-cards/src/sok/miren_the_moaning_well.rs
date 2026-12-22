@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Miren, the Moaning Well — legendary nonbasic land.
 //! "{T}: Add {C}." and "{3}, {T}, Sacrifice a creature: You gain life
 //! equal to the sacrificed creature's toughness."

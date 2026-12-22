@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mind Stone — `{1}` artifact (Weatherlight, 1997).
 //! "{T}: Add {C}." and "{1}, {T}, Sacrifice Mind Stone: Draw a card."
 //! The seed touchstone for the ActivatedArtifact card-gen shape: a

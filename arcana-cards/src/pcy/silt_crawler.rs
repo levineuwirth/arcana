@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Silt Crawler — `{2}{G}` 3/3 green Beast creature.
 //! "When this creature enters, tap all lands you control."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Duskfang Mentor — `{2}{B}` 1/3 Human Cleric.
 //! When this creature enters, put a lifelink counter on target non-Human
 //! creature you control.

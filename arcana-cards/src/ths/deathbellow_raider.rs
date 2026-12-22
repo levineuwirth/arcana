@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deathbellow Raider — `{1}{R}` 2/3 Minotaur Berserker.
 //! This creature attacks each combat if able.
 //! `{2}{B}`: Regenerate this creature.

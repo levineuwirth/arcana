@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Varchild's War-Riders — `{1}{R}` 3/4 Human Warrior with Trample and Rampage 1.
 //! "Cumulative upkeep—Have an opponent create a 1/1 red Survivor token." (GAP).
 

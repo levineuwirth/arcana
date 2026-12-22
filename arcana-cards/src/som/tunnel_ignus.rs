@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tunnel Ignus — `{1}{R}` 2/1 red Elemental. "Whenever a land enters
 //! under an opponent's control, if that player had another land enter
 //! the battlefield under their control this turn, this creature deals

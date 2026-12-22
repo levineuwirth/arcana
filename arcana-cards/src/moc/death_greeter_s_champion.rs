@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Death-Greeter's Champion — `{2}{R}` 2/1 Human Warrior with Double strike.
 //!
 //! * Double strike — base keyword.

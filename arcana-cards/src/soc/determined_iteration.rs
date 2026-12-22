@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Determined Iteration — `{1}{R}` enchantment.
 //! "At the beginning of combat on your turn, populate. The token created
 //! this way gains haste. Sacrifice it at the beginning of the next end

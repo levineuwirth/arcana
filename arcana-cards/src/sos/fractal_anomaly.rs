@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Fractal Anomaly — `{U}` instant. "Create a 0/0 green and blue
 //! Fractal creature token and put X +1/+1 counters on it, where X is
 //! the number of cards you've drawn this turn."

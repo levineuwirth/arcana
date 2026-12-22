@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rooftop Percher — `{5}` 3/3 Shapeshifter with Changeling and Flying.
 //!
 //! Changeling, Flying

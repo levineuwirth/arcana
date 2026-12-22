@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Blanchwood Treefolk — vanilla 4/5 green creature for `{4}{G}`.
 //! A Treefolk with no abilities; pure stats.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Corpse Traders — `{3}{B}` 3/3 Human Rogue.
 //! `{2}{B}, Sacrifice a creature: Target opponent reveals their hand. You choose
 //! a card from it. That player discards that card. Activate only as a sorcery.`

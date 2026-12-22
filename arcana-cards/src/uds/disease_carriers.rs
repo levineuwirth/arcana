@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Disease Carriers — `{2}{B}{B}` 2/2 black creature. "When this creature dies,
 //! target creature gets -2/-2 until end of turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manalith — `{3}` artifact.
 //! "{T}: Add one mana of any color."
 //! Modeled as five separately activatable mana abilities, one per

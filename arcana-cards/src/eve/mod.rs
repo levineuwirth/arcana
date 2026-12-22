@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eventide (EVE) — July 2008. Canonical printing for Slippery
 //! Bogle, the seed's touchstone for CR 702.11 Hexproof: a clean
 //! Pauper-legal 1/1 with nothing but Hexproof printed on it, making

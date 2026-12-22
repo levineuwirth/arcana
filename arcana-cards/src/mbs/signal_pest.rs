@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Signal Pest — `{1}` 0/1 Artifact Creature — Pest.
 //! Battle cry. The static "This creature can't be blocked except by creatures with
 //! flying or reach" is a conditional (filtered) block-restriction static with no

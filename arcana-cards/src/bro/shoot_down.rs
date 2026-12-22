@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shoot Down — `{3}{G}` sorcery. "Exile target artifact,
 //! enchantment, or creature with flying."
 

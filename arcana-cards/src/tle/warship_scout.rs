@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Warship Scout — vanilla 2/1 red creature for `{R}`. A Human Scout with no
 //! abilities; a one-mana aggressive body for red aggro strategies.
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Giant Solifuge — `{2}{R/G}{R/G}` 4/1 Insect with Trample, Haste,
 //! and Shroud. ({R/G} can be paid with either {R} or {G}.)
 

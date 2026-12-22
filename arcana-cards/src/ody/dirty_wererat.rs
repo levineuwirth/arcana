@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dirty Wererat — `{3}{B}` 2/3 black Human Rat Minion.
 //! "{B}, Discard a card: Regenerate this creature."
 //! GAP: the Threshold static ("+2/+2 and can't block while 7+ cards in your

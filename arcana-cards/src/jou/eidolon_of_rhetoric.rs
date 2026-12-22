@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eidolon of Rhetoric — `{2}{W}` 1/4 Enchantment Creature — Spirit.
 //! "Each player can't cast more than one spell each turn."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Surtland Elementalist — `{5}{U}{U}` 8/8 Giant Wizard.
 //! Additional cost: reveal a Giant card from hand or pay {2}.
 //! Whenever this creature attacks, you may cast an instant or sorcery

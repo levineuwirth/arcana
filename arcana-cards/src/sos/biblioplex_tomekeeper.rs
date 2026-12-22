@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Biblioplex Tomekeeper — `{4}` 3/4 Artifact Creature — Construct, with Prepared.
 //! "When this creature enters, choose up to one —
 //!  • Target creature becomes prepared.

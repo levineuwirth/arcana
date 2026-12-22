@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herald of Faith — `{3}{W}{W}` 4/3 Angel with Flying.
 //! "Whenever this creature attacks, you gain 2 life."
 

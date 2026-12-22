@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sky-Eel School — `{3}{U}{U}` 3/3 Fish with Flying.
 //! "When this creature enters, draw a card, then discard a card."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nimble Thopterist — `{3}{U}` 3/2 blue Vedalken Artificer.
 //! "When this creature enters, create a 1/1 colorless Thopter
 //! artifact creature token with flying." ETB trigger producing a

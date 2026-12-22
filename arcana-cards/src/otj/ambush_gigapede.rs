@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ambush Gigapede — `{4}{B}{B}` 6/2 Insect with Flash.
 //! When this creature enters, target creature an opponent controls gets
 //! -2/-2 until end of turn.

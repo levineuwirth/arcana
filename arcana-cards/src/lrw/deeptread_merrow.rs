@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deeptread Merrow — `{1}{U}` 2/1 Merfolk Rogue.
 //! `{U}: This creature gains islandwalk until end of turn.`
 

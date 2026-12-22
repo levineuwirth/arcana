@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seeker's Folly — `{2}{B}` sorcery, "Choose one — Target opponent discards
 //! two cards; or creatures your opponents control get -1/-1 until end of turn."
 

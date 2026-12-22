@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Obyra, Dreaming Duelist — `{U}{B}` 2/2 Legendary Faerie Warrior.
 //!
 //! Flash, Flying.

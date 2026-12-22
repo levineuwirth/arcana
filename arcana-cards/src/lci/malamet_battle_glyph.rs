@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Malamet Battle Glyph — `{G}` sorcery. "Choose target creature you
 //! control and target creature you don't control. If the creature
 //! you control entered this turn, put a +1/+1 counter on it. Then

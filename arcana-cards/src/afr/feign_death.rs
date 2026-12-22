@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Feign Death — `{B}` instant. "Until end of turn, target creature
 //! gains 'When this creature dies, return it to the battlefield
 //! tapped under its owner's control with a +1/+1 counter on it.'"

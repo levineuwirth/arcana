@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Queen Allenal of Ruadach — `{G}{W}{W}` */* Legendary Elf Noble.
 //! Queen Allenal of Ruadach's power and toughness are each equal to the
 //! number of creatures you control.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tranquil Thicket — Onslaught common cycling land. "Tranquil
 //! Thicket enters the battlefield tapped. {T}: Add {G}. Cycling
 //! {2}." Seed touchstone for CR 702.29 Cycling: a card with an

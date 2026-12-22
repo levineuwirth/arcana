@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hermit Druid — `{1}{G}` 1/1 green Human Druid.
 //! "{G}, {T}: Reveal cards from the top of your library until you reveal a basic land card.
 //! Put that card into your hand and all other cards revealed this way into your graveyard."

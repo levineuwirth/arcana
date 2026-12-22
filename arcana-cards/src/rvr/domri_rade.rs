@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Domri Rade — `{1}{R}{G}` Legendary Planeswalker — Domri, starting loyalty 3.
 //! +1: Look at the top card of your library; if a creature, you may reveal it and put it into
 //!     your hand. — no look-at-top primitive → GAP'd (shell with correct +1 cost).

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Psychic Pickpocket — `{4}{U}` 3/2 Octopus Rogue.
 //! Keywords: Connive (not in catalog — keywords: vec![])
 //! "When this creature enters, it connives. When it connives this

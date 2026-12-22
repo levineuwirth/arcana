@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jace's Ruse — `{3}{U}{U}` sorcery. "Return up to two target creatures to
 //! their owner's hand. You may search your library and/or graveyard for a card
 //! named Jace, Arcane Strategist, reveal it, and put it into your hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slippery Bogle — Eventide common. `{G/U}` 1/1 Elemental Hound
 //! with Hexproof. Printed with literally no other text, which is
 //! exactly why it's the ideal Hexproof seed: every test against it

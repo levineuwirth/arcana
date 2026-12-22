@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Filigree Angel — `{5}{W}{W}{U}` 4/4 Artifact Creature — Angel.
 //! Flying.
 //! When this creature enters, you gain 3 life for each artifact you control.

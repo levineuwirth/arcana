@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seraph of the Sword — `{3}{W}` 3/3 Angel.
 //! Flying.
 //! Prevent all combat damage that would be dealt to this creature.

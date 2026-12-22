@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stasis Cocoon — `{1}{W}` enchantment — Aura.
 //! "Enchant artifact. Enchanted artifact can't attack or block, and its
 //!  activated abilities can't be activated."

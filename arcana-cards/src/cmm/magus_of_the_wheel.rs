@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Magus of the Wheel — `{2}{R}` 3/3 red Human Wizard. "{1}{R}, {T}, Sacrifice this
 //! creature: Each player discards their hand, then draws seven cards."
 

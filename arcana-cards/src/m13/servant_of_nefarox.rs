@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Servant of Nefarox — `{2}{B}` 3/1 Creature — Human Cleric with Exalted.
 //! Magic 2013 common; a black exalted creature that rewards attacking alone
 //! with a fragile but punchy body.

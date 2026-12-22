@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Perimeter Enforcer — `{1}{W}` 1/1 Human Detective with Flying and
 //! Lifelink.
 //! Whenever another Detective you control enters and whenever a

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Razaketh, the Foulblooded — `{5}{B}{B}{B}` 8/8 legendary Demon with
 //! Flying, Trample. "Pay 2 life, Sacrifice another creature: Search
 //! your library for a card, put that card into your hand, then shuffle."

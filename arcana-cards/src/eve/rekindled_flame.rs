@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rekindled Flame — `{2}{R}{R}` Sorcery.
 //! "Rekindled Flame deals 4 damage to any target.
 //! At the beginning of your upkeep, if an opponent has no cards in hand, you may return this card from your graveyard to your hand."

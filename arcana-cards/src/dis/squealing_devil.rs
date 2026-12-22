@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Squealing Devil — `{1}{R}` 2/1 Devil with Fear.
 //! "When this creature enters, you may pay {X}. If you do, target creature
 //!  gets +X/+0 until end of turn."

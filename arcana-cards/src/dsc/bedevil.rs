@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bedevil — `{B}{B}{R}` instant. "Destroy target artifact, creature,
 //! or planeswalker."
 

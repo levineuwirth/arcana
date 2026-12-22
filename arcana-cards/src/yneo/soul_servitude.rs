@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Soul Servitude — `{2}{B}` instant. "Target player sacrifices a
 //! nontoken creature. When they do, you may discard a card. If you
 //! do, conjure a duplicate of the sacrificed creature into your hand.

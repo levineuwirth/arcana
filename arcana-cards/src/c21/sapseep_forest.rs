@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sapseep Forest — Land — Forest (Shadowmoor, 2008).
 //! "({T}: Add {G}.)", "This land enters tapped.", and "{G}, {T}: You gain
 //! 1 life. Activate only if you control two or more green permanents."

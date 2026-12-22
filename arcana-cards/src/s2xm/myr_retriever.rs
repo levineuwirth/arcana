@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Myr Retriever — `{2}` 1/1 colorless Artifact Creature — Myr.
 //! "When this creature dies, return another target artifact card from your
 //! graveyard to your hand."

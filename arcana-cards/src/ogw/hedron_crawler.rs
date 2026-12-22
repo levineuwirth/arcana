@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hedron Crawler — `{2}` 0/1 colorless Artifact Creature — Construct.
 //! `{T}: Add {C}.`
 

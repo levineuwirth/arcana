@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Deeproot Elite — `{1}{G}` 1/1 green Merfolk Warrior.
 //! "Whenever another Merfolk you control enters, put a +1/+1 counter
 //! on target Merfolk you control."

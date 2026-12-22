@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Windurst, Federation Center — nonbasic land, subtype Town
 //! (Universes Beyond). "This land enters tapped." and
 //! "{T}: Add {G} or {W}." The tapland archetype: enters-tapped plus a

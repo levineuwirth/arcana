@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Toxicrene — `{3}{G}` 2/4 Tyranid with Reach and Deathtouch.
 //! "Hypertoxic Miasma — All lands have '{T}: Add one mana of any color' and
 //! lose all other abilities." (static — GAP)

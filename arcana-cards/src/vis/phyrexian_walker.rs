@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Phyrexian Walker — vanilla 0/3 colorless artifact creature for `{0}`.
 //! No abilities; pure stats.
 

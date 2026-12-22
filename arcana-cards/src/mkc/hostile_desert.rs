@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hostile Desert — nonbasic land, subtype Desert.
 //! "{T}: Add {C}." and "{2}, Exile a land card from your graveyard:
 //! This land becomes a 3/4 Elemental creature until end of turn. It's

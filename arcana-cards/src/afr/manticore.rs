@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Manticore — `{3}{B}` 2/1 Manticore with Flash and Flying.
 //! "Tail Spikes — When this creature enters, destroy target creature an
 //! opponent controls that was dealt damage this turn."

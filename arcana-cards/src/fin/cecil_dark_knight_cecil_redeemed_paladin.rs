@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cecil, Dark Knight // Cecil, Redeemed Paladin — `{B}` Legendary Human Knight 2/3.
 //!
 //! Front face (Cecil, Dark Knight):

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Slith Firewalker — `{R}{R}` 1/1 Slith with Haste.
 //!
 //! Oracle:

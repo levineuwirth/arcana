@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Amethyst Dragon // Explosive Crystal — `{4}{R}{R}` red Dragon creature 4/4 with Flying and Haste.
 //! Adventure face: "Explosive Crystal" (`{4}{R}` sorcery, "Explosive Crystal deals 4 damage
 //! divided as you choose among any number of targets.")

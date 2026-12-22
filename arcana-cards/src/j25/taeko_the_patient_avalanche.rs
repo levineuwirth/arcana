@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Taeko, the Patient Avalanche — `{3}{U}` 4/5 Legendary Turtle Ninja.
 //! Taeko enters tapped (modeled as an ETB self-tap).
 //! Whenever another creature you control leaves the battlefield, if it didn't die,

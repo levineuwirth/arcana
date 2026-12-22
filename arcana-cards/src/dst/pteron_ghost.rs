@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Pteron Ghost — `{1}{W}` 1/1 Dinosaur Spirit.
 //!
 //! * Flying.

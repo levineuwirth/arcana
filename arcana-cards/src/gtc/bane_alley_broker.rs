@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bane Alley Broker — `{1}{U}{B}` 0/3 Human Rogue.
 //! "{T}: Draw a card, then exile a card from your hand face down."
 //! "You may look at cards exiled with this creature." (static — info)

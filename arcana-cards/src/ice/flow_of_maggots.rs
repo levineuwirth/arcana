@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flow of Maggots — `{2}{B}` 2/2 Insect.
 //! "Cumulative upkeep {1}" — not a supported KeywordAbility variant, GAP.
 //! "This creature can't be blocked by non-Wall creatures." — a conditional

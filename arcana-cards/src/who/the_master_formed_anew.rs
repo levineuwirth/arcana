@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Master, Formed Anew — `{U}{B}` 0/1 Legendary Time Lord Rogue.
 //!
 //! * "Body Thief — When you cast this spell, you may exile a creature

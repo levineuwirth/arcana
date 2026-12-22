@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Agent Bishop, Man in Black — `{2}{W}` 1/2 legendary white Human Soldier.
 //! "At the beginning of combat on your turn, put a +1/+1 counter on each of
 //! up to two target creatures."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mitotic Ultimus — `{7}{G}{G}` 8/8 Legendary Creature — Ooze Giant.
 //! "This spell costs {X} less to cast, where X is the greatest power among
 //! creatures you control." Trample. "When Mitotic Ultimus dies, conjure two

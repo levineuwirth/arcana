@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Champion of Wits — `{2}{U}` 2/1 blue Snake Wizard.
 //! When this creature enters, you may draw cards equal to its power. If you do,
 //! discard two cards.

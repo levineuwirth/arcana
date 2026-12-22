@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Raffine's Tower — nonbasic land — Plains Island Swamp (Streets of
 //! New Capenna Triome). "({T}: Add {W}, {U}, or {B}.)" — three mana
 //! abilities — "This land enters tapped." and "Cycling {3}".

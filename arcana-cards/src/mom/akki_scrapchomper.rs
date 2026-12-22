@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Akki Scrapchomper — `{R}` 1/1 red Phyrexian Goblin.
 //! "{1}{R}, {T}, Sacrifice an artifact or land: Draw a card."
 //!

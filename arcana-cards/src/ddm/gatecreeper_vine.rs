@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gatecreeper Vine — `{1}{G}` 0/2 Plant with Defender.
 //! "When this creature enters, you may search your library for a basic
 //! land card or a Gate card, reveal it, put it into your hand, then

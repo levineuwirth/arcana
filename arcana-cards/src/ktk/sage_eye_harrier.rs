@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage-Eye Harrier — `{4}{W}` 1/5 Bird Warrior with Flying.
 //!
 //! * Flying (keyword).

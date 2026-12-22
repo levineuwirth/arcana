@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rambling Possum — `{2}{G}` 3/3 Creature — Possum Mount.
 //!
 //! * Whenever this creature attacks while saddled, it gets +1/+2 until end of

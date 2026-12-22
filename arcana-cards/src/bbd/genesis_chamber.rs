@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Genesis Chamber — `{2}` artifact (Darksteel, 2004).
 //! "Whenever a nontoken creature enters, if this artifact is untapped,
 //! that creature's controller creates a 1/1 colorless Myr artifact

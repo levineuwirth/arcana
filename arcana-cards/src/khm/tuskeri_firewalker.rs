@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tuskeri Firewalker — `{2}{R}` 3/2 red Human Berserker. "Boast — {1}: Exile the
 //! top card of your library. You may play that card this turn."
 //! The effect is `Effect::ImpulseExile` (exile top card, may play it this turn).

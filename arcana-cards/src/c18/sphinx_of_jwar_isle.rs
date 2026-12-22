@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sphinx of Jwar Isle — `{4}{U}{U}` 5/5 Sphinx with Flying and Shroud.
 //! "You may look at the top card of your library any time." (informational
 //! static — GAP'd; no rules effect on the battlefield).

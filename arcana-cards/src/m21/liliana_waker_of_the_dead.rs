@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Liliana, Waker of the Dead — `{2}{B}{B}` Legendary Planeswalker — Liliana, starting loyalty 5.
 //!
 //! +1: Each player discards a card. Each opponent who can't loses 3 life.

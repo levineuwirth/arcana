@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Marble Priest — `{5}` 3/3 Artifact Creature — Cleric.
 //! "All Walls able to block this creature do so."
 //! "Prevent all combat damage that would be dealt to this creature by

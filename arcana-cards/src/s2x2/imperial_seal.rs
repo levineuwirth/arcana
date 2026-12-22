@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Imperial Seal — `{B}` sorcery. "Search your library for a card, then
 //! shuffle and put that card on top. You lose 2 life."
 

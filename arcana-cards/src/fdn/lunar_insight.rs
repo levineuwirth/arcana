@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lunar Insight — `{2}{U}` sorcery. "Draw a card for each different mana
 //! value among nonland permanents you control."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kambal, Profiteering Mayor — `{1}{W}{B}` 2/4 Legendary Human Advisor.
 //!
 //! Whenever one or more tokens your opponents control enter, for each of

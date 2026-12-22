@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Flock Impostor — `{2}{W}` 2/2 white Shapeshifter with Changeling, Flash, Flying.
 //! ETB: "return up to one other target creature you control to its owner's hand"
 //! — modeled as an up-to-1 target over creatures you control. The "other"

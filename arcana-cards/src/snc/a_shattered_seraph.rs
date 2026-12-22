@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! A-Shattered Seraph — `{4}{W}{U}{B}` 4/5 white/blue/black Angel
 //! Rogue with Flying.
 //!

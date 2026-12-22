@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Demon's Jester — `{3}{B}` 2/2 Imp with Flying.
 //! "Hellbent — This creature gets +2/+1 as long as you have no cards
 //! in hand." — GAP (conditional static buff, not a triggered or

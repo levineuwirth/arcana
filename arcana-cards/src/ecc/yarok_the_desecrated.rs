@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yarok, the Desecrated — `{2}{B}{G}{U}` 3/5 Legendary Elemental Horror with
 //! Deathtouch and Lifelink.
 //! "If a permanent entering causes a triggered ability of a permanent you

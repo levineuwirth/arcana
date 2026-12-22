@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mold Shambler — `{3}{G}` 3/3 Fungus Beast.
 //!
 //! * Kicker {1}{G}.

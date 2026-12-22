@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rig for War — `{1}{R}` instant. "Target creature gets +3/+0 and
 //! gains first strike and reach until end of turn."
 

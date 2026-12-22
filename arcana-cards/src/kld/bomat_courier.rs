@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Bomat Courier — `{1}` 1/1 Artifact Creature — Construct (colorless) with Haste.
 //! Whenever this creature attacks, exile the top card of your library face down.
 //! {R}, Discard your hand, Sacrifice this creature: Put all cards exiled with

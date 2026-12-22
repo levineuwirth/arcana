@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jeskai Devotee — `{1}{R}` 2/2 Orc Monk.
 //! "Flurry — Whenever you cast your second spell each turn, this creature gets
 //!  +1/+1 until end of turn."

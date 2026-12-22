@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Monk Realist — `{1}{W}` 1/1 Human Monk Cleric.
 //! "When this creature enters, destroy target enchantment."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Trenchpost — nonbasic land — Locus.
 //! "{T}: Add {C}." and "{3}, {T}: Target player mills a card for each
 //! Locus you control."

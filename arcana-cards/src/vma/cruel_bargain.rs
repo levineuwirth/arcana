@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cruel Bargain — `{B}{B}{B}` sorcery. "Draw four cards. You lose
 //! half your life, rounded up."
 

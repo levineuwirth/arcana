@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rotting Giant — `{1}{B}` 3/3 black Creature — Zombie Giant.
 //! "Whenever this creature attacks or blocks, sacrifice it unless you exile a
 //! card from your graveyard."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Ghoul's Feast — `{1}{B}` instant. "Target creature gets +X/+0
 //! until end of turn, where X is the number of creature cards in your
 //! graveyard."

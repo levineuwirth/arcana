@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Keldon Flamesage — `{2}{R}` 2/3 Human Shaman with Enlist.
 //!
 //! * Enlist.

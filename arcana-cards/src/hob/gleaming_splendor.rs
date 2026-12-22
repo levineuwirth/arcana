@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Gleaming Splendor — `{1}{W}` enchantment.
 //! "Whenever an opponent draws their second card each turn, you create a
 //! Treasure token.

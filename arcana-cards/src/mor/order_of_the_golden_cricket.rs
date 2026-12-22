@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Order of the Golden Cricket — `{1}{W}` 2/2 white creature (Kithkin
 //! Knight). "Whenever this creature attacks, you may pay {W}. If you
 //! do, it gains flying until end of turn."

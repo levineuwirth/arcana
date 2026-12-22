@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scourge of Fleets — `{5}{U}{U}` 6/6 blue Kraken.
 //! "When this creature enters, return each creature your opponents control
 //! with toughness X or less to its owner's hand, where X is the number of

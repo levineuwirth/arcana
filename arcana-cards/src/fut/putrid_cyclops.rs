@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Putrid Cyclops — `{2}{B}` 3/3 black Zombie Cyclops. "When this
 //! creature enters, scry 1, then reveal the top card of your library.
 //! This creature gets -X/-X until end of turn, where X is that card's

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Day of the Moon — `{2}{R}` red Enchantment — Saga.
 //! I, II, III — Choose a creature card name, then goad all creatures with a name chosen for this enchantment.
 //! GAP: "choose a creature card name" — named-card choice not in catalog.

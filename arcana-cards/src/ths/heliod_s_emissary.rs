@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heliod's Emissary — `{3}{W}` 3/3 Enchantment Creature — Elk.
 //!
 //! Oracle:

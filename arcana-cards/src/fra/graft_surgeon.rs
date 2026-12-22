@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Graft Surgeon — `{2}{W}` 2/2 Creature — Human Cleric.
 //! This creature enters with a +1/+1 counter on it.
 //! When this creature dies, put its counters on up to one target creature you

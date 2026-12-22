@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tenth District Hero — `{1}{W}` 2/3 Human.
 //! "{1}{W}, Collect evidence 2: This creature becomes a Human
 //! Detective with base power and toughness 4/4 and gains vigilance."

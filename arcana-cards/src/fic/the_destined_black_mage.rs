@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! The Destined Black Mage — `{2}{B}` 3/2 Legendary Human Wizard with
 //! Deathtouch.
 //! {B}, {T}: Another target creature you control gains deathtouch until

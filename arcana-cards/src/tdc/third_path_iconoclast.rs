@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Third Path Iconoclast — `{U}{R}` 2/1 red-blue Human Monk.
 //! "Whenever you cast a noncreature spell, create a 1/1 colorless Soldier artifact creature token."
 

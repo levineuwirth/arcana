@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Moldering Karok — `{2}{B}{G}` 3/3 Zombie Crocodile with Trample and Lifelink.
 //! A two-keyword threat in Sultai colours; the combination of Trample
 //! and Lifelink rewards attacking through blockers by recovering life

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illusionary Presence — `{1}{U}{U}` 2/2 Illusion.
 //! Cumulative upkeep {U}.
 //! "At the beginning of your upkeep, choose a land type. This creature

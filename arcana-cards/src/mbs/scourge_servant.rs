@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scourge Servant — `{4}{B}` 3/3 Phyrexian Zombie with Infect.
 //! Scars of Mirrodin common; a black Infect creature at 5 mana.
 //!

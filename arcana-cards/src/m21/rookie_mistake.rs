@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rookie Mistake — `{U}` instant. "Until end of turn, target creature
 //! gets +0/+2 and another target creature gets -2/-0."
 

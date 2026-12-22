@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leyline Phantom — `{4}{U}` 5/5 Illusion.
 //! "When this creature deals combat damage, return it to its owner's
 //! hand."

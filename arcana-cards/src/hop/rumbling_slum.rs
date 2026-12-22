@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rumbling Slum — `{1}{R}{G}{G}` 5/5 red-green Elemental.
 //! "At the beginning of your upkeep, this creature deals 1 damage to each
 //! player."

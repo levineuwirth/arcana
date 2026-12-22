@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Stormkeld Vanguard // Bear Down — `{4}{G}{G}` / `{1}{G}` Adventure
 //!
 //! Creature: `{4}{G}{G}` Creature — Giant Warrior (6/7)

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Missy — `{3}{U}{B}{R}` 4/5 legendary U/B/R Time Lord Rogue.
 //!
 //! * Whenever another nonartifact creature dies, return it to the

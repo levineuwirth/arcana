@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jodah's Avenger — `{5}{U}` 4/4 blue Shapeshifter.
 //! `{0}: Until end of turn, this creature gets -1/-1 and gains your choice of double strike, protection from red, vigilance, or shadow.`
 //! GAP: "protection from red" not in keyword list; "your choice of keywords" not modeled.

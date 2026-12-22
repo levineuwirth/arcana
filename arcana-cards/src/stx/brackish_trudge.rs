@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Brackish Trudge — `{2}{B}` 4/2 Fungus Beast.
 //! "This creature enters tapped." (static enters-tapped — GAP'd below)
 //! "{1}{B}: Return this card from your graveyard to your hand. Activate

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Poison the Well — `{2}{B/R}{B/R}` sorcery. "Destroy target land.
 //! Poison the Well deals 2 damage to that land's controller."
 

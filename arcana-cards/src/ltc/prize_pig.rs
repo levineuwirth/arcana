@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Prize Pig — `{1}{G}` 0/3 Boar.
 //! "Whenever you gain life, put that many ribbon counters on this creature.
 //! Then if there are three or more ribbon counters on this creature, remove

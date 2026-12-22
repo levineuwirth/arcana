@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! East-Mark Cavalier — `{1}{W}` 2/2 Human Knight.
 //!
 //! Oracle:

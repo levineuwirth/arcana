@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Training Center — nonbasic land (Commander Legends, 2020).
 //! "This land enters tapped unless you have two or more opponents."
 //! and "{T}: Add {U} or {R}." Modeled as enters-tapped (faithful in

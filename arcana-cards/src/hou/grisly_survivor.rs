@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Grisly Survivor — `{2}{B}` 2/3 black Minotaur Warrior. "Whenever you cycle or
 //! discard a card, this creature gets +2/+0 until end of turn."
 //! CardDiscarded trigger on you.

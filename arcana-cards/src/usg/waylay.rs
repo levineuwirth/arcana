@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Waylay — `{2}{W}` instant. "Create three 2/2 white Knight creature
 //! tokens. Exile them at the beginning of the next cleanup step."
 

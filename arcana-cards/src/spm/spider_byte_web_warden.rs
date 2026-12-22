@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Spider-Byte, Web Warden — `{2}{U}` 2/2 blue Legendary Creature — Spider
 //! Avatar Hero. "When Spider-Byte enters, return up to one target nonland
 //! permanent to its owner's hand."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Verdant Eidolon — `{3}{G}` 2/2 Spirit.
 //! {G}, Sacrifice this creature: Add three mana of any one color.
 //! Whenever you cast a multicolored spell, you may return this card from your

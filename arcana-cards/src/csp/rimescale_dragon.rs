@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rimescale Dragon — `{5}{R}{R}` 5/5 Snow Creature — Dragon with Flying.
 //! "{2}{S}: Tap target creature and put an ice counter on it."
 //! "Creatures with ice counters on them don't untap during their controllers'

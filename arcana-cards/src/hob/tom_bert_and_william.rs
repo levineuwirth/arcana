@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tom, Bert, and William — `{3}{B}{G}` 5/5 Legendary Troll.
 //! "{1}, Sacrifice another creature: Draw cards equal to the
 //! sacrificed creature's power, then discard a card." — the draw count

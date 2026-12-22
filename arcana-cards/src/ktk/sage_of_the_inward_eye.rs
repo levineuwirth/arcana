@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sage of the Inward Eye — `{2}{U}{R}{W}` 3/4 Creature — Djinn Wizard. Flying.
 //! "Whenever you cast a noncreature spell, creatures you control gain lifelink
 //! until end of turn."

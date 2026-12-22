@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Infectious Inquiry — `{2}{B}` sorcery. "You draw two cards and you
 //! lose 2 life. Each opponent gets a poison counter."
 

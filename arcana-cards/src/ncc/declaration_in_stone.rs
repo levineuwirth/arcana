@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Declaration in Stone exiles the targeted creature and its controller’s
 //! same-name creatures, then investigates for each nontoken exiled.
 

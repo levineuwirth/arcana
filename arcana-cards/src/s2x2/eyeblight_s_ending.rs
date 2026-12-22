@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Eyeblight's Ending — `{2}{B}` kindred instant (Elf). Destroy target
 //! non-Elf creature.
 

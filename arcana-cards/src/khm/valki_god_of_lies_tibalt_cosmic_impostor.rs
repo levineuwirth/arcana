@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Valki, God of Lies // Tibalt, Cosmic Impostor — MDFC.
 //!
 //! Front: {1}{B} Legendary Creature — God 2/1.

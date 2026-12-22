@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meadowboon — `{2}{W}{W}` 3/3 white Elemental.
 //!
 //! Oracle text:

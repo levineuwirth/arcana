@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Illithid Harvester // Plant Tadpoles — `{4}{U}` 4/4 blue Horror (Creature with Adventure).
 //! Ceremorphosis ETB: turn any number of target tapped nontoken creatures face down (2/2 Horrors).
 //! Adventure — Plant Tadpoles `{X}{U}{U}`: Tap X target creatures; they don't untap next untap step.

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meteor Crater — nonbasic land (Planeshift).
 //! "{T}: Choose a color of a permanent you control. Add one mana of
 //! that color."

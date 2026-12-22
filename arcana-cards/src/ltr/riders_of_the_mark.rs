@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Riders of the Mark — `{6}{R}` 7/4 Human Knight with Trample and Haste.
 //! Affinity for Humans is a cost-reduction keyword with no expressible variant — GAP.
 //! "At the beginning of your end step, if this creature attacked this turn, return

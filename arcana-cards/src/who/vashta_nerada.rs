@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Vashta Nerada — `{2}{B}` 1/1 black Alien Horror.
 //!
 //! Oracle:

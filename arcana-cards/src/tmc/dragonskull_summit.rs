@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dragonskull Summit — nonbasic land (check land).
 //! "This land enters tapped unless you control a Swamp or a Mountain."
 //! and "{T}: Add {B} or {R}." The two-color mana choice is modeled as

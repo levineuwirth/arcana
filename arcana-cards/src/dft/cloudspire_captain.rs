@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloudspire Captain — `{2}{W}` 2/3 Human Pilot.
 //!
 //! "Mounts and Vehicles you control get +1/+1." — WIRED as an ETB-installed

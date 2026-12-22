@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Boulderfall — `{6}{R}{R}` instant, "Boulderfall deals 5 damage divided
 //! as you choose among any number of targets."
 //!

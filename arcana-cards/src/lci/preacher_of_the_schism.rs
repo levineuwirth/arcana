@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Preacher of the Schism — `{2}{B}` 2/4 Creature — Vampire Cleric. B.
 //! Deathtouch.
 //! "Whenever this creature attacks the player with the most life or tied

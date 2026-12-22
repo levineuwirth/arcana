@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mindslicer — `{2}{B}{B}` 4/3 black creature. "When this creature dies,
 //! each player discards their hand."
 

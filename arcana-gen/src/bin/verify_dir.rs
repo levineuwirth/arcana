@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! `cargo run -p arcana-gen --bin verify_dir` — batch two-layer
 //! verification of candidate card sources generated out-of-process
 //! (the subagent backend; see `bakeoff --dump-prompts`).

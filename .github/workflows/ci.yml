@@ -24,6 +24,8 @@ jobs:
           ref: 285c2475713b14c137a3c90e43d5c4cd511742e5
           path: preme-oracle
           persist-credentials: false
+      - name: License headers
+        run: python3 arcana-gen/scripts/spdx_headers.py --check
       - name: Install the pinned toolchain
         run: rustup show active-toolchain || rustup toolchain install
       - uses: Swatinem/rust-cache@v2

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! From the Ashes — `{3}{R}` sorcery.
 //! "Destroy all nonbasic lands. For each land destroyed this way, its controller may search
 //! their library for a basic land card and put it onto the battlefield. Then each player

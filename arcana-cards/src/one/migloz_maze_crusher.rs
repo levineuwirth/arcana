@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Migloz, Maze Crusher — `{1}{R}{G}` 4/4 Legendary Phyrexian Beast.
 //! Migloz enters with five oil counters on it.
 //! {1}, Remove an oil counter: It gains vigilance and menace until end of turn.

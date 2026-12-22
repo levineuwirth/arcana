@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! T.A.P.P.E.R. — `{W}` 1/2 Artifact Creature Clown Robot.
 //! `{T}, Tap an untapped creature you control that has a hat: Tap target creature.`
 //! GAP: ActivationCost has no "tap another creature with a hat" cost;

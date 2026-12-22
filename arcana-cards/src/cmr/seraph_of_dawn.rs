@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Seraph of Dawn — `{2}{W}{W}` 2/4 Angel with Flying and Lifelink.
 //!
 //! # Rules references

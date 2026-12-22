@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Mirror Wall — `{3}{U}` 3/4 Wall (blue) with Defender.
 //! "{W}: This creature can attack this turn as though it didn't have
 //!  defender."

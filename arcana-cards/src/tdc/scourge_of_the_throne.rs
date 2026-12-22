@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Scourge of the Throne — `{4}{R}{R}` 5/5 Dragon.
 //! Flying. Dethrone.
 //! Whenever this creature attacks for the first time each turn, if it's

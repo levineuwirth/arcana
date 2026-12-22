@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Thalakos Drifters — `{2}{U}{U}` 3/3 blue Thalakos. "Discard a card: This
 //! creature gains shadow until end of turn."
 //!

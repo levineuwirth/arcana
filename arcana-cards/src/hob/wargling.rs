@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wargling — `{1}{G}` 2/2 Wolf.
 //! "Ferocious — Whenever this creature attacks while you control a creature
 //! with power 4 or greater, until end of turn, this creature gets +1/+0 and

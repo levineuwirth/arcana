@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Yue, the Moon Spirit — `{3}{U}` 3/3 Legendary Spirit Ally with
 //! Flying and Vigilance.
 //!

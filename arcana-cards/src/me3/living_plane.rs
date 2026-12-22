@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Living Plane — `{2}{G}{G}` enchantment (World Enchantment in oracle).
 //! "All lands are 1/1 creatures that are still lands."
 //!

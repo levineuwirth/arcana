@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Herald of Torment — `{1}{B}{B}` 3/3 Enchantment Creature — Demon with Flying.
 //! Bestow {3}{B}{B}.
 //! Flying.

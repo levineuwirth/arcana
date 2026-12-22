@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Igneous Cur — `{1}{R}` 1/2 red Elemental Dog.
 //! "{1}{R}: This creature gets +2/+0 until end of turn."
 

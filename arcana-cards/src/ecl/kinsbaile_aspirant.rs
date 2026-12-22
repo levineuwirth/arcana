@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Kinsbaile Aspirant — `{W}` 2/1 Kithkin Citizen.
 //! "As an additional cost to cast this spell, behold a Kithkin or pay {2}."
 //! (Behold additional cost — not modelable — GAP)

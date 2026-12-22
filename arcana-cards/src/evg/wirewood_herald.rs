@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Wirewood Herald — `{1}{G}` 1/1 green Elf. "When this creature dies, you may search
 //! your library for an Elf card, reveal that card, put it into your hand, then shuffle."
 

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Lawbringer — `{2}{W}` 2/2 white Kor Rebel.
 //! `{T}, Sacrifice this creature: Exile target red creature.`
 

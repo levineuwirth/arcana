@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drogskol Reaver — `{5}{W}{U}` 3/5 Spirit with Flying, Double strike, Lifelink.
 //!
 //! Oracle:

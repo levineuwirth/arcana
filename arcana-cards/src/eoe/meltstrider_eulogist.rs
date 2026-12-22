@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Meltstrider Eulogist — `{2}{G}` 3/3 green Creature — Insect Soldier.
 //! "Whenever a creature you control with a +1/+1 counter on it dies, draw a card."
 //! GAP: ZoneChange trigger has no filter for "has a +1/+1 counter" — using creature-dies

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Rhox War Monk — `{G}{W}{U}` 3/4 Rhino Monk with Lifelink.
 //! A three-color (G/U/W) creature from Shards of Alara; a Bant creature
 //! combining green, white, and blue mana.

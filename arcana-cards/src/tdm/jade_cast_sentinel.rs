@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Jade-Cast Sentinel — `{4}` 1/5 Artifact Creature — Ape Snake.
 //! "Reach. {2}, {T}: Put target card from a graveyard on the bottom of its
 //! owner's library."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dark Leo & Shredder — `{W}{B}` 1/3 legendary Mutant Ninja Turtle
 //! Human.
 //!

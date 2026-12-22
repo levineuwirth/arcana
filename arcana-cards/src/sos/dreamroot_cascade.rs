@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dreamroot Cascade — nonbasic land (Innistrad: Crimson Vow).
 //! "This land enters tapped unless you control two or more other
 //! lands." and "{T}: Add {G} or {U}." The slow-land condition ("unless

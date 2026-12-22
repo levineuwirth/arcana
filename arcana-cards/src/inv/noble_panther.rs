@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Noble Panther — `{1}{G}{W}` 3/3 green/white Cat.
 //! "{1}: This creature gains first strike until end of turn."
 

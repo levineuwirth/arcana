@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Insatiable Harpy — `{2}{B}{B}` 2/2 Harpy with Flying and Lifelink.
 //! A mono-black flier that drains life from opponents each time it
 //! deals combat damage.

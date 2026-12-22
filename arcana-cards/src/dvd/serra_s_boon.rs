@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Serra's Boon — `{2}{W}` enchantment — Aura.
 //! "Enchant creature. Enchanted creature gets +1/+2 as long as it's white.
 //!  Otherwise, it gets -2/-1."

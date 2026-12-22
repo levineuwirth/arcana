@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barbarian Guides — `{2}{R}` 1/2 red Human Barbarian. "{2}{R}, {T}: Choose
 //! a land type. Target creature you control gains snow landwalk of the chosen
 //! type until end of turn. Return that creature to its owner's hand at the

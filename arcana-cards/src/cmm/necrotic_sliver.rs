@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Necrotic Sliver — `{1}{W}{B}` 2/2 white/black Sliver.
 //! "All Slivers have '{3}, Sacrifice this permanent: Destroy target permanent.'"
 //! GAP: "All Slivers have" — global ability grant to other creature types is a

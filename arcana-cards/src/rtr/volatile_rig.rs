@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Volatile Rig — `{4}` 4/4 Artifact Creature — Construct with Trample.
 //! Attacks each combat if able (WIRED — self must-attack, CR 508.1a).
 //! When dealt damage, flip a coin; if you lose, sacrifice this (GAP — no

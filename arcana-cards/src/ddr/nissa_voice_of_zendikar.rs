@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Nissa, Voice of Zendikar — `{1}{G}{G}` legendary planeswalker, starting loyalty 3.
 //!
 //! +1: Create a 0/1 green Plant creature token.

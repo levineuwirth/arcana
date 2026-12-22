@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goblin Bird-Grabber — `{1}{R}` 2/1 red Goblin.
 //! "{R}: This creature gains flying until end of turn. Activate only if you
 //! control a creature with flying."

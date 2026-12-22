@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Cloud Spirit — `{2}{U}` 3/1 Spirit with Flying.
 //! "This creature can block only creatures with flying."
 //!

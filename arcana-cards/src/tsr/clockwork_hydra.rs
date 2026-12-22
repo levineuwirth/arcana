@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Clockwork Hydra — `{5}` 0/0 Artifact Creature — Hydra.
 //! "This creature enters with four +1/+1 counters on it."
 //! "Whenever this creature attacks or blocks, remove a +1/+1 counter from it.

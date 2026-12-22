@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Command the Storm — `{4}{R}` instant. "Command the Storm deals 5
 //! damage to target creature."
 

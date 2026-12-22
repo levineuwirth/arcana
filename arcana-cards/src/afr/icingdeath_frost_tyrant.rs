@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Icingdeath, Frost Tyrant — `{2}{W}{W}` 4/3 Legendary Dragon with Flying
 //! and Vigilance.
 //! "When Icingdeath, Frost Tyrant dies, create Icingdeath, Frost Tongue, a

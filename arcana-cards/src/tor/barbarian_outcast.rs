@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Barbarian Outcast — `{1}{R}` 2/2 red Human Barbarian Beast.
 //! "When you control no Swamps, sacrifice this creature."
 //! This is a "when condition becomes true" static trigger, approximated as an upkeep trigger.

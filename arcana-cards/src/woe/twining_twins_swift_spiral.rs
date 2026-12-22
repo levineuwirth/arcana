@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Twining Twins // Swift Spiral — `{2}{U}{U}` 4/4 blue Faerie Wizard.
 //! Flying, vigilance, ward {1}.
 //! Adventure face "Swift Spiral" (`{1}{W}` Instant):

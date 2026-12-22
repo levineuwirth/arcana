@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Avatar Aang // Aang, Master of Elements — `{R}{G}{W}{U}` Legendary Creature
 //! — Human Avatar Ally 4/4, transforms to Legendary Creature — Avatar Ally.
 //!

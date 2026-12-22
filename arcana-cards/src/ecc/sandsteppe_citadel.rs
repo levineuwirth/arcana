@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Sandsteppe Citadel — nonbasic land (Khans of Tarkir tri-land).
 //! "This land enters tapped." and "{T}: Add {W}, {B}, or {G}." —
 //! enters-tapped plus three mana abilities (choosing which to activate

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Dementia Sliver — `{3}{U}{B}` 3/3 blue/black Sliver.
 //! "All Slivers have `{T}: Choose a card name. Target opponent reveals
 //! a card at random from their hand. If that card has the chosen name,

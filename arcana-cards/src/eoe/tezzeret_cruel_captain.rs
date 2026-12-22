@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Tezzeret, Cruel Captain — `{3}` Legendary Planeswalker — Tezzeret,
 //! starting loyalty (printed) 3.
 //!

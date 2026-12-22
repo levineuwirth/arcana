@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Praetorhoof Behemoth — `{4}{G}{G}` 4/4 Phyrexian Praetor Beast with Haste.
 //!
 //! Oracle:

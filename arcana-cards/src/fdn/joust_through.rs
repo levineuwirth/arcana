@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Joust Through — `{W}` instant. "Deals 3 damage to target attacking
 //! or blocking creature. You gain 1 life." The combat-state
 //! restriction is enforced via

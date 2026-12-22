@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Troublemaker Ouphe — `{1}{G}` 2/2 Ouphe.
 //!
 //! * Bargain (sacrifice an artifact, enchantment, or token as you cast

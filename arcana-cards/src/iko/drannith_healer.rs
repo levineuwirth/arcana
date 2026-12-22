@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drannith Healer — `{1}{W}` 2/2 Human Cleric.
 //! Whenever you cycle another card, you gain 1 life.
 //! Cycling {1} ({1}, Discard this card: Draw a card.)

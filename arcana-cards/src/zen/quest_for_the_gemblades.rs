@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Quest for the Gemblades — `{1}{G}` enchantment.
 //! "Whenever a creature you control deals combat damage to a creature, you may
 //! put a quest counter on this enchantment."

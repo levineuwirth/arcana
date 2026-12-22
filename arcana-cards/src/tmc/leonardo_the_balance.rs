@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Leonardo, the Balance — `{3}{W}` 3/3 Legendary Mutant Ninja Turtle.
 //! "Whenever a token you control enters, you may put a +1/+1 counter on each
 //! creature you control. Do this only once each turn."

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Knight of Old Benalia — `{3}{W}{W}` 3/3 Human Knight.
 //!
 //! * Suspend 5—{W} — GAP: Suspend is not a supported `KeywordAbility`

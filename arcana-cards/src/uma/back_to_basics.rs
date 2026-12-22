@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Back to Basics — `{2}{U}` enchantment. "Nonbasic lands don't untap
 //! during their controllers' untap steps."
 //!

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Heed the Mists — `{3}{U}{U}` sorcery — Arcane. "Mill a card, then
 //! draw cards equal to the milled card's mana value." We can't
 //! inspect the just-milled card with the catalog helpers — best

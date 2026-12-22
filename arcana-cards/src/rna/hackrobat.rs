@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Hackrobat — `{1}{B}{R}` 2/3 Human Rogue.
 //! Spectacle {B}{R}.
 //! `{B}: This creature gains deathtouch until end of turn.`

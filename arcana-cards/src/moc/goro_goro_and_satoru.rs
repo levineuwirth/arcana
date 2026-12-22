@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Goro-Goro and Satoru — `{U}{B}{R}` 3/4 Legendary Creature — Goblin Human.
 //!
 //! * Whenever one or more creatures you control that entered this turn deal

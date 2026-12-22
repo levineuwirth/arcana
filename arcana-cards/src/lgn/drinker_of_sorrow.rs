@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Drinker of Sorrow — `{2}{B}` 5/3 Horror.
 //!
 //! Oracle:

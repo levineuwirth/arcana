@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Shao Jun — `{1}{U}{R}` 3/3 Legendary Human Assassin.
 //! Leap Strike ("During your turn, Shao Jun has flying and first
 //! strike.") and Rope Dart ("Tap two untapped artifacts you control:

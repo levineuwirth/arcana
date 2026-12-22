@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Koll, the Forgemaster — `{R}{W}` 2/2 Legendary Creature — Dwarf Warrior.
 //!
 //! Oracle:

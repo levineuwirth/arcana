@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Levi Neuwirth
+// SPDX-License-Identifier: MIT
 //! Legion's End — `{1}{B}` sorcery. "Exile target creature an
 //! opponent controls with mana value 2 or less and all other
 //! creatures that player controls with the same name as that
