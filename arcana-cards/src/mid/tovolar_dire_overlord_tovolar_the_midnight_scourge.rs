@@ -82,8 +82,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            power: Some(PtValue::Fixed(6)),
-            toughness: Some(PtValue::Fixed(6)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
             ..Default::default()
         },
         spell_ability: None,

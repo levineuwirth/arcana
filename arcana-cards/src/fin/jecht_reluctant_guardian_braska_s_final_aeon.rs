@@ -24,7 +24,6 @@
 //!      approximated via TriggerCondition::DamageDealt with combat_only: true.
 //! GAP: "you may exile it, then return it transformed" — exile+return-transformed not a
 //!      single Effect variant; approximated as Effect::Transform.
-//! GAP: back face P/T not given in card spec (Saga+Creature hybrid — left unset).
 
 use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility, PickAction};
 use arcana_core::mana::ManaCost;
@@ -80,7 +79,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
             keywords: vec![KeywordAbility::Menace],
-            // GAP: back face is a Saga+Creature hybrid; P/T not given in card spec.
+            power: Some(PtValue::Fixed(7)),
+            toughness: Some(PtValue::Fixed(7)),
             ..Default::default()
         },
         spell_ability: None,

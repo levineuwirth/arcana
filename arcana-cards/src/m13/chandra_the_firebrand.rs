@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Chandra, the Firebrand — `{3}{R}` Legendary Planeswalker — Chandra,
-//! starting loyalty 1. Mono-red.
+//! starting loyalty 3. Mono-red.
 //!
 //! Oracle:
 //! +1: Chandra deals 1 damage to any target.
@@ -43,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(1),
+        loyalty: Some(3),
         ..Default::default()
     };
 

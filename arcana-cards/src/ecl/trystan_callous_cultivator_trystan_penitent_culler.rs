@@ -81,7 +81,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::green(),
+            colors: ColorSet::black(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),

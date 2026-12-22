@@ -8,7 +8,7 @@
 //! If you lose the flip, Ral deals 1 damage to you.
 //! If you win the flip, you may exile Ral. If you do, return him transformed.
 //!
-//! Back: Legendary Planeswalker — Ral (loyalty seeded on transform)
+//! Back: Legendary Planeswalker — Ral, loyalty 2
 //! Ral enters with an additional loyalty counter for each instant/sorcery cast this turn.
 //! +1: Until your next turn, instant and sorcery spells you cast cost {1} less to cast.
 //! −2: Ral deals 2 damage divided as you choose among one or two targets. Draw a card if
@@ -70,7 +70,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::PLANESWALKER.into(),
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
             subtypes: back_subtypes,
-            loyalty: Some(0), // seeded dynamically on transform by ETB counter count
+            loyalty: Some(2),
             ..Default::default()
         },
         spell_ability: None,

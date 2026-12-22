@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Chandra, Legacy of Fire — `{4}{R}` legendary planeswalker, starting loyalty 4.
+//! Chandra, Legacy of Fire — `{4}{R}` legendary planeswalker, starting loyalty 3.
 //!
 //! End-step trigger: At the beginning of your end step, Chandra deals X
 //!   damage to each opponent, where X is the number of planeswalkers you
@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(4),
+        loyalty: Some(3),
         ..Default::default()
     };
 

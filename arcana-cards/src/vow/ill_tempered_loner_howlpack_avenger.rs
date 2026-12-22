@@ -7,7 +7,7 @@
 //!   {1}{R}: This creature gets +2/+0 until end of turn.
 //!   Daybound (not modeled; see GAP below).
 //!
-//! Back face (Howlpack Avenger): (no P/T spec provided; using 5/5 as per oracle)
+//! Back face (Howlpack Avenger): 4/4
 //!   Whenever a permanent you control is dealt damage, this creature deals that
 //!   much damage to any target.
 //!   {1}{R}: This creature gets +2/+0 until end of turn.
@@ -81,8 +81,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::red(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(5)),
-            toughness: Some(PtValue::Fixed(5)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
             // GAP: Nightbound keyword not in engine keyword surface
             keywords: vec![],
             ..Default::default()

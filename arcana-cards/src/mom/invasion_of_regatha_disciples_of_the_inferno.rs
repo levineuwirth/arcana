@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Invasion of Regatha // Disciples of the Inferno — `{2}{R}` Battle — Siege with 6 defense
+//! Invasion of Regatha // Disciples of the Inferno — `{2}{R}` Battle — Siege with 5 defense
 //! counters. ETB: deals 4 damage to another target battle or opponent and 1 damage to up to
 //! one target creature.
 //!
-//! Back face: Disciples of the Inferno — 5/4 Creature — Human Monk with Prowess.
+//! Back face: Disciples of the Inferno — 4/4 Creature — Human Monk with Prowess.
 //!
 //! # GAPs
 //! - "Whenever you cast a noncreature spell, noncreature sources you control deal +2 damage
@@ -55,7 +55,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::red(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(5)),
+            power: Some(PtValue::Fixed(4)),
             toughness: Some(PtValue::Fixed(4)),
             keywords: vec![KeywordAbility::Prowess],
             // GAP: "noncreature source deals +2 damage this turn" replacement-modifying
@@ -69,7 +69,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 6,
+                count: 5,
             })
             .with_transform_back(back)
             .with_triggered_ability(TriggeredAbilityDef {

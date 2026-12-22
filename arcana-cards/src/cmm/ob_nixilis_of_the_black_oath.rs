@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Ob Nixilis of the Black Oath — `{3}{B}{B}` Legendary Planeswalker — Nixilis,
-//! starting loyalty 5. Mono-black. (Can be your commander — no rules effect.)
+//! starting loyalty 3. Mono-black. (Can be your commander — no rules effect.)
 //!
 //! +2: Each opponent loses 1 life; you gain life equal to the life lost this
 //!   way. GAP: no "each opponent" iteration primitive and the life-gain is a
@@ -41,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(3),
         ..Default::default()
     };
 

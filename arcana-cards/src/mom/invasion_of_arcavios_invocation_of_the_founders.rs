@@ -16,7 +16,7 @@
 //!      that spell" — Effect::CopySpell needs the just-cast spell's stack object id, which a
 //!      TriggerCondition::SpellCast resolver has no accessor for (same blocker as Verazol /
 //!      Pyromancer's Goggles). The copy half is genuinely inexpressible; left unwired.
-//! Defense counter count not stated in oracle; defaulting to 4 (typical Siege value).
+//! Enters with 7 defense counters.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -63,7 +63,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 4,
+                count: 7,
             })
             .with_transform_back(back)
             // ETB trigger: search for instant or sorcery

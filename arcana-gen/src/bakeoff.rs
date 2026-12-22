@@ -918,6 +918,15 @@ pub struct DumpRow {
     pub power: Option<String>,
     pub toughness: Option<String>,
     pub colors: Vec<String>,
+    /// Starting loyalty and defense of the front face, as printed.
+    #[serde(default)]
+    pub loyalty: Option<String>,
+    #[serde(default)]
+    pub defense: Option<String>,
+    /// The second face of a two-faced card, for the layer-2 check of the
+    /// registered alternate face.
+    #[serde(default)]
+    pub other_face: Option<crate::scryfall::CardFace>,
     pub keywords: Vec<String>,
     /// Path (relative to the dump dir) of the prompt file, or `None`
     /// for unsupported rows.
@@ -1050,6 +1059,9 @@ fn dump_prompts_for_cards(
             power: card.front_power(),
             toughness: card.front_toughness(),
             colors: card.front_colors(),
+            loyalty: card.front_loyalty(),
+            defense: card.front_defense(),
+            other_face: card.second_face().cloned(),
             keywords: card.keywords.clone(),
             prompt_file: None,
         };

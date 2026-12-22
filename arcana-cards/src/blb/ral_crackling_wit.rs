@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Ral, Crackling Wit — `{2}{U}{R}` Legendary Planeswalker — Ral, starting loyalty 3.
+//! Ral, Crackling Wit — `{2}{U}{R}` Legendary Planeswalker — Ral, starting loyalty 4.
 //! Static triggered: whenever you cast a noncreature spell, put a loyalty counter on Ral.
 //! +1: Create a 1/1 blue and red Otter token with prowess (prowess omitted — not a KeywordAbility variant).
 //! -3: Draw three cards, then discard two cards.
@@ -40,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(3),
+        loyalty: Some(4),
         ..Default::default()
     };
 

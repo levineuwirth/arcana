@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Samut, the Tested — `{2}{R}{G}` Legendary Planeswalker — Samut, starting loyalty 5.
+//! Samut, the Tested — `{2}{R}{G}` Legendary Planeswalker — Samut, starting loyalty 4.
 //!
 //! +1: Up to one target creature gains double strike until end of turn.
 //! −2: Samut deals 2 damage divided as you choose among one or two targets.
@@ -37,7 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

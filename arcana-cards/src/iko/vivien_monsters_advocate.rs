@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Vivien, Monsters' Advocate — `{3}{G}{G}` Legendary Planeswalker — Vivien, loyalty 4.
+//! Vivien, Monsters' Advocate — `{3}{G}{G}` Legendary Planeswalker — Vivien, loyalty 3.
 //!
 //! Static: You may look at the top card of your library any time.
 //! Static: You may cast creature spells from the top of your library.
@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(4),
+        loyalty: Some(3),
         ..Default::default()
     };
 

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Calix, Destiny's Hand — `{2}{G}{W}` Legendary Planeswalker — Calix.
-//! Starting loyalty inferred 5.
+//! Starting loyalty 4.
 //! +1: Look at the top four cards of your library. You may reveal an
 //!   enchantment card from among them and put that card into your hand. Put
 //!   the rest on the bottom of your library in a random order.
@@ -42,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

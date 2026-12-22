@@ -70,7 +70,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
             power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(8)),
+            toughness: Some(PtValue::Fixed(5)),
             keywords: vec![KeywordAbility::Flying],
             ..Default::default()
         },

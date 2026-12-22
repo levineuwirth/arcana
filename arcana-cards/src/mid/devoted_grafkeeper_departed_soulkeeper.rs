@@ -67,7 +67,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             subtypes: back_subtypes,
             keywords: vec![KeywordAbility::Flying],
             power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(2)),
+            toughness: Some(PtValue::Fixed(1)),
             // GAP: "can block only creatures with flying" — blocking restriction not modeled
             // GAP: "if would be put into graveyard, exile instead" — replacement not modeled
             ..Default::default()

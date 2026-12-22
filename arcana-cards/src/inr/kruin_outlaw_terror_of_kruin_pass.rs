@@ -4,7 +4,7 @@
 //! Front (Kruin Outlaw — Creature — Human Rogue Werewolf, 2/2):
 //!   First strike.
 //!   At the beginning of each upkeep, if no spells were cast last turn, transform.
-//! Back (Terror of Kruin Pass — Creature — Werewolf, 2/2):
+//! Back (Terror of Kruin Pass — Creature — Werewolf, 3/3):
 //!   Double strike.
 //!   Werewolves you control have menace.
 //!   At the beginning of each upkeep, if a player cast two or more spells last turn,
@@ -50,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Terror of Kruin Pass — Creature — Werewolf, 2/2, Double strike.
+    // Back face: Terror of Kruin Pass — Creature — Werewolf, 3/3, Double strike.
     let back_name = reg.interner_mut().intern("Terror of Kruin Pass");
     let back_werewolf = reg.interner_mut().intern("Werewolf");
     let mut back_subtypes = SubtypeSet::default();
@@ -62,8 +62,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::red(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(2)),
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(3)),
             keywords: vec![KeywordAbility::DoubleStrike],
             // GAP: "Werewolves you control have menace" — static board-wide anthem
             //   granting menace to a subtype; not expressible.

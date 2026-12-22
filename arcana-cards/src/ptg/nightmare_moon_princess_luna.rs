@@ -8,7 +8,7 @@
 //! "{6}: Transform Nightmare Moon. Anypony may activate this ability or help pay the cost.
 //!  When they do, they become your friend."
 //!
-//! Back face: Legendary Creature — Alicorn (no P/T specified in oracle; keeping 6/6 as same).
+//! Back face: Legendary Creature — Alicorn 4/4.
 //! Flying.
 //! "When this creature transforms into Princess Luna, choose up to six cards you own from
 //!  outside the game with a moon in their art, then exile those cards. As long as those cards
@@ -67,8 +67,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            power: Some(PtValue::Fixed(6)),
-            toughness: Some(PtValue::Fixed(6)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
             keywords: vec![KeywordAbility::Flying],
             ..Default::default()
         },

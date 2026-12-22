@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Invasion of New Capenna // Holy Frazzle-Cannon — `{W}{B}` Battle — Siege
-//! with 3 defense counters.
+//! with 4 defense counters.
 //!
 //! Front face: When this Siege enters, you may sacrifice an artifact or
 //! creature. When you do, exile target artifact or creature an opponent controls.
@@ -97,7 +97,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 3,
+                count: 4,
             })
             .with_transform_back(back)
             // Back face "Holy Frazzle-Cannon": Equip {1} (face-gated to the

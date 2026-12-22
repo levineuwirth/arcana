@@ -6,7 +6,7 @@
 //!   This creature can't be blocked. (static, own id, while on battlefield)
 //!   Whenever this creature deals combat damage to a player, draw a card, then discard a card.
 //!   Daybound (if a player casts no spells during their own turn, it becomes night next turn).
-//! Back face: Seafaring Werewolf — Creature — Werewolf, 1/2.
+//! Back face: Seafaring Werewolf — Creature — Werewolf, 2/1.
 //!   This creature can't be blocked.
 //!   Whenever this creature deals combat damage to a player, draw a card.
 //!   Nightbound (if a player casts at least two spells during their own turn, it becomes day next turn).
@@ -60,11 +60,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::blue(),
+            colors: ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(1)),
-            toughness: Some(PtValue::Fixed(2)),
+            power: Some(PtValue::Fixed(2)),
+            toughness: Some(PtValue::Fixed(1)),
             ..Default::default()
         },
         spell_ability: None,

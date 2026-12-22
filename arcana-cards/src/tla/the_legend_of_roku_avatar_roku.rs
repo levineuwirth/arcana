@@ -56,11 +56,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::red(),
+            colors: ColorSet::colorless(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            // GAP: printed P/T of Avatar Roku unavailable in spec; placeholder.
             power: Some(PtValue::Fixed(4)),
             toughness: Some(PtValue::Fixed(4)),
             // GAP: Firebending 4 keyword + {8} Dragon activated ability are engine debt.

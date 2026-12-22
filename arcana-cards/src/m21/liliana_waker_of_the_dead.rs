@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Liliana, Waker of the Dead — `{2}{B}{B}` Legendary Planeswalker — Liliana, starting loyalty 5.
+//! Liliana, Waker of the Dead — `{2}{B}{B}` Legendary Planeswalker — Liliana, starting loyalty 4.
 //!
 //! +1: Each player discards a card. Each opponent who can't loses 3 life.
 //!   PARTIAL: "each player discards a card" IMPLEMENTED (per-player
@@ -43,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

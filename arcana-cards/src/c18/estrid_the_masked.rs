@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Estrid, the Masked — `{1}{G}{W}{U}` Legendary Planeswalker — Estrid,
-//! starting loyalty 5. Colors G/U/W.
+//! starting loyalty 3. Colors G/U/W.
 //!
 //! Oracle text:
 //! * `+2`: Untap each enchanted permanent you control.
@@ -16,7 +16,7 @@
 //! # Rules references
 //!
 //! * CR 113.3c — enters with loyalty counters equal to printed loyalty
-//!   (`loyalty: Some(5)`; `after_enter_battlefield` places them).
+//!   (`loyalty: Some(3)`; `after_enter_battlefield` places them).
 //! * CR 606 — loyalty abilities; CR 606.3 — sorcery-speed, stack empty,
 //!   controller-only, once per turn per planeswalker (engine-enforced).
 //! * CR 704.5i — 0-loyalty state-based sacrifice (engine-enforced).
@@ -77,7 +77,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         // Printed starting loyalty; after_enter_battlefield places the
         // counters (CR 113.3c).
-        loyalty: Some(5),
+        loyalty: Some(3),
         ..Default::default()
     };
 

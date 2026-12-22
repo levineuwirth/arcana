@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Domri, City Smasher — `{4}{R}{G}` Legendary Planeswalker — Domri,
-//! starting loyalty 5 — colors G, R.
+//! starting loyalty 4 — colors G, R.
 //!
 //! Oracle text:
 //! * `+2`: Creatures you control get +1/+1 and gain haste until end of turn. —
@@ -46,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

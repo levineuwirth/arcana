@@ -56,8 +56,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             keywords: vec![KeywordAbility::Lifelink],
-            power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(2)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(3)),
             ..Default::default()
         },
         spell_ability: None,

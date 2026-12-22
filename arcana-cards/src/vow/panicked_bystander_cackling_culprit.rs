@@ -56,7 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Cackling Culprit — Human Rogue 2/2
+    // Back face: Cackling Culprit — Human Rogue 3/5
     let back_name = reg.interner_mut().intern("Cackling Culprit");
     let back_human = reg.interner_mut().intern("Human");
     let back_rogue = reg.interner_mut().intern("Rogue");
@@ -71,8 +71,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::black(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(2)),
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(5)),
             ..Default::default()
         },
         spell_ability: None,

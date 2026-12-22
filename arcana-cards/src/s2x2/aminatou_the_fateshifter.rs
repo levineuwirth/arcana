@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Aminatou, the Fateshifter — `{W}{U}{B}` Legendary Planeswalker — Aminatou,
-//! starting loyalty 6.
+//! starting loyalty 3.
 //!
 //! +1: Draw a card, then put a card from your hand on top of your library.
 //!     (We model the draw; the "put a card from your hand on top" rider has no
@@ -40,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(6),
+        loyalty: Some(3),
         ..Default::default()
     };
 

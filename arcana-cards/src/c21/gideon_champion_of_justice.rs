@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Gideon, Champion of Justice — `{2}{W}{W}` Legendary Planeswalker — Gideon, starting loyalty 1.
+//! Gideon, Champion of Justice — `{2}{W}{W}` Legendary Planeswalker — Gideon, starting loyalty 4.
 //!
 //! +1: Put a loyalty counter on Gideon for each creature target opponent
 //!   controls. IMPLEMENTED via AddCounters(Loyalty) on the source with a
@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(1),
+        loyalty: Some(4),
         ..Default::default()
     };
 

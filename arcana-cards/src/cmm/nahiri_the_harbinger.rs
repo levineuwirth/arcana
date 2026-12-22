@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Nahiri, the Harbinger — `{2}{R}{W}` Legendary Planeswalker — Nahiri,
-//! starting loyalty 3.
+//! starting loyalty 4.
 //!
 //! +2: You may discard a card. If you do, draw a card.
 //! −2: Exile target enchantment, tapped artifact, or tapped creature.
@@ -35,7 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(3),
+        loyalty: Some(4),
         ..Default::default()
     };
 

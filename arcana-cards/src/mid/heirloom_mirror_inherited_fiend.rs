@@ -6,7 +6,7 @@
 //!   {1}, {T}, Pay 1 life, Discard a card: Draw a card, mill a card, then put a
 //!     ritual counter on this artifact. Then if it has three or more ritual
 //!     counters on it, remove them and transform it. Activate only as a sorcery.
-//! Back face: Inherited Fiend — Creature — Demon, 5/5 with Flying (B).
+//! Back face: Inherited Fiend — Creature — Demon, 4/4 with Flying (B).
 //!   {2}{B}: Exile target creature card from a graveyard. Put a +1/+1 counter on this creature.
 //!
 //! GAP: the front activation's "then if it has three or more ritual counters on
@@ -50,8 +50,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::black(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(5)),
-            toughness: Some(PtValue::Fixed(5)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
             keywords: vec![KeywordAbility::Flying],
             ..Default::default()
         },

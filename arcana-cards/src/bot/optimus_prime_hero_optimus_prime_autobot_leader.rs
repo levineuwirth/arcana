@@ -67,7 +67,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::ARTIFACT.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            power: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(6)),
             toughness: Some(PtValue::Fixed(8)),
             keywords: vec![KeywordAbility::Trample],
             ..Default::default()

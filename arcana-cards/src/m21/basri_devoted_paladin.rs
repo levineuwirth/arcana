@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Basri, Devoted Paladin — `{4}{W}{W}` Legendary Planeswalker — Basri,
-//! starting loyalty 5.
+//! starting loyalty 4.
 //!
 //! * `+1`: Put a +1/+1 counter on up to one target creature; it gains
 //!   vigilance until end of turn. `AddCounters` + `GrantKeyword`.
@@ -38,7 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Teyo, Aegis Adept — `{2}{W}{W}` Legendary Planeswalker — Teyo, starting
-//! loyalty 5. Mono-white.
+//! loyalty 4. Mono-white.
 //!
 //! +1: Up to one target creature's base power perpetually becomes its toughness;
 //!   it perpetually gains "can attack as though it didn't have defender." GAP:
@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

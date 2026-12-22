@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Garruk, Unleashed — `{2}{G}{G}` Legendary Planeswalker — Garruk, starting loyalty 3.
+//! Garruk, Unleashed — `{2}{G}{G}` Legendary Planeswalker — Garruk, starting loyalty 4.
 //!
 //! +1: Up to one target creature gets +3/+3 and gains trample until end
 //!   of turn.
@@ -51,7 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(3),
+        loyalty: Some(4),
         ..Default::default()
     };
 

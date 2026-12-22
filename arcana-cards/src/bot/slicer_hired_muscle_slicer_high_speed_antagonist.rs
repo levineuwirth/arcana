@@ -66,6 +66,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
             // GAP: Living metal not modeled
             keywords: vec![KeywordAbility::FirstStrike, KeywordAbility::Haste],
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(2)),
             ..Default::default()
         },
         spell_ability: None,

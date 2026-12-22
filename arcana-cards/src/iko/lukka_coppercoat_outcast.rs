@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Lukka, Coppercoat Outcast — `{3}{R}{R}` legendary planeswalker,
-//! starting loyalty 4. Subtype Lukka; mono-red.
+//! starting loyalty 5. Subtype Lukka; mono-red.
 //!
 //! Loyalty abilities:
 //! * `+1`: Exile the top three cards of your library; creature cards
@@ -43,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(4),
+        loyalty: Some(5),
         ..Default::default()
     };
 

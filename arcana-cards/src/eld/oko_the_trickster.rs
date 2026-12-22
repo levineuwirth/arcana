@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Oko, the Trickster — `{4}{G}{U}` Legendary Planeswalker — Oko,
-//! starting loyalty 5.
+//! starting loyalty 4.
 //!
 //! +1: Put two +1/+1 counters on up to one target creature you control.
 //! 0: Until end of turn, Oko becomes a copy of target creature you control.
@@ -48,7 +48,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

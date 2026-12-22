@@ -52,12 +52,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            // Back face gains Phyrexian Beast — stays green per oracle
-            colors: ColorSet::green(),
+            // The back face is red and green.
+            colors: ColorSet::red() | ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             // GAP: Menace is a back-face-only keyword; not auto-installed on transform.
             keywords: vec![KeywordAbility::Menace],
+            power: Some(PtValue::Fixed(7)),
+            toughness: Some(PtValue::Fixed(5)),
             ..Default::default()
         },
         spell_ability: None,

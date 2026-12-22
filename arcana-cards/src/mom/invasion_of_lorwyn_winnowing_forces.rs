@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Invasion of Lorwyn // Winnowing Forces
 //!
-//! Front face: {4}{B}{G} Battle — Siege with 6 defense counters.
+//! Front face: {4}{B}{G} Battle — Siege with 5 defense counters.
 //! ETB: Destroy target non-Elf creature an opponent controls with power X or
 //! less, where X is the number of lands you control.
 //!
@@ -90,7 +90,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 6,
+                count: 5,
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,

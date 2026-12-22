@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Heroes of Kamigawa — `{1}{W}{U}{B}` Legendary Planeswalker — Kaito
-//! Wanderer, starting loyalty 5. W/U/B.
+//! Wanderer, starting loyalty 4. W/U/B.
 //!
 //! Oracle text:
 //! * Each spell you cast with a name printed in a Kamigawa expansion
@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

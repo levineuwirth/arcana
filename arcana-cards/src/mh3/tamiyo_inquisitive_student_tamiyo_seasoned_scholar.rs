@@ -7,7 +7,7 @@
 //!   Whenever Tamiyo attacks, investigate.
 //!   When you draw your third card in a turn, exile Tamiyo, then return her transformed.
 //!
-//! Back: Legendary Planeswalker — Tamiyo (loyalty 4)
+//! Back: Legendary Planeswalker — Tamiyo (loyalty 2)
 //!   +2: Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -1/-0 until end of turn.
 //!   -3: Return target instant or sorcery card from your graveyard to your hand. If it's a green card, add one mana of any color.
 //!   -7: Draw cards equal to half the number of cards in your library, rounded up.
@@ -63,11 +63,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::blue(),
+            colors: ColorSet::blue() | ColorSet::green(),
             types: TypeLine::PLANESWALKER.into(),
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
             subtypes: back_subtypes,
-            loyalty: Some(4),
+            loyalty: Some(2),
             ..Default::default()
         },
         spell_ability: None,

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Sarkhan, Dragonsoul — `{4}{R}{R}` Legendary Planeswalker — Sarkhan,
-//! starting loyalty 7. Mono-red.
+//! starting loyalty 5. Mono-red.
 //!
 //! Oracle:
 //! +2: Sarkhan deals 1 damage to each opponent and each creature your
@@ -53,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(7),
+        loyalty: Some(5),
         ..Default::default()
     };
 

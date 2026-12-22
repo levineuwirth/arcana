@@ -14,7 +14,6 @@
 //! - The "dies" half of the trigger is authored on CardDefinition and fires on
 //!   both faces (oracle: the ability is back-face-only, but the dies half only
 //!   matters once transformed in practice — front-face dies also fires here).
-//! - Back face P/T inferred from Scryfall: 3/3.
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -59,7 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::black(),
+            colors: ColorSet::black() | ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet::default(),

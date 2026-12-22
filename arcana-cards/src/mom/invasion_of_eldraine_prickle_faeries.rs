@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Invasion of Eldraine // Prickle Faeries
 //!
-//! Front: Battle — Siege {3}{B}, enters with 6 defense counters.
+//! Front: Battle — Siege {3}{B}, enters with 4 defense counters.
 //!   When this Siege enters, target opponent discards two cards.
 //!
 //! Back: Creature — Faerie (Prickle Faeries)
@@ -17,7 +17,6 @@
 //! intervening-if on the active player's hand size; Flying is intrinsic on the
 //! back-face characteristics.
 //!
-//! Note: defense counter count = 6 per the card's printed defense.
 
 use arcana_core::effects::{DiscardChoice, Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
@@ -70,7 +69,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 6,
+                count: 4,
             })
             .with_transform_back(back)
             // Front ETB: target opponent discards two cards.

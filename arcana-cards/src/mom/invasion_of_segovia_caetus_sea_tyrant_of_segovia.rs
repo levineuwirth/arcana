@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: MIT
 //! Invasion of Segovia // Caetus, Sea Tyrant of Segovia
 //!
-//! Front face: Battle — Siege, {2}{U}, enters with 3 defense counters.
+//! Front face: Battle — Siege, {2}{U}, enters with 4 defense counters.
 //! When this Siege enters, create two 1/1 blue Kraken creature tokens with trample.
-//! Back face: Legendary Creature — Serpent, 4/4.
+//! Back face: Legendary Creature — Serpent, 3/3.
 //! Back-face triggered ability: at the beginning of each end step, untap up to four target
 //! creatures (face-gated to the back face, face 1).
 //! GAP: "Noncreature spells you cast have convoke" — a static modifying how YOUR spells are
@@ -55,8 +55,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            power: Some(PtValue::Fixed(4)),
-            toughness: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(3)),
             ..Default::default()
         },
         spell_ability: None,
@@ -66,7 +66,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 3,
+                count: 4,
             })
             .with_transform_back(back)
             .with_triggered_ability(TriggeredAbilityDef {

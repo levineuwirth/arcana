@@ -6,7 +6,7 @@
 //! - This creature can't attack unless you control a creature with power 4 or greater.
 //! - At the beginning of each upkeep, if no spells were cast last turn, transform this creature.
 //!
-//! Back face (Lambholt Butcher — Creature — Werewolf, 5/5):
+//! Back face (Lambholt Butcher — Creature — Werewolf, 4/4):
 //! - At the beginning of each upkeep, if a player cast two or more spells last turn,
 //!   transform this creature.
 //!
@@ -49,7 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face — Lambholt Butcher (Creature — Werewolf, 5/5)
+    // Back face — Lambholt Butcher (Creature — Werewolf, 4/4)
     let back_name = reg.interner_mut().intern("Lambholt Butcher");
     let mut back_subtypes = SubtypeSet::default();
     back_subtypes.0.insert(werewolf_sub);
@@ -59,8 +59,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::green(),
         types: TypeLine::CREATURE.into(),
         subtypes: back_subtypes,
-        power: Some(PtValue::Fixed(5)),
-        toughness: Some(PtValue::Fixed(5)),
+        power: Some(PtValue::Fixed(4)),
+        toughness: Some(PtValue::Fixed(4)),
         ..Default::default()
     };
 

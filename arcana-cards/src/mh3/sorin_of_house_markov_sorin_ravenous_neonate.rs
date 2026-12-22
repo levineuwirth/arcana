@@ -49,7 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Sorin, Ravenous Neonate — Legendary Planeswalker — Sorin, loyalty 4
+    // Back face: Sorin, Ravenous Neonate — Legendary Planeswalker — Sorin, loyalty 3
     let back_name = reg.interner_mut().intern("Sorin, Ravenous Neonate");
     let sorin_sub = reg.interner_mut().intern("Sorin");
     let mut back_subtypes = SubtypeSet::default();
@@ -59,11 +59,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::black(),
+            colors: ColorSet::white() | ColorSet::black(),
             types: TypeLine::PLANESWALKER.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            loyalty: Some(4),
+            loyalty: Some(3),
             // GAP: Extort keyword not in engine keyword set
             // GAP: planeswalker loyalty abilities not modeled
             // GAP: back-face-only triggered ability not modeled

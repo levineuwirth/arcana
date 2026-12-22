@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Trackhand Trainer — `{U}` 1/1 Merfolk.
+//! Trackhand Trainer — `{U}` 1/2 Merfolk.
 //! "{4}{U}: Draw a card.
 //!  Exhaust — {U}: Conjure a card named Training Grounds onto the
 //!  battlefield."
@@ -33,7 +33,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::CREATURE.into(),
         subtypes,
         power: Some(PtValue::Fixed(1)),
-        toughness: Some(PtValue::Fixed(1)),
+        toughness: Some(PtValue::Fixed(2)),
         ..Default::default()
     };
 

@@ -62,7 +62,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             subtypes: back_subtypes,
             // Back-face "attacks each combat if able" is installed as a
             // face-gated must_attack on ETB (see install_back_must_attack).
-            power: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(6)),
             toughness: Some(PtValue::Fixed(6)),
             ..Default::default()
         },

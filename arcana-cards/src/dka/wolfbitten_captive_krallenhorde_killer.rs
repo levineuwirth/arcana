@@ -4,7 +4,7 @@
 //! Front:
 //!   {1}{G}: This creature gets +2/+2 until end of turn. Activate only once each turn.
 //!   At the beginning of each upkeep, if no spells were cast last turn, transform.
-//! Back: Werewolf 3/3.
+//! Back: Werewolf 2/2.
 //!   {3}{G}: This creature gets +4/+4 until end of turn. Activate only once each turn.
 //!   At the beginning of each upkeep, if a player cast two or more spells last turn, transform.
 
@@ -57,8 +57,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(3)),
+            power: Some(PtValue::Fixed(2)),
+            toughness: Some(PtValue::Fixed(2)),
             ..Default::default()
         },
         spell_ability: None,

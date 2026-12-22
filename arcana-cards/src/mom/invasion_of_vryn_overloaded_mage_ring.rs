@@ -3,7 +3,7 @@
 //! Invasion of Vryn // Overloaded Mage-Ring — `{3}{U}` Battle — Siege (U),
 //! transforming DFC.
 //!
-//! Front face (Invasion of Vryn — Battle — Siege, 5 defense):
+//! Front face (Invasion of Vryn — Battle — Siege, 4 defense):
 //! - When this Siege enters, draw three cards, then discard a card.
 //!
 //! Back face (Overloaded Mage-Ring — Artifact):
@@ -55,7 +55,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         characteristics: Characteristics {
             name: back_name,
             mana_cost: None,
-            colors: ColorSet::colorless(),
+            colors: ColorSet::blue(),
             types: TypeLine::ARTIFACT.into(),
             ..Default::default()
         },
@@ -66,7 +66,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 5,
+                count: 4,
             })
             .with_transform_back(back)
             // Front: ETB draw three, then discard a card.

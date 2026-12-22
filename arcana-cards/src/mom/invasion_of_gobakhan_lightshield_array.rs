@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Invasion of Gobakhan // Lightshield Array
 //!
-//! Front face: {1}{W} Battle — Siege with 4 defense counters.
+//! Front face: {1}{W} Battle — Siege with 3 defense counters.
 //! ETB: look at target opponent's hand; you may exile a nonland card from it.
 //! For as long as that card remains exiled, its owner may play it but it costs
 //! {2} more.
@@ -80,7 +80,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 4,
+                count: 3,
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,

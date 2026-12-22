@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Chandra, Flame's Fury — `{4}{R}{R}` Legendary Planeswalker — Chandra.
-//! Printed starting loyalty 5 (CR 113.3c). Color red.
+//! Printed starting loyalty 4 (CR 113.3c). Color red.
 //!
 //! Loyalty abilities (CR 606):
 //! * `+1`: Chandra deals 2 damage to any target.
@@ -44,7 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

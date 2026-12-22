@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Invasion of Tolvada // The Broken Sky — `{3}{W}{B}` Battle — Siege.
-//! Front (Siege, 4 defense counters): When this Siege enters, return target
+//! Front (Siege, 5 defense counters): When this Siege enters, return target
 //! nonbattle permanent card from your graveyard to the battlefield.
 //! Back (Enchantment): Creature tokens you control get +1/+0 and have
 //! lifelink. At the beginning of your end step, create a 1/1 white and
@@ -68,7 +68,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 4,
+                count: 5,
             })
             .with_transform_back(back)
             // ETB trigger: return target nonbattle permanent card from graveyard

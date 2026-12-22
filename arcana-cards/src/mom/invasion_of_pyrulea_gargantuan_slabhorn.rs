@@ -55,8 +55,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::green() | ColorSet::blue(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(7)),
-            toughness: Some(PtValue::Fixed(7)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
             keywords: vec![
                 KeywordAbility::Trample,
                 KeywordAbility::Ward(ManaCost::parse("{2}").expect("valid cost")),
@@ -70,7 +70,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 5,
+                count: 4,
             })
             .with_transform_back(back)
             // "When this Siege enters, scry 3, then reveal the top card of your library.

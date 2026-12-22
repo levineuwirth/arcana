@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Ajani, Sleeper Agent — `{1}{G}{G/W/P}{W}` Legendary Planeswalker — Ajani,
-//! starting loyalty 3. Colors G/W.
+//! starting loyalty 4. Colors G/W.
 //!
 //! +1: Reveal the top card of your library. If it's a creature or planeswalker
 //!   card, put it into your hand. Otherwise, you may put it on the bottom.
@@ -20,7 +20,7 @@
 //!   (script::opponents).
 //!
 //! Compleated ({G/W/P}) is a casting/ETB-loyalty modifier not modeled by the
-//! demonstrated surface; the printed starting loyalty (3) is recorded.
+//! demonstrated surface; the printed starting loyalty (4) is recorded.
 
 use arcana_core::effects::{Effect, EmblemDefinition};
 use arcana_core::mana::ManaCost;
@@ -55,7 +55,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(3),
+        loyalty: Some(4),
         ..Default::default()
     };
 

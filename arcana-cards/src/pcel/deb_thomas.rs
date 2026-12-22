@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Deb Thomas — `{3}{R}` Legendary Planeswalker — Deb, starting loyalty 4.
+//! Deb Thomas — `{3}{R}` Legendary Planeswalker — Deb, starting loyalty 3.
 //!
 //! Static/triggered:
 //! * "Whenever an Employee enters under your control, put a loyalty counter on
@@ -46,7 +46,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(4),
+        loyalty: Some(3),
         ..Default::default()
     };
 

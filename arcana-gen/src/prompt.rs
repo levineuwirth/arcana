@@ -667,9 +667,39 @@ fn card_spec(card: &Card) -> String {
     if let (Some(p), Some(t)) = (card.front_power(), card.front_toughness()) {
         lines.push(format!("Power/Toughness: {p}/{t}"));
     }
+    // Without these two lines the model guessed: 122 of some 300
+    // planeswalkers and 31 of 36 battles were landed with a wrong number.
+    if let Some(loyalty) = card.front_loyalty() {
+        lines.push(format!("Loyalty: {loyalty}"));
+    }
+    if let Some(defense) = card.front_defense() {
+        lines.push(format!("Defense: {defense}"));
+    }
     let colors = card.front_colors();
     if !colors.is_empty() {
         lines.push(format!("Colors: {}", colors.join(", ")));
+    }
+    // The other face's own cost, power, toughness, loyalty and colors: the
+    // lines above are the front face's, and a back face copied from them was
+    // wrong on some 180 double-faced cards.
+    if let Some(face) = card.second_face() {
+        let mut facts = vec![format!("Other face: {}", face.name)];
+        if let Some(cost) = face.mana_cost.as_deref().filter(|c| !c.is_empty()) {
+            facts.push(format!("mana cost {cost}"));
+        }
+        if let Some(type_line) = &face.type_line {
+            facts.push(format!("type line {type_line}"));
+        }
+        if let (Some(p), Some(t)) = (&face.power, &face.toughness) {
+            facts.push(format!("power/toughness {p}/{t}"));
+        }
+        if let Some(loyalty) = &face.loyalty {
+            facts.push(format!("loyalty {loyalty}"));
+        }
+        if let Some(colors) = &face.colors {
+            facts.push(if colors.is_empty() { "colorless".into() } else { format!("colors {}", colors.join(", ")) });
+        }
+        lines.push(facts.join("; "));
     }
     if !card.keywords.is_empty() {
         lines.push(format!(
@@ -1246,7 +1276,7 @@ fn user_mdfc_creature(card: &Card) -> String {
 For MVP: build the front (main) face fully — name, mana_cost, colors, types, subtypes, P/T, abilities — exactly as you'd build a normal creature/spell. Attach a back face via `with_mdfc_back`. If the back face is a land or a permanent type other than instant/sorcery, set `spell_ability: None`. If the back face is instant/sorcery, give it a SpellAbilityDef like a normal spell.
 
 ENGINE STATUS — back-face resolution now works:
-- A back face that is a PERMANENT (creature / land / planeswalker) resolves onto the battlefield with the BACK face's full characteristics (P/T, type line, colors, keywords; planeswalker backs enter with their printed `loyalty: Some(N)` as loyalty counters). Author the back `characteristics` completely. Land backs are played via the land drop (`PlayLand {{ mdfc_back: true }}`), non-land permanent backs are cast via `CastModifier::MdfcBack`.
+- A back face that is a PERMANENT (creature / land / planeswalker) resolves onto the battlefield with the BACK face's full characteristics (P/T, type line, colors, keywords; planeswalker backs enter with their printed `loyalty: Some(N)` as loyalty counters). Author the back `characteristics` completely, with the cost, colors, P/T and loyalty of the spec's `Other face` line. Land backs are played via the land drop (`PlayLand {{ mdfc_back: true }}`), non-land permanent backs are cast via `CastModifier::MdfcBack`.
 - A back face that is an instant/sorcery resolves its `spell_ability` then goes to the graveyard, like a normal spell.
 - The back face's own ACTIVATED abilities work via `face_gate: Some(1)` on each ActivatedAbilityDef (front-face activated abilities take `face_gate: Some(0)` or `None`).
 - Back-face TRIGGERED abilities: put them on the one CardDefinition and gate each to the back face with `.with_trigger_face_gate(trigger_id, 1)` (an MDFC back resolves as a permanent showing face 1). Front-face triggers take `with_trigger_face_gate(id, 0)` or no gate if shared. Build both faces' static characteristics regardless.
@@ -1272,7 +1302,7 @@ fn user_transform_creature(card: &Card) -> String {
 
 ENGINE STATUS — transform primitives are in place:
 - Build the FRONT face fully on the CardDefinition (name, mana_cost, colors, types, subtypes, P/T, abilities) exactly as a normal creature. The front-face name is the registered base name (Scryfall's combined \"Front // Back\" is split — register the FRONT name only).
-- Declare the BACK face with `.with_transform_back(CardFace {{ name, characteristics, spell_ability: None }})`. The back `characteristics` is the full back-face sheet: name, type line (`TypeLine::CREATURE`/`PLANESWALKER`/etc.), colors, P/T (or, for a planeswalker back, `loyalty: Some(N)`), and any keywords. `spell_ability` is always `None` (the back is a permanent face, never cast).
+- Declare the BACK face with `.with_transform_back(CardFace {{ name, characteristics, spell_ability: None }})`. The back `characteristics` is the full back-face sheet: name, type line (`TypeLine::CREATURE`/`PLANESWALKER`/etc.), colors, P/T (or, for a planeswalker back, `loyalty: Some(N)`), and any keywords — each exactly as the spec's `Other face` line gives it, never copied from the front face. `spell_ability` is always `None` (the back is a permanent face, never cast).
 - TRANSFORM the permanent with `Effect::Transform {{ target }}`. This swaps the live characteristics to the back face (and, for a planeswalker back, seeds starting loyalty automatically). Calling it again swaps back to the front — so a werewolf's two triggers (front->back, back->front) both use `Effect::Transform`.
 - FACE-GATE the directional triggers/abilities: an ability that should only be active on a particular face takes `face_gate: Some(0)` (front) or `Some(1)` (back) on its ActivatedAbilityDef. Triggered abilities that only exist on one face: author them and note the face in a comment.
 
@@ -1520,7 +1550,7 @@ let chars = Characteristics {{
 reg.register(
     CardDefinition::new(name, chars)
         .with_enters_with(EntersWithSpec::Counters {{
-            kind: CounterKind::Defense, count: N,
+            kind: CounterKind::Defense, count: N, // the spec's `Defense` value
         }})
         // Any printed ETB or other triggers authored as usual.
 )
@@ -2603,6 +2633,7 @@ mod tests {
                     power: Some("4".into()),
                     toughness: Some("3".into()),
                     loyalty: None,
+                    defense: None,
                     colors: Some(vec!["R".into()]),
                 },
                 CardFace {
@@ -2613,6 +2644,7 @@ mod tests {
                     power: None,
                     toughness: None,
                     loyalty: None,
+                    defense: None,
                     colors: Some(vec!["R".into()]),
                 },
             ]);
@@ -2624,6 +2656,42 @@ mod tests {
             p.user.contains("When Cleaver Titan enters"),
             "front-face text must surface in the prompt"
         );
+    }
+
+    /// The spec gives every number the model must transcribe (A1.5fr).
+    #[test]
+    fn spec_gives_loyalty_defense_and_the_other_face() {
+        use crate::scryfall::CardFace;
+        let face = |name: &str| CardFace {
+            name: name.into(),
+            mana_cost: None,
+            type_line: Some("Creature — Werewolf".into()),
+            oracle_text: None,
+            power: Some("3".into()),
+            toughness: Some("3".into()),
+            loyalty: None,
+            defense: None,
+            colors: Some(vec!["R".into()]),
+        };
+        let walker = card_spec(&mk_card(|c| c.loyalty = Some("3".into())));
+        assert!(walker.contains("\nLoyalty: 3\n"), "{walker}");
+        // A battle's defense is on its front face.
+        let battle = card_spec(&mk_card(|c| {
+            c.layout = "transform".into();
+            c.card_faces = Some(vec![CardFace { defense: Some("4".into()), ..face("Invasion") }, face("Back")]);
+        }));
+        assert!(battle.contains("\nDefense: 4\n"), "{battle}");
+        let werewolf = card_spec(&mk_card(|c| {
+            c.power = Some("2".into());
+            c.toughness = Some("2".into());
+            c.card_faces = Some(vec![face("Kruin Outlaw"), face("Terror of Kruin Pass")]);
+        }));
+        assert!(werewolf.contains("Power/Toughness: 2/2\n"), "{werewolf}");
+        assert!(werewolf.contains(
+            "\nOther face: Terror of Kruin Pass; type line Creature — Werewolf; power/toughness 3/3; colors R\n"
+        ), "{werewolf}");
+        let plain = card_spec(&mk_card(|_| {}));
+        assert!(!plain.contains("Loyalty") && !plain.contains("Defense") && !plain.contains("Other face"), "{plain}");
     }
 
     // --- Wave-1 shapes ----------------------------------------------

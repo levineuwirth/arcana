@@ -7,7 +7,7 @@
 //!   its controller pays {3}.
 //! - Disturb {2}{U}: not in usable keyword surface; omitted.
 //!
-//! Back face (Benevolent Geist): Flying 2/1 Spirit Wizard.
+//! Back face (Benevolent Geist): Flying 2/2 Spirit Wizard.
 //! - Noncreature spells you control can't be countered. (static ability —
 //!   GAP: "can't be countered" static replacement not modeled.)
 //! - If Benevolent Geist would be put into a graveyard from anywhere, exile
@@ -51,7 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Benevolent Geist — Flying 2/1 Spirit Wizard.
+    // Back face: Benevolent Geist — Flying 2/2 Spirit Wizard.
     let back_name = reg.interner_mut().intern("Benevolent Geist");
     let spirit_sub = reg.interner_mut().intern("Spirit");
     let wizard_sub2 = reg.interner_mut().intern("Wizard");
@@ -68,7 +68,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             subtypes: back_subtypes,
             supertypes: SupertypeSet::default(),
             power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(1)),
+            toughness: Some(PtValue::Fixed(2)),
             keywords: vec![KeywordAbility::Flying],
             ..Default::default()
         },

@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Mr. Monopoly, On the Go — `{3}{R}` legendary planeswalker, starting loyalty 4.
+//! Mr. Monopoly, On the Go — `{3}{R}` legendary planeswalker, starting loyalty 5.
 //!
 //! 0: Roll a six-sided die. Put a number of loyalty counters on Mr.
 //!    Monopoly equal to the result (die roll + dynamic loyalty add — GAP).
@@ -40,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(4),
+        loyalty: Some(5),
         ..Default::default()
     };
 

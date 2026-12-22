@@ -67,6 +67,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
             subtypes: back_subtypes,
             keywords: vec![KeywordAbility::Haste],
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(7)),
             ..Default::default()
         },
         spell_ability: None,

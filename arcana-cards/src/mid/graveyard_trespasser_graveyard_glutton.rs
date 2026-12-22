@@ -72,8 +72,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             subtypes: back_subtypes,
             // GAP: Ward—Discard a card — non-mana ward not expressible
             keywords: vec![],
-            power: Some(PtValue::Fixed(6)),
-            toughness: Some(PtValue::Fixed(6)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
             ..Default::default()
         },
         spell_ability: None,

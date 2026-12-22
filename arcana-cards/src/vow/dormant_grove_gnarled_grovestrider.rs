@@ -59,8 +59,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(4)),
-            toughness: Some(PtValue::Fixed(7)),
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(6)),
             keywords: vec![KeywordAbility::Vigilance],
             ..Default::default()
         },

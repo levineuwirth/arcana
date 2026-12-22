@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Nissa of Shadowed Boughs — `{2}{B}{G}` Legendary Planeswalker — Nissa.
-//! Printed starting loyalty 3 (CR 113.3c). Colors B/G.
+//! Printed starting loyalty 4 (CR 113.3c). Colors B/G.
 //!
 //! Landfall trigger (CR 603): "Whenever a land you control enters, put a
 //! loyalty counter on Nissa." — a triggered ability (not a loyalty
@@ -55,7 +55,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(3),
+        loyalty: Some(4),
         ..Default::default()
     };
 

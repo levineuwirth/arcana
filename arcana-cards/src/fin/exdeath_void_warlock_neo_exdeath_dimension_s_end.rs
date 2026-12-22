@@ -10,7 +10,7 @@
 //! Back face: Legendary Creature — Spirit Avatar, Trample.
 //! Neo Exdeath's power is equal to the number of permanent cards in your graveyard.
 //! GAP: Back-face dynamic power (equal to number of permanent cards in graveyard) is a
-//! continuous effect layer modification, not modeled — back face registers 0/0 P/T as a
+//! continuous effect layer modification, not modeled — back face registers 0/3 P/T as a
 //! placeholder.
 //! GAP: Back-face-only triggered ability not modeled.
 //! The "if there are six or more permanent cards in your graveyard, transform" clause is a
@@ -69,7 +69,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             keywords: vec![KeywordAbility::Trample],
             // GAP: power is dynamic (equal to number of permanent cards in graveyard).
             power: Some(PtValue::Fixed(0)),
-            toughness: Some(PtValue::Fixed(0)),
+            toughness: Some(PtValue::Fixed(3)),
             ..Default::default()
         },
         spell_ability: None,

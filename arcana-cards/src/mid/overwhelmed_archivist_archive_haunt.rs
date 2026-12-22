@@ -6,7 +6,7 @@
 //! Front (Overwhelmed Archivist):
 //!   When this creature enters, draw a card, then discard a card.
 //!   Disturb {3}{U}.
-//! Back (Archive Haunt): Creature — Spirit Wizard (3/2)
+//! Back (Archive Haunt): Creature — Spirit Wizard (2/1)
 //!   Flying
 //!   Whenever this creature attacks, draw a card, then discard a card.
 //!   If Archive Haunt would be put into a graveyard from anywhere, exile it instead.
@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Archive Haunt — Creature — Spirit Wizard, 3/2, Flying.
+    // Back face: Archive Haunt — Creature — Spirit Wizard, 2/1, Flying.
     let back_name = reg.interner_mut().intern("Archive Haunt");
     let spirit = reg.interner_mut().intern("Spirit");
     let wizard_b = reg.interner_mut().intern("Wizard");
@@ -61,8 +61,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::blue(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(2)),
+            power: Some(PtValue::Fixed(2)),
+            toughness: Some(PtValue::Fixed(1)),
             keywords: vec![KeywordAbility::Flying],
             ..Default::default()
         },

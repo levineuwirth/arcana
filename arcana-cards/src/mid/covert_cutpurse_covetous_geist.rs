@@ -7,7 +7,7 @@
 //!   was dealt damage this turn.
 //! - Disturb {4}{B} — not in the usable keyword surface; omitted.
 //!
-//! Back face (Covetous Geist): Flying, deathtouch 2/1 Spirit Rogue.
+//! Back face (Covetous Geist): Flying, deathtouch 2/2 Spirit Rogue.
 //! - If Covetous Geist would be put into a graveyard from anywhere, exile it
 //!   instead (ExileInsteadOfDying replacement, installed on transform-to-back and
 //!   on entering as the back face via Disturb).
@@ -54,7 +54,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Covetous Geist — Flying, Deathtouch 2/1 Spirit Rogue
+    // Back face: Covetous Geist — Flying, Deathtouch 2/2 Spirit Rogue
     let back_name = reg.interner_mut().intern("Covetous Geist");
     let spirit_sub = reg.interner_mut().intern("Spirit");
     let rogue_sub2 = reg.interner_mut().intern("Rogue");
@@ -71,7 +71,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             subtypes: back_subtypes,
             supertypes: SupertypeSet::default(),
             power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(1)),
+            toughness: Some(PtValue::Fixed(2)),
             keywords: vec![KeywordAbility::Flying, KeywordAbility::Deathtouch],
             ..Default::default()
         },

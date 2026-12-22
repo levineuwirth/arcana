@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Jiang Yanggu — `{4}{G}` Legendary Planeswalker — Yanggu. Starting loyalty 3.
+//! Jiang Yanggu — `{4}{G}` Legendary Planeswalker — Yanggu. Starting loyalty 4.
 //!
 //! +1: Target creature gets +2/+2 until end of turn.
 //! −1: If you don't control a creature named Mowu, create Mowu, a legendary
@@ -45,7 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(3),
+        loyalty: Some(4),
         ..Default::default()
     };
 

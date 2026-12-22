@@ -12,7 +12,7 @@
 //!        an exile-and-return-transformed effect which is not in the engine);
 //!        the Cat-death trigger is not modeled.
 //!
-//! Back: Legendary Planeswalker — Ajani (starting loyalty 4 — inferred from oracle)
+//! Back: Legendary Planeswalker — Ajani (starting loyalty 3)
 //!   +2: Put a +1/+1 counter on each Cat you control.
 //!   0: Create a 2/1 white Cat Warrior creature token. When you do, if you control
 //!      a red permanent other than Ajani, he deals damage equal to the number of
@@ -78,12 +78,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::white(),
+            colors: ColorSet::white() | ColorSet::red(),
             types: TypeLine::PLANESWALKER.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            // Starting loyalty 4 (oracle: printed as 4 on the card back)
-            loyalty: Some(4),
+            // Starting loyalty 3
+            loyalty: Some(3),
             ..Default::default()
         },
         spell_ability: None,

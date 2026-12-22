@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Tasha, Unholy Archmage — `{2}{U}{B}` Legendary Planeswalker — Tasha,
-//! starting loyalty 3.
+//! starting loyalty 4.
 //!
 //! Oracle text:
 //! * `+1`: Until your next turn, whenever a creature attacks you or
@@ -56,7 +56,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(3),
+        loyalty: Some(4),
         ..Default::default()
     };
 

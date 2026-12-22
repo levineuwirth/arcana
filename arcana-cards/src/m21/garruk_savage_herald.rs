@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Garruk, Savage Herald — `{4}{G}{G}` legendary planeswalker, starting loyalty 4.
+//! Garruk, Savage Herald — `{4}{G}{G}` legendary planeswalker, starting loyalty 5.
 //! Subtype Garruk; mono-green.
 //!
 //! Loyalty abilities:
@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(4),
+        loyalty: Some(5),
         ..Default::default()
     };
 

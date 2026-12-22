@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Jace, Arcane Strategist — `{4}{U}{U}` Legendary Planeswalker — Jace,
-//! starting loyalty 5.
+//! starting loyalty 4.
 //!
 //! Whenever you draw your second card each turn, put a +1/+1 counter on target
 //!   creature you control.
@@ -44,7 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

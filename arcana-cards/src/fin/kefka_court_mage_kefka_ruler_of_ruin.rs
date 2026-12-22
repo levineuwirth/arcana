@@ -64,8 +64,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             subtypes: back_subs,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            power: Some(PtValue::Fixed(4)),
-            toughness: Some(PtValue::Fixed(5)),
+            power: Some(PtValue::Fixed(5)),
+            toughness: Some(PtValue::Fixed(7)),
             keywords: vec![KeywordAbility::Flying],
             // GAP: back-face-only triggered ability "whenever an opponent loses life
             // during your turn, you draw that many cards" not modeled.

@@ -4,7 +4,7 @@
 //!
 //! Front face: {2}{G}{W} Battle — Siege (G, W)
 //! When this Siege enters, put a +1/+1 counter on each creature you control.
-//! Defense: 6 (printed defense counters)
+//! Defense: 5 (printed defense counters)
 //!
 //! Back face: Creature — Dryad
 //! Ward {2}
@@ -72,7 +72,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_transform_back(back)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 6,
+                count: 5,
             })
             // ETB: put a +1/+1 counter on each creature you control.
             .with_triggered_ability(TriggeredAbilityDef {

@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Ral Zarek — `{2}{U}{R}` Legendary Planeswalker — Ral, starting loyalty 3.
+//! Ral Zarek — `{2}{U}{R}` Legendary Planeswalker — Ral, starting loyalty 4.
 //! Blue-red.
 //!
 //! Oracle:
@@ -44,7 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(3),
+        loyalty: Some(4),
         ..Default::default()
     };
 

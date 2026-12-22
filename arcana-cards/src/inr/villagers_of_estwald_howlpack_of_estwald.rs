@@ -4,7 +4,7 @@
 //! Front: 2/3.
 //!   At the beginning of each upkeep, if no spells were cast last turn, transform.
 //! ---
-//! Back (Howlpack of Estwald): Werewolf 5/5.
+//! Back (Howlpack of Estwald): Werewolf 4/6.
 //!   At the beginning of each upkeep, if a player cast two or more spells last turn,
 //!   transform this creature.
 
@@ -54,8 +54,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subs,
-            power: Some(PtValue::Fixed(5)),
-            toughness: Some(PtValue::Fixed(5)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(6)),
             keywords: vec![],
             ..Default::default()
         },

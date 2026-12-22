@@ -6,7 +6,7 @@
 //!   Vigilance.
 //!   This creature can block an additional creature each combat.
 //!   {6}{G}: Transform this creature.
-//! Back face: Fibrous Entangler — Creature — Eldrazi Werewolf, 2/4 (G).
+//! Back face: Fibrous Entangler — Creature — Eldrazi Werewolf, 4/6 (colorless).
 //!   Vigilance.
 //!   This creature must be blocked if able.
 //!   This creature can block an additional creature each combat.
@@ -56,11 +56,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::green(),
+            colors: ColorSet::colorless(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(6)),
             keywords: vec![KeywordAbility::Vigilance],
             ..Default::default()
         },

@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Invasion of Tarkir // Defiant Thundermaw — `{1}{R}` Battle — Siege with 6 defense counters.
+//! Invasion of Tarkir // Defiant Thundermaw — `{1}{R}` Battle — Siege with 5 defense counters.
 //! Front: When this Siege enters, reveal any number of Dragon cards from your hand.
 //!   When you do, deals X+2 damage to any other target, where X = cards revealed.
 //! Back face: Defiant Thundermaw — Creature — Dragon with Flying, Trample.
@@ -57,8 +57,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             keywords: vec![KeywordAbility::Flying, KeywordAbility::Trample],
-            power: Some(PtValue::Fixed(5)),
-            toughness: Some(PtValue::Fixed(5)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
             ..Default::default()
         },
         spell_ability: None,
@@ -72,7 +72,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_transform_back(back)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 6,
+                count: 5,
             })
             // GAP: front battle ETB "reveal Dragon cards, deal X+2 damage" — reveal count
             //      not expressible (player choice over hand).

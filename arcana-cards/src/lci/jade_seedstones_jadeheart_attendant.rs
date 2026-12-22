@@ -58,8 +58,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::green(),
             types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
             subtypes: back_subs,
-            power: Some(PtValue::Fixed(4)),
-            toughness: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(7)),
+            toughness: Some(PtValue::Fixed(7)),
             ..Default::default()
         },
         spell_ability: None,

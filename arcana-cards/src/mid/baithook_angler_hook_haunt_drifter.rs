@@ -58,8 +58,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::blue(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(1)),
+            power: Some(PtValue::Fixed(1)),
+            toughness: Some(PtValue::Fixed(2)),
             keywords: vec![KeywordAbility::Flying],
             // GAP: back-face-only replacement ability not modeled
             // ("If this would be put into a graveyard, exile it instead")

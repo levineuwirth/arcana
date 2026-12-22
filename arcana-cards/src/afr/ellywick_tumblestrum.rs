@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Ellywick Tumblestrum — `{2}{G}{G}` Legendary Planeswalker — Ellywick,
-//! starting loyalty 5. Colors G.
+//! starting loyalty 4. Colors G.
 //!
 //! +1: Venture into the dungeon (`Effect::Venture`).
 //! −2: Look at the top six cards of your library; you may reveal a creature card
@@ -40,7 +40,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

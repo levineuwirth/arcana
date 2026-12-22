@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Oko, the Ringleader — `{2}{G}{U}` legendary planeswalker, starting
-//! loyalty 4. Subtype Oko, colors green + blue.
+//! loyalty 3. Subtype Oko, colors green + blue.
 //!
 //! Oracle text:
 //! * At the beginning of combat on your turn, Oko becomes a copy of up
@@ -73,7 +73,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(4),
+        loyalty: Some(3),
         ..Default::default()
     };
 

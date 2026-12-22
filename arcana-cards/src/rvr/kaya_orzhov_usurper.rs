@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Kaya, Orzhov Usurper — `{1}{W}{B}` Legendary Planeswalker — Kaya,
-//! starting loyalty 4.
+//! starting loyalty 3.
 //!
 //! +1: Exile up to two target cards from a single graveyard. You gain 2
 //!     life if at least one creature card was exiled this way.
@@ -37,7 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(4),
+        loyalty: Some(3),
         ..Default::default()
     };
 

@@ -8,7 +8,7 @@
 //!   (GAP: "until end of turn, you don't lose this mana as steps and phases end" not modeled.)
 //!   Daybound (GAP: day/night cycle not modeled.)
 //!
-//! Back (Lord of the Ulvenwald, 5/5 Werewolf):
+//! Back (Lord of the Ulvenwald, 3/3 Werewolf):
 //!   Other Wolves and Werewolves you control get +1/+1. (GAP: back-face-only static anthem not modeled.)
 //!   Whenever this creature attacks, add {R} or {G}. (shared trigger — see above)
 //!   Nightbound (GAP: day/night cycle not modeled.)
@@ -55,8 +55,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::red() | ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(5)),
-            toughness: Some(PtValue::Fixed(5)),
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(3)),
             ..Default::default()
         },
         spell_ability: None,

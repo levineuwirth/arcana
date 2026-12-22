@@ -17,7 +17,6 @@
 //! is authored as a generic mana-cost activation.
 //! GAP: back-face attack trigger "put a +1/+1 counter on each tapped creature you
 //! control" not modeled (back-face-only triggered ability not auto-installed).
-//! GAP: back-face P/T not printed in Scryfall data; best-effort 5/5.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::mana::ManaCost;
@@ -69,7 +68,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::white() | ColorSet::blue(),
+            colors: ColorSet::colorless(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),

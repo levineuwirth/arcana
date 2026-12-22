@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Occupation of Kulrath — `{1}{R}` red Battle — Control Point.
-//! Enters with 3 defense counters.
+//! Enters with 2 defense counters.
 //! When this battle enters, you may discard a card. If you do, draw a card.
 //! {T}: Add {R}.
 //!
@@ -42,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 3,
+                count: 2,
             })
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,

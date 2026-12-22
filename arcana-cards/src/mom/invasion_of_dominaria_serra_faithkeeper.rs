@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Invasion of Dominaria // Serra Faithkeeper — `{2}{W}` Battle — Siege
-//! with 4 defense counters (front) / Angel creature (back).
+//! with 5 defense counters (front) / Angel creature (back).
 //!
 //! Front face (Invasion of Dominaria):
 //!   (As a Siege enters, choose an opponent to protect it. You and others
@@ -68,7 +68,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_transform_back(back)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 4,
+                count: 5,
             })
             // ETB trigger: gain 4 life and draw a card.
             .with_triggered_ability(TriggeredAbilityDef {

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Grand Master of Flowers — `{2}{W}{W}` Legendary Planeswalker — Bahamut,
-//! starting loyalty 5 — colors W.
+//! starting loyalty 3 — colors W.
 //!
 //! Oracle text:
 //! * Static: As long as Grand Master of Flowers has 7 or more loyalty
@@ -52,7 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(3),
         ..Default::default()
     };
 

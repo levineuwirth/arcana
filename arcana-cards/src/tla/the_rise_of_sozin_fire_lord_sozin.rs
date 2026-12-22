@@ -9,7 +9,7 @@
 //!   four cards with that name and exile them. Then that player shuffles.
 //! III — Exile this Saga, then return it to the battlefield transformed under your control.
 //!
-//! Back face (Fire Lord Sozin — Legendary Creature — Human Noble, 4/4):
+//! Back face (Fire Lord Sozin — Legendary Creature — Human Noble, 5/5):
 //! Menace, firebending 3 (Whenever this creature attacks, add {R}{R}{R}.)
 //! Whenever Fire Lord Sozin deals combat damage to a player, you may pay {X}. When you do,
 //!   put any number of target creature cards with total mana value X or less from that
@@ -58,7 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face — Fire Lord Sozin (Legendary Creature — Human Noble, 4/4)
+    // Back face — Fire Lord Sozin (Legendary Creature — Human Noble, 5/5)
     let back_name = reg.interner_mut().intern("Fire Lord Sozin");
     let human_sub = reg.interner_mut().intern("Human");
     let noble_sub = reg.interner_mut().intern("Noble");
@@ -74,8 +74,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            power: Some(PtValue::Fixed(4)),
-            toughness: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(5)),
+            toughness: Some(PtValue::Fixed(5)),
             keywords: vec![KeywordAbility::Menace],
             ..Default::default()
         },

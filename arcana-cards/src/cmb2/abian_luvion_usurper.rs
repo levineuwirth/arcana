@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Abian, Luvion Usurper — `{5}{R}{G}` Legendary Planeswalker — Abian,
-//! starting loyalty 20.
+//! starting loyalty 5.
 //!
 //! As Abian, Luvion Usurper enters, you become Abian. (Your life total becomes
 //! equal to their loyalty. You can activate the loyalty abilities by spending
@@ -51,7 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(20),
+        loyalty: Some(5),
         ..Default::default()
     };
 

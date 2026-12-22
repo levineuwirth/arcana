@@ -20,8 +20,8 @@
 //! SelfTransforms{to_face:Some(1)} trigger via OptionalPayment { Discard(1) →
 //! TutorToHand(land or battle) }. Trample is intrinsic on the back-face chars.
 //!
-//! Defense counter count: 4 (as printed on Invasion of Ergamon).
-//! Back face P/T: 4/4 (as printed on Truga Cliffcharger).
+//! Defense counter count: 5 (as printed on Invasion of Ergamon).
+//! Back face P/T: 3/4 (as printed on Truga Cliffcharger).
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{CommodityToken, Effect, KeywordAbility};
@@ -63,7 +63,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::red() | ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(3)),
             toughness: Some(PtValue::Fixed(4)),
             keywords: vec![KeywordAbility::Trample],
             ..Default::default()
@@ -75,7 +75,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 4,
+                count: 5,
             })
             .with_transform_back(back)
             // Front ETB: create Treasure, then may discard → draw.

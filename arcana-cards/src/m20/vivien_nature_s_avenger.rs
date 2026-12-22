@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Vivien, Nature's Avenger — `{4}{G}{G}` Legendary Planeswalker — Vivien.
-//! Starting loyalty 4 (oracle).
+//! Starting loyalty 3 (oracle).
 //!
 //! +1: Put three +1/+1 counters on up to one target creature.
 //! −1: Reveal cards from the top of your library until you reveal a creature
@@ -38,7 +38,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(4),
+        loyalty: Some(3),
         ..Default::default()
     };
 

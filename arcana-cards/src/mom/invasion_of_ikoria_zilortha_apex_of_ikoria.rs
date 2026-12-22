@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: MIT
 //! Invasion of Ikoria // Zilortha, Apex of Ikoria
 //!
-//! Front face: `{X}{G}{G}` Battle — Siege (green) with 7 defense counters.
+//! Front face: `{X}{G}{G}` Battle — Siege (green) with 6 defense counters.
 //! ETB: search your library and/or graveyard for a non-Human creature card with
 //! mana value X or less and put it onto the battlefield. If you search your library,
 //! shuffle.
 //!
-//! Back face: Legendary Creature — Dinosaur (5/5), Reach.
+//! Back face: Legendary Creature — Dinosaur (8/8), Reach.
 //! For each non-Human creature you control, you may have that creature assign its
 //! combat damage as though it weren't blocked.
 //!
@@ -61,8 +61,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::CREATURE.into(),
         subtypes: back_subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        power: Some(PtValue::Fixed(5)),
-        toughness: Some(PtValue::Fixed(5)),
+        power: Some(PtValue::Fixed(8)),
+        toughness: Some(PtValue::Fixed(8)),
         keywords: vec![KeywordAbility::Reach],
         ..Default::default()
     };
@@ -76,7 +76,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 7,
+                count: 6,
             })
             .with_transform_back(back)
             .with_triggered_ability(TriggeredAbilityDef {

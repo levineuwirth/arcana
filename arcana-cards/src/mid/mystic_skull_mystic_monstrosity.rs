@@ -22,7 +22,7 @@ use arcana_core::registry::{
     CardFace, CardRegistry,
 };
 use arcana_core::state::GameState;
-use arcana_core::types::{CardId, ColorSet, ManaColor, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, ManaColor, SubtypeSet, TypeLine, PtValue};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Mystic Skull");
@@ -46,6 +46,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::colorless(),
             types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE).into(),
             subtypes: back_subtypes,
+            power: Some(PtValue::Fixed(5)),
+            toughness: Some(PtValue::Fixed(6)),
             ..Default::default()
         },
         spell_ability: None,

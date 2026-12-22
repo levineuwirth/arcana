@@ -9,7 +9,7 @@
 //!   Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
 //!     GAP: Daybound keyword / day-night cycle not modeled.
 //!
-//! Back face: Creature — Werewolf, 5/5.
+//! Back face: Creature — Werewolf, 3/4.
 //!   {T}: Add two mana of any one color.
 //!     "any one color" is modeled as five back-face (face_gate 1) {T} mana
 //!     abilities, each producing TWO mana of one color.
@@ -65,8 +65,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet::default(),
-            power: Some(PtValue::Fixed(5)),
-            toughness: Some(PtValue::Fixed(5)),
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(4)),
             keywords: vec![],
             ..Default::default()
         },

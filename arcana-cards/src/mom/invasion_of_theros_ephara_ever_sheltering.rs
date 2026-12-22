@@ -2,11 +2,11 @@
 // SPDX-License-Identifier: MIT
 //! Invasion of Theros // Ephara, Ever-Sheltering
 //!
-//! Front face: `{2}{W}` Battle — Siege, enters with 6 defense counters.
+//! Front face: `{2}{W}` Battle — Siege, enters with 4 defense counters.
 //! When this Siege enters, search your library for an Aura, God, or Demigod card,
 //! reveal it, put it into your hand, then shuffle.
 //!
-//! Back face: Ephara, Ever-Sheltering — Legendary Enchantment Creature — God (5/7).
+//! Back face: Ephara, Ever-Sheltering — Legendary Enchantment Creature — God (4/4).
 //! Ephara has lifelink and indestructible as long as you control at least three
 //! other enchantments. (GAP: conditional keyword grant — continuous-effect engine debt.)
 //! "Whenever another enchantment you control enters, draw a card" — wired as a face-gated
@@ -56,12 +56,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::white(),
+            colors: ColorSet::white() | ColorSet::blue(),
             types: TypeLine(TypeLine::ENCHANTMENT | TypeLine::CREATURE),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            power: Some(PtValue::Fixed(5)),
-            toughness: Some(PtValue::Fixed(7)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
             // GAP: lifelink + indestructible while controlling 3+ other enchantments
             // (static conditional keyword — continuous-effect engine subsystem deferred)
             ..Default::default()
@@ -73,7 +73,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         CardDefinition::new(name, chars)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 6,
+                count: 4,
             })
             .with_transform_back(back)
             .with_triggered_ability(TriggeredAbilityDef {

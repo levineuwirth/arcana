@@ -6,7 +6,7 @@
 //!   (As this Saga enters and after your draw step, add a lore counter.)
 //!   I, II — Target creature you control gets +1/+1 and gains flying until end of turn.
 //!   III — Exile this Saga, then return it to the battlefield transformed under your control.
-//! Back face (Imperial Moth): Enchantment Creature — Insect, 4/4, Flying.
+//! Back face (Imperial Moth): Enchantment Creature — Insect, 2/4, Flying.
 //!
 //! # Notes / GAPs
 //! - Chapters I and II share the same payload (pump +1/+1 and grant flying until end of turn
@@ -14,7 +14,7 @@
 //! - Chapter III "Exile this Saga, then return it transformed" is modeled as a self-transform
 //!   to the back face (the documented transform path; the engine's final-chapter sacrifice SBA
 //!   handles cleanup otherwise).
-//! - Back face P/T is the printed 4/4 (Imperial Moth).
+//! - Back face P/T is the printed 2/4 (Imperial Moth).
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::Duration;
@@ -49,7 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Imperial Moth — Enchantment Creature — Insect, 4/4, Flying.
+    // Back face: Imperial Moth — Enchantment Creature — Insect, 2/4, Flying.
     let back_name = reg.interner_mut().intern("Imperial Moth");
     let mut back_subtypes = SubtypeSet::default();
     back_subtypes.0.insert(insect);
@@ -60,7 +60,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::white(),
             types: TypeLine(TypeLine::ENCHANTMENT | TypeLine::CREATURE),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(2)),
             toughness: Some(PtValue::Fixed(4)),
             keywords: vec![KeywordAbility::Flying],
             ..Default::default()

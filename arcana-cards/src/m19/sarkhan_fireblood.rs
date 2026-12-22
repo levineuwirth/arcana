@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Sarkhan, Fireblood — `{1}{R}{R}` Legendary Planeswalker — Sarkhan.
-//! Starting loyalty inferred 4.
+//! Starting loyalty 3.
 //! +1: You may discard a card. If you do, draw a card.
 //! +1: Add two mana in any combination of colors. Spend this mana only to
 //!   cast Dragon spells.
@@ -42,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(4),
+        loyalty: Some(3),
         ..Default::default()
     };
 

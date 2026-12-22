@@ -7,7 +7,7 @@
 //! - Whenever you cast an instant or sorcery spell, create a 1/1 blue Human Wizard creature token.
 //!   Then if you control three or more Wizards, transform this creature.
 //!
-//! Back face (Final Iteration): Eldrazi Insect, Flying, 5/4.
+//! Back face (Final Iteration): Eldrazi Insect, Flying, 6/5.
 //! - GAP: "Wizards you control get +2/+1 and have flying" is a static continuous
 //!   anthem (filtered pump + filtered keyword grant). It could be installed via
 //!   ContinuousEffect on transform, but is left GAP'd here pending the static-on-
@@ -65,12 +65,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::blue(),
+            colors: ColorSet::colorless(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             keywords: vec![KeywordAbility::Flying],
-            power: Some(PtValue::Fixed(5)),
-            toughness: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(6)),
+            toughness: Some(PtValue::Fixed(5)),
             ..Default::default()
         },
         spell_ability: None,

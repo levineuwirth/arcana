@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Inzerva, Master of Insights — `{1}{2/U}{2/R}` Legendary Planeswalker —
-//! Inzerva, starting loyalty 5. Colors R/U.
+//! Inzerva, starting loyalty 4. Colors R/U.
 //!
 //! +2: Draw two cards, then discard a card.
 //! −2: Look at the top two cards of each other player's library, then put any
@@ -43,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

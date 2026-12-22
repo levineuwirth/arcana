@@ -5,7 +5,7 @@
 //! Front face: `{2}{R}` Creature — Human Werewolf 3/2 with Trample.
 //! Daybound (If a player casts no spells during their own turn, it becomes night next turn.)
 //!
-//! Back face: Creature — Werewolf 3/2 with Trample.
+//! Back face: Creature — Werewolf 4/4 with Trample.
 //! Nightbound (If a player casts at least two spells during their own turn, it becomes day next turn.)
 //!
 //! GAP: Daybound/Nightbound keywords not modeled — day/night cycle not implemented.
@@ -55,8 +55,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::red(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(2)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
             keywords: vec![KeywordAbility::Trample],
             // GAP: Nightbound keyword not modeled.
             ..Default::default()

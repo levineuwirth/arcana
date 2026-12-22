@@ -6,7 +6,7 @@
 //!   Menace.
 //!   When this creature enters, each player mills three cards.
 //!   {5}{W/P}: Transform this creature. Activate only as a sorcery.
-//! Back face: Hideous Fleshwheeler — Creature — Phyrexian Rat, 3/3 (B).
+//! Back face: Hideous Fleshwheeler — Creature — Phyrexian Rat, 4/5 (W/B).
 //!   Menace.
 //!   When this creature transforms into Hideous Fleshwheeler, put target permanent card with
 //!     mana value 2 or less from a graveyard onto the battlefield under your control.
@@ -65,11 +65,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::black(),
+            colors: ColorSet::white() | ColorSet::black(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(3)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(5)),
             keywords: vec![KeywordAbility::Menace],
             ..Default::default()
         },

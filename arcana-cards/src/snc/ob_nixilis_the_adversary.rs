@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Ob Nixilis, the Adversary — `{1}{B}{R}` Legendary Planeswalker — Nixilis, starting loyalty 5.
+//! Ob Nixilis, the Adversary — `{1}{B}{R}` Legendary Planeswalker — Nixilis, starting loyalty 3.
 //!
 //! Casualty X (Scryfall keyword): GAP — the casualty cast mechanic and the
 //!   copy-with-starting-loyalty-X rider are not expressible from the demonstrated
@@ -49,7 +49,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(3),
         keywords: vec![],
         ..Default::default()
     };

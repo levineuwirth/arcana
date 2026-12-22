@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Teferi, Who Slows the Sunset — `{2}{W}{U}` Legendary Planeswalker — Teferi, loyalty 5.
+//! Teferi, Who Slows the Sunset — `{2}{W}{U}` Legendary Planeswalker — Teferi, loyalty 4.
 //!
 //! +1: Choose up to one target artifact, up to one target creature, and up to one
 //!     target land. Untap the chosen permanents you control; tap the chosen ones you
@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

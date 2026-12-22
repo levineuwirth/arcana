@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Tasha, the Witch Queen — `{3}{U}{B}` Legendary Planeswalker — Tasha, loyalty 5.
+//! Tasha, the Witch Queen — `{3}{U}{B}` Legendary Planeswalker — Tasha, loyalty 4.
 //!
 //! Triggered: Whenever you cast a spell you don't own, create a 3/3 black Demon
 //!   creature token.
@@ -53,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Invasion of Ravnica // Guildpact Paragon — `{5}` Battle — Siege.
-//! Front (Invasion of Ravnica — Battle — Siege, enters with 5 defense):
+//! Front (Invasion of Ravnica — Battle — Siege, enters with 4 defense):
 //!   When this Siege enters, exile target nonland permanent an opponent
 //!   controls that isn't exactly two colors.
 //! Back (Guildpact Paragon — Artifact Creature — Construct):
@@ -50,7 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Guildpact Paragon — Artifact Creature — Construct, 3/3.
+    // Back face: Guildpact Paragon — Artifact Creature — Construct, 5/5.
     let back_name = reg.interner_mut().intern("Guildpact Paragon");
     let construct = reg.interner_mut().intern("Construct");
     let mut back_subtypes = SubtypeSet::default();
@@ -62,8 +62,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::colorless(),
             types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(3)),
+            power: Some(PtValue::Fixed(5)),
+            toughness: Some(PtValue::Fixed(5)),
             // GAP: cast-trigger dig (exactly-two-colors gate + color-count
             //   reveal filter) is not expressible; not modeled.
             ..Default::default()
@@ -76,7 +76,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             .with_transform_back(back)
             .with_enters_with(EntersWithSpec::Counters {
                 kind: CounterKind::Defense,
-                count: 5,
+                count: 4,
             })
             // ETB: exile target nonland permanent an opponent controls.
             // (Color-count restriction dropped — see header GAP.)

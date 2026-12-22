@@ -69,8 +69,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            power: Some(PtValue::Fixed(4)),
-            toughness: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(2)),
             keywords: vec![KeywordAbility::Trample, KeywordAbility::Lifelink],
             // GAP: "When Galian Beast dies, return it to the battlefield tapped
             // (front face up)" — back-face-only triggered ability not modeled.

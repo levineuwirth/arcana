@@ -52,7 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Avatar Kuruk, Legendary Creature — Avatar (printed 5/5).
+    // Back face: Avatar Kuruk, Legendary Creature — Avatar (printed 4/3).
     let back_name = reg.interner_mut().intern("Avatar Kuruk");
     let mut back_subtypes = SubtypeSet::default();
     back_subtypes.0.insert(avatar);
@@ -60,12 +60,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::blue(),
+            colors: ColorSet::colorless(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            power: Some(PtValue::Fixed(5)),
-            toughness: Some(PtValue::Fixed(5)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(3)),
             ..Default::default()
         },
         spell_ability: None,

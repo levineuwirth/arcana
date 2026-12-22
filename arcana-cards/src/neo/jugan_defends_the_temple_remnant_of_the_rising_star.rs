@@ -8,7 +8,7 @@
 //!   I — Create a 1/1 green Human Monk creature token with "{T}: Add {G}."
 //!   II — Put a +1/+1 counter on each of up to two target creatures.
 //!   III — Exile this Saga, then return it to the battlefield transformed under your control.
-//! Back face (Remnant of the Rising Star): Enchantment Creature — Dragon Spirit, 5/5, Flying.
+//! Back face (Remnant of the Rising Star): Enchantment Creature — Dragon Spirit, 2/2, Flying.
 //!   Whenever another creature you control enters, you may pay {X}. When you do, put X
 //!     +1/+1 counters on that creature.
 //!   As long as you control five or more modified creatures, this creature gets +5/+5 and
@@ -20,7 +20,7 @@
 //!   created.
 //! - Chapter III "Exile this Saga, then return it transformed" is modeled as a self-transform
 //!   to the back face. The engine's final-chapter sacrifice SBA is the documented transform path.
-//! - Back face P/T is the printed 5/5 (Scryfall).
+//! - Back face P/T is the printed 2/2 (Scryfall).
 //! - GAP: back-face "Whenever another creature you control enters, you may pay {X}. When you
 //!   do, put X +1/+1 counters on that creature." — the {X} optional payment with the variable
 //!   counter count and the reflexive "when you do" trigger is not expressible.
@@ -62,7 +62,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face: Remnant of the Rising Star — Enchantment Creature — Dragon Spirit, 5/5, Flying.
+    // Back face: Remnant of the Rising Star — Enchantment Creature — Dragon Spirit, 2/2, Flying.
     let back_name = reg.interner_mut().intern("Remnant of the Rising Star");
     let mut back_subtypes = SubtypeSet::default();
     back_subtypes.0.insert(dragon);
@@ -74,8 +74,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::green(),
             types: TypeLine(TypeLine::ENCHANTMENT | TypeLine::CREATURE),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(5)),
-            toughness: Some(PtValue::Fixed(5)),
+            power: Some(PtValue::Fixed(2)),
+            toughness: Some(PtValue::Fixed(2)),
             keywords: vec![KeywordAbility::Flying],
             ..Default::default()
         },

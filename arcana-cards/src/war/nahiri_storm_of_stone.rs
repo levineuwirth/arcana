@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Nahiri, Storm of Stone — `{2}{R/W}{R/W}` Legendary Planeswalker — Nahiri, starting loyalty 5.
+//! Nahiri, Storm of Stone — `{2}{R/W}{R/W}` Legendary Planeswalker — Nahiri, starting loyalty 6.
 //!
 //! Static (NOT a loyalty ability): During your turn, creatures you
 //!   control have first strike and equip abilities you activate cost {1}
@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(6),
         ..Default::default()
     };
 

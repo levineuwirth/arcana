@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Sorin, Vampire Lord — `{4}{B}{B}` planeswalker, starting loyalty 5.
+//! Sorin, Vampire Lord — `{4}{B}{B}` planeswalker, starting loyalty 4.
 //! Legendary Planeswalker — Sorin.
 //!
 //! Oracle text:
@@ -53,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

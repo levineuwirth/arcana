@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Svega, the Unconventional — `{1}{G}{W}{U}` Legendary Planeswalker — Svega,
-//! starting loyalty 5. Colors G, W, U.
+//! starting loyalty 3. Colors G, W, U.
 //!
 //! Landfall — Whenever a land enters under your control, put a loyalty counter
 //!   on target planeswalker.
@@ -53,7 +53,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(3),
         ..Default::default()
     };
 

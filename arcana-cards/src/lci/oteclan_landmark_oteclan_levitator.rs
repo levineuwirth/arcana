@@ -6,7 +6,7 @@
 //!   When this artifact enters, scry 2.
 //!   Craft with artifact {2}{W} — transform mechanic; the Craft activated ability is
 //!   engine debt (GAP).
-//! Back (Oteclan Levitator): Artifact Creature — Golem 3/3 with Flying.
+//! Back (Oteclan Levitator): Artifact Creature — Golem 1/4 with Flying.
 //!   Whenever this creature attacks, target attacking creature without flying gains
 //!   flying until end of turn. (back-only trigger, face-gated to face 1)
 
@@ -43,8 +43,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::white(),
             types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(3)),
+            power: Some(PtValue::Fixed(1)),
+            toughness: Some(PtValue::Fixed(4)),
             keywords: vec![KeywordAbility::Flying],
             ..Default::default()
         },

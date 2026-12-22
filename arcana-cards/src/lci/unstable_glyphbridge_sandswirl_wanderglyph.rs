@@ -7,7 +7,7 @@
 //! Then destroy all creatures except creatures chosen this way." plus a Craft
 //! ability that transforms it.
 //!
-//! Back face: Artifact Creature — Golem, 4/4, Flying, with two opponent-locking
+//! Back face: Artifact Creature — Golem, 5/3, Flying, with two opponent-locking
 //! abilities.
 //!
 //! GAP: the front ETB ("choose a creature per player with power 2 or less, then
@@ -52,8 +52,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::white(),
             types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(4)),
-            toughness: Some(PtValue::Fixed(4)),
+            power: Some(PtValue::Fixed(5)),
+            toughness: Some(PtValue::Fixed(3)),
             keywords: vec![KeywordAbility::Flying],
             ..Default::default()
         },

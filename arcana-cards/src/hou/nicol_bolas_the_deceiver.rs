@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Nicol Bolas, the Deceiver — `{5}{U}{B}{R}` Legendary Planeswalker — Bolas,
-//! starting loyalty 7.
+//! starting loyalty 5.
 //!
 //! +3: Each opponent loses 3 life unless that player sacrifices a nonland
 //!     permanent of their choice or discards a card.
@@ -43,7 +43,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(7),
+        loyalty: Some(5),
         ..Default::default()
     };
 

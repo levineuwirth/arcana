@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Wrenn and Realmbreaker — `{1}{G}{G}` Legendary Planeswalker — Wrenn,
-//! starting loyalty 5.
+//! starting loyalty 4.
 //!
 //! Lands you control have "{T}: Add one mana of any color."
 //! +1: Up to one target land you control becomes a 3/3 Elemental creature with
@@ -58,7 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(5),
+        loyalty: Some(4),
         ..Default::default()
     };
 

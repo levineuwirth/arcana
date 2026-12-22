@@ -2857,8 +2857,6 @@ scenarios/cards/rakdos-pit-dragon.yaml	hellbent-double-strike-deals-damage-in-bo
 scenarios/cards/ral-caller-of-storms.yaml	minus-two-all-targets-illegal-does-not-resolve	unsupported	adapter	activate.divide
 scenarios/cards/ral-caller-of-storms.yaml	minus-two-partial-illegal-target-keeps-original-division	unsupported	adapter	activate.divide
 scenarios/cards/ral-caller-of-storms.yaml	minus-two-three-targets-one-leaves-battlefield-keeps-division	unsupported	adapter	activate.divide
-scenarios/cards/ral-crackling-wit.yaml	first-ability-resolves-before-triggering-spell	fail	untriaged	step 1 expect: ral counters is {Loyalty: 3}, not loyalty: 4
-scenarios/cards/ral-crackling-wit.yaml	first-ability-resolves-even-if-spell-is-countered	fail	untriaged	step 7 expect: ral counters is {Loyalty: 3}, not loyalty: 4
 scenarios/cards/ral-crackling-wit.yaml	storm-copies-are-not-cast-and-not-counted-by-later-storm	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/rally-maneuver.yaml	cannot-target-same-creature-twice	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "rally", targets: Some(["cub_a", "cub_a"]), pay: None, x: None })
 scenarios/cards/ramos-dragon-engine.yaml	counts-distinct-colors-not-mana-symbols-or-mana-spent	fail	untriaged	step 2 expect: ramos counters is {}, not +1/+1: 1; ramos power is Some(4), not 5; ramos toughness is Some(4), not 5

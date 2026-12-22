@@ -60,13 +60,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            // Colors: the back face gains red from the activation cost context;
-            // Scryfall lists W as the card's colors (front face colors).
-            colors: ColorSet::white(),
+            // The back face is white and red.
+            colors: ColorSet::white() | ColorSet::red(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(2)),
-            toughness: Some(PtValue::Fixed(2)),
+            power: Some(PtValue::Fixed(3)),
+            toughness: Some(PtValue::Fixed(3)),
             ..Default::default()
         },
         spell_ability: None,

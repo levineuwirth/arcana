@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Angrath, the Flame-Chained — `{3}{B}{R}` Legendary Planeswalker — Angrath, loyalty 6.
+//! Angrath, the Flame-Chained — `{3}{B}{R}` Legendary Planeswalker — Angrath, loyalty 4.
 //!
 //! +1: Each opponent discards a card and loses 2 life.
 //! −3: Gain control of target creature until end of turn. Untap it. It gains
@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine::PLANESWALKER.into(),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        loyalty: Some(6),
+        loyalty: Some(4),
         ..Default::default()
     };
 

@@ -57,8 +57,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::white(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(3)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
             keywords: vec![KeywordAbility::Flying, KeywordAbility::Vigilance],
             // GAP: "If ~ would be put into a graveyard from anywhere, exile it
             // instead" — graveyard replacement effect not expressible.
