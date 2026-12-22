@@ -9,9 +9,7 @@
 //!
 //! Back face: Legendary Creature — Spirit Avatar, Trample.
 //! Neo Exdeath's power is equal to the number of permanent cards in your graveyard.
-//! GAP: Back-face dynamic power (equal to number of permanent cards in graveyard) is a
-//! continuous effect layer modification, not modeled — back face registers 0/3 P/T as a
-//! placeholder.
+//! (A printed static, live while the back face shows.)
 //! GAP: Back-face-only triggered ability not modeled.
 //! The "if there are six or more permanent cards in your graveyard, transform" clause is a
 //! pure intervening-if on the end-step trigger, modeled via
@@ -19,8 +17,9 @@
 
 use arcana_core::conditions;
 use arcana_core::effects::{Effect, KeywordAbility};
+use arcana_core::layers::{ContinuousEffect, Duration, StaticAbilityDef, push_static_ability};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::{Characteristics, ObjectId};
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID, ObjectId};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry};
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
@@ -58,26 +57,37 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     back_subtypes.0.insert(spirit_sub2);
     back_subtypes.0.insert(avatar_sub);
 
+    // The back face's printed `*`: the number of permanent cards in your
+    // graveyard. The permanent turns over in place, so the front's definition
+    // carries the static (dim until face 1 shows); the back's characteristics
+    // carry it too, for a permanent that enters with this face up.
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        star_value,
+        Duration::WhileSourceShowsFace(1),
+    )];
+    let mut back_chars = Characteristics {
+        name: back_name,
+        colors: ColorSet::black() | ColorSet::green(),
+        types: TypeLine::CREATURE.into(),
+        subtypes: back_subtypes,
+        supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
+        keywords: vec![KeywordAbility::Trample],
+        power: Some(PtValue::Star),
+        toughness: Some(PtValue::Fixed(3)),
+        ..Default::default()
+    };
+    push_static_ability(&mut back_chars, StaticAbilityDef::new(star.clone()));
     let back = CardFace {
         name: back_name,
-        characteristics: Characteristics {
-            name: back_name,
-            colors: ColorSet::black() | ColorSet::green(),
-            types: TypeLine::CREATURE.into(),
-            subtypes: back_subtypes,
-            supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            keywords: vec![KeywordAbility::Trample],
-            // GAP: power is dynamic (equal to number of permanent cards in graveyard).
-            power: Some(PtValue::Fixed(0)),
-            toughness: Some(PtValue::Fixed(3)),
-            ..Default::default()
-        },
+        characteristics: back_chars,
         spell_ability: None,
     };
 
     reg.register(
         CardDefinition::new(name, chars)
             .with_transform_back(back)
+            .with_static(star)
             // ETB: you gain 3 life.
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
@@ -102,6 +112,16 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 target_requirements: Vec::new(),
             }),
     )
+}
+
+/// Power: the number of permanent cards in its controller's graveyard.
+/// Toughness 3.
+fn star_value(s: &GameState, source: ObjectId) -> (i32, i32) {
+    let you = s.objects.get(source).map(|o| o.controller).unwrap_or(0);
+    let n = s.objects.objects_in_zone(Zone::Graveyard(you))
+        .filter(|o| !o.is_token && o.characteristics.types.is_permanent())
+        .count() as i32;
+    (n, 3)
 }
 
 fn iif_six_permanents_in_gy(

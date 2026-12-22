@@ -5,14 +5,15 @@
 //! control plus the number of Treefolk you control.
 //! This creature has trample as long as you control another Treefolk.
 //!
-//! Both lines are pure continuous statics (no trigger word, no cost): a
-//! characteristic-defining ability for the */* P/T and a conditional
-//! trample grant. Neither is expressible via the MultiAbilityCreature
-//! triggered/activated surface. Base P/T recorded as 0/0 (the printed */*).
+//! The */* is a printed static counting your Forests and Treefolk; a
+//! permanent that is both is counted once where the card counts it twice.
+//! The conditional trample grant is GAP'd.
 
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -28,13 +29,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::green(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        // GAP: P/T is a characteristic-defining static (Forests + Treefolk
-        // you control); printed */* recorded as base 0/0.
-        power: Some(PtValue::Fixed(0)),
-        toughness: Some(PtValue::Fixed(0)),
+        power: Some(PtValue::Star),
+        toughness: Some(PtValue::Star),
         ..Default::default()
     };
     // GAP: static "has trample as long as you control another Treefolk" is a
     // conditional continuous keyword grant, not a triggered/activated ability.
-    reg.register(CardDefinition::new(name, chars))
+    // The printed `*`: the Forests and the Treefolk you control. GAP: one that is
+    // both is counted once.
+    let forest = reg.interner_mut().intern("Forest");
+    let star = vec![ContinuousEffect::self_pt_from_match(
+        NULL_OBJECT_ID,
+        ObjectFilter::permanent()
+            .with_subtypes_any(vec![forest, treefolk])
+            .controlled_by(ControllerConstraint::You),
+        Duration::WhileSourceOnBattlefield,
+    )];
+    reg.register(CardDefinition::new(name, chars).with_static(star))
 }

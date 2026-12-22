@@ -9,21 +9,21 @@
 //! "Aetherwing's power is equal to the number of artifacts you control."
 //! "Crew 1"
 //!
+//! The back face's `*` is a printed static, live while the back face shows.
+//!
 //! # GAPs
-//! - Back face power "equal to the number of artifacts you control" — this is a
-//!   dynamic characteristic-setting layer effect, not a static P/T. Not expressible;
-//!   emitting 0/0 as a placeholder.
 //! - Crew keyword is not in the engine keyword surface; not emitted.
 //! Defeat→back-face is auto-wired by the engine SBA. The back-face Vehicle has
-//! no "when it enters" ability; its only printed abilities (dynamic power, Crew)
-//! remain GAP'd above. Front ETB (create a Thopter) is face-gated to the battle
+//! no "when it enters" ability. Front ETB (create a Thopter) is face-gated to the battle
 //! face (0).
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration, StaticAbilityDef, push_static_ability};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardFace, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -52,19 +52,32 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let vehicle_sub = reg.interner_mut().intern("Vehicle");
     let mut back_subtypes = SubtypeSet::default();
     back_subtypes.0.insert(vehicle_sub);
-    let back_chars = Characteristics {
+    // The back face's printed `*`: the number of artifacts you control. The
+    // permanent turns over in place, so the front's definition carries the
+    // static (dim until face 1 shows); the back's characteristics carry it
+    // too, for a permanent that enters with this face up.
+    let star = vec![ContinuousEffect::self_pt_from_match_asym(
+        NULL_OBJECT_ID,
+        ObjectFilter::permanent()
+            .with_types(TypeLine::ARTIFACT.into())
+            .controlled_by(ControllerConstraint::You),
+        true,
+        4,
+        Duration::WhileSourceShowsFace(1),
+    )];
+    let mut back_chars = Characteristics {
         name: back_name,
         colors: ColorSet::blue() | ColorSet::red(),
         types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
         subtypes: back_subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        // GAP: power "equal to the number of artifacts you control" — dynamic; using 0 as placeholder
-        power: Some(PtValue::Fixed(0)),
+        power: Some(PtValue::Star),
         toughness: Some(PtValue::Fixed(4)),
         keywords: vec![KeywordAbility::Flying],
         // GAP: Crew 1 — not in keyword surface
         ..Default::default()
     };
+    push_static_ability(&mut back_chars, StaticAbilityDef::new(star.clone()));
     let back = CardFace {
         name: back_name,
         characteristics: back_chars,
@@ -78,6 +91,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 count: 4,
             })
             .with_transform_back(back)
+            .with_static(star)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,

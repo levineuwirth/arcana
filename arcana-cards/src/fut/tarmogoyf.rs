@@ -2,20 +2,16 @@
 // SPDX-License-Identifier: MIT
 //! Tarmogoyf — `{1}{G}` Creature — Lhurgoyf. Printed P/T is `*/1+*`, where `*`
 //! is the number of card types among all graveyards (a characteristic-defining
-//! ability, CR 604.3 / Layer 7a).
-//!
-//! GAP: the dynamic CDA P/T is a deferred engine task — `GameState::
-//! computed_power` explicitly returns `None` for `PtValue::Star`/`StarPlus`
-//! (no Layer-7a CDA resolution, and the layer-aware power path has no registry
-//! to source a per-card star value). Modeled here as a fixed 4/5: a
-//! representative competitive body for an efficient two-mana beater, which is
-//! what a material-referee gauntlet actually evaluates. Revisit when a CDA hook
-//! (object-carried star-value fn + computed_power/toughness resolution) lands.
+//! ability, CR 604.3 / Layer 7a), a printed static. Until 2026-12 this file
+//! registered a fixed 4/5; results from before then used that body.
 
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::state::GameState;
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
+use arcana_core::zones::ZoneKind;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Tarmogoyf");
@@ -28,9 +24,27 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::green(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        power: Some(PtValue::Fixed(4)),
-        toughness: Some(PtValue::Fixed(5)),
+        power: Some(PtValue::Star),
+        toughness: Some(PtValue::StarPlus(1)),
         ..Default::default()
     };
-    reg.register(CardDefinition::new(name, chars))
+    // The printed `*`: the number of card types among cards in all graveyards.
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        star_value,
+        Duration::WhileSourceOnBattlefield,
+    )];
+    reg.register(CardDefinition::new(name, chars).with_static(star))
+}
+
+/// Power: the number of card types among cards in all graveyards. Toughness:
+/// that number plus 1.
+fn star_value(s: &GameState, _source: ObjectId) -> (i32, i32) {
+    // Kindred is a card type too (CR 300.1); a token is not a card (CR 111.6).
+    let mut seen: u16 = 0;
+    for o in s.objects.objects_in_zone_kind(ZoneKind::Graveyard).filter(|o| !o.is_token) {
+        seen |= o.characteristics.types.0;
+    }
+    let n = seen.count_ones() as i32;
+    (n, n + 1)
 }

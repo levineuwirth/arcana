@@ -4,8 +4,7 @@
 //!
 //! Oracle:
 //! * Tymaret's toughness is equal to your devotion to black. (A characteristic-
-//!   defining ability / variable toughness — not expressible as a fixed
-//!   `PtValue`; see GAP below.)
+//!   defining ability, a printed static.)
 //! * `{1}{B}: Exile up to two target cards from graveyards. You gain 1 life for
 //!   each creature card exiled this way.`
 //!
@@ -14,12 +13,14 @@
 //! at resolution and is GAP'd.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID, ObjectId};
 use arcana_core::registry::{
     ActivatedAbilityDef, ActivationContext, ActivationCost, ActivationZone,
     CardDefinition, CardRegistry,
 };
+use arcana_core::script;
 use arcana_core::state::GameState;
 use arcana_core::targets::{
     ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
@@ -41,15 +42,18 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         power: Some(PtValue::Fixed(2)),
-        // GAP: toughness is "*", equal to your devotion to black (a CDA / variable
-        // toughness). No PtValue variant expresses a dynamic toughness; using a
-        // placeholder fixed value.
-        toughness: Some(PtValue::Fixed(0)),
+        toughness: Some(PtValue::Star),
         ..Default::default()
     };
 
+    // The printed `*`: your devotion to black.
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        star_value,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_activated_ability(ActivatedAbilityDef {
+        CardDefinition::new(name, chars).with_static(star).with_activated_ability(ActivatedAbilityDef {
             text: "{1}{B}: Exile up to two target cards from graveyards. You gain 1 life for each creature card exiled this way.".into(),
             cost: ActivationCost {
                 mana_cost: ManaCost::parse("{1}{B}").expect("valid cost"),
@@ -89,4 +93,10 @@ fn exile_graveyard_cards(
     // amount depends on how many of the exiled cards were creatures, which the
     // effect cannot inspect after the fact with the available API.
     effects
+}
+
+/// Power 2. Toughness: its controller's devotion to black.
+fn star_value(s: &GameState, source: ObjectId) -> (i32, i32) {
+    let you = s.objects.get(source).map(|o| o.controller).unwrap_or(0);
+    (2, script::devotion(s, you, ColorSet::black()) as i32)
 }

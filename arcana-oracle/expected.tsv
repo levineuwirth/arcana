@@ -1474,8 +1474,8 @@ scenarios/cards/gearseeker-serpent.yaml	sacrificing-artifact-before-casting-lose
 scenarios/cards/geier-reach-sanitarium.yaml	each-player-draws-first-then-discards-simultaneously	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/geier-reach-sanitarium.yaml	simultaneous-madness-discards-stack-apnap-and-resolve-spell-before-next-trigger	unsupported	adapter	choices.casts of this shape
 scenarios/cards/geier-reach-sanitarium.yaml	simultaneous-madness-on-opponents-turn-reverses-apnap-order	unsupported	adapter	choices.casts of this shape
-scenarios/cards/geist-honored-monk.yaml	cda-works-in-all-zones	fail	untriaged	step 0 expect: monk_hand power is Some(0), not 3; monk_hand toughness is Some(0), not 3; monk_gy power is Some(0), not 3; monk_gy toughness is Some(0), not 3; m
-scenarios/cards/geist-honored-monk.yaml	counts-itself-on-battlefield-and-ignores-opponents-creatures	fail	untriaged	step 5 expect: monk zone is graveyard, not battlefield; monk power is Some(0), not 1; monk toughness is Some(0), not 1
+scenarios/cards/geist-honored-monk.yaml	cda-works-in-all-zones	fail	untriaged	step 0 expect: monk_hand power is None, not 3; monk_hand toughness is None, not 3; monk_gy power is None, not 3; monk_gy toughness is None, not 3; monk_exile po
+scenarios/cards/geist-honored-monk.yaml	counts-itself-on-battlefield-and-ignores-opponents-creatures	fail	untriaged	step 0 expect: monk power is None, not 0; monk toughness is None, not 0
 scenarios/cards/geist-snatch.yaml	uncounterable-creature-spell-still-creates-spirit-token	fail	untriaged	step 5 expect: 0 on the stack, not 1
 scenarios/cards/gene-pollinator.yaml	can-tap-summoning-sick-creature-or-noncreature	unsupported	adapter	activate.tap
 scenarios/cards/gene-pollinator.yaml	summoning-sick-pollinator-cannot-activate	unsupported	adapter	activate.tap
@@ -2654,8 +2654,8 @@ scenarios/cards/ox-drover.yaml	attack-trigger-fizzles-when-opponent-gains-hexpro
 scenarios/cards/ox-drover.yaml	enters-trigger-fizzles-when-opponent-gains-hexproof-in-response	fail	untriaged	step 5 cast: refused a legal move: Cast(Play { card: "barricade", targets: None, pay: None, x: None })
 scenarios/cards/pacification-array.yaml	cannot-undo-or-counter-already-activated-tap-ability	unsupported	adapter	step 1 activate: which ability
 scenarios/cards/pacification-array.yaml	target-can-respond-with-own-ability-or-tap-cost	unsupported	adapter	activate.tap
-scenarios/cards/pack-rat.yaml	counts-any-rat-you-control-and-works-in-all-zones	fail	untriaged	step 0 expect: rat_bf power is Some(0), not 3; rat_bf toughness is Some(0), not 3; rat_hand power is Some(0), not 3; rat_hand toughness is Some(0), not 3; rat_g
-scenarios/cards/pack-rat.yaml	token-copies-both-abilities-and-tracks-rat-count-dynamically	fail	untriaged	step 0 activate: refused a legal move: Activate(Play { card: "rat", targets: None, pay: Some(["s1", "s2", "s3"]), x: None })
+scenarios/cards/pack-rat.yaml	counts-any-rat-you-control-and-works-in-all-zones	fail	untriaged	step 0 expect: rat_hand power is None, not 3; rat_hand toughness is None, not 3; rat_gy power is None, not 3; rat_gy toughness is None, not 3; rat_ex power is N
+scenarios/cards/pack-rat.yaml	token-copies-both-abilities-and-tracks-rat-count-dynamically	unsupported	adapter	step 4 activate: label tok_a
 scenarios/cards/pain-101.yaml	token-dies-triggers-granted-ability-but-does-not-return	unsupported	adapter	setup.object.token_of
 scenarios/cards/paladin-of-predation.yaml	reducing-blocker-power-after-block-does-not-unblock	fail	untriaged	step 1 illegal: accepted an illegal move: Block([("cub", "paladin")])
 scenarios/cards/paladin-of-predation.yaml	reducing-power-before-blockers-prevents-blocking	fail	untriaged	step 4 illegal: accepted an illegal move: Block([("brontodon", "paladin")])
@@ -4198,14 +4198,11 @@ scenarios/core/card-draw.yaml	permanent-absent-for-second-draw-cannot-trigger-on
 scenarios/core/card-draw.yaml	permanent-entering-or-gained-after-first-draw-still-triggers-on-second	unsupported	adapter	start in upkeep
 scenarios/core/card-draw.yaml	put-into-hand-from-library-is-not-a-card-drawn	unsupported	adapter	cast.mode
 scenarios/core/card-draw.yaml	simultaneous-each-player-draw-from-empty-libraries-ends-in-draw	unsupported	adapter	start in end
-scenarios/core/card-type-counts.yaml	all-eight-supported-card-types-count-and-exiling-one-reduces-count	fail	untriaged	step 0 expect: goyf power is Some(4), not 8; goyf toughness is Some(5), not 9; scavenger power is Some(8), not 9
-scenarios/core/card-type-counts.yaml	cda-functions-in-all-zones-counts-itself-and-updates-dynamically	fail	untriaged	step 0 expect: goyf_hand power is Some(4), not 1; goyf_hand toughness is Some(5), not 2; goyf_gy power is Some(4), not 1; goyf_gy toughness is Some(5), not 2; g
-scenarios/core/card-type-counts.yaml	counts-distinct-card-types-not-card-count-and-empty-graveyards-give-zero-one	fail	untriaged	step 0 expect: goyf power is Some(4), not 0; goyf toughness is Some(5), not 1
-scenarios/core/card-type-counts.yaml	graveyard-scope-all-graveyards-vs-opponents-graveyards-in-all-zones	fail	untriaged	step 0 expect: goyf power is Some(4), not 3; goyf toughness is Some(5), not 4; scav_hand power is None, not 1; scav_lib power is None, not 1; scav_gy power is N
-scenarios/core/card-type-counts.yaml	multi-type-cards-count-all-their-card-types-without-double-counting	fail	untriaged	step 0 expect: goyf power is Some(4), not 2; goyf toughness is Some(5), not 3
-scenarios/core/card-type-counts.yaml	supertypes-and-subtypes-do-not-count-as-card-types	fail	untriaged	step 10 expect: goyf power is Some(4), not 3; goyf toughness is Some(5), not 4
+scenarios/core/card-type-counts.yaml	all-eight-supported-card-types-count-and-exiling-one-reduces-count	fail	untriaged	step 0 expect: scavenger power is Some(8), not 9
+scenarios/core/card-type-counts.yaml	cda-functions-in-all-zones-counts-itself-and-updates-dynamically	fail	untriaged	step 0 expect: goyf_hand power is None, not 1; goyf_hand toughness is None, not 2; goyf_gy power is None, not 1; goyf_gy toughness is None, not 2; goyf_exile po
+scenarios/core/card-type-counts.yaml	graveyard-scope-all-graveyards-vs-opponents-graveyards-in-all-zones	fail	untriaged	step 0 expect: scav_hand power is None, not 1; scav_lib power is None, not 1; scav_gy power is None, not 1; scav_exile power is None, not 1
+scenarios/core/card-type-counts.yaml	multi-type-cards-count-all-their-card-types-without-double-counting	fail	untriaged	step 4 expect: scavenger power is Some(4), not 5
 scenarios/core/card-type-counts.yaml	tarmogoyf-survives-damage-from-new-type-instant-before-sba-and-dies-when-type-present	unsupported	adapter	cast.mode
-scenarios/core/card-type-counts.yaml	tarmogoyf-survives-minus-toughness-instant-before-zero-toughness-sba	fail	untriaged	step 0 expect: goyf power is Some(4), not 1; goyf toughness is Some(5), not 2
 scenarios/core/card-types.yaml	creature-card-includes-artifact-enchantment-and-land-creatures	fail	untriaged	step 3 cast: refused a legal move: Cast(Play { card: "waltz", targets: Some(["arbor", "lions"]), pay: Some(["s1", "s2"]), x: None })
 scenarios/core/card-types.yaml	creature-spell-includes-multi-type-and-former-summon-creatures	partial	adapter	object.types
 scenarios/core/card-types.yaml	multi-subtype-creature-is-unaffected-by-non-subtype-effects-for-either-type	partial	adapter	object.subtypes
@@ -4551,7 +4548,7 @@ scenarios/core/kicker.yaml	kicked-spell-uses-its-kicked-text	unsupported	adapter
 scenarios/core/kicker.yaml	kicker-paid-only-once	unsupported	adapter	cast.kicked
 scenarios/core/kindred.yaml	kindred-card-in-graveyard-has-creature-subtype-but-is-not-a-creature-card	partial	adapter	object.subtypes, object.types
 scenarios/core/kindred.yaml	kindred-enchantment-is-an-elf-permanent-but-not-a-creature	partial	adapter	object.subtypes, object.types
-scenarios/core/kindred.yaml	kindred-is-counted-as-a-card-type-in-graveyard	fail	untriaged	step 0 expect: goyf power is Some(4), not 0; goyf toughness is Some(5), not 1
+scenarios/core/kindred.yaml	kindred-is-counted-as-a-card-type-in-graveyard	partial	adapter	object.subtypes, object.types
 scenarios/core/kindred.yaml	kindred-permanent-card-depends-on-other-card-type	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "spiral", targets: Some(["tarfire"]), pay: None, x: None })
 scenarios/core/kindred.yaml	kindred-spell-has-creature-subtype-and-follows-other-card-type-rules	unsupported	adapter	start in upkeep
 scenarios/core/land-subtypes.yaml	common-land-with-basic-land-type-is-not-basic	unsupported	adapter	step 5 illegal: which ability
@@ -5002,10 +4999,8 @@ scenarios/templates/attack-restrictions-and-cda-1.yaml	blazing-archon-prevents-a
 scenarios/templates/attack-restrictions-and-cda-1.yaml	blazing-archon-removed-from-battlefield-restores-attacking	fail	untriaged	step 0 illegal: accepted an illegal move: Attack([("bob_cub", None)])
 scenarios/templates/attack-restrictions-and-cda-1.yaml	nighthawk-scavenger-base-one-with-empty-opponents-graveyard-and-all-zones	fail	untriaged	step 0 expect: scav_hand power is None, not 1; scav_gy power is None, not 1; scav_exile power is None, not 1; scav_lib power is None, not 1
 scenarios/templates/attack-restrictions-and-cda-1.yaml	nighthawk-scavenger-library-power-checked-by-squad-rallier	fail	untriaged	step 0 expect: scav power is None, not 3
-scenarios/templates/attack-restrictions-and-cda-1.yaml	tarmogoyf-counts-distinct-card-types-across-both-graveyards-and-updates	fail	untriaged	step 0 expect: goyf power is Some(4), not 7; goyf toughness is Some(5), not 8
-scenarios/templates/attack-restrictions-and-cda-1.yaml	tarmogoyf-library-power-checked-by-squad-rallier	fail	untriaged	step 0 expect: goyf power is Some(4), not 3; goyf toughness is Some(5), not 4
-scenarios/templates/attack-restrictions-and-cda-1.yaml	tarmogoyf-survives-instant-damage-when-instant-is-new-card-type	fail	untriaged	step 0 expect: goyf power is Some(4), not 1; goyf toughness is Some(5), not 2
-scenarios/templates/attack-restrictions-and-cda-1.yaml	tarmogoyf-zero-with-empty-graveyards-all-zones-and-counts-itself	fail	untriaged	step 0 expect: goyf_bf power is Some(4), not 0; goyf_bf toughness is Some(5), not 1; goyf_hand power is Some(4), not 0; goyf_hand toughness is Some(5), not 1; g
+scenarios/templates/attack-restrictions-and-cda-1.yaml	tarmogoyf-library-power-checked-by-squad-rallier	fail	untriaged	step 0 expect: goyf power is None, not 3; goyf toughness is None, not 4
+scenarios/templates/attack-restrictions-and-cda-1.yaml	tarmogoyf-zero-with-empty-graveyards-all-zones-and-counts-itself	fail	untriaged	step 0 expect: goyf_hand power is None, not 0; goyf_hand toughness is None, not 1; goyf_exile power is None, not 0; goyf_exile toughness is None, not 1; goyf_li
 scenarios/templates/attack-restrictions-and-cda-1.yaml	vow-of-duty-control-change-flips-protected-player-keeps-buff-and-vigilance	fail	untriaged	step 3 illegal: accepted an illegal move: Attack([("cub", Some("bob"))])
 scenarios/templates/attack-restrictions-and-cda-1.yaml	vow-of-duty-destroyed-ends-buff-vigilance-and-restriction	fail	untriaged	step 1 illegal: accepted an illegal move: Attack([("bob_cub", Some("alice"))])
 scenarios/templates/attack-restrictions-and-cda-1.yaml	vow-of-duty-later-ability-removal-removes-vigilance-but-keeps-buff-and-restriction	fail	untriaged	step 4 expect: bob_cub has vigilance

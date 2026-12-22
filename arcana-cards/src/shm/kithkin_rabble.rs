@@ -4,15 +4,15 @@
 //! "Kithkin Rabble's power and toughness are each equal to the number of white
 //! permanents you control."
 //!
-//! Vigilance is a base keyword. The characteristic-defining */* (a dynamic
-//! power/toughness set to a board count) has no `PtValue` variant in the
-//! demonstrated API (only `PtValue::Fixed`), so the base P/T is set to 0/0 as a
-//! placeholder and the CDA static is GAP'd.
+//! Vigilance is a base keyword. The characteristic-defining */* is a printed
+//! static.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -27,13 +27,17 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::white(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        // GAP static CDA: P/T are each equal to the number of white permanents
-        //      you control; no dynamic PtValue variant — placeholder 0/0.
-        power: Some(PtValue::Fixed(0)),
-        toughness: Some(PtValue::Fixed(0)),
+        power: Some(PtValue::Star),
+        toughness: Some(PtValue::Star),
         keywords: vec![KeywordAbility::Vigilance],
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    reg.register(CardDefinition::new(name, chars).with_static(vec![
+        ContinuousEffect::self_pt_from_match(
+            NULL_OBJECT_ID,
+            ObjectFilter::permanent().with_colors(ColorSet::white()).controlled_by(ControllerConstraint::You),
+            Duration::WhileSourceOnBattlefield,
+        ),
+    ]))
 }

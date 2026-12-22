@@ -3,15 +3,15 @@
 //! Karn, Legacy Reforged — `{5}` */* Legendary Artifact Creature — Golem.
 //!
 //! * "Karn's power and toughness are each equal to the greatest mana value among
-//!   artifacts you control." — characteristic-defining ability, not expressible
-//!   as a continuous P/T; base 0/0 with the CDA GAP'd.
+//!   artifacts you control." — characteristic-defining, a printed static.
 //! * "At the beginning of your upkeep, add {C} for each artifact you control."
 //!   The "can't be spent on nonartifact spells" and "don't lose this mana" riders
 //!   are not expressible (see GAP); the mana production itself is modeled.
 
 use arcana_core::effects::Effect;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::{ManaCost, ManaUnit};
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -36,14 +36,19 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
         subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-        // GAP: */* CDA (P/T = greatest mana value among artifacts you control); base 0/0.
-        power: Some(PtValue::Fixed(0)),
-        toughness: Some(PtValue::Fixed(0)),
+        power: Some(PtValue::Star),
+        toughness: Some(PtValue::Star),
         ..Default::default()
     };
 
+    // The printed `*`: the greatest mana value among artifacts you control.
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        star_value,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(star).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::StepBegins {
                 step: Step::Upkeep,
@@ -79,4 +84,20 @@ fn add_mana_per_artifact(
         player: trig.controller,
         mana: vec![ManaUnit::plain(ManaColor::Colorless, trig.source); n as usize],
     }]
+}
+
+/// Power and toughness: the greatest mana value among artifacts its controller
+/// controls, Karn's own five among them.
+fn star_value(s: &GameState, source: ObjectId) -> (i32, i32) {
+    let you = s.objects.get(source).map(|o| o.controller).unwrap_or(0);
+    // What is an artifact now: the filter reads types as the layers leave them.
+    let artifacts = ObjectFilter::permanent()
+        .with_types(TypeLine::ARTIFACT.into())
+        .controlled_by(ControllerConstraint::You);
+    let n = script::ids_matching(s, &artifacts, you).into_iter()
+        .filter_map(|id| s.objects.get(id))
+        .map(|o| o.characteristics.mana_value())
+        .max()
+        .unwrap_or(0) as i32;
+    (n, n)
 }

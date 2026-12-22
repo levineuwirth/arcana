@@ -4,15 +4,16 @@
 //! "Towering Gibbon's power is equal to the greatest mana value among creatures
 //! you control."
 //!
-//! GAP: the characteristic-defining static that sets power to the greatest mana
-//! value among creatures you control has no expressible form (only
-//! `PtValue::Fixed` is available — no variable/CDA power), so the printed `*`
-//! power is recorded as `Fixed(0)` and the dynamic-power static is omitted.
+//! The `*` is a printed static.
 
 use arcana_core::effects::KeywordAbility;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID, ObjectId};
 use arcana_core::registry::{CardDefinition, CardRegistry};
+use arcana_core::script;
+use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -27,11 +28,30 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::green(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        power: Some(PtValue::Fixed(0)),
+        power: Some(PtValue::Star),
         toughness: Some(PtValue::Fixed(4)),
         keywords: vec![KeywordAbility::Reach],
         ..Default::default()
     };
 
-    reg.register(CardDefinition::new(name, chars))
+    // The printed `*`: the greatest mana value among creatures you control.
+    let star = vec![ContinuousEffect::self_pt_cda(
+        NULL_OBJECT_ID,
+        star_value,
+        Duration::WhileSourceOnBattlefield,
+    )];
+    reg.register(CardDefinition::new(name, chars).with_static(star))
+}
+
+/// Power: the greatest mana value among creatures you control. Toughness 4.
+fn star_value(s: &GameState, source: ObjectId) -> (i32, i32) {
+    let you = s.objects.get(source).map(|o| o.controller).unwrap_or(0);
+    // What is a creature now: the filter reads types as the layers leave them.
+    let creatures = ObjectFilter::creature().controlled_by(ControllerConstraint::You);
+    let greatest = script::ids_matching(s, &creatures, you).into_iter()
+        .filter_map(|id| s.objects.get(id))
+        .map(|o| o.characteristics.mana_value())
+        .max()
+        .unwrap_or(0);
+    (greatest as i32, 4)
 }

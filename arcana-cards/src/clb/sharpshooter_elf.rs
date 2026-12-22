@@ -7,8 +7,9 @@
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::events::DamageTarget;
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::script;
 use arcana_core::state::GameState;
@@ -34,15 +35,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::green(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        // GAP: "power is equal to the number of creatures you control" — a
-        // characteristic-defining static; not expressible as a base PtValue.
-        power: Some(PtValue::Fixed(0)),
+        power: Some(PtValue::Star),
         toughness: Some(PtValue::Fixed(2)),
         keywords: vec![KeywordAbility::Reach],
         ..Default::default()
     };
+    // The printed `*`: the number of creatures you control.
+    let star = vec![ContinuousEffect::self_pt_from_match_asym(
+        NULL_OBJECT_ID,
+        ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+        true,
+        2,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars)
+        CardDefinition::new(name, chars).with_static(star)
             .with_triggered_ability(TriggeredAbilityDef {
                 id: 1,
                 trigger_condition: TriggerCondition::SelfEntersBattlefield,

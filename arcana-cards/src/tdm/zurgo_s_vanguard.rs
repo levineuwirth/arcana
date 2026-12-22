@@ -12,15 +12,15 @@
 //!   no "tapped and attacking" creation, so the token enters untapped
 //!   and not attacking.
 //! * "Zurgo's Vanguard's power is equal to the number of creatures you
-//!   control." — characteristic-defining power; no CDA P/T primitive is
-//!   in scope, so base power is recorded as 0 and the dynamic value is
-//!   GAP'd.
+//!   control." — characteristic-defining power, a printed static.
 
 use arcana_core::effects::{Effect, TokenDefinition};
+use arcana_core::layers::{ContinuousEffect, Duration};
 use arcana_core::mana::ManaCost;
-use arcana_core::objects::Characteristics;
+use arcana_core::objects::{Characteristics, NULL_OBJECT_ID};
 use arcana_core::registry::{CardDefinition, CardRegistry};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ControllerConstraint, ObjectFilter};
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
@@ -38,8 +38,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     // GAP: Mobilize 1 keyword is not in the usable keyword surface;
     // its triggered-ability reminder text is wired below.
-    // GAP: characteristic-defining power "equal to the number of
-    // creatures you control" — base power recorded as 0.
 
     let chars = Characteristics {
         name,
@@ -47,13 +45,21 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::red(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        power: Some(PtValue::Fixed(0)),
+        power: Some(PtValue::Star),
         toughness: Some(PtValue::Fixed(3)),
         ..Default::default()
     };
 
+    // The printed `*`: the number of creatures you control.
+    let star = vec![ContinuousEffect::self_pt_from_match_asym(
+        NULL_OBJECT_ID,
+        ObjectFilter::creature().controlled_by(ControllerConstraint::You),
+        true,
+        3,
+        Duration::WhileSourceOnBattlefield,
+    )];
     reg.register(
-        CardDefinition::new(name, chars).with_triggered_ability(TriggeredAbilityDef {
+        CardDefinition::new(name, chars).with_static(star).with_triggered_ability(TriggeredAbilityDef {
             id: 1,
             trigger_condition: TriggerCondition::SelfAttacks,
             intervening_if: None,
