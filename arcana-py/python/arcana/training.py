@@ -37,7 +37,7 @@ from __future__ import annotations
 
 import warnings
 from collections import Counter
-from typing import List
+from itertools import pairwise
 
 import numpy as np
 
@@ -70,7 +70,7 @@ def collect_episodes(
     base_seed: int = 0,
     max_turns: int = 200,
     max_steps: int = 5000,
-) -> List[PyEpisodeResult]:
+) -> list[PyEpisodeResult]:
     """Run `n_episodes` episodes serially with seeds
     `base_seed + [0, n_episodes)`.
 
@@ -114,7 +114,7 @@ def returns_for(rewards: np.ndarray, gamma: float = 1.0) -> np.ndarray:
 
 
 def build_batch(
-    episodes: List[PyEpisodeResult],
+    episodes: list[PyEpisodeResult],
     perspective: int = 0,
     gamma: float = 1.0,
     mask_truncated: bool = True,
@@ -194,7 +194,7 @@ def to_torch(batch: dict, device: str = "cpu") -> dict:
 
 
 def episode_summary(
-    episodes: List[PyEpisodeResult], perspective: int = 0
+    episodes: list[PyEpisodeResult], perspective: int = 0
 ) -> dict:
     """Per-iteration diagnostic stats. Suitable for logging.
 
@@ -242,7 +242,7 @@ def episode_summary(
 
 
 def legal_action_stats(
-    episodes: List[PyEpisodeResult],
+    episodes: list[PyEpisodeResult],
     perspective_set: tuple = (0, 1),
     bucket_edges: tuple = (1, 2, 5, 10, 25, 50, 100, 250, 1000),
 ) -> dict:
@@ -290,7 +290,7 @@ def legal_action_stats(
     bucket_counts: dict[str, int] = Counter()
     for c in counts:
         placed = False
-        for lo, hi in zip(edges, edges[1:]):
+        for lo, hi in pairwise(edges):
             if lo <= c < hi:
                 bucket_counts[f"{lo}..{hi}"] += 1
                 placed = True
