@@ -491,7 +491,16 @@ fn confident_trigger_kinds(lines: &[String], card_name: &str) -> Vec<&'static st
             add("SelfDies", &mut kinds);
         }
         if self_verb("enters") {
-            add("SelfEntersBattlefield", &mut kinds);
+            let uses_custom_entry_gate =
+                line.contains("if you cast it") || line.contains("from your hand");
+            add(
+                if uses_custom_entry_gate {
+                    "SelfEntersBattlefieldOrCustom"
+                } else {
+                    "SelfEntersBattlefield"
+                },
+                &mut kinds,
+            );
         }
         if line.contains("whenever you cast")
             || line.contains("whenever an opponent casts")
@@ -683,6 +692,13 @@ pub fn render_harness(exp: &Expected) -> String {
         let pat = match *kind {
             "SelfDies" => "TriggerCondition::SelfDies",
             "SelfEntersBattlefield" => "TriggerCondition::SelfEntersBattlefield",
+            // Cast-gated / hand-gated self-entry triggers (e.g. "When this
+            // creature enters, if you cast it" → `self_entered_by_cast`, or
+            // "from your hand" → `self_entered_from_your_hand`) use
+            // `TriggerCondition::Custom`.
+            "SelfEntersBattlefieldOrCustom" => {
+                "TriggerCondition::SelfEntersBattlefield | TriggerCondition::Custom(_)"
+            }
             // Heroic / targeting-self cast triggers ("Whenever you cast a spell
             // that targets this creature") must use `TriggerCondition::Custom`
             // because `SpellCast` has no target filter.
@@ -1225,6 +1241,41 @@ mod tests {
             "Trample\nWhenever you cast a spell that targets this creature, draw a card.",
         ));
         assert!(h.contains("TriggerCondition::SpellCast { .. } | TriggerCondition::Custom(_)"));
+    }
+
+    #[test]
+    fn self_enters_trigger_harness_allows_custom_only_when_gated() {
+        // Crystalline Entity / Ran and Shaw: cast-gated or hand-gated
+        // self-entry triggers use `TriggerCondition::Custom(self_entered_by_cast)`
+        // / `self_entered_from_your_hand`, so the harness must accept `Custom(_)`.
+        let cast_h = render_harness(&Expected::from_row(
+            &row(|r| {
+                r.name = "Crystalline Entity".into();
+                r.type_line = "Artifact Creature — Elemental".into();
+            }),
+            "Flying\nWhen this creature enters, if you cast it, destroy all nonartifact creatures.",
+        ));
+        assert!(cast_h.contains("TriggerCondition::SelfEntersBattlefield | TriggerCondition::Custom(_)"));
+
+        let hand_h = render_harness(&Expected::from_row(
+            &row(|r| {
+                r.name = "Hand Entry Creature".into();
+                r.type_line = "Creature — Spirit".into();
+            }),
+            "When this creature enters from your hand, draw a card.",
+        ));
+        assert!(hand_h.contains("TriggerCondition::SelfEntersBattlefield | TriggerCondition::Custom(_)"));
+
+        // Plain ETB triggers must NOT accept arbitrary `Custom(_)` triggers.
+        let plain_h = render_harness(&Expected::from_row(
+            &row(|r| {
+                r.name = "Elvish Visionary".into();
+                r.type_line = "Creature — Elf Shaman".into();
+            }),
+            "When this creature enters, draw a card.",
+        ));
+        assert!(plain_h.contains("matches!(t.trigger_condition, TriggerCondition::SelfEntersBattlefield)"));
+        assert!(!plain_h.contains("TriggerCondition::SelfEntersBattlefield | TriggerCondition::Custom(_)"));
     }
 }
 
