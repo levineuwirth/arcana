@@ -998,13 +998,18 @@ pub fn validate_deck(reg: &CardRegistry, deck: &[CardId]) -> Result<(), String> 
 /// `engine::step` a CLONE of the state — a panicked action unwinds before the
 /// new state is stored, so the session stays at its pre-action state and the
 /// game remains playable.
+///
+/// The panic need not be in the player's own action: that action may have
+/// been applied and a bot's reply panicked after it. The game is then at the
+/// last position that was reached, which is what the reply says, and
+/// [`GameCore`] holds no cached decision until the next snapshot.
 pub fn contain<T>(what: &str, f: impl FnOnce() -> Result<T, String>) -> Result<T, String> {
     match std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)) {
         Ok(r) => r,
         Err(p) => {
             let msg = panic_text(p.as_ref());
             eprintln!("[arcana-web] {what}: contained a game-thread panic: {msg}");
-            Err(format!("internal engine error (the action was not applied): {msg}"))
+            Err(format!("internal engine error (the game is at its last good position): {msg}"))
         }
     }
 }
@@ -1337,6 +1342,10 @@ impl GameCore {
     pub fn pass_until_for(
         &mut self, seat: PlayerId, target: arcana_ai::session::PassUntil,
     ) -> StateResponse {
+        if self.awaiting == Some(seat) {
+            self.legal = Vec::new();
+            self.awaiting = None;
+        }
         self.session.set_pass_until(seat, Some(target));
         self.snapshot_for(seat)
     }
@@ -1618,8 +1627,21 @@ impl GameCore {
             .get(index)
             .cloned()
             .ok_or(ApplyError::OutOfRange { index, len: self.legal.len() })?;
-        self.session.apply(action);
+        self.apply_to_session(action);
         Ok(self.snapshot_for(seat))
+    }
+
+    /// Apply `action` to the session and forget the cached decision, which
+    /// belonged to the position the action has just left. The next
+    /// [`snapshot_for`](Self::snapshot_for) caches the new one. If that
+    /// snapshot never completes (a bot's reply panics and is contained), a
+    /// repeated request finds no pending decision instead of indexing the
+    /// old list into the new position. An action the engine panics on
+    /// leaves session and cache as they were, so it can be answered again.
+    fn apply_to_session(&mut self, action: Action) {
+        self.session.apply(action);
+        self.legal = Vec::new();
+        self.awaiting = None;
     }
 
     /// Guard a seat-scoped mutation: the game must have a pending decision and it
@@ -1660,7 +1682,7 @@ impl GameCore {
             CombatSubmission::Damage { distributions } => (match_damage(&self.legal, &distributions), None),
         };
         let action = action.ok_or(ApplyError::IllegalCombat { reason })?;
-        self.session.apply(action);
+        self.apply_to_session(action);
         Ok(self.snapshot_for(seat))
     }
 
@@ -1693,7 +1715,7 @@ impl GameCore {
         let state = self.session.state();
         if seq.last().is_some_and(|a| is_play(state, a) && action_targets(a).is_empty()) {
             for action in seq {
-                self.session.apply(action);
+                self.apply_to_session(action);
             }
             return self.snapshot_for(seat);
         }
@@ -1770,7 +1792,7 @@ impl GameCore {
         if !valid {
             return Err(ApplyError::IllegalBottom { owed });
         }
-        self.session.apply(Action::BottomCards(ids));
+        self.apply_to_session(Action::BottomCards(ids));
         Ok(self.snapshot_for(seat))
     }
 
@@ -2259,6 +2281,153 @@ mod tests {
         let err: Result<u32, String> =
             contain("test", || panic!("{} exploded", "formatted"));
         assert!(err.err().unwrap().contains("formatted exploded"));
+    }
+
+    /// What `contain`'s promise rests on: after a contained panic in the
+    /// player's own action the game is where it was, the transcript does not
+    /// hold the action, and the same request can be answered again.
+    #[test]
+    fn a_contained_panic_in_an_action_leaves_the_game_as_it_was() {
+        let reg = leaked_catalog();
+        let mut core = two_human_core(reg, 7);
+        core.snapshot_for(0);
+        let seat = core.awaiting_seat().expect("someone is to act");
+        let before = core.snapshot_for(seat);
+        let recorded = core.record().actions.len();
+        let objects = core.session.state().objects.iter().count();
+        let offered = core.legal.clone();
+        assert!(!offered.is_empty() && objects > 0);
+
+        // An action the engine panics on, reached the way a real one is: by
+        // its index in the cached list. No resolution choice is pending.
+        core.legal.push(Action::SubmitResolutionChoice {
+            id: 0, response: arcana_core::actions::ChoiceResponse::PayOrDecline { pay: true },
+        });
+        let bad = core.legal.len() - 1;
+        let reply = contain("test", || core.apply_index_for(seat, bad).map_err(|e| format!("{e:?}")));
+        let msg = reply.err().expect("the panic was contained");
+        assert!(msg.contains("internal engine error"), "got: {msg}");
+        core.legal.pop();
+
+        assert_eq!(core.record().actions.len(), recorded, "nothing was recorded");
+        assert_eq!(core.legal, offered, "the decision is still the cached one");
+        assert_eq!(core.session.state().objects.iter().count(), objects, "the game is still there");
+        let after = core.snapshot_for(seat);
+        assert_eq!(after.view.legal.len(), before.view.legal.len(), "with the same choices");
+        core.apply_index_for(seat, 0).expect("and it goes on");
+        assert_eq!(core.record().actions.len(), recorded + 1);
+    }
+
+    /// A bot that plays at random until `armed`, then panics when asked.
+    struct Tripwire {
+        inner: arcana_ai::search::RandomStatePolicy,
+        armed: std::sync::Arc<std::sync::atomic::AtomicBool>,
+    }
+    impl arcana_ai::search::StatePolicy for Tripwire {
+        fn choose(&mut self, state: &GameState, registry: &CardRegistry,
+                  decider: PlayerId, legal: &[Action]) -> Action {
+            if self.armed.load(std::sync::atomic::Ordering::SeqCst) {
+                panic!("the bot's search tripped");
+            }
+            self.inner.choose(state, registry, decider, legal)
+        }
+    }
+
+    /// The other way a request can panic: the player's action is applied and
+    /// the bot's reply panics after it. The position has moved, so the list
+    /// cached for the old one must not answer a repeated request.
+    #[test]
+    fn a_contained_panic_in_the_bots_reply_leaves_no_stale_decision() {
+        use std::sync::atomic::{AtomicBool, Ordering};
+        let reg = leaked_catalog();
+        let armed = std::sync::Arc::new(AtomicBool::new(false));
+        let deck = arcana_ai::deckeval::sample_deck(reg, DECK_SEED);
+        let seats = vec![Seat::Human, Seat::Bot(Box::new(Tripwire {
+            inner: arcana_ai::search::RandomStatePolicy::new(3), armed: armed.clone(),
+        }))];
+        let session = Session::new(vec![deck.clone(), deck], reg, seats, 7);
+        let mut core = GameCore { reg, events_seen: GameCore::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
+                   origin: None, keep: None, saved: None };
+        core.snapshot_for(HUMAN);
+        assert_eq!(core.awaiting_seat(), Some(HUMAN));
+
+        // Pass (or take the first choice) until an action hands the bot a
+        // decision; armed, the bot panics there.
+        armed.store(true, Ordering::SeqCst);
+        let mut tripped = None;
+        for _ in 0..200 {
+            let recorded = core.record().actions.len();
+            let pick = core.legal.iter().position(|a| a.is_pass()).unwrap_or(0);
+            let reply = contain("test", || core.apply_index_for(HUMAN, pick).map_err(|e| format!("{e:?}")));
+            if let Err(msg) = reply {
+                assert!(msg.contains("the bot's search tripped"), "got: {msg}");
+                tripped = Some(recorded);
+                break;
+            }
+        }
+        let recorded = tripped.expect("the bot was asked within 200 of the player's actions");
+
+        assert_eq!(core.record().actions.len(), recorded + 1,
+            "the player's action was applied before the bot was asked");
+        assert!(core.legal.is_empty() && core.awaiting.is_none(),
+            "no decision is cached for a position the game has left");
+        assert_eq!(core.apply_index_for(HUMAN, 0).err(), Some(ApplyError::NoPendingDecision),
+            "a repeated request is refused, not applied to the new position");
+        assert_eq!(core.record().actions.len(), recorded + 1);
+
+        // With the bot answering again the game goes on from where it is.
+        armed.store(false, Ordering::SeqCst);
+        let resumed = core.snapshot_for(HUMAN);
+        assert!(resumed.view.game_over.is_some() || core.awaiting_seat() == Some(HUMAN));
+        assert!(core.record().actions.len() > recorded + 1, "the bot has played");
+    }
+
+    /// `pass_until_for` advances the session past the cached decision without
+    /// going through `apply_to_session`. If a subsequent step or the bot's
+    /// reply panics, the cached decision must not linger for the old position.
+    #[test]
+    fn a_contained_panic_during_pass_until_leaves_no_stale_decision() {
+        use std::sync::atomic::{AtomicBool, Ordering};
+        use arcana_ai::session::PassUntil;
+        let reg = leaked_catalog();
+        let armed = std::sync::Arc::new(AtomicBool::new(false));
+        let deck = arcana_ai::deckeval::sample_deck(reg, DECK_SEED);
+        let seats = vec![Seat::Human, Seat::Bot(Box::new(Tripwire {
+            inner: arcana_ai::search::RandomStatePolicy::new(3), armed: armed.clone(),
+        }))];
+        let session = Session::new(vec![deck.clone(), deck], reg, seats, 7);
+        let mut core = GameCore { reg, events_seen: GameCore::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
+                   origin: None, keep: None, saved: None };
+        core.snapshot_for(HUMAN);
+        assert_eq!(core.awaiting_seat(), Some(HUMAN));
+
+        // Keep the opening hand so we reach a priority window where
+        // `pass_until` passes for the human and advances into the bot's turn.
+        let keep = core.legal.iter()
+            .position(|a| matches!(a, Action::MulliganKeep))
+            .expect("opening hand offers MulliganKeep");
+        core.apply_index_for(HUMAN, keep).expect("keep opening hand");
+        assert_eq!(core.awaiting_seat(), Some(HUMAN));
+        assert!(core.legal.iter().any(|a| a.is_pass()), "at a priority window");
+
+        let recorded = core.record().actions.len();
+        armed.store(true, Ordering::SeqCst);
+        let reply = contain("test", || Ok(core.pass_until_for(HUMAN, PassUntil::MyNextTurn)));
+        let msg = reply.err().expect("the bot panicked during pass_until");
+        assert!(msg.contains("the bot's search tripped"), "got: {msg}");
+
+        assert!(core.record().actions.len() > recorded,
+            "pass_until advanced the session before the bot panicked");
+        assert!(core.legal.is_empty() && core.awaiting.is_none(),
+            "no decision is cached for a position pass_until has left");
+        let after_panic = core.record().actions.len();
+        assert_eq!(core.apply_index_for(HUMAN, 0).err(), Some(ApplyError::NoPendingDecision),
+            "a repeated request is refused, not applied to the new position");
+        assert_eq!(core.record().actions.len(), after_panic);
+
+        armed.store(false, Ordering::SeqCst);
+        let resumed = core.snapshot_for(HUMAN);
+        assert!(resumed.view.game_over.is_some() || core.awaiting_seat() == Some(HUMAN));
     }
 
     /// The Stage's wire contract: a MatchConfig (with the `#[serde(tag="kind")]`
