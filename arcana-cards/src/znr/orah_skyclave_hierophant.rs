@@ -67,7 +67,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 filter: TargetFilter::Card {
                     zone: Zone::Graveyard(0),
                     filter: target_filter,
-                },
+                }.owned_by(ControllerConstraint::You),
                 count: TargetCount::Exactly(1),
                 controller: None,
             }],

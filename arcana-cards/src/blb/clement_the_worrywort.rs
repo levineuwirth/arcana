@@ -6,8 +6,7 @@
 //! * Vigilance (keyword).
 //! * Whenever Clement or another creature you control enters, return up
 //!   to one target creature you control with lesser mana value to its
-//!   owner's hand.  ("lesser mana value" gating is GAP'd — no dynamic
-//!   per-trigger MV comparison in a target filter.)
+//!   owner's hand.
 //! * Frogs you control have "{T}: Add {G} or {U}…". — a static
 //!   ability-granting effect to other permanents (GAP).
 
@@ -21,7 +20,7 @@ use arcana_core::targets::{
     TargetRequirement,
 };
 use arcana_core::triggers::{
-    PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
+    lesser_mana_value_than_the_entering, PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::types::{
     CardId, ColorSet, PtValue, SubtypeSet, SupertypeSet, TypeLine,
@@ -71,7 +70,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                     count: TargetCount::UpTo(1),
                     controller: None,
                 }],
-            }),
+            })
+            .with_trigger_targets(1, lesser_mana_value_than_the_entering),
     )
 }
 
@@ -80,9 +80,6 @@ fn bounce_lesser_creature(
     trig: &PendingTrigger,
     _reg: &CardRegistry,
 ) -> Vec<Effect> {
-    // GAP: "with lesser mana value" — comparing the chosen target's MV to the
-    // entering creature's MV is not expressible in the target filter; any
-    // creature you control is targetable here.
     let Some(target) = trig.targets.targets.first() else {
         return Vec::new();
     };

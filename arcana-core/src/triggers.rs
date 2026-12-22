@@ -104,21 +104,79 @@ pub type TriggerTargetsFn =
     fn(&GameState, &PendingTrigger, &mut Vec<crate::targets::TargetRequirement>);
 
 /// "Whenever a creature dies, return target creature card with lesser mana
-/// value": each targeted card's mana value is less than that of the permanent
-/// that died, as it last existed.
+/// value": each targeted card's or permanent's mana value is less than that of
+/// the permanent that died, as it last existed.
 pub fn lesser_mana_value_than_the_dying(
     state: &GameState,
     trig: &PendingTrigger,
     requirements: &mut Vec<crate::targets::TargetRequirement>,
 ) {
-    let dying = trig.dying_object().and_then(|id| state.object_or_lki(id));
-    let mana_value = dying.map_or(0, |o| state.mana_value_of(o));
-    for requirement in requirements {
-        let mut target = &mut requirement.filter;
-        while let crate::targets::TargetFilter::OwnedBy { filter, .. } = target { target = filter; }
-        if let crate::targets::TargetFilter::Card { filter, .. } = target {
-            filter.cmc_condition = Some(crate::targets::CmcCondition::Lt(mana_value));
-        }
+    limit_mana_value(state, trig.dying_object(), requirements);
+}
+
+/// [`lesser_mana_value_than_the_dying`] for "whenever a creature enters".
+pub fn lesser_mana_value_than_the_entering(
+    state: &GameState,
+    trig: &PendingTrigger,
+    requirements: &mut Vec<crate::targets::TargetRequirement>,
+) {
+    limit_mana_value(state, trig.entering_object(), requirements);
+}
+
+/// [`lesser_mana_value_than_the_dying`] for "whenever you sacrifice a creature".
+pub fn lesser_mana_value_than_the_sacrificed(
+    state: &GameState,
+    trig: &PendingTrigger,
+    requirements: &mut Vec<crate::targets::TargetRequirement>,
+) {
+    let sacrificed = match &trig.trigger_event {
+        GameEvent::Sacrifice { object_id, .. } => Some(*object_id),
+        _ => None,
+    };
+    limit_mana_value(state, sacrificed, requirements);
+}
+
+/// "Return *another* target creature card with lesser mana value": the card
+/// that died is no target either. It could be one when it died as a copy of
+/// something that costs more than it does.
+pub fn another_of_lesser_mana_value_than_the_dying(
+    state: &GameState,
+    trig: &PendingTrigger,
+    requirements: &mut Vec<crate::targets::TargetRequirement>,
+) {
+    lesser_mana_value_than_the_dying(state, trig, requirements);
+    let Some(dying) = trig.dying_object() else { return };
+    // A `Dies` event has only the id the card left behind.
+    let card = state.event_log.iter().rev().find_map(|e| match e {
+        GameEvent::ZoneChange { object_id, new_id, .. } if *object_id == dying => Some(*new_id),
+        _ => None,
+    });
+    for filter in requirements.iter_mut().filter_map(object_filter_mut) {
+        filter.not_object = card;
+    }
+}
+
+/// Hold each target to a mana value less than `than`'s. With no such object
+/// nothing qualifies.
+fn limit_mana_value(
+    state: &GameState,
+    than: Option<ObjectId>,
+    requirements: &mut [crate::targets::TargetRequirement],
+) {
+    let mana_value = than.and_then(|id| state.object_or_lki(id)).map_or(0, |o| state.mana_value_of(o));
+    for filter in requirements.iter_mut().filter_map(object_filter_mut) {
+        filter.cmc_condition = Some(crate::targets::CmcCondition::Lt(mana_value));
+    }
+}
+
+/// The filter a target card or permanent must match, inside any "you own".
+fn object_filter_mut(requirement: &mut crate::targets::TargetRequirement) -> Option<&mut ObjectFilter> {
+    use crate::targets::TargetFilter;
+    let mut target = &mut requirement.filter;
+    while let TargetFilter::OwnedBy { filter, .. } = target { target = filter; }
+    match target {
+        TargetFilter::Card { filter, .. } | TargetFilter::Permanent(filter) => Some(filter),
+        _ => None,
     }
 }
 
@@ -1425,6 +1483,28 @@ mod tests {
             match filter { TargetFilter::Card { filter, .. } => filter.cmc_condition, _ => None }
         }).collect();
         assert_eq!(limits, [Some(CmcCondition::Lt(3)), Some(CmcCondition::Lt(3)), Some(CmcCondition::Lt(3)), None]);
+
+        // Each event names its own permanent, and a target permanent is limited too.
+        let entered = dying;
+        let moved = s.move_object_to_zone(dying, Zone::Graveyard(0), crate::events::MoveCause::StateBasedAction);
+        let narrowed = |event: GameEvent, narrow: TriggerTargetsFn| {
+            let trig = PendingTrigger { trigger_event: event, ..trig.clone() };
+            let mut requirements = vec![TargetRequirement {
+                filter: TargetFilter::Permanent(ObjectFilter::creature()), count: TargetCount::Exactly(1), controller: None }];
+            narrow(&s, &trig, &mut requirements);
+            let TargetFilter::Permanent(f) = &requirements[0].filter else { unreachable!() };
+            (f.cmc_condition, f.not_object)
+        };
+        let (dies, sacrifice, enters) = (|| GameEvent::Dies { object_id: dying },
+            || GameEvent::Sacrifice { player: 0, object_id: dying },
+            || GameEvent::TokenCreated { object_id: entered, controller: 0 });
+        let (three, none) = (Some(CmcCondition::Lt(3)), Some(CmcCondition::Lt(0)));
+        assert_eq!(narrowed(dies(), lesser_mana_value_than_the_dying), (three, None));
+        assert_eq!(narrowed(dies(), another_of_lesser_mana_value_than_the_dying), (three, moved));
+        assert_eq!(narrowed(sacrifice(), lesser_mana_value_than_the_sacrificed), (three, None));
+        assert_eq!(narrowed(enters(), lesser_mana_value_than_the_entering), (three, None));
+        // An event of another kind names nothing, so nothing qualifies.
+        assert_eq!(narrowed(enters(), lesser_mana_value_than_the_dying), (none, None));
     }
 
     fn no_effect(_: &GameState, _: &PendingTrigger, _: &crate::registry::CardRegistry) -> Vec<Effect> {

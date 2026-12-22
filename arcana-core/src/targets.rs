@@ -689,6 +689,8 @@ pub struct ObjectFilter {
     pub name: Option<SmallString>,
     /// "Not named [name]".
     pub not_name: Option<SmallString>,
+    /// "Another", of an object other than the source: not this one.
+    pub not_object: Option<ObjectId>,
     pub is_token: Option<bool>,
     pub has_counter: Option<CounterKind>,
     /// "With a counter on it": at least one counter of any kind
@@ -1267,6 +1269,7 @@ impl ObjectFilter {
 
         // --- name ---
         if self.not_name == Some(chars.name) { return false; }
+        if self.not_object == Some(obj.id) { return false; }
         if let Some(name) = self.name {
             if chars.name != name {
                 return false;
