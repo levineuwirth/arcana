@@ -618,12 +618,14 @@ impl<'a> Session<'a> {
                 Seat::Bot(policy) => policy.choose(&self.state, self.registry, player, &legal),
             };
             // Render the description NOW, while the object is still live (apply
-            // re-ids it on zone change). Only log notable actions.
-            if is_notable(&action) {
-                let desc = render_action(&action, &self.state, self.registry);
+            // re-ids it on zone change), and log it only once the action has
+            // been applied.
+            let desc = is_notable(&action)
+                .then(|| render_action(&action, &self.state, self.registry));
+            self.apply_internal(action);
+            if let Some(desc) = desc {
                 self.log.push((player, desc));
             }
-            self.apply_internal(action);
         }
     }
 

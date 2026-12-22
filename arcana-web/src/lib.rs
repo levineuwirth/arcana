@@ -1342,6 +1342,10 @@ impl GameCore {
     pub fn pass_until_for(
         &mut self, seat: PlayerId, target: arcana_ai::session::PassUntil,
     ) -> StateResponse {
+        if self.awaiting == Some(seat) {
+            self.legal = Vec::new();
+            self.awaiting = None;
+        }
         self.session.set_pass_until(seat, Some(target));
         self.snapshot_for(seat)
     }
@@ -2376,6 +2380,54 @@ mod tests {
         let resumed = core.snapshot_for(HUMAN);
         assert!(resumed.view.game_over.is_some() || core.awaiting_seat() == Some(HUMAN));
         assert!(core.record().actions.len() > recorded + 1, "the bot has played");
+    }
+
+    /// `pass_until_for` advances the session past the cached decision without
+    /// going through `apply_to_session`. If a subsequent step or the bot's
+    /// reply panics, the cached decision must not linger for the old position.
+    #[test]
+    fn a_contained_panic_during_pass_until_leaves_no_stale_decision() {
+        use std::sync::atomic::{AtomicBool, Ordering};
+        use arcana_ai::session::PassUntil;
+        let reg = leaked_catalog();
+        let armed = std::sync::Arc::new(AtomicBool::new(false));
+        let deck = arcana_ai::deckeval::sample_deck(reg, DECK_SEED);
+        let seats = vec![Seat::Human, Seat::Bot(Box::new(Tripwire {
+            inner: arcana_ai::search::RandomStatePolicy::new(3), armed: armed.clone(),
+        }))];
+        let session = Session::new(vec![deck.clone(), deck], reg, seats, 7);
+        let mut core = GameCore { reg, events_seen: GameCore::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
+                   origin: None, keep: None, saved: None };
+        core.snapshot_for(HUMAN);
+        assert_eq!(core.awaiting_seat(), Some(HUMAN));
+
+        // Keep the opening hand so we reach a priority window where
+        // `pass_until` passes for the human and advances into the bot's turn.
+        let keep = core.legal.iter()
+            .position(|a| matches!(a, Action::MulliganKeep))
+            .expect("opening hand offers MulliganKeep");
+        core.apply_index_for(HUMAN, keep).expect("keep opening hand");
+        assert_eq!(core.awaiting_seat(), Some(HUMAN));
+        assert!(core.legal.iter().any(|a| a.is_pass()), "at a priority window");
+
+        let recorded = core.record().actions.len();
+        armed.store(true, Ordering::SeqCst);
+        let reply = contain("test", || Ok(core.pass_until_for(HUMAN, PassUntil::MyNextTurn)));
+        let msg = reply.err().expect("the bot panicked during pass_until");
+        assert!(msg.contains("the bot's search tripped"), "got: {msg}");
+
+        assert!(core.record().actions.len() > recorded,
+            "pass_until advanced the session before the bot panicked");
+        assert!(core.legal.is_empty() && core.awaiting.is_none(),
+            "no decision is cached for a position pass_until has left");
+        let after_panic = core.record().actions.len();
+        assert_eq!(core.apply_index_for(HUMAN, 0).err(), Some(ApplyError::NoPendingDecision),
+            "a repeated request is refused, not applied to the new position");
+        assert_eq!(core.record().actions.len(), after_panic);
+
+        armed.store(false, Ordering::SeqCst);
+        let resumed = core.snapshot_for(HUMAN);
+        assert!(resumed.view.game_over.is_some() || core.awaiting_seat() == Some(HUMAN));
     }
 
     /// The Stage's wire contract: a MatchConfig (with the `#[serde(tag="kind")]`

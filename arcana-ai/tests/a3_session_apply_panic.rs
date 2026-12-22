@@ -42,3 +42,39 @@ fn a_panic_inside_step_leaves_the_session_on_the_position_before_it() {
     assert_eq!(session.record().actions.len(), recorded + 1, "an applied action is recorded once");
     assert_eq!(session.record().actions.last(), Some(&legal[0]));
 }
+
+#[test]
+fn a_panicking_bot_action_is_not_left_in_recent_actions() {
+    struct BadBot;
+    impl arcana_ai::search::StatePolicy for BadBot {
+        fn choose(
+            &mut self,
+            _state: &arcana_core::state::GameState,
+            _registry: &arcana_core::registry::CardRegistry,
+            _decider: arcana_core::types::PlayerId,
+            _legal: &[Action],
+        ) -> Action {
+            // Notable (not PassPriority) and off-list, so step panics on it.
+            Action::SubmitResolutionChoice {
+                id: 0,
+                response: ChoiceResponse::PayOrDecline { pay: true },
+            }
+        }
+    }
+
+    let r = arcana_cards::build_catalog();
+    let deck = arcana_ai::deckeval::sample_deck(&r, 1);
+    let mut session = Session::new(
+        vec![deck.clone(), deck],
+        &r,
+        vec![Seat::Bot(Box::new(BadBot)), Seat::Human],
+        7,
+    );
+    let recorded = session.record().actions.len();
+    let outcome = catch_unwind(AssertUnwindSafe(|| session.advance()));
+    assert!(outcome.is_err(), "the off-list bot action panics inside step");
+    assert_eq!(session.record().actions.len(), recorded,
+        "an unapplied bot action is not in the transcript");
+    assert!(session.recent_actions().is_empty(),
+        "an unapplied bot action is not in recent_actions");
+}
