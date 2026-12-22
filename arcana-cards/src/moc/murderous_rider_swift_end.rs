@@ -25,7 +25,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(zombie_sub);
     subtypes.0.insert(knight_sub);
     let main_chars = Characteristics { name, mana_cost: Some(ManaCost::parse("{1}{B}{B}").expect("valid cost")), colors: ColorSet::black(), types: TypeLine::CREATURE.into(), subtypes, supertypes: SupertypeSet::default(), power: Some(PtValue::Fixed(2)), toughness: Some(PtValue::Fixed(3)), keywords: vec![KeywordAbility::Lifelink], ..Default::default() };
-    let adv_chars = Characteristics { name: adv_name, mana_cost: Some(ManaCost::parse("{1}{B}{B}").expect("valid cost")), colors: ColorSet::black(), types: TypeLine::INSTANT.into(), ..Default::default() };
+    let adv_chars = Characteristics { name: adv_name, mana_cost: Some(ManaCost::parse("{1}{B}{B}").expect("valid cost")), colors: ColorSet::black(), types: TypeLine::INSTANT.into(), subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Adventure"]), ..Default::default() };
     let adv_ability = SpellAbilityDef { text: "Destroy target creature or planeswalker. You lose 2 life.".into(), target_requirements: vec![TargetRequirement::target_creature()], modal: None, effect: swift_end_resolve };
     let adventure = CardFace { name: adv_name, characteristics: adv_chars, spell_ability: Some(adv_ability) };
     reg.register(

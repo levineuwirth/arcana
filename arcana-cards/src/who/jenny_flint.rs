@@ -26,7 +26,7 @@ use arcana_core::targets::{
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -44,6 +44,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{1}{U}{R}").expect("valid cost")),
         colors: ColorSet::red() | ColorSet::blue(),
         types: TypeLine::CREATURE.into(),
+        supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         subtypes,
         power: Some(PtValue::Fixed(2)),
         toughness: Some(PtValue::Fixed(2)),

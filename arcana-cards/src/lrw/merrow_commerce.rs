@@ -4,9 +4,7 @@
 //! "At the beginning of your end step, untap all Merfolk you control."
 //!
 //! An end-step trigger fanning `Effect::Untap` over every Merfolk you
-//! control via `Effect::ForEach`. GAP: the Kindred card type is not
-//! modeled (`TypeLine` has no KINDRED const in this API surface) — the
-//! card is registered as a plain enchantment with the Merfolk subtype.
+//! control via `Effect::ForEach`.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -31,7 +29,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name,
         mana_cost: Some(ManaCost::parse("{1}{U}").expect("valid cost")),
         colors: ColorSet::blue(),
-        types: TypeLine::ENCHANTMENT.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::ENCHANTMENT),
         subtypes,
         ..Default::default()
     };

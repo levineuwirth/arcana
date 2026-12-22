@@ -35,7 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::green(),
         types: (TypeLine::LAND | TypeLine::PLANESWALKER).into(),
         subtypes,
-        supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
+        supertypes: SupertypeSet::default(),
         loyalty: Some(1),
         ..Default::default()
     };

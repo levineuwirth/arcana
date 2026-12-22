@@ -24,7 +24,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(elemental_sub);
     subtypes.0.insert(elk_sub);
     let main_chars = Characteristics { name, mana_cost: Some(ManaCost::parse("{3}{G}").expect("valid cost")), colors: ColorSet::green(), types: TypeLine::CREATURE.into(), subtypes, supertypes: SupertypeSet::default(), power: Some(PtValue::Fixed(3)), toughness: Some(PtValue::Fixed(4)), keywords: vec![KeywordAbility::Trample], ..Default::default() };
-    let adv_chars = Characteristics { name: adv_name, mana_cost: Some(ManaCost::parse("{1}{U}").expect("valid cost")), colors: ColorSet::blue(), types: TypeLine::INSTANT.into(), ..Default::default() };
+    let adv_chars = Characteristics { name: adv_name, mana_cost: Some(ManaCost::parse("{1}{U}").expect("valid cost")), colors: ColorSet::blue(), types: TypeLine::INSTANT.into(), subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Adventure"]), ..Default::default() };
     let adv_ability = SpellAbilityDef { text: "Draw two cards, then discard two cards.".into(), target_requirements: vec![], modal: None, effect: scan_the_clouds_resolve };
     let adventure = CardFace { name: adv_name, characteristics: adv_chars, spell_ability: Some(adv_ability) };
     reg.register(

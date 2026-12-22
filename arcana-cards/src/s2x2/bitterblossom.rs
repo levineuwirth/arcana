@@ -3,10 +3,6 @@
 //! Bitterblossom — `{1}{B}` Kindred Enchantment — Faerie.
 //! "At the beginning of your upkeep, you lose 1 life and create a 1/1
 //! black Faerie Rogue creature token with flying."
-//!
-//! GAP: the Kindred card type is not modeled (`TypeLine` has no KINDRED
-//! const in this API surface) — the card is registered as a plain
-//! enchantment carrying the Faerie subtype.
 
 use arcana_core::effects::{Effect, KeywordAbility, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -32,7 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name,
         mana_cost: Some(ManaCost::parse("{1}{B}").expect("valid cost")),
         colors: ColorSet::black(),
-        types: TypeLine::ENCHANTMENT.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::ENCHANTMENT),
         subtypes,
         ..Default::default()
     };

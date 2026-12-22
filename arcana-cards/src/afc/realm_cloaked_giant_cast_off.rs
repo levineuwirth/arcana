@@ -21,7 +21,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(giant_sub);
     let main_chars = Characteristics { name, mana_cost: Some(ManaCost::parse("{5}{W}{W}").expect("valid cost")), colors: ColorSet::white(), types: TypeLine::CREATURE.into(), subtypes, supertypes: SupertypeSet::default(), power: Some(PtValue::Fixed(7)), toughness: Some(PtValue::Fixed(7)), keywords: vec![KeywordAbility::Vigilance], ..Default::default() };
-    let adv_chars = Characteristics { name: adv_name, mana_cost: Some(ManaCost::parse("{3}{W}{W}").expect("valid cost")), colors: ColorSet::white(), types: TypeLine::SORCERY.into(), ..Default::default() };
+    let adv_chars = Characteristics { name: adv_name, mana_cost: Some(ManaCost::parse("{3}{W}{W}").expect("valid cost")), colors: ColorSet::white(), types: TypeLine::SORCERY.into(), subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Adventure"]), ..Default::default() };
     let adv_ability = SpellAbilityDef { text: "Destroy all non-Giant creatures.".into(), target_requirements: vec![], modal: None, effect: cast_off_resolve };
     let adventure = CardFace { name: adv_name, characteristics: adv_chars, spell_ability: Some(adv_ability) };
     reg.register(CardDefinition::new(name, main_chars).with_adventure(adventure))

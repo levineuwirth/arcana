@@ -13,7 +13,7 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{
     ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Toils of Night and Day");
@@ -22,6 +22,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{2}{U}").expect("valid cost")),
         colors: ColorSet::blue(),
         types: TypeLine::INSTANT.into(),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Arcane"]),
         ..Default::default()
     };
     reg.register(

@@ -2126,7 +2126,7 @@ scenarios/cards/lathril-blade-of-the-elves.yaml	combat-damage-to-player-creates-
 scenarios/cards/lathril-blade-of-the-elves.yaml	summoning-sick-lathril-cannot-activate-tap-ability	unsupported	adapter	setup.object.token_of
 scenarios/cards/lathril-blade-of-the-elves.yaml	tap-ability-drains-ten-and-can-tap-summoning-sick-elves	unsupported	adapter	setup.object.token_of
 scenarios/cards/lava-coil.yaml	applies-even-when-damage-is-prevented	fail	untriaged	step 2 expect: cub zone is exile, not battlefield
-scenarios/cards/lava-spike.yaml	arcane-subtype-referenced-by-other-cards	fail	untriaged	step 5 activate: refused a legal move: Activate(Play { card: "hana", targets: Some(["spike"]), pay: None, x: None })
+scenarios/cards/lava-spike.yaml	arcane-subtype-referenced-by-other-cards	partial	adapter	object.subtypes, object.types
 scenarios/cards/lavaborn-muse.yaml	does-not-trigger-with-three-cards-even-if-hand-drops-to-two	unsupported	adapter	start in end
 scenarios/cards/lavaborn-muse.yaml	rechecks-on-resolution-and-does-nothing-if-hand-grows-to-three	unsupported	adapter	start in end
 scenarios/cards/lavaborn-muse.yaml	triggers-and-deals-damage-with-two-cards-not-on-own-upkeep	unsupported	adapter	start in end
@@ -2310,7 +2310,7 @@ scenarios/cards/mazemind-tome.yaml	cannot-activate-while-tapped	unsupported	adap
 scenarios/cards/mazemind-tome.yaml	first-ability-scries-and-adds-page-counter-as-cost	unsupported	adapter	step 2 activate: which ability
 scenarios/cards/mazemind-tome.yaml	fourth-page-counter-exiles-tome-gains-life-and-draw-still-resolves	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/mazemind-tome.yaml	leaves-battlefield-before-trigger-resolves-no-exile-no-life	unsupported	adapter	cast.mode
-scenarios/cards/mazemind-tome.yaml	more-than-four-page-counters-triggers-exile	fail	untriaged	step 3 expect: tome counters is {Named(2328): 3}, not page: 6; 0 on the stack, not 1
+scenarios/cards/mazemind-tome.yaml	more-than-four-page-counters-triggers-exile	fail	untriaged	step 3 expect: tome counters is {Named(2330): 3}, not page: 6; 0 on the stack, not 1
 scenarios/cards/mazemind-tome.yaml	second-ability-draws-and-needs-two-mana	unsupported	adapter	step 0 illegal: which ability
 scenarios/cards/mazemind-tome.yaml	state-trigger-does-not-retrigger-while-on-stack	unsupported	adapter	step 0 activate: which ability
 scenarios/cards/mazemind-tome.yaml	three-page-counters-does-not-trigger-exile	unsupported	adapter	step 0 activate: which ability
@@ -4000,8 +4000,8 @@ scenarios/cards/volley-veteran.yaml	counts-goblins-you-control-including-itself	
 scenarios/cards/vona-butcher-of-magan.yaml	activate-in-upkeep-and-refused-on-opponents-turn	fail	untriaged	step 5 activate: refused a legal move: Activate(Play { card: "vona", targets: Some(["cub"]), pay: None, x: None })
 scenarios/cards/vona-butcher-of-magan.yaml	attack-then-activate-before-blockers-stays-in-combat	fail	untriaged	step 2 activate: refused a legal move: Activate(Play { card: "vona", targets: Some(["cub"]), pay: None, x: None })
 scenarios/cards/voracious-greatshark.yaml	uncounterable-creature-spell-still-resolves	fail	untriaged	step 4 expect: koma zone is graveyard, not battlefield
-scenarios/cards/vorel-of-the-hull-clade.yaml	doubles-each-kind-of-counter-on-creature	fail	untriaged	step 3 expect: cub power is Some(5), not 8; cub toughness is Some(5), not 8; cub counters is {Named(2218): 1, PlusOnePlusOne: 3}, not +1/+1: 6, divinity: 2
-scenarios/cards/vorel-of-the-hull-clade.yaml	doubling-puts-counters-so-doubling-season-and-triggers-apply	fail	untriaged	step 3 expect: exemplar counters is {Named(2218): 1, PlusOnePlusOne: 3}, not +1/+1: 9, divinity: 3; exemplar power is Some(6), not 12; exemplar toughness is Som
+scenarios/cards/vorel-of-the-hull-clade.yaml	doubles-each-kind-of-counter-on-creature	fail	untriaged	step 3 expect: cub power is Some(5), not 8; cub toughness is Some(5), not 8; cub counters is {Named(2220): 1, PlusOnePlusOne: 3}, not +1/+1: 6, divinity: 2
+scenarios/cards/vorel-of-the-hull-clade.yaml	doubling-puts-counters-so-doubling-season-and-triggers-apply	fail	untriaged	step 3 expect: exemplar counters is {Named(2220): 1, PlusOnePlusOne: 3}, not +1/+1: 9, divinity: 3; exemplar power is Some(6), not 12; exemplar toughness is Som
 scenarios/cards/vryn-wingmare.yaml	cost-increase-applied-before-cost-reduction-on-colored-mana-cost	partial	adapter	object.mana_value
 scenarios/cards/vryn-wingmare.yaml	taxes-both-players-noncreature-spells-not-creature-or-artifact-creature-spells	fail	untriaged	step 4 illegal: accepted an illegal move: Cast(Play { card: "bolt", targets: Some(["bob"]), pay: None, x: None })
 scenarios/cards/wake-of-vultures.yaml	sacrifice-itself-as-only-creature-has-no-effect	unsupported	adapter	activate.sacrifice
@@ -4549,7 +4549,7 @@ scenarios/core/kicker.yaml	copy-of-a-kicked-spell-is-kicked	unsupported	adapter	
 scenarios/core/kicker.yaml	copying-kicked-spell-on-stack-produces-kicked-copy-while-unkicked-copy-is-unkicked	unsupported	adapter	cast.kicked
 scenarios/core/kicker.yaml	kicked-spell-uses-its-kicked-text	unsupported	adapter	cast.kicked
 scenarios/core/kicker.yaml	kicker-paid-only-once	unsupported	adapter	cast.kicked
-scenarios/core/kindred.yaml	kindred-card-in-graveyard-has-creature-subtype-but-is-not-a-creature-card	fail	untriaged	step 4 pass: refused targets ["ending"] for ritualist
+scenarios/core/kindred.yaml	kindred-card-in-graveyard-has-creature-subtype-but-is-not-a-creature-card	partial	adapter	object.subtypes, object.types
 scenarios/core/kindred.yaml	kindred-enchantment-is-an-elf-permanent-but-not-a-creature	partial	adapter	object.subtypes, object.types
 scenarios/core/kindred.yaml	kindred-is-counted-as-a-card-type-in-graveyard	fail	untriaged	step 0 expect: goyf power is Some(4), not 0; goyf toughness is Some(5), not 1
 scenarios/core/kindred.yaml	kindred-permanent-card-depends-on-other-card-type	fail	untriaged	step 0 illegal: accepted an illegal move: Cast(Play { card: "spiral", targets: Some(["tarfire"]), pay: None, x: None })
@@ -4983,7 +4983,7 @@ scenarios/interactions/target-legality-and-partial-resolution.yaml	felling-blow-
 scenarios/interactions/token-and-counter-mechanics.yaml	doubling-season-chandra-copies-mossborn-hydra-with-landfall	unsupported	adapter	step 0 activate: which ability
 scenarios/interactions/token-and-counter-mechanics.yaml	doubling-season-kiora-creates-two-new-scions-legend-rule-keeps-one	fail	card	fdn/kiora_the_rising_tide.rs leaves Scion of the Deep uninterned (name "") and TokenDefinition lacks legendary supertype
 scenarios/interactions/token-and-counter-mechanics.yaml	doubling-season-kiora-legend-rule-etb-and-death-triggers	unsupported	adapter	setup.object.token_of
-scenarios/interactions/token-and-counter-mechanics.yaml	zimone-doubling-season-mazemind-tome-effect-vs-cost-and-state-trigger	fail	untriaged	step 3 expect: tome counters is {Named(2328): 1}, not page: 3
+scenarios/interactions/token-and-counter-mechanics.yaml	zimone-doubling-season-mazemind-tome-effect-vs-cost-and-state-trigger	fail	untriaged	step 3 expect: tome counters is {Named(2330): 1}, not page: 3
 scenarios/interactions/triggered-ability-timing-and-stack-interactions.yaml	wildborn-preserver-reflexive-trigger-resolves-after-abilities-removed	unsupported	adapter	choices.pay_cost of this shape
 scenarios/interactions/zone-changes-and-lki.yaml	aurelia-reanimated-mid-combat-triggers-for-third-combat-phase	fail	untriaged	step 8 expect: 1 on the stack, not 2
 scenarios/interactions/zone-changes-and-lki.yaml	ayli-sacrificing-buffed-fiendish-panda-uses-lki-even-after-anthem-destroyed	unsupported	adapter	activate.sacrifice
@@ -5855,7 +5855,6 @@ scenarios/templates/subject-parts-4.yaml	bearer-of-memory-can-target-itself	part
 scenarios/templates/subject-parts-4.yaml	coeurl-taps-artifact-creature-and-enchanted-nonenchantment-creature	partial	adapter	object.types
 scenarios/templates/subject-parts-4.yaml	coeurl-taps-nonenchantment-refuses-enchantment-creature	partial	adapter	object.types
 scenarios/templates/subject-parts-4.yaml	hana-kami-returns-instant-arcane-refuses-non-arcane-and-other-spell-subtype	fail	untriaged	step 4 illegal: accepted an illegal move: Activate(Play { card: "hana", targets: Some(["bob_reach"]), pay: None, x: None })
-scenarios/templates/subject-parts-4.yaml	hana-kami-returns-sorcery-arcane-refuses-instant-lesson	fail	untriaged	step 1 activate: refused a legal move: Activate(Play { card: "hana", targets: Some(["spike"]), pay: None, x: None })
 scenarios/templates/subject-parts-4.yaml	isolate-exiles-mv-one-refuses-mv-zero-and-mv-two	unsupported	adapter	setup.object.token_of
 scenarios/templates/subject-parts-4.yaml	isolate-exiles-x-cost-permanent-whose-mv-is-one	partial	adapter	object.mana_value
 scenarios/templates/subjects-and-headers-1.yaml	defending-player-is-planeswalkers-controller-when-attacking-planeswalker	fail	untriaged	step 4 expect: bob has 20 life, not 19; alice has 20 life, not 21

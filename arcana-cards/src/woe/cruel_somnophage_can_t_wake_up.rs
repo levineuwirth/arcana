@@ -39,7 +39,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         toughness: Some(PtValue::Star),
         ..Default::default()
     };
-    let adv_chars = Characteristics { name: adv_name, mana_cost: Some(ManaCost::parse("{1}{U}").expect("valid cost")), colors: ColorSet::blue(), types: TypeLine::SORCERY.into(), ..Default::default() };
+    let adv_chars = Characteristics { name: adv_name, mana_cost: Some(ManaCost::parse("{1}{U}").expect("valid cost")), colors: ColorSet::blue(), types: TypeLine::SORCERY.into(), subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Adventure"]), ..Default::default() };
     let adv_ability = SpellAbilityDef { text: "Target player mills four cards.".into(), target_requirements: vec![TargetRequirement::target_player()], modal: None, effect: cant_wake_up_resolve };
     let adventure = CardFace { name: adv_name, characteristics: adv_chars, spell_ability: Some(adv_ability) };
     reg.register(

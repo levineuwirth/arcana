@@ -4,9 +4,10 @@
 """Write arcana-cards/tests/printed_faces.tsv from Scryfall's oracle-cards file.
 
 One line per card face: the card's name (its first face's), the face's name if
-it differs, the mana cost, the colors, and the power, toughness, starting loyalty
-and defense as printed, each empty if the face has none. Every card is listed, registered or not, so a new
-card is checked as soon as it lands. Two cards that share a name have a line each.
+it differs, the mana cost, the colors, the power, toughness, starting loyalty
+and defense as printed, each empty if the face has none, and the type line.
+Every card is listed, registered or not, so a new card is checked as soon as it
+lands. Two cards that share a name have a line each.
 
     python3 arcana-gen/scripts/printed_faces.py target/scryfall-cache/oracle-cards.jsonl.gz
 """
@@ -54,7 +55,8 @@ def main():
             for face in faces:
                 other = "" if face["name"] == name else face["name"]
                 numbers = [face.get(k, "") for k in ("power", "toughness", "loyalty", "defense")]
-                lines.add("\t".join([name, other, face.get("mana_cost", ""), colors(card, face), *numbers]) + "\n")
+                lines.add("\t".join([name, other, face.get("mana_cost", ""), colors(card, face), *numbers,
+                                     face["type_line"]]) + "\n")
     OUT.write_text("".join(sorted(lines)), encoding="utf-8")
     print(f"{len(lines)} faces written to {OUT}")
 

@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Environmental Sciences — `{2}` sorcery — Lesson. Search your library
 //! for a basic land card, reveal it, put it into your hand, then
-//! shuffle. You gain 2 life. (Lesson subtype not modeled; basic
-//! predicate approximated.)
+//! shuffle. You gain 2 life. (Basic predicate approximated.)
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -12,7 +11,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Environmental Sciences");
@@ -21,6 +20,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{2}").expect("valid cost")),
         colors: ColorSet::new(),
         types: TypeLine::SORCERY.into(),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Lesson"]),
         ..Default::default()
     };
     reg.register(

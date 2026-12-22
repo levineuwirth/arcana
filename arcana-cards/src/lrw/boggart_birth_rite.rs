@@ -13,7 +13,7 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{
     TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -23,7 +23,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name,
         mana_cost: Some(ManaCost::parse("{B}").expect("valid cost")),
         colors: ColorSet::black(),
-        types: TypeLine::SORCERY.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::SORCERY),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Goblin"]),
         ..Default::default()
     };
     reg.register(

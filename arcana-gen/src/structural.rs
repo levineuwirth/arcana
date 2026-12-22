@@ -67,6 +67,9 @@ pub struct Expected {
     pub is_enchantment: bool,
     pub is_land: bool,
     pub is_planeswalker: bool,
+    /// The rest of the front face's type line: Kindred, Battle, the
+    /// supertypes and the subtypes. `None` is not asserted.
+    pub type_line: Option<ExpectedTypes>,
     /// `Some(Some(n))` → assert `Fixed(n)`. `Some(None)` → assert
     /// the field is `None`. `None` → don't assert (non-integer
     /// P/T like `*`).
@@ -114,6 +117,83 @@ pub struct ExpectedFace {
     pub power: Option<Option<i32>>,
     pub toughness: Option<Option<i32>>,
     pub loyalty: Option<Option<i32>>,
+    /// The face's whole type line.
+    pub type_line: Option<ExpectedTypes>,
+}
+
+/// A face's type line: a Lesson landed without its subtype, a Kindred
+/// instant as a plain instant and a Snow creature without its supertype, and
+/// each passed every other check.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ExpectedTypes {
+    /// The words before the dash, each one of [`TYPE_WORDS`].
+    pub words: Vec<String>,
+    /// The subtypes, sorted.
+    pub subtypes: Vec<String>,
+}
+
+/// Each card type and supertype the engine holds, and the `Characteristics`
+/// expression that reads it. The first seven are the `is_*` flags of [`Expected`].
+const TYPE_WORDS: [(&str, &str); 13] = [
+    ("Creature", "types.is_creature()"),
+    ("Instant", "types.is_instant()"),
+    ("Sorcery", "types.is_sorcery()"),
+    ("Artifact", "types.is_artifact()"),
+    ("Enchantment", "types.is_enchantment()"),
+    ("Land", "types.is_land()"),
+    ("Planeswalker", "types.is_planeswalker()"),
+    ("Kindred", "types.has(TypeLine::KINDRED)"),
+    ("Battle", "types.is_battle()"),
+    ("Basic", "supertypes.is_basic()"),
+    ("Legendary", "supertypes.is_legendary()"),
+    ("Snow", "supertypes.is_snow()"),
+    ("World", "supertypes.is_world()"),
+];
+
+impl ExpectedTypes {
+    /// `None` for a line with a word the engine has no type for (a Hero, a
+    /// Conspiracy) or a subtype that is not a plain word ("Human?").
+    pub fn parse(line: &str) -> Option<Self> {
+        let (left, right) = line.split_once(" — ").unwrap_or((line, ""));
+        let words: Vec<String> =
+            left.split_whitespace().map(|w| if w == "Tribal" { "Kindred" } else { w }.to_string()).collect();
+        if !words.iter().all(|w| TYPE_WORDS.iter().any(|(known, _)| known == w)) {
+            return None;
+        }
+        // Time Lord is the one subtype of two words (CR 205.3m).
+        let right = right.replace("Time Lord", "Time_Lord");
+        let mut subtypes: Vec<String> = right.split_whitespace().map(|s| s.replace('_', " ")).collect();
+        if !subtypes.iter().all(|s| s.chars().all(|c| c.is_alphabetic() || " '-".contains(c))) {
+            return None;
+        }
+        subtypes.sort();
+        Some(Self { words, subtypes })
+    }
+
+    /// The assertions for the `Characteristics` expression `face`, leaving
+    /// out the first `skip` of [`TYPE_WORDS`].
+    fn assertions(&self, face: &str, label: &str, skip: usize) -> String {
+        let mut a = String::new();
+        for (word, read) in &TYPE_WORDS[skip..] {
+            let want = self.words.iter().any(|w| w == word);
+            a.push_str(&format!(
+                "        if {face}.{read} != {want} {{\n\
+                 \x20           bad.push(format!(\"{label}{word}: got {{}}, want {want}\", {face}.{read}));\n\
+                 \x20       }}\n",
+            ));
+        }
+        let want = &self.subtypes;
+        a.push_str(&format!(
+            "        {{\n\
+             \x20           let mut got: Vec<&str> = {face}.subtypes.iter()\n\
+             \x20               .filter_map(|s| reg.interner().resolve(s)).collect();\n\
+             \x20           got.sort();\n\
+             \x20           let want: Vec<&str> = vec!{want:?};\n\
+             \x20           if got != want {{ bad.push(format!(\"{label}subtypes: got {{got:?}}, want {{want:?}}\")); }}\n\
+             \x20       }}\n",
+        ));
+        a
+    }
 }
 
 /// A cost's symbols in a fixed order, or `None` for one the engine cannot express.
@@ -211,6 +291,7 @@ impl Expected {
             power: pt_expectation(true, &face.power),
             toughness: pt_expectation(true, &face.toughness),
             loyalty: pt_expectation(true, &face.loyalty),
+            type_line: face.type_line.as_deref().and_then(ExpectedTypes::parse),
         });
 
         Self {
@@ -225,6 +306,7 @@ impl Expected {
             is_enchantment: has("Enchantment"),
             is_land: has("Land"),
             is_planeswalker: has("Planeswalker"),
+            type_line: ExpectedTypes::parse(front_face(&row.type_line)),
             power: pt_expectation(row.is_creature_row(), &row.power),
             toughness: pt_expectation(row.is_creature_row(), &row.toughness),
             loyalty: pt_expectation(true, &row.loyalty),
@@ -593,8 +675,12 @@ pub fn render_harness(exp: &Expected) -> String {
         ));
     }
 
-    // power / toughness
     let base = "def.base_characteristics";
+    if let Some(types) = &exp.type_line {
+        a.push_str(&types.assertions(base, "", 7));
+    }
+
+    // power / toughness
     a.push_str(&pt_assertion(base, "power", exp.power));
     a.push_str(&pt_assertion(base, "toughness", exp.toughness));
 
@@ -643,6 +729,9 @@ pub fn render_harness(exp: &Expected) -> String {
         f.push_str(&pt_assertion("other", "power", face.power));
         f.push_str(&pt_assertion("other", "toughness", face.toughness));
         f.push_str(&number_assertion("other.loyalty", "other face loyalty", face.loyalty));
+        if let Some(types) = &face.type_line {
+            f.push_str(&types.assertions("other", "other face ", 0));
+        }
         if !f.is_empty() {
             a.push_str(&format!(
                 "        if let Some(AlternateFace::Adventure(face) | AlternateFace::Mdfc(face)\n\
@@ -722,7 +811,7 @@ pub fn render_harness(exp: &Expected) -> String {
         \x20   //! Codegen'd by arcana-gen::structural — layer-2 fingerprint\n\
         \x20   //! diff against the Scryfall row this card was generated from.\n\
         \x20   use arcana_core::registry::{{AlternateFace, CardRegistry, EntersWithSpec}};\n\
-        \x20   use arcana_core::types::{{Color, CounterKind, PtValue}};\n\
+        \x20   use arcana_core::types::{{Color, CounterKind, PtValue, TypeLine}};\n\
         \x20   use arcana_core::effects::KeywordAbility;\n\
         \x20   use arcana_core::triggers::TriggerCondition;\n\
         \n\
@@ -1031,6 +1120,57 @@ mod tests {
         assert!(render_harness(&plain).contains("if got != None {"));
         assert_eq!(Expected::from_row(&row(|r| r.other_face = Some(face("*", None))), "")
             .other_face.unwrap().power, None, "a `*` is not asserted");
+    }
+
+    /// Kindred, the supertypes and the subtypes went unchecked: 236 faces had
+    /// landed without a subtype and 66 with a wrong type or supertype (A1.5fr).
+    #[test]
+    fn the_whole_type_line_is_compared() {
+        use crate::scryfall::CardFace;
+        let e = Expected::from_row(&row(|r| {
+            r.type_line = "Legendary Snow Creature — Giant Wizard // Kindred Sorcery — Giant Adventure".into();
+            r.other_face = Some(CardFace {
+                name: "Back".into(),
+                mana_cost: None,
+                type_line: Some("Kindred Sorcery — Giant Adventure".into()),
+                oracle_text: None,
+                power: None,
+                toughness: None,
+                loyalty: None,
+                defense: None,
+                colors: None,
+            });
+        }), "");
+        let front = e.type_line.clone().expect("a front type line");
+        assert_eq!(front.words, ["Legendary", "Snow", "Creature"]);
+        assert_eq!(front.subtypes, ["Giant", "Wizard"]);
+        let other = e.other_face.clone().unwrap().type_line.expect("the other face's type line");
+        assert_eq!((other.words, other.subtypes), (vec!["Kindred".to_string(), "Sorcery".into()],
+            vec!["Adventure".to_string(), "Giant".into()]), "sorted");
+        let h = render_harness(&e);
+        for line in [
+            "if def.base_characteristics.supertypes.is_snow() != true {",
+            "if def.base_characteristics.supertypes.is_basic() != false {",
+            "if def.base_characteristics.types.has(TypeLine::KINDRED) != false {",
+            "let want: Vec<&str> = vec![\"Giant\", \"Wizard\"];",
+            "if other.types.has(TypeLine::KINDRED) != true {",
+            "if other.types.is_creature() != false {",
+            "if other.supertypes.is_legendary() != false {",
+            "let want: Vec<&str> = vec![\"Adventure\", \"Giant\"];",
+            "other face subtypes: got {got:?}, want {want:?}",
+        ] {
+            assert!(h.contains(line), "{line}\n{h}");
+        }
+        // No subtype printed: none may be registered.
+        let plain = Expected::from_row(&row(|r| r.type_line = "Instant".into()), "");
+        assert!(render_harness(&plain).contains("let want: Vec<&str> = vec![];"));
+
+        let parse = |line| ExpectedTypes::parse(line).map(|t| t.subtypes);
+        assert_eq!(parse("Legendary Creature — Time Lord Doctor"), Some(vec!["Doctor".into(), "Time Lord".into()]));
+        assert_eq!(parse("Enchantment Land — Urza's Saga"), Some(vec!["Saga".into(), "Urza's".into()]));
+        assert_eq!(ExpectedTypes::parse("Tribal Instant — Goblin").unwrap().words, ["Kindred", "Instant"]);
+        assert_eq!(parse("Hero Artifact — Equipment"), None, "no such type in the engine");
+        assert_eq!(parse("Legendary Creature — Human?"), None, "not a plain word");
     }
 
     #[test]

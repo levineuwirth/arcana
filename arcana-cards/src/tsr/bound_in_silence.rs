@@ -5,9 +5,7 @@
 //!
 //! A Pacifism variant: the can't-attack / can't-block restriction is the
 //! standard `attached_cant_attack` + `attached_cant_block` pair. The
-//! Rebel kindred subtype is interned alongside Aura. (Kindred/Tribal is
-//! not in the demonstrated TypeLine surface, so the type stays
-//! ENCHANTMENT.)
+//! Rebel kindred subtype is interned alongside Aura.
 
 use arcana_core::effects::Effect;
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -33,7 +31,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name,
         mana_cost: Some(ManaCost::parse("{2}{W}").expect("valid cost")),
         colors: ColorSet::white(),
-        types: TypeLine::ENCHANTMENT.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::ENCHANTMENT),
         subtypes,
         ..Default::default()
     };

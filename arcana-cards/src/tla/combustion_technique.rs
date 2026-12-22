@@ -5,10 +5,7 @@
 //! to target creature. If that creature would die this turn, exile it
 //! instead."
 //!
-//! GAP: no 'Lesson card in graveyard' filter (no subtype helper for cards in
-//! graveyard via graveyard_matching needs an ObjectFilter that can specify a
-//! subtype card-zone-side); using script::graveyard_matching with a generic
-//! filter. No 'dies → exile' replacement available.
+//! GAP: no 'dies → exile' replacement available.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -19,7 +16,7 @@ use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetRequirement};
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Combustion Technique");
@@ -28,6 +25,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{1}{R}").expect("valid cost")),
         colors: ColorSet::red(),
         types: TypeLine::INSTANT.into(),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Lesson"]),
         ..Default::default()
     };
     reg.register(

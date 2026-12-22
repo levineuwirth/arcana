@@ -38,17 +38,13 @@ use arcana_core::types::{
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("The Eternal Wanderer");
-    let wanderer = reg.interner_mut().intern("Wanderer");
     let _samurai = reg.interner_mut().intern("Samurai");
-    let mut subtypes = SubtypeSet::default();
-    subtypes.0.insert(wanderer);
 
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{4}{W}{W}").expect("valid cost")),
         colors: ColorSet::white(),
         types: TypeLine::PLANESWALKER.into(),
-        subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         loyalty: Some(5),
         ..Default::default()

@@ -13,7 +13,7 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::types::{
-    CardId, ColorSet, ManaColor, PtValue, SubtypeSet, TypeLine,
+    CardId, ColorSet, ManaColor, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -28,6 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{G}").expect("valid cost")),
         colors: ColorSet::green(),
         types: TypeLine::CREATURE.into(),
+        supertypes: SupertypeSet(SupertypeSet::SNOW),
         subtypes,
         power: Some(PtValue::Fixed(1)),
         toughness: Some(PtValue::Fixed(1)),

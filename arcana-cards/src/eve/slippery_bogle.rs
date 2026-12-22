@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Slippery Bogle — Eventide common. `{G/U}` 1/1 Elemental Hound
+//! Slippery Bogle — Eventide common. `{G/U}` 1/1 Beast
 //! with Hexproof. Printed with literally no other text, which is
 //! exactly why it's the ideal Hexproof seed: every test against it
 //! exercises the keyword in isolation, with no secondary abilities
@@ -43,11 +43,9 @@ use arcana_core::types::{
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Slippery Bogle");
-    let elemental = reg.interner_mut().intern("Elemental");
-    let hound = reg.interner_mut().intern("Hound");
+    let beast = reg.interner_mut().intern("Beast");
     let mut subtypes = SubtypeSet::default();
-    subtypes.0.insert(elemental);
-    subtypes.0.insert(hound);
+    subtypes.0.insert(beast);
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{G/U}").expect("valid hybrid cost")),

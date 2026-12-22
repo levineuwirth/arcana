@@ -41,8 +41,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let class_sub = reg.interner_mut().intern("Class");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(class_sub);
-    let cleric_sub = reg.interner_mut().intern("Cleric");
-    subtypes.0.insert(cleric_sub);
 
     let chars = Characteristics {
         name,

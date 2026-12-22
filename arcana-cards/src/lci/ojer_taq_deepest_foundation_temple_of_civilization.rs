@@ -57,7 +57,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             name: back_name,
             colors: ColorSet::colorless(),
             types: TypeLine::LAND.into(),
-            supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
+            supertypes: SupertypeSet::default(),
             ..Default::default()
         },
         spell_ability: None,

@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: MIT
 //! Spiraling Embers — `{3}{R}` sorcery — Arcane. "Spiraling Embers
 //! deals damage to any target equal to the number of cards in your
-//! hand." Arcane subtype isn't selectable on the bitflag types ctor;
-//! emit plain SORCERY and GAP the Arcane subtype.
+//! hand."
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -14,7 +13,7 @@ use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Spiraling Embers");
@@ -23,6 +22,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{3}{R}").expect("valid cost")),
         colors: ColorSet::red(),
         types: TypeLine::SORCERY.into(),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Arcane"]),
         // GAP: "Arcane" spell-type subtype — Characteristics.types is a bitflag without an Arcane variant.
         ..Default::default()
     };

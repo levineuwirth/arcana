@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Eye of Nowhere — `{U}{U}` sorcery. Return target permanent to its
-//! owner's hand. (Arcane subtype not modeled.)
+//! Eye of Nowhere — `{U}{U}` sorcery — Arcane. Return target permanent
+//! to its owner's hand.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -12,7 +12,7 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{
     ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Eye of Nowhere");
@@ -21,6 +21,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{U}{U}").expect("valid cost")),
         colors: ColorSet::blue(),
         types: TypeLine::SORCERY.into(),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Arcane"]),
         ..Default::default()
     };
     reg.register(

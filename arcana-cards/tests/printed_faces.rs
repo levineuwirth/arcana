@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Every registered card face has its printed mana cost, colors, power,
-//! toughness, loyalty and defense (A1.5fh, A1.5fr).
+//! toughness, loyalty, defense and type line (A1.5fh, A1.5fr).
 //!
 //! `printed_faces.tsv` is written by `arcana-gen/scripts/printed_faces.py`.
 
@@ -14,8 +14,9 @@ use arcana_core::mana::ManaUnit;
 use arcana_core::objects::NULL_OBJECT_ID;
 use arcana_core::registry::{AlternateFace, CardRegistry, EntersWithSpec};
 use arcana_core::state::GameState;
+use arcana_core::targets::{ObjectOrPlayer, TargetChoice};
 use arcana_core::turn::{Phase, Step};
-use arcana_core::types::{Color, CounterKind, ManaColor, PtValue};
+use arcana_core::types::{Color, CounterKind, ManaColor, PtValue, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 /// Faces whose printed cost has a symbol the engine lacks: {C/P}, {HW}, {L}.
@@ -62,9 +63,65 @@ fn pt(value: Option<PtValue>) -> String {
     }
 }
 
+/// Faces registered with another type line than the printed one, and the
+/// line each is registered with. Drop a face when it gets its printed line.
+const TYPE_LINE_READ_AS: [(&str, &str); 9] = [
+    // "is also a Cleric, Rogue, Warrior, and Wizard" defines its characteristics
+    // in every zone, and is registered as four more subtypes.
+    ("Stonework Packbeast", "Artifact Creature — Beast Cleric Rogue Warrior Wizard"),
+    ("Veteran Adventurer", "Creature — Human Cleric Rogue Warrior Wizard"),
+    ("Burakos, Party Leader", "Legendary Creature — Orc Cleric Rogue Warrior Wizard"),
+    // "As long as it's on the battlefield, it's a land": the back of a battle is nowhere else.
+    ("Awakened Skyclave", "Land Creature — Elemental"),
+    // Vehicles with nothing yet to make them creatures: living metal, and crew on a back face.
+    ("Flamewar, Streetwise Operative", "Legendary Artifact Creature — Vehicle"),
+    ("Aetherwing, Golden-Scale Flagship", "Legendary Artifact Creature — Vehicle"),
+    // Printed "Turtle and/or Elephant" and "Human?".
+    ("Shellephant", "Creature — Turtle Elephant"),
+    ("The Good Time Sleuth", "Legendary Creature — Human"),
+    // Printed across two cards: "The Biggest, Baddest, Nastiest, Scariest Creature You'll Ever See".
+    ("B.F.M. (Big Furry Monster)", "Creature"),
+];
+
+/// Subtypes of more than one word: Time Lord (CR 205.3m), and three from
+/// playtest and holiday cards.
+const LONG_SUBTYPES: [&str; 4] = ["Time Lord", "Control Point", "Dungeon Master", "Lady of Proper Etiquette"];
+
+/// A type line as the engine holds it: card types, supertypes and subtypes.
+/// `Err` names a word before the dash that is neither kind of type.
+fn type_line(line: &str) -> Result<(u16, u8, BTreeSet<String>), String> {
+    let (left, right) = line.split_once(" — ").unwrap_or((line, ""));
+    let (mut types, mut supertypes) = (0, 0);
+    for word in left.split(' ') {
+        match word {
+            "Creature" => types |= TypeLine::CREATURE,
+            "Instant" => types |= TypeLine::INSTANT,
+            "Sorcery" => types |= TypeLine::SORCERY,
+            "Enchantment" => types |= TypeLine::ENCHANTMENT,
+            "Artifact" => types |= TypeLine::ARTIFACT,
+            "Land" => types |= TypeLine::LAND,
+            "Planeswalker" => types |= TypeLine::PLANESWALKER,
+            "Kindred" => types |= TypeLine::KINDRED,
+            "Battle" => types |= TypeLine::BATTLE,
+            "Basic" => supertypes |= SupertypeSet::BASIC,
+            "Legendary" => supertypes |= SupertypeSet::LEGENDARY,
+            "Snow" => supertypes |= SupertypeSet::SNOW,
+            "World" => supertypes |= SupertypeSet::WORLD,
+            // The Hero's Path promotional cards; the engine has no such type.
+            "Hero" => {}
+            other => return Err(format!("{other:?} in {line:?}")),
+        }
+    }
+    let mut right = right.to_string();
+    for long in LONG_SUBTYPES {
+        right = right.replace(long, &long.replace(' ', "_"));
+    }
+    Ok((types, supertypes, right.split_whitespace().map(|s| s.replace('_', " ")).collect()))
+}
+
 #[test]
 fn every_card_face_is_registered_as_printed() {
-    let mut printed: HashMap<(&str, &str), Vec<[&str; 6]>> = HashMap::new();
+    let mut printed: HashMap<(&str, &str), Vec<[&str; 7]>> = HashMap::new();
     for line in include_str!("printed_faces.tsv").lines() {
         let [card, face, facts @ ..] = &line.split('\t').collect::<Vec<_>>()[..] else { panic!("{line:?}") };
         printed.entry((card, if face.is_empty() { card } else { face })).or_default()
@@ -74,7 +131,8 @@ fn every_card_face_is_registered_as_printed() {
     arcana_cards::register_all::register_all(&mut reg);
     let name = |id| reg.interner().resolve(id).expect("an interned name");
 
-    let (mut unlisted, mut wrong, mut starred) = (BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
+    let (mut unlisted, mut wrong, mut starred, mut read_as) =
+        (BTreeSet::new(), BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
     for (_, card) in reg.iter() {
         let defense: u32 = card.enters_with.iter().map(|spec| match spec {
             EntersWithSpec::Counters { kind: CounterKind::Defense, count } => *count,
@@ -101,7 +159,7 @@ fn every_card_face_is_registered_as_printed() {
             let colors: String = [(Color::White, 'W'), (Color::Blue, 'U'), (Color::Black, 'B'),
                 (Color::Red, 'R'), (Color::Green, 'G')].into_iter()
                 .filter(|(color, _)| c.colors.contains(*color)).map(|(_, letter)| letter).collect();
-            let mut check = |what: &str, got: String, want: &dyn Fn(&[&str; 6]) -> String| {
+            let mut check = |what: &str, got: String, want: &dyn Fn(&[&str; 7]) -> String| {
                 let want: Vec<_> = printings.iter().map(want).collect();
                 if want.contains(&got) { return; }
                 if want.iter().all(|w| w == "*") {
@@ -118,10 +176,23 @@ fn every_card_face_is_registered_as_printed() {
             check("toughness", pt(c.toughness), &|p| number(p[3]));
             check("loyalty", c.loyalty.map_or(String::new(), |n| n.to_string()), &|p| number(p[4]));
             check("defense", if defense == 0 { String::new() } else { defense.to_string() }, &|p| number(p[5]));
+
+            let got = (c.types.0, c.supertypes.0, c.subtypes.iter().map(|s| name(s).to_string()).collect());
+            let lines: Vec<&str> = printings.iter().map(|p| p[6]).collect();
+            let as_printed = lines.iter().any(|line| type_line(line) == Ok(got.clone()));
+            match TYPE_LINE_READ_AS.iter().find(|(f, _)| *f == face) {
+                None if as_printed => {}
+                Some((_, line)) if !as_printed && type_line(line) == Ok(got.clone()) => { read_as.insert(face); }
+                listed => {
+                    wrong.insert(format!("{face}: type line {got:?}, printed {lines:?}, listed as read {:?}",
+                        listed.map(|(_, line)| line)));
+                }
+            }
         }
     }
     assert!(wrong.is_empty(), "{wrong:#?}");
     assert_eq!(starred, BTreeSet::from(NUMBER_FOR_A_STAR), "the faces with a number for a printed `*`");
+    assert_eq!(read_as, TYPE_LINE_READ_AS.iter().map(|(face, _)| *face).collect(), "the faces with another type line");
     // A few cards may be newer than the table; a misspelled name is not one.
     assert!(unlisted.len() <= 20,
         "misspelled, or run arcana-gen/scripts/printed_faces.py on a newer Scryfall file: {unlisted:#?}");
@@ -172,5 +243,46 @@ fn a_modal_back_face_is_cast_for_its_own_cost() {
             }
             assert_eq!(s.objects.objects_in_zone(Zone::Battlefield).filter(|o| o.card_id == card_id).count(), 1, "{card}");
         }
+    }
+}
+
+/// What counts the Lesson or Arcane cards in a graveyard finds them: 63 of
+/// them had landed without the subtype (A1.5ex, A1.5fr).
+#[test]
+fn a_count_of_lessons_or_arcane_cards_finds_them() {
+    let mut reg = CardRegistry::new();
+    arcana_cards::register_all::register_all(&mut reg);
+    for (spell, mana, counted, damage) in [
+        ("Combustion Technique", "CR", "Pest Summoning", 3),
+        ("Ire of Kaminari", "CCCR", "Heed the Mists", 1),
+    ] {
+        let mut s = GameState::new(2, 7);
+        s.turn.phase = Phase::PreCombatMain;
+        s.turn.step = Step::Main;
+        s.priority.give_to(0);
+        let mut put = |zone, card: &str| {
+            let id = s.allocate_object_id();
+            let card_id = reg.card_id_by_name(card).expect(card);
+            s.objects.insert(engine::instantiate_card_object(&reg, id, 0, zone, card_id));
+            id
+        };
+        put(Zone::Graveyard(0), counted);
+        put(Zone::Graveyard(0), "Colossal Dreadmaw");
+        let dreadmaw = put(Zone::Battlefield, "Colossal Dreadmaw");
+        put(Zone::Hand(0), spell);
+        for symbol in mana.chars() {
+            let color = if symbol == 'R' { ManaColor::Red } else { ManaColor::Colorless };
+            s.player_mut(0).mana_pool.add(ManaUnit::plain(color, NULL_OBJECT_ID));
+        }
+        // "Target creature" and "any target" name the creature in two ways.
+        let aimed = [TargetChoice::Object(dreadmaw), TargetChoice::ObjectOrPlayer(ObjectOrPlayer::Object(dreadmaw))];
+        let cast = legal_actions(&s, &reg).into_iter().find(|a| matches!(a, Action::CastSpell { targets, .. }
+            if targets.targets.len() == 1 && aimed.contains(&targets.targets[0]))).expect(spell);
+        s = engine::step(s, cast, &reg).0;
+        for _ in 0..4 {
+            if s.stack_is_empty() { break; }
+            s = engine::step(s, Action::PassPriority, &reg).0;
+        }
+        assert_eq!(s.objects.get(dreadmaw).unwrap().damage_marked, damage, "{spell} with {counted} in the graveyard");
     }
 }

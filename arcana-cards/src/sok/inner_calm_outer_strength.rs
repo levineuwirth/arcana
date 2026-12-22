@@ -13,7 +13,7 @@ use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetRequirement};
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Inner Calm, Outer Strength");
@@ -22,10 +22,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{2}{G}").expect("valid cost")),
         colors: ColorSet::green(),
         types: TypeLine::INSTANT.into(),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Arcane"]),
         ..Default::default()
     };
-    // GAP: Instant — Arcane subtype isn't expressible via Characteristics
-    // (no Arcane subtype interning at this level).
     reg.register(
         CardDefinition::new(name, chars)
             .with_spell_ability(SpellAbilityDef {

@@ -12,7 +12,7 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetRequirement};
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Stream of Unconsciousness");
@@ -21,7 +21,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name,
         mana_cost: Some(ManaCost::parse("{U}").expect("valid cost")),
         colors: ColorSet::blue(),
-        types: TypeLine::INSTANT.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::INSTANT),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Wizard"]),
         ..Default::default()
     };
     reg.register(

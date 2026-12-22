@@ -1,11 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Living Plane — `{2}{G}{G}` enchantment (World Enchantment in oracle).
+//! Living Plane — `{2}{G}{G}` World Enchantment.
 //! "All lands are 1/1 creatures that are still lands."
-//!
-//! Note: the printed type line is "World Enchantment". The World supertype
-//! is not listed in the engine's SupertypeSet API surface, so supertypes
-//! defaults. If SupertypeSet::WORLD becomes available it should be set here.
 //!
 //! Implementation: ETB trigger installs two continuous effects:
 //! 1. filtered_add_type adds CREATURE to all lands globally (L4).
@@ -22,7 +18,7 @@ use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -32,6 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{2}{G}{G}").expect("valid cost")),
         colors: ColorSet::green(),
         types: TypeLine::ENCHANTMENT.into(),
+        supertypes: SupertypeSet(SupertypeSet::WORLD),
         ..Default::default()
     };
     reg.register(

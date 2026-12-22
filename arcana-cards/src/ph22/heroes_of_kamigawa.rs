@@ -35,10 +35,12 @@ use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Heroes of Kamigawa");
-    // Type line subtype is the two-word "Kaito Wanderer".
-    let subtype = reg.interner_mut().intern("Kaito Wanderer");
+    // Two planeswalker types, Kaito and Wanderer.
+    let kaito = reg.interner_mut().intern("Kaito");
+    let wanderer = reg.interner_mut().intern("Wanderer");
     let mut subtypes = SubtypeSet::default();
-    subtypes.0.insert(subtype);
+    subtypes.0.insert(kaito);
+    subtypes.0.insert(wanderer);
 
     let chars = Characteristics {
         name,

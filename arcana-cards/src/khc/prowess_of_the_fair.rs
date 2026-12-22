@@ -5,9 +5,7 @@
 //! battlefield, you may create a 1/1 green Elf Warrior creature token."
 //!
 //! A graveyard-bound ZoneChange trigger on nontoken Elves you control.
-//! Fidelity notes: the Kindred card type is not a TypeLine flag (the Elf
-//! subtype is carried on the enchantment), and the "you may" choice is
-//! resolved as always-create.
+//! Fidelity note: the "you may" choice is resolved as always-create.
 
 use arcana_core::effects::{Effect, TokenDefinition};
 use arcana_core::mana::ManaCost;
@@ -32,9 +30,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name,
         mana_cost: Some(ManaCost::parse("{1}{B}").expect("valid cost")),
         colors: ColorSet::black(),
-        // GAP: the "Kindred" card type is not a TypeLine flag; the Elf
-        // subtype is retained.
-        types: TypeLine::ENCHANTMENT.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::ENCHANTMENT),
         subtypes,
         ..Default::default()
     };

@@ -1,8 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Tarfire — `{R}` Kindred Instant — Goblin. "Tarfire deals 2 damage
-//! to any target." Kindred typeline is not in the catalog; emit a
-//! plain INSTANT and GAP the Kindred / Goblin tribal type.
+//! to any target."
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -12,16 +11,16 @@ use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ObjectOrPlayer, TargetChoice, TargetRequirement};
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Tarfire");
-    // GAP: Kindred type and Goblin subtype not modeled for instants/sorceries here.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{R}").expect("valid cost")),
         colors: ColorSet::red(),
-        types: TypeLine::INSTANT.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::INSTANT),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Goblin"]),
         ..Default::default()
     };
     reg.register(

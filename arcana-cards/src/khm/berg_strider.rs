@@ -5,7 +5,7 @@
 //! If {S} was spent to cast this spell, that permanent doesn't untap during its
 //! controller's next untap step."
 //!
-//! GAP: Snow supertype not a SupertypeSet variant; "if {S} was spent" conditional not expressible.
+//! GAP: "if {S} was spent" conditional not expressible.
 //! Tap target only.
 
 use arcana_core::effects::Effect;
@@ -33,7 +33,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::blue(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        supertypes: SupertypeSet::default(),
+        supertypes: SupertypeSet(SupertypeSet::SNOW),
         power: Some(PtValue::Fixed(4)),
         toughness: Some(PtValue::Fixed(4)),
         ..Default::default()

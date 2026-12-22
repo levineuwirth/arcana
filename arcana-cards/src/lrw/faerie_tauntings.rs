@@ -4,8 +4,7 @@
 //! 2007). "Whenever you cast a spell during an opponent's turn, you
 //! may have each opponent lose 1 life."
 //!
-//! Wired on `SpellCast { caster: You }`. GAPs: the Kindred card type
-//! (not a TypeLine const) and the "during an opponent's turn"
+//! Wired on `SpellCast { caster: You }`. GAP: the "during an opponent's turn"
 //! restriction (no turn-ownership gate on SpellCast) — this over-fires
 //! on your own turn. The "may" is resolved as draining.
 
@@ -31,9 +30,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name,
         mana_cost: Some(ManaCost::parse("{2}{B}").expect("valid cost")),
         colors: ColorSet::black(),
-        // GAP: the Kindred card type is not a TypeLine const; only the
-        // Enchantment bit (plus the Faerie subtype) is recorded.
-        types: TypeLine::ENCHANTMENT.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::ENCHANTMENT),
         subtypes,
         ..Default::default()
     };

@@ -22,6 +22,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{1}{B/G}{B/G}").expect("valid cost")),
         colors: ColorSet::black() | ColorSet::green(),
         types: TypeLine::SORCERY.into(),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Lesson"]),
         ..Default::default()
     };
     // GAP: 'When this token dies, you gain 1 life' triggered ability on a token.

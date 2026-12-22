@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: MIT
 //! Ideas Unbound — `{U}{U}` sorcery (Arcane). "Draw three cards.
 //! Discard three cards at the beginning of the next end step."
-//! Sorcery — Arcane subtype isn't expressible at the Characteristics
-//! layer for sorceries; flag it but emit the rest.
 
 use arcana_core::effects::{
     DelayedAction, DelayedWhen, DiscardChoice, Effect,
@@ -13,7 +11,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Ideas Unbound");
@@ -22,9 +20,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{U}{U}").expect("valid cost")),
         colors: ColorSet::blue(),
         types: TypeLine::SORCERY.into(),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Arcane"]),
         ..Default::default()
     };
-    // GAP: Sorcery — Arcane subtype isn't expressible at this layer.
     reg.register(
         CardDefinition::new(name, chars)
             .with_spell_ability(SpellAbilityDef {

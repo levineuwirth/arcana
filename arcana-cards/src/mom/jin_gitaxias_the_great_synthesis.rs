@@ -80,7 +80,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             name: back_name,
             colors: ColorSet::blue(),
             types: TypeLine::ENCHANTMENT.into(),
-            supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
+            supertypes: SupertypeSet::default(),
             subtypes: back_subtypes,
             ..Default::default()
         },

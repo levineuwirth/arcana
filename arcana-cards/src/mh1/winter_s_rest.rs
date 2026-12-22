@@ -7,9 +7,7 @@
 //!
 //! The ETB trigger taps the host (reached via `source.attached_to`, the
 //! Encase in Ice exemplar). The conditional "doesn't untap" lock has no
-//! attached_* builder, so that clause is GAP'd. NOTE: the Snow supertype is
-//! not in the usable supertype surface (only LEGENDARY / BASIC), so it is
-//! omitted.
+//! attached_* builder, so that clause is GAP'd.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -20,7 +18,7 @@ use arcana_core::targets::TargetFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -33,6 +31,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{1}{U}").expect("valid cost")),
         colors: ColorSet::blue(),
         types: TypeLine::ENCHANTMENT.into(),
+        supertypes: SupertypeSet(SupertypeSet::SNOW),
         subtypes,
         ..Default::default()
     };

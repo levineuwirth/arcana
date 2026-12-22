@@ -34,7 +34,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name,
         mana_cost: Some(ManaCost::parse("{1}{R}").expect("valid cost")),
         colors: ColorSet::red(),
-        types: TypeLine::INSTANT.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::INSTANT),
         subtypes,
         ..Default::default()
     };

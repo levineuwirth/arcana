@@ -5,9 +5,7 @@
 //! nonartifact creature that player controls of their choice. It can't
 //! be regenerated."
 //!
-//! GAP: the World supertype is not in the demonstrated SupertypeSet
-//! surface (LEGENDARY / BASIC only) — registered as a plain
-//! enchantment; the World rule (CR 704.5m) is unmodeled anyway.
+//! GAP: the world rule (CR 704.5m) is unmodeled.
 
 use arcana_core::effects::{Effect, PickAction};
 use arcana_core::mana::ManaCost;
@@ -19,7 +17,7 @@ use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
 use arcana_core::turn::Step;
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -29,6 +27,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{3}{B}").expect("valid cost")),
         colors: ColorSet::black(),
         types: TypeLine::ENCHANTMENT.into(),
+        supertypes: SupertypeSet(SupertypeSet::WORLD),
         ..Default::default()
     };
     reg.register(

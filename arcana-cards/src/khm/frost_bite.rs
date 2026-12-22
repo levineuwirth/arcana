@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: MIT
 //! Frost Bite — `{R}` snow instant. "Frost Bite deals 2 damage to
 //! target creature or planeswalker. If you control three or more snow
-//! permanents, it deals 3 damage instead." Snow supertype isn't in
-//! the catalog — best effort: 2 damage to creature/planeswalker.
+//! permanents, it deals 3 damage instead." The count of snow permanents
+//! isn't wired — best effort: 2 damage to creature/planeswalker.
 
 use arcana_core::effects::Effect;
 use arcana_core::events::DamageTarget;
@@ -15,7 +15,7 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{
     ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Frost Bite");
@@ -24,6 +24,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{R}").expect("valid cost")),
         colors: ColorSet::red(),
         types: TypeLine::INSTANT.into(),
+        supertypes: SupertypeSet(SupertypeSet::SNOW),
         ..Default::default()
     };
     reg.register(
@@ -54,7 +55,7 @@ fn resolve(
 ) -> Vec<Effect> {
     let Some(target) = entry.targets.targets.first() else { return Vec::new(); };
     let TargetChoice::Object(id) = target else { return Vec::new(); };
-    // GAP: snow supertype isn't representable; can't gate the 3-damage upgrade.
+    // GAP: the snow-permanent count isn't wired; no 3-damage upgrade.
     vec![Effect::DealDamage {
         source: entry.source,
         target: DamageTarget::Object(*id),

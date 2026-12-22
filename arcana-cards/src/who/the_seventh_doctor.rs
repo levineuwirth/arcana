@@ -21,7 +21,7 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("The Seventh Doctor");
-    let time_lord = reg.interner_mut().intern("Time");
+    let time_lord = reg.interner_mut().intern("Time Lord");
     let doctor = reg.interner_mut().intern("Doctor");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(time_lord);

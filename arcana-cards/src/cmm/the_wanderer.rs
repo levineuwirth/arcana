@@ -22,20 +22,16 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{
     ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("The Wanderer");
-    let wanderer = reg.interner_mut().intern("Wanderer");
-    let mut subtypes = SubtypeSet::default();
-    subtypes.0.insert(wanderer);
 
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{3}{W}").expect("valid cost")),
         colors: ColorSet::white(),
         types: TypeLine::PLANESWALKER.into(),
-        subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         loyalty: Some(5),
         ..Default::default()

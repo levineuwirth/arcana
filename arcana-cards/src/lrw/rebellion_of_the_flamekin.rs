@@ -5,8 +5,7 @@
 //! {1}. If you do, create a 3/1 red Elemental Shaman creature token.
 //! If you won, that token gains haste until end of turn."
 //!
-//! The Kindred card type and the clash mechanic are not modeled: types
-//! carry the Enchantment bit plus the Elemental subtype, and the
+//! The clash mechanic is not modeled: the
 //! trigger is wired on the closest (inert for an enchantment)
 //! `SelfBecomesTapped` placeholder with an honest GAP. The
 //! pay-{1}-then-token payoff is wired; the clash-won haste rider is a
@@ -34,9 +33,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name,
         mana_cost: Some(ManaCost::parse("{3}{R}").expect("valid cost")),
         colors: ColorSet::red(),
-        // GAP: the Kindred card type is not a TypeLine const; only the
-        // Enchantment bit (plus the Elemental subtype) is recorded.
-        types: TypeLine::ENCHANTMENT.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::ENCHANTMENT),
         subtypes,
         ..Default::default()
     };

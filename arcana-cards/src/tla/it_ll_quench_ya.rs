@@ -1,8 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! It'll Quench Ya! — `{1}{U}` instant (Lesson). "Counter target spell
-//! unless its controller pays {2}." Lesson subtype isn't expressible
-//! via Characteristics here; the spell text itself maps cleanly to
+//! unless its controller pays {2}." The spell text maps cleanly to
 //! CounterUnlessPays.
 
 use arcana_core::effects::Effect;
@@ -14,7 +13,7 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{
     ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("It'll Quench Ya!");
@@ -23,10 +22,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{1}{U}").expect("valid cost")),
         colors: ColorSet::blue(),
         types: TypeLine::INSTANT.into(),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Lesson"]),
         ..Default::default()
     };
-    // GAP: 'Lesson' subtype on Instant — no subtype interning at this
-    // characteristic-level layer for instants/sorceries.
     reg.register(
         CardDefinition::new(name, chars)
             .with_spell_ability(SpellAbilityDef {

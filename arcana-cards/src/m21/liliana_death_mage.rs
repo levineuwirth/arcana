@@ -24,7 +24,7 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetRequirement};
-use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Liliana, Death Mage");
@@ -37,6 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{4}{B}{B}").expect("valid cost")),
         colors: ColorSet::black(),
         types: TypeLine::PLANESWALKER.into(),
+        supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         subtypes,
         loyalty: Some(4),
         ..Default::default()

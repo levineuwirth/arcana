@@ -3,8 +3,7 @@
 //! Giant's Ire — `{3}{R}` Kindred Sorcery — Giant. "Giant's Ire deals
 //! 4 damage to target player or planeswalker. If you control a Giant,
 //! draw a card." We can target player-or-planeswalker via
-//! AnyTarget (broader); 'Kindred' type isn't a TypeLine const, treat
-//! as plain SORCERY. The Giant-condition draw uses subtype_filter and
+//! AnyTarget (broader). The Giant-condition draw uses subtype_filter and
 //! count_matching > 0 → draw a card via ForEach over a 1-element vec
 //! (since Conditional needs a `condition` we don't have a primitive
 //! for); best-effort: count Giants you control and emit Draw N
@@ -22,7 +21,7 @@ use arcana_core::targets::{
     ControllerConstraint, ObjectFilter, ObjectOrPlayer, TargetChoice, TargetCount,
     TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Giant's Ire");
@@ -31,10 +30,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name,
         mana_cost: Some(ManaCost::parse("{3}{R}").expect("valid cost")),
         colors: ColorSet::red(),
-        types: TypeLine::SORCERY.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::SORCERY),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Giant"]),
         ..Default::default()
     };
-    // GAP: 'Kindred' type designation (treated as plain Sorcery).
     reg.register(
         CardDefinition::new(name, chars)
             .with_spell_ability(SpellAbilityDef {

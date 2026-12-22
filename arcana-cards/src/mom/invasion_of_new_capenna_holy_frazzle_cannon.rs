@@ -71,7 +71,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::white() | ColorSet::black(),
         types: TypeLine::ARTIFACT.into(),
         subtypes: back_subtypes,
-        supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
+        supertypes: SupertypeSet::default(),
         ..Default::default()
     };
     let back = CardFace {

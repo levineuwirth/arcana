@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Lignify — `{1}{G}` Kindred Enchantment — Aura.
+//! Lignify — `{1}{G}` Kindred Enchantment — Treefolk Aura.
 //! "Enchant creature. Enchanted creature is a Treefolk with base power
 //!  and toughness 0/4 and loses all abilities."
 //!
@@ -24,14 +24,15 @@ use arcana_core::zones::Zone;
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Lignify");
     let aura = reg.interner_mut().intern("Aura");
-    let _treefolk = reg.interner_mut().intern("Treefolk");
+    let treefolk = reg.interner_mut().intern("Treefolk");
     let mut subtypes = SubtypeSet::default();
+    subtypes.0.insert(treefolk);
     subtypes.0.insert(aura);
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{1}{G}").expect("valid cost")),
         colors: ColorSet::green(),
-        types: TypeLine::ENCHANTMENT.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::ENCHANTMENT),
         subtypes,
         ..Default::default()
     };

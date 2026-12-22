@@ -15,16 +15,16 @@ use arcana_core::state::GameState;
 use arcana_core::targets::{
     ObjectFilter, TargetChoice, TargetCount, TargetFilter, TargetRequirement,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Faerie Trickery");
-    // GAP: Kindred typeline + Faerie subtype not modeled for spells.
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{1}{U}{U}").expect("valid cost")),
         colors: ColorSet::blue(),
-        types: TypeLine::INSTANT.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::INSTANT),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Faerie"]),
         ..Default::default()
     };
     reg.register(
