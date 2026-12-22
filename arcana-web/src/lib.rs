@@ -1015,6 +1015,23 @@ pub fn contain<T>(what: &str, f: impl FnOnce() -> Result<T, String>) -> Result<T
     }
 }
 
+/// Put a newly built game on the table in place of `table`: `prepare` it
+/// (the game store, the reviewer, the player's settings), take its first
+/// snapshot under [`contain`], and only then replace the game that was there.
+///
+/// The first snapshot advances the session to the first human decision, and
+/// when the bot is on the play that is the bot's search and every engine step
+/// of its opening. A panic there is contained like any other, and the player
+/// keeps the game they had.
+pub fn deal(
+    table: &mut GameCore, mut new: GameCore, what: &str, prepare: impl FnOnce(&mut GameCore),
+) -> Result<StateResponse, String> {
+    prepare(&mut new);
+    let first = contain(what, || Ok(new.snapshot()))?;
+    *table = new;
+    Ok(first)
+}
+
 /// Best-effort text of a caught panic payload.
 fn panic_text(p: &(dyn std::any::Any + Send)) -> String {
     p.downcast_ref::<&str>().map(|s| s.to_string())
@@ -2464,6 +2481,43 @@ mod tests {
         armed.store(false, Ordering::SeqCst);
         let resumed = core.snapshot_for(HUMAN);
         assert!(resumed.view.game_over.is_some() || core.awaiting_seat() == Some(HUMAN));
+    }
+
+    /// A new game whose bot is on the play and panics in its opening is
+    /// refused with the error, and the game on the table stays. One that
+    /// opens cleanly replaces it.
+    #[test]
+    fn a_new_game_that_panics_in_its_first_snapshot_does_not_replace_the_table() {
+        use std::sync::atomic::{AtomicBool, Ordering};
+        let reg = leaked_catalog();
+        let mut table = two_human_core(reg, 7);
+        table.snapshot_for(0);
+        let seat = table.awaiting_seat().expect("someone is to act");
+        table.apply_index_for(seat, 0).expect("one action in");
+        let recorded = table.record().actions.len();
+        assert!(recorded > 0);
+
+        let with_bot_first = |armed: &std::sync::Arc<AtomicBool>| {
+            let deck = arcana_ai::deckeval::sample_deck(reg, DECK_SEED);
+            let seats = vec![Seat::Human, Seat::Bot(Box::new(Tripwire {
+                inner: arcana_ai::search::RandomStatePolicy::new(3), armed: armed.clone(),
+            }))];
+            bare_core(reg, Session::new_first_player(vec![deck.clone(), deck], reg, seats, 11, 1))
+        };
+
+        let armed = std::sync::Arc::new(AtomicBool::new(true));
+        let mut prepared = false;
+        let reply = deal(&mut table, with_bot_first(&armed), "test", |_| prepared = true);
+        let msg = reply.err().expect("the bot's opening panicked and was contained");
+        assert!(msg.contains("the bot's search tripped"), "got: {msg}");
+        assert!(prepared, "the new game was prepared before its first snapshot");
+        assert_eq!(table.record().actions.len(), recorded, "the game on the table is the old one");
+        assert_eq!(table.record().seed, 7);
+
+        armed.store(false, Ordering::SeqCst);
+        let first = deal(&mut table, with_bot_first(&armed), "test", |_| ()).expect("a clean opening");
+        assert_eq!(table.record().seed, 11, "the new game is on the table");
+        assert!(first.view.game_over.is_some() || table.awaiting_seat() == Some(HUMAN));
     }
 
     /// The Stage's wire contract: a MatchConfig (with the `#[serde(tag="kind")]`
