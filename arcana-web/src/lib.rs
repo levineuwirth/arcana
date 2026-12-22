@@ -2384,8 +2384,7 @@ mod tests {
             inner: arcana_ai::search::RandomStatePolicy::new(3), armed: armed.clone(),
         }))];
         let session = Session::new(vec![deck.clone(), deck], reg, seats, 7);
-        let mut core = GameCore { reg, events_seen: GameCore::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
-                   origin: None, keep: None, saved: None };
+        let mut core = bare_core(reg, session);
         core.snapshot_for(HUMAN);
         assert_eq!(core.awaiting_seat(), Some(HUMAN));
 
@@ -2434,8 +2433,7 @@ mod tests {
             inner: arcana_ai::search::RandomStatePolicy::new(3), armed: armed.clone(),
         }))];
         let session = Session::new(vec![deck.clone(), deck], reg, seats, 7);
-        let mut core = GameCore { reg, events_seen: GameCore::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
-                   origin: None, keep: None, saved: None };
+        let mut core = bare_core(reg, session);
         core.snapshot_for(HUMAN);
         assert_eq!(core.awaiting_seat(), Some(HUMAN));
 
@@ -2776,6 +2774,13 @@ mod tests {
         let deck = arcana_ai::deckeval::sample_deck(reg, DECK_SEED);
         let seats = vec![Seat::Human, Seat::Human];
         let session = Session::new(vec![deck.clone(), deck], reg, seats, seed);
+        bare_core(reg, session)
+    }
+
+    /// A `GameCore` over `session` with nothing attached: no origin, no game
+    /// store, no reviewer. The one place the tests name every field, so a
+    /// new field is added here and nowhere else.
+    fn bare_core(reg: &'static CardRegistry, session: Session<'static>) -> GameCore {
         GameCore { reg, events_seen: GameCore::fresh_event_cursor(&session), abilities_seen: Vec::new(), known_seen: Vec::new(), session, legal: Vec::new(), awaiting: None,
                    origin: None, keep: None, reviewer: None, saved: None }
     }
