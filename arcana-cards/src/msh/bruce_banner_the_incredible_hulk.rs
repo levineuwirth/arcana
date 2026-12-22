@@ -63,8 +63,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     let back_chars = Characteristics {
         name: back_name,
-        mana_cost: None,
-        colors: ColorSet::blue(),
+        mana_cost: Some(ManaCost::parse("{2}{R}{R}{G}{G}").expect("valid cost")),
+        colors: ColorSet::red() | ColorSet::green(),
+        power: Some(PtValue::Fixed(8)),
+        toughness: Some(PtValue::Fixed(8)),
         types: TypeLine::CREATURE.into(),
         subtypes: back_subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),

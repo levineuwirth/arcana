@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Mind Stone — `{1}` artifact (Weatherlight, 1997).
+//! Mind Stone — `{2}` artifact (Weatherlight, 1997).
 //! "{T}: Add {C}." and "{1}, {T}, Sacrifice Mind Stone: Draw a card."
 //! The seed touchstone for the ActivatedArtifact card-gen shape: a
 //! non-creature artifact whose entire game text is activated
@@ -30,7 +30,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Mind Stone");
     let chars = Characteristics {
         name,
-        mana_cost: Some(ManaCost::parse("{1}").expect("valid cost")),
+        mana_cost: Some(ManaCost::parse("{2}").expect("valid cost")),
         colors: ColorSet::new(),
         types: TypeLine::ARTIFACT.into(),
         ..Default::default()

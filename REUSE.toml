@@ -13,9 +13,9 @@ precedence = "closest"
 SPDX-FileCopyrightText = "2026 Levi Neuwirth"
 SPDX-License-Identifier = "MIT"
 
-# Card data from Scryfall, kept as a test fixture.
+# Card data from Scryfall, kept as test fixtures.
 [[annotations]]
-path = "arcana-gen/testdata/oracle-cards-sample.jsonl.gz"
+path = ["arcana-gen/testdata/oracle-cards-sample.jsonl.gz", "arcana-cards/tests/printed_costs.tsv"]
 SPDX-FileCopyrightText = "Wizards of the Coast LLC"
 SPDX-License-Identifier = "LicenseRef-Wizards-Fan-Content"
 

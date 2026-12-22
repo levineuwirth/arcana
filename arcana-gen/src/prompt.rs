@@ -1207,7 +1207,7 @@ fn user_adventure_creature(card: &Card) -> String {
     format!(
         "Generate an ADVENTURE CARD (CR 715 — Adventurer): a creature card with a printed Adventure face (instant or sorcery). Engine wires via `.with_adventure(CardFace {{ name, characteristics, spell_ability: Some(...) }})` on the CardDefinition; the cast pipeline routes Adventure casts to the face's spell ability and exiles the card on resolution (CR 715.4); the owner may later cast it as a creature from exile.
 
-REFERENCE — Bonecrusher Giant // Stomp ({{1}}{{R}} Giant 4/3 creature face + 'Stomp' {{1}}{{R}} instant face dealing 2 damage to any target). Shows the full `with_adventure` wiring with separate name/chars/spell_ability for the Adventure face:
+REFERENCE — Bonecrusher Giant // Stomp ({{2}}{{R}} Giant 4/3 creature face + 'Stomp' {{1}}{{R}} instant face dealing 2 damage to any target). Shows the full `with_adventure` wiring with separate name/chars/spell_ability for the Adventure face:
 ```rust
 {FS_BONECRUSHER_GIANT}
 ```
@@ -1549,7 +1549,7 @@ REFERENCE — Underworld Dreams ({{B}}{{B}}{{B}} enchantment, 'Whenever an oppon
 {FS_UNDERWORLD_DREAMS}
 ```
 
-REFERENCE — Glorious Anthem ({{1}}{{W}} enchantment, 'Creatures you control get +1/+1' — shows the `.with_static(vec![ContinuousEffect::filtered_pump(NULL_OBJECT_ID, ...)])` idiom. Use it ONLY when one line of the target's text is a printed static alongside the trigger; a pure-trigger enchantment doesn't need it):
+REFERENCE — Glorious Anthem ({{1}}{{W}}{{W}} enchantment, 'Creatures you control get +1/+1' — shows the `.with_static(vec![ContinuousEffect::filtered_pump(NULL_OBJECT_ID, ...)])` idiom. Use it ONLY when one line of the target's text is a printed static alongside the trigger; a pure-trigger enchantment doesn't need it):
 ```rust
 {FS_GLORIOUS_ANTHEM}
 ```
@@ -1607,7 +1607,7 @@ fn user_activated_artifact(card: &Card) -> String {
     format!(
         "Generate a NON-CREATURE ARTIFACT — a `CardDefinition` carrying any combination of activated abilities (`.with_activated_ability`), triggered abilities (`.with_triggered_ability`), and printed static abilities (`.with_static(vec![...])`). An artifact's abilities are wired EXACTLY like a creature's — only the characteristics differ: `types: TypeLine::ARTIFACT.into()`, usually `colors: ColorSet::new()` (colorless), and NO power/toughness.
 
-REFERENCE — Mind Stone ({{1}} artifact, '{{T}}: Add {{C}}.' + '{{1}}, {{T}}, Sacrifice Mind Stone: Draw a card.' — the mana-rock archetype: a tap-only `is_mana_ability: true` colorless-mana ability CHAINED with a second utility activation whose cost combines mana + tap + sacrifice on one `ActivationCost`):
+REFERENCE — Mind Stone ({{2}} artifact, '{{T}}: Add {{C}}.' + '{{1}}, {{T}}, Sacrifice Mind Stone: Draw a card.' — the mana-rock archetype: a tap-only `is_mana_ability: true` colorless-mana ability CHAINED with a second utility activation whose cost combines mana + tap + sacrifice on one `ActivationCost`):
 ```rust
 {FS_MIND_STONE}
 ```
@@ -1754,7 +1754,7 @@ fn user_static_enchantment(card: &Card) -> String {
 - For PRINTED STATIC CONTINUOUS EFFECTS (all `ContinuousEffect::*` builders below): chain `.with_static(vec![...])` directly on `CardDefinition`, passing `arcana_core::objects::NULL_OBJECT_ID` as the source and `Duration::WhileSourceOnBattlefield`. The engine repoints the source on entry before SBAs and reads the source's *current* controller live — so there is NO ETB trigger on the stack and control changes work correctly. NEVER use an ETB `InstallContinuousEffect` trigger for a printed static, and NEVER use `ContinuousEffect::anthem` / `ContinuousEffect::keyword_anthem` (those hardcode a fixed `PlayerId`).
 - For REPLACEMENT STATICS (`ReplacementEffect` — counter/token/mana/life doubling, damage doubling/prevention, opponents enter tapped): install via an ETB `TriggeredAbilityDef` (`TriggerCondition::SelfEntersBattlefield`) returning `Effect::InstallReplacementEffect`.
 
-REFERENCE — Glorious Anthem ({{1}}{{W}} enchantment, 'Creatures you control get +1/+1' — the COMPLETE `.with_static(vec![...])` pattern; mirror it with only the builder/filter swapped):
+REFERENCE — Glorious Anthem ({{1}}{{W}}{{W}} enchantment, 'Creatures you control get +1/+1' — the COMPLETE `.with_static(vec![...])` pattern; mirror it with only the builder/filter swapped):
 ```rust
 {FS_GLORIOUS_ANTHEM}
 ```

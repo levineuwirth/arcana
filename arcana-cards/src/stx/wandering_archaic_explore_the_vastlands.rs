@@ -5,7 +5,7 @@
 //! Whenever an opponent casts an instant or sorcery spell, they may pay {2}.
 //! If they don't, you may copy that spell. You may choose new targets for the copy.
 //!
-//! Back: "Explore the Vastlands" — Sorcery (no mana cost on back per MDFC rules for sorcery back).
+//! Back: "Explore the Vastlands" — {3} Sorcery.
 //! Each player looks at the top five cards of their library and may reveal a land card
 //! and/or an instant or sorcery card from among them. Each player puts the cards they
 //! revealed this way into their hand and the rest on the bottom of their library in a
@@ -52,7 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let back_name = reg.interner_mut().intern("Explore the Vastlands");
     let back_chars = Characteristics {
         name: back_name,
-        mana_cost: Some(ManaCost::parse("{3}{G}").expect("valid cost")),
+        mana_cost: Some(ManaCost::parse("{3}").expect("valid cost")),
         colors: ColorSet::colorless(),
         types: TypeLine::SORCERY.into(),
         ..Default::default()

@@ -27,7 +27,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(ouphe);
     let chars = Characteristics {
         name,
-        mana_cost: Some(ManaCost::parse("{1}{G}{U}").expect("valid cost")),
+        mana_cost: Some(ManaCost::parse("{1}{G/U}{G/U}").expect("valid cost")),
         colors: ColorSet::green() | ColorSet::blue(),
         types: TypeLine::CREATURE.into(),
         subtypes,
@@ -41,7 +41,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 text: "{2}{G/U}, {Q}: Double the number of each kind of counter on target permanent.".into(),
                 // GAP: {Q} (untap symbol) not in ActivationCost.
                 cost: ActivationCost {
-                    mana_cost: ManaCost::parse("{2}{G}").unwrap(),
+                    mana_cost: ManaCost::parse("{2}{G/U}").unwrap(),
                     ..ActivationCost::default()
                 },
                 target_requirements: vec![TargetRequirement::target_creature()],

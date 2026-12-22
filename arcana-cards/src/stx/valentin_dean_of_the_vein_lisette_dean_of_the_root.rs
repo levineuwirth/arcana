@@ -47,7 +47,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     back_subtypes.insert(druid);
 
     let back_chars = Characteristics {
-        mana_cost: Some(ManaCost::parse("{2}{G}").expect("valid cost")),
+        mana_cost: Some(ManaCost::parse("{2}{G}{G}").expect("valid cost")),
         colors: ColorSet::green(),
         types: TypeLine::CREATURE.into(),
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),

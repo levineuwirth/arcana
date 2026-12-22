@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Glorious Anthem — `{1}{W}` enchantment. "Creatures you control get
+//! Glorious Anthem — `{1}{W}{W}` enchantment. "Creatures you control get
 //! +1/+1." Canonical layer-7c printed static anthem. First printed in
 //! Portal Second Age (1998).
 //!
@@ -22,7 +22,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Glorious Anthem");
     let chars = Characteristics {
         name,
-        mana_cost: Some(ManaCost::parse("{1}{W}").expect("valid cost")),
+        mana_cost: Some(ManaCost::parse("{1}{W}{W}").expect("valid cost")),
         colors: ColorSet::white(),
         types: TypeLine::ENCHANTMENT.into(),
         ..Default::default()

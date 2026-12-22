@@ -1172,7 +1172,7 @@ fn snapcaster_grant_does_not_transfer_to_reentered_object() {
 // ---------------------------------------------------------------------
 
 /// Cast Murktide with two delve exiles. Delve pays 2 generic of the
-/// `{3}{U}{U}` cost, so the caster covers the remaining 1 generic +
+/// `{5}{U}{U}` cost, so the caster covers the remaining 3 generic +
 /// {U}{U} from the mana pool. On resolution, Murktide enters with 2
 /// +1/+1 counters (one per exiled card) → effective 5/5.
 #[test]
@@ -1183,23 +1183,25 @@ fn murktide_regent_enters_with_counters_equal_to_delve_exiles() {
     // Two instant/sorcery cards in P0's graveyard for delve.
     let g1 = put_in_graveyard(&mut s, &registry, 0, ids.lightning_bolt);
     let g2 = put_in_graveyard(&mut s, &registry, 0, ids.counterspell);
-    // Remaining cost after 2 delve exiles: 1 generic + {U}{U}. Three
+    // Remaining cost after 2 delve exiles: 3 generic + {U}{U}. Five
     // blue pays it.
-    give_mana(&mut s, 0, ManaColor::Blue, 3);
+    give_mana(&mut s, 0, ManaColor::Blue, 5);
     priority_to_main(&mut s, 0);
 
     let cast = Action::CastSpell {
         object_id: regent,
         targets: arcana_core::targets::TargetSelection::new(),
         modes: vec![],
-        // Cost expansion: Generic(3), Colored(U), Colored(U). Delve
-        // pays 2 of the Generic(3) component, so we only need to
-        // cover 1 generic + the two colored with our 3 blue.
+        // Cost expansion: Generic(5), Colored(U), Colored(U). Delve
+        // pays 2 of the Generic(5) component, so we only need to
+        // cover 3 generic + the two colored with our 5 blue.
         mana_payment: arcana_core::actions::ManaPaymentPlan {
             assignments: vec![
                 arcana_core::actions::ManaAssignment { pool_index: 0, cost_index: 0 },
-                arcana_core::actions::ManaAssignment { pool_index: 1, cost_index: 1 },
-                arcana_core::actions::ManaAssignment { pool_index: 2, cost_index: 2 },
+                arcana_core::actions::ManaAssignment { pool_index: 1, cost_index: 0 },
+                arcana_core::actions::ManaAssignment { pool_index: 2, cost_index: 0 },
+                arcana_core::actions::ManaAssignment { pool_index: 3, cost_index: 1 },
+                arcana_core::actions::ManaAssignment { pool_index: 4, cost_index: 2 },
             ],
             ..Default::default()
         },
@@ -1229,15 +1231,15 @@ fn murktide_regent_enters_with_counters_equal_to_delve_exiles() {
 }
 
 /// Delve is optional (CR 702.66). Cast Murktide paying the full
-/// `{3}{U}{U}` without exiling anything → enters with 0 counters,
+/// `{5}{U}{U}` without exiling anything → enters with 0 counters,
 /// effective 3/3.
 #[test]
 fn murktide_regent_without_delve_enters_3_3() {
     use arcana_core::types::CounterKind;
     let (mut s, registry, ids) = fresh_game();
     let regent = put_in_hand(&mut s, &registry, 0, ids.murktide_regent);
-    // Full cost: 3 generic + {U}{U} = 5 blue.
-    give_mana(&mut s, 0, ManaColor::Blue, 5);
+    // Full cost: 5 generic + {U}{U} = 7 blue.
+    give_mana(&mut s, 0, ManaColor::Blue, 7);
     priority_to_main(&mut s, 0);
 
     let cast = Action::CastSpell {
@@ -1249,8 +1251,10 @@ fn murktide_regent_without_delve_enters_3_3() {
                 arcana_core::actions::ManaAssignment { pool_index: 0, cost_index: 0 },
                 arcana_core::actions::ManaAssignment { pool_index: 1, cost_index: 0 },
                 arcana_core::actions::ManaAssignment { pool_index: 2, cost_index: 0 },
-                arcana_core::actions::ManaAssignment { pool_index: 3, cost_index: 1 },
-                arcana_core::actions::ManaAssignment { pool_index: 4, cost_index: 2 },
+                arcana_core::actions::ManaAssignment { pool_index: 3, cost_index: 0 },
+                arcana_core::actions::ManaAssignment { pool_index: 4, cost_index: 0 },
+                arcana_core::actions::ManaAssignment { pool_index: 5, cost_index: 1 },
+                arcana_core::actions::ManaAssignment { pool_index: 6, cost_index: 2 },
             ],
             ..Default::default()
         },
@@ -1467,7 +1471,7 @@ fn chord_of_calling_filter_excludes_noncreatures_and_high_mv() {
     let bears = put_in_library(&mut s, &registry, 0, ids.grizzly_bears);
     // mv=1 instant (Bolt) — should be excluded by the creature filter.
     let _bolt = put_in_library(&mut s, &registry, 0, ids.lightning_bolt);
-    // mv=5 creature (Murktide) — should be excluded by the mv≤2 filter.
+    // mv=7 creature (Murktide) — should be excluded by the mv≤2 filter.
     let _murktide = put_in_library(&mut s, &registry, 0, ids.murktide_regent);
     give_mana(&mut s, 0, ManaColor::Green, 5);
     priority_to_main(&mut s, 0);
@@ -1513,7 +1517,7 @@ fn chord_of_calling_filter_excludes_noncreatures_and_high_mv() {
         };
         assert_eq!(candidates, vec![bears],
             "only Bears should be offered; Bolt (not creature) and \
-             Murktide (mv=5 > X=2) must be filtered out");
+             Murktide (mv=7 > X=2) must be filtered out");
         // Close the choice so resolution finishes cleanly.
         let (ns, _) = step(s, Action::SubmitResolutionChoice {
             id: pc.id,
@@ -2706,7 +2710,7 @@ fn madness_cast_not_offered_for_unflagged_exile_object() {
 // Adventure (CR 715) — Bonecrusher Giant // Stomp
 // ---------------------------------------------------------------------
 //
-// Bonecrusher is {1}{R} 4/3 with Stomp ({1}{R} instant, "Stomp deals
+// Bonecrusher is {2}{R} 4/3 with Stomp ({1}{R} instant, "Stomp deals
 // 2 damage to any target"). The seed proves the three cast paths:
 //
 //   1. Adventure cast from hand — uses the face's cost, resolves
@@ -2795,7 +2799,7 @@ fn bonecrusher_adventure_cast_deals_2_damage_and_exiles() {
     assert!(exiled.characteristics.types.is_creature(),
         "exile object carries creature-face type line, not instant");
     assert_eq!(exiled.characteristics.mana_cost,
-        Some(arcana_core::mana::ManaCost::parse("{1}{R}").unwrap()),
+        Some(arcana_core::mana::ManaCost::parse("{2}{R}").unwrap()),
         "exile object carries creature-face mana cost");
 }
 
@@ -2834,9 +2838,9 @@ fn bonecrusher_creature_cast_from_adventure_exile_enters_battlefield() {
         .find(|o| o.zone == Zone::Exile && o.adventure_exile_pending)
         .map(|o| o.id).expect("adventure exile object");
 
-    // Now pay {1}{R} again and cast the creature half.
+    // Now pay {2}{R} and cast the creature half.
     give_mana(&mut s, 0, ManaColor::Red, 1);
-    give_mana(&mut s, 0, ManaColor::Colorless, 1);
+    give_mana(&mut s, 0, ManaColor::Colorless, 2);
     priority_to_main(&mut s, 0);
 
     let actions = arcana_core::legal_actions::legal_actions(&s, &registry);
@@ -2910,7 +2914,7 @@ fn bonecrusher_normal_creature_cast_from_hand_still_works() {
     let (mut s, registry, ids) = fresh_game();
     let giant = put_in_hand(&mut s, &registry, 0, ids.bonecrusher_giant);
     give_mana(&mut s, 0, ManaColor::Red, 1);
-    give_mana(&mut s, 0, ManaColor::Colorless, 1);
+    give_mana(&mut s, 0, ManaColor::Colorless, 2);
     priority_to_main(&mut s, 0);
 
     let actions = arcana_core::legal_actions::legal_actions(&s, &registry);
@@ -3960,10 +3964,10 @@ fn split_halves_are_instant_speed() {
 // MDFC (CR 712.4) — Tangled Florahedron // Tangled Vale
 // ---------------------------------------------------------------------
 //
-// Front: {G} 1/1 Elf Druid. Back: Tangled Vale land — enters
+// Front: {1}{G} 1/1 Elf Druid. Back: Tangled Vale land — enters
 // tapped, {T}: Add {G}. The seed proves the two MDFC cast/play paths:
 //
-//   1. Front face cast — normal hand cast of a {G} creature. Goes to
+//   1. Front face cast — normal hand cast of a {1}{G} creature. Goes to
 //      battlefield as 1/1.
 //   2. Back face land play — PlayLand { mdfc_back: true } swaps the
 //      object's characteristics to the back face, consumes the land
@@ -3990,12 +3994,12 @@ fn normal_creature_cast(actions: &[Action], card_in_hand: ObjectId) -> Option<Ac
 fn tangled_florahedron_front_cast_makes_1_1_elf_druid() {
     let (mut s, registry, ids) = fresh_game();
     let hedron = put_in_hand(&mut s, &registry, 0, ids.tangled_florahedron);
-    give_mana(&mut s, 0, ManaColor::Green, 1);
+    give_mana(&mut s, 0, ManaColor::Green, 2);
     priority_to_main(&mut s, 0);
 
     let actions = arcana_core::legal_actions::legal_actions(&s, &registry);
     let cast = normal_creature_cast(&actions, hedron)
-        .expect("normal creature cast for {G} must be offered with {G} in pool");
+        .expect("normal creature cast for {1}{G} must be offered");
 
     let (s, _) = step(s, cast, &registry);
     let s = resolve_stack(s, &registry);
@@ -4081,7 +4085,7 @@ fn florahedron_front_face_does_not_offer_tap_for_green() {
     // (visible_face=1) exposes it.
     let (mut s, registry, ids) = fresh_game();
     let hedron = put_in_hand(&mut s, &registry, 0, ids.tangled_florahedron);
-    give_mana(&mut s, 0, ManaColor::Green, 1);
+    give_mana(&mut s, 0, ManaColor::Green, 2);
     priority_to_main(&mut s, 0);
 
     let cast = normal_creature_cast(
@@ -4119,7 +4123,7 @@ fn mdfc_back_not_offered_without_land_drop() {
     assert!(mdfc_back_land_play(&actions, hedron).is_none(),
         "no land drop remaining → MDFC back land play is withheld");
     // But normal creature cast is still offered if mana present.
-    give_mana(&mut s, 0, ManaColor::Green, 1);
+    give_mana(&mut s, 0, ManaColor::Green, 2);
     let actions = arcana_core::legal_actions::legal_actions(&s, &registry);
     assert!(normal_creature_cast(&actions, hedron).is_some(),
         "creature cast independent of land drop");
@@ -4127,12 +4131,12 @@ fn mdfc_back_not_offered_without_land_drop() {
 
 #[test]
 fn mdfc_both_faces_are_legal_simultaneously() {
-    // With {G} available AND a land drop, legal_actions should offer
+    // With {1}{G} available AND a land drop, legal_actions should offer
     // both the front-face cast and the back-face land play. Picking
     // between them is the agent's call.
     let (mut s, registry, ids) = fresh_game();
     let hedron = put_in_hand(&mut s, &registry, 0, ids.tangled_florahedron);
-    give_mana(&mut s, 0, ManaColor::Green, 1);
+    give_mana(&mut s, 0, ManaColor::Green, 2);
     priority_to_main(&mut s, 0);
 
     let actions = arcana_core::legal_actions::legal_actions(&s, &registry);
@@ -4268,7 +4272,7 @@ fn mdfc_back_land_replayable_after_bounce_revert() {
 fn mdfc_front_face_cast_unaffected_by_revert_logic() {
     let (mut s, registry, ids) = fresh_game();
     let hedron = put_in_hand(&mut s, &registry, 0, ids.tangled_florahedron);
-    give_mana(&mut s, 0, ManaColor::Green, 1);
+    give_mana(&mut s, 0, ManaColor::Green, 2);
     priority_to_main(&mut s, 0);
 
     let cast = normal_creature_cast(

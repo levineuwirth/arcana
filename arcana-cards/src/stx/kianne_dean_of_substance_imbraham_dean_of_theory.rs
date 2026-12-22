@@ -15,7 +15,7 @@
 //! on each of them. Then you may put a card you own in exile with a study counter
 //! on it into your hand.
 //!
-//! This is a true MDFC (the back is cast separately with its own {X}{U}{U} cost),
+//! This is a true MDFC (the back is cast separately with its own {2}{U}{U} cost),
 //! NOT a transforming DFC — there is no transform path and thus no back-face face-gate
 //! hook to wire. All four abilities hinge on the "study counter in exile" subsystem,
 //! none of which exists in the engine:
@@ -66,13 +66,13 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            mana_cost: Some(ManaCost::parse("{X}{U}{U}").expect("valid cost")),
+            mana_cost: Some(ManaCost::parse("{2}{U}{U}").expect("valid cost")),
             colors: ColorSet::blue(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
             power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(3)),
             keywords: vec![KeywordAbility::Flying],
             ..Default::default()
         },

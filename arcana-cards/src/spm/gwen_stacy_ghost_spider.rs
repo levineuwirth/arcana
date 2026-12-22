@@ -78,7 +78,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::red(),
+            mana_cost: Some(ManaCost::parse("{2}{U}{R}{W}").expect("valid cost")),
+            colors: ColorSet::blue() | ColorSet::red() | ColorSet::white(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
@@ -87,8 +88,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
                 KeywordAbility::Vigilance,
                 KeywordAbility::Haste,
             ],
-            power: Some(PtValue::Fixed(3)),
-            toughness: Some(PtValue::Fixed(3)),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
             ..Default::default()
         },
         spell_ability: None,

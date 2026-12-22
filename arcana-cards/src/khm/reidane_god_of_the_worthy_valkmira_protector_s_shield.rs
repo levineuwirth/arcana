@@ -42,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     let back_chars = Characteristics {
-        mana_cost: Some(ManaCost::parse("{2}{W}").expect("valid cost")),
+        mana_cost: Some(ManaCost::parse("{3}{W}").expect("valid cost")),
         colors: ColorSet::white(),
         types: TypeLine::ARTIFACT.into(),
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
