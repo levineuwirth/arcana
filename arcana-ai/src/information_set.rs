@@ -270,8 +270,8 @@ fn anonymize_face_down_in_place(obj: &mut GameObject) {
 /// hand slots is fixed). Cards visible via `known_cards` keep their real
 /// identity and library position; only the genuinely-unknown remainder moves.
 ///
-/// Tokens and copies (card ids not present in the deck) are skipped by the
-/// subtraction, so they don't perturb the count. The sampler is total and
+/// Tokens and copies of spells are skipped by the subtraction: a copy keeps the
+/// `card_id` of the card it copies, but is no card of the deck. The sampler is total and
 /// panic-free: if the residual ever mismatches the slot count (e.g. a card
 /// changed its `card_id` via transform), leftover slots are filled cyclically
 /// from the deck rather than left blank or panicking mid-search.
@@ -304,7 +304,8 @@ pub fn determinize(
         let deck: &[CardId] = decks.get(p as usize).map(Vec::as_slice).unwrap_or(&[]);
         let mut residual: Vec<CardId> = deck.to_vec();
         for o in state.objects.iter() {
-            if o.owner == p && !observable.anonymous_ids.contains(&o.id) {
+            let real = !o.is_token && !o.is_spell_copy;
+            if real && o.owner == p && !observable.anonymous_ids.contains(&o.id) {
                 if let Some(pos) = residual.iter().position(|&c| c == o.card_id) {
                     residual.swap_remove(pos);
                 }
@@ -893,6 +894,34 @@ mod tests {
             multiset(&world, Zone::Library(0)),
             "own library multiset must be preserved by determinization"
         );
+    }
+
+    /// A token copy has the card id of the card it copies without being that
+    /// card, so it takes nothing from what the owner's library may hold.
+    #[test]
+    fn a_token_copy_is_not_one_of_the_decks_cards() {
+        use arcana_core::engine::new_game;
+        let reg = arcana_cards::build_catalog();
+        let decks = vec![
+            crate::deckeval::sample_deck(&reg, 4),
+            crate::deckeval::sample_deck(&reg, 9),
+        ];
+        let (mut state, _y) = new_game(decks.clone(), &reg, 21);
+        let copied = state.objects.objects_in_zone(Zone::Library(0)).next().unwrap().clone();
+        let id = state.allocate_object_id();
+        let mut token = arcana_core::objects::GameObject::new(
+            id, 0, Zone::Battlefield, copied.card_id, copied.characteristics);
+        token.is_token = true;
+        state.objects.insert(token);
+
+        let library = |st: &GameState| {
+            let mut ids: Vec<CardId> = st.objects.objects_in_zone(Zone::Library(0))
+                .map(|o| o.card_id).collect();
+            ids.sort_unstable();
+            ids
+        };
+        let world = determinize(&project(&state, 0), &decks, &reg, 77);
+        assert_eq!(library(&world), library(&state));
     }
 
     /// A determinized world is a fully-valid `GameState`: the engine can `step`
