@@ -159,6 +159,107 @@ pub enum PromptShape {
     MultiAbilityEnchantment,
 }
 
+impl PromptShape {
+    /// Every shape, in declaration order. Nothing checks that the list
+    /// is whole: a variant left out of it has a name that
+    /// [`PromptShape::from_name`] cannot read back, and the layer-3 gate
+    /// holds the cards of a shape it cannot read.
+    pub const ALL: [PromptShape; 21] = [
+        PromptShape::VanillaCreature,
+        PromptShape::FrenchVanillaCreature,
+        PromptShape::SingleEffectSpell,
+        PromptShape::TriggeredAbilityCreature,
+        PromptShape::ActivatedAbilityCreature,
+        PromptShape::AdventureCreature,
+        PromptShape::ModalDfcCreature,
+        PromptShape::TransformCreature,
+        PromptShape::Saga,
+        PromptShape::ClassEnchantment,
+        PromptShape::Battle,
+        PromptShape::TriggeredEnchantment,
+        PromptShape::ActivatedArtifact,
+        PromptShape::UtilityLand,
+        PromptShape::Equipment,
+        PromptShape::StaticEnchantment,
+        PromptShape::Aura,
+        PromptShape::Planeswalker,
+        PromptShape::MultiAbilityCreature,
+        PromptShape::ComplexSpell,
+        PromptShape::MultiAbilityEnchantment,
+    ];
+
+    /// The name a shape is written under in the bake-off's rows, and
+    /// the one `--shapes` and the layer-3 gate read back.
+    pub fn name(self) -> &'static str {
+        match self {
+            PromptShape::VanillaCreature => "VanillaCreature",
+            PromptShape::FrenchVanillaCreature => "FrenchVanillaCreature",
+            PromptShape::SingleEffectSpell => "SingleEffectSpell",
+            PromptShape::TriggeredAbilityCreature => "TriggeredAbilityCreature",
+            PromptShape::ActivatedAbilityCreature => "ActivatedAbilityCreature",
+            PromptShape::AdventureCreature => "AdventureCreature",
+            PromptShape::ModalDfcCreature => "ModalDfcCreature",
+            PromptShape::TransformCreature => "TransformCreature",
+            PromptShape::Saga => "Saga",
+            PromptShape::ClassEnchantment => "ClassEnchantment",
+            PromptShape::Battle => "Battle",
+            PromptShape::TriggeredEnchantment => "TriggeredEnchantment",
+            PromptShape::ActivatedArtifact => "ActivatedArtifact",
+            PromptShape::UtilityLand => "UtilityLand",
+            PromptShape::Equipment => "Equipment",
+            PromptShape::StaticEnchantment => "StaticEnchantment",
+            PromptShape::Aura => "Aura",
+            PromptShape::Planeswalker => "Planeswalker",
+            PromptShape::MultiAbilityCreature => "MultiAbilityCreature",
+            PromptShape::ComplexSpell => "ComplexSpell",
+            PromptShape::MultiAbilityEnchantment => "MultiAbilityEnchantment",
+        }
+    }
+
+    /// The shape a row's name stands for, if it is one of ours.
+    pub fn from_name(name: &str) -> Option<PromptShape> {
+        Self::ALL.into_iter().find(|s| s.name() == name)
+    }
+
+    /// Whether a card routed to this shape has, by construction, rules
+    /// text that must build at least one `Effect`. The layer-3 gate
+    /// holds such a card as a stub when its source builds none. The
+    /// match has no wildcard arm, so a new shape does not compile until
+    /// someone says which side it is on.
+    pub fn requires_effect(self) -> bool {
+        match self {
+            // No rules text, or keywords only.
+            PromptShape::VanillaCreature | PromptShape::FrenchVanillaCreature => false,
+            PromptShape::SingleEffectSpell
+            | PromptShape::TriggeredAbilityCreature
+            // A mana ability counts: `Effect::AddMana` is an effect, so
+            // a mana creature, rock or land passes honestly. Statics
+            // pass through `Effect::InstallContinuousEffect`.
+            | PromptShape::ActivatedAbilityCreature
+            // The Adventure half is a spell; a double-faced creature has
+            // a second face or a way to turn into it; a Saga has
+            // chapters, a Class levels, a battle its defeat.
+            | PromptShape::AdventureCreature
+            | PromptShape::ModalDfcCreature
+            | PromptShape::TransformCreature
+            | PromptShape::Saga
+            | PromptShape::ClassEnchantment
+            | PromptShape::Battle
+            | PromptShape::TriggeredEnchantment
+            | PromptShape::ActivatedArtifact
+            | PromptShape::UtilityLand
+            // Equipment has a `with_equip` carve-out in the gate itself.
+            | PromptShape::Equipment
+            | PromptShape::StaticEnchantment
+            | PromptShape::Aura
+            | PromptShape::Planeswalker
+            | PromptShape::MultiAbilityCreature
+            | PromptShape::ComplexSpell
+            | PromptShape::MultiAbilityEnchantment => true,
+        }
+    }
+}
+
 /// Why a (card, tier) combination is not currently renderable. The
 /// pipeline driver buckets rejections by variant so coverage loss
 /// is structured data rather than a silent `None`.
@@ -472,6 +573,7 @@ OUTPUT FORMAT
 CANONICAL IMPORT PRELUDE — use ONLY paths from this list. Most cards need a subset; do NOT improvise other paths. (Wrong paths are by far the #1 layer-1 failure class. ObjectFilter lives in `targets`, NOT `objects`. OptionalPaymentKind lives in `actions`, NOT `effects`. KeywordAbility lives in `effects`, the `keywords::KeywordAbility` re-export also works.)
 ```rust
 use arcana_core::actions::OptionalPaymentKind;          // OptionalPayment cost shape
+use arcana_core::actions::SacrificeFilter;              // OptionalPaymentKind::Sacrifice(_)
 use arcana_core::effects::{Effect, KeywordAbility};     // Effect variants + KeywordAbility enum
 use arcana_core::events::{DamageTarget, GameEvent};     // DamageTarget for DealDamage; rarely GameEvent
 use arcana_core::layers::Duration;                      // Duration::EndOfTurn / WhileSourceOnBattlefield
@@ -499,7 +601,7 @@ use arcana_core::zones::Zone;
 Trim unused `use`s from your final file. Do not invent paths like `arcana_core::types::CounterType` / `arcana_core::counters::*` / `arcana_core::keywords::KeywordAbility` (those work via re-export but the canonical path above is preferred). Do NOT write `arcana_core::objects::ObjectFilter` / `arcana_core::effects::OptionalPaymentKind` — those used to fail; they now work via re-export, but `targets::` / `actions::` is canonical.
 
 COMMON L1 ERRORS — pre-emission self-check (these caused the prior 10% L1 fail rate; if you see yourself about to write any of these, STOP and write the right form):
-- `TargetChoice` has FOUR variants: `Object(ObjectId)`, `Player(PlayerId)`, `ObjectOrPlayer(...)`, `ChosenColor(_)`. When you read a target via `match` you MUST handle `ObjectOrPlayer` for any-target effects. For single-`creature` triggers it's fine to `let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new(); };` and skip the rest.
+- `TargetChoice` has exactly THREE variants: `Object(ObjectId)`, `Player(PlayerId)`, `ObjectOrPlayer(...)`. There is no fourth, so a `match` that names all three needs no `_ =>` arm (one written after them is unreachable). When you read a target via `match` you MUST handle `ObjectOrPlayer` for any-target effects. For single-`creature` triggers it's fine to `let Some(TargetChoice::Object(id)) = trig.targets.targets.first() else { return Vec::new(); };` and skip the rest.
 - `trig.targets` is a `TargetSelection` whose `.targets` field is the `Vec<TargetChoice>`. So it's `trig.targets.targets.first()`, NOT `trig.targets.first()`.
 - `Effect::Pump { target, power, toughness, duration: Duration::EndOfTurn, keywords: vec![] }` — the duration field is `duration`, NOT `until_end_of_turn`.
 - `Effect::GrantKeyword { target, keyword, duration }` — same: field is `duration`.
@@ -507,7 +609,7 @@ COMMON L1 ERRORS — pre-emission self-check (these caused the prior 10% L1 fail
 - `Effect::AddCounters { target, kind, count }` — the counter-kind field is `kind`, NOT `counter`.
 - `Effect::Sequence(Vec<Effect>)` is a tuple variant — write `Effect::Sequence(vec![Effect::A, Effect::B])`, NOT `Effect::Sequence { effects: ... }`.
 - `Effect::Discard { player, count, choice: DiscardChoice::ControllerChooses }` — the `choice` field is REQUIRED; default is `DiscardChoice::ControllerChooses`. Import `DiscardChoice` from `arcana_core::effects`.
-- `OptionalPaymentKind` variants in v1: ONLY `Mana(ManaCost)` and `Life(u32)`. There is NO `Sacrifice`/`Discard`/`ExileFromGraveyard` (those gates are GAP material).
+- `OptionalPaymentKind` has exactly FIVE variants: `Mana(ManaCost)`, `Life(u32)`, `Energy(u32)`, `Sacrifice(SacrificeFilter)`, `Discard(u32)`. `Sacrifice` takes one permanent of a class the payer controls, chosen by the payer: `SacrificeFilter::Permanent`, `Creature`, `Artifact`, `Enchantment`, `Land`, `CreatureOrArtifact`, `NonLand` (import `SacrificeFilter` from `arcana_core::actions`). `Discard(n)` is n cards of the payer's choice, of any kind. There is NO `ExileFromGraveyard`, no sacrifice of a class outside that list, and no typed discard ("discard a creature card"): those gates are GAP material.
 - `ObjectFilter`'s controller method is `.controlled_by(ControllerConstraint::You)`, NOT `.with_controller(...)`.
 - `TriggerCondition::ZoneChange { filter, from: Option<Zone>, to: Zone }` — fields are `filter`/`from`/`to`. There is NO `controller_constraint` — restrict via the `filter`'s `.controlled_by(...)`.
 - `Zone` enum has NO `None`/`Any` variants. For "from any zone" pass `from: None` (the field is `Option<Zone>`).
@@ -867,7 +969,7 @@ Composites (wrap the above):
 - `Effect::ScheduleDelayedEffect { source: {BINDING}.source, controller: {BINDING}.controller, when: DelayedWhen::NextUpkeep, effect: my_delayed_fn }`  — schedule an ARBITRARY one-shot delayed effect (`my_delayed_fn` is a module-level `fn(&GameState, &PendingTrigger, &CardRegistry) -> Vec<Effect>`; runs even if `source` has left play).
 - `Effect::ScheduleFloatingTrigger { source: {BINDING}.source, controller: {BINDING}.controller, condition: <TriggerCondition>, effect: my_fn, until: FloatingUntil::YourNextTurn }`  — repeating floating window ("until end of turn / until your next turn, whenever [condition], [effect]"; `until` ∈ `FloatingUntil::EndOfTurn` / `FloatingUntil::YourNextTurn`; import `FloatingUntil` from `arcana_core::effects`).
 - `Effect::NextCastThisTurn { controller: p, kind: NextCastKind::Creature, rider: NextCastRider::GainsHaste }` ("when you next cast a [kind] spell this turn, [rider]"; `NextCastKind` ∈ `Creature`/`InstantOrSorcery`/`InstantOrSorceryMaxCmc(n)`/`Noncreature`/`Any`/`AnyMinCmc(n)`; `NextCastRider` ∈ `GainsHaste`/`EntersWithPlusOneCounter`/`Copy`/`CopyTwice`) and `Effect::EachCastThisTurn { controller: p, kind: NextCastKind::Any, rider: EachCastRider::PlusOneCounterOnYourCreature }` (repeating sibling; `EachCastRider` ∈ `PlusOneCounterOnYourCreature`/`DrawTwoDiscardOne`/`CopyANonSagaTokenYouControl`). Import `NextCastKind`, `NextCastRider`, `EachCastRider` from `arcana_core::effects`.
-- `Effect::OptionalPayment { chooser: {BINDING}.controller, cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}").expect("valid cost")), then: Box::new(Effect::DrawCards { player: {BINDING}.controller, count: 1 }), else_effect: None }` — "You may pay X. If you do, Y. (Otherwise, Z.)" Use this for ANY "you may pay N" / "unless you pay N" / "unless they pay N life" gate. Import: `use arcana_core::actions::OptionalPaymentKind;`. `cost` ∈ `OptionalPaymentKind::Mana(ManaCost::parse("{B}")…)` for mana payments, or `OptionalPaymentKind::Life(2)` for life payments. The "you may pay X. If you do, Y" shape uses `then: Box::new(<the Y effect>)`, `else_effect: None`. The "Z unless you pay X" shape (Sangrophage, Plague Fiend) inverts the polarity — the engine still prompts on `chooser`, but the punishment goes in `else_effect` and `then` is `Box::new(Effect::Sequence(vec![]))` (no-op on pay). `chooser` is whoever is paying — typically `{BINDING}.controller` ('you'), but for 'unless its controller pays' / 'unless that player pays' read it off the relevant target/event (e.g. `script::target_controller(state, id, {BINDING}.controller)`).
+- `Effect::OptionalPayment { chooser: {BINDING}.controller, cost: OptionalPaymentKind::Mana(ManaCost::parse("{1}").expect("valid cost")), then: Box::new(Effect::DrawCards { player: {BINDING}.controller, count: 1 }), else_effect: None }` — "You may pay X. If you do, Y. (Otherwise, Z.)" Use this for ANY "you may pay N" / "unless you pay N" / "unless they pay N life" gate. Import: `use arcana_core::actions::OptionalPaymentKind;`. `cost` ∈ `OptionalPaymentKind::Mana(ManaCost::parse("{B}")…)` for mana payments, `OptionalPaymentKind::Life(2)` for life, `OptionalPaymentKind::Energy(2)` for {E}{E}, `OptionalPaymentKind::Sacrifice(SacrificeFilter::Creature)` for "sacrifice a creature", or `OptionalPaymentKind::Discard(1)` for "discard a card". The "you may pay X. If you do, Y" shape uses `then: Box::new(<the Y effect>)`, `else_effect: None`. The "Z unless you pay X" shape (Sangrophage, Plague Fiend) inverts the polarity — the engine still prompts on `chooser`, but the punishment goes in `else_effect` and `then` is `Box::new(Effect::Sequence(vec![]))` (no-op on pay). `chooser` is whoever is paying — typically `{BINDING}.controller` ('you'), but for 'unless its controller pays' / 'unless that player pays' read it off the relevant target/event (e.g. `script::target_controller(state, id, {BINDING}.controller)`).
 - `Effect::May { player: {BINDING}.controller, then: Box::new(Effect::DrawCards { player: {BINDING}.controller, count: 1 }), otherwise: None }` — CR 608.2d costless optional action: "you may draw a card", "you may destroy target artifact or enchantment", "you may draw a card. If you do, discard a card" (`then: Box::new(Effect::Sequence(vec![Effect::DrawCards { .. }, Effect::Discard { .. }]))`), "you may [X]. If you don't, [Y]" (`otherwise: Some(Box::new(<Y>))`). Pushes a `YesNo` resolution choice to `player` and parks multi-step / choice-posting branches cleanly between steps. Use `Effect::May` for costless "you may …" clauses (never silently force a "you may draw" / "you may destroy" / "you may return" / "you may loot"); use `Effect::OptionalPayment` when the optional clause asks to pay mana or life; use `TargetCount::UpTo(1)` only when the card literally says "up to one target".
 
 CARD SCRIPTING — when an amount or a board-wide set is computed at resolution ('equal to its power', 'for each creature you control', 'destroy all Goblins'), the handler's FIRST parameter is the live `&GameState` (name it `state`, not `_state`) and you may call ONLY these total, panic-free helpers from `arcana_core::script` (add `use arcana_core::script;`). Each returns a plain value — bind it to a `let`, then put it in an ordinary literal-amount `Effect`:
@@ -2153,6 +2255,99 @@ BONES ARE AUTHORITATIVE AND COME ONLY FROM THE TARGET CARD SPEC ABOVE — transc
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A shape's name is how a row carries it between the program that
+    /// writes prompts and the one that checks cards, so each name is
+    /// one shape's and reads back as that shape.
+    #[test]
+    fn every_shape_reads_back_from_its_name() {
+        for shape in PromptShape::ALL {
+            assert_eq!(PromptShape::from_name(shape.name()), Some(shape));
+            assert_eq!(shape.name(), format!("{shape:?}"), "the name is the variant's");
+        }
+        assert_eq!(PromptShape::from_name("NoSuchShape"), None);
+    }
+
+    /// The line of the system prompt that says what variants `name` has,
+    /// up to the end of its first sentence.
+    fn variants_said_of(name: &str) -> &'static str {
+        let line = SYSTEM_PROMPT
+            .lines()
+            .find(|l| l.starts_with(&format!("- `{name}` has exactly")))
+            .unwrap_or_else(|| panic!("the prompt says what variants `{name}` has"));
+        &line[..line.find(". ").unwrap_or(line.len())]
+    }
+
+    /// The prompt goes out with every card and told the model of a
+    /// fourth `TargetChoice` variant, `ChosenColor(_)`, that the enum
+    /// never had (roadmap A1.5hr). The match below has no wildcard arm,
+    /// so a variant added to the engine stops this test compiling until
+    /// the prompt and the list here are brought up to date together.
+    #[test]
+    fn the_system_prompt_names_the_variants_target_choice_has() {
+        use arcana_core::targets::TargetChoice;
+        fn variant(t: &TargetChoice) -> &'static str {
+            match t {
+                TargetChoice::Object(_) => "`Object(",
+                TargetChoice::Player(_) => "`Player(",
+                TargetChoice::ObjectOrPlayer(_) => "`ObjectOrPlayer(",
+            }
+        }
+        let _ = variant;
+        let said = variants_said_of("TargetChoice");
+        for name in ["`Object(", "`Player(", "`ObjectOrPlayer("] {
+            assert!(said.contains(name), "the prompt names {name}..)`: {said}");
+        }
+        assert_eq!(said.matches("(").count(), 3, "three variants and no more: {said}");
+        assert!(said.contains("THREE"), "{said}");
+        assert!(!SYSTEM_PROMPT.contains("ChosenColor(_)"), "a variant the enum does not have");
+    }
+
+    /// The same line for `OptionalPaymentKind` said the enum had only
+    /// `Mana` and `Life` and that a sacrifice or a discard was a gap,
+    /// months after the engine gained both and energy; 70 landed cards
+    /// use them. Exhaustive like the test above.
+    #[test]
+    fn the_system_prompt_names_the_variants_optional_payment_kind_has() {
+        use arcana_core::actions::{OptionalPaymentKind, SacrificeFilter};
+        fn variant(k: &OptionalPaymentKind) -> &'static str {
+            match k {
+                OptionalPaymentKind::Mana(_) => "`Mana(",
+                OptionalPaymentKind::Life(_) => "`Life(",
+                OptionalPaymentKind::Energy(_) => "`Energy(",
+                OptionalPaymentKind::Sacrifice(_) => "`Sacrifice(",
+                OptionalPaymentKind::Discard(_) => "`Discard(",
+            }
+        }
+        fn class(f: SacrificeFilter) -> &'static str {
+            match f {
+                SacrificeFilter::Permanent => "`SacrificeFilter::Permanent`",
+                SacrificeFilter::Creature => "`Creature`",
+                SacrificeFilter::Artifact => "`Artifact`",
+                SacrificeFilter::Enchantment => "`Enchantment`",
+                SacrificeFilter::Land => "`Land`",
+                SacrificeFilter::CreatureOrArtifact => "`CreatureOrArtifact`",
+                SacrificeFilter::NonLand => "`NonLand`",
+            }
+        }
+        let _ = variant;
+        let said = variants_said_of("OptionalPaymentKind");
+        for name in ["`Mana(", "`Life(", "`Energy(", "`Sacrifice(", "`Discard("] {
+            assert!(said.contains(name), "the prompt names {name}..)`: {said}");
+        }
+        assert_eq!(said.matches("(").count(), 5, "five variants and no more: {said}");
+        assert!(said.contains("FIVE"), "{said}");
+        let line = SYSTEM_PROMPT.lines().find(|l| l.starts_with(said)).unwrap();
+        for f in [
+            SacrificeFilter::Permanent, SacrificeFilter::Creature, SacrificeFilter::Artifact,
+            SacrificeFilter::Enchantment, SacrificeFilter::Land,
+            SacrificeFilter::CreatureOrArtifact, SacrificeFilter::NonLand,
+        ] {
+            assert!(line.contains(class(f)), "the prompt names {}: {line}", class(f));
+        }
+        // A card may import only what the canonical prelude lists.
+        assert!(SYSTEM_PROMPT.contains("use arcana_core::actions::SacrificeFilter;"));
+    }
 
     /// The few-shot card is its file from the first line of its description:
     /// the license header is not shown, and nothing else is taken off.

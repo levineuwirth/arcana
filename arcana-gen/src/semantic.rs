@@ -24,44 +24,20 @@
 //! that). Vanilla / french-vanilla shapes are exempt — they
 //! legitimately construct no effects.
 
-/// Prompt shapes whose card, by construction, has rules text that
-/// must compile to at least one `Effect`. Mirrors
-/// [`crate::prompt::PromptShape`]'s `Display`/bake-off names.
+use crate::prompt::PromptShape;
+
+/// Whether a row's shape holds its card to building an `Effect`. The
+/// rule itself is [`PromptShape::requires_effect`]; this reads the name
+/// a row carries. A row with no shape was never rendered and is not
+/// held. A name that is not one of ours is held: a shape this build
+/// cannot read is no reason to pass a card that builds nothing.
 fn shape_requires_effect(shape: Option<&str>) -> bool {
-    matches!(
-        shape,
-        Some("SingleEffectSpell")
-            | Some("TriggeredAbilityCreature")
-            // Wave-1 shapes: each has rules text by construction.
-            // A mana ability counts — `Effect::AddMana` matches the
-            // `Effect::` scan, so a pure mana rock / mana land
-            // passes honestly. Statics pass via
-            // `Effect::InstallContinuousEffect`; Equipment has a
-            // dedicated `with_equip` carve-out in [`stub_reason`].
-            | Some("TriggeredEnchantment")
-            | Some("ActivatedArtifact")
-            | Some("UtilityLand")
-            | Some("Equipment")
-            | Some("StaticEnchantment")
-            // Auras install an `attached_*` ContinuousEffect via
-            // `Effect::InstallContinuousEffect`; a GAP'd Aura (control
-            // change, host-trigger) constructs no `Effect::` and is
-            // correctly caught as a stub.
-            | Some("Aura")
-            // Planeswalkers: each loyalty ability's effect fn builds an
-            // `Effect::`. A PW whose every ability is GAP'd (emblem-only,
-            // etc.) constructs none → correctly caught as a stub.
-            | Some("Planeswalker")
-            // Multi-ability creatures: each triggered/activated effect fn
-            // builds an `Effect::`. A creature whose every ability is
-            // GAP'd (or that's purely keywords, which would have routed
-            // french-vanilla) constructs none → caught as a stub.
-            | Some("MultiAbilityCreature")
-            // Wave-4 shapes: complex/modal/X spells and activated or
-            // multi-ability enchantments always carry rules text.
-            | Some("ComplexSpell")
-            | Some("MultiAbilityEnchantment")
-    )
+    match shape {
+        None => false,
+        Some(name) => {
+            PromptShape::from_name(name).is_none_or(PromptShape::requires_effect)
+        }
+    }
 }
 
 /// Pre-wired (Pass 2) `KeywordAbility` variants that compile and
@@ -369,6 +345,43 @@ fn strip_comments(s: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A card that builds no `Effect` is a stub in every shape whose
+    /// cards have rules text by construction, and seven shapes were not
+    /// on the gate's list though they have it as surely as a
+    /// planeswalker does: a creature whose text is an activated ability,
+    /// an Adventure, either kind of double-faced creature, a Saga, a
+    /// Class, a battle (roadmap A1.5hq).
+    #[test]
+    fn every_shape_with_rules_text_is_held_to_building_an_effect() {
+        use PromptShape as S;
+        let effectless = "pub fn register(reg: &mut CardRegistry) -> CardId {\n    \
+            reg.register(CardDefinition::new(name, chars))\n}\n";
+        let held = |shape: S| stub_reason(Some(shape.name()), effectless).is_some();
+        assert!(held(S::Planeswalker), "control: a shape the gate always listed");
+        assert!(!held(S::VanillaCreature), "control: a shape with no rules text");
+        assert!(!held(S::FrenchVanillaCreature), "control: keywords only");
+        let missed: Vec<S> = [
+            S::ActivatedAbilityCreature, S::AdventureCreature, S::ModalDfcCreature,
+            S::TransformCreature, S::Saga, S::ClassEnchantment, S::Battle,
+        ].into_iter().filter(|s| !held(*s)).collect();
+        assert!(missed.is_empty(), "an effectless card passes as these shapes: {missed:?}");
+        // The one rule serves both checks that ask it.
+        for shape in S::ALL {
+            assert_eq!(shape_requires_effect(Some(shape.name())), shape.requires_effect());
+        }
+    }
+
+    /// A row whose shape this build cannot read is held, and a row that
+    /// was never given a shape is not.
+    #[test]
+    fn a_shape_name_this_build_cannot_read_is_held() {
+        let effectless = "pub fn register(reg: &mut CardRegistry) -> CardId { todo!() }";
+        let reason = stub_reason(Some("ShapeFromAnotherBuild"), effectless)
+            .expect("an unreadable shape is held");
+        assert!(reason.contains("ShapeFromAnotherBuild"), "{reason}");
+        assert!(stub_reason(None, effectless).is_none());
+    }
 
     const STUB_SPELL: &str = r#"
         //! Duress — {B} sorcery.

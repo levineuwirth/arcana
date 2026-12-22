@@ -448,7 +448,7 @@ impl CardRunOutcome {
                 set: &card.set,
             },
             tier: tier.as_number(),
-            shape: prompt_shape_name(self.shape),
+            shape: self.shape.name(),
             model: model_id,
             prompt_render_duration_ms: self.prompt_render_duration.as_millis(),
             attempts: self
@@ -761,32 +761,6 @@ fn mean_duration(ds: &[Duration]) -> Option<Duration> {
 // Helpers
 // =============================================================================
 
-fn prompt_shape_name(s: PromptShape) -> &'static str {
-    match s {
-        PromptShape::VanillaCreature => "VanillaCreature",
-        PromptShape::FrenchVanillaCreature => "FrenchVanillaCreature",
-        PromptShape::SingleEffectSpell => "SingleEffectSpell",
-        PromptShape::TriggeredAbilityCreature => "TriggeredAbilityCreature",
-        PromptShape::ActivatedAbilityCreature => "ActivatedAbilityCreature",
-        PromptShape::AdventureCreature => "AdventureCreature",
-        PromptShape::ModalDfcCreature => "ModalDfcCreature",
-        PromptShape::TransformCreature => "TransformCreature",
-        PromptShape::Saga => "Saga",
-        PromptShape::ClassEnchantment => "ClassEnchantment",
-        PromptShape::Battle => "Battle",
-        PromptShape::TriggeredEnchantment => "TriggeredEnchantment",
-        PromptShape::ActivatedArtifact => "ActivatedArtifact",
-        PromptShape::UtilityLand => "UtilityLand",
-        PromptShape::Equipment => "Equipment",
-        PromptShape::StaticEnchantment => "StaticEnchantment",
-        PromptShape::Aura => "Aura",
-        PromptShape::Planeswalker => "Planeswalker",
-        PromptShape::MultiAbilityCreature => "MultiAbilityCreature",
-        PromptShape::ComplexSpell => "ComplexSpell",
-        PromptShape::MultiAbilityEnchantment => "MultiAbilityEnchantment",
-    }
-}
-
 fn write_jsonl_row<T: Serialize>(file: &mut File, row: &T) -> Result<()> {
     let line = serde_json::to_string(row).context("serializing JSONL row")?;
     writeln!(file, "{line}").context("writing JSONL row")?;
@@ -1067,7 +1041,7 @@ fn dump_prompts_for_cards(
         };
         match render_prompt(card, *tier) {
             Ok(prompt) => {
-                let shape_name = prompt_shape_name(prompt.shape);
+                let shape_name = prompt.shape.name();
                 // Shape filter: a card the classifier routed to a
                 // shape outside the requested set is recorded but
                 // not emitted (e.g. exclude SingleEffectSpell to run
@@ -1140,7 +1114,7 @@ fn dump_prompts_for_cards(
                 std::fs::write(prompts_dir.join(&fname), body)
                     .with_context(|| format!("writing prompt {fname}"))?;
                 row.supported = true;
-                row.shape = Some(prompt_shape_name(prompt.shape).to_string());
+                row.shape = Some(prompt.shape.name().to_string());
                 row.prompt_file = Some(format!("prompts/{fname}"));
                 supported += 1;
             }
