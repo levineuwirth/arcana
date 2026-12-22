@@ -60,8 +60,6 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            // Disturb cost {3}{W} — back face has its own mana cost for disturb
-            mana_cost: Some(ManaCost::parse("{3}{W}").expect("valid disturb cost")),
             colors: ColorSet::white(),
             types: TypeLine(TypeLine::ENCHANTMENT),
             subtypes: back_subtypes,

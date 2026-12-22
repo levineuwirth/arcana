@@ -56,8 +56,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let back_name = reg.interner_mut().intern("Flamethrower Sonata");
     let back_chars = Characteristics {
         name: back_name,
-        mana_cost: Some(ManaCost::parse("{1}{U}").expect("valid cost")),
-        colors: ColorSet::blue(),
+        mana_cost: Some(ManaCost::parse("{1}{R}").expect("valid cost")),
+        colors: ColorSet::red(),
         types: TypeLine::SORCERY.into(),
         ..Default::default()
     };

@@ -54,7 +54,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            mana_cost: Some(ManaCost::parse("{3}{R}").expect("valid cost")),
+            mana_cost: Some(ManaCost::parse("{4}{R}").expect("valid cost")),
             colors: ColorSet::red(),
             types: TypeLine::ARTIFACT.into(),
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),

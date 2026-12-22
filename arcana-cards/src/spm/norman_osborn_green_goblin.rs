@@ -77,6 +77,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
+            mana_cost: Some(ManaCost::parse("{1}{U}{B}{R}").expect("valid cost")),
             colors: ColorSet::blue() | ColorSet::black() | ColorSet::red(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,

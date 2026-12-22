@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Bonecrusher Giant // Stomp — `{1}{R}` Giant creature 4/3 with the
+//! Bonecrusher Giant // Stomp — `{2}{R}` Giant creature 4/3 with the
 //! Adventure face "Stomp" (`{1}{R}` instant, "Stomp deals 2 damage to
 //! any target"). Throne of Eldraine uncommon. The seed's touchstone
 //! for CR 715 Adventurer.
@@ -55,7 +55,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(giant_sub);
     let chars = Characteristics {
         name,
-        mana_cost: Some(ManaCost::parse("{1}{R}").expect("valid creature cost")),
+        mana_cost: Some(ManaCost::parse("{2}{R}").expect("valid creature cost")),
         colors: ColorSet::red(),
         types: TypeLine::CREATURE.into(),
         subtypes,

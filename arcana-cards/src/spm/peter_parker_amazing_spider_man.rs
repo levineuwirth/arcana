@@ -68,12 +68,14 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            colors: ColorSet::white(),
+            mana_cost: Some(ManaCost::parse("{1}{G}{W}{U}").expect("valid cost")),
+            colors: ColorSet::green() | ColorSet::white() | ColorSet::blue(),
+            power: Some(PtValue::Fixed(4)),
+            toughness: Some(PtValue::Fixed(4)),
             types: TypeLine::CREATURE.into(),
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
             subtypes: back_subtypes,
             keywords: vec![KeywordAbility::Vigilance, KeywordAbility::Reach],
-            // Back face P/T not printed in oracle — typical transform back is larger; omit.
             ..Default::default()
         },
         spell_ability: None,

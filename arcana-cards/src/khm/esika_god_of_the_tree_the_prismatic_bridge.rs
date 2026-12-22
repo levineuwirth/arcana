@@ -46,8 +46,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     let back_chars = Characteristics {
-        mana_cost: Some(ManaCost::parse("{1}{G}{G}").expect("valid cost")),
-        colors: ColorSet::green(),
+        mana_cost: Some(ManaCost::parse("{W}{U}{B}{R}{G}").expect("valid cost")),
+        colors: ColorSet::white() | ColorSet::blue() | ColorSet::black() | ColorSet::red() | ColorSet::green(),
         types: TypeLine::ENCHANTMENT.into(),
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         ..Default::default()

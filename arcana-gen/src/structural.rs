@@ -54,6 +54,10 @@ pub struct Expected {
     /// `Some(mv)` asserts `mana_cost` is present with that mana
     /// value; `None` asserts `mana_cost` is `None` (lands).
     pub mana_value: Option<u32>,
+    /// The front face's mana symbols, sorted: `{1}{G}{U}` is not
+    /// `{1}{G/U}{G/U}`, though their mana values agree. `None` for no cost,
+    /// or for a symbol the engine cannot express.
+    pub mana_symbols: Option<Vec<String>>,
     /// W, U, B, R, G membership.
     pub colors: [bool; 5],
     pub is_creature: bool,
@@ -167,9 +171,18 @@ impl Expected {
             None
         };
 
+        let mana_symbols = row.mana_cost.as_deref()
+            .and_then(|c| arcana_core::mana::ManaCost::parse(front_face(c)).ok())
+            .map(|c| {
+                let mut symbols: Vec<_> = c.components.iter().map(|m| m.to_string()).collect();
+                symbols.sort();
+                symbols
+            });
+
         Self {
             name: expected_base_name(row),
             mana_value,
+            mana_symbols,
             colors: [
                 color("W"),
                 color("U"),
@@ -496,6 +509,17 @@ pub fn render_harness(exp: &Expected) -> String {
              \x20       }\n"
                 .into(),
         ),
+    }
+
+    if let Some(symbols) = &exp.mana_symbols {
+        a.push_str(&format!(
+            "        if let Some(cost) = def.base_characteristics.mana_cost.as_ref() {{\n\
+             \x20           let mut got: Vec<String> = cost.components.iter().map(|m| m.to_string()).collect();\n\
+             \x20           got.sort();\n\
+             \x20           let want: Vec<&str> = vec!{symbols:?};\n\
+             \x20           if got != want {{ bad.push(format!(\"mana_cost: got {{got:?}}, want {{want:?}}\")); }}\n\
+             \x20       }}\n",
+        ));
     }
 
     // colors
@@ -829,6 +853,17 @@ mod tests {
             r.toughness = Some("*".into());
         }), "");
         assert_eq!(e.power, None, "`*` P/T is not robustly checkable");
+    }
+
+    /// Equal mana value is not enough: Gilder Bairn was landed as {1}{G}{U}.
+    #[test]
+    fn a_cost_is_compared_symbol_by_symbol() {
+        let symbols = |cost: &str| Expected::from_row(&row(|r| r.mana_cost = Some(cost.into())), "").mana_symbols;
+        assert_ne!(symbols("{1}{G/U}{G/U}"), symbols("{1}{G}{U}"));
+        assert_eq!(symbols("{R}{1}"), symbols("{1}{R}"));
+        assert_eq!(symbols("{HW}"), None, "the engine has no half mana");
+        let harness = render_harness(&Expected::from_row(&row(|r| r.mana_cost = Some("{1}{G/U}{G/U}".into())), ""));
+        assert!(harness.contains(r#"vec!["{1}", "{G/U}", "{G/U}"]"#), "{harness}");
     }
 
     #[test]

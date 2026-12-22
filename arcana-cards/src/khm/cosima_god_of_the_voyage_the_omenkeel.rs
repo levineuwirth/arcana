@@ -67,7 +67,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     back_subtypes.0.insert(vehicle_sub);
     let back_chars = Characteristics {
         name: back_name,
+        mana_cost: Some(ManaCost::parse("{1}{U}").expect("valid cost")),
         colors: ColorSet::blue(),
+        power: Some(PtValue::Fixed(3)),
+        toughness: Some(PtValue::Fixed(3)),
         types: TypeLine::ARTIFACT.into(),
         subtypes: back_subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),

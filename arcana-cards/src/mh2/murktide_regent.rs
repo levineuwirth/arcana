@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Murktide Regent — `{3}{U}{U}` flying Dragon with delve. Enters
+//! Murktide Regent — `{5}{U}{U}` flying Dragon with delve. Enters
 //! with a +1/+1 counter for each card exiled with it (the delve
 //! payment). The canonical test for delve-count → ETB P/T.
 //!
@@ -42,7 +42,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     let chars = Characteristics {
         name,
-        mana_cost: Some(ManaCost::parse("{3}{U}{U}").expect("valid cost")),
+        mana_cost: Some(ManaCost::parse("{5}{U}{U}").expect("valid cost")),
         colors: ColorSet::blue(),
         types: TypeLine::CREATURE.into(),
         subtypes,

@@ -6,15 +6,16 @@
 //! graveyard to the battlefield.
 //! {3}{B}{R}{G}: Transform Eddie Brock. Activate only as a sorcery.
 //!
-//! Back: Legendary Creature — Symbiote Hero Villain (same {2}{B}? — MDFC, no cost on back)
+//! Back: Legendary Creature — Symbiote Hero Villain `{3}{B}{R}{G}` 5/5
 //! Menace, trample, haste
 //! Whenever Venom attacks, you may sacrifice another creature. If you do, draw X cards,
 //! then you may put a permanent card with mana value X or less from your hand onto the
 //! battlefield, where X is the sacrificed creature's mana value.
 //!
 //! {3}{B}{R}{G}: Transform Eddie Brock (sorcery speed) is wired as a front-face
-//!      activated ability (face 0). This is a transforming DFC: the back face has no
-//!      mana cost and is reachable only via the transform ability.
+//!      activated ability (face 0). 
+//! GAP: the card is modal as well as transforming, so Venom should be castable from hand
+//!      for {3}{B}{R}{G}; `with_transform_back` offers the transform ability only.
 //! GAP: Back-face triggered ability (Venom attacks, may sacrifice, draw X, put permanent) —
 //!      the dynamic X (= sacrificed creature's mana value) is not computable: no
 //!      PendingTrigger accessor exposes the sacrificed creature's mana value to drive
@@ -71,8 +72,10 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
 
     let back_chars = Characteristics {
         name: back_name,
-        mana_cost: None,
-        colors: ColorSet::black(),
+        mana_cost: Some(ManaCost::parse("{3}{B}{R}{G}").expect("valid cost")),
+        colors: ColorSet::black() | ColorSet::red() | ColorSet::green(),
+        power: Some(PtValue::Fixed(5)),
+        toughness: Some(PtValue::Fixed(5)),
         types: TypeLine::CREATURE.into(),
         subtypes: back_subtypes,
         supertypes: SupertypeSet(SupertypeSet::LEGENDARY),

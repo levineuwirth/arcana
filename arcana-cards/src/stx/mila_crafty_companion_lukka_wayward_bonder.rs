@@ -6,7 +6,7 @@
 //!   counter on each planeswalker you control.
 //!   Whenever a permanent you control becomes the target of a spell or ability an opponent
 //!   controls, you may draw a card.
-//! Back: `{3}{R}{G}` Legendary Planeswalker — Lukka (starting loyalty 4).
+//! Back: `{4}{R}{R}` Legendary Planeswalker — Lukka (starting loyalty 5).
 //!   +1: You may discard a card. If you do, draw a card.
 //!         If a creature card was discarded this way, draw two cards instead.
 //!   −2: Return target creature card from your graveyard to the battlefield. It gains
@@ -51,7 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         ..Default::default()
     };
 
-    // Back face — Lukka, Wayward Bonder (Legendary Planeswalker, starting loyalty 4)
+    // Back face — Lukka, Wayward Bonder (Legendary Planeswalker, starting loyalty 5)
     let back_name = reg.interner_mut().intern("Lukka, Wayward Bonder");
     let lukka_sub = reg.interner_mut().intern("Lukka");
     let mut back_subtypes = SubtypeSet::default();
@@ -61,12 +61,12 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            mana_cost: Some(ManaCost::parse("{3}{R}{G}").expect("valid back cost")),
-            colors: ColorSet::red() | ColorSet::green(),
+            mana_cost: Some(ManaCost::parse("{4}{R}{R}").expect("valid back cost")),
+            colors: ColorSet::red(),
             types: TypeLine::PLANESWALKER.into(),
             subtypes: back_subtypes,
             supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
-            loyalty: Some(4),
+            loyalty: Some(5),
             ..Default::default()
         },
         // Back-face spell ability wired as the MDFC back; planeswalker abilities are

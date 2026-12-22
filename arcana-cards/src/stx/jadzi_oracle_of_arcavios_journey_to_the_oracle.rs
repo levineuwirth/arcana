@@ -42,8 +42,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     let back_chars = Characteristics {
-        mana_cost: Some(ManaCost::parse("{6}{U}").expect("valid cost")),
-        colors: ColorSet::blue(),
+        mana_cost: Some(ManaCost::parse("{2}{G}{G}").expect("valid cost")),
+        colors: ColorSet::green(),
         types: TypeLine::SORCERY.into(),
         ..Default::default()
     };

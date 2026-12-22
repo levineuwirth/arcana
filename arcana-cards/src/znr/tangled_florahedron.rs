@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
 //! Tangled Florahedron // Tangled Vale — ZNR common MDFC. Front face
-//! is a 1/1 green Elf Druid for `{G}`; back face is a tapped land
+//! is a 1/1 green Elf Druid for `{1}{G}`; back face is a tapped land
 //! that taps for `{G}`. The seed's touchstone for CR 712.4 Modal
 //! Double-Faced Card — cast the front as a creature from hand, or
 //! play the back as the turn's land drop.
@@ -65,7 +65,7 @@ use arcana_core::types::{
 };
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
-    // --- Front face: Tangled Florahedron ({G} 1/1 Elf Druid) ----------
+    // --- Front face: Tangled Florahedron ({1}{G} 1/1 Elf Druid) ----------
     let front_name = reg.interner_mut().intern("Tangled Florahedron");
     let elf = reg.interner_mut().intern("Elf");
     let druid = reg.interner_mut().intern("Druid");
@@ -74,7 +74,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     front_subs.0.insert(druid);
     let front_chars = Characteristics {
         name: front_name,
-        mana_cost: Some(ManaCost::parse("{G}").expect("valid front cost")),
+        mana_cost: Some(ManaCost::parse("{1}{G}").expect("valid front cost")),
         colors: ColorSet::green(),
         types: TypeLine::CREATURE.into(),
         subtypes: front_subs,

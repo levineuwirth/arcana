@@ -5,7 +5,7 @@
 //!   Double strike.
 //!   Magecraft — Whenever you cast or copy an instant or sorcery spell, return
 //!     target nonlegendary creature card from your graveyard to your hand.
-//! Back (Awaken the Blood Avatar — Sorcery, B/R, {3}{R}{R}{B}):
+//! Back (Awaken the Blood Avatar — Sorcery, B/R, {6}{B}{R}):
 //!   As an additional cost to cast this spell, you may sacrifice any number of
 //!     creatures. This spell costs {2} less to cast for each creature sacrificed.
 //!   Each opponent sacrifices a creature of their choice. Create a 3/6 black and
@@ -66,7 +66,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name: back_name,
         characteristics: Characteristics {
             name: back_name,
-            mana_cost: Some(ManaCost::parse("{3}{R}{R}{B}").expect("valid cost")),
+            mana_cost: Some(ManaCost::parse("{6}{B}{R}").expect("valid cost")),
             colors: ColorSet::red() | ColorSet::black(),
             types: TypeLine::SORCERY.into(),
             ..Default::default()

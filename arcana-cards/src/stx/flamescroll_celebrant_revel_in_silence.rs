@@ -54,7 +54,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let back_name = reg.interner_mut().intern("Revel in Silence");
     let back_chars = Characteristics {
         name: back_name,
-        mana_cost: Some(ManaCost::parse("{1}{W}").expect("valid back cost")),
+        mana_cost: Some(ManaCost::parse("{W}{W}").expect("valid back cost")),
         colors: ColorSet::white(),
         types: TypeLine::INSTANT.into(),
         ..Default::default()

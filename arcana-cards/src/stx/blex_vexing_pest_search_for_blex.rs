@@ -5,7 +5,7 @@
 //! Front face: Other Pests, Bats, Insects, Snakes, and Spiders you control get +1/+1.
 //! When Blex dies, you gain 4 life.
 //!
-//! Back face (Sorcery, `{3}{B}`): Look at the top five cards of your library.
+//! Back face (Sorcery, `{2}{B}{B}`): Look at the top five cards of your library.
 //! You may put any number of them into your hand and the rest into your graveyard.
 //! You lose 3 life for each card you put into your hand this way.
 //!
@@ -51,7 +51,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let back_name = reg.interner_mut().intern("Search for Blex");
     let back_chars = Characteristics {
         name: back_name,
-        mana_cost: Some(ManaCost::parse("{3}{B}").expect("valid cost")),
+        mana_cost: Some(ManaCost::parse("{2}{B}{B}").expect("valid cost")),
         colors: ColorSet::black(),
         types: TypeLine::SORCERY.into(),
         ..Default::default()
