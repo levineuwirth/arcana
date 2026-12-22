@@ -19,7 +19,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(dragon_sub);
     let main_chars = Characteristics { name, mana_cost: Some(ManaCost::parse("{4}{U}").expect("valid cost")), colors: ColorSet::blue(), types: TypeLine::CREATURE.into(), subtypes, supertypes: SupertypeSet::default(), power: Some(PtValue::Fixed(3)), toughness: Some(PtValue::Fixed(3)), keywords: vec![KeywordAbility::Flying], ..Default::default() };
-    let adv_chars = Characteristics { name: adv_name, mana_cost: Some(ManaCost::parse("{1}{U}").expect("valid cost")), colors: ColorSet::blue(), types: TypeLine::SORCERY.into(), ..Default::default() };
+    let adv_chars = Characteristics { name: adv_name, mana_cost: Some(ManaCost::parse("{1}{U}").expect("valid cost")), colors: ColorSet::blue(), types: TypeLine::SORCERY.into(), subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Adventure"]), ..Default::default() };
     let adv_ability = SpellAbilityDef { text: "Scry 1, then draw a card.".into(), target_requirements: vec![], modal: None, effect: sand_augury_resolve };
     let adventure = CardFace { name: adv_name, characteristics: adv_chars, spell_ability: Some(adv_ability) };
     reg.register(CardDefinition::new(name, main_chars).with_adventure(adventure))

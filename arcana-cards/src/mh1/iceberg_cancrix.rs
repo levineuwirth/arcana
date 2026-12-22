@@ -29,7 +29,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::blue(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        supertypes: SupertypeSet::default(),
+        supertypes: SupertypeSet(SupertypeSet::SNOW),
         power: Some(PtValue::Fixed(0)),
         toughness: Some(PtValue::Fixed(4)),
         ..Default::default()

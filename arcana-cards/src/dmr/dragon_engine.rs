@@ -17,8 +17,10 @@ use arcana_core::types::{CardId, ColorSet, PtValue, SubtypeSet, TypeLine};
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Dragon Engine");
     let construct = reg.interner_mut().intern("Construct");
+    let dragon = reg.interner_mut().intern("Dragon");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(construct);
+    subtypes.0.insert(dragon);
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{3}").expect("valid cost")),

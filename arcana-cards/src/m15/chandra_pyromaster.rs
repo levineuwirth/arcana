@@ -37,7 +37,7 @@ use arcana_core::registry::{
 };
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetRequirement};
-use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, CounterKind, SubtypeSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Chandra, Pyromaster");
@@ -50,6 +50,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{2}{R}{R}").expect("valid cost")),
         colors: ColorSet::red(),
         types: TypeLine::PLANESWALKER.into(),
+        supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         subtypes,
         // Printed starting loyalty. `after_enter_battlefield` reads
         // this and places the corresponding Loyalty counters via

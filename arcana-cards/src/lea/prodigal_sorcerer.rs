@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Prodigal Sorcerer — `{2}{U}` 1/1 Human Wizard. `{T}: This creature
+//! Prodigal Sorcerer — `{2}{U}` 1/1 Human Wizard Sorcerer. `{T}: This creature
 //! deals 1 damage to any target.` The canonical pinger archetype: a
 //! tap activation with an any-target damage payload. Used as a
 //! card-gen few-shot for the ActivatedAbilityCreature shape.
@@ -23,9 +23,11 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Prodigal Sorcerer");
     let human = reg.interner_mut().intern("Human");
     let wizard = reg.interner_mut().intern("Wizard");
+    let sorcerer = reg.interner_mut().intern("Sorcerer");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(human);
     subtypes.0.insert(wizard);
+    subtypes.0.insert(sorcerer);
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{2}{U}").expect("valid cost")),

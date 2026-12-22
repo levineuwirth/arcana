@@ -11,7 +11,7 @@ use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::ObjectFilter;
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Rat of God");
@@ -20,7 +20,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name,
         mana_cost: Some(ManaCost::parse("{3}{B}{B}").expect("valid cost")),
         colors: ColorSet::black(),
-        types: TypeLine::SORCERY.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::SORCERY),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Rat"]),
         ..Default::default()
     };
     reg.register(

@@ -26,10 +26,12 @@ use arcana_core::zones::Zone;
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("The Mycotyrant");
     let fungus = reg.interner_mut().intern("Fungus");
+    let elder = reg.interner_mut().intern("Elder");
     // Interned so the CDA filter's lookup of "Saproling" always resolves.
     let _saproling = reg.interner_mut().intern("Saproling");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(fungus);
+    subtypes.0.insert(elder);
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{1}{B}{G}").expect("valid cost")),

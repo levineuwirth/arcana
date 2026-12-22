@@ -19,6 +19,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{1}{W/B}{W/B}").expect("valid cost")),
         colors: ColorSet::white() | ColorSet::black(),
         types: TypeLine::SORCERY.into(),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Lesson"]),
         ..Default::default()
     };
     reg.register(

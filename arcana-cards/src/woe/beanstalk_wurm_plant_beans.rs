@@ -22,7 +22,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(plant_sub);
     subtypes.0.insert(wurm_sub);
     let main_chars = Characteristics { name, mana_cost: Some(ManaCost::parse("{4}{G}").expect("valid cost")), colors: ColorSet::green(), types: TypeLine::CREATURE.into(), subtypes, supertypes: SupertypeSet::default(), power: Some(PtValue::Fixed(5)), toughness: Some(PtValue::Fixed(4)), keywords: vec![KeywordAbility::Reach], ..Default::default() };
-    let adv_chars = Characteristics { name: adv_name, mana_cost: Some(ManaCost::parse("{1}{G}").expect("valid cost")), colors: ColorSet::green(), types: TypeLine::SORCERY.into(), ..Default::default() };
+    let adv_chars = Characteristics { name: adv_name, mana_cost: Some(ManaCost::parse("{1}{G}").expect("valid cost")), colors: ColorSet::green(), types: TypeLine::SORCERY.into(), subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Adventure"]), ..Default::default() };
     let adv_ability = SpellAbilityDef { text: "You may play an additional land this turn.".into(), target_requirements: vec![], modal: None, effect: plant_beans_resolve };
     let adventure = CardFace { name: adv_name, characteristics: adv_chars, spell_ability: Some(adv_ability) };
     reg.register(CardDefinition::new(name, main_chars).with_adventure(adventure))

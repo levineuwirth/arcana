@@ -3,12 +3,10 @@
 //! Crush Underfoot — `{1}{R}` Kindred Instant — Giant. "Choose a Giant
 //! creature you control. It deals damage equal to its power to target
 //! creature."
-//! The Kindred type line (Kindred Instant) is not representable as a TypeLine
-//! const. Best effort uses INSTANT. The "choose a Giant you control" selector
+//! The "choose a Giant you control" selector
 //! and "it deals damage equal to its power" delegation are approximated using
 //! the first Giant found via subtype_filter.
 //!
-//! # GAP: Kindred type line (no TypeLine::KINDRED constant)
 //! # GAP: player-chooses-which-giant-attacks (best effort: first matching Giant)
 
 use arcana_core::effects::Effect;
@@ -20,7 +18,7 @@ use arcana_core::script;
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
 use arcana_core::targets::{ControllerConstraint, TargetChoice, TargetRequirement};
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SubtypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Crush Underfoot");
@@ -29,8 +27,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name,
         mana_cost: Some(ManaCost::parse("{1}{R}").expect("valid cost")),
         colors: ColorSet::red(),
-        // GAP: Kindred type line (no TypeLine::KINDRED constant)
-        types: TypeLine::INSTANT.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::INSTANT),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Giant"]),
         ..Default::default()
     };
     reg.register(

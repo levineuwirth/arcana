@@ -58,7 +58,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::green(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
+        supertypes: SupertypeSet::default(),
         // */* — defined by the front-face CDA (cards in your hand) installed below.
         power: Some(PtValue::Star),
         toughness: Some(PtValue::Star),
@@ -78,7 +78,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::green(),
             types: TypeLine::CREATURE.into(),
             subtypes: back_subtypes,
-            supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
+            supertypes: SupertypeSet::default(),
             // */* — defined by the back-face CDA (total cards in all hands)
             // installed below, face-gated to the back face.
             power: Some(PtValue::Star),

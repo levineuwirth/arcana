@@ -5,8 +5,7 @@
 //! during your turn, you may create a 4/4 green Elemental creature
 //! token."
 //!
-//! Wired on a color-filtered opponent `SpellCast`. GAPs: the Kindred
-//! card type (not a TypeLine const) and the "during your turn"
+//! Wired on a color-filtered opponent `SpellCast`. GAP: the "during your turn"
 //! restriction (no turn-ownership gate on SpellCast) — the trigger
 //! over-fires on opponents' blue spells on any turn. The "may" is
 //! resolved as creating the token.
@@ -32,9 +31,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name,
         mana_cost: Some(ManaCost::parse("{1}{G}").expect("valid cost")),
         colors: ColorSet::green(),
-        // GAP: the Kindred card type is not a TypeLine const; only the
-        // Enchantment bit (plus the Elemental subtype) is recorded.
-        types: TypeLine::ENCHANTMENT.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::ENCHANTMENT),
         subtypes,
         ..Default::default()
     };

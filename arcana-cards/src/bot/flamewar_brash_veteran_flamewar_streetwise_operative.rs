@@ -63,9 +63,9 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     };
 
     let back_name = reg.interner_mut().intern("Flamewar, Streetwise Operative");
-    let back_robot_sub = reg.interner_mut().intern("Robot");
+    let back_vehicle_sub = reg.interner_mut().intern("Vehicle");
     let mut back_subtypes = SubtypeSet::default();
-    back_subtypes.0.insert(back_robot_sub);
+    back_subtypes.0.insert(back_vehicle_sub);
 
     let back = CardFace {
         name: back_name,

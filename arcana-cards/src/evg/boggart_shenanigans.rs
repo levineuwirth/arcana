@@ -5,8 +5,7 @@
 //! the battlefield, you may have this enchantment deal 1 damage to
 //! target player or planeswalker."
 //!
-//! GAPs: the Kindred card type is not a `TypeLine` const (Enchantment
-//! only, Goblin kept as a subtype); "target player or planeswalker" is
+//! GAPs: "target player or planeswalker" is
 //! narrowed to a player target; the "you may" is resolved as mandatory
 //! (no free optional wrapper). "Another" is satisfied structurally —
 //! the trigger filter requires a creature, which this enchantment is
@@ -36,9 +35,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name,
         mana_cost: Some(ManaCost::parse("{2}{R}").expect("valid cost")),
         colors: ColorSet::red(),
-        // GAP: type line is "Kindred Enchantment — Goblin"; the Kindred
-        // card type has no TypeLine const, so only ENCHANTMENT is set.
-        types: TypeLine::ENCHANTMENT.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::ENCHANTMENT),
         subtypes,
         ..Default::default()
     };

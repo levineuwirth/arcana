@@ -27,8 +27,10 @@ use arcana_core::zones::Zone;
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Traxos, Scourge of Kroog");
     let construct = reg.interner_mut().intern("Construct");
+    let dragon = reg.interner_mut().intern("Dragon");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(construct);
+    subtypes.0.insert(dragon);
 
     let chars = Characteristics {
         name,

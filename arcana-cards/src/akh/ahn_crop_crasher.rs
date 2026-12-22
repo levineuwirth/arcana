@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Levi Neuwirth
 // SPDX-License-Identifier: MIT
-//! Ahn-Crop Crasher — AKH uncommon. `{2}{R}` 3/2 Human Warrior with
+//! Ahn-Crop Crasher — AKH uncommon. `{2}{R}` 3/2 Minotaur Warrior with
 //! Menace, plus a triggered ability that hobbles a chosen creature
 //! for the turn (stubbed — see below). The seed's touchstone for
 //! CR 702.110 Menace.
@@ -50,10 +50,10 @@ use arcana_core::types::{
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Ahn-Crop Crasher");
-    let human = reg.interner_mut().intern("Human");
+    let minotaur = reg.interner_mut().intern("Minotaur");
     let warrior = reg.interner_mut().intern("Warrior");
     let mut subtypes = SubtypeSet::default();
-    subtypes.0.insert(human);
+    subtypes.0.insert(minotaur);
     subtypes.0.insert(warrior);
     let chars = Characteristics {
         name,

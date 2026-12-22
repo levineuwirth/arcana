@@ -23,7 +23,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(human_sub);
     subtypes.0.insert(scientist_sub);
     let main_chars = Characteristics { name, mana_cost: Some(ManaCost::parse("{2}{U}").expect("valid cost")), colors: ColorSet::blue(), types: TypeLine::CREATURE.into(), subtypes, supertypes: SupertypeSet(SupertypeSet::LEGENDARY), power: Some(PtValue::Fixed(2)), toughness: Some(PtValue::Fixed(4)), ..Default::default() };
-    let adv_chars = Characteristics { name: adv_name, mana_cost: Some(ManaCost::parse("{X}{U}{U}").expect("valid cost")), colors: ColorSet::blue(), types: TypeLine::INSTANT.into(), ..Default::default() };
+    let adv_chars = Characteristics { name: adv_name, mana_cost: Some(ManaCost::parse("{X}{U}{U}").expect("valid cost")), colors: ColorSet::blue(), types: TypeLine::INSTANT.into(), subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Adventure"]), ..Default::default() };
     let adv_ability = SpellAbilityDef { text: "Investigate X times.".into(), target_requirements: vec![], modal: None, effect: follow_him_resolve };
     let adventure = CardFace { name: adv_name, characteristics: adv_chars, spell_ability: Some(adv_ability) };
     reg.register(

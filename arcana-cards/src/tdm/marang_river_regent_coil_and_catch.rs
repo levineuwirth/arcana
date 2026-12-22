@@ -61,6 +61,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{3}{U}").expect("valid cost")),
         colors: ColorSet::blue(),
         types: TypeLine::INSTANT.into(),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Omen"]),
         ..Default::default()
     };
     let adv_ability = SpellAbilityDef {

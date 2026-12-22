@@ -28,7 +28,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     subtypes.0.insert(knight_sub);
     subtypes.0.insert(ranger_sub);
     let main_chars = Characteristics { name, mana_cost: Some(ManaCost::parse("{G/W}{G/W}{G/W}{G/W}").expect("valid cost")), colors: ColorSet::green() | ColorSet::white(), types: TypeLine::CREATURE.into(), subtypes, supertypes: SupertypeSet::default(), power: Some(PtValue::Fixed(2)), toughness: Some(PtValue::Fixed(2)), ..Default::default() };
-    let adv_chars = Characteristics { name: adv_name, mana_cost: Some(ManaCost::parse("{G/W}{G/W}{G/W}{G/W}").expect("valid cost")), colors: ColorSet::green() | ColorSet::white(), types: TypeLine::SORCERY.into(), ..Default::default() };
+    let adv_chars = Characteristics { name: adv_name, mana_cost: Some(ManaCost::parse("{G/W}{G/W}{G/W}{G/W}").expect("valid cost")), colors: ColorSet::green() | ColorSet::white(), types: TypeLine::SORCERY.into(), subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Adventure"]), ..Default::default() };
     let adv_ability = SpellAbilityDef { text: "Create two 1/1 white Human creature tokens.".into(), target_requirements: vec![], modal: None, effect: bring_back_resolve };
     let adventure = CardFace { name: adv_name, characteristics: adv_chars, spell_ability: Some(adv_ability) };
     reg.register(

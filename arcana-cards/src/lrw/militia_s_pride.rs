@@ -6,10 +6,9 @@
 //! and attacking."
 //!
 //! `CreatureAttacks` over nontoken creatures you control; the may-pay gate
-//! is `Effect::OptionalPayment` minting the token. GAPs: the Kindred card
-//! type (not modeled — registered as a plain Enchantment with the Kithkin
-//! subtype) and the token entering "tapped and attacking" (CreateToken has
-//! no tapped/attacking rider in this catalog).
+//! is `Effect::OptionalPayment` minting the token. GAP: the token entering
+//! "tapped and attacking" (CreateToken has no tapped/attacking rider in
+//! this catalog).
 
 use arcana_core::actions::OptionalPaymentKind;
 use arcana_core::effects::{Effect, TokenDefinition};
@@ -26,7 +25,6 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Militia's Pride");
-    // GAP: "Kindred" card type is not modeled; the Kithkin subtype is kept.
     let kithkin = reg.interner_mut().intern("Kithkin");
     let _soldier = reg.interner_mut().intern("Soldier");
     let _token_name = reg.interner_mut().intern("Kithkin Soldier");
@@ -36,7 +34,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name,
         mana_cost: Some(ManaCost::parse("{1}{W}").expect("valid cost")),
         colors: ColorSet::white(),
-        types: TypeLine::ENCHANTMENT.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::ENCHANTMENT),
         subtypes,
         ..Default::default()
     };

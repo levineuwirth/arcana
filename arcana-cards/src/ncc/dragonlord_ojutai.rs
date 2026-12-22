@@ -24,8 +24,10 @@ use arcana_core::zones::Zone;
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Dragonlord Ojutai");
     let dragon = reg.interner_mut().intern("Dragon");
+    let elder = reg.interner_mut().intern("Elder");
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(dragon);
+    subtypes.0.insert(elder);
     let chars = Characteristics {
         name,
         mana_cost: Some(ManaCost::parse("{3}{W}{U}").expect("valid cost")),

@@ -518,9 +518,10 @@ ENGINE CONVENTIONS (match the reference examples exactly)
 - Names, subtypes, and any other string identifiers are interned first: `let name = reg.interner_mut().intern("Card Name");`. Always intern before use.
 - Mana costs: `ManaCost::parse("{1}{R}").expect("valid cost")`. Wrap in `Some(...)` when placed in `Characteristics.mana_cost`.
 - Colors: `ColorSet::white()`, `blue()`, `black()`, `red()`, `green()` for monocolored. For multicolor, OR the constructors together: a red-green card is `ColorSet::red() | ColorSet::green()`; a W/U/B card is `ColorSet::white() | ColorSet::blue() | ColorSet::black()`. For colorless use `ColorSet::colorless()`. The color set must match the card's actual colors (the `Colors:` line in the spec) even when the mana cost uses hybrid symbols like `{R/G}`.
-- Types: `TypeLine::CREATURE`, `INSTANT`, `SORCERY`, `ARTIFACT`, `ENCHANTMENT`, `LAND`. Place in `Characteristics.types` via `.into()`.
+- Types: `TypeLine::CREATURE`, `INSTANT`, `SORCERY`, `ARTIFACT`, `ENCHANTMENT`, `LAND`, `PLANESWALKER`, `KINDRED`, `BATTLE`. Place in `Characteristics.types` via `.into()`; a face with two types ORs them, `TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE)`. Kindred is a type: `Kindred Instant — Goblin` is `TypeLine(TypeLine::KINDRED | TypeLine::INSTANT)` with the subtype Goblin.
+- Subtypes: every word after the `—` in a face's type line, and no others. Instants and sorceries have them too (`Sorcery — Arcane`, `Sorcery — Lesson`, `Instant — Adventure`, `Kindred Sorcery — Elf`); `Time Lord` is one subtype. Never add a type the card only gains from an ability.
 - Power / toughness: `PtValue::Fixed(n)` wrapped in `Some(...)`. Omit on non-creatures (leave as default via `..Default::default()`).
-- Supertypes: `Characteristics.supertypes` is a `SupertypeSet`, a bitflag wrapper — NOT a set. For a Legendary card use `supertypes: SupertypeSet(SupertypeSet::LEGENDARY)`; for a Basic land `SupertypeSet(SupertypeSet::BASIC)`. Otherwise leave it to `..Default::default()`. Never call `.insert()` / `.0.insert()` on it (that idiom is for `SubtypeSet` only).
+- Supertypes: `Characteristics.supertypes` is a `SupertypeSet`, a bitflag wrapper — NOT a set. For a Legendary card use `supertypes: SupertypeSet(SupertypeSet::LEGENDARY)`; for a Basic land `SupertypeSet(SupertypeSet::BASIC)`; `SNOW` and `WORLD` likewise, ORed together for two (`SupertypeSet(SupertypeSet::LEGENDARY | SupertypeSet::SNOW)`). Each face has its own: a back face is Legendary only if its own type line says so. Otherwise leave it to `..Default::default()`. Never call `.insert()` / `.0.insert()` on it (that idiom is for `SubtypeSet` only).
 - Keywords (unit variants, fully implemented): `KeywordAbility::Flying`, `Vigilance`, `Reach`, `Trample`, `Haste`, `Lifelink`, `Deathtouch`, `FirstStrike`, `DoubleStrike`, `Menace`, `Defender`, `Hexproof`, `Shroud`, `Indestructible`, `Flash`, `Fear`, `Intimidate`, `Shadow`, `Horsemanship`, `Skulk`, `Wither`, `Infect`, `Undying`, `Persist`, `Exalted`, `BattleCry`, `Mentor`, `Dethrone`, `Enlist`, `Flanking`, `Provoke`, `Sunburst`, `Unleash`, `Riot`, `Evolve`, `Changeling`, `Banding`. Place in `Characteristics.keywords` as a `Vec<KeywordAbility>`. (Scryfall `Battle cry` → `KeywordAbility::BattleCry`.)
 - Toxic (parametrized, fully implemented): for Scryfall keyword `Toxic N` (the N is in the card's rules text, e.g. "Toxic 2"), emit `KeywordAbility::Toxic(N)` where N is that integer as a `u8` — e.g. `KeywordAbility::Toxic(2)`. If no number is given treat it as `Toxic(1)`.
 - Afterlife (parametrized, fully implemented): for Scryfall keyword `Afterlife N` (the N is in the card's rules text, e.g. "Afterlife 2"), emit `KeywordAbility::Afterlife(N)` where N is that integer as a `u32` — e.g. `KeywordAbility::Afterlife(2)`. If no number is given treat it as `Afterlife(1)`.
@@ -1149,7 +1150,7 @@ REFERENCE — Llanowar Elves ({{G}} 1/1 Elf Druid, '{{T}}: Add {{G}}' — the ma
 {FS_LLANOWAR_ELVES}
 ```
 
-REFERENCE — Prodigal Sorcerer ({{2}}{{U}} 1/1 Human Wizard, '{{T}}: this creature deals 1 damage to any target' — the pinger archetype: tap-cost + `TargetRequirement::any_target()` + a `TargetChoice` match that handles all three variants `Object` / `Player` / `ObjectOrPlayer` and yields a `DamageTarget`):
+REFERENCE — Prodigal Sorcerer ({{2}}{{U}} 1/1 Human Wizard Sorcerer, '{{T}}: this creature deals 1 damage to any target' — the pinger archetype: tap-cost + `TargetRequirement::any_target()` + a `TargetChoice` match that handles all three variants `Object` / `Player` / `ObjectOrPlayer` and yields a `DamageTarget`):
 ```rust
 {FS_PRODIGAL_SORCERER}
 ```
@@ -1249,12 +1250,12 @@ REFERENCE — Bonecrusher Giant // Stomp ({{2}}{{R}} Giant 4/3 creature face + '
 
 BONES — both faces:
 - Creature face: `mana_cost`/`colors`/`types`/subtypes/power/toughness from the main type-line entry (the creature half).
-- Adventure face: separate `name` (Scryfall lists the face name e.g. 'Stomp'), separate `mana_cost`, `types` (Instant or Sorcery), and a `SpellAbilityDef` with the Adventure's effect.
+- Adventure face: separate `name` (Scryfall lists the face name e.g. 'Stomp'), separate `mana_cost`, `types` (Instant or Sorcery), the subtype printed on the spec's `Other face` type line (`Adventure`, or `Omen`), and a `SpellAbilityDef` with the Adventure's effect.
 
 Build via:
 ```rust
 let main_chars = Characteristics {{ name, mana_cost: ..., colors: ..., types: TypeLine::CREATURE.into(), subtypes, power, toughness, ..Default::default() }};
-let adv_chars = Characteristics {{ name: adv_name, mana_cost: ..., colors: ..., types: TypeLine::INSTANT.into() /* or SORCERY */, ..Default::default() }};
+let adv_chars = Characteristics {{ name: adv_name, mana_cost: ..., colors: ..., types: TypeLine::INSTANT.into() /* or SORCERY */, subtypes: SubtypeSet::from_names(reg.interner_mut(), [\"Adventure\"]), ..Default::default() }};
 let adv_ability = SpellAbilityDef {{ text: \"…\".into(), target_requirements: vec![...], modal: None, effect: adv_resolve }};
 let adventure = CardFace {{ name: adv_name, characteristics: adv_chars, spell_ability: Some(adv_ability) }};
 reg.register(CardDefinition::new(name, main_chars).with_adventure(adventure))
@@ -1909,7 +1910,7 @@ fn user_planeswalker(card: &Card) -> String {
     format!(
         "Generate a PLANESWALKER — a permanent with printed starting loyalty and one or more loyalty abilities ('+1: …', '0: …', '−7: …'). The engine models each loyalty ability as an `ActivatedAbilityDef` with `is_loyalty_ability: true`; the cost is adding/removing Loyalty counters (CR 606.2). The engine ENFORCES the loyalty rules for you — sorcery-speed only, stack empty, controller-only, once per turn per planeswalker (CR 606.3), and the 0-loyalty state-based sacrifice (CR 704.5i). You only declare the abilities.
 
-REFERENCE — Chandra, Pyromaster ({{2}}{{R}}{{R}} planeswalker, starting loyalty 4; the COMPLETE loyalty-ability pattern — mirror its structure):
+REFERENCE — Chandra, Pyromaster ({{2}}{{R}}{{R}} legendary planeswalker, starting loyalty 4; the COMPLETE loyalty-ability pattern — mirror its structure):
 ```rust
 {FS_CHANDRA_PYROMASTER}
 ```

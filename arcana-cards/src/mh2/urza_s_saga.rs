@@ -26,8 +26,10 @@ use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Urza's Saga");
-    let saga_sub = reg.interner_mut().intern("Urza's Saga");
+    let urzas_sub = reg.interner_mut().intern("Urza's");
+    let saga_sub = reg.interner_mut().intern("Saga");
     let mut subtypes = SubtypeSet::default();
+    subtypes.0.insert(urzas_sub);
     subtypes.0.insert(saga_sub);
 
     // Pre-intern the Construct subtype so it's available at resolve time

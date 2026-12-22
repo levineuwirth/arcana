@@ -8,9 +8,7 @@
 //! (unscoped filter — no controller constraint), granting haste while
 //! the enchantment remains on the battlefield.
 //!
-//! GAP: the World supertype is not representable — the demonstrated
-//! `SupertypeSet` surface covers only LEGENDARY and BASIC, so the
-//! supertype (and the world rule, CR 704.5m) is omitted.
+//! GAP: the world rule (CR 704.5m) is unmodeled.
 
 use arcana_core::effects::{Effect, KeywordAbility};
 use arcana_core::layers::{ContinuousEffect, Duration};
@@ -22,7 +20,7 @@ use arcana_core::targets::ObjectFilter;
 use arcana_core::triggers::{
     PendingTrigger, TriggerCondition, TriggerFrequency, TriggeredAbilityDef,
 };
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 use arcana_core::zones::Zone;
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -32,6 +30,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{G}").expect("valid cost")),
         colors: ColorSet::green(),
         types: TypeLine::ENCHANTMENT.into(),
+        supertypes: SupertypeSet(SupertypeSet::WORLD),
         ..Default::default()
     };
     reg.register(

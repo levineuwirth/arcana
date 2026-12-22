@@ -22,7 +22,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
     let mut subtypes = SubtypeSet::default();
     subtypes.0.insert(dragon_sub);
     let main_chars = Characteristics { name, mana_cost: Some(ManaCost::parse("{5}{B}").expect("valid cost")), colors: ColorSet::black(), types: TypeLine::CREATURE.into(), subtypes, supertypes: SupertypeSet::default(), power: Some(PtValue::Fixed(3)), toughness: Some(PtValue::Fixed(5)), keywords: vec![KeywordAbility::Flying, KeywordAbility::Deathtouch], ..Default::default() };
-    let adv_chars = Characteristics { name: adv_name, mana_cost: Some(ManaCost::parse("{1}{B}").expect("valid cost")), colors: ColorSet::black(), types: TypeLine::SORCERY.into(), ..Default::default() };
+    let adv_chars = Characteristics { name: adv_name, mana_cost: Some(ManaCost::parse("{1}{B}").expect("valid cost")), colors: ColorSet::black(), types: TypeLine::SORCERY.into(), subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Omen"]), ..Default::default() };
     let adv_ability = SpellAbilityDef { text: "Put a +1/+1 counter on up to one target creature. Draw a card.".into(), target_requirements: vec![TargetRequirement { filter: TargetFilter::Creature, count: TargetCount::UpTo(1), controller: None }], modal: None, effect: dusk_sight_resolve };
     let adventure = CardFace { name: adv_name, characteristics: adv_chars, spell_ability: Some(adv_ability) };
     reg.register(

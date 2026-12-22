@@ -30,7 +30,7 @@ use arcana_core::effects::TokenDefinition;
 use arcana_core::state::GameState;
 use arcana_core::targets::{TargetChoice, TargetRequirement};
 use arcana_core::types::{
-    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine,
+    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, SupertypeSet, TypeLine,
 };
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -45,6 +45,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{3}{W}{W}").expect("valid cost")),
         colors: ColorSet::white(),
         types: TypeLine::PLANESWALKER.into(),
+        supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
         subtypes,
         loyalty: Some(5),
         ..Default::default()

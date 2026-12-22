@@ -14,7 +14,7 @@ use arcana_core::objects::Characteristics;
 use arcana_core::registry::{CardDefinition, CardRegistry, SpellAbilityDef};
 use arcana_core::stack::StackEntry;
 use arcana_core::state::GameState;
-use arcana_core::types::{CardId, ColorSet, TypeLine};
+use arcana_core::types::{CardId, ColorSet, SupertypeSet, TypeLine};
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
     let name = reg.interner_mut().intern("Graven Lore");
@@ -23,6 +23,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{3}{U}{U}").expect("valid cost")),
         colors: ColorSet::blue(),
         types: TypeLine::INSTANT.into(),
+        supertypes: SupertypeSet(SupertypeSet::SNOW),
         ..Default::default()
     };
     reg.register(

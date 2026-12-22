@@ -39,7 +39,7 @@ use arcana_core::targets::{
     ObjectOrPlayer, TargetChoice, TargetRequirement,
 };
 use arcana_core::types::{
-    CardId, ColorSet, CounterKind, PtValue, TypeLine,
+    CardId, ColorSet, CounterKind, PtValue, SubtypeSet, TypeLine,
 };
 
 pub fn register(reg: &mut CardRegistry) -> CardId {
@@ -52,6 +52,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(mana_cost),
         colors: ColorSet::default(), // artifact creature; colorless
         types: TypeLine(TypeLine::ARTIFACT | TypeLine::CREATURE),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Construct"]),
         // Base 0/0 — counters placed via `enters_with` (CR 121.6a)
         // arrive before SBA, so it never dies on entry.
         power: Some(PtValue::Fixed(0)),

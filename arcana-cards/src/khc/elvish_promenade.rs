@@ -21,7 +21,8 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         name,
         mana_cost: Some(ManaCost::parse("{3}{G}").expect("valid cost")),
         colors: ColorSet::green(),
-        types: TypeLine::SORCERY.into(),
+        types: TypeLine(TypeLine::KINDRED | TypeLine::SORCERY),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Elf"]),
         ..Default::default()
     };
     reg.register(

@@ -74,6 +74,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         mana_cost: Some(ManaCost::parse("{1}{R}").expect("valid stomp cost")),
         colors: ColorSet::red(),
         types: TypeLine::INSTANT.into(),
+        subtypes: SubtypeSet::from_names(reg.interner_mut(), ["Adventure"]),
         ..Default::default()
     };
     let stomp_ability = SpellAbilityDef {

@@ -61,7 +61,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::white() | ColorSet::blue(),
         types: TypeLine::CREATURE.into(),
         subtypes: back_subtypes,
-        supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
+        supertypes: SupertypeSet::default(),
         // */* — defined by the CDA (creatures you control) installed on transform.
         power: Some(PtValue::Star),
         toughness: Some(PtValue::Star),

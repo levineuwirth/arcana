@@ -11,7 +11,6 @@
 //! GAP: Back face activated ability ({T}: play snow permanent from graveyard, enters tapped)
 //!      not modeled — back-face-only activated abilities and "play from graveyard tapped" are
 //!      engine debt.
-//! GAP: Snow supertype not modeled on characteristics.
 
 use arcana_core::effects::Effect;
 use arcana_core::mana::ManaCost;
@@ -38,7 +37,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
         colors: ColorSet::green(),
         types: TypeLine::CREATURE.into(),
         subtypes,
-        supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
+        supertypes: SupertypeSet(SupertypeSet::LEGENDARY | SupertypeSet::SNOW),
         power: Some(PtValue::Fixed(3)),
         toughness: Some(PtValue::Fixed(3)),
         keywords: vec![],
@@ -55,7 +54,7 @@ pub fn register(reg: &mut CardRegistry) -> CardId {
             colors: ColorSet::blue() | ColorSet::black(),
             types: TypeLine::ARTIFACT.into(),
             subtypes: SubtypeSet::default(),
-            supertypes: SupertypeSet(SupertypeSet::LEGENDARY),
+            supertypes: SupertypeSet(SupertypeSet::LEGENDARY | SupertypeSet::SNOW),
             ..Default::default()
         },
         spell_ability: None,
